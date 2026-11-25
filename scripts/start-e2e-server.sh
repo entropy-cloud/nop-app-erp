@@ -62,7 +62,12 @@ start() {
   if use_nopib; then
     if [[ ! -f "$FAST_JAR" ]]; then
       echo "nop-ib launcher present but fast-jar missing; building augmentation baseline" >&2
-      mvn -ntp -q -pl "$MODULE" package -DskipTests -Dquarkus.package.type=fast-jar
+      # Align runtime BOM to the quarkus-maven-plugin version so the generated
+      # quarkus-application.dat matches the bundled bootstrap runner; h2 avoids
+      # the ambiguous multi-driver (h2 + mysql) datasource inference error.
+      mvn -ntp -q -pl "$MODULE" clean package -DskipTests \
+        -Dquarkus.package.type=fast-jar -Dquarkus.datasource.db-kind=h2 \
+        -Dquarkus.platform.version=4.0.1
     fi
     export JAVA_TOOL_OPTIONS="$(jvm_options)"
     "$IBRUN_DEV" "$MODULE" "" --framework quarkus --profile test --port "$PORT" --start
