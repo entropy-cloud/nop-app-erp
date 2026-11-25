@@ -1,6 +1,6 @@
 
 CREATE TABLE erp_md_material(
-  ID BIGINT NULL    COMMENT 'null',
+  ID BIGINT NOT NULL    COMMENT 'null',
   CODE VARCHAR(50) NULL    COMMENT 'null',
   NAME VARCHAR(200) NULL    COMMENT 'null',
   MATERIAL_TYPE INTEGER NULL    COMMENT 'null',
@@ -9,7 +9,7 @@ CREATE TABLE erp_md_material(
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
 CREATE TABLE erp_md_material_sku(
-  ID BIGINT NULL    COMMENT 'null',
+  ID BIGINT NOT NULL    COMMENT 'null',
   MATERIAL_ID BIGINT NULL    COMMENT 'null',
   SKU_CODE VARCHAR(50) NULL    COMMENT 'null',
   BARCODE VARCHAR(50) NULL    COMMENT 'null',
@@ -18,7 +18,7 @@ CREATE TABLE erp_md_material_sku(
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
 CREATE TABLE erp_md_uom(
-  ID BIGINT NULL    COMMENT 'null',
+  ID BIGINT NOT NULL    COMMENT 'null',
   CODE VARCHAR(50) NULL    COMMENT 'null',
   NAME VARCHAR(200) NULL    COMMENT 'null',
   UOM_GROUP VARCHAR(50) NULL    COMMENT 'null',
@@ -27,7 +27,7 @@ CREATE TABLE erp_md_uom(
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
 CREATE TABLE erp_md_warehouse(
-  ID BIGINT NULL    COMMENT 'null',
+  ID BIGINT NOT NULL    COMMENT 'null',
   CODE VARCHAR(50) NULL    COMMENT 'null',
   NAME VARCHAR(200) NULL    COMMENT 'null',
   WAREHOUSE_TYPE INTEGER NULL    COMMENT 'null',
@@ -71,7 +71,7 @@ CREATE TABLE erp_mfg_routing(
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
 CREATE TABLE erp_md_organization(
-  ID BIGINT NULL    COMMENT 'null',
+  ID BIGINT NOT NULL    COMMENT 'null',
   CODE VARCHAR(50) NULL    COMMENT 'null',
   NAME VARCHAR(200) NULL    COMMENT 'null',
   ORG_TYPE INTEGER NULL    COMMENT 'null',
@@ -81,7 +81,7 @@ CREATE TABLE erp_md_organization(
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
 CREATE TABLE erp_md_currency(
-  ID BIGINT NULL    COMMENT 'null',
+  ID BIGINT NOT NULL    COMMENT 'null',
   CODE VARCHAR(50) NULL    COMMENT 'null',
   NAME VARCHAR(200) NULL    COMMENT 'null',
   SYMBOL VARCHAR(50) NULL    COMMENT 'null',
@@ -91,7 +91,7 @@ CREATE TABLE erp_md_currency(
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
 CREATE TABLE erp_md_location(
-  ID BIGINT NULL    COMMENT 'null',
+  ID BIGINT NOT NULL    COMMENT 'null',
   WAREHOUSE_ID BIGINT NULL    COMMENT 'null',
   CODE VARCHAR(50) NULL    COMMENT 'null',
   NAME VARCHAR(200) NULL    COMMENT 'null',
@@ -100,7 +100,7 @@ CREATE TABLE erp_md_location(
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
 CREATE TABLE erp_md_partner(
-  ID BIGINT NULL    COMMENT 'null',
+  ID BIGINT NOT NULL    COMMENT 'null',
   CODE VARCHAR(50) NULL    COMMENT 'null',
   NAME VARCHAR(200) NULL    COMMENT 'null',
   PARTNER_TYPE INTEGER NULL    COMMENT 'null',
@@ -110,14 +110,14 @@ CREATE TABLE erp_md_partner(
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
 CREATE TABLE erp_md_employee(
-  ID BIGINT NULL    COMMENT 'null',
+  ID BIGINT NOT NULL    COMMENT 'null',
   CODE VARCHAR(50) NULL    COMMENT 'null',
   NAME VARCHAR(200) NULL    COMMENT 'null',
   constraint PK_erp_md_employee primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
 CREATE TABLE erp_inv_batch(
-  ID BIGINT NULL    COMMENT 'null',
+  ID BIGINT NOT NULL    COMMENT 'null',
   CODE VARCHAR(50) NULL    COMMENT 'null',
   NAME VARCHAR(200) NULL    COMMENT 'null',
   constraint PK_erp_inv_batch primary key (ID)
@@ -145,6 +145,7 @@ CREATE TABLE erp_mfg_bom(
   constraint PK_erp_mfg_bom primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_MFG_BOM_PRODUCT_ID on erp_mfg_bom (PRODUCT_ID) ;
 CREATE TABLE erp_mfg_routing_operation(
   ID BIGINT NOT NULL    COMMENT 'ID',
   ROUTING_ID BIGINT NOT NULL    COMMENT '工艺路线ID',
@@ -166,6 +167,8 @@ CREATE TABLE erp_mfg_routing_operation(
   constraint PK_erp_mfg_routing_operation primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_MFG_ROUTING_OPERATION_ROUTING_ID on erp_mfg_routing_operation (ROUTING_ID) ;
+create index IDX_MFG_ROUTING_OPERATION_WORKCENTER_ID on erp_mfg_routing_operation (WORKCENTER_ID) ;
 CREATE TABLE erp_mfg_workcenter_calendar(
   ID BIGINT NOT NULL    COMMENT 'ID',
   WORKCENTER_ID BIGINT NOT NULL    COMMENT '工作中心',
@@ -188,6 +191,7 @@ CREATE TABLE erp_mfg_workcenter_calendar(
   constraint PK_erp_mfg_workcenter_calendar primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_MFG_WORKCENTER_CALENDAR_WORKCENTER_ID on erp_mfg_workcenter_calendar (WORKCENTER_ID) ;
 CREATE TABLE erp_mfg_workcenter_capacity(
   ID BIGINT NOT NULL    COMMENT 'ID',
   WORKCENTER_ID BIGINT NOT NULL    COMMENT '工作中心',
@@ -208,6 +212,8 @@ CREATE TABLE erp_mfg_workcenter_capacity(
   constraint PK_erp_mfg_workcenter_capacity primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_MFG_WORKCENTER_CAPACITY_WORKCENTER_ID on erp_mfg_workcenter_capacity (WORKCENTER_ID) ;
+create index IDX_MFG_WORKCENTER_CAPACITY_MATERIAL_ID on erp_mfg_workcenter_capacity (MATERIAL_ID) ;
 CREATE TABLE erp_mfg_mrp_plan(
   ID BIGINT NOT NULL    COMMENT 'ID',
   CODE VARCHAR(50) NOT NULL    COMMENT '计划号',
@@ -225,6 +231,8 @@ CREATE TABLE erp_mfg_mrp_plan(
   constraint PK_erp_mfg_mrp_plan primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_MFG_MRP_PLAN_ORG_STATUS on erp_mfg_mrp_plan (ORG_ID,STATUS) ;
+create index IDX_MFG_MRP_PLAN_ORG_BUSINESS_DATE on erp_mfg_mrp_plan (ORG_ID,BUSINESS_DATE) ;
 CREATE TABLE erp_mfg_forecast(
   ID BIGINT NOT NULL    COMMENT 'ID',
   CODE VARCHAR(50) NOT NULL    COMMENT '单号',
@@ -243,6 +251,7 @@ CREATE TABLE erp_mfg_forecast(
   constraint PK_erp_mfg_forecast primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_MFG_FORECAST_ORG_STATUS on erp_mfg_forecast (ORG_ID,STATUS) ;
 CREATE TABLE erp_mfg_cost_rollup(
   ID BIGINT NOT NULL    COMMENT 'ID',
   CODE VARCHAR(50) NOT NULL    COMMENT '单号',
@@ -260,6 +269,8 @@ CREATE TABLE erp_mfg_cost_rollup(
   constraint PK_erp_mfg_cost_rollup primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_MFG_COST_ROLLUP_ORG_STATUS on erp_mfg_cost_rollup (ORG_ID,STATUS) ;
+create index IDX_MFG_COST_ROLLUP_ORG_BUSINESS_DATE on erp_mfg_cost_rollup (ORG_ID,BUSINESS_DATE) ;
 CREATE TABLE erp_mfg_bom_byproduct(
   ID BIGINT NOT NULL    COMMENT 'ID',
   BOM_ID BIGINT NOT NULL    COMMENT 'BOM ID',
@@ -281,6 +292,10 @@ CREATE TABLE erp_mfg_bom_byproduct(
   constraint PK_erp_mfg_bom_byproduct primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_MFG_BOM_BYPRODUCT_BOM_ID on erp_mfg_bom_byproduct (BOM_ID) ;
+create index IDX_MFG_BOM_BYPRODUCT_MATERIAL_ID on erp_mfg_bom_byproduct (MATERIAL_ID) ;
+create index IDX_MFG_BOM_BYPRODUCT_SKU_ID on erp_mfg_bom_byproduct (SKU_ID) ;
+create index IDX_MFG_BOM_BYPRODUCT_UO_M_ID on erp_mfg_bom_byproduct (UO_M_ID) ;
 CREATE TABLE erp_mfg_production_version(
   ID BIGINT NOT NULL    COMMENT 'ID',
   CODE VARCHAR(50) NOT NULL    COMMENT '版本编码',
@@ -303,6 +318,9 @@ CREATE TABLE erp_mfg_production_version(
   constraint PK_erp_mfg_production_version primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_MFG_PRODUCTION_VERSION_PRODUCT_ID on erp_mfg_production_version (PRODUCT_ID) ;
+create index IDX_MFG_PRODUCTION_VERSION_BOM_ID on erp_mfg_production_version (BOM_ID) ;
+create index IDX_MFG_PRODUCTION_VERSION_ROUTING_ID on erp_mfg_production_version (ROUTING_ID) ;
 CREATE TABLE erp_mfg_bom_operation(
   ID BIGINT NOT NULL    COMMENT 'ID',
   BOM_ID BIGINT NOT NULL    COMMENT 'BOM ID',
@@ -322,6 +340,9 @@ CREATE TABLE erp_mfg_bom_operation(
   constraint PK_erp_mfg_bom_operation primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_MFG_BOM_OPERATION_BOM_ID on erp_mfg_bom_operation (BOM_ID) ;
+create index IDX_MFG_BOM_OPERATION_OPERATION_ID on erp_mfg_bom_operation (OPERATION_ID) ;
+create index IDX_MFG_BOM_OPERATION_WORKCENTER_ID on erp_mfg_bom_operation (WORKCENTER_ID) ;
 CREATE TABLE erp_mfg_mrp_plan_line(
   ID BIGINT NOT NULL    COMMENT 'ID',
   MRP_PLAN_ID BIGINT NOT NULL    COMMENT 'MRP计划ID',
@@ -347,6 +368,10 @@ CREATE TABLE erp_mfg_mrp_plan_line(
   constraint PK_erp_mfg_mrp_plan_line primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_MFG_MRP_PLAN_LINE_MRP_PLAN_ID on erp_mfg_mrp_plan_line (MRP_PLAN_ID) ;
+create index IDX_MFG_MRP_PLAN_LINE_MATERIAL_ID on erp_mfg_mrp_plan_line (MATERIAL_ID) ;
+create index IDX_MFG_MRP_PLAN_LINE_UO_M_ID on erp_mfg_mrp_plan_line (UO_M_ID) ;
+create index IDX_MFG_MRP_PLAN_LINE_PARENT_LINE_ID on erp_mfg_mrp_plan_line (PARENT_LINE_ID) ;
 CREATE TABLE erp_mfg_mrp_demand(
   ID BIGINT NOT NULL    COMMENT 'ID',
   MRP_PLAN_ID BIGINT NOT NULL    COMMENT 'MRP计划ID',
@@ -367,6 +392,9 @@ CREATE TABLE erp_mfg_mrp_demand(
   constraint PK_erp_mfg_mrp_demand primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_MFG_MRP_DEMAND_MRP_PLAN_ID on erp_mfg_mrp_demand (MRP_PLAN_ID) ;
+create index IDX_MFG_MRP_DEMAND_MATERIAL_ID on erp_mfg_mrp_demand (MATERIAL_ID) ;
+create index IDX_MFG_MRP_DEMAND_UO_M_ID on erp_mfg_mrp_demand (UO_M_ID) ;
 CREATE TABLE erp_mfg_mrp_scenario(
   ID BIGINT NOT NULL    COMMENT 'ID',
   CODE VARCHAR(50) NOT NULL    COMMENT '场景号',
@@ -383,6 +411,8 @@ CREATE TABLE erp_mfg_mrp_scenario(
   constraint PK_erp_mfg_mrp_scenario primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_MFG_MRP_SCENARIO_ORG_STATUS on erp_mfg_mrp_scenario (ORG_ID,STATUS) ;
+create index IDX_MFG_MRP_SCENARIO_BASE_MRP_PLAN_ID on erp_mfg_mrp_scenario (BASE_MRP_PLAN_ID) ;
 CREATE TABLE erp_mfg_forecast_line(
   ID BIGINT NOT NULL    COMMENT 'ID',
   FORECAST_ID BIGINT NOT NULL    COMMENT '需求预测ID',
@@ -404,6 +434,10 @@ CREATE TABLE erp_mfg_forecast_line(
   constraint PK_erp_mfg_forecast_line primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_MFG_FORECAST_LINE_FORECAST_ID on erp_mfg_forecast_line (FORECAST_ID) ;
+create index IDX_MFG_FORECAST_LINE_MATERIAL_ID on erp_mfg_forecast_line (MATERIAL_ID) ;
+create index IDX_MFG_FORECAST_LINE_WAREHOUSE_ID on erp_mfg_forecast_line (WAREHOUSE_ID) ;
+create index IDX_MFG_FORECAST_LINE_UO_M_ID on erp_mfg_forecast_line (UO_M_ID) ;
 CREATE TABLE erp_mfg_cost_rollup_line(
   ID BIGINT NOT NULL    COMMENT 'ID',
   COST_ROLLUP_ID BIGINT NOT NULL    COMMENT '滚算单ID',
@@ -426,6 +460,10 @@ CREATE TABLE erp_mfg_cost_rollup_line(
   constraint PK_erp_mfg_cost_rollup_line primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_MFG_COST_ROLLUP_LINE_COST_ROLLUP_ID on erp_mfg_cost_rollup_line (COST_ROLLUP_ID) ;
+create index IDX_MFG_COST_ROLLUP_LINE_MATERIAL_ID on erp_mfg_cost_rollup_line (MATERIAL_ID) ;
+create index IDX_MFG_COST_ROLLUP_LINE_UO_M_ID on erp_mfg_cost_rollup_line (UO_M_ID) ;
+create index IDX_MFG_COST_ROLLUP_LINE_CURRENCY_ID on erp_mfg_cost_rollup_line (CURRENCY_ID) ;
 CREATE TABLE erp_mfg_work_order(
   ID BIGINT NOT NULL    COMMENT 'ID',
   CODE VARCHAR(50) NOT NULL    COMMENT '工单号',
@@ -477,6 +515,15 @@ CREATE TABLE erp_mfg_work_order(
   constraint PK_erp_mfg_work_order primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_MFG_WORK_ORDER_ORG_DOC_STATUS on erp_mfg_work_order (ORG_ID,DOC_STATUS) ;
+create index IDX_MFG_WORK_ORDER_ORG_BUSINESS_DATE on erp_mfg_work_order (ORG_ID,BUSINESS_DATE) ;
+create index IDX_MFG_WORK_ORDER_BOM_ID on erp_mfg_work_order (BOM_ID) ;
+create index IDX_MFG_WORK_ORDER_ROUTING_ID on erp_mfg_work_order (ROUTING_ID) ;
+create index IDX_MFG_WORK_ORDER_PRODUCTION_VERSION_ID on erp_mfg_work_order (PRODUCTION_VERSION_ID) ;
+create index IDX_MFG_WORK_ORDER_SOURCE_MRP_PLAN_ID on erp_mfg_work_order (SOURCE_MRP_PLAN_ID) ;
+create index IDX_MFG_WORK_ORDER_PRODUCT_ID on erp_mfg_work_order (PRODUCT_ID) ;
+create index IDX_MFG_WORK_ORDER_CURRENCY_ID on erp_mfg_work_order (CURRENCY_ID) ;
+create index IDX_MFG_WORK_ORDER_SOURCE_SCHEDULE_ID on erp_mfg_work_order (SOURCE_SCHEDULE_ID) ;
 CREATE TABLE erp_mfg_bom_line(
   ID BIGINT NOT NULL    COMMENT 'ID',
   BOM_ID BIGINT NOT NULL    COMMENT 'BOM ID',
@@ -499,6 +546,13 @@ CREATE TABLE erp_mfg_bom_line(
   constraint PK_erp_mfg_bom_line primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_MFG_BOM_LINE_BOM_ID on erp_mfg_bom_line (BOM_ID) ;
+create index IDX_MFG_BOM_LINE_MATERIAL_ID on erp_mfg_bom_line (MATERIAL_ID) ;
+create index IDX_MFG_BOM_LINE_SKU_ID on erp_mfg_bom_line (SKU_ID) ;
+create index IDX_MFG_BOM_LINE_UO_M_ID on erp_mfg_bom_line (UO_M_ID) ;
+create index IDX_MFG_BOM_LINE_OPERATION_ID on erp_mfg_bom_line (OPERATION_ID) ;
+create index IDX_MFG_BOM_LINE_WAREHOUSE_ID on erp_mfg_bom_line (WAREHOUSE_ID) ;
+create index IDX_MFG_BOM_LINE_ALTERNATIVE_MATERIAL_ID on erp_mfg_bom_line (ALTERNATIVE_MATERIAL_ID) ;
 CREATE TABLE erp_mfg_mrp_scenario_version(
   ID BIGINT NOT NULL    COMMENT 'ID',
   SCENARIO_ID BIGINT NOT NULL    COMMENT '仿真场景',
@@ -516,6 +570,8 @@ CREATE TABLE erp_mfg_mrp_scenario_version(
   constraint PK_erp_mfg_mrp_scenario_version primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_MFG_MRP_SCENARIO_VERSION_SCENARIO_ID on erp_mfg_mrp_scenario_version (SCENARIO_ID) ;
+create index IDX_MFG_MRP_SCENARIO_VERSION_STATUS on erp_mfg_mrp_scenario_version (STATUS) ;
 CREATE TABLE erp_mfg_mrp_scenario_param(
   ID BIGINT NOT NULL    COMMENT 'ID',
   SCENARIO_ID BIGINT NOT NULL    COMMENT '仿真场景',
@@ -531,6 +587,9 @@ CREATE TABLE erp_mfg_mrp_scenario_param(
   constraint PK_erp_mfg_mrp_scenario_param primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_MFG_MRP_SCENARIO_PARAM_SCENARIO_ID on erp_mfg_mrp_scenario_param (SCENARIO_ID) ;
+create index IDX_MFG_MRP_SCENARIO_PARAM_MATERIAL_ID on erp_mfg_mrp_scenario_param (MATERIAL_ID) ;
+create index IDX_MFG_MRP_SCENARIO_PARAM_PARAM_TYPE on erp_mfg_mrp_scenario_param (PARAM_TYPE) ;
 CREATE TABLE erp_mfg_crp_load(
   ID BIGINT NOT NULL    COMMENT 'ID',
   WORKCENTER_ID BIGINT NOT NULL    COMMENT '工作中心',
@@ -549,6 +608,8 @@ CREATE TABLE erp_mfg_crp_load(
   constraint PK_erp_mfg_crp_load primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_MFG_CRP_LOAD_WORKCENTER_ID on erp_mfg_crp_load (WORKCENTER_ID) ;
+create index IDX_MFG_CRP_LOAD_WORK_ORDER_ID on erp_mfg_crp_load (WORK_ORDER_ID) ;
 CREATE TABLE erp_mfg_work_order_line(
   ID BIGINT NOT NULL    COMMENT 'ID',
   WORK_ORDER_ID BIGINT NOT NULL    COMMENT '工单ID',
@@ -572,6 +633,12 @@ CREATE TABLE erp_mfg_work_order_line(
   constraint PK_erp_mfg_work_order_line primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_MFG_WORK_ORDER_LINE_WORK_ORDER_ID on erp_mfg_work_order_line (WORK_ORDER_ID) ;
+create index IDX_MFG_WORK_ORDER_LINE_MATERIAL_ID on erp_mfg_work_order_line (MATERIAL_ID) ;
+create index IDX_MFG_WORK_ORDER_LINE_SKU_ID on erp_mfg_work_order_line (SKU_ID) ;
+create index IDX_MFG_WORK_ORDER_LINE_UO_M_ID on erp_mfg_work_order_line (UO_M_ID) ;
+create index IDX_MFG_WORK_ORDER_LINE_SOURCE_WAREHOUSE_ID on erp_mfg_work_order_line (SOURCE_WAREHOUSE_ID) ;
+create index IDX_MFG_WORK_ORDER_LINE_DEST_WAREHOUSE_ID on erp_mfg_work_order_line (DEST_WAREHOUSE_ID) ;
 CREATE TABLE erp_mfg_work_order_bom_snapshot(
   ID BIGINT NOT NULL    COMMENT 'ID',
   WORK_ORDER_ID BIGINT NULL    COMMENT '工单ID',
@@ -588,6 +655,9 @@ CREATE TABLE erp_mfg_work_order_bom_snapshot(
   constraint PK_erp_mfg_work_order_bom_snapshot primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_MFG_WO_BOM_SNAPSHOT_WORK_ORDER_ID on erp_mfg_work_order_bom_snapshot (WORK_ORDER_ID) ;
+create index IDX_MFG_WO_BOM_SNAPSHOT_BOM_ID on erp_mfg_work_order_bom_snapshot (BOM_ID) ;
+create index IDX_MFG_WO_BOM_SNAPSHOT_PRODUCT_ID on erp_mfg_work_order_bom_snapshot (PRODUCT_ID) ;
 CREATE TABLE erp_mfg_subcontract_order(
   ID BIGINT NOT NULL    COMMENT 'ID',
   CODE VARCHAR(50) NOT NULL    COMMENT '单号',
@@ -624,6 +694,15 @@ CREATE TABLE erp_mfg_subcontract_order(
   constraint PK_erp_mfg_subcontract_order primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_MFG_SUBCONTRACT_ORDER_ORG_DOC_STATUS on erp_mfg_subcontract_order (ORG_ID,DOC_STATUS) ;
+create index IDX_MFG_SUBCONTRACT_ORDER_ORG_BUSINESS_DATE on erp_mfg_subcontract_order (ORG_ID,BUSINESS_DATE) ;
+create index IDX_MFG_SUBCONTRACT_ORDER_WORK_ORDER_ID on erp_mfg_subcontract_order (WORK_ORDER_ID) ;
+create index IDX_MFG_SUBCONTRACT_ORDER_SUPPLIER_ID on erp_mfg_subcontract_order (SUPPLIER_ID) ;
+create index IDX_MFG_SUBCONTRACT_ORDER_WORKCENTER_ID on erp_mfg_subcontract_order (WORKCENTER_ID) ;
+create index IDX_MFG_SUBCONTRACT_ORDER_ROUTING_ID on erp_mfg_subcontract_order (ROUTING_ID) ;
+create index IDX_MFG_SUBCONTRACT_ORDER_PRODUCTION_VERSION_ID on erp_mfg_subcontract_order (PRODUCTION_VERSION_ID) ;
+create index IDX_MFG_SUBCONTRACT_ORDER_PRODUCT_ID on erp_mfg_subcontract_order (PRODUCT_ID) ;
+create index IDX_MFG_SUBCONTRACT_ORDER_CURRENCY_ID on erp_mfg_subcontract_order (CURRENCY_ID) ;
 CREATE TABLE erp_mfg_job_card(
   ID BIGINT NOT NULL    COMMENT 'ID',
   WORK_ORDER_ID BIGINT NOT NULL    COMMENT '工单ID',
@@ -648,6 +727,11 @@ CREATE TABLE erp_mfg_job_card(
   constraint PK_erp_mfg_job_card primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_MFG_JOB_CARD_STATUS on erp_mfg_job_card (STATUS) ;
+create index IDX_MFG_JOB_CARD_WORK_ORDER_ID on erp_mfg_job_card (WORK_ORDER_ID) ;
+create index IDX_MFG_JOB_CARD_OPERATION_ID on erp_mfg_job_card (OPERATION_ID) ;
+create index IDX_MFG_JOB_CARD_WORKCENTER_ID on erp_mfg_job_card (WORKCENTER_ID) ;
+create index IDX_MFG_JOB_CARD_SOURCE_SCHEDULE_ID on erp_mfg_job_card (SOURCE_SCHEDULE_ID) ;
 CREATE TABLE erp_mfg_cost_variance(
   ID BIGINT NOT NULL    COMMENT 'ID',
   WORK_ORDER_ID BIGINT NOT NULL    COMMENT '工单',
@@ -677,6 +761,11 @@ CREATE TABLE erp_mfg_cost_variance(
   constraint PK_erp_mfg_cost_variance primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_MFG_COST_VARIANCE_BUSINESS_DATE on erp_mfg_cost_variance (BUSINESS_DATE) ;
+create index IDX_MFG_COST_VARIANCE_WORK_ORDER_ID on erp_mfg_cost_variance (WORK_ORDER_ID) ;
+create index IDX_MFG_COST_VARIANCE_MATERIAL_ID on erp_mfg_cost_variance (MATERIAL_ID) ;
+create index IDX_MFG_COST_VARIANCE_OPERATION_ID on erp_mfg_cost_variance (OPERATION_ID) ;
+create index IDX_MFG_COST_VARIANCE_WORKCENTER_ID on erp_mfg_cost_variance (WORKCENTER_ID) ;
 CREATE TABLE erp_mfg_work_order_bom_line_snapshot(
   ID BIGINT NOT NULL    COMMENT 'ID',
   SNAPSHOT_ID BIGINT NULL    COMMENT '快照ID',
@@ -698,6 +787,13 @@ CREATE TABLE erp_mfg_work_order_bom_line_snapshot(
   constraint PK_erp_mfg_work_order_bom_line_snapshot primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_MFG_WO_BOM_LINE_SNAP_SNAPSHOT_ID on erp_mfg_work_order_bom_line_snapshot (SNAPSHOT_ID) ;
+create index IDX_MFG_WO_BOM_LINE_SNAP_MATERIAL_ID on erp_mfg_work_order_bom_line_snapshot (MATERIAL_ID) ;
+create index IDX_MFG_WO_BOM_LINE_SNAP_SKU_ID on erp_mfg_work_order_bom_line_snapshot (SKU_ID) ;
+create index IDX_MFG_WO_BOM_LINE_SNAP_UO_M_ID on erp_mfg_work_order_bom_line_snapshot (UO_M_ID) ;
+create index IDX_MFG_WO_BOM_LINE_SNAP_OPERATION_ID on erp_mfg_work_order_bom_line_snapshot (OPERATION_ID) ;
+create index IDX_MFG_WO_BOM_LINE_SNAP_WAREHOUSE_ID on erp_mfg_work_order_bom_line_snapshot (WAREHOUSE_ID) ;
+create index IDX_MFG_WO_BOM_LINE_SNAP_ALT_MATERIAL_ID on erp_mfg_work_order_bom_line_snapshot (ALTERNATIVE_MATERIAL_ID) ;
 CREATE TABLE erp_mfg_work_order_bom_operation_snapshot(
   ID BIGINT NOT NULL    COMMENT 'ID',
   SNAPSHOT_ID BIGINT NULL    COMMENT '快照ID',
@@ -716,6 +812,9 @@ CREATE TABLE erp_mfg_work_order_bom_operation_snapshot(
   constraint PK_erp_mfg_work_order_bom_operation_snapshot primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_MFG_WO_BOM_OP_SNAP_SNAPSHOT_ID on erp_mfg_work_order_bom_operation_snapshot (SNAPSHOT_ID) ;
+create index IDX_MFG_WO_BOM_OP_SNAP_OPERATION_ID on erp_mfg_work_order_bom_operation_snapshot (OPERATION_ID) ;
+create index IDX_MFG_WO_BOM_OP_SNAP_WORKCENTER_ID on erp_mfg_work_order_bom_operation_snapshot (WORKCENTER_ID) ;
 CREATE TABLE erp_mfg_subcontract_order_line(
   ID BIGINT NOT NULL    COMMENT 'ID',
   SUBCONTRACT_ORDER_ID BIGINT NOT NULL    COMMENT '委外单ID',
@@ -735,6 +834,9 @@ CREATE TABLE erp_mfg_subcontract_order_line(
   constraint PK_erp_mfg_subcontract_order_line primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_MFG_SUBCONTRACT_ORDER_LINE_SUBCONTRACT_ORDER_ID on erp_mfg_subcontract_order_line (SUBCONTRACT_ORDER_ID) ;
+create index IDX_MFG_SUBCONTRACT_ORDER_LINE_MATERIAL_ID on erp_mfg_subcontract_order_line (MATERIAL_ID) ;
+create index IDX_MFG_SUBCONTRACT_ORDER_LINE_UO_M_ID on erp_mfg_subcontract_order_line (UO_M_ID) ;
 CREATE TABLE erp_mfg_material_issue(
   ID BIGINT NOT NULL    COMMENT 'ID',
   CODE VARCHAR(50) NOT NULL    COMMENT '单号',
@@ -764,6 +866,12 @@ CREATE TABLE erp_mfg_material_issue(
   constraint PK_erp_mfg_material_issue primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_MFG_MATERIAL_ISSUE_ORG_DOC_STATUS on erp_mfg_material_issue (ORG_ID,DOC_STATUS) ;
+create index IDX_MFG_MATERIAL_ISSUE_ORG_BUSINESS_DATE on erp_mfg_material_issue (ORG_ID,BUSINESS_DATE) ;
+create index IDX_MFG_MATERIAL_ISSUE_WORK_ORDER_ID on erp_mfg_material_issue (WORK_ORDER_ID) ;
+create index IDX_MFG_MATERIAL_ISSUE_JOB_CARD_ID on erp_mfg_material_issue (JOB_CARD_ID) ;
+create index IDX_MFG_MATERIAL_ISSUE_WAREHOUSE_ID on erp_mfg_material_issue (WAREHOUSE_ID) ;
+create index IDX_MFG_MATERIAL_ISSUE_CURRENCY_ID on erp_mfg_material_issue (CURRENCY_ID) ;
 CREATE TABLE erp_mfg_job_card_time_log(
   ID BIGINT NOT NULL    COMMENT 'ID',
   JOB_CARD_ID BIGINT NOT NULL    COMMENT '作业卡ID',
@@ -789,6 +897,9 @@ CREATE TABLE erp_mfg_job_card_time_log(
   constraint PK_erp_mfg_job_card_time_log primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_MFG_JOB_CARD_TIME_LOG_JOB_CARD_ID on erp_mfg_job_card_time_log (JOB_CARD_ID) ;
+create index IDX_MFG_JOB_CARD_TIME_LOG_WORK_ORDER_ID on erp_mfg_job_card_time_log (WORK_ORDER_ID) ;
+create index IDX_MFG_JOB_CARD_TIME_LOG_OPERATOR_ID on erp_mfg_job_card_time_log (OPERATOR_ID) ;
 CREATE TABLE erp_mfg_batch_genealogy(
   ID BIGINT NOT NULL    COMMENT 'ID',
   WORK_ORDER_ID BIGINT NOT NULL    COMMENT '工单',
@@ -817,6 +928,15 @@ CREATE TABLE erp_mfg_batch_genealogy(
   constraint PK_erp_mfg_batch_genealogy primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_MFG_BATCH_GENEALOGY_WORK_ORDER_ID on erp_mfg_batch_genealogy (WORK_ORDER_ID) ;
+create index IDX_MFG_BATCH_GENEALOGY_JOB_CARD_ID on erp_mfg_batch_genealogy (JOB_CARD_ID) ;
+create index IDX_MFG_BATCH_GENEALOGY_OPERATION_ID on erp_mfg_batch_genealogy (OPERATION_ID) ;
+create index IDX_MFG_BATCH_GENEALOGY_INPUT_LOT_ID on erp_mfg_batch_genealogy (INPUT_LOT_ID) ;
+create index IDX_MFG_BATCH_GENEALOGY_INPUT_MATERIAL_ID on erp_mfg_batch_genealogy (INPUT_MATERIAL_ID) ;
+create index IDX_MFG_BATCH_GENEALOGY_INPUT_UO_M_ID on erp_mfg_batch_genealogy (INPUT_UO_M_ID) ;
+create index IDX_MFG_BATCH_GENEALOGY_OUTPUT_LOT_ID on erp_mfg_batch_genealogy (OUTPUT_LOT_ID) ;
+create index IDX_MFG_BATCH_GENEALOGY_OUTPUT_MATERIAL_ID on erp_mfg_batch_genealogy (OUTPUT_MATERIAL_ID) ;
+create index IDX_MFG_BATCH_GENEALOGY_OUTPUT_UO_M_ID on erp_mfg_batch_genealogy (OUTPUT_UO_M_ID) ;
 CREATE TABLE erp_mfg_material_issue_line(
   ID BIGINT NOT NULL    COMMENT 'ID',
   ISSUE_ID BIGINT NOT NULL    COMMENT '领料单ID',
@@ -841,6 +961,12 @@ CREATE TABLE erp_mfg_material_issue_line(
   constraint PK_erp_mfg_material_issue_line primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_MFG_MATERIAL_ISSUE_LINE_ISSUE_ID on erp_mfg_material_issue_line (ISSUE_ID) ;
+create index IDX_MFG_MATERIAL_ISSUE_LINE_MATERIAL_ID on erp_mfg_material_issue_line (MATERIAL_ID) ;
+create index IDX_MFG_MATERIAL_ISSUE_LINE_SKU_ID on erp_mfg_material_issue_line (SKU_ID) ;
+create index IDX_MFG_MATERIAL_ISSUE_LINE_UO_M_ID on erp_mfg_material_issue_line (UO_M_ID) ;
+create index IDX_MFG_MATERIAL_ISSUE_LINE_WORK_ORDER_LINE_ID on erp_mfg_material_issue_line (WORK_ORDER_LINE_ID) ;
+create index IDX_MFG_MATERIAL_ISSUE_LINE_LOCATION_ID on erp_mfg_material_issue_line (LOCATION_ID) ;
 
    ALTER TABLE erp_md_material COMMENT '物料';
                 

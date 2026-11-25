@@ -140,6 +140,10 @@ CREATE TABLE erp_pur_requisition(
   constraint PK_erp_pur_requisition primary key (id)
 );
 
+create index IDX_PUR_REQUISITION_ORG_DOC_STATUS on erp_pur_requisition (org_id,doc_status) ;
+create index IDX_PUR_REQUISITION_ORG_BUSINESS_DATE on erp_pur_requisition (org_id,business_date) ;
+create index IDX_PUR_REQUISITION_REQUESTER_ID on erp_pur_requisition (requester_id) ;
+create index IDX_PUR_REQUISITION_DEPARTMENT_ID on erp_pur_requisition (department_id) ;
 CREATE TABLE erp_pur_supplier_scorecard(
   id INT8 NOT NULL ,
   partner_id INT8 NOT NULL ,
@@ -162,6 +166,8 @@ CREATE TABLE erp_pur_supplier_scorecard(
   constraint PK_erp_pur_supplier_scorecard primary key (id)
 );
 
+create index IDX_PUR_SUPPLIER_SCORECARD_ORG_STATUS on erp_pur_supplier_scorecard (org_id,status) ;
+create index IDX_PUR_SUPPLIER_SCORECARD_PARTNER_ID on erp_pur_supplier_scorecard (partner_id) ;
 CREATE TABLE erp_pur_supplier_price_list(
   id INT8 NOT NULL ,
   supplier_id INT8 NOT NULL ,
@@ -185,6 +191,10 @@ CREATE TABLE erp_pur_supplier_price_list(
   constraint PK_erp_pur_supplier_price_list primary key (id)
 );
 
+create index IDX_PUR_SUPPLIER_PRICE_LIST_SUPPLIER_ID on erp_pur_supplier_price_list (supplier_id) ;
+create index IDX_PUR_SUPPLIER_PRICE_LIST_MATERIAL_ID on erp_pur_supplier_price_list (material_id) ;
+create index IDX_PUR_SUPPLIER_PRICE_LIST_UO_M_ID on erp_pur_supplier_price_list (uo_m_id) ;
+create index IDX_PUR_SUPPLIER_PRICE_LIST_CURRENCY_ID on erp_pur_supplier_price_list (currency_id) ;
 CREATE TABLE erp_pur_invoice(
   id INT8 NOT NULL ,
   code VARCHAR(50) NOT NULL ,
@@ -219,6 +229,10 @@ CREATE TABLE erp_pur_invoice(
   constraint PK_erp_pur_invoice primary key (id)
 );
 
+create index IDX_PUR_INVOICE_ORG_DOC_STATUS on erp_pur_invoice (org_id,doc_status) ;
+create index IDX_PUR_INVOICE_ORG_BUSINESS_DATE on erp_pur_invoice (org_id,business_date) ;
+create index IDX_PUR_INVOICE_SUPPLIER_ID on erp_pur_invoice (supplier_id) ;
+create index IDX_PUR_INVOICE_CURRENCY_ID on erp_pur_invoice (currency_id) ;
 CREATE TABLE erp_pur_payment(
   id INT8 NOT NULL ,
   code VARCHAR(50) NOT NULL ,
@@ -253,6 +267,13 @@ CREATE TABLE erp_pur_payment(
   constraint PK_erp_pur_payment primary key (id)
 );
 
+create index IDX_PUR_PAYMENT_ORG_DOC_STATUS on erp_pur_payment (org_id,doc_status) ;
+create index IDX_PUR_PAYMENT_ORG_BUSINESS_DATE on erp_pur_payment (org_id,business_date) ;
+create index IDX_PUR_PAYMENT_SUPPLIER_ID on erp_pur_payment (supplier_id) ;
+create index IDX_PUR_PAYMENT_CURRENCY_ID on erp_pur_payment (currency_id) ;
+create index IDX_PUR_PAYMENT_SETTLEMENT_METHOD_ID on erp_pur_payment (settlement_method_id) ;
+create index IDX_PUR_PAYMENT_BANK_ACCOUNT_ID on erp_pur_payment (bank_account_id) ;
+create index IDX_PUR_PAYMENT_PARTNER_BANK_ACCOUNT_ID on erp_pur_payment (partner_bank_account_id) ;
 CREATE TABLE erp_pur_requisition_line(
   id INT8 NOT NULL ,
   requisition_id INT8 NOT NULL ,
@@ -273,6 +294,11 @@ CREATE TABLE erp_pur_requisition_line(
   constraint PK_erp_pur_requisition_line primary key (id)
 );
 
+create index IDX_PUR_REQUISITION_LINE_REQUISITION_ID on erp_pur_requisition_line (requisition_id) ;
+create index IDX_PUR_REQUISITION_LINE_MATERIAL_ID on erp_pur_requisition_line (material_id) ;
+create index IDX_PUR_REQUISITION_LINE_UO_M_ID on erp_pur_requisition_line (uo_m_id) ;
+create index IDX_PUR_REQUISITION_LINE_SUGGESTED_SUPPLIER_ID on erp_pur_requisition_line (suggested_supplier_id) ;
+create index IDX_PUR_REQUISITION_LINE_PROJECT_ID on erp_pur_requisition_line (project_id) ;
 CREATE TABLE erp_pur_rfq(
   id INT8 NOT NULL ,
   code VARCHAR(50) NOT NULL ,
@@ -294,6 +320,9 @@ CREATE TABLE erp_pur_rfq(
   constraint PK_erp_pur_rfq primary key (id)
 );
 
+create index IDX_PUR_RFQ_ORG_DOC_STATUS on erp_pur_rfq (org_id,doc_status) ;
+create index IDX_PUR_RFQ_ORG_BUSINESS_DATE on erp_pur_rfq (org_id,business_date) ;
+create index IDX_PUR_RFQ_REQUISITION_ID on erp_pur_rfq (requisition_id) ;
 CREATE TABLE erp_pur_supplier_scorecard_criteria(
   id INT8 NOT NULL ,
   scorecard_id INT8 NOT NULL ,
@@ -311,6 +340,7 @@ CREATE TABLE erp_pur_supplier_scorecard_criteria(
   constraint PK_erp_pur_supplier_scorecard_criteria primary key (id)
 );
 
+create index IDX_PUR_SUPPLIER_SCORECARD_CRITERIA_SCORECARD_ID on erp_pur_supplier_scorecard_criteria (scorecard_id) ;
 CREATE TABLE erp_pur_payment_line(
   id INT8 NOT NULL ,
   payment_id INT8 NOT NULL ,
@@ -326,6 +356,8 @@ CREATE TABLE erp_pur_payment_line(
   constraint PK_erp_pur_payment_line primary key (id)
 );
 
+create index IDX_PUR_PAYMENT_LINE_PAYMENT_ID on erp_pur_payment_line (payment_id) ;
+create index IDX_PUR_PAYMENT_LINE_INVOICE_ID on erp_pur_payment_line (invoice_id) ;
 CREATE TABLE erp_pur_rfq_line(
   id INT8 NOT NULL ,
   rfq_id INT8 NOT NULL ,
@@ -343,6 +375,9 @@ CREATE TABLE erp_pur_rfq_line(
   constraint PK_erp_pur_rfq_line primary key (id)
 );
 
+create index IDX_PUR_RFQ_LINE_RFQ_ID on erp_pur_rfq_line (rfq_id) ;
+create index IDX_PUR_RFQ_LINE_MATERIAL_ID on erp_pur_rfq_line (material_id) ;
+create index IDX_PUR_RFQ_LINE_UO_M_ID on erp_pur_rfq_line (uo_m_id) ;
 CREATE TABLE erp_pur_quotation(
   id INT8 NOT NULL ,
   code VARCHAR(50) NOT NULL ,
@@ -369,6 +404,11 @@ CREATE TABLE erp_pur_quotation(
   constraint PK_erp_pur_quotation primary key (id)
 );
 
+create index IDX_PUR_QUOTATION_ORG_DOC_STATUS on erp_pur_quotation (org_id,doc_status) ;
+create index IDX_PUR_QUOTATION_ORG_BUSINESS_DATE on erp_pur_quotation (org_id,business_date) ;
+create index IDX_PUR_QUOTATION_RFQ_ID on erp_pur_quotation (rfq_id) ;
+create index IDX_PUR_QUOTATION_SUPPLIER_ID on erp_pur_quotation (supplier_id) ;
+create index IDX_PUR_QUOTATION_CURRENCY_ID on erp_pur_quotation (currency_id) ;
 CREATE TABLE erp_pur_supplier_scorecard_variable(
   id INT8 NOT NULL ,
   criteria_id INT8 NOT NULL ,
@@ -384,6 +424,7 @@ CREATE TABLE erp_pur_supplier_scorecard_variable(
   constraint PK_erp_pur_supplier_scorecard_variable primary key (id)
 );
 
+create index IDX_PUR_SUPPLIER_SCORECARD_VARIABLE_CRITERIA_ID on erp_pur_supplier_scorecard_variable (criteria_id) ;
 CREATE TABLE erp_pur_quotation_line(
   id INT8 NOT NULL ,
   quotation_id INT8 NOT NULL ,
@@ -404,6 +445,9 @@ CREATE TABLE erp_pur_quotation_line(
   constraint PK_erp_pur_quotation_line primary key (id)
 );
 
+create index IDX_PUR_QUOTATION_LINE_QUOTATION_ID on erp_pur_quotation_line (quotation_id) ;
+create index IDX_PUR_QUOTATION_LINE_MATERIAL_ID on erp_pur_quotation_line (material_id) ;
+create index IDX_PUR_QUOTATION_LINE_UO_M_ID on erp_pur_quotation_line (uo_m_id) ;
 CREATE TABLE erp_pur_order(
   id INT8 NOT NULL ,
   code VARCHAR(50) NOT NULL ,
@@ -445,6 +489,14 @@ CREATE TABLE erp_pur_order(
   constraint PK_erp_pur_order primary key (id)
 );
 
+create index IDX_PUR_ORDER_ORG_DOC_STATUS on erp_pur_order (org_id,doc_status) ;
+create index IDX_PUR_ORDER_ORG_BUSINESS_DATE on erp_pur_order (org_id,business_date) ;
+create index IDX_PUR_ORDER_REQUISITION_ID on erp_pur_order (requisition_id) ;
+create index IDX_PUR_ORDER_QUOTATION_ID on erp_pur_order (quotation_id) ;
+create index IDX_PUR_ORDER_SUPPLIER_ID on erp_pur_order (supplier_id) ;
+create index IDX_PUR_ORDER_WAREHOUSE_ID on erp_pur_order (warehouse_id) ;
+create index IDX_PUR_ORDER_CURRENCY_ID on erp_pur_order (currency_id) ;
+create index IDX_PUR_ORDER_SETTLEMENT_METHOD_ID on erp_pur_order (settlement_method_id) ;
 CREATE TABLE erp_pur_order_line(
   id INT8 NOT NULL ,
   order_id INT8 NOT NULL ,
@@ -474,6 +526,13 @@ CREATE TABLE erp_pur_order_line(
   constraint PK_erp_pur_order_line primary key (id)
 );
 
+create index IDX_PUR_ORDER_LINE_ORDER_ID on erp_pur_order_line (order_id) ;
+create index IDX_PUR_ORDER_LINE_MATERIAL_ID on erp_pur_order_line (material_id) ;
+create index IDX_PUR_ORDER_LINE_SKU_ID on erp_pur_order_line (sku_id) ;
+create index IDX_PUR_ORDER_LINE_UO_M_ID on erp_pur_order_line (uo_m_id) ;
+create index IDX_PUR_ORDER_LINE_TAX_RATE_ID on erp_pur_order_line (tax_rate_id) ;
+create index IDX_PUR_ORDER_LINE_WAREHOUSE_ID on erp_pur_order_line (warehouse_id) ;
+create index IDX_PUR_ORDER_LINE_PROJECT_ID on erp_pur_order_line (project_id) ;
 CREATE TABLE erp_pur_receive(
   id INT8 NOT NULL ,
   code VARCHAR(50) NOT NULL ,
@@ -508,6 +567,12 @@ CREATE TABLE erp_pur_receive(
   constraint PK_erp_pur_receive primary key (id)
 );
 
+create index IDX_PUR_RECEIVE_ORG_DOC_STATUS on erp_pur_receive (org_id,doc_status) ;
+create index IDX_PUR_RECEIVE_ORG_BUSINESS_DATE on erp_pur_receive (org_id,business_date) ;
+create index IDX_PUR_RECEIVE_ORDER_ID on erp_pur_receive (order_id) ;
+create index IDX_PUR_RECEIVE_SUPPLIER_ID on erp_pur_receive (supplier_id) ;
+create index IDX_PUR_RECEIVE_WAREHOUSE_ID on erp_pur_receive (warehouse_id) ;
+create index IDX_PUR_RECEIVE_CURRENCY_ID on erp_pur_receive (currency_id) ;
 CREATE TABLE erp_pur_receive_line(
   id INT8 NOT NULL ,
   receive_id INT8 NOT NULL ,
@@ -534,6 +599,12 @@ CREATE TABLE erp_pur_receive_line(
   constraint PK_erp_pur_receive_line primary key (id)
 );
 
+create index IDX_PUR_RECEIVE_LINE_RECEIVE_ID on erp_pur_receive_line (receive_id) ;
+create index IDX_PUR_RECEIVE_LINE_ORDER_LINE_ID on erp_pur_receive_line (order_line_id) ;
+create index IDX_PUR_RECEIVE_LINE_MATERIAL_ID on erp_pur_receive_line (material_id) ;
+create index IDX_PUR_RECEIVE_LINE_SKU_ID on erp_pur_receive_line (sku_id) ;
+create index IDX_PUR_RECEIVE_LINE_UO_M_ID on erp_pur_receive_line (uo_m_id) ;
+create index IDX_PUR_RECEIVE_LINE_WAREHOUSE_ID on erp_pur_receive_line (warehouse_id) ;
 CREATE TABLE erp_pur_return(
   id INT8 NOT NULL ,
   code VARCHAR(50) NOT NULL ,
@@ -566,6 +637,12 @@ CREATE TABLE erp_pur_return(
   constraint PK_erp_pur_return primary key (id)
 );
 
+create index IDX_PUR_RETURN_ORG_DOC_STATUS on erp_pur_return (org_id,doc_status) ;
+create index IDX_PUR_RETURN_ORG_BUSINESS_DATE on erp_pur_return (org_id,business_date) ;
+create index IDX_PUR_RETURN_RECEIVE_ID on erp_pur_return (receive_id) ;
+create index IDX_PUR_RETURN_SUPPLIER_ID on erp_pur_return (supplier_id) ;
+create index IDX_PUR_RETURN_WAREHOUSE_ID on erp_pur_return (warehouse_id) ;
+create index IDX_PUR_RETURN_CURRENCY_ID on erp_pur_return (currency_id) ;
 CREATE TABLE erp_pur_invoice_line(
   id INT8 NOT NULL ,
   invoice_id INT8 NOT NULL ,
@@ -588,6 +665,10 @@ CREATE TABLE erp_pur_invoice_line(
   constraint PK_erp_pur_invoice_line primary key (id)
 );
 
+create index IDX_PUR_INVOICE_LINE_INVOICE_ID on erp_pur_invoice_line (invoice_id) ;
+create index IDX_PUR_INVOICE_LINE_RECEIVE_LINE_ID on erp_pur_invoice_line (receive_line_id) ;
+create index IDX_PUR_INVOICE_LINE_MATERIAL_ID on erp_pur_invoice_line (material_id) ;
+create index IDX_PUR_INVOICE_LINE_UO_M_ID on erp_pur_invoice_line (uo_m_id) ;
 CREATE TABLE erp_pur_return_line(
   id INT8 NOT NULL ,
   return_id INT8 NOT NULL ,
@@ -612,6 +693,11 @@ CREATE TABLE erp_pur_return_line(
   constraint PK_erp_pur_return_line primary key (id)
 );
 
+create index IDX_PUR_RETURN_LINE_RETURN_ID on erp_pur_return_line (return_id) ;
+create index IDX_PUR_RETURN_LINE_RECEIVE_LINE_ID on erp_pur_return_line (receive_line_id) ;
+create index IDX_PUR_RETURN_LINE_MATERIAL_ID on erp_pur_return_line (material_id) ;
+create index IDX_PUR_RETURN_LINE_SKU_ID on erp_pur_return_line (sku_id) ;
+create index IDX_PUR_RETURN_LINE_UO_M_ID on erp_pur_return_line (uo_m_id) ;
 
       COMMENT ON TABLE erp_md_organization IS '组织';
                 

@@ -10,9 +10,9 @@
 // font/animation drift, while still proving the readonly contract is wired
 // end-to-end (view.xml -> codegen -> AMIS json -> DOM).
 //
-// Locator strategy: scope to the AMIS crud region (`.cxd-Crud`) to avoid
+// Locator strategy: scope to the AMIS crud region (`main table.nop-table`) to avoid
 // false matches against sidebar/menu/header buttons elsewhere on the page.
-// AMIS action buttons live inside `.cxd-Crud > .cxd-Crud-toolbar` (top
+// AMIS action buttons live inside `main table.nop-table > main table.nop-table-toolbar` (top
 // listActions) or in the last column of each crud table row (rowActions).
 //
 // Note: F1 Phase 1 plan already removed CRUD buttons from 9 readonly entities.
@@ -52,14 +52,14 @@ async function navigateAndWaitForTable(page: import('@playwright/test').Page, ro
 
 /**
  * Count buttons inside the AMIS crud region whose text matches the given regex.
- * AMIS renders the crud as `.cxd-Crud`; toolbar buttons and row action buttons
+ * AMIS renders the crud as `main table.nop-table`; toolbar buttons and row action buttons
  * both live inside this container.
  */
 async function countCrudButtonsMatching(
   page: import('@playwright/test').Page,
   textRegex: RegExp,
 ): Promise<number> {
-  const crud = page.locator('.cxd-Crud').first();
+  const crud = page.locator('main table.nop-table').first();
   if (!(await crud.isVisible().catch(() => false))) {
     return 0;
   }
@@ -112,7 +112,7 @@ test.describe('Readonly entity view structure (F2)', () => {
     await navigateAndWaitForTable(page, '/ErpInvStockLedger-main');
 
     // Click the first "查看"/"View" button inside the crud region.
-    const crud = page.locator('.cxd-Crud').first();
+    const crud = page.locator('main table.nop-table').first();
     const viewBtn = crud.locator('button, a').filter({ hasText: /^(查看|View)$/ }).first();
     const visible = await viewBtn.isVisible().catch(() => false);
     if (!visible) {
@@ -124,9 +124,9 @@ test.describe('Readonly entity view structure (F2)', () => {
     // Wait briefly for the dialog/drawer to appear.
     await page.waitForTimeout(2000);
 
-    // AMIS dialog renders as .cxd-Modal or .cxd-Dialog; AMIS drawer as .cxd-Drawer.
-    const dialogVisible = await page.locator('.cxd-Modal, .cxd-Dialog').first().isVisible().catch(() => false);
-    const drawerVisible = await page.locator('.cxd-Drawer').first().isVisible().catch(() => false);
+    // AMIS dialog renders as [role="dialog"] or [role="dialog"]; AMIS drawer as [data-slot="drawer-surface"].
+    const dialogVisible = await page.locator('[role="dialog"], [role="dialog"]').first().isVisible().catch(() => false);
+    const drawerVisible = await page.locator('[data-slot="drawer-surface"]').first().isVisible().catch(() => false);
 
     // If neither is visible, the click may not have triggered — soft pass.
     if (!dialogVisible && !drawerVisible) {
@@ -137,11 +137,11 @@ test.describe('Readonly entity view structure (F2)', () => {
     // Assert dialog mode (not drawer) — per plan Phase 1 Decision A.
     expect(
       dialogVisible,
-      '/ErpInvStockLedger-main: row-view should open dialog (.cxd-Modal/.cxd-Dialog), not drawer',
+      '/ErpInvStockLedger-main: row-view should open dialog ([role="dialog"]/[role="dialog"]), not drawer',
     ).toBe(true);
     expect(
       drawerVisible,
-      '/ErpInvStockLedger-main: row-view should NOT open drawer (.cxd-Drawer) per plan Phase 1 Decision A',
+      '/ErpInvStockLedger-main: row-view should NOT open drawer ([data-slot="drawer-surface"]) per plan Phase 1 Decision A',
     ).toBe(false);
   });
 });

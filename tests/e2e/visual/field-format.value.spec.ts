@@ -49,7 +49,7 @@ async function navigateAndWaitForTable(page: import('@playwright/test').Page, ro
   ).toBeVisible({ timeout: 30_000 });
   await page.waitForTimeout(2000);
   // Scroll horizontally to expose amount/date columns (virtualization).
-  const scrollContainer = page.locator('.cxd-Table-content,.ant-table-body,table').first();
+  const scrollContainer = page.locator('main table.nop-table,.ant-table-body,table').first();
   if (await scrollContainer.isVisible().catch(() => false)) {
     await scrollContainer.evaluate((el) => {
       el.scrollLeft = (el.scrollWidth || 5000);

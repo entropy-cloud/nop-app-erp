@@ -1,6 +1,6 @@
 
 CREATE TABLE erp_md_organization(
-  ID BIGINT NULL    COMMENT 'null',
+  ID BIGINT NOT NULL    COMMENT 'null',
   CODE VARCHAR(50) NULL    COMMENT 'null',
   NAME VARCHAR(200) NULL    COMMENT 'null',
   ORG_TYPE INTEGER NULL    COMMENT 'null',
@@ -10,14 +10,14 @@ CREATE TABLE erp_md_organization(
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
 CREATE TABLE erp_md_employee(
-  ID BIGINT NULL    COMMENT 'null',
+  ID BIGINT NOT NULL    COMMENT 'null',
   CODE VARCHAR(50) NULL    COMMENT 'null',
   NAME VARCHAR(200) NULL    COMMENT 'null',
   constraint PK_erp_md_employee primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
 CREATE TABLE erp_md_material(
-  ID BIGINT NULL    COMMENT 'null',
+  ID BIGINT NOT NULL    COMMENT 'null',
   CODE VARCHAR(50) NULL    COMMENT 'null',
   NAME VARCHAR(200) NULL    COMMENT 'null',
   MATERIAL_TYPE INTEGER NULL    COMMENT 'null',
@@ -26,7 +26,7 @@ CREATE TABLE erp_md_material(
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
 CREATE TABLE erp_md_uom(
-  ID BIGINT NULL    COMMENT 'null',
+  ID BIGINT NOT NULL    COMMENT 'null',
   CODE VARCHAR(50) NULL    COMMENT 'null',
   NAME VARCHAR(200) NULL    COMMENT 'null',
   UOM_GROUP VARCHAR(50) NULL    COMMENT 'null',
@@ -35,7 +35,7 @@ CREATE TABLE erp_md_uom(
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
 CREATE TABLE erp_md_partner(
-  ID BIGINT NULL    COMMENT 'null',
+  ID BIGINT NOT NULL    COMMENT 'null',
   CODE VARCHAR(50) NULL    COMMENT 'null',
   NAME VARCHAR(200) NULL    COMMENT 'null',
   PARTNER_TYPE INTEGER NULL    COMMENT 'null',
@@ -45,7 +45,7 @@ CREATE TABLE erp_md_partner(
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
 CREATE TABLE erp_prj_project(
-  ID BIGINT NULL    COMMENT 'null',
+  ID BIGINT NOT NULL    COMMENT 'null',
   CODE VARCHAR(50) NULL    COMMENT 'null',
   NAME VARCHAR(200) NULL    COMMENT 'null',
   STATUS INTEGER NULL    COMMENT 'null',
@@ -53,7 +53,7 @@ CREATE TABLE erp_prj_project(
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
 CREATE TABLE erp_md_currency(
-  ID BIGINT NULL    COMMENT 'null',
+  ID BIGINT NOT NULL    COMMENT 'null',
   CODE VARCHAR(50) NULL    COMMENT 'null',
   NAME VARCHAR(200) NULL    COMMENT 'null',
   SYMBOL VARCHAR(50) NULL    COMMENT 'null',
@@ -63,7 +63,7 @@ CREATE TABLE erp_md_currency(
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
 CREATE TABLE erp_md_warehouse(
-  ID BIGINT NULL    COMMENT 'null',
+  ID BIGINT NOT NULL    COMMENT 'null',
   CODE VARCHAR(50) NULL    COMMENT 'null',
   NAME VARCHAR(200) NULL    COMMENT 'null',
   WAREHOUSE_TYPE INTEGER NULL    COMMENT 'null',
@@ -73,7 +73,7 @@ CREATE TABLE erp_md_warehouse(
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
 CREATE TABLE erp_md_settlement_method(
-  ID BIGINT NULL    COMMENT 'null',
+  ID BIGINT NOT NULL    COMMENT 'null',
   CODE VARCHAR(50) NULL    COMMENT 'null',
   NAME VARCHAR(200) NULL    COMMENT 'null',
   SETTLEMENT_TYPE INTEGER NULL    COMMENT 'null',
@@ -82,7 +82,7 @@ CREATE TABLE erp_md_settlement_method(
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
 CREATE TABLE erp_md_material_sku(
-  ID BIGINT NULL    COMMENT 'null',
+  ID BIGINT NOT NULL    COMMENT 'null',
   MATERIAL_ID BIGINT NULL    COMMENT 'null',
   SKU_CODE VARCHAR(50) NULL    COMMENT 'null',
   BARCODE VARCHAR(50) NULL    COMMENT 'null',
@@ -91,7 +91,7 @@ CREATE TABLE erp_md_material_sku(
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
 CREATE TABLE erp_md_tax_rate(
-  ID BIGINT NULL    COMMENT 'null',
+  ID BIGINT NOT NULL    COMMENT 'null',
   CODE VARCHAR(50) NULL    COMMENT 'null',
   NAME VARCHAR(200) NULL    COMMENT 'null',
   TAX_TYPE INTEGER NULL    COMMENT 'null',
@@ -100,7 +100,7 @@ CREATE TABLE erp_md_tax_rate(
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
 CREATE TABLE erp_ct_contract_line(
-  ID BIGINT NULL    COMMENT 'null',
+  ID BIGINT NOT NULL    COMMENT 'null',
   CONTRACT_ID BIGINT NULL    COMMENT 'null',
   LINE_NO INTEGER NULL    COMMENT 'null',
   MATERIAL_ID BIGINT NULL    COMMENT 'null',
@@ -110,7 +110,7 @@ CREATE TABLE erp_ct_contract_line(
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
 CREATE TABLE erp_md_bank_account(
-  ID BIGINT NULL    COMMENT 'null',
+  ID BIGINT NOT NULL    COMMENT 'null',
   PARTNER_ID BIGINT NULL    COMMENT 'null',
   BANK_NAME VARCHAR(50) NULL    COMMENT 'null',
   BANK_ACCOUNT VARCHAR(50) NULL    COMMENT 'null',
@@ -140,6 +140,10 @@ CREATE TABLE erp_pur_requisition(
   constraint PK_erp_pur_requisition primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_PUR_REQUISITION_ORG_DOC_STATUS on erp_pur_requisition (ORG_ID,DOC_STATUS) ;
+create index IDX_PUR_REQUISITION_ORG_BUSINESS_DATE on erp_pur_requisition (ORG_ID,BUSINESS_DATE) ;
+create index IDX_PUR_REQUISITION_REQUESTER_ID on erp_pur_requisition (REQUESTER_ID) ;
+create index IDX_PUR_REQUISITION_DEPARTMENT_ID on erp_pur_requisition (DEPARTMENT_ID) ;
 CREATE TABLE erp_pur_supplier_scorecard(
   ID BIGINT NOT NULL    COMMENT 'ID',
   PARTNER_ID BIGINT NOT NULL    COMMENT '供应商',
@@ -162,6 +166,8 @@ CREATE TABLE erp_pur_supplier_scorecard(
   constraint PK_erp_pur_supplier_scorecard primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_PUR_SUPPLIER_SCORECARD_ORG_STATUS on erp_pur_supplier_scorecard (ORG_ID,STATUS) ;
+create index IDX_PUR_SUPPLIER_SCORECARD_PARTNER_ID on erp_pur_supplier_scorecard (PARTNER_ID) ;
 CREATE TABLE erp_pur_supplier_price_list(
   ID BIGINT NOT NULL    COMMENT 'ID',
   SUPPLIER_ID BIGINT NOT NULL    COMMENT '供应商',
@@ -185,6 +191,10 @@ CREATE TABLE erp_pur_supplier_price_list(
   constraint PK_erp_pur_supplier_price_list primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_PUR_SUPPLIER_PRICE_LIST_SUPPLIER_ID on erp_pur_supplier_price_list (SUPPLIER_ID) ;
+create index IDX_PUR_SUPPLIER_PRICE_LIST_MATERIAL_ID on erp_pur_supplier_price_list (MATERIAL_ID) ;
+create index IDX_PUR_SUPPLIER_PRICE_LIST_UO_M_ID on erp_pur_supplier_price_list (UO_M_ID) ;
+create index IDX_PUR_SUPPLIER_PRICE_LIST_CURRENCY_ID on erp_pur_supplier_price_list (CURRENCY_ID) ;
 CREATE TABLE erp_pur_invoice(
   ID BIGINT NOT NULL    COMMENT 'ID',
   CODE VARCHAR(50) NOT NULL    COMMENT '单号',
@@ -219,6 +229,10 @@ CREATE TABLE erp_pur_invoice(
   constraint PK_erp_pur_invoice primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_PUR_INVOICE_ORG_DOC_STATUS on erp_pur_invoice (ORG_ID,DOC_STATUS) ;
+create index IDX_PUR_INVOICE_ORG_BUSINESS_DATE on erp_pur_invoice (ORG_ID,BUSINESS_DATE) ;
+create index IDX_PUR_INVOICE_SUPPLIER_ID on erp_pur_invoice (SUPPLIER_ID) ;
+create index IDX_PUR_INVOICE_CURRENCY_ID on erp_pur_invoice (CURRENCY_ID) ;
 CREATE TABLE erp_pur_payment(
   ID BIGINT NOT NULL    COMMENT 'ID',
   CODE VARCHAR(50) NOT NULL    COMMENT '单号',
@@ -253,6 +267,13 @@ CREATE TABLE erp_pur_payment(
   constraint PK_erp_pur_payment primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_PUR_PAYMENT_ORG_DOC_STATUS on erp_pur_payment (ORG_ID,DOC_STATUS) ;
+create index IDX_PUR_PAYMENT_ORG_BUSINESS_DATE on erp_pur_payment (ORG_ID,BUSINESS_DATE) ;
+create index IDX_PUR_PAYMENT_SUPPLIER_ID on erp_pur_payment (SUPPLIER_ID) ;
+create index IDX_PUR_PAYMENT_CURRENCY_ID on erp_pur_payment (CURRENCY_ID) ;
+create index IDX_PUR_PAYMENT_SETTLEMENT_METHOD_ID on erp_pur_payment (SETTLEMENT_METHOD_ID) ;
+create index IDX_PUR_PAYMENT_BANK_ACCOUNT_ID on erp_pur_payment (BANK_ACCOUNT_ID) ;
+create index IDX_PUR_PAYMENT_PARTNER_BANK_ACCOUNT_ID on erp_pur_payment (PARTNER_BANK_ACCOUNT_ID) ;
 CREATE TABLE erp_pur_requisition_line(
   ID BIGINT NOT NULL    COMMENT 'ID',
   REQUISITION_ID BIGINT NOT NULL    COMMENT '请购单ID',
@@ -273,6 +294,11 @@ CREATE TABLE erp_pur_requisition_line(
   constraint PK_erp_pur_requisition_line primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_PUR_REQUISITION_LINE_REQUISITION_ID on erp_pur_requisition_line (REQUISITION_ID) ;
+create index IDX_PUR_REQUISITION_LINE_MATERIAL_ID on erp_pur_requisition_line (MATERIAL_ID) ;
+create index IDX_PUR_REQUISITION_LINE_UO_M_ID on erp_pur_requisition_line (UO_M_ID) ;
+create index IDX_PUR_REQUISITION_LINE_SUGGESTED_SUPPLIER_ID on erp_pur_requisition_line (SUGGESTED_SUPPLIER_ID) ;
+create index IDX_PUR_REQUISITION_LINE_PROJECT_ID on erp_pur_requisition_line (PROJECT_ID) ;
 CREATE TABLE erp_pur_rfq(
   ID BIGINT NOT NULL    COMMENT 'ID',
   CODE VARCHAR(50) NOT NULL    COMMENT '单号',
@@ -294,6 +320,9 @@ CREATE TABLE erp_pur_rfq(
   constraint PK_erp_pur_rfq primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_PUR_RFQ_ORG_DOC_STATUS on erp_pur_rfq (ORG_ID,DOC_STATUS) ;
+create index IDX_PUR_RFQ_ORG_BUSINESS_DATE on erp_pur_rfq (ORG_ID,BUSINESS_DATE) ;
+create index IDX_PUR_RFQ_REQUISITION_ID on erp_pur_rfq (REQUISITION_ID) ;
 CREATE TABLE erp_pur_supplier_scorecard_criteria(
   ID BIGINT NOT NULL    COMMENT 'ID',
   SCORECARD_ID BIGINT NOT NULL    COMMENT '评分卡',
@@ -311,6 +340,7 @@ CREATE TABLE erp_pur_supplier_scorecard_criteria(
   constraint PK_erp_pur_supplier_scorecard_criteria primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_PUR_SUPPLIER_SCORECARD_CRITERIA_SCORECARD_ID on erp_pur_supplier_scorecard_criteria (SCORECARD_ID) ;
 CREATE TABLE erp_pur_payment_line(
   ID BIGINT NOT NULL    COMMENT 'ID',
   PAYMENT_ID BIGINT NOT NULL    COMMENT '付款单ID',
@@ -326,6 +356,8 @@ CREATE TABLE erp_pur_payment_line(
   constraint PK_erp_pur_payment_line primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_PUR_PAYMENT_LINE_PAYMENT_ID on erp_pur_payment_line (PAYMENT_ID) ;
+create index IDX_PUR_PAYMENT_LINE_INVOICE_ID on erp_pur_payment_line (INVOICE_ID) ;
 CREATE TABLE erp_pur_rfq_line(
   ID BIGINT NOT NULL    COMMENT 'ID',
   RFQ_ID BIGINT NOT NULL    COMMENT '询价单ID',
@@ -343,6 +375,9 @@ CREATE TABLE erp_pur_rfq_line(
   constraint PK_erp_pur_rfq_line primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_PUR_RFQ_LINE_RFQ_ID on erp_pur_rfq_line (RFQ_ID) ;
+create index IDX_PUR_RFQ_LINE_MATERIAL_ID on erp_pur_rfq_line (MATERIAL_ID) ;
+create index IDX_PUR_RFQ_LINE_UO_M_ID on erp_pur_rfq_line (UO_M_ID) ;
 CREATE TABLE erp_pur_quotation(
   ID BIGINT NOT NULL    COMMENT 'ID',
   CODE VARCHAR(50) NOT NULL    COMMENT '单号',
@@ -369,6 +404,11 @@ CREATE TABLE erp_pur_quotation(
   constraint PK_erp_pur_quotation primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_PUR_QUOTATION_ORG_DOC_STATUS on erp_pur_quotation (ORG_ID,DOC_STATUS) ;
+create index IDX_PUR_QUOTATION_ORG_BUSINESS_DATE on erp_pur_quotation (ORG_ID,BUSINESS_DATE) ;
+create index IDX_PUR_QUOTATION_RFQ_ID on erp_pur_quotation (RFQ_ID) ;
+create index IDX_PUR_QUOTATION_SUPPLIER_ID on erp_pur_quotation (SUPPLIER_ID) ;
+create index IDX_PUR_QUOTATION_CURRENCY_ID on erp_pur_quotation (CURRENCY_ID) ;
 CREATE TABLE erp_pur_supplier_scorecard_variable(
   ID BIGINT NOT NULL    COMMENT 'ID',
   CRITERIA_ID BIGINT NOT NULL    COMMENT '评分维度',
@@ -384,6 +424,7 @@ CREATE TABLE erp_pur_supplier_scorecard_variable(
   constraint PK_erp_pur_supplier_scorecard_variable primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_PUR_SUPPLIER_SCORECARD_VARIABLE_CRITERIA_ID on erp_pur_supplier_scorecard_variable (CRITERIA_ID) ;
 CREATE TABLE erp_pur_quotation_line(
   ID BIGINT NOT NULL    COMMENT 'ID',
   QUOTATION_ID BIGINT NOT NULL    COMMENT '报价单ID',
@@ -404,6 +445,9 @@ CREATE TABLE erp_pur_quotation_line(
   constraint PK_erp_pur_quotation_line primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_PUR_QUOTATION_LINE_QUOTATION_ID on erp_pur_quotation_line (QUOTATION_ID) ;
+create index IDX_PUR_QUOTATION_LINE_MATERIAL_ID on erp_pur_quotation_line (MATERIAL_ID) ;
+create index IDX_PUR_QUOTATION_LINE_UO_M_ID on erp_pur_quotation_line (UO_M_ID) ;
 CREATE TABLE erp_pur_order(
   ID BIGINT NOT NULL    COMMENT 'ID',
   CODE VARCHAR(50) NOT NULL    COMMENT '单号',
@@ -445,6 +489,14 @@ CREATE TABLE erp_pur_order(
   constraint PK_erp_pur_order primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_PUR_ORDER_ORG_DOC_STATUS on erp_pur_order (ORG_ID,DOC_STATUS) ;
+create index IDX_PUR_ORDER_ORG_BUSINESS_DATE on erp_pur_order (ORG_ID,BUSINESS_DATE) ;
+create index IDX_PUR_ORDER_REQUISITION_ID on erp_pur_order (REQUISITION_ID) ;
+create index IDX_PUR_ORDER_QUOTATION_ID on erp_pur_order (QUOTATION_ID) ;
+create index IDX_PUR_ORDER_SUPPLIER_ID on erp_pur_order (SUPPLIER_ID) ;
+create index IDX_PUR_ORDER_WAREHOUSE_ID on erp_pur_order (WAREHOUSE_ID) ;
+create index IDX_PUR_ORDER_CURRENCY_ID on erp_pur_order (CURRENCY_ID) ;
+create index IDX_PUR_ORDER_SETTLEMENT_METHOD_ID on erp_pur_order (SETTLEMENT_METHOD_ID) ;
 CREATE TABLE erp_pur_order_line(
   ID BIGINT NOT NULL    COMMENT 'ID',
   ORDER_ID BIGINT NOT NULL    COMMENT '订单ID',
@@ -474,6 +526,13 @@ CREATE TABLE erp_pur_order_line(
   constraint PK_erp_pur_order_line primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_PUR_ORDER_LINE_ORDER_ID on erp_pur_order_line (ORDER_ID) ;
+create index IDX_PUR_ORDER_LINE_MATERIAL_ID on erp_pur_order_line (MATERIAL_ID) ;
+create index IDX_PUR_ORDER_LINE_SKU_ID on erp_pur_order_line (SKU_ID) ;
+create index IDX_PUR_ORDER_LINE_UO_M_ID on erp_pur_order_line (UO_M_ID) ;
+create index IDX_PUR_ORDER_LINE_TAX_RATE_ID on erp_pur_order_line (TAX_RATE_ID) ;
+create index IDX_PUR_ORDER_LINE_WAREHOUSE_ID on erp_pur_order_line (WAREHOUSE_ID) ;
+create index IDX_PUR_ORDER_LINE_PROJECT_ID on erp_pur_order_line (PROJECT_ID) ;
 CREATE TABLE erp_pur_receive(
   ID BIGINT NOT NULL    COMMENT 'ID',
   CODE VARCHAR(50) NOT NULL    COMMENT '单号',
@@ -508,6 +567,12 @@ CREATE TABLE erp_pur_receive(
   constraint PK_erp_pur_receive primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_PUR_RECEIVE_ORG_DOC_STATUS on erp_pur_receive (ORG_ID,DOC_STATUS) ;
+create index IDX_PUR_RECEIVE_ORG_BUSINESS_DATE on erp_pur_receive (ORG_ID,BUSINESS_DATE) ;
+create index IDX_PUR_RECEIVE_ORDER_ID on erp_pur_receive (ORDER_ID) ;
+create index IDX_PUR_RECEIVE_SUPPLIER_ID on erp_pur_receive (SUPPLIER_ID) ;
+create index IDX_PUR_RECEIVE_WAREHOUSE_ID on erp_pur_receive (WAREHOUSE_ID) ;
+create index IDX_PUR_RECEIVE_CURRENCY_ID on erp_pur_receive (CURRENCY_ID) ;
 CREATE TABLE erp_pur_receive_line(
   ID BIGINT NOT NULL    COMMENT 'ID',
   RECEIVE_ID BIGINT NOT NULL    COMMENT '入库单ID',
@@ -534,6 +599,12 @@ CREATE TABLE erp_pur_receive_line(
   constraint PK_erp_pur_receive_line primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_PUR_RECEIVE_LINE_RECEIVE_ID on erp_pur_receive_line (RECEIVE_ID) ;
+create index IDX_PUR_RECEIVE_LINE_ORDER_LINE_ID on erp_pur_receive_line (ORDER_LINE_ID) ;
+create index IDX_PUR_RECEIVE_LINE_MATERIAL_ID on erp_pur_receive_line (MATERIAL_ID) ;
+create index IDX_PUR_RECEIVE_LINE_SKU_ID on erp_pur_receive_line (SKU_ID) ;
+create index IDX_PUR_RECEIVE_LINE_UO_M_ID on erp_pur_receive_line (UO_M_ID) ;
+create index IDX_PUR_RECEIVE_LINE_WAREHOUSE_ID on erp_pur_receive_line (WAREHOUSE_ID) ;
 CREATE TABLE erp_pur_return(
   ID BIGINT NOT NULL    COMMENT 'ID',
   CODE VARCHAR(50) NOT NULL    COMMENT '单号',
@@ -566,6 +637,12 @@ CREATE TABLE erp_pur_return(
   constraint PK_erp_pur_return primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_PUR_RETURN_ORG_DOC_STATUS on erp_pur_return (ORG_ID,DOC_STATUS) ;
+create index IDX_PUR_RETURN_ORG_BUSINESS_DATE on erp_pur_return (ORG_ID,BUSINESS_DATE) ;
+create index IDX_PUR_RETURN_RECEIVE_ID on erp_pur_return (RECEIVE_ID) ;
+create index IDX_PUR_RETURN_SUPPLIER_ID on erp_pur_return (SUPPLIER_ID) ;
+create index IDX_PUR_RETURN_WAREHOUSE_ID on erp_pur_return (WAREHOUSE_ID) ;
+create index IDX_PUR_RETURN_CURRENCY_ID on erp_pur_return (CURRENCY_ID) ;
 CREATE TABLE erp_pur_invoice_line(
   ID BIGINT NOT NULL    COMMENT 'ID',
   INVOICE_ID BIGINT NOT NULL    COMMENT '发票ID',
@@ -588,6 +665,10 @@ CREATE TABLE erp_pur_invoice_line(
   constraint PK_erp_pur_invoice_line primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_PUR_INVOICE_LINE_INVOICE_ID on erp_pur_invoice_line (INVOICE_ID) ;
+create index IDX_PUR_INVOICE_LINE_RECEIVE_LINE_ID on erp_pur_invoice_line (RECEIVE_LINE_ID) ;
+create index IDX_PUR_INVOICE_LINE_MATERIAL_ID on erp_pur_invoice_line (MATERIAL_ID) ;
+create index IDX_PUR_INVOICE_LINE_UO_M_ID on erp_pur_invoice_line (UO_M_ID) ;
 CREATE TABLE erp_pur_return_line(
   ID BIGINT NOT NULL    COMMENT 'ID',
   RETURN_ID BIGINT NOT NULL    COMMENT '退货单ID',
@@ -612,6 +693,11 @@ CREATE TABLE erp_pur_return_line(
   constraint PK_erp_pur_return_line primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_PUR_RETURN_LINE_RETURN_ID on erp_pur_return_line (RETURN_ID) ;
+create index IDX_PUR_RETURN_LINE_RECEIVE_LINE_ID on erp_pur_return_line (RECEIVE_LINE_ID) ;
+create index IDX_PUR_RETURN_LINE_MATERIAL_ID on erp_pur_return_line (MATERIAL_ID) ;
+create index IDX_PUR_RETURN_LINE_SKU_ID on erp_pur_return_line (SKU_ID) ;
+create index IDX_PUR_RETURN_LINE_UO_M_ID on erp_pur_return_line (UO_M_ID) ;
 
    ALTER TABLE erp_md_organization COMMENT '组织';
                 

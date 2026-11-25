@@ -132,6 +132,9 @@ CREATE TABLE erp_sal_price_list(
   constraint PK_erp_sal_price_list primary key (id)
 );
 
+create index IDX_SAL_PRICE_LIST_PARTNER_ID on erp_sal_price_list (partner_id) ;
+create index IDX_SAL_PRICE_LIST_CUSTOMER_GROUP on erp_sal_price_list (customer_group_code) ;
+create index IDX_SAL_PRICE_LIST_CURRENCY_ID on erp_sal_price_list (currency_id) ;
 CREATE TABLE erp_sal_quotation(
   id INT8 NOT NULL ,
   code VARCHAR(50) NOT NULL ,
@@ -160,6 +163,10 @@ CREATE TABLE erp_sal_quotation(
   constraint PK_erp_sal_quotation primary key (id)
 );
 
+create index IDX_SAL_QUOTATION_ORG_DOC_STATUS on erp_sal_quotation (org_id,doc_status) ;
+create index IDX_SAL_QUOTATION_ORG_BUSINESS_DATE on erp_sal_quotation (org_id,business_date) ;
+create index IDX_SAL_QUOTATION_CUSTOMER_ID on erp_sal_quotation (customer_id) ;
+create index IDX_SAL_QUOTATION_CURRENCY_ID on erp_sal_quotation (currency_id) ;
 CREATE TABLE erp_sal_contract(
   id INT8 NOT NULL ,
   code VARCHAR(50) NOT NULL ,
@@ -189,6 +196,10 @@ CREATE TABLE erp_sal_contract(
   constraint PK_erp_sal_contract primary key (id)
 );
 
+create index IDX_SAL_CONTRACT_ORG_DOC_STATUS on erp_sal_contract (org_id,doc_status) ;
+create index IDX_SAL_CONTRACT_ORG_BUSINESS_DATE on erp_sal_contract (org_id,business_date) ;
+create index IDX_SAL_CONTRACT_CUSTOMER_ID on erp_sal_contract (customer_id) ;
+create index IDX_SAL_CONTRACT_CURRENCY_ID on erp_sal_contract (currency_id) ;
 CREATE TABLE erp_sal_invoice(
   id INT8 NOT NULL ,
   code VARCHAR(50) NOT NULL ,
@@ -223,6 +234,10 @@ CREATE TABLE erp_sal_invoice(
   constraint PK_erp_sal_invoice primary key (id)
 );
 
+create index IDX_SAL_INVOICE_ORG_DOC_STATUS on erp_sal_invoice (org_id,doc_status) ;
+create index IDX_SAL_INVOICE_ORG_BUSINESS_DATE on erp_sal_invoice (org_id,business_date) ;
+create index IDX_SAL_INVOICE_CUSTOMER_ID on erp_sal_invoice (customer_id) ;
+create index IDX_SAL_INVOICE_CURRENCY_ID on erp_sal_invoice (currency_id) ;
 CREATE TABLE erp_sal_pricing_rule(
   id INT8 NOT NULL ,
   rule_name VARCHAR(200) NOT NULL ,
@@ -256,6 +271,9 @@ CREATE TABLE erp_sal_pricing_rule(
   constraint PK_erp_sal_pricing_rule primary key (id)
 );
 
+create index IDX_SAL_PRICING_RULE_RULE_TYPE on erp_sal_pricing_rule (rule_type) ;
+create index IDX_SAL_PRICING_RULE_MATERIAL_ID on erp_sal_pricing_rule (material_id) ;
+create index IDX_SAL_PRICING_RULE_CUSTOMER_GROUP on erp_sal_pricing_rule (customer_group_code) ;
 CREATE TABLE erp_sal_receipt(
   id INT8 NOT NULL ,
   code VARCHAR(50) NOT NULL ,
@@ -290,6 +308,13 @@ CREATE TABLE erp_sal_receipt(
   constraint PK_erp_sal_receipt primary key (id)
 );
 
+create index IDX_SAL_RECEIPT_ORG_DOC_STATUS on erp_sal_receipt (org_id,doc_status) ;
+create index IDX_SAL_RECEIPT_ORG_BUSINESS_DATE on erp_sal_receipt (org_id,business_date) ;
+create index IDX_SAL_RECEIPT_CUSTOMER_ID on erp_sal_receipt (customer_id) ;
+create index IDX_SAL_RECEIPT_CURRENCY_ID on erp_sal_receipt (currency_id) ;
+create index IDX_SAL_RECEIPT_SETTLEMENT_METHOD_ID on erp_sal_receipt (settlement_method_id) ;
+create index IDX_SAL_RECEIPT_BANK_ACCOUNT_ID on erp_sal_receipt (bank_account_id) ;
+create index IDX_SAL_RECEIPT_PARTNER_BANK_ACCOUNT_ID on erp_sal_receipt (partner_bank_account_id) ;
 CREATE TABLE erp_sal_price_list_line(
   id INT8 NOT NULL ,
   price_list_id INT8 NOT NULL ,
@@ -311,6 +336,9 @@ CREATE TABLE erp_sal_price_list_line(
   constraint PK_erp_sal_price_list_line primary key (id)
 );
 
+create index IDX_SAL_PRICE_LIST_LINE_PRICE_LIST_ID on erp_sal_price_list_line (price_list_id) ;
+create index IDX_SAL_PRICE_LIST_LINE_MATERIAL_ID on erp_sal_price_list_line (material_id) ;
+create index IDX_SAL_PRICE_LIST_LINE_SKU_ID on erp_sal_price_list_line (sku_id) ;
 CREATE TABLE erp_sal_quotation_line(
   id INT8 NOT NULL ,
   quotation_id INT8 NOT NULL ,
@@ -336,6 +364,9 @@ CREATE TABLE erp_sal_quotation_line(
   constraint PK_erp_sal_quotation_line primary key (id)
 );
 
+create index IDX_SAL_QUOTATION_LINE_QUOTATION_ID on erp_sal_quotation_line (quotation_id) ;
+create index IDX_SAL_QUOTATION_LINE_MATERIAL_ID on erp_sal_quotation_line (material_id) ;
+create index IDX_SAL_QUOTATION_LINE_UOM_ID on erp_sal_quotation_line (uom_id) ;
 CREATE TABLE erp_sal_order(
   id INT8 NOT NULL ,
   code VARCHAR(50) NOT NULL ,
@@ -376,6 +407,14 @@ CREATE TABLE erp_sal_order(
   constraint PK_erp_sal_order primary key (id)
 );
 
+create index IDX_SAL_ORDER_ORG_DOC_STATUS on erp_sal_order (org_id,doc_status) ;
+create index IDX_SAL_ORDER_ORG_BUSINESS_DATE on erp_sal_order (org_id,business_date) ;
+create index IDX_SAL_ORDER_QUOTATION_ID on erp_sal_order (quotation_id) ;
+create index IDX_SAL_ORDER_CONTRACT_ID on erp_sal_order (contract_id) ;
+create index IDX_SAL_ORDER_CUSTOMER_ID on erp_sal_order (customer_id) ;
+create index IDX_SAL_ORDER_WAREHOUSE_ID on erp_sal_order (warehouse_id) ;
+create index IDX_SAL_ORDER_CURRENCY_ID on erp_sal_order (currency_id) ;
+create index IDX_SAL_ORDER_SETTLEMENT_METHOD_ID on erp_sal_order (settlement_method_id) ;
 CREATE TABLE erp_sal_receipt_line(
   id INT8 NOT NULL ,
   receipt_id INT8 NOT NULL ,
@@ -391,6 +430,8 @@ CREATE TABLE erp_sal_receipt_line(
   constraint PK_erp_sal_receipt_line primary key (id)
 );
 
+create index IDX_SAL_RECEIPT_LINE_RECEIPT_ID on erp_sal_receipt_line (receipt_id) ;
+create index IDX_SAL_RECEIPT_LINE_INVOICE_ID on erp_sal_receipt_line (invoice_id) ;
 CREATE TABLE erp_sal_order_line(
   id INT8 NOT NULL ,
   order_id INT8 NOT NULL ,
@@ -423,6 +464,13 @@ CREATE TABLE erp_sal_order_line(
   constraint PK_erp_sal_order_line primary key (id)
 );
 
+create index IDX_SAL_ORDER_LINE_ORDER_ID on erp_sal_order_line (order_id) ;
+create index IDX_SAL_ORDER_LINE_MATERIAL_ID on erp_sal_order_line (material_id) ;
+create index IDX_SAL_ORDER_LINE_SKU_ID on erp_sal_order_line (sku_id) ;
+create index IDX_SAL_ORDER_LINE_UOM_ID on erp_sal_order_line (uom_id) ;
+create index IDX_SAL_ORDER_LINE_TAX_RATE_ID on erp_sal_order_line (tax_rate_id) ;
+create index IDX_SAL_ORDER_LINE_WAREHOUSE_ID on erp_sal_order_line (warehouse_id) ;
+create index IDX_SAL_ORDER_LINE_PROJECT_ID on erp_sal_order_line (project_id) ;
 CREATE TABLE erp_sal_delivery(
   id INT8 NOT NULL ,
   code VARCHAR(50) NOT NULL ,
@@ -456,6 +504,12 @@ CREATE TABLE erp_sal_delivery(
   constraint PK_erp_sal_delivery primary key (id)
 );
 
+create index IDX_SAL_DELIVERY_ORG_DOC_STATUS on erp_sal_delivery (org_id,doc_status) ;
+create index IDX_SAL_DELIVERY_ORG_BUSINESS_DATE on erp_sal_delivery (org_id,business_date) ;
+create index IDX_SAL_DELIVERY_ORDER_ID on erp_sal_delivery (order_id) ;
+create index IDX_SAL_DELIVERY_CUSTOMER_ID on erp_sal_delivery (customer_id) ;
+create index IDX_SAL_DELIVERY_WAREHOUSE_ID on erp_sal_delivery (warehouse_id) ;
+create index IDX_SAL_DELIVERY_CURRENCY_ID on erp_sal_delivery (currency_id) ;
 CREATE TABLE erp_sal_delivery_line(
   id INT8 NOT NULL ,
   delivery_id INT8 NOT NULL ,
@@ -481,6 +535,12 @@ CREATE TABLE erp_sal_delivery_line(
   constraint PK_erp_sal_delivery_line primary key (id)
 );
 
+create index IDX_SAL_DELIVERY_LINE_DELIVERY_ID on erp_sal_delivery_line (delivery_id) ;
+create index IDX_SAL_DELIVERY_LINE_ORDER_LINE_ID on erp_sal_delivery_line (order_line_id) ;
+create index IDX_SAL_DELIVERY_LINE_MATERIAL_ID on erp_sal_delivery_line (material_id) ;
+create index IDX_SAL_DELIVERY_LINE_SKU_ID on erp_sal_delivery_line (sku_id) ;
+create index IDX_SAL_DELIVERY_LINE_UOM_ID on erp_sal_delivery_line (uom_id) ;
+create index IDX_SAL_DELIVERY_LINE_WAREHOUSE_ID on erp_sal_delivery_line (warehouse_id) ;
 CREATE TABLE erp_sal_return(
   id INT8 NOT NULL ,
   code VARCHAR(50) NOT NULL ,
@@ -515,6 +575,12 @@ CREATE TABLE erp_sal_return(
   constraint PK_erp_sal_return primary key (id)
 );
 
+create index IDX_SAL_RETURN_ORG_DOC_STATUS on erp_sal_return (org_id,doc_status) ;
+create index IDX_SAL_RETURN_ORG_BUSINESS_DATE on erp_sal_return (org_id,business_date) ;
+create index IDX_SAL_RETURN_DELIVERY_ID on erp_sal_return (delivery_id) ;
+create index IDX_SAL_RETURN_CUSTOMER_ID on erp_sal_return (customer_id) ;
+create index IDX_SAL_RETURN_WAREHOUSE_ID on erp_sal_return (warehouse_id) ;
+create index IDX_SAL_RETURN_CURRENCY_ID on erp_sal_return (currency_id) ;
 CREATE TABLE erp_sal_invoice_line(
   id INT8 NOT NULL ,
   invoice_id INT8 NOT NULL ,
@@ -537,6 +603,10 @@ CREATE TABLE erp_sal_invoice_line(
   constraint PK_erp_sal_invoice_line primary key (id)
 );
 
+create index IDX_SAL_INVOICE_LINE_INVOICE_ID on erp_sal_invoice_line (invoice_id) ;
+create index IDX_SAL_INVOICE_LINE_DELIVERY_LINE_ID on erp_sal_invoice_line (delivery_line_id) ;
+create index IDX_SAL_INVOICE_LINE_MATERIAL_ID on erp_sal_invoice_line (material_id) ;
+create index IDX_SAL_INVOICE_LINE_UOM_ID on erp_sal_invoice_line (uom_id) ;
 CREATE TABLE erp_sal_return_line(
   id INT8 NOT NULL ,
   return_id INT8 NOT NULL ,
@@ -561,6 +631,11 @@ CREATE TABLE erp_sal_return_line(
   constraint PK_erp_sal_return_line primary key (id)
 );
 
+create index IDX_SAL_RETURN_LINE_RETURN_ID on erp_sal_return_line (return_id) ;
+create index IDX_SAL_RETURN_LINE_DELIVERY_LINE_ID on erp_sal_return_line (delivery_line_id) ;
+create index IDX_SAL_RETURN_LINE_MATERIAL_ID on erp_sal_return_line (material_id) ;
+create index IDX_SAL_RETURN_LINE_SKU_ID on erp_sal_return_line (sku_id) ;
+create index IDX_SAL_RETURN_LINE_UOM_ID on erp_sal_return_line (uom_id) ;
 
       COMMENT ON TABLE erp_md_partner IS '往来单位';
                 

@@ -26,6 +26,7 @@ CREATE TABLE erp_cs_team(
   constraint PK_erp_cs_team primary key (ID)
 );
 
+create index IDX_CS_TEAM_TEAM_LEADER_ID on erp_cs_team (TEAM_LEADER_ID) ;
 CREATE TABLE erp_cs_canned_category(
   ID NUMBER(20) NOT NULL ,
   CODE VARCHAR2(50) NOT NULL ,
@@ -43,6 +44,7 @@ CREATE TABLE erp_cs_canned_category(
   constraint PK_erp_cs_canned_category primary key (ID)
 );
 
+create index IDX_CS_CANNED_CATEGORY_PARENT_ID on erp_cs_canned_category (PARENT_ID) ;
 CREATE TABLE erp_cs_agent_rate(
   ID NUMBER(20) NOT NULL ,
   ORG_ID NUMBER(20)  ,
@@ -60,6 +62,7 @@ CREATE TABLE erp_cs_agent_rate(
   constraint PK_erp_cs_agent_rate primary key (ID)
 );
 
+create index IDX_CS_AGENT_RATE_AGENT_ID on erp_cs_agent_rate (AGENT_ID) ;
 CREATE TABLE erp_cs_contract(
   ID NUMBER(20) NOT NULL ,
   CODE VARCHAR2(50) NOT NULL ,
@@ -83,6 +86,10 @@ CREATE TABLE erp_cs_contract(
   constraint PK_erp_cs_contract primary key (ID)
 );
 
+create index IDX_CS_CONTRACT_ORG_STATUS on erp_cs_contract (ORG_ID,STATUS) ;
+create index IDX_CS_CONTRACT_PARTNER_ID on erp_cs_contract (PARTNER_ID) ;
+create index IDX_CS_CONTRACT_ATTACHMENT_FILE_ID on erp_cs_contract (ATTACHMENT_FILE_ID) ;
+create index IDX_CS_CONTRACT_ORG_BUSINESS_DATE on erp_cs_contract (ORG_ID,BUSINESS_DATE) ;
 CREATE TABLE erp_cs_catalog_category(
   ID NUMBER(20) NOT NULL ,
   CODE VARCHAR2(50) NOT NULL ,
@@ -101,6 +108,7 @@ CREATE TABLE erp_cs_catalog_category(
   constraint PK_erp_cs_catalog_category primary key (ID)
 );
 
+create index IDX_CS_CATALOG_CATEGORY_PARENT_ID on erp_cs_catalog_category (PARENT_ID) ;
 CREATE TABLE erp_cs_sla_policy(
   ID NUMBER(20) NOT NULL ,
   CODE VARCHAR2(50) NOT NULL ,
@@ -124,6 +132,9 @@ CREATE TABLE erp_cs_sla_policy(
   constraint PK_erp_cs_sla_policy primary key (ID)
 );
 
+create index IDX_CS_SLA_POLICY_TICKET_TYPE_ID on erp_cs_sla_policy (TICKET_TYPE_ID) ;
+create index IDX_CS_SLA_POLICY_TEAM_ID on erp_cs_sla_policy (TEAM_ID) ;
+create index IDX_CS_SLA_POLICY_ESCALATION_USER_ID on erp_cs_sla_policy (ESCALATION_USER_ID) ;
 CREATE TABLE erp_cs_knowledge_base(
   ID NUMBER(20) NOT NULL ,
   CODE VARCHAR2(50)  ,
@@ -141,6 +152,7 @@ CREATE TABLE erp_cs_knowledge_base(
   constraint PK_erp_cs_knowledge_base primary key (ID)
 );
 
+create index IDX_CS_KNOWLEDGE_BASE_CATEGORY_ID on erp_cs_knowledge_base (CATEGORY_ID) ;
 CREATE TABLE erp_cs_ticket_type(
   ID NUMBER(20) NOT NULL ,
   CODE VARCHAR2(50) NOT NULL ,
@@ -158,6 +170,7 @@ CREATE TABLE erp_cs_ticket_type(
   constraint PK_erp_cs_ticket_type primary key (ID)
 );
 
+create index IDX_CS_TICKET_TYPE_DEFAULT_SLA_POLICY_ID on erp_cs_ticket_type (DEFAULT_SLA_POLICY_ID) ;
 CREATE TABLE erp_cs_entitlement(
   ID NUMBER(20) NOT NULL ,
   CODE VARCHAR2(50) NOT NULL ,
@@ -183,6 +196,9 @@ CREATE TABLE erp_cs_entitlement(
   constraint PK_erp_cs_entitlement primary key (ID)
 );
 
+create index IDX_CS_ENTITLEMENT_PARTNER_ID on erp_cs_entitlement (PARTNER_ID) ;
+create index IDX_CS_ENTITLEMENT_CONTRACT_ID on erp_cs_entitlement (CONTRACT_ID) ;
+create index IDX_CS_ENTITLEMENT_SLA_POLICY_ID on erp_cs_entitlement (SLA_POLICY_ID) ;
 CREATE TABLE erp_cs_canned_response(
   ID NUMBER(20) NOT NULL ,
   CODE VARCHAR2(50) NOT NULL ,
@@ -205,6 +221,8 @@ CREATE TABLE erp_cs_canned_response(
   constraint PK_erp_cs_canned_response primary key (ID)
 );
 
+create index IDX_CS_CANNED_RESPONSE_CATEGORY_ID on erp_cs_canned_response (CATEGORY_ID) ;
+create index IDX_CS_CANNED_RESPONSE_MACRO_TICKET_TYPE_ID on erp_cs_canned_response (MACRO_TICKET_TYPE_ID) ;
 CREATE TABLE erp_cs_service_catalog_item(
   ID NUMBER(20) NOT NULL ,
   CODE VARCHAR2(50) NOT NULL ,
@@ -231,6 +249,11 @@ CREATE TABLE erp_cs_service_catalog_item(
   constraint PK_erp_cs_service_catalog_item primary key (ID)
 );
 
+create index IDX_CS_SERVICE_CATALOG_ITEM_CATEGORY_ID on erp_cs_service_catalog_item (CATEGORY_ID) ;
+create index IDX_CS_SERVICE_CATALOG_ITEM_PARENT_ID on erp_cs_service_catalog_item (PARENT_ID) ;
+create index IDX_CS_SERVICE_CATALOG_ITEM_TICKET_TYPE_ID on erp_cs_service_catalog_item (TICKET_TYPE_ID) ;
+create index IDX_CS_SERVICE_CATALOG_ITEM_SLA_POLICY_ID on erp_cs_service_catalog_item (SLA_POLICY_ID) ;
+create index IDX_CS_SERVICE_CATALOG_ITEM_FULFILLMENT_PROCESS_ID on erp_cs_service_catalog_item (FULFILLMENT_PROCESS_ID) ;
 CREATE TABLE erp_cs_ticket(
   ID NUMBER(20) NOT NULL ,
   CODE VARCHAR2(50) NOT NULL ,
@@ -270,6 +293,14 @@ CREATE TABLE erp_cs_ticket(
   constraint PK_erp_cs_ticket primary key (ID)
 );
 
+create index IDX_CS_TICKET_ORG_DOC_STATUS on erp_cs_ticket (ORG_ID,DOC_STATUS) ;
+create index IDX_CS_TICKET_CUSTOMER_ID on erp_cs_ticket (CUSTOMER_ID) ;
+create index IDX_CS_TICKET_CONTACT_ID on erp_cs_ticket (CONTACT_ID) ;
+create index IDX_CS_TICKET_TICKET_TYPE_ID on erp_cs_ticket (TICKET_TYPE_ID) ;
+create index IDX_CS_TICKET_ASSIGNED_TO_ID on erp_cs_ticket (ASSIGNED_TO_ID) ;
+create index IDX_CS_TICKET_SLA_POLICY_ID on erp_cs_ticket (SLA_POLICY_ID) ;
+create index IDX_CS_TICKET_CATALOG_ITEM_ID on erp_cs_ticket (CATALOG_ITEM_ID) ;
+create index IDX_CS_TICKET_ORG_BUSINESS_DATE on erp_cs_ticket (ORG_ID,BUSINESS_DATE) ;
 CREATE TABLE erp_cs_catalog_fulfillment(
   ID NUMBER(20) NOT NULL ,
   CODE VARCHAR2(50) NOT NULL ,
@@ -290,6 +321,7 @@ CREATE TABLE erp_cs_catalog_fulfillment(
   constraint PK_erp_cs_catalog_fulfillment primary key (ID)
 );
 
+create index IDX_CS_CATALOG_FULFILLMENT_CATALOG_ITEM_ID on erp_cs_catalog_fulfillment (CATALOG_ITEM_ID) ;
 CREATE TABLE erp_cs_ticket_action(
   ID NUMBER(20) NOT NULL ,
   TICKET_ID NUMBER(20) NOT NULL ,
@@ -307,6 +339,8 @@ CREATE TABLE erp_cs_ticket_action(
   constraint PK_erp_cs_ticket_action primary key (ID)
 );
 
+create index IDX_CS_TICKET_ACTION_TICKET_ID on erp_cs_ticket_action (TICKET_ID) ;
+create index IDX_CS_TICKET_ACTION_OPERATOR_ID on erp_cs_ticket_action (OPERATOR_ID) ;
 CREATE TABLE erp_cs_survey(
   ID NUMBER(20) NOT NULL ,
   ORG_ID NUMBER(20)  ,
@@ -330,6 +364,7 @@ CREATE TABLE erp_cs_survey(
   constraint PK_erp_cs_survey primary key (ID)
 );
 
+create index IDX_CS_SURVEY_TICKET_ID on erp_cs_survey (TICKET_ID) ;
 CREATE TABLE erp_cs_time_entry(
   ID NUMBER(20) NOT NULL ,
   ORG_ID NUMBER(20)  ,
@@ -357,6 +392,11 @@ CREATE TABLE erp_cs_time_entry(
   constraint PK_erp_cs_time_entry primary key (ID)
 );
 
+create index IDX_CS_TIME_ENTRY_TICKET_ID on erp_cs_time_entry (TICKET_ID) ;
+create index IDX_CS_TIME_ENTRY_AGENT_ID on erp_cs_time_entry (AGENT_ID) ;
+create index IDX_CS_TIME_ENTRY_APPROVED_BY_ID on erp_cs_time_entry (APPROVED_BY_ID) ;
+create index IDX_CS_TIME_ENTRY_PROJECT_ID on erp_cs_time_entry (PROJECT_ID) ;
+create index IDX_CS_TIME_ENTRY_TASK_ID on erp_cs_time_entry (TASK_ID) ;
 CREATE TABLE erp_cs_ticket_timer_session(
   ID NUMBER(20) NOT NULL ,
   ORG_ID NUMBER(20)  ,
@@ -378,6 +418,8 @@ CREATE TABLE erp_cs_ticket_timer_session(
   constraint PK_erp_cs_ticket_timer_session primary key (ID)
 );
 
+create index IDX_CS_TIMER_SESSION_TICKET_ID on erp_cs_ticket_timer_session (TICKET_ID) ;
+create index IDX_CS_TIMER_SESSION_AGENT_ID on erp_cs_ticket_timer_session (AGENT_ID) ;
 CREATE TABLE erp_cs_ticket_fulfillment_step(
   ID NUMBER(20) NOT NULL ,
   ORG_ID NUMBER(20)  ,
@@ -402,6 +444,9 @@ CREATE TABLE erp_cs_ticket_fulfillment_step(
   constraint PK_erp_cs_ticket_fulfillment_step primary key (ID)
 );
 
+create index IDX_CS_TICKET_FULFILLMENT_STEP_TICKET_ID on erp_cs_ticket_fulfillment_step (TICKET_ID) ;
+create index IDX_CS_TICKET_FULFILLMENT_STEP_FULFILLMENT_ID on erp_cs_ticket_fulfillment_step (FULFILLMENT_ID) ;
+create index IDX_CS_TICKET_FULFILLMENT_STEP_STATUS on erp_cs_ticket_fulfillment_step (STATUS) ;
 
       COMMENT ON TABLE erp_md_partner IS 'ErpMdPartner';
                 

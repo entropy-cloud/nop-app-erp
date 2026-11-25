@@ -1,6 +1,6 @@
 
 CREATE TABLE erp_md_partner(
-  ID BIGINT NULL    COMMENT 'null',
+  ID BIGINT NOT NULL    COMMENT 'null',
   CODE VARCHAR(50) NULL    COMMENT 'null',
   NAME VARCHAR(200) NULL    COMMENT 'null',
   PARTNER_TYPE INTEGER NULL    COMMENT 'null',
@@ -56,7 +56,7 @@ CREATE TABLE erp_crm_lost_reason(
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
 CREATE TABLE erp_md_organization(
-  ID BIGINT NULL    COMMENT 'null',
+  ID BIGINT NOT NULL    COMMENT 'null',
   CODE VARCHAR(50) NULL    COMMENT 'null',
   NAME VARCHAR(200) NULL    COMMENT 'null',
   ORG_TYPE INTEGER NULL    COMMENT 'null',
@@ -81,7 +81,7 @@ CREATE TABLE erp_crm_event_category(
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
 CREATE TABLE erp_md_partner_contact(
-  ID BIGINT NULL    COMMENT 'null',
+  ID BIGINT NOT NULL    COMMENT 'null',
   CONTACT_NAME VARCHAR(100) NULL    COMMENT 'null',
   PHONE VARCHAR(50) NULL    COMMENT 'null',
   EMAIL VARCHAR(200) NULL    COMMENT 'null',
@@ -106,14 +106,14 @@ CREATE TABLE erp_crm_quote_template(
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
 CREATE TABLE erp_md_currency(
-  ID BIGINT NULL    COMMENT 'null',
+  ID BIGINT NOT NULL    COMMENT 'null',
   CODE VARCHAR(50) NULL    COMMENT 'null',
   NAME VARCHAR(200) NULL    COMMENT 'null',
   constraint PK_erp_md_currency primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
 CREATE TABLE erp_md_material(
-  ID BIGINT NULL    COMMENT 'null',
+  ID BIGINT NOT NULL    COMMENT 'null',
   CODE VARCHAR(50) NULL    COMMENT 'null',
   NAME VARCHAR(200) NULL    COMMENT 'null',
   constraint PK_erp_md_material primary key (ID)
@@ -135,6 +135,7 @@ CREATE TABLE erp_crm_team(
   constraint PK_erp_crm_team primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_CRM_TEAM_TEAM_LEADER_ID on erp_crm_team (TEAM_LEADER_ID) ;
 CREATE TABLE erp_crm_campaign(
   ID BIGINT NOT NULL    COMMENT 'ID',
   CODE VARCHAR(50) NOT NULL    COMMENT '编码',
@@ -197,6 +198,7 @@ CREATE TABLE erp_crm_forecast_period(
   constraint PK_erp_crm_forecast_period primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_CRM_FORECAST_PERIOD_ORG_STATUS on erp_crm_forecast_period (ORG_ID,STATUS) ;
 CREATE TABLE erp_crm_territory(
   ID BIGINT NOT NULL    COMMENT 'ID',
   CODE VARCHAR(50) NOT NULL    COMMENT '编码',
@@ -221,6 +223,8 @@ CREATE TABLE erp_crm_territory(
   constraint PK_erp_crm_territory primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_CRM_TERRITORY_PARENT_ID on erp_crm_territory (PARENT_ID) ;
+create index IDX_CRM_TERRITORY_MANAGER_ID on erp_crm_territory (MANAGER_ID) ;
 CREATE TABLE erp_crm_product_configurator(
   ID BIGINT NOT NULL    COMMENT 'ID',
   CODE VARCHAR(50) NOT NULL    COMMENT '编码',
@@ -315,6 +319,9 @@ CREATE TABLE erp_crm_price_rule(
   constraint PK_erp_crm_price_rule primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_CRM_PRICE_RULE_PRODUCT_ID on erp_crm_price_rule (PRODUCT_ID) ;
+create index IDX_CRM_PRICE_RULE_CUSTOMER_ID on erp_crm_price_rule (CUSTOMER_ID) ;
+create index IDX_CRM_PRICE_RULE_CURRENCY_ID on erp_crm_price_rule (CURRENCY_ID) ;
 CREATE TABLE erp_crm_stage(
   ID BIGINT NOT NULL    COMMENT 'ID',
   CODE VARCHAR(50) NOT NULL    COMMENT '编码',
@@ -334,6 +341,7 @@ CREATE TABLE erp_crm_stage(
   constraint PK_erp_crm_stage primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_CRM_STAGE_TEAM_ID on erp_crm_stage (TEAM_ID) ;
 CREATE TABLE erp_crm_team_member(
   ID BIGINT NOT NULL    COMMENT 'ID',
   TEAM_ID BIGINT NOT NULL    COMMENT '销售团队',
@@ -348,6 +356,8 @@ CREATE TABLE erp_crm_team_member(
   constraint PK_erp_crm_team_member primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_CRM_TEAM_MEMBER_TEAM_ID on erp_crm_team_member (TEAM_ID) ;
+create index IDX_CRM_TEAM_MEMBER_USER_ID on erp_crm_team_member (USER_ID) ;
 CREATE TABLE erp_crm_lead_score_config_line(
   ID BIGINT NOT NULL    COMMENT 'ID',
   CONFIG_ID BIGINT NOT NULL    COMMENT '评分规则配置',
@@ -370,6 +380,7 @@ CREATE TABLE erp_crm_lead_score_config_line(
   constraint PK_erp_crm_lead_score_config_line primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_CRM_LEAD_SCORE_CONFIG_LINE_CONFIG_ID on erp_crm_lead_score_config_line (CONFIG_ID) ;
 CREATE TABLE erp_crm_forecast(
   ID BIGINT NOT NULL    COMMENT 'ID',
   ORG_ID BIGINT NULL    COMMENT '业务组织',
@@ -396,6 +407,11 @@ CREATE TABLE erp_crm_forecast(
   constraint PK_erp_crm_forecast primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_CRM_FORECAST_PERIOD_ID on erp_crm_forecast (PERIOD_ID) ;
+create index IDX_CRM_FORECAST_TERRITORY_ID on erp_crm_forecast (TERRITORY_ID) ;
+create index IDX_CRM_FORECAST_TEAM_ID on erp_crm_forecast (TEAM_ID) ;
+create index IDX_CRM_FORECAST_OWNER_ID on erp_crm_forecast (OWNER_ID) ;
+create index IDX_CRM_FORECAST_CURRENCY_ID on erp_crm_forecast (CURRENCY_ID) ;
 CREATE TABLE erp_crm_territory_assignment_rule(
   ID BIGINT NOT NULL    COMMENT 'ID',
   ORG_ID BIGINT NULL    COMMENT '业务组织',
@@ -418,6 +434,8 @@ CREATE TABLE erp_crm_territory_assignment_rule(
   constraint PK_erp_crm_territory_assignment_rule primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_CRM_TERRITORY_ASSIGNMENT_RULE_TERRITORY_ID on erp_crm_territory_assignment_rule (TERRITORY_ID) ;
+create index IDX_CRM_TERRITORY_ASSIGNMENT_RULE_GROUP_ID on erp_crm_territory_assignment_rule (GROUP_ID) ;
 CREATE TABLE erp_crm_quota(
   ID BIGINT NOT NULL    COMMENT 'ID',
   ORG_ID BIGINT NULL    COMMENT '业务组织',
@@ -440,6 +458,10 @@ CREATE TABLE erp_crm_quota(
   constraint PK_erp_crm_quota primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_CRM_QUOTA_TERRITORY_ID on erp_crm_quota (TERRITORY_ID) ;
+create index IDX_CRM_QUOTA_TEAM_ID on erp_crm_quota (TEAM_ID) ;
+create index IDX_CRM_QUOTA_OWNER_ID on erp_crm_quota (OWNER_ID) ;
+create index IDX_CRM_QUOTA_CURRENCY_ID on erp_crm_quota (CURRENCY_ID) ;
 CREATE TABLE erp_crm_lead_funnel(
   ID BIGINT NOT NULL    COMMENT 'ID',
   ORG_ID BIGINT NULL    COMMENT '业务组织',
@@ -470,6 +492,9 @@ CREATE TABLE erp_crm_lead_funnel(
   constraint PK_erp_crm_lead_funnel primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_CRM_LEAD_FUNNEL_TERRITORY_ID on erp_crm_lead_funnel (TERRITORY_ID) ;
+create index IDX_CRM_LEAD_FUNNEL_TEAM_ID on erp_crm_lead_funnel (TEAM_ID) ;
+create index IDX_CRM_LEAD_FUNNEL_SOURCE_ID on erp_crm_lead_funnel (SOURCE_ID) ;
 CREATE TABLE erp_crm_config_rule(
   ID BIGINT NOT NULL    COMMENT 'ID',
   CONFIGURATOR_ID BIGINT NOT NULL    COMMENT '所属配置器',
@@ -491,6 +516,7 @@ CREATE TABLE erp_crm_config_rule(
   constraint PK_erp_crm_config_rule primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_CRM_CONFIG_RULE_CONFIGURATOR_ID on erp_crm_config_rule (CONFIGURATOR_ID) ;
 CREATE TABLE erp_crm_bundle_pricing_line(
   ID BIGINT NOT NULL    COMMENT 'ID',
   BUNDLE_ID BIGINT NOT NULL    COMMENT '所属捆绑包',
@@ -509,6 +535,8 @@ CREATE TABLE erp_crm_bundle_pricing_line(
   constraint PK_erp_crm_bundle_pricing_line primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_CRM_BUNDLE_PRICING_LINE_BUNDLE_ID on erp_crm_bundle_pricing_line (BUNDLE_ID) ;
+create index IDX_CRM_BUNDLE_PRICING_LINE_PRODUCT_ID on erp_crm_bundle_pricing_line (PRODUCT_ID) ;
 CREATE TABLE erp_crm_sequence_step(
   ID BIGINT NOT NULL    COMMENT 'ID',
   SEQUENCE_ID BIGINT NOT NULL    COMMENT '所属序列',
@@ -531,6 +559,7 @@ CREATE TABLE erp_crm_sequence_step(
   constraint PK_erp_crm_sequence_step primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_CRM_SEQUENCE_STEP_SEQUENCE_ID on erp_crm_sequence_step (SEQUENCE_ID) ;
 CREATE TABLE erp_crm_sequence_assignment(
   ID BIGINT NOT NULL    COMMENT 'ID',
   ORG_ID BIGINT NULL    COMMENT '业务组织',
@@ -550,6 +579,7 @@ CREATE TABLE erp_crm_sequence_assignment(
   constraint PK_erp_crm_sequence_assignment primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_CRM_SEQUENCE_ASSIGNMENT_SEQUENCE_ID on erp_crm_sequence_assignment (SEQUENCE_ID) ;
 CREATE TABLE erp_crm_lead(
   ID BIGINT NOT NULL    COMMENT 'ID',
   CODE VARCHAR(50) NOT NULL    COMMENT '编码',
@@ -595,6 +625,16 @@ CREATE TABLE erp_crm_lead(
   constraint PK_erp_crm_lead primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_CRM_LEAD_ORG_DOC_STATUS on erp_crm_lead (ORG_ID,DOC_STATUS) ;
+create index IDX_CRM_LEAD_PARTNER_ID on erp_crm_lead (PARTNER_ID) ;
+create index IDX_CRM_LEAD_SOURCE_ID on erp_crm_lead (SOURCE_ID) ;
+create index IDX_CRM_LEAD_LEAD_STATUS_ID on erp_crm_lead (LEAD_STATUS_ID) ;
+create index IDX_CRM_LEAD_STAGE_ID on erp_crm_lead (STAGE_ID) ;
+create index IDX_CRM_LEAD_CAMPAIGN_ID on erp_crm_lead (CAMPAIGN_ID) ;
+create index IDX_CRM_LEAD_OWNER_ID on erp_crm_lead (OWNER_ID) ;
+create index IDX_CRM_LEAD_TEAM_ID on erp_crm_lead (TEAM_ID) ;
+create index IDX_CRM_LEAD_TERRITORY_ID on erp_crm_lead (TERRITORY_ID) ;
+create index IDX_CRM_LEAD_LOST_REASON_ID on erp_crm_lead (LOST_REASON_ID) ;
 CREATE TABLE erp_crm_forecast_accuracy(
   ID BIGINT NOT NULL    COMMENT 'ID',
   FORECAST_ID BIGINT NULL    COMMENT '预测数据',
@@ -620,6 +660,11 @@ CREATE TABLE erp_crm_forecast_accuracy(
   constraint PK_erp_crm_forecast_accuracy primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_CRM_FORECAST_ACCURACY_FORECAST_ID on erp_crm_forecast_accuracy (FORECAST_ID) ;
+create index IDX_CRM_FORECAST_ACCURACY_PERIOD_ID on erp_crm_forecast_accuracy (PERIOD_ID) ;
+create index IDX_CRM_FORECAST_ACCURACY_OWNER_ID on erp_crm_forecast_accuracy (OWNER_ID) ;
+create index IDX_CRM_FORECAST_ACCURACY_TEAM_ID on erp_crm_forecast_accuracy (TEAM_ID) ;
+create index IDX_CRM_FORECAST_ACCURACY_TERRITORY_ID on erp_crm_forecast_accuracy (TERRITORY_ID) ;
 CREATE TABLE erp_crm_funnel_stage_metrics(
   ID BIGINT NOT NULL    COMMENT 'ID',
   FUNNEL_ID BIGINT NOT NULL    COMMENT '所属漏斗',
@@ -646,6 +691,8 @@ CREATE TABLE erp_crm_funnel_stage_metrics(
   constraint PK_erp_crm_funnel_stage_metrics primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_CRM_FUNNEL_STAGE_METRICS_FUNNEL_ID on erp_crm_funnel_stage_metrics (FUNNEL_ID) ;
+create index IDX_CRM_FUNNEL_STAGE_METRICS_STAGE_ID on erp_crm_funnel_stage_metrics (STAGE_ID) ;
 CREATE TABLE erp_crm_event(
   ID BIGINT NOT NULL    COMMENT 'ID',
   CODE VARCHAR(50) NOT NULL    COMMENT '编码',
@@ -678,6 +725,13 @@ CREATE TABLE erp_crm_event(
   constraint PK_erp_crm_event primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_CRM_EVENT_ORG_STATUS on erp_crm_event (ORG_ID,STATUS) ;
+create index IDX_CRM_EVENT_EVENT_CATEGORY_ID on erp_crm_event (EVENT_CATEGORY_ID) ;
+create index IDX_CRM_EVENT_RELATED_LEAD_ID on erp_crm_event (RELATED_LEAD_ID) ;
+create index IDX_CRM_EVENT_PARTNER_ID on erp_crm_event (PARTNER_ID) ;
+create index IDX_CRM_EVENT_CONTACT_ID on erp_crm_event (CONTACT_ID) ;
+create index IDX_CRM_EVENT_OWNER_ID on erp_crm_event (OWNER_ID) ;
+create index IDX_CRM_EVENT_PARENT_EVENT_ID on erp_crm_event (PARENT_EVENT_ID) ;
 CREATE TABLE erp_crm_activity(
   ID BIGINT NOT NULL    COMMENT 'ID',
   LEAD_ID BIGINT NOT NULL    COMMENT '关联线索/商机',
@@ -696,6 +750,8 @@ CREATE TABLE erp_crm_activity(
   constraint PK_erp_crm_activity primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_CRM_ACTIVITY_LEAD_ID on erp_crm_activity (LEAD_ID) ;
+create index IDX_CRM_ACTIVITY_OWNER_ID on erp_crm_activity (OWNER_ID) ;
 CREATE TABLE erp_crm_lead_conv_log(
   ID BIGINT NOT NULL    COMMENT 'ID',
   LEAD_ID BIGINT NOT NULL    COMMENT '线索/商机',
@@ -714,6 +770,9 @@ CREATE TABLE erp_crm_lead_conv_log(
   constraint PK_erp_crm_lead_conv_log primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_CRM_LEAD_CONV_LOG_LEAD_ID on erp_crm_lead_conv_log (LEAD_ID) ;
+create index IDX_CRM_LEAD_CONV_LOG_FROM_STAGE_ID on erp_crm_lead_conv_log (FROM_STAGE_ID) ;
+create index IDX_CRM_LEAD_CONV_LOG_TO_STAGE_ID on erp_crm_lead_conv_log (TO_STAGE_ID) ;
 CREATE TABLE erp_crm_lead_score(
   ID BIGINT NOT NULL    COMMENT 'ID',
   LEAD_ID BIGINT NOT NULL    COMMENT '线索/商机',
@@ -735,6 +794,8 @@ CREATE TABLE erp_crm_lead_score(
   constraint PK_erp_crm_lead_score primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_CRM_LEAD_SCORE_LEAD_ID on erp_crm_lead_score (LEAD_ID) ;
+create index IDX_CRM_LEAD_SCORE_CONFIG_ID on erp_crm_lead_score (CONFIG_ID) ;
 CREATE TABLE erp_crm_forecast_line(
   ID BIGINT NOT NULL    COMMENT 'ID',
   FORECAST_ID BIGINT NOT NULL    COMMENT '预测数据',
@@ -755,6 +816,8 @@ CREATE TABLE erp_crm_forecast_line(
   constraint PK_erp_crm_forecast_line primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_CRM_FORECAST_LINE_FORECAST_ID on erp_crm_forecast_line (FORECAST_ID) ;
+create index IDX_CRM_FORECAST_LINE_LEAD_ID on erp_crm_forecast_line (LEAD_ID) ;
 CREATE TABLE erp_crm_lead_seq_progress(
   ID BIGINT NOT NULL    COMMENT 'ID',
   LEAD_ID BIGINT NOT NULL    COMMENT '线索/商机',
@@ -774,6 +837,9 @@ CREATE TABLE erp_crm_lead_seq_progress(
   constraint PK_erp_crm_lead_seq_progress primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_CRM_LEAD_SEQ_PROGRESS_ORG_STATUS on erp_crm_lead_seq_progress (ORG_ID,STATUS) ;
+create index IDX_CRM_LEAD_SEQ_PROGRESS_LEAD_ID on erp_crm_lead_seq_progress (LEAD_ID) ;
+create index IDX_CRM_LEAD_SEQ_PROGRESS_SEQUENCE_ID on erp_crm_lead_seq_progress (SEQUENCE_ID) ;
 CREATE TABLE erp_crm_lead_score_line(
   ID BIGINT NOT NULL    COMMENT 'ID',
   SCORE_ID BIGINT NOT NULL    COMMENT '评分记录',
@@ -795,6 +861,8 @@ CREATE TABLE erp_crm_lead_score_line(
   constraint PK_erp_crm_lead_score_line primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_CRM_LEAD_SCORE_LINE_SCORE_ID on erp_crm_lead_score_line (SCORE_ID) ;
+create index IDX_CRM_LEAD_SCORE_LINE_CONFIG_LINE_ID on erp_crm_lead_score_line (CONFIG_LINE_ID) ;
 
    ALTER TABLE erp_md_partner COMMENT '往来单位';
                 

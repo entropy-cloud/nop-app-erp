@@ -145,6 +145,7 @@ CREATE TABLE erp_mfg_bom(
   constraint PK_erp_mfg_bom primary key (id)
 );
 
+create index IDX_MFG_BOM_PRODUCT_ID on erp_mfg_bom (product_id) ;
 CREATE TABLE erp_mfg_routing_operation(
   id INT8 NOT NULL ,
   routing_id INT8 NOT NULL ,
@@ -166,6 +167,8 @@ CREATE TABLE erp_mfg_routing_operation(
   constraint PK_erp_mfg_routing_operation primary key (id)
 );
 
+create index IDX_MFG_ROUTING_OPERATION_ROUTING_ID on erp_mfg_routing_operation (routing_id) ;
+create index IDX_MFG_ROUTING_OPERATION_WORKCENTER_ID on erp_mfg_routing_operation (workcenter_id) ;
 CREATE TABLE erp_mfg_workcenter_calendar(
   id INT8 NOT NULL ,
   workcenter_id INT8 NOT NULL ,
@@ -188,6 +191,7 @@ CREATE TABLE erp_mfg_workcenter_calendar(
   constraint PK_erp_mfg_workcenter_calendar primary key (id)
 );
 
+create index IDX_MFG_WORKCENTER_CALENDAR_WORKCENTER_ID on erp_mfg_workcenter_calendar (workcenter_id) ;
 CREATE TABLE erp_mfg_workcenter_capacity(
   id INT8 NOT NULL ,
   workcenter_id INT8 NOT NULL ,
@@ -208,6 +212,8 @@ CREATE TABLE erp_mfg_workcenter_capacity(
   constraint PK_erp_mfg_workcenter_capacity primary key (id)
 );
 
+create index IDX_MFG_WORKCENTER_CAPACITY_WORKCENTER_ID on erp_mfg_workcenter_capacity (workcenter_id) ;
+create index IDX_MFG_WORKCENTER_CAPACITY_MATERIAL_ID on erp_mfg_workcenter_capacity (material_id) ;
 CREATE TABLE erp_mfg_mrp_plan(
   id INT8 NOT NULL ,
   code VARCHAR(50) NOT NULL ,
@@ -225,6 +231,8 @@ CREATE TABLE erp_mfg_mrp_plan(
   constraint PK_erp_mfg_mrp_plan primary key (id)
 );
 
+create index IDX_MFG_MRP_PLAN_ORG_STATUS on erp_mfg_mrp_plan (org_id,status) ;
+create index IDX_MFG_MRP_PLAN_ORG_BUSINESS_DATE on erp_mfg_mrp_plan (org_id,business_date) ;
 CREATE TABLE erp_mfg_forecast(
   id INT8 NOT NULL ,
   code VARCHAR(50) NOT NULL ,
@@ -243,6 +251,7 @@ CREATE TABLE erp_mfg_forecast(
   constraint PK_erp_mfg_forecast primary key (id)
 );
 
+create index IDX_MFG_FORECAST_ORG_STATUS on erp_mfg_forecast (org_id,status) ;
 CREATE TABLE erp_mfg_cost_rollup(
   id INT8 NOT NULL ,
   code VARCHAR(50) NOT NULL ,
@@ -260,6 +269,8 @@ CREATE TABLE erp_mfg_cost_rollup(
   constraint PK_erp_mfg_cost_rollup primary key (id)
 );
 
+create index IDX_MFG_COST_ROLLUP_ORG_STATUS on erp_mfg_cost_rollup (org_id,status) ;
+create index IDX_MFG_COST_ROLLUP_ORG_BUSINESS_DATE on erp_mfg_cost_rollup (org_id,business_date) ;
 CREATE TABLE erp_mfg_bom_byproduct(
   id INT8 NOT NULL ,
   bom_id INT8 NOT NULL ,
@@ -281,6 +292,10 @@ CREATE TABLE erp_mfg_bom_byproduct(
   constraint PK_erp_mfg_bom_byproduct primary key (id)
 );
 
+create index IDX_MFG_BOM_BYPRODUCT_BOM_ID on erp_mfg_bom_byproduct (bom_id) ;
+create index IDX_MFG_BOM_BYPRODUCT_MATERIAL_ID on erp_mfg_bom_byproduct (material_id) ;
+create index IDX_MFG_BOM_BYPRODUCT_SKU_ID on erp_mfg_bom_byproduct (sku_id) ;
+create index IDX_MFG_BOM_BYPRODUCT_UO_M_ID on erp_mfg_bom_byproduct (uo_m_id) ;
 CREATE TABLE erp_mfg_production_version(
   id INT8 NOT NULL ,
   code VARCHAR(50) NOT NULL ,
@@ -303,6 +318,9 @@ CREATE TABLE erp_mfg_production_version(
   constraint PK_erp_mfg_production_version primary key (id)
 );
 
+create index IDX_MFG_PRODUCTION_VERSION_PRODUCT_ID on erp_mfg_production_version (product_id) ;
+create index IDX_MFG_PRODUCTION_VERSION_BOM_ID on erp_mfg_production_version (bom_id) ;
+create index IDX_MFG_PRODUCTION_VERSION_ROUTING_ID on erp_mfg_production_version (routing_id) ;
 CREATE TABLE erp_mfg_bom_operation(
   id INT8 NOT NULL ,
   bom_id INT8 NOT NULL ,
@@ -322,6 +340,9 @@ CREATE TABLE erp_mfg_bom_operation(
   constraint PK_erp_mfg_bom_operation primary key (id)
 );
 
+create index IDX_MFG_BOM_OPERATION_BOM_ID on erp_mfg_bom_operation (bom_id) ;
+create index IDX_MFG_BOM_OPERATION_OPERATION_ID on erp_mfg_bom_operation (operation_id) ;
+create index IDX_MFG_BOM_OPERATION_WORKCENTER_ID on erp_mfg_bom_operation (workcenter_id) ;
 CREATE TABLE erp_mfg_mrp_plan_line(
   id INT8 NOT NULL ,
   mrp_plan_id INT8 NOT NULL ,
@@ -347,6 +368,10 @@ CREATE TABLE erp_mfg_mrp_plan_line(
   constraint PK_erp_mfg_mrp_plan_line primary key (id)
 );
 
+create index IDX_MFG_MRP_PLAN_LINE_MRP_PLAN_ID on erp_mfg_mrp_plan_line (mrp_plan_id) ;
+create index IDX_MFG_MRP_PLAN_LINE_MATERIAL_ID on erp_mfg_mrp_plan_line (material_id) ;
+create index IDX_MFG_MRP_PLAN_LINE_UO_M_ID on erp_mfg_mrp_plan_line (uo_m_id) ;
+create index IDX_MFG_MRP_PLAN_LINE_PARENT_LINE_ID on erp_mfg_mrp_plan_line (parent_line_id) ;
 CREATE TABLE erp_mfg_mrp_demand(
   id INT8 NOT NULL ,
   mrp_plan_id INT8 NOT NULL ,
@@ -367,6 +392,9 @@ CREATE TABLE erp_mfg_mrp_demand(
   constraint PK_erp_mfg_mrp_demand primary key (id)
 );
 
+create index IDX_MFG_MRP_DEMAND_MRP_PLAN_ID on erp_mfg_mrp_demand (mrp_plan_id) ;
+create index IDX_MFG_MRP_DEMAND_MATERIAL_ID on erp_mfg_mrp_demand (material_id) ;
+create index IDX_MFG_MRP_DEMAND_UO_M_ID on erp_mfg_mrp_demand (uo_m_id) ;
 CREATE TABLE erp_mfg_mrp_scenario(
   id INT8 NOT NULL ,
   code VARCHAR(50) NOT NULL ,
@@ -383,6 +411,8 @@ CREATE TABLE erp_mfg_mrp_scenario(
   constraint PK_erp_mfg_mrp_scenario primary key (id)
 );
 
+create index IDX_MFG_MRP_SCENARIO_ORG_STATUS on erp_mfg_mrp_scenario (org_id,status) ;
+create index IDX_MFG_MRP_SCENARIO_BASE_MRP_PLAN_ID on erp_mfg_mrp_scenario (base_mrp_plan_id) ;
 CREATE TABLE erp_mfg_forecast_line(
   id INT8 NOT NULL ,
   forecast_id INT8 NOT NULL ,
@@ -404,6 +434,10 @@ CREATE TABLE erp_mfg_forecast_line(
   constraint PK_erp_mfg_forecast_line primary key (id)
 );
 
+create index IDX_MFG_FORECAST_LINE_FORECAST_ID on erp_mfg_forecast_line (forecast_id) ;
+create index IDX_MFG_FORECAST_LINE_MATERIAL_ID on erp_mfg_forecast_line (material_id) ;
+create index IDX_MFG_FORECAST_LINE_WAREHOUSE_ID on erp_mfg_forecast_line (warehouse_id) ;
+create index IDX_MFG_FORECAST_LINE_UO_M_ID on erp_mfg_forecast_line (uo_m_id) ;
 CREATE TABLE erp_mfg_cost_rollup_line(
   id INT8 NOT NULL ,
   cost_rollup_id INT8 NOT NULL ,
@@ -426,6 +460,10 @@ CREATE TABLE erp_mfg_cost_rollup_line(
   constraint PK_erp_mfg_cost_rollup_line primary key (id)
 );
 
+create index IDX_MFG_COST_ROLLUP_LINE_COST_ROLLUP_ID on erp_mfg_cost_rollup_line (cost_rollup_id) ;
+create index IDX_MFG_COST_ROLLUP_LINE_MATERIAL_ID on erp_mfg_cost_rollup_line (material_id) ;
+create index IDX_MFG_COST_ROLLUP_LINE_UO_M_ID on erp_mfg_cost_rollup_line (uo_m_id) ;
+create index IDX_MFG_COST_ROLLUP_LINE_CURRENCY_ID on erp_mfg_cost_rollup_line (currency_id) ;
 CREATE TABLE erp_mfg_work_order(
   id INT8 NOT NULL ,
   code VARCHAR(50) NOT NULL ,
@@ -477,6 +515,15 @@ CREATE TABLE erp_mfg_work_order(
   constraint PK_erp_mfg_work_order primary key (id)
 );
 
+create index IDX_MFG_WORK_ORDER_ORG_DOC_STATUS on erp_mfg_work_order (org_id,doc_status) ;
+create index IDX_MFG_WORK_ORDER_ORG_BUSINESS_DATE on erp_mfg_work_order (org_id,business_date) ;
+create index IDX_MFG_WORK_ORDER_BOM_ID on erp_mfg_work_order (bom_id) ;
+create index IDX_MFG_WORK_ORDER_ROUTING_ID on erp_mfg_work_order (routing_id) ;
+create index IDX_MFG_WORK_ORDER_PRODUCTION_VERSION_ID on erp_mfg_work_order (production_version_id) ;
+create index IDX_MFG_WORK_ORDER_SOURCE_MRP_PLAN_ID on erp_mfg_work_order (source_mrp_plan_id) ;
+create index IDX_MFG_WORK_ORDER_PRODUCT_ID on erp_mfg_work_order (product_id) ;
+create index IDX_MFG_WORK_ORDER_CURRENCY_ID on erp_mfg_work_order (currency_id) ;
+create index IDX_MFG_WORK_ORDER_SOURCE_SCHEDULE_ID on erp_mfg_work_order (source_schedule_id) ;
 CREATE TABLE erp_mfg_bom_line(
   id INT8 NOT NULL ,
   bom_id INT8 NOT NULL ,
@@ -499,6 +546,13 @@ CREATE TABLE erp_mfg_bom_line(
   constraint PK_erp_mfg_bom_line primary key (id)
 );
 
+create index IDX_MFG_BOM_LINE_BOM_ID on erp_mfg_bom_line (bom_id) ;
+create index IDX_MFG_BOM_LINE_MATERIAL_ID on erp_mfg_bom_line (material_id) ;
+create index IDX_MFG_BOM_LINE_SKU_ID on erp_mfg_bom_line (sku_id) ;
+create index IDX_MFG_BOM_LINE_UO_M_ID on erp_mfg_bom_line (uo_m_id) ;
+create index IDX_MFG_BOM_LINE_OPERATION_ID on erp_mfg_bom_line (operation_id) ;
+create index IDX_MFG_BOM_LINE_WAREHOUSE_ID on erp_mfg_bom_line (warehouse_id) ;
+create index IDX_MFG_BOM_LINE_ALTERNATIVE_MATERIAL_ID on erp_mfg_bom_line (alternative_material_id) ;
 CREATE TABLE erp_mfg_mrp_scenario_version(
   id INT8 NOT NULL ,
   scenario_id INT8 NOT NULL ,
@@ -516,6 +570,8 @@ CREATE TABLE erp_mfg_mrp_scenario_version(
   constraint PK_erp_mfg_mrp_scenario_version primary key (id)
 );
 
+create index IDX_MFG_MRP_SCENARIO_VERSION_SCENARIO_ID on erp_mfg_mrp_scenario_version (scenario_id) ;
+create index IDX_MFG_MRP_SCENARIO_VERSION_STATUS on erp_mfg_mrp_scenario_version (status) ;
 CREATE TABLE erp_mfg_mrp_scenario_param(
   id INT8 NOT NULL ,
   scenario_id INT8 NOT NULL ,
@@ -531,6 +587,9 @@ CREATE TABLE erp_mfg_mrp_scenario_param(
   constraint PK_erp_mfg_mrp_scenario_param primary key (id)
 );
 
+create index IDX_MFG_MRP_SCENARIO_PARAM_SCENARIO_ID on erp_mfg_mrp_scenario_param (scenario_id) ;
+create index IDX_MFG_MRP_SCENARIO_PARAM_MATERIAL_ID on erp_mfg_mrp_scenario_param (material_id) ;
+create index IDX_MFG_MRP_SCENARIO_PARAM_PARAM_TYPE on erp_mfg_mrp_scenario_param (param_type) ;
 CREATE TABLE erp_mfg_crp_load(
   id INT8 NOT NULL ,
   workcenter_id INT8 NOT NULL ,
@@ -549,6 +608,8 @@ CREATE TABLE erp_mfg_crp_load(
   constraint PK_erp_mfg_crp_load primary key (id)
 );
 
+create index IDX_MFG_CRP_LOAD_WORKCENTER_ID on erp_mfg_crp_load (workcenter_id) ;
+create index IDX_MFG_CRP_LOAD_WORK_ORDER_ID on erp_mfg_crp_load (work_order_id) ;
 CREATE TABLE erp_mfg_work_order_line(
   id INT8 NOT NULL ,
   work_order_id INT8 NOT NULL ,
@@ -572,6 +633,12 @@ CREATE TABLE erp_mfg_work_order_line(
   constraint PK_erp_mfg_work_order_line primary key (id)
 );
 
+create index IDX_MFG_WORK_ORDER_LINE_WORK_ORDER_ID on erp_mfg_work_order_line (work_order_id) ;
+create index IDX_MFG_WORK_ORDER_LINE_MATERIAL_ID on erp_mfg_work_order_line (material_id) ;
+create index IDX_MFG_WORK_ORDER_LINE_SKU_ID on erp_mfg_work_order_line (sku_id) ;
+create index IDX_MFG_WORK_ORDER_LINE_UO_M_ID on erp_mfg_work_order_line (uo_m_id) ;
+create index IDX_MFG_WORK_ORDER_LINE_SOURCE_WAREHOUSE_ID on erp_mfg_work_order_line (source_warehouse_id) ;
+create index IDX_MFG_WORK_ORDER_LINE_DEST_WAREHOUSE_ID on erp_mfg_work_order_line (dest_warehouse_id) ;
 CREATE TABLE erp_mfg_work_order_bom_snapshot(
   id INT8 NOT NULL ,
   work_order_id INT8  ,
@@ -588,6 +655,9 @@ CREATE TABLE erp_mfg_work_order_bom_snapshot(
   constraint PK_erp_mfg_work_order_bom_snapshot primary key (id)
 );
 
+create index IDX_MFG_WO_BOM_SNAPSHOT_WORK_ORDER_ID on erp_mfg_work_order_bom_snapshot (work_order_id) ;
+create index IDX_MFG_WO_BOM_SNAPSHOT_BOM_ID on erp_mfg_work_order_bom_snapshot (bom_id) ;
+create index IDX_MFG_WO_BOM_SNAPSHOT_PRODUCT_ID on erp_mfg_work_order_bom_snapshot (product_id) ;
 CREATE TABLE erp_mfg_subcontract_order(
   id INT8 NOT NULL ,
   code VARCHAR(50) NOT NULL ,
@@ -624,6 +694,15 @@ CREATE TABLE erp_mfg_subcontract_order(
   constraint PK_erp_mfg_subcontract_order primary key (id)
 );
 
+create index IDX_MFG_SUBCONTRACT_ORDER_ORG_DOC_STATUS on erp_mfg_subcontract_order (org_id,doc_status) ;
+create index IDX_MFG_SUBCONTRACT_ORDER_ORG_BUSINESS_DATE on erp_mfg_subcontract_order (org_id,business_date) ;
+create index IDX_MFG_SUBCONTRACT_ORDER_WORK_ORDER_ID on erp_mfg_subcontract_order (work_order_id) ;
+create index IDX_MFG_SUBCONTRACT_ORDER_SUPPLIER_ID on erp_mfg_subcontract_order (supplier_id) ;
+create index IDX_MFG_SUBCONTRACT_ORDER_WORKCENTER_ID on erp_mfg_subcontract_order (workcenter_id) ;
+create index IDX_MFG_SUBCONTRACT_ORDER_ROUTING_ID on erp_mfg_subcontract_order (routing_id) ;
+create index IDX_MFG_SUBCONTRACT_ORDER_PRODUCTION_VERSION_ID on erp_mfg_subcontract_order (production_version_id) ;
+create index IDX_MFG_SUBCONTRACT_ORDER_PRODUCT_ID on erp_mfg_subcontract_order (product_id) ;
+create index IDX_MFG_SUBCONTRACT_ORDER_CURRENCY_ID on erp_mfg_subcontract_order (currency_id) ;
 CREATE TABLE erp_mfg_job_card(
   id INT8 NOT NULL ,
   work_order_id INT8 NOT NULL ,
@@ -648,6 +727,11 @@ CREATE TABLE erp_mfg_job_card(
   constraint PK_erp_mfg_job_card primary key (id)
 );
 
+create index IDX_MFG_JOB_CARD_STATUS on erp_mfg_job_card (status) ;
+create index IDX_MFG_JOB_CARD_WORK_ORDER_ID on erp_mfg_job_card (work_order_id) ;
+create index IDX_MFG_JOB_CARD_OPERATION_ID on erp_mfg_job_card (operation_id) ;
+create index IDX_MFG_JOB_CARD_WORKCENTER_ID on erp_mfg_job_card (workcenter_id) ;
+create index IDX_MFG_JOB_CARD_SOURCE_SCHEDULE_ID on erp_mfg_job_card (source_schedule_id) ;
 CREATE TABLE erp_mfg_cost_variance(
   id INT8 NOT NULL ,
   work_order_id INT8 NOT NULL ,
@@ -677,6 +761,11 @@ CREATE TABLE erp_mfg_cost_variance(
   constraint PK_erp_mfg_cost_variance primary key (id)
 );
 
+create index IDX_MFG_COST_VARIANCE_BUSINESS_DATE on erp_mfg_cost_variance (business_date) ;
+create index IDX_MFG_COST_VARIANCE_WORK_ORDER_ID on erp_mfg_cost_variance (work_order_id) ;
+create index IDX_MFG_COST_VARIANCE_MATERIAL_ID on erp_mfg_cost_variance (material_id) ;
+create index IDX_MFG_COST_VARIANCE_OPERATION_ID on erp_mfg_cost_variance (operation_id) ;
+create index IDX_MFG_COST_VARIANCE_WORKCENTER_ID on erp_mfg_cost_variance (workcenter_id) ;
 CREATE TABLE erp_mfg_work_order_bom_line_snapshot(
   id INT8 NOT NULL ,
   snapshot_id INT8  ,
@@ -698,6 +787,13 @@ CREATE TABLE erp_mfg_work_order_bom_line_snapshot(
   constraint PK_erp_mfg_work_order_bom_line_snapshot primary key (id)
 );
 
+create index IDX_MFG_WO_BOM_LINE_SNAP_SNAPSHOT_ID on erp_mfg_work_order_bom_line_snapshot (snapshot_id) ;
+create index IDX_MFG_WO_BOM_LINE_SNAP_MATERIAL_ID on erp_mfg_work_order_bom_line_snapshot (material_id) ;
+create index IDX_MFG_WO_BOM_LINE_SNAP_SKU_ID on erp_mfg_work_order_bom_line_snapshot (sku_id) ;
+create index IDX_MFG_WO_BOM_LINE_SNAP_UO_M_ID on erp_mfg_work_order_bom_line_snapshot (uo_m_id) ;
+create index IDX_MFG_WO_BOM_LINE_SNAP_OPERATION_ID on erp_mfg_work_order_bom_line_snapshot (operation_id) ;
+create index IDX_MFG_WO_BOM_LINE_SNAP_WAREHOUSE_ID on erp_mfg_work_order_bom_line_snapshot (warehouse_id) ;
+create index IDX_MFG_WO_BOM_LINE_SNAP_ALT_MATERIAL_ID on erp_mfg_work_order_bom_line_snapshot (alternative_material_id) ;
 CREATE TABLE erp_mfg_work_order_bom_operation_snapshot(
   id INT8 NOT NULL ,
   snapshot_id INT8  ,
@@ -716,6 +812,9 @@ CREATE TABLE erp_mfg_work_order_bom_operation_snapshot(
   constraint PK_erp_mfg_work_order_bom_operation_snapshot primary key (id)
 );
 
+create index IDX_MFG_WO_BOM_OP_SNAP_SNAPSHOT_ID on erp_mfg_work_order_bom_operation_snapshot (snapshot_id) ;
+create index IDX_MFG_WO_BOM_OP_SNAP_OPERATION_ID on erp_mfg_work_order_bom_operation_snapshot (operation_id) ;
+create index IDX_MFG_WO_BOM_OP_SNAP_WORKCENTER_ID on erp_mfg_work_order_bom_operation_snapshot (workcenter_id) ;
 CREATE TABLE erp_mfg_subcontract_order_line(
   id INT8 NOT NULL ,
   subcontract_order_id INT8 NOT NULL ,
@@ -735,6 +834,9 @@ CREATE TABLE erp_mfg_subcontract_order_line(
   constraint PK_erp_mfg_subcontract_order_line primary key (id)
 );
 
+create index IDX_MFG_SUBCONTRACT_ORDER_LINE_SUBCONTRACT_ORDER_ID on erp_mfg_subcontract_order_line (subcontract_order_id) ;
+create index IDX_MFG_SUBCONTRACT_ORDER_LINE_MATERIAL_ID on erp_mfg_subcontract_order_line (material_id) ;
+create index IDX_MFG_SUBCONTRACT_ORDER_LINE_UO_M_ID on erp_mfg_subcontract_order_line (uo_m_id) ;
 CREATE TABLE erp_mfg_material_issue(
   id INT8 NOT NULL ,
   code VARCHAR(50) NOT NULL ,
@@ -764,6 +866,12 @@ CREATE TABLE erp_mfg_material_issue(
   constraint PK_erp_mfg_material_issue primary key (id)
 );
 
+create index IDX_MFG_MATERIAL_ISSUE_ORG_DOC_STATUS on erp_mfg_material_issue (org_id,doc_status) ;
+create index IDX_MFG_MATERIAL_ISSUE_ORG_BUSINESS_DATE on erp_mfg_material_issue (org_id,business_date) ;
+create index IDX_MFG_MATERIAL_ISSUE_WORK_ORDER_ID on erp_mfg_material_issue (work_order_id) ;
+create index IDX_MFG_MATERIAL_ISSUE_JOB_CARD_ID on erp_mfg_material_issue (job_card_id) ;
+create index IDX_MFG_MATERIAL_ISSUE_WAREHOUSE_ID on erp_mfg_material_issue (warehouse_id) ;
+create index IDX_MFG_MATERIAL_ISSUE_CURRENCY_ID on erp_mfg_material_issue (currency_id) ;
 CREATE TABLE erp_mfg_job_card_time_log(
   id INT8 NOT NULL ,
   job_card_id INT8 NOT NULL ,
@@ -789,6 +897,9 @@ CREATE TABLE erp_mfg_job_card_time_log(
   constraint PK_erp_mfg_job_card_time_log primary key (id)
 );
 
+create index IDX_MFG_JOB_CARD_TIME_LOG_JOB_CARD_ID on erp_mfg_job_card_time_log (job_card_id) ;
+create index IDX_MFG_JOB_CARD_TIME_LOG_WORK_ORDER_ID on erp_mfg_job_card_time_log (work_order_id) ;
+create index IDX_MFG_JOB_CARD_TIME_LOG_OPERATOR_ID on erp_mfg_job_card_time_log (operator_id) ;
 CREATE TABLE erp_mfg_batch_genealogy(
   id INT8 NOT NULL ,
   work_order_id INT8 NOT NULL ,
@@ -817,6 +928,15 @@ CREATE TABLE erp_mfg_batch_genealogy(
   constraint PK_erp_mfg_batch_genealogy primary key (id)
 );
 
+create index IDX_MFG_BATCH_GENEALOGY_WORK_ORDER_ID on erp_mfg_batch_genealogy (work_order_id) ;
+create index IDX_MFG_BATCH_GENEALOGY_JOB_CARD_ID on erp_mfg_batch_genealogy (job_card_id) ;
+create index IDX_MFG_BATCH_GENEALOGY_OPERATION_ID on erp_mfg_batch_genealogy (operation_id) ;
+create index IDX_MFG_BATCH_GENEALOGY_INPUT_LOT_ID on erp_mfg_batch_genealogy (input_lot_id) ;
+create index IDX_MFG_BATCH_GENEALOGY_INPUT_MATERIAL_ID on erp_mfg_batch_genealogy (input_material_id) ;
+create index IDX_MFG_BATCH_GENEALOGY_INPUT_UO_M_ID on erp_mfg_batch_genealogy (input_uo_m_id) ;
+create index IDX_MFG_BATCH_GENEALOGY_OUTPUT_LOT_ID on erp_mfg_batch_genealogy (output_lot_id) ;
+create index IDX_MFG_BATCH_GENEALOGY_OUTPUT_MATERIAL_ID on erp_mfg_batch_genealogy (output_material_id) ;
+create index IDX_MFG_BATCH_GENEALOGY_OUTPUT_UO_M_ID on erp_mfg_batch_genealogy (output_uo_m_id) ;
 CREATE TABLE erp_mfg_material_issue_line(
   id INT8 NOT NULL ,
   issue_id INT8 NOT NULL ,
@@ -841,6 +961,12 @@ CREATE TABLE erp_mfg_material_issue_line(
   constraint PK_erp_mfg_material_issue_line primary key (id)
 );
 
+create index IDX_MFG_MATERIAL_ISSUE_LINE_ISSUE_ID on erp_mfg_material_issue_line (issue_id) ;
+create index IDX_MFG_MATERIAL_ISSUE_LINE_MATERIAL_ID on erp_mfg_material_issue_line (material_id) ;
+create index IDX_MFG_MATERIAL_ISSUE_LINE_SKU_ID on erp_mfg_material_issue_line (sku_id) ;
+create index IDX_MFG_MATERIAL_ISSUE_LINE_UO_M_ID on erp_mfg_material_issue_line (uo_m_id) ;
+create index IDX_MFG_MATERIAL_ISSUE_LINE_WORK_ORDER_LINE_ID on erp_mfg_material_issue_line (work_order_line_id) ;
+create index IDX_MFG_MATERIAL_ISSUE_LINE_LOCATION_ID on erp_mfg_material_issue_line (location_id) ;
 
       COMMENT ON TABLE erp_md_material IS '物料';
                 

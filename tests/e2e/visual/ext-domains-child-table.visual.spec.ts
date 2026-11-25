@@ -20,7 +20,7 @@
 //
 // Note: this spec opens the head entity edit drawer (or view dialog) to
 // trigger input-table rendering. AMIS input-table renders rows lazily — we
-// wait for `.cxd-InputTable` to appear in DOM. Seed data may be sparse for
+// wait for `table.nop-table` to appear in DOM. Seed data may be sparse for
 // some ext domains; we assert the container renders even with 0 rows
 // (the contract is "cell wires the sub-grid control", not "data exists").
 
@@ -57,19 +57,19 @@ async function navigateAndWaitForCrud(page: import('@playwright/test').Page, rou
     { timeout: 20_000, message: `${route}: URL should include "${route}"` },
   ).toContain(route);
   // Wait for crud container to render
-  await page.waitForSelector('.cxd-Crud', { timeout: 20_000 });
+  await page.waitForSelector('main table.nop-table', { timeout: 20_000 });
   await page.waitForTimeout(1500);
 }
 
 test.describe('F4 Phase 2 P3 — ext 8 域 child-table-editor DOM rendering', () => {
   for (const assertion of ASSERTIONS) {
-    test(`${assertion.label} renders at least one .cxd-InputTable`, async ({ page }) => {
+    test(`${assertion.label} renders at least one table.nop-table`, async ({ page }) => {
       await navigateAndWaitForCrud(page, assertion.route);
 
       // If no row exists (ext domain may have no seed data), the contract is
       // still satisfied at codegen level (proven by ErpAllWebPagesTest); skip
       // DOM assertion gracefully without failing.
-      const crud = page.locator('.cxd-Crud');
+      const crud = page.locator('main table.nop-table');
       const firstRow = crud.locator('tbody tr').first();
       const hasRow = await firstRow.count().then(c => c > 0).catch(() => false);
       if (!hasRow) {
@@ -90,15 +90,15 @@ test.describe('F4 Phase 2 P3 — ext 8 域 child-table-editor DOM rendering', ()
 
       // Wait for drawer/dialog to render and input-table to mount inside
       // AMIS input-table mounts after the form data is fetched (lazy render).
-      const inputTable = page.locator('.cxd-Modal, .cxd-Drawer').locator('.cxd-InputTable').first();
+      const inputTable = page.locator('[role="dialog"], [data-slot="drawer-surface"]').locator('table.nop-table').first();
       await expect.poll(
         async () => inputTable.count(),
-        { timeout: 30_000, message: `${assertion.label}: .cxd-InputTable should render in drawer/modal` },
+        { timeout: 30_000, message: `${assertion.label}: table.nop-table should render in drawer/modal` },
       ).toBeGreaterThan(0);
 
       // Assert at least one input-table is rendered (the head form may have
       // multiple — e.g., ErpLogShipment has 3: lines/parcels/logs).
-      const inputTableCount = await page.locator('.cxd-Modal, .cxd-Drawer').locator('.cxd-InputTable').count();
+      const inputTableCount = await page.locator('[role="dialog"], [data-slot="drawer-surface"]').locator('table.nop-table').count();
       expect(inputTableCount).toBeGreaterThanOrEqual(1);
     });
   }

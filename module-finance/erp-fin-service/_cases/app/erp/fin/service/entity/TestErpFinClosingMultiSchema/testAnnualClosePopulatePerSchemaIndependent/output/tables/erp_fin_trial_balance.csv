@@ -1,0 +1,9 @@
+_chgType,ID,ORG_ID,ACCT_SCHEMA_ID,PERIOD_ID,SUBJECT_ID,SUBJECT_CODE,SUBJECT_NAME,OPENING_DEBIT,OPENING_CREDIT,PERIOD_DEBIT,PERIOD_CREDIT,CLOSING_DEBIT,CLOSING_CREDIT,GENERATED_AT,DEL_VERSION,VERSION,CREATED_BY,CREATE_TIME,UPDATED_BY,UPDATE_TIME
+A,601,1,8001,101,1,1001,库存现金,0,0,1000.0000,400.0000,600.0000,0,@var:ErpFinTrialBalance@generatedAt_2,0,0,autotest-ref,*,autotest-ref,*
+A,602,1,8001,101,2,6001,主营业务收入,0,0,1000.0000,1000.0000,0,0,@var:ErpFinTrialBalance@generatedAt_2,0,0,autotest-ref,*,autotest-ref,*
+A,603,1,8001,101,3,6601,销售费用,0,0,400.0000,400.0000,0,0,@var:ErpFinTrialBalance@generatedAt_2,0,0,autotest-ref,*,autotest-ref,*
+A,604,1,8001,101,4,4103,本年利润,0,0,400.0000,1000.0000,0,600.0000,@var:ErpFinTrialBalance@generatedAt_2,0,0,autotest-ref,*,autotest-ref,*
+A,605,1,8002,101,1,1001,库存现金,0,0,200.0000,50.0000,150.0000,0,@var:ErpFinTrialBalance@generatedAt_2,0,0,autotest-ref,*,autotest-ref,*
+A,606,1,8002,101,2,6001,主营业务收入,0,0,200.0000,200.0000,0,0,@var:ErpFinTrialBalance@generatedAt_2,0,0,autotest-ref,*,autotest-ref,*
+A,607,1,8002,101,3,6601,销售费用,0,0,50.0000,50.0000,0,0,@var:ErpFinTrialBalance@generatedAt_2,0,0,autotest-ref,*,autotest-ref,*
+A,608,1,8002,101,4,4103,本年利润,0,0,50.0000,200.0000,0,150.0000,@var:ErpFinTrialBalance@generatedAt_2,0,0,autotest-ref,*,autotest-ref,*

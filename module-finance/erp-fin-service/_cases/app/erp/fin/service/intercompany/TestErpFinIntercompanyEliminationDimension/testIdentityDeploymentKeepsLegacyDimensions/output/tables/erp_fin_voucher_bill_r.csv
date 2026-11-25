@@ -1,0 +1,6 @@
+_chgType,ID,VOUCHER_ID,BILL_TYPE,BILL_CODE,BILL_LINE_CODE,BUSINESS_TYPE,DEL_VERSION,VERSION,CREATED_BY,CREATE_TIME,UPDATED_BY,UPDATE_TIME
+A,701,501,INTERCOMPANY_SALE,@var:ErpFinVoucherBillR@billCode_1,,INTERCOMPANY_SALE,0,0,autotest-ref,*,autotest-ref,*
+A,702,502,INTERCOMPANY_PURCHASE,@var:ErpFinVoucherBillR@billCode_1,,INTERCOMPANY_PURCHASE,0,0,autotest-ref,*,autotest-ref,*
+A,703,503,INTERCOMPANY_SALE,@var:ErpFinVoucherBillR@billCode_3,,INTERCOMPANY_SALE,0,0,autotest-ref,*,autotest-ref,*
+A,704,504,INTERCOMPANY_PURCHASE,@var:ErpFinVoucherBillR@billCode_3,,INTERCOMPANY_PURCHASE,0,0,autotest-ref,*,autotest-ref,*
+A,705,505,CONSOLIDATION_ELIMINATION,@var:ErpFinVoucherBillR@billCode_4,,CONSOLIDATION_ELIMINATION,0,0,autotest-ref,*,autotest-ref,*

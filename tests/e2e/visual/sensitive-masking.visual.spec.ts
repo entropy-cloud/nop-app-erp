@@ -78,7 +78,7 @@ async function cleanupLog(page: Page): Promise<void> {
 }
 
 async function scrollTableRight(page: Page): Promise<void> {
-  const sc = page.locator('.cxd-Table-content,.ant-table-body,table').first();
+  const sc = page.locator('main table.nop-table').first();
   if (await sc.isVisible().catch(() => false)) {
     await sc
       .evaluate((el) => {

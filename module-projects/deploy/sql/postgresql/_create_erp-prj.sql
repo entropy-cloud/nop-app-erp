@@ -78,6 +78,7 @@ CREATE TABLE erp_prj_project_type(
   constraint PK_erp_prj_project_type primary key (id)
 );
 
+create index IDX_PRJ_PROJECT_TYPE_DEFAULT_SUBJECT_ID on erp_prj_project_type (default_subject_id) ;
 CREATE TABLE erp_prj_activity_type(
   id INT8 NOT NULL ,
   code VARCHAR(50) NOT NULL ,
@@ -94,6 +95,7 @@ CREATE TABLE erp_prj_activity_type(
   constraint PK_erp_prj_activity_type primary key (id)
 );
 
+create index IDX_PRJ_ACTIVITY_TYPE_SUBJECT_ID on erp_prj_activity_type (subject_id) ;
 CREATE TABLE erp_prj_project(
   id INT8 NOT NULL ,
   code VARCHAR(50) NOT NULL ,
@@ -120,6 +122,11 @@ CREATE TABLE erp_prj_project(
   constraint PK_erp_prj_project primary key (id)
 );
 
+create index IDX_PRJ_PROJECT_ORG_STATUS on erp_prj_project (org_id,status) ;
+create index IDX_PRJ_PROJECT_PROJECT_TYPE_ID on erp_prj_project (project_type_id) ;
+create index IDX_PRJ_PROJECT_CUSTOMER_ID on erp_prj_project (customer_id) ;
+create index IDX_PRJ_PROJECT_CURRENCY_ID on erp_prj_project (currency_id) ;
+create index IDX_PRJ_PROJECT_MANAGER_ID on erp_prj_project (manager_id) ;
 CREATE TABLE erp_prj_task(
   id INT8 NOT NULL ,
   project_id INT8 NOT NULL ,
@@ -147,6 +154,11 @@ CREATE TABLE erp_prj_task(
   constraint PK_erp_prj_task primary key (id)
 );
 
+create index IDX_PRJ_TASK_STATUS on erp_prj_task (status) ;
+create index IDX_PRJ_TASK_PROJECT_ID on erp_prj_task (project_id) ;
+create index IDX_PRJ_TASK_PARENT_TASK_ID on erp_prj_task (parent_task_id) ;
+create index IDX_PRJ_TASK_ASSIGNEE_ID on erp_prj_task (assignee_id) ;
+create index IDX_PRJ_TASK_DEPENDS_ON_ID on erp_prj_task (depends_on_id) ;
 CREATE TABLE erp_prj_project_user(
   id INT8 NOT NULL ,
   project_id INT8 NOT NULL ,
@@ -164,6 +176,8 @@ CREATE TABLE erp_prj_project_user(
   constraint PK_erp_prj_project_user primary key (id)
 );
 
+create index IDX_PRJ_PROJECT_USER_PROJECT_ID on erp_prj_project_user (project_id) ;
+create index IDX_PRJ_PROJECT_USER_USER_ID on erp_prj_project_user (user_id) ;
 CREATE TABLE erp_prj_budget(
   id INT8 NOT NULL ,
   code VARCHAR(50) NOT NULL ,
@@ -186,6 +200,10 @@ CREATE TABLE erp_prj_budget(
   constraint PK_erp_prj_budget primary key (id)
 );
 
+create index IDX_PRJ_BUDGET_ORG_DOC_STATUS on erp_prj_budget (org_id,doc_status) ;
+create index IDX_PRJ_BUDGET_ORG_BUSINESS_DATE on erp_prj_budget (org_id,business_date) ;
+create index IDX_PRJ_BUDGET_PROJECT_ID on erp_prj_budget (project_id) ;
+create index IDX_PRJ_BUDGET_CURRENCY_ID on erp_prj_budget (currency_id) ;
 CREATE TABLE erp_prj_cost_collection(
   id INT8 NOT NULL ,
   code VARCHAR(50) NOT NULL ,
@@ -214,6 +232,10 @@ CREATE TABLE erp_prj_cost_collection(
   constraint PK_erp_prj_cost_collection primary key (id)
 );
 
+create index IDX_PRJ_COST_COLLECTION_ORG_DOC_STATUS on erp_prj_cost_collection (org_id,doc_status) ;
+create index IDX_PRJ_COST_COLLECTION_ORG_BUSINESS_DATE on erp_prj_cost_collection (org_id,business_date) ;
+create index IDX_PRJ_COST_COLLECTION_PROJECT_ID on erp_prj_cost_collection (project_id) ;
+create index IDX_PRJ_COST_COLLECTION_CURRENCY_ID on erp_prj_cost_collection (currency_id) ;
 CREATE TABLE erp_prj_milestone(
   id INT8 NOT NULL ,
   project_id INT8 NOT NULL ,
@@ -234,6 +256,8 @@ CREATE TABLE erp_prj_milestone(
   constraint PK_erp_prj_milestone primary key (id)
 );
 
+create index IDX_PRJ_MILESTONE_STATUS on erp_prj_milestone (status) ;
+create index IDX_PRJ_MILESTONE_PROJECT_ID on erp_prj_milestone (project_id) ;
 CREATE TABLE erp_prj_project_pnl(
   id INT8 NOT NULL ,
   code VARCHAR(50) NOT NULL ,
@@ -272,6 +296,8 @@ CREATE TABLE erp_prj_project_pnl(
   constraint PK_erp_prj_project_pnl primary key (id)
 );
 
+create index IDX_PRJ_PROJECT_PNL_PROJECT_PERIOD on erp_prj_project_pnl (project_id,period_from,period_to) ;
+create index IDX_PRJ_PROJECT_PNL_ORG_CALC_STATUS on erp_prj_project_pnl (org_id,calc_status) ;
 CREATE TABLE erp_prj_timesheet(
   id INT8 NOT NULL ,
   code VARCHAR(50) NOT NULL ,
@@ -301,6 +327,12 @@ CREATE TABLE erp_prj_timesheet(
   constraint PK_erp_prj_timesheet primary key (id)
 );
 
+create index IDX_PRJ_TIMESHEET_ORG_STATUS on erp_prj_timesheet (org_id,status) ;
+create index IDX_PRJ_TIMESHEET_PROJECT_ID on erp_prj_timesheet (project_id) ;
+create index IDX_PRJ_TIMESHEET_TASK_ID on erp_prj_timesheet (task_id) ;
+create index IDX_PRJ_TIMESHEET_USER_ID on erp_prj_timesheet (user_id) ;
+create index IDX_PRJ_TIMESHEET_ACTIVITY_TYPE_ID on erp_prj_timesheet (activity_type_id) ;
+create index IDX_PRJ_TIMESHEET_CURRENCY_ID on erp_prj_timesheet (currency_id) ;
 CREATE TABLE erp_prj_budget_line(
   id INT8 NOT NULL ,
   budget_id INT8 NOT NULL ,
@@ -321,6 +353,9 @@ CREATE TABLE erp_prj_budget_line(
   constraint PK_erp_prj_budget_line primary key (id)
 );
 
+create index IDX_PRJ_BUDGET_LINE_BUDGET_ID on erp_prj_budget_line (budget_id) ;
+create index IDX_PRJ_BUDGET_LINE_SUBJECT_ID on erp_prj_budget_line (subject_id) ;
+create index IDX_PRJ_BUDGET_LINE_TASK_ID on erp_prj_budget_line (task_id) ;
 CREATE TABLE erp_prj_cost_collection_line(
   id INT8 NOT NULL ,
   cost_collection_id INT8 NOT NULL ,
@@ -341,6 +376,9 @@ CREATE TABLE erp_prj_cost_collection_line(
   constraint PK_erp_prj_cost_collection_line primary key (id)
 );
 
+create index IDX_PRJ_COST_COLLECTION_LINE_COST_COLLECTION_ID on erp_prj_cost_collection_line (cost_collection_id) ;
+create index IDX_PRJ_COST_COLLECTION_LINE_SUBJECT_ID on erp_prj_cost_collection_line (subject_id) ;
+create index IDX_PRJ_COST_COLLECTION_LINE_TASK_ID on erp_prj_cost_collection_line (task_id) ;
 CREATE TABLE erp_prj_billing(
   id INT8 NOT NULL ,
   code VARCHAR(50) NOT NULL ,
@@ -371,6 +409,12 @@ CREATE TABLE erp_prj_billing(
   constraint PK_erp_prj_billing primary key (id)
 );
 
+create index IDX_PRJ_BILLING_ORG_DOC_STATUS on erp_prj_billing (org_id,doc_status) ;
+create index IDX_PRJ_BILLING_ORG_BUSINESS_DATE on erp_prj_billing (org_id,business_date) ;
+create index IDX_PRJ_BILLING_PROJECT_ID on erp_prj_billing (project_id) ;
+create index IDX_PRJ_BILLING_CUSTOMER_ID on erp_prj_billing (customer_id) ;
+create index IDX_PRJ_BILLING_MILESTONE_ID on erp_prj_billing (milestone_id) ;
+create index IDX_PRJ_BILLING_CURRENCY_ID on erp_prj_billing (currency_id) ;
 CREATE TABLE erp_prj_project_settlement(
   id INT8 NOT NULL ,
   code VARCHAR(50) NOT NULL ,
@@ -409,6 +453,11 @@ CREATE TABLE erp_prj_project_settlement(
   constraint PK_erp_prj_project_settlement primary key (id)
 );
 
+create index IDX_PRJ_PROJECT_SETTLEMENT_ORG_DOC_STATUS on erp_prj_project_settlement (org_id,doc_status) ;
+create index IDX_PRJ_PROJECT_SETTLEMENT_PROJECT_ID on erp_prj_project_settlement (project_id) ;
+create index IDX_PRJ_PROJECT_SETTLEMENT_CUSTOMER_ID on erp_prj_project_settlement (customer_id) ;
+create index IDX_PRJ_PROJECT_SETTLEMENT_SETTLEMENT_TYPE on erp_prj_project_settlement (settlement_type) ;
+create index IDX_PRJ_PROJECT_SETTLEMENT_ASSET_CARD_ID on erp_prj_project_settlement (asset_card_id) ;
 CREATE TABLE erp_prj_billing_line(
   id INT8 NOT NULL ,
   billing_id INT8 NOT NULL ,
@@ -427,6 +476,9 @@ CREATE TABLE erp_prj_billing_line(
   constraint PK_erp_prj_billing_line primary key (id)
 );
 
+create index IDX_PRJ_BILLING_LINE_BILLING_ID on erp_prj_billing_line (billing_id) ;
+create index IDX_PRJ_BILLING_LINE_TASK_ID on erp_prj_billing_line (task_id) ;
+create index IDX_PRJ_BILLING_LINE_SUBJECT_ID on erp_prj_billing_line (subject_id) ;
 CREATE TABLE erp_prj_project_settlement_line(
   id INT8 NOT NULL ,
   settlement_id INT8 NOT NULL ,
@@ -446,6 +498,8 @@ CREATE TABLE erp_prj_project_settlement_line(
   constraint PK_erp_prj_project_settlement_line primary key (id)
 );
 
+create index IDX_PRJ_PROJECT_SETTLEMENT_LINE_SETTLEMENT_ID on erp_prj_project_settlement_line (settlement_id) ;
+create index IDX_PRJ_PROJECT_SETTLEMENT_LINE_SUBJECT_ID on erp_prj_project_settlement_line (subject_id) ;
 
       COMMENT ON TABLE erp_md_employee IS '职员';
                 

@@ -21,6 +21,8 @@ CREATE TABLE erp_aps_capacity_reservation(
   constraint PK_erp_aps_capacity_reservation primary key (ID)
 );
 
+create index IDX_APS_CAPACITY_RESERVATION_OP_ORDER_ID on erp_aps_capacity_reservation (OPERATION_ORDER_ID) ;
+create index IDX_APS_CAPACITY_RESERVATION_MACHINE_ID on erp_aps_capacity_reservation (MACHINE_ID) ;
 CREATE TABLE erp_aps_operation_order(
   ID NUMBER(20) NOT NULL ,
   CODE VARCHAR2(50) NOT NULL ,
@@ -58,6 +60,11 @@ CREATE TABLE erp_aps_operation_order(
   constraint PK_erp_aps_operation_order primary key (ID)
 );
 
+create index IDX_APS_OPERATION_ORDER_ORG_STATUS on erp_aps_operation_order (ORG_ID,STATUS) ;
+create index IDX_APS_OPERATION_ORDER_WORK_ORDER_ID on erp_aps_operation_order (WORK_ORDER_ID) ;
+create index IDX_APS_OPERATION_ORDER_MACHINE_ID on erp_aps_operation_order (MACHINE_ID) ;
+create index IDX_APS_OPERATION_ORDER_ASSIGNED_TO_ID on erp_aps_operation_order (ASSIGNED_TO_ID) ;
+create index IDX_APS_OPERATION_ORDER_ORG_BUSINESS_DATE on erp_aps_operation_order (ORG_ID,BUSINESS_DATE) ;
 CREATE TABLE erp_aps_schedule(
   ID NUMBER(20) NOT NULL ,
   CODE VARCHAR2(50) NOT NULL ,
@@ -79,6 +86,8 @@ CREATE TABLE erp_aps_schedule(
   constraint PK_erp_aps_schedule primary key (ID)
 );
 
+create index IDX_APS_SCHEDULE_ORG_STATUS on erp_aps_schedule (ORG_ID,STATUS) ;
+create index IDX_APS_SCHEDULE_ORG_BUSINESS_DATE on erp_aps_schedule (ORG_ID,BUSINESS_DATE) ;
 CREATE TABLE erp_aps_constraint(
   ID NUMBER(20) NOT NULL ,
   MACHINE_ID NUMBER(20) NOT NULL ,
@@ -97,6 +106,7 @@ CREATE TABLE erp_aps_constraint(
   constraint PK_erp_aps_constraint primary key (ID)
 );
 
+create index IDX_APS_CONSTRAINT_MACHINE_ID on erp_aps_constraint (MACHINE_ID) ;
 CREATE TABLE erp_aps_op_routing(
   ID NUMBER(20) NOT NULL ,
   ORG_ID NUMBER(20)  ,
@@ -121,6 +131,8 @@ CREATE TABLE erp_aps_op_routing(
   constraint PK_erp_aps_op_routing primary key (ID)
 );
 
+create index IDX_APS_OP_ROUTING_OPERATION_ID on erp_aps_op_routing (OPERATION_ID) ;
+create index IDX_APS_OP_ROUTING_MACHINE_ID on erp_aps_op_routing (MACHINE_ID) ;
 CREATE TABLE erp_aps_dispatch_rule(
   ID NUMBER(20) NOT NULL ,
   ORG_ID NUMBER(20)  ,
@@ -148,6 +160,7 @@ CREATE TABLE erp_aps_dispatch_rule(
   constraint PK_erp_aps_dispatch_rule primary key (ID)
 );
 
+create index IDX_APS_DISPATCH_RULE_WORKCENTER_ID on erp_aps_dispatch_rule (WORKCENTER_ID) ;
 CREATE TABLE erp_aps_dispatch_log(
   ID NUMBER(20) NOT NULL ,
   ORG_ID NUMBER(20)  ,
@@ -172,6 +185,8 @@ CREATE TABLE erp_aps_dispatch_log(
   constraint PK_erp_aps_dispatch_log primary key (ID)
 );
 
+create index IDX_APS_DISPATCH_LOG_OPERATION_ORDER_ID on erp_aps_dispatch_log (OPERATION_ORDER_ID) ;
+create index IDX_APS_DISPATCH_LOG_WORKCENTER_ID on erp_aps_dispatch_log (WORKCENTER_ID) ;
 
       COMMENT ON TABLE erp_md_organization IS 'ErpMdOrganization';
                 

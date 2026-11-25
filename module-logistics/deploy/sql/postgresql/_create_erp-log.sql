@@ -52,6 +52,8 @@ CREATE TABLE erp_log_carrier(
   constraint PK_erp_log_carrier primary key (id)
 );
 
+create index IDX_LOG_CARRIER_GATEWAY_ID on erp_log_carrier (gateway_id) ;
+create index IDX_LOG_CARRIER_PARTNER_ID on erp_log_carrier (partner_id) ;
 CREATE TABLE erp_log_delivery_window(
   id INT8 NOT NULL ,
   partner_id INT8 NOT NULL ,
@@ -75,6 +77,7 @@ CREATE TABLE erp_log_delivery_window(
   constraint PK_erp_log_delivery_window primary key (id)
 );
 
+create index IDX_LOG_DELIVERY_WINDOW_PARTNER_ID on erp_log_delivery_window (partner_id) ;
 CREATE TABLE erp_log_carrier_config(
   id INT8 NOT NULL ,
   carrier_id INT8 NOT NULL ,
@@ -99,6 +102,7 @@ CREATE TABLE erp_log_carrier_config(
   constraint PK_erp_log_carrier_config primary key (id)
 );
 
+create index IDX_LOG_CARRIER_CONFIG_CARRIER_ID on erp_log_carrier_config (carrier_id) ;
 CREATE TABLE erp_log_shipment(
   id INT8 NOT NULL ,
   code VARCHAR(50) NOT NULL ,
@@ -145,6 +149,12 @@ CREATE TABLE erp_log_shipment(
   constraint PK_erp_log_shipment primary key (id)
 );
 
+create index IDX_LOG_SHIPMENT_ORG_STATUS on erp_log_shipment (org_id,status) ;
+create index IDX_LOG_SHIPMENT_CARRIER_ID on erp_log_shipment (carrier_id) ;
+create index IDX_LOG_SHIPMENT_CARRIER_CONFIG_ID on erp_log_shipment (carrier_config_id) ;
+create index IDX_LOG_SHIPMENT_FREIGHT_CURRENCY_ID on erp_log_shipment (freight_currency_id) ;
+create index IDX_LOG_SHIPMENT_SHIPPER_ID on erp_log_shipment (shipper_id) ;
+create index IDX_LOG_SHIPMENT_ORG_BUSINESS_DATE on erp_log_shipment (org_id,business_date) ;
 CREATE TABLE erp_log_shipment_line(
   id INT8 NOT NULL ,
   shipment_id INT8 NOT NULL ,
@@ -163,6 +173,8 @@ CREATE TABLE erp_log_shipment_line(
   constraint PK_erp_log_shipment_line primary key (id)
 );
 
+create index IDX_LOG_SHIPMENT_LINE_SHIPMENT_ID on erp_log_shipment_line (shipment_id) ;
+create index IDX_LOG_SHIPMENT_LINE_MATERIAL_ID on erp_log_shipment_line (material_id) ;
 CREATE TABLE erp_log_shipment_parcel(
   id INT8 NOT NULL ,
   shipment_id INT8 NOT NULL ,
@@ -185,6 +197,7 @@ CREATE TABLE erp_log_shipment_parcel(
   constraint PK_erp_log_shipment_parcel primary key (id)
 );
 
+create index IDX_LOG_SHIPMENT_PARCEL_SHIPMENT_ID on erp_log_shipment_parcel (shipment_id) ;
 CREATE TABLE erp_log_shipment_log(
   id INT8 NOT NULL ,
   shipment_id INT8 NOT NULL ,
@@ -208,6 +221,8 @@ CREATE TABLE erp_log_shipment_log(
   constraint PK_erp_log_shipment_log primary key (id)
 );
 
+create index IDX_LOG_SHIPMENT_LOG_SHIPMENT_ID on erp_log_shipment_log (shipment_id) ;
+create index IDX_LOG_SHIPMENT_LOG_GATEWAY_ID on erp_log_shipment_log (gateway_id) ;
 CREATE TABLE erp_log_delivery_booking(
   id INT8 NOT NULL ,
   shipment_id INT8 NOT NULL ,
@@ -229,6 +244,7 @@ CREATE TABLE erp_log_delivery_booking(
   constraint PK_erp_log_delivery_booking primary key (id)
 );
 
+create index IDX_LOG_DELIVERY_BOOKING_WINDOW_ID on erp_log_delivery_booking (window_id) ;
 
       COMMENT ON TABLE erp_md_partner IS 'ErpMdPartner';
                 

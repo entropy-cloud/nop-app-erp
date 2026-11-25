@@ -21,6 +21,7 @@ CREATE TABLE erp_sys_notification_template(
   constraint PK_erp_sys_notification_template primary key (ID)
 );
 
+create index IDX_SYS_NOTIFY_TPL_STATUS on erp_sys_notification_template (STATUS) ;
 CREATE TABLE erp_sys_notification(
   ID NUMBER(20) NOT NULL ,
   TEMPLATE_ID NUMBER(20)  ,
@@ -46,6 +47,9 @@ CREATE TABLE erp_sys_notification(
   constraint PK_erp_sys_notification primary key (ID)
 );
 
+create index IDX_SYS_NOTIFY_USER_STATUS on erp_sys_notification (RECIPIENT_USER_ID,STATUS) ;
+create index IDX_SYS_NOTIFY_MERGE_GROUP on erp_sys_notification (MERGE_GROUP_ID) ;
+create index IDX_SYS_NOTIFY_TYPE_USER_TIME on erp_sys_notification (NOTIFICATION_TYPE,RECIPIENT_USER_ID,CREATE_TIME) ;
 CREATE TABLE erp_sys_notification_read(
   ID NUMBER(20) NOT NULL ,
   NOTIFICATION_ID NUMBER(20) NOT NULL ,
@@ -60,6 +64,7 @@ CREATE TABLE erp_sys_notification_read(
   constraint PK_erp_sys_notification_read primary key (ID)
 );
 
+create index IDX_SYS_NOTIFY_READ_USER on erp_sys_notification_read (USER_ID) ;
 
       COMMENT ON TABLE erp_sys_notification_template IS '通知模板';
                 

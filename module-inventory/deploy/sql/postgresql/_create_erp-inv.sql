@@ -114,6 +114,11 @@ CREATE TABLE erp_inv_transfer_order(
   constraint PK_erp_inv_transfer_order primary key (id)
 );
 
+create index IDX_INV_TRANSFER_ORDER_ORG_DOC_STATUS on erp_inv_transfer_order (org_id,doc_status) ;
+create index IDX_INV_TRANSFER_ORDER_ORG_BUSINESS_DATE on erp_inv_transfer_order (org_id,business_date) ;
+create index IDX_INV_TRANSFER_ORDER_FROM_WAREHOUSE_ID on erp_inv_transfer_order (from_warehouse_id) ;
+create index IDX_INV_TRANSFER_ORDER_TO_WAREHOUSE_ID on erp_inv_transfer_order (to_warehouse_id) ;
+create index IDX_INV_TRANSFER_ORDER_IN_TRANSIT_WAREHOUSE_ID on erp_inv_transfer_order (in_transit_warehouse_id) ;
 CREATE TABLE erp_inv_stock_take(
   id INT8 NOT NULL ,
   code VARCHAR(50) NOT NULL ,
@@ -136,6 +141,9 @@ CREATE TABLE erp_inv_stock_take(
   constraint PK_erp_inv_stock_take primary key (id)
 );
 
+create index IDX_INV_STOCK_TAKE_ORG_DOC_STATUS on erp_inv_stock_take (org_id,doc_status) ;
+create index IDX_INV_STOCK_TAKE_ORG_BUSINESS_DATE on erp_inv_stock_take (org_id,business_date) ;
+create index IDX_INV_STOCK_TAKE_WAREHOUSE_ID on erp_inv_stock_take (warehouse_id) ;
 CREATE TABLE erp_inv_stock_move(
   id INT8 NOT NULL ,
   code VARCHAR(50) NOT NULL ,
@@ -165,6 +173,14 @@ CREATE TABLE erp_inv_stock_move(
   constraint PK_erp_inv_stock_move primary key (id)
 );
 
+create index IDX_INV_STOCK_MOVE_ORG_DOC_STATUS on erp_inv_stock_move (org_id,doc_status) ;
+create index IDX_INV_STOCK_MOVE_ORG_BUSINESS_DATE on erp_inv_stock_move (org_id,business_date) ;
+create index IDX_INV_STOCK_MOVE_SOURCE_WAREHOUSE_ID on erp_inv_stock_move (source_warehouse_id) ;
+create index IDX_INV_STOCK_MOVE_SOURCE_LOCATION_ID on erp_inv_stock_move (source_location_id) ;
+create index IDX_INV_STOCK_MOVE_DEST_WAREHOUSE_ID on erp_inv_stock_move (dest_warehouse_id) ;
+create index IDX_INV_STOCK_MOVE_DEST_LOCATION_ID on erp_inv_stock_move (dest_location_id) ;
+create index IDX_INV_STOCK_MOVE_ORIGIN_MOVE_ID on erp_inv_stock_move (origin_move_id) ;
+create index IDX_INV_STOCK_MOVE_ORIGIN_RETURNED_MOVE_ID on erp_inv_stock_move (origin_returned_move_id) ;
 CREATE TABLE erp_inv_batch(
   id INT8 NOT NULL ,
   org_id INT8  ,
@@ -188,6 +204,10 @@ CREATE TABLE erp_inv_batch(
   constraint PK_erp_inv_batch primary key (id)
 );
 
+create index IDX_INV_BATCH_ORG_STATUS on erp_inv_batch (org_id,status) ;
+create index IDX_INV_BATCH_MATERIAL_ID on erp_inv_batch (material_id) ;
+create index IDX_INV_BATCH_SKU_ID on erp_inv_batch (sku_id) ;
+create index IDX_INV_BATCH_WAREHOUSE_ID on erp_inv_batch (warehouse_id) ;
 CREATE TABLE erp_inv_serial_number(
   id INT8 NOT NULL ,
   org_id INT8  ,
@@ -211,6 +231,11 @@ CREATE TABLE erp_inv_serial_number(
   constraint PK_erp_inv_serial_number primary key (id)
 );
 
+create index IDX_INV_SERIAL_NUMBER_ORG_STATUS on erp_inv_serial_number (org_id,status) ;
+create index IDX_INV_SERIAL_NUMBER_MATERIAL_ID on erp_inv_serial_number (material_id) ;
+create index IDX_INV_SERIAL_NUMBER_SKU_ID on erp_inv_serial_number (sku_id) ;
+create index IDX_INV_SERIAL_NUMBER_WAREHOUSE_ID on erp_inv_serial_number (warehouse_id) ;
+create index IDX_INV_SERIAL_NUMBER_LOCATION_ID on erp_inv_serial_number (location_id) ;
 CREATE TABLE erp_inv_cost_adjust(
   id INT8 NOT NULL ,
   code VARCHAR(50) NOT NULL ,
@@ -236,6 +261,9 @@ CREATE TABLE erp_inv_cost_adjust(
   constraint PK_erp_inv_cost_adjust primary key (id)
 );
 
+create index IDX_INV_COST_ADJUST_ORG_DOC_STATUS on erp_inv_cost_adjust (org_id,doc_status) ;
+create index IDX_INV_COST_ADJUST_ORG_BUSINESS_DATE on erp_inv_cost_adjust (org_id,business_date) ;
+create index IDX_INV_COST_ADJUST_ADJUST_TYPE on erp_inv_cost_adjust (adjust_type) ;
 CREATE TABLE erp_inv_stock_balance(
   id INT8 NOT NULL ,
   org_id INT8  ,
@@ -264,6 +292,12 @@ CREATE TABLE erp_inv_stock_balance(
   constraint PK_erp_inv_stock_balance primary key (id)
 );
 
+create index IDX_INV_STOCK_BALANCE_MATERIAL_ID on erp_inv_stock_balance (material_id) ;
+create index IDX_INV_STOCK_BALANCE_SKU_ID on erp_inv_stock_balance (sku_id) ;
+create index IDX_INV_STOCK_BALANCE_WAREHOUSE_ID on erp_inv_stock_balance (warehouse_id) ;
+create index IDX_INV_STOCK_BALANCE_LOCATION_ID on erp_inv_stock_balance (location_id) ;
+create index IDX_INV_STOCK_BALANCE_CURRENCY_ID on erp_inv_stock_balance (currency_id) ;
+create index IDX_INV_STOCK_BALANCE_OWNER_ID on erp_inv_stock_balance (owner_id) ;
 CREATE TABLE erp_inv_reservation(
   id INT8 NOT NULL ,
   code VARCHAR(50) NOT NULL ,
@@ -284,6 +318,9 @@ CREATE TABLE erp_inv_reservation(
   constraint PK_erp_inv_reservation primary key (id)
 );
 
+create index IDX_INV_RESERVATION_ORG_STATUS on erp_inv_reservation (org_id,status) ;
+create index IDX_INV_RESERVATION_ORG_BUSINESS_DATE on erp_inv_reservation (org_id,business_date) ;
+create index IDX_INV_RESERVATION_RESERVED_FOR_PARTNER_ID on erp_inv_reservation (reserved_for_partner_id) ;
 CREATE TABLE erp_inv_ownership_transfer(
   id INT8 NOT NULL ,
   code VARCHAR(50) NOT NULL ,
@@ -311,6 +348,13 @@ CREATE TABLE erp_inv_ownership_transfer(
   constraint PK_erp_inv_ownership_transfer primary key (id)
 );
 
+create index IDX_INV_OWNERSHIP_TRANSFER_ORG_DOC_STATUS on erp_inv_ownership_transfer (org_id,doc_status) ;
+create index IDX_INV_OWNERSHIP_TRANSFER_ORG_BUSINESS_DATE on erp_inv_ownership_transfer (org_id,business_date) ;
+create index IDX_INV_OWNERSHIP_TRANSFER_PARTNER_ID on erp_inv_ownership_transfer (partner_id) ;
+create index IDX_INV_OWNERSHIP_TRANSFER_WAREHOUSE_ID on erp_inv_ownership_transfer (warehouse_id) ;
+create index IDX_INV_OWNERSHIP_TRANSFER_SOURCE_LOC_ID on erp_inv_ownership_transfer (source_loc_id) ;
+create index IDX_INV_OWNERSHIP_TRANSFER_DEST_LOC_ID on erp_inv_ownership_transfer (dest_loc_id) ;
+create index IDX_INV_OWNERSHIP_TRANSFER_CURRENCY_ID on erp_inv_ownership_transfer (currency_id) ;
 CREATE TABLE erp_inv_landed_cost(
   id INT8 NOT NULL ,
   code VARCHAR(50) NOT NULL ,
@@ -339,6 +383,8 @@ CREATE TABLE erp_inv_landed_cost(
   constraint PK_erp_inv_landed_cost primary key (id)
 );
 
+create index IDX_INV_LANDED_COST_RECEIVE_ID on erp_inv_landed_cost (receive_id) ;
+create index IDX_INV_LANDED_COST_DOC_STATUS on erp_inv_landed_cost (doc_status) ;
 CREATE TABLE erp_inv_picking_order(
   id INT8 NOT NULL ,
   code VARCHAR(50) NOT NULL ,
@@ -359,6 +405,10 @@ CREATE TABLE erp_inv_picking_order(
   constraint PK_erp_inv_picking_order primary key (id)
 );
 
+create index IDX_INV_PICKING_ORDER_ORG_DOC_STATUS on erp_inv_picking_order (org_id,doc_status) ;
+create index IDX_INV_PICKING_ORDER_ORG_BUSINESS_DATE on erp_inv_picking_order (org_id,business_date) ;
+create index IDX_INV_PICKING_ORDER_WAREHOUSE_ID on erp_inv_picking_order (warehouse_id) ;
+create index IDX_INV_PICKING_ORDER_PICKER_ID on erp_inv_picking_order (picker_id) ;
 CREATE TABLE erp_inv_transfer_order_line(
   id INT8 NOT NULL ,
   transfer_id INT8 NOT NULL ,
@@ -378,6 +428,10 @@ CREATE TABLE erp_inv_transfer_order_line(
   constraint PK_erp_inv_transfer_order_line primary key (id)
 );
 
+create index IDX_INV_TRANSFER_ORDER_LINE_TRANSFER_ID on erp_inv_transfer_order_line (transfer_id) ;
+create index IDX_INV_TRANSFER_ORDER_LINE_MATERIAL_ID on erp_inv_transfer_order_line (material_id) ;
+create index IDX_INV_TRANSFER_ORDER_LINE_SKU_ID on erp_inv_transfer_order_line (sku_id) ;
+create index IDX_INV_TRANSFER_ORDER_LINE_UO_M_ID on erp_inv_transfer_order_line (uo_m_id) ;
 CREATE TABLE erp_inv_stock_take_line(
   id INT8 NOT NULL ,
   take_id INT8 NOT NULL ,
@@ -402,6 +456,11 @@ CREATE TABLE erp_inv_stock_take_line(
   constraint PK_erp_inv_stock_take_line primary key (id)
 );
 
+create index IDX_INV_STOCK_TAKE_LINE_TAKE_ID on erp_inv_stock_take_line (take_id) ;
+create index IDX_INV_STOCK_TAKE_LINE_MATERIAL_ID on erp_inv_stock_take_line (material_id) ;
+create index IDX_INV_STOCK_TAKE_LINE_SKU_ID on erp_inv_stock_take_line (sku_id) ;
+create index IDX_INV_STOCK_TAKE_LINE_UO_M_ID on erp_inv_stock_take_line (uo_m_id) ;
+create index IDX_INV_STOCK_TAKE_LINE_LOCATION_ID on erp_inv_stock_take_line (location_id) ;
 CREATE TABLE erp_inv_stock_move_line(
   id INT8 NOT NULL ,
   move_id INT8 NOT NULL ,
@@ -427,6 +486,13 @@ CREATE TABLE erp_inv_stock_move_line(
   constraint PK_erp_inv_stock_move_line primary key (id)
 );
 
+create index IDX_INV_STOCK_MOVE_LINE_MOVE_ID on erp_inv_stock_move_line (move_id) ;
+create index IDX_INV_STOCK_MOVE_LINE_MATERIAL_ID on erp_inv_stock_move_line (material_id) ;
+create index IDX_INV_STOCK_MOVE_LINE_SKU_ID on erp_inv_stock_move_line (sku_id) ;
+create index IDX_INV_STOCK_MOVE_LINE_UO_M_ID on erp_inv_stock_move_line (uo_m_id) ;
+create index IDX_INV_STOCK_MOVE_LINE_CURRENCY_ID on erp_inv_stock_move_line (currency_id) ;
+create index IDX_INV_STOCK_MOVE_LINE_SOURCE_LOCATION_ID on erp_inv_stock_move_line (source_location_id) ;
+create index IDX_INV_STOCK_MOVE_LINE_DEST_LOCATION_ID on erp_inv_stock_move_line (dest_location_id) ;
 CREATE TABLE erp_inv_cost_layer(
   id INT8 NOT NULL ,
   org_id INT8  ,
@@ -452,6 +518,12 @@ CREATE TABLE erp_inv_cost_layer(
   constraint PK_erp_inv_cost_layer primary key (id)
 );
 
+create index IDX_INV_COST_LAYER_MATERIAL_ID on erp_inv_cost_layer (material_id) ;
+create index IDX_INV_COST_LAYER_SKU_ID on erp_inv_cost_layer (sku_id) ;
+create index IDX_INV_COST_LAYER_WAREHOUSE_ID on erp_inv_cost_layer (warehouse_id) ;
+create index IDX_INV_COST_LAYER_CURRENCY_ID on erp_inv_cost_layer (currency_id) ;
+create index IDX_INV_COST_LAYER_INCOMING_MOVE_ID on erp_inv_cost_layer (incoming_move_id) ;
+create index IDX_INV_COST_LAYER_ACCT_SCHEMA_ID on erp_inv_cost_layer (acct_schema_id) ;
 CREATE TABLE erp_inv_cost_adjust_line(
   id INT8 NOT NULL ,
   adjust_id INT8 NOT NULL ,
@@ -475,6 +547,9 @@ CREATE TABLE erp_inv_cost_adjust_line(
   constraint PK_erp_inv_cost_adjust_line primary key (id)
 );
 
+create index IDX_INV_COST_ADJUST_LINE_ADJUST_ID on erp_inv_cost_adjust_line (adjust_id) ;
+create index IDX_INV_COST_ADJUST_LINE_MATERIAL_ID on erp_inv_cost_adjust_line (material_id) ;
+create index IDX_INV_COST_ADJUST_LINE_WAREHOUSE_ID on erp_inv_cost_adjust_line (warehouse_id) ;
 CREATE TABLE erp_inv_reservation_line(
   id INT8 NOT NULL ,
   reservation_id INT8 NOT NULL ,
@@ -497,6 +572,12 @@ CREATE TABLE erp_inv_reservation_line(
   constraint PK_erp_inv_reservation_line primary key (id)
 );
 
+create index IDX_INV_RESERVATION_LINE_RESERVATION_ID on erp_inv_reservation_line (reservation_id) ;
+create index IDX_INV_RESERVATION_LINE_MATERIAL_ID on erp_inv_reservation_line (material_id) ;
+create index IDX_INV_RESERVATION_LINE_SKU_ID on erp_inv_reservation_line (sku_id) ;
+create index IDX_INV_RESERVATION_LINE_WAREHOUSE_ID on erp_inv_reservation_line (warehouse_id) ;
+create index IDX_INV_RESERVATION_LINE_LOCATION_ID on erp_inv_reservation_line (location_id) ;
+create index IDX_INV_RESERVATION_LINE_UOM_ID on erp_inv_reservation_line (uom_id) ;
 CREATE TABLE erp_inv_ownership_transfer_line(
   id INT8 NOT NULL ,
   transfer_id INT8 NOT NULL ,
@@ -519,6 +600,9 @@ CREATE TABLE erp_inv_ownership_transfer_line(
   constraint PK_erp_inv_ownership_transfer_line primary key (id)
 );
 
+create index IDX_INV_OWNERSHIP_TRANSFER_LINE_TRANSFER_ID on erp_inv_ownership_transfer_line (transfer_id) ;
+create index IDX_INV_OWNERSHIP_TRANSFER_LINE_MATERIAL_ID on erp_inv_ownership_transfer_line (material_id) ;
+create index IDX_INV_OWNERSHIP_TRANSFER_LINE_SKU_ID on erp_inv_ownership_transfer_line (sku_id) ;
 CREATE TABLE erp_inv_landed_cost_line(
   id INT8 NOT NULL ,
   landed_cost_id INT8 NOT NULL ,
@@ -536,6 +620,7 @@ CREATE TABLE erp_inv_landed_cost_line(
   constraint PK_erp_inv_landed_cost_line primary key (id)
 );
 
+create index IDX_INV_LANDED_COST_LINE_LANDED_COST_ID on erp_inv_landed_cost_line (landed_cost_id) ;
 CREATE TABLE erp_inv_picking_order_line(
   id INT8 NOT NULL ,
   picking_id INT8 NOT NULL ,
@@ -557,6 +642,11 @@ CREATE TABLE erp_inv_picking_order_line(
   constraint PK_erp_inv_picking_order_line primary key (id)
 );
 
+create index IDX_INV_PICKING_ORDER_LINE_PICKING_ID on erp_inv_picking_order_line (picking_id) ;
+create index IDX_INV_PICKING_ORDER_LINE_MATERIAL_ID on erp_inv_picking_order_line (material_id) ;
+create index IDX_INV_PICKING_ORDER_LINE_SKU_ID on erp_inv_picking_order_line (sku_id) ;
+create index IDX_INV_PICKING_ORDER_LINE_UO_M_ID on erp_inv_picking_order_line (uo_m_id) ;
+create index IDX_INV_PICKING_ORDER_LINE_SOURCE_LOCATION_ID on erp_inv_picking_order_line (source_location_id) ;
 CREATE TABLE erp_inv_stock_ledger(
   id INT8 NOT NULL ,
   code VARCHAR(50) NOT NULL ,
@@ -589,6 +679,16 @@ CREATE TABLE erp_inv_stock_ledger(
   constraint PK_erp_inv_stock_ledger primary key (id)
 );
 
+create index IDX_INV_STOCK_LEDGER_ORG_BUSINESS_DATE on erp_inv_stock_ledger (org_id,business_date) ;
+create index IDX_INV_STOCK_LEDGER_MOVE_ID on erp_inv_stock_ledger (move_id) ;
+create index IDX_INV_STOCK_LEDGER_MOVE_LINE_ID on erp_inv_stock_ledger (move_line_id) ;
+create index IDX_INV_STOCK_LEDGER_MATERIAL_ID on erp_inv_stock_ledger (material_id) ;
+create index IDX_INV_STOCK_LEDGER_SKU_ID on erp_inv_stock_ledger (sku_id) ;
+create index IDX_INV_STOCK_LEDGER_WAREHOUSE_ID on erp_inv_stock_ledger (warehouse_id) ;
+create index IDX_INV_STOCK_LEDGER_LOCATION_ID on erp_inv_stock_ledger (location_id) ;
+create index IDX_INV_STOCK_LEDGER_ACCT_SCHEMA_ID on erp_inv_stock_ledger (acct_schema_id) ;
+create index IDX_INV_STOCK_LEDGER_CURRENCY_ID on erp_inv_stock_ledger (currency_id) ;
+create index IDX_INV_STOCK_LEDGER_OWNER_ID on erp_inv_stock_ledger (owner_id) ;
 
       COMMENT ON TABLE erp_md_warehouse IS '仓库';
                 

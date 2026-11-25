@@ -1,10 +1,10 @@
 {
-  "id": "14",
+  "id": "701",
   "direction": "PAYABLE",
-  "sourceBillType": "AP_INVOICE",
-  "sourceBillCode": "@var:ErpFinVoucherBillR@billCode",
+  "sourceBillType": "@var:NopSysChangeLog@newValue_4",
+  "sourceBillCode": "@var:ErpFinArApItem@sourceBillCode",
   "status": "CANCELLED",
-  "partnerId": "1",
+  "partnerId": "@var:NopSysChangeLog@newValue_17",
   "amountFunctional": 150.0000,
   "openAmountFunctional": 0.0000,
   "settledAmountFunctional": 0.0000

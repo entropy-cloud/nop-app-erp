@@ -53,6 +53,7 @@ CREATE TABLE erp_b2b_code_mapping(
   constraint PK_erp_b2b_code_mapping primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_B2B_CODE_MAPPING_PARTNER_ID on erp_b2b_code_mapping (PARTNER_ID) ;
 CREATE TABLE erp_b2b_partner_profile(
   ID BIGINT NOT NULL    COMMENT 'ID',
   CODE VARCHAR(50) NOT NULL    COMMENT '编码',
@@ -83,6 +84,8 @@ CREATE TABLE erp_b2b_partner_profile(
   constraint PK_erp_b2b_partner_profile primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_B2B_PARTNER_PROFILE_ORG_STATUS on erp_b2b_partner_profile (ORG_ID,STATUS) ;
+create index IDX_B2B_PARTNER_PROFILE_PARTNER_ID on erp_b2b_partner_profile (PARTNER_ID) ;
 CREATE TABLE erp_b2b_mft_certificate(
   ID BIGINT NOT NULL    COMMENT 'ID',
   ORG_ID BIGINT NULL    COMMENT '业务组织',
@@ -108,6 +111,7 @@ CREATE TABLE erp_b2b_mft_certificate(
   constraint PK_erp_b2b_mft_certificate primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_B2B_MFT_CERTIFICATE_PARTNER_ID on erp_b2b_mft_certificate (PARTNER_ID) ;
 CREATE TABLE erp_b2b_edi_doc(
   ID BIGINT NOT NULL    COMMENT 'ID',
   CODE VARCHAR(50) NOT NULL    COMMENT '事务编码',
@@ -133,6 +137,9 @@ CREATE TABLE erp_b2b_edi_doc(
   constraint PK_erp_b2b_edi_doc primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_B2B_EDI_DOC_FORMAT_ID on erp_b2b_edi_doc (FORMAT_ID) ;
+create index IDX_B2B_EDI_DOC_ATTACHMENT_FILE_ID on erp_b2b_edi_doc (ATTACHMENT_FILE_ID) ;
+create index IDX_B2B_EDI_DOC_ORG_BUSINESS_DATE on erp_b2b_edi_doc (ORG_ID,BUSINESS_DATE) ;
 CREATE TABLE erp_b2b_partner_credential(
   ID BIGINT NOT NULL    COMMENT 'ID',
   PARTNER_PROFILE_ID BIGINT NOT NULL    COMMENT '伙伴档案',
@@ -152,6 +159,7 @@ CREATE TABLE erp_b2b_partner_credential(
   constraint PK_erp_b2b_partner_credential primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_B2B_PARTNER_CREDENTIAL_PARTNER_PROFILE_ID on erp_b2b_partner_credential (PARTNER_PROFILE_ID) ;
 CREATE TABLE erp_b2b_test_exchange(
   ID BIGINT NOT NULL    COMMENT 'ID',
   PARTNER_PROFILE_ID BIGINT NOT NULL    COMMENT '伙伴档案',
@@ -175,6 +183,7 @@ CREATE TABLE erp_b2b_test_exchange(
   constraint PK_erp_b2b_test_exchange primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_B2B_TEST_EXCHANGE_PARTNER_PROFILE_ID on erp_b2b_test_exchange (PARTNER_PROFILE_ID) ;
 CREATE TABLE erp_b2b_certification_checklist(
   ID BIGINT NOT NULL    COMMENT 'ID',
   PARTNER_PROFILE_ID BIGINT NOT NULL    COMMENT '伙伴档案',
@@ -195,6 +204,7 @@ CREATE TABLE erp_b2b_certification_checklist(
   constraint PK_erp_b2b_certification_checklist primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_B2B_CERTIFICATION_CHECKLIST_PARTNER_PROFILE_ID on erp_b2b_certification_checklist (PARTNER_PROFILE_ID) ;
 CREATE TABLE erp_b2b_mft_config(
   ID BIGINT NOT NULL    COMMENT 'ID',
   ORG_ID BIGINT NULL    COMMENT '业务组织',
@@ -229,6 +239,10 @@ CREATE TABLE erp_b2b_mft_config(
   constraint PK_erp_b2b_mft_config primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_B2B_MFT_CONFIG_PARTNER_ID on erp_b2b_mft_config (PARTNER_ID) ;
+create index IDX_B2B_MFT_CONFIG_LOCAL_AS2_ID on erp_b2b_mft_config (LOCAL_AS2_ID) ;
+create index IDX_B2B_MFT_CONFIG_REMOTE_AS2_ID on erp_b2b_mft_config (REMOTE_AS2_ID) ;
+create index IDX_B2B_MFT_CONFIG_CERT_ID on erp_b2b_mft_config (CERT_ID) ;
 CREATE TABLE erp_b2b_asn(
   ID BIGINT NOT NULL    COMMENT 'ID',
   CODE VARCHAR(50) NOT NULL    COMMENT 'ASN 编码',
@@ -253,6 +267,10 @@ CREATE TABLE erp_b2b_asn(
   constraint PK_erp_b2b_asn primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_B2B_ASN_ORG_STATUS on erp_b2b_asn (ORG_ID,STATUS) ;
+create index IDX_B2B_ASN_SOURCE_EDI_DOC_ID on erp_b2b_asn (SOURCE_EDI_DOC_ID) ;
+create index IDX_B2B_ASN_PARTNER_ID on erp_b2b_asn (PARTNER_ID) ;
+create index IDX_B2B_ASN_ORG_BUSINESS_DATE on erp_b2b_asn (ORG_ID,BUSINESS_DATE) ;
 CREATE TABLE erp_b2b_edi_log(
   ID BIGINT NOT NULL    COMMENT 'ID',
   EDI_DOC_ID BIGINT NULL    COMMENT 'EDI 事务 ID',
@@ -273,6 +291,7 @@ CREATE TABLE erp_b2b_edi_log(
   constraint PK_erp_b2b_edi_log primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_B2B_EDI_LOG_EDI_DOC_ID on erp_b2b_edi_log (EDI_DOC_ID) ;
 CREATE TABLE erp_b2b_mft_log(
   ID BIGINT NOT NULL    COMMENT 'ID',
   ORG_ID BIGINT NULL    COMMENT '业务组织',
@@ -306,6 +325,9 @@ CREATE TABLE erp_b2b_mft_log(
   constraint PK_erp_b2b_mft_log primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_B2B_MFT_LOG_ORG_STATUS on erp_b2b_mft_log (ORG_ID,STATUS) ;
+create index IDX_B2B_MFT_LOG_CONFIG_ID on erp_b2b_mft_log (CONFIG_ID) ;
+create index IDX_B2B_MFT_LOG_MESSAGE_ID on erp_b2b_mft_log (MESSAGE_ID) ;
 CREATE TABLE erp_b2b_asn_line(
   ID BIGINT NOT NULL    COMMENT 'ID',
   ASN_ID BIGINT NOT NULL    COMMENT 'ASN ID',
@@ -324,6 +346,8 @@ CREATE TABLE erp_b2b_asn_line(
   constraint PK_erp_b2b_asn_line primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_B2B_ASN_LINE_ASN_ID on erp_b2b_asn_line (ASN_ID) ;
+create index IDX_B2B_ASN_LINE_MATERIAL_ID on erp_b2b_asn_line (MATERIAL_ID) ;
 
    ALTER TABLE erp_md_organization COMMENT 'ErpMdOrganization';
                 

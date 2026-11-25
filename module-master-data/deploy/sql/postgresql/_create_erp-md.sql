@@ -15,6 +15,7 @@ CREATE TABLE erp_md_material_category(
   constraint PK_erp_md_material_category primary key (id)
 );
 
+create index IDX_MD_MATERIAL_CATEGORY_PARENT_ID on erp_md_material_category (parent_id) ;
 CREATE TABLE erp_md_uom(
   id INT8 NOT NULL ,
   code VARCHAR(20) NOT NULL ,
@@ -110,6 +111,7 @@ CREATE TABLE erp_md_settlement_method(
   constraint PK_erp_md_settlement_method primary key (id)
 );
 
+create index IDX_MD_SETTLEMENT_METHOD_DEFAULT_FUND_ACCOUNT_ID on erp_md_settlement_method (default_fund_account_id) ;
 CREATE TABLE erp_md_partner_address(
   id INT8 NOT NULL ,
   partner_id INT8 NOT NULL ,
@@ -127,6 +129,7 @@ CREATE TABLE erp_md_partner_address(
   constraint PK_erp_md_partner_address primary key (id)
 );
 
+create index IDX_MD_PARTNER_ADDRESS_PARTNER_ID on erp_md_partner_address (partner_id) ;
 CREATE TABLE erp_md_partner_contact(
   id INT8 NOT NULL ,
   partner_id INT8 NOT NULL ,
@@ -145,6 +148,7 @@ CREATE TABLE erp_md_partner_contact(
   constraint PK_erp_md_partner_contact primary key (id)
 );
 
+create index IDX_MD_PARTNER_CONTACT_PARTNER_ID on erp_md_partner_contact (partner_id) ;
 CREATE TABLE erp_md_bank_account(
   id INT8 NOT NULL ,
   partner_id INT8 NOT NULL ,
@@ -163,6 +167,7 @@ CREATE TABLE erp_md_bank_account(
   constraint PK_erp_md_bank_account primary key (id)
 );
 
+create index IDX_MD_BANK_ACCOUNT_PARTNER_ID on erp_md_bank_account (partner_id) ;
 CREATE TABLE erp_md_exchange_rate(
   id INT8 NOT NULL ,
   from_currency_id INT8 NOT NULL ,
@@ -180,6 +185,8 @@ CREATE TABLE erp_md_exchange_rate(
   constraint PK_erp_md_exchange_rate primary key (id)
 );
 
+create index IDX_MD_EXCHANGE_RATE_FROM_CURRENCY_ID on erp_md_exchange_rate (from_currency_id) ;
+create index IDX_MD_EXCHANGE_RATE_TO_CURRENCY_ID on erp_md_exchange_rate (to_currency_id) ;
 CREATE TABLE erp_md_subject(
   id INT8 NOT NULL ,
   code VARCHAR(50) NOT NULL ,
@@ -209,6 +216,8 @@ CREATE TABLE erp_md_subject(
   constraint PK_erp_md_subject primary key (id)
 );
 
+create index IDX_MD_SUBJECT_PARENT_ID on erp_md_subject (parent_id) ;
+create index IDX_MD_SUBJECT_CURRENCY_ID on erp_md_subject (currency_id) ;
 CREATE TABLE erp_md_organization(
   id INT8 NOT NULL ,
   code VARCHAR(50) NOT NULL ,
@@ -226,6 +235,8 @@ CREATE TABLE erp_md_organization(
   constraint PK_erp_md_organization primary key (id)
 );
 
+create index IDX_MD_ORGANIZATION_PARENT_ID on erp_md_organization (parent_id) ;
+create index IDX_MD_ORGANIZATION_FUNCTIONAL_CURRENCY_ID on erp_md_organization (functional_currency_id) ;
 CREATE TABLE erp_md_employee(
   id INT8 NOT NULL ,
   code VARCHAR(50) NOT NULL ,
@@ -245,6 +256,7 @@ CREATE TABLE erp_md_employee(
   constraint PK_erp_md_employee primary key (id)
 );
 
+create index IDX_MD_EMPLOYEE_PARTNER_ID on erp_md_employee (partner_id) ;
 CREATE TABLE erp_md_acct_schema(
   id INT8 NOT NULL ,
   code VARCHAR(50) NOT NULL ,
@@ -265,6 +277,7 @@ CREATE TABLE erp_md_acct_schema(
   constraint PK_erp_md_acct_schema primary key (id)
 );
 
+create index IDX_MD_ACCT_SCHEMA_FUNCTIONAL_CURRENCY_ID on erp_md_acct_schema (functional_currency_id) ;
 CREATE TABLE erp_md_supplier_approval(
   id INT8 NOT NULL ,
   partner_id INT8 NOT NULL ,
@@ -287,6 +300,9 @@ CREATE TABLE erp_md_supplier_approval(
   constraint PK_erp_md_supplier_approval primary key (id)
 );
 
+create index IDX_MD_SUPPLIER_APPROVAL_ORG_STATUS on erp_md_supplier_approval (org_id,status) ;
+create index IDX_MD_SUPPLIER_APPROVAL_PARTNER_ID on erp_md_supplier_approval (partner_id) ;
+create index IDX_MD_SUPPLIER_APPROVAL_MATERIAL_CATEGORY_ID on erp_md_supplier_approval (material_category_id) ;
 CREATE TABLE erp_sys_config(
   id INT8 NOT NULL ,
   config_key VARCHAR(200) NOT NULL ,
@@ -322,6 +338,7 @@ CREATE TABLE erp_md_warehouse(
   constraint PK_erp_md_warehouse primary key (id)
 );
 
+create index IDX_MD_WAREHOUSE_MANAGER_ID on erp_md_warehouse (manager_id) ;
 CREATE TABLE erp_md_cost_center(
   id INT8 NOT NULL ,
   code VARCHAR(50) NOT NULL ,
@@ -341,6 +358,8 @@ CREATE TABLE erp_md_cost_center(
   constraint PK_erp_md_cost_center primary key (id)
 );
 
+create index IDX_MD_COST_CENTER_MANAGER_ID on erp_md_cost_center (manager_id) ;
+create index IDX_MD_COST_CENTER_PARENT_ID on erp_md_cost_center (parent_id) ;
 CREATE TABLE erp_md_acct_schema_coa(
   id INT8 NOT NULL ,
   acct_schema_id INT8 NOT NULL ,
@@ -355,6 +374,7 @@ CREATE TABLE erp_md_acct_schema_coa(
   constraint PK_erp_md_acct_schema_coa primary key (id)
 );
 
+create index IDX_MD_ACCT_SCHEMA_COA_ACCT_SCHEMA_ID on erp_md_acct_schema_coa (acct_schema_id) ;
 CREATE TABLE erp_md_subject_mapping(
   id INT8 NOT NULL ,
   source_subject_id INT8 NOT NULL ,
@@ -369,6 +389,7 @@ CREATE TABLE erp_md_subject_mapping(
   constraint PK_erp_md_subject_mapping primary key (id)
 );
 
+create index IDX_MD_SUBJECT_MAPPING_TARGET_SCHEMA on erp_md_subject_mapping (target_acct_schema_id) ;
 CREATE TABLE erp_md_material(
   id INT8 NOT NULL ,
   code VARCHAR(50) NOT NULL ,
@@ -407,6 +428,10 @@ CREATE TABLE erp_md_material(
   constraint PK_erp_md_material primary key (id)
 );
 
+create index IDX_MD_MATERIAL_CATEGORY_ID on erp_md_material (category_id) ;
+create index IDX_MD_MATERIAL_UOM_ID on erp_md_material (uom_id) ;
+create index IDX_MD_MATERIAL_DEFAULT_WAREHOUSE_ID on erp_md_material (default_warehouse_id) ;
+create index IDX_MD_MATERIAL_DEFAULT_TAX_RATE_ID on erp_md_material (default_tax_rate_id) ;
 CREATE TABLE erp_md_location(
   id INT8 NOT NULL ,
   warehouse_id INT8 NOT NULL ,
@@ -423,6 +448,8 @@ CREATE TABLE erp_md_location(
   constraint PK_erp_md_location primary key (id)
 );
 
+create index IDX_MD_LOCATION_WAREHOUSE_ID on erp_md_location (warehouse_id) ;
+create index IDX_MD_LOCATION_PARENT_ID on erp_md_location (parent_id) ;
 CREATE TABLE erp_md_material_customs(
   id INT8 NOT NULL ,
   code VARCHAR(50) NOT NULL ,
@@ -451,6 +478,10 @@ CREATE TABLE erp_md_material_customs(
   constraint PK_erp_md_material_customs primary key (id)
 );
 
+create index IDX_MD_MATERIAL_CUSTOMS_MATERIAL_ID on erp_md_material_customs (material_id) ;
+create index IDX_MD_MATERIAL_CUSTOMS_PARTNER_ID on erp_md_material_customs (partner_id) ;
+create index IDX_MD_MATERIAL_CUSTOMS_DECL_DATE on erp_md_material_customs (declaration_date) ;
+create index IDX_MD_MATERIAL_CUSTOMS_SOURCE_BILL on erp_md_material_customs (source_bill_type,source_bill_code) ;
 CREATE TABLE erp_md_material_sku(
   id INT8 NOT NULL ,
   material_id INT8 NOT NULL ,
@@ -474,6 +505,10 @@ CREATE TABLE erp_md_material_sku(
   constraint PK_erp_md_material_sku primary key (id)
 );
 
+create index IDX_MD_MATERIAL_SKU_MATERIAL_ID on erp_md_material_sku (material_id) ;
+create index IDX_MD_MATERIAL_SKU_UOM_ID on erp_md_material_sku (uom_id) ;
+create index IDX_MD_MATERIAL_SKU_TAX_RATE_ID on erp_md_material_sku (tax_rate_id) ;
+create index IDX_MD_MATERIAL_SKU_BARCODE on erp_md_material_sku (barcode) ;
 CREATE TABLE erp_md_uom_conversion(
   id INT8 NOT NULL ,
   material_id INT8  ,
@@ -489,6 +524,9 @@ CREATE TABLE erp_md_uom_conversion(
   constraint PK_erp_md_uom_conversion primary key (id)
 );
 
+create index IDX_MD_UOM_CONVERSION_MATERIAL_ID on erp_md_uom_conversion (material_id) ;
+create index IDX_MD_UOM_CONVERSION_FROM_UOM_ID on erp_md_uom_conversion (from_uom_id) ;
+create index IDX_MD_UOM_CONVERSION_TO_UOM_ID on erp_md_uom_conversion (to_uom_id) ;
 
       COMMENT ON TABLE erp_md_material_category IS '物料分类';
                 

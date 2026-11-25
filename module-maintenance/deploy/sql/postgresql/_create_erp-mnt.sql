@@ -23,6 +23,7 @@ CREATE TABLE erp_mnt_equipment_category(
   constraint PK_erp_mnt_equipment_category primary key (id)
 );
 
+create index IDX_MNT_EQUIPMENT_CATEGORY_PARENT_ID on erp_mnt_equipment_category (parent_id) ;
 CREATE TABLE erp_ast_asset(
   id INT8  ,
   code VARCHAR(50)  ,
@@ -103,6 +104,7 @@ CREATE TABLE erp_mnt_task_template(
   constraint PK_erp_mnt_task_template primary key (id)
 );
 
+create index IDX_MNT_TASK_TEMPLATE_EQUIPMENT_CATEGORY_ID on erp_mnt_task_template (equipment_category_id) ;
 CREATE TABLE erp_mnt_equipment(
   id INT8 NOT NULL ,
   code VARCHAR(50) NOT NULL ,
@@ -128,6 +130,11 @@ CREATE TABLE erp_mnt_equipment(
   constraint PK_erp_mnt_equipment primary key (id)
 );
 
+create index IDX_MNT_EQUIPMENT_ORG_STATUS on erp_mnt_equipment (org_id,status) ;
+create index IDX_MNT_EQUIPMENT_ASSET_ID on erp_mnt_equipment (asset_id) ;
+create index IDX_MNT_EQUIPMENT_WORKCENTER_ID on erp_mnt_equipment (workcenter_id) ;
+create index IDX_MNT_EQUIPMENT_LOCATION_ID on erp_mnt_equipment (location_id) ;
+create index IDX_MNT_EQUIPMENT_CATEGORY_ID on erp_mnt_equipment (category_id) ;
 CREATE TABLE erp_mnt_maintenance_team(
   id INT8 NOT NULL ,
   code VARCHAR(50) NOT NULL ,
@@ -145,6 +152,7 @@ CREATE TABLE erp_mnt_maintenance_team(
   constraint PK_erp_mnt_maintenance_team primary key (id)
 );
 
+create index IDX_MNT_MAINTENANCE_TEAM_LEADER_ID on erp_mnt_maintenance_team (leader_id) ;
 CREATE TABLE erp_mnt_task_template_line(
   id INT8 NOT NULL ,
   template_id INT8 NOT NULL ,
@@ -163,6 +171,8 @@ CREATE TABLE erp_mnt_task_template_line(
   constraint PK_erp_mnt_task_template_line primary key (id)
 );
 
+create index IDX_MNT_TASK_TEMPLATE_LINE_TEMPLATE_ID on erp_mnt_task_template_line (template_id) ;
+create index IDX_MNT_TASK_TEMPLATE_LINE_MATERIAL_ID on erp_mnt_task_template_line (material_id) ;
 CREATE TABLE erp_mnt_schedule(
   id INT8 NOT NULL ,
   code VARCHAR(50) NOT NULL ,
@@ -190,6 +200,7 @@ CREATE TABLE erp_mnt_schedule(
   constraint PK_erp_mnt_schedule primary key (id)
 );
 
+create index IDX_MNT_SCHEDULE_EQUIPMENT_ID on erp_mnt_schedule (equipment_id) ;
 CREATE TABLE erp_mnt_request(
   id INT8 NOT NULL ,
   code VARCHAR(50) NOT NULL ,
@@ -213,6 +224,8 @@ CREATE TABLE erp_mnt_request(
   constraint PK_erp_mnt_request primary key (id)
 );
 
+create index IDX_MNT_REQUEST_STATUS on erp_mnt_request (status) ;
+create index IDX_MNT_REQUEST_EQUIPMENT_ID on erp_mnt_request (equipment_id) ;
 CREATE TABLE erp_mnt_downtime_entry(
   id INT8 NOT NULL ,
   equipment_id INT8 NOT NULL ,
@@ -231,6 +244,8 @@ CREATE TABLE erp_mnt_downtime_entry(
   constraint PK_erp_mnt_downtime_entry primary key (id)
 );
 
+create index IDX_MNT_DOWNTIME_ENTRY_EQUIPMENT_ID on erp_mnt_downtime_entry (equipment_id) ;
+create index IDX_MNT_DOWNTIME_ENTRY_RELATED_JOB_ORDER_ID on erp_mnt_downtime_entry (related_job_order_id) ;
 CREATE TABLE erp_mnt_equipment_status_log(
   id INT8 NOT NULL ,
   equipment_id INT8 NOT NULL ,
@@ -249,6 +264,7 @@ CREATE TABLE erp_mnt_equipment_status_log(
   constraint PK_erp_mnt_equipment_status_log primary key (id)
 );
 
+create index IDX_MNT_EQUIPMENT_STATUS_LOG_EQUIPMENT_CHANGE_AT on erp_mnt_equipment_status_log (equipment_id,change_at) ;
 CREATE TABLE erp_mnt_calibration(
   id INT8 NOT NULL ,
   code VARCHAR(50) NOT NULL ,
@@ -276,6 +292,9 @@ CREATE TABLE erp_mnt_calibration(
   constraint PK_erp_mnt_calibration primary key (id)
 );
 
+create index IDX_MNT_CALIBRATION_ORG_DOC_STATUS on erp_mnt_calibration (org_id,doc_status) ;
+create index IDX_MNT_CALIBRATION_ORG_BUSINESS_DATE on erp_mnt_calibration (org_id,business_date) ;
+create index IDX_MNT_CALIBRATION_EQUIPMENT_ID on erp_mnt_calibration (equipment_id) ;
 CREATE TABLE erp_mnt_maintenance_team_member(
   id INT8 NOT NULL ,
   team_id INT8 NOT NULL ,
@@ -292,6 +311,8 @@ CREATE TABLE erp_mnt_maintenance_team_member(
   constraint PK_erp_mnt_maintenance_team_member primary key (id)
 );
 
+create index IDX_MNT_MAINTENANCE_TEAM_MEMBER_TEAM_ID on erp_mnt_maintenance_team_member (team_id) ;
+create index IDX_MNT_MAINTENANCE_TEAM_MEMBER_EMPLOYEE_ID on erp_mnt_maintenance_team_member (employee_id) ;
 CREATE TABLE erp_mnt_visit(
   id INT8 NOT NULL ,
   code VARCHAR(50) NOT NULL ,
@@ -323,6 +344,10 @@ CREATE TABLE erp_mnt_visit(
   constraint PK_erp_mnt_visit primary key (id)
 );
 
+create index IDX_MNT_VISIT_ORG_STATUS on erp_mnt_visit (org_id,status) ;
+create index IDX_MNT_VISIT_ORG_BUSINESS_DATE on erp_mnt_visit (org_id,business_date) ;
+create index IDX_MNT_VISIT_SCHEDULE_ID on erp_mnt_visit (schedule_id) ;
+create index IDX_MNT_VISIT_EQUIPMENT_ID on erp_mnt_visit (equipment_id) ;
 CREATE TABLE erp_mnt_visit_task(
   id INT8 NOT NULL ,
   visit_id INT8 NOT NULL ,
@@ -342,6 +367,8 @@ CREATE TABLE erp_mnt_visit_task(
   constraint PK_erp_mnt_visit_task primary key (id)
 );
 
+create index IDX_MNT_VISIT_TASK_STATUS on erp_mnt_visit_task (status) ;
+create index IDX_MNT_VISIT_TASK_VISIT_ID on erp_mnt_visit_task (visit_id) ;
 CREATE TABLE erp_mnt_spare_part_usage(
   id INT8 NOT NULL ,
   code VARCHAR(50) NOT NULL ,
@@ -369,6 +396,12 @@ CREATE TABLE erp_mnt_spare_part_usage(
   constraint PK_erp_mnt_spare_part_usage primary key (id)
 );
 
+create index IDX_MNT_SPARE_PART_USAGE_ORG_DOC_STATUS on erp_mnt_spare_part_usage (org_id,doc_status) ;
+create index IDX_MNT_SPARE_PART_USAGE_ORG_BUSINESS_DATE on erp_mnt_spare_part_usage (org_id,business_date) ;
+create index IDX_MNT_SPARE_PART_USAGE_VISIT_ID on erp_mnt_spare_part_usage (visit_id) ;
+create index IDX_MNT_SPARE_PART_USAGE_REQUEST_ID on erp_mnt_spare_part_usage (request_id) ;
+create index IDX_MNT_SPARE_PART_USAGE_EQUIPMENT_ID on erp_mnt_spare_part_usage (equipment_id) ;
+create index IDX_MNT_SPARE_PART_USAGE_WAREHOUSE_ID on erp_mnt_spare_part_usage (warehouse_id) ;
 CREATE TABLE erp_mnt_spare_part_usage_line(
   id INT8 NOT NULL ,
   spare_part_usage_id INT8 NOT NULL ,
@@ -389,6 +422,9 @@ CREATE TABLE erp_mnt_spare_part_usage_line(
   constraint PK_erp_mnt_spare_part_usage_line primary key (id)
 );
 
+create index IDX_MNT_SPARE_PART_USAGE_LINE_SPARE_PART_USAGE_ID on erp_mnt_spare_part_usage_line (spare_part_usage_id) ;
+create index IDX_MNT_SPARE_PART_USAGE_LINE_MATERIAL_ID on erp_mnt_spare_part_usage_line (material_id) ;
+create index IDX_MNT_SPARE_PART_USAGE_LINE_UO_M_ID on erp_mnt_spare_part_usage_line (uo_m_id) ;
 
       COMMENT ON TABLE erp_md_location IS '库位';
                 

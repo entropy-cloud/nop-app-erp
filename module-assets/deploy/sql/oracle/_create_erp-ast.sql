@@ -76,6 +76,11 @@ CREATE TABLE erp_ast_asset_category(
   constraint PK_erp_ast_asset_category primary key (ID)
 );
 
+create index IDX_AST_ASSET_CATEGORY_SUBJECT_ID on erp_ast_asset_category (SUBJECT_ID) ;
+create index IDX_AST_ASSET_CATEGORY_DEPRECIATION_SUBJECT_ID on erp_ast_asset_category (DEPRECIATION_SUBJECT_ID) ;
+create index IDX_AST_ASSET_CATEGORY_EXPENSE_SUBJECT_ID on erp_ast_asset_category (EXPENSE_SUBJECT_ID) ;
+create index IDX_AST_ASSET_CATEGORY_DISPOSAL_GAIN_LOSS_SUBJECT_ID on erp_ast_asset_category (DISPOSAL_GAIN_LOSS_SUBJECT_ID) ;
+create index IDX_AST_ASSET_CATEGORY_CIP_SUBJECT_ID on erp_ast_asset_category (CIP_SUBJECT_ID) ;
 CREATE TABLE erp_ast_asset_model(
   ID NUMBER(20) NOT NULL ,
   CODE VARCHAR2(50) NOT NULL ,
@@ -92,6 +97,7 @@ CREATE TABLE erp_ast_asset_model(
   constraint PK_erp_ast_asset_model primary key (ID)
 );
 
+create index IDX_AST_ASSET_MODEL_CATEGORY_ID on erp_ast_asset_model (CATEGORY_ID) ;
 CREATE TABLE erp_ast_asset_capitalization(
   ID NUMBER(20) NOT NULL ,
   CODE VARCHAR2(50) NOT NULL ,
@@ -125,6 +131,10 @@ CREATE TABLE erp_ast_asset_capitalization(
   constraint PK_erp_ast_asset_capitalization primary key (ID)
 );
 
+create index IDX_AST_ASSET_CAPITALIZATION_ORG_DOC_STATUS on erp_ast_asset_capitalization (ORG_ID,DOC_STATUS) ;
+create index IDX_AST_ASSET_CAPITALIZATION_ORG_BUSINESS_DATE on erp_ast_asset_capitalization (ORG_ID,BUSINESS_DATE) ;
+create index IDX_AST_ASSET_CAPITALIZATION_CATEGORY_ID on erp_ast_asset_capitalization (CATEGORY_ID) ;
+create index IDX_AST_ASSET_CAPITALIZATION_CURRENCY_ID on erp_ast_asset_capitalization (CURRENCY_ID) ;
 CREATE TABLE erp_ast_inventory(
   ID NUMBER(20) NOT NULL ,
   CODE VARCHAR2(50) NOT NULL ,
@@ -160,6 +170,10 @@ CREATE TABLE erp_ast_inventory(
   constraint PK_erp_ast_inventory primary key (ID)
 );
 
+create index IDX_AST_INVENTORY_ORG_STATUS on erp_ast_inventory (ORG_ID,STATUS) ;
+create index IDX_AST_INVENTORY_ORG_BUSINESS_DATE on erp_ast_inventory (ORG_ID,BUSINESS_DATE) ;
+create index IDX_AST_INVENTORY_RANGE_DEPARTMENT_ID on erp_ast_inventory (RANGE_DEPARTMENT_ID) ;
+create index IDX_AST_INVENTORY_RANGE_CATEGORY_ID on erp_ast_inventory (RANGE_CATEGORY_ID) ;
 CREATE TABLE erp_ast_asset(
   ID NUMBER(20) NOT NULL ,
   CODE VARCHAR2(50) NOT NULL ,
@@ -194,6 +208,14 @@ CREATE TABLE erp_ast_asset(
   constraint PK_erp_ast_asset primary key (ID)
 );
 
+create index IDX_AST_ASSET_ORG_STATUS on erp_ast_asset (ORG_ID,STATUS) ;
+create index IDX_AST_ASSET_CATEGORY_ID on erp_ast_asset (CATEGORY_ID) ;
+create index IDX_AST_ASSET_CURRENCY_ID on erp_ast_asset (CURRENCY_ID) ;
+create index IDX_AST_ASSET_DEPARTMENT_ID on erp_ast_asset (DEPARTMENT_ID) ;
+create index IDX_AST_ASSET_LOCATION_ID on erp_ast_asset (LOCATION_ID) ;
+create index IDX_AST_ASSET_EMPLOYEE_ID on erp_ast_asset (EMPLOYEE_ID) ;
+create index IDX_AST_ASSET_STAFF_ID on erp_ast_asset (STAFF_ID) ;
+create index IDX_AST_ASSET_MODEL_ID on erp_ast_asset (MODEL_ID) ;
 CREATE TABLE erp_ast_asset_action_log(
   ID NUMBER(20) NOT NULL ,
   ASSET_ID NUMBER(20) NOT NULL ,
@@ -218,6 +240,7 @@ CREATE TABLE erp_ast_asset_action_log(
   constraint PK_erp_ast_asset_action_log primary key (ID)
 );
 
+create index IDX_AST_ACTION_LOG_ASSET_TIME on erp_ast_asset_action_log (ASSET_ID,CREATE_TIME) ;
 CREATE TABLE erp_ast_depreciation_schedule(
   ID NUMBER(20) NOT NULL ,
   ASSET_ID NUMBER(20) NOT NULL ,
@@ -247,6 +270,11 @@ CREATE TABLE erp_ast_depreciation_schedule(
   constraint PK_erp_ast_depreciation_schedule primary key (ID)
 );
 
+create index IDX_AST_DEPRECIATION_SCHEDULE_ORG_STATUS on erp_ast_depreciation_schedule (ORG_ID,STATUS) ;
+create index IDX_AST_DEPRECIATION_SCHEDULE_ORG_BUSINESS_DATE on erp_ast_depreciation_schedule (ORG_ID,BUSINESS_DATE) ;
+create index IDX_AST_DEPRECIATION_SCHEDULE_ASSET_ID on erp_ast_depreciation_schedule (ASSET_ID) ;
+create index IDX_AST_DEPRECIATION_SCHEDULE_VOUCHER_ID on erp_ast_depreciation_schedule (VOUCHER_ID) ;
+create index IDX_AST_DEPRECIATION_SCHEDULE_CURRENCY_ID on erp_ast_depreciation_schedule (CURRENCY_ID) ;
 CREATE TABLE erp_ast_movement(
   ID NUMBER(20) NOT NULL ,
   CODE VARCHAR2(50) NOT NULL ,
@@ -284,6 +312,17 @@ CREATE TABLE erp_ast_movement(
   constraint PK_erp_ast_movement primary key (ID)
 );
 
+create index IDX_AST_MOVEMENT_ORG_DOC_STATUS on erp_ast_movement (ORG_ID,DOC_STATUS) ;
+create index IDX_AST_MOVEMENT_ORG_BUSINESS_DATE on erp_ast_movement (ORG_ID,BUSINESS_DATE) ;
+create index IDX_AST_MOVEMENT_ASSET_ID on erp_ast_movement (ASSET_ID) ;
+create index IDX_AST_MOVEMENT_FROM_DEPARTMENT_ID on erp_ast_movement (FROM_DEPARTMENT_ID) ;
+create index IDX_AST_MOVEMENT_TO_DEPARTMENT_ID on erp_ast_movement (TO_DEPARTMENT_ID) ;
+create index IDX_AST_MOVEMENT_FROM_STAFF_ID on erp_ast_movement (FROM_STAFF_ID) ;
+create index IDX_AST_MOVEMENT_TO_STAFF_ID on erp_ast_movement (TO_STAFF_ID) ;
+create index IDX_AST_MOVEMENT_FROM_LOCATION_ID on erp_ast_movement (FROM_LOCATION_ID) ;
+create index IDX_AST_MOVEMENT_TO_LOCATION_ID on erp_ast_movement (TO_LOCATION_ID) ;
+create index IDX_AST_MOVEMENT_HANDLER_ID on erp_ast_movement (HANDLER_ID) ;
+create index IDX_AST_MOVEMENT_CURRENCY_ID on erp_ast_movement (CURRENCY_ID) ;
 CREATE TABLE erp_ast_value_adjustment(
   ID NUMBER(20) NOT NULL ,
   CODE VARCHAR2(50) NOT NULL ,
@@ -314,6 +353,10 @@ CREATE TABLE erp_ast_value_adjustment(
   constraint PK_erp_ast_value_adjustment primary key (ID)
 );
 
+create index IDX_AST_VALUE_ADJUSTMENT_ORG_DOC_STATUS on erp_ast_value_adjustment (ORG_ID,DOC_STATUS) ;
+create index IDX_AST_VALUE_ADJUSTMENT_ORG_BUSINESS_DATE on erp_ast_value_adjustment (ORG_ID,BUSINESS_DATE) ;
+create index IDX_AST_VALUE_ADJUSTMENT_ASSET_ID on erp_ast_value_adjustment (ASSET_ID) ;
+create index IDX_AST_VALUE_ADJUSTMENT_CURRENCY_ID on erp_ast_value_adjustment (CURRENCY_ID) ;
 CREATE TABLE erp_ast_disposal(
   ID NUMBER(20) NOT NULL ,
   CODE VARCHAR2(50) NOT NULL ,
@@ -346,6 +389,10 @@ CREATE TABLE erp_ast_disposal(
   constraint PK_erp_ast_disposal primary key (ID)
 );
 
+create index IDX_AST_DISPOSAL_ORG_DOC_STATUS on erp_ast_disposal (ORG_ID,DOC_STATUS) ;
+create index IDX_AST_DISPOSAL_ORG_BUSINESS_DATE on erp_ast_disposal (ORG_ID,BUSINESS_DATE) ;
+create index IDX_AST_DISPOSAL_ASSET_ID on erp_ast_disposal (ASSET_ID) ;
+create index IDX_AST_DISPOSAL_CURRENCY_ID on erp_ast_disposal (CURRENCY_ID) ;
 CREATE TABLE erp_ast_cip(
   ID NUMBER(20) NOT NULL ,
   CODE VARCHAR2(50) NOT NULL ,
@@ -377,6 +424,11 @@ CREATE TABLE erp_ast_cip(
   constraint PK_erp_ast_cip primary key (ID)
 );
 
+create index IDX_AST_CIP_ORG_STATUS on erp_ast_cip (ORG_ID,STATUS) ;
+create index IDX_AST_CIP_ORG_BUSINESS_DATE on erp_ast_cip (ORG_ID,BUSINESS_DATE) ;
+create index IDX_AST_CIP_CATEGORY_ID on erp_ast_cip (CATEGORY_ID) ;
+create index IDX_AST_CIP_CURRENCY_ID on erp_ast_cip (CURRENCY_ID) ;
+create index IDX_AST_CIP_COMPLETED_ASSET_ID on erp_ast_cip (COMPLETED_ASSET_ID) ;
 CREATE TABLE erp_ast_split(
   ID NUMBER(20) NOT NULL ,
   CODE VARCHAR2(50) NOT NULL ,
@@ -405,6 +457,10 @@ CREATE TABLE erp_ast_split(
   constraint PK_erp_ast_split primary key (ID)
 );
 
+create index IDX_AST_SPLIT_ORG_DOC_STATUS on erp_ast_split (ORG_ID,DOC_STATUS) ;
+create index IDX_AST_SPLIT_ORG_BUSINESS_DATE on erp_ast_split (ORG_ID,BUSINESS_DATE) ;
+create index IDX_AST_SPLIT_SOURCE_ASSET_ID on erp_ast_split (SOURCE_ASSET_ID) ;
+create index IDX_AST_SPLIT_CURRENCY_ID on erp_ast_split (CURRENCY_ID) ;
 CREATE TABLE erp_ast_merge(
   ID NUMBER(20) NOT NULL ,
   CODE VARCHAR2(50) NOT NULL ,
@@ -433,6 +489,10 @@ CREATE TABLE erp_ast_merge(
   constraint PK_erp_ast_merge primary key (ID)
 );
 
+create index IDX_AST_MERGE_ORG_DOC_STATUS on erp_ast_merge (ORG_ID,DOC_STATUS) ;
+create index IDX_AST_MERGE_ORG_BUSINESS_DATE on erp_ast_merge (ORG_ID,BUSINESS_DATE) ;
+create index IDX_AST_MERGE_TARGET_ASSET_ID on erp_ast_merge (TARGET_ASSET_ID) ;
+create index IDX_AST_MERGE_CURRENCY_ID on erp_ast_merge (CURRENCY_ID) ;
 CREATE TABLE erp_ast_maintenance(
   ID NUMBER(20) NOT NULL ,
   CODE VARCHAR2(50) NOT NULL ,
@@ -466,6 +526,10 @@ CREATE TABLE erp_ast_maintenance(
   constraint PK_erp_ast_maintenance primary key (ID)
 );
 
+create index IDX_AST_MAINTENANCE_ORG_STATUS on erp_ast_maintenance (ORG_ID,STATUS) ;
+create index IDX_AST_MAINTENANCE_ASSET_ID on erp_ast_maintenance (ASSET_ID) ;
+create index IDX_AST_MAINTENANCE_VISIT_ID on erp_ast_maintenance (MAINTENANCE_VISIT_ID) ;
+create index IDX_AST_MAINTENANCE_ORG_BUSINESS_DATE on erp_ast_maintenance (ORG_ID,BUSINESS_DATE) ;
 CREATE TABLE erp_ast_inventory_line(
   ID NUMBER(20) NOT NULL ,
   INVENTORY_ID NUMBER(20) NOT NULL ,
@@ -497,6 +561,10 @@ CREATE TABLE erp_ast_inventory_line(
   constraint PK_erp_ast_inventory_line primary key (ID)
 );
 
+create index IDX_AST_INVENTORY_LINE_INVENTORY_ID on erp_ast_inventory_line (INVENTORY_ID) ;
+create index IDX_AST_INVENTORY_LINE_ASSET_ID on erp_ast_inventory_line (ASSET_ID) ;
+create index IDX_AST_INVENTORY_LINE_CATEGORY_ID on erp_ast_inventory_line (CATEGORY_ID) ;
+create index IDX_AST_INVENTORY_LINE_VARIANCE_TYPE on erp_ast_inventory_line (VARIANCE_TYPE) ;
 CREATE TABLE erp_ast_cip_cost_item(
   ID NUMBER(20) NOT NULL ,
   CIP_ID NUMBER(20) NOT NULL ,
@@ -522,6 +590,9 @@ CREATE TABLE erp_ast_cip_cost_item(
   constraint PK_erp_ast_cip_cost_item primary key (ID)
 );
 
+create index IDX_AST_CIP_COST_ITEM_CIP_ID on erp_ast_cip_cost_item (CIP_ID) ;
+create index IDX_AST_CIP_COST_ITEM_CAPITALIZATION_ID on erp_ast_cip_cost_item (CAPITALIZATION_ID) ;
+create index IDX_AST_CIP_COST_ITEM_COST_TYPE on erp_ast_cip_cost_item (COST_TYPE) ;
 CREATE TABLE erp_ast_cip_progress_billing(
   ID NUMBER(20) NOT NULL ,
   CIP_ID NUMBER(20) NOT NULL ,
@@ -545,6 +616,8 @@ CREATE TABLE erp_ast_cip_progress_billing(
   constraint PK_erp_ast_cip_progress_billing primary key (ID)
 );
 
+create index IDX_AST_CIP_PROGRESS_BILLING_CIP_ID on erp_ast_cip_progress_billing (CIP_ID) ;
+create index IDX_AST_CIP_PROGRESS_BILLING_DATE on erp_ast_cip_progress_billing (BILLING_DATE) ;
 CREATE TABLE erp_ast_split_line(
   ID NUMBER(20) NOT NULL ,
   SPLIT_ID NUMBER(20) NOT NULL ,
@@ -569,6 +642,9 @@ CREATE TABLE erp_ast_split_line(
   constraint PK_erp_ast_split_line primary key (ID)
 );
 
+create index IDX_AST_SPLIT_LINE_SPLIT_ID on erp_ast_split_line (SPLIT_ID) ;
+create index IDX_AST_SPLIT_LINE_TARGET_ASSET_ID on erp_ast_split_line (TARGET_ASSET_ID) ;
+create index IDX_AST_SPLIT_LINE_CATEGORY_ID on erp_ast_split_line (CATEGORY_ID) ;
 CREATE TABLE erp_ast_merge_line(
   ID NUMBER(20) NOT NULL ,
   MERGE_ID NUMBER(20) NOT NULL ,
@@ -589,6 +665,8 @@ CREATE TABLE erp_ast_merge_line(
   constraint PK_erp_ast_merge_line primary key (ID)
 );
 
+create index IDX_AST_MERGE_LINE_MERGE_ID on erp_ast_merge_line (MERGE_ID) ;
+create index IDX_AST_MERGE_LINE_SOURCE_ASSET_ID on erp_ast_merge_line (SOURCE_ASSET_ID) ;
 CREATE TABLE erp_ast_maintenance_cost(
   ID NUMBER(20) NOT NULL ,
   MAINTENANCE_ID NUMBER(20) NOT NULL ,
@@ -608,6 +686,8 @@ CREATE TABLE erp_ast_maintenance_cost(
   constraint PK_erp_ast_maintenance_cost primary key (ID)
 );
 
+create index IDX_AST_MAINTENANCE_COST_MAINTENANCE_ID on erp_ast_maintenance_cost (MAINTENANCE_ID) ;
+create index IDX_AST_MAINTENANCE_COST_COST_TYPE on erp_ast_maintenance_cost (COST_TYPE) ;
 
       COMMENT ON TABLE erp_md_organization IS '组织';
                 

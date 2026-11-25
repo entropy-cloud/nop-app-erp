@@ -21,6 +21,7 @@ CREATE TABLE erp_sys_notification_template(
   constraint PK_erp_sys_notification_template primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_SYS_NOTIFY_TPL_STATUS on erp_sys_notification_template (STATUS) ;
 CREATE TABLE erp_sys_notification(
   ID BIGINT NOT NULL    COMMENT 'ID',
   TEMPLATE_ID BIGINT NULL    COMMENT '模板ID',
@@ -46,6 +47,9 @@ CREATE TABLE erp_sys_notification(
   constraint PK_erp_sys_notification primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_SYS_NOTIFY_USER_STATUS on erp_sys_notification (RECIPIENT_USER_ID,STATUS) ;
+create index IDX_SYS_NOTIFY_MERGE_GROUP on erp_sys_notification (MERGE_GROUP_ID) ;
+create index IDX_SYS_NOTIFY_TYPE_USER_TIME on erp_sys_notification (NOTIFICATION_TYPE,RECIPIENT_USER_ID,CREATE_TIME) ;
 CREATE TABLE erp_sys_notification_read(
   ID BIGINT NOT NULL    COMMENT 'ID',
   NOTIFICATION_ID BIGINT NOT NULL    COMMENT '通知ID',
@@ -60,6 +64,7 @@ CREATE TABLE erp_sys_notification_read(
   constraint PK_erp_sys_notification_read primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_SYS_NOTIFY_READ_USER on erp_sys_notification_read (USER_ID) ;
 
    ALTER TABLE erp_sys_notification_template COMMENT '通知模板';
                 

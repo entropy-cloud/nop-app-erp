@@ -74,7 +74,7 @@ async function driveActionAndSnapshot(page: Page, cfg: ActionSnapshotCfg): Promi
       await page.locator(cfg.waitForSelector).waitFor({ state: 'visible', timeout: 5_000 }).catch(() => {});
     } else {
       // Default: wait for any dialog/drawer to appear
-      await page.locator('.cxd-Drawer, .cxd-Modal, [role="dialog"]').first()
+      await page.locator('[data-slot="drawer-surface"], [role="dialog"]').first()
         .waitFor({ state: 'visible', timeout: 5_000 }).catch(() => {});
     }
 
@@ -145,7 +145,7 @@ for (const [batch, cfgs] of [
 //            render (waitForSelector throws on absence) and is masked.
 // ═══════════════════════════════════════════════════════════════════════════
 
-const ALERT_DIALOG = '[data-slot="alert-dialog-content"]';
+const ALERT_DIALOG = '[data-slot="alert-dialog-content"], [role="alertdialog"], [role="dialog"]';
 const TOAST = '[data-sonner-toast]';
 
 interface MatrixRowCfg {
@@ -304,7 +304,7 @@ async function driveModeB(page: Page, setup: ModeBSetup, actionLabel: string, su
     await engine.rowAction(row, new RegExp(actionLabel));
     const dialog = page.locator(ALERT_DIALOG).first();
     await dialog.waitFor({ state: 'visible', timeout: 8_000 });
-    await page.locator('[data-slot="alert-dialog-action"]').first().click();
+    await dialog.getByRole('button', { name: /确定|确认|OK/ }).first().click();
 
     // Mutation executed (success toast). Wait it gone, then force a
     // deterministic list reload and wait for the flipped status cell.
@@ -364,7 +364,7 @@ async function driveModeC(page: Page, cfg: MatrixRowCfg): Promise<void> {
   await engine.rowAction(row, new RegExp(cfg.actionLabel));
   const dialog = page.locator(ALERT_DIALOG).first();
   await dialog.waitFor({ state: 'visible', timeout: 8_000 });
-  await page.locator('[data-slot="alert-dialog-action"]').first().click();
+  await dialog.getByRole('button', { name: /确定|确认|OK/ }).first().click();
   // The rejection toast MUST render; absence is a failure (waitFor throws).
   await assertBusinessActionPixelSnapshot(page, {
     name: `${cfg.entity}-${cfg.suffix}.png`,

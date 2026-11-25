@@ -1,0 +1,3 @@
+_chgType,ID,CODE,NAME,ORG_ID,NATURE,FUNCTIONAL_CURRENCY_ID,COSTING_METHOD,IS_ADJUST_CURRENCY,IS_PROPAGATE,STATUS,DEL_VERSION,VERSION,CREATED_BY,CREATE_TIME,UPDATED_BY,UPDATE_TIME
+A,101,@var:ErpMdAcctSchema@code,F2.1启用账套,1,TAX,1,,true,false,INACTIVE,0,1,autotest-ref,*,autotest-ref,*
+A,102,@var:ErpMdAcctSchema@code_1,F2.1停用账套,1,FINANCIAL,1,,true,false,INACTIVE,0,0,autotest-ref,*,autotest-ref,*

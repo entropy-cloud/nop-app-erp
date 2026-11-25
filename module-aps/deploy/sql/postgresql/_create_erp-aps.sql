@@ -21,6 +21,8 @@ CREATE TABLE erp_aps_capacity_reservation(
   constraint PK_erp_aps_capacity_reservation primary key (id)
 );
 
+create index IDX_APS_CAPACITY_RESERVATION_OP_ORDER_ID on erp_aps_capacity_reservation (operation_order_id) ;
+create index IDX_APS_CAPACITY_RESERVATION_MACHINE_ID on erp_aps_capacity_reservation (machine_id) ;
 CREATE TABLE erp_aps_operation_order(
   id INT8 NOT NULL ,
   code VARCHAR(50) NOT NULL ,
@@ -58,6 +60,11 @@ CREATE TABLE erp_aps_operation_order(
   constraint PK_erp_aps_operation_order primary key (id)
 );
 
+create index IDX_APS_OPERATION_ORDER_ORG_STATUS on erp_aps_operation_order (org_id,status) ;
+create index IDX_APS_OPERATION_ORDER_WORK_ORDER_ID on erp_aps_operation_order (work_order_id) ;
+create index IDX_APS_OPERATION_ORDER_MACHINE_ID on erp_aps_operation_order (machine_id) ;
+create index IDX_APS_OPERATION_ORDER_ASSIGNED_TO_ID on erp_aps_operation_order (assigned_to_id) ;
+create index IDX_APS_OPERATION_ORDER_ORG_BUSINESS_DATE on erp_aps_operation_order (org_id,business_date) ;
 CREATE TABLE erp_aps_schedule(
   id INT8 NOT NULL ,
   code VARCHAR(50) NOT NULL ,
@@ -79,6 +86,8 @@ CREATE TABLE erp_aps_schedule(
   constraint PK_erp_aps_schedule primary key (id)
 );
 
+create index IDX_APS_SCHEDULE_ORG_STATUS on erp_aps_schedule (org_id,status) ;
+create index IDX_APS_SCHEDULE_ORG_BUSINESS_DATE on erp_aps_schedule (org_id,business_date) ;
 CREATE TABLE erp_aps_constraint(
   id INT8 NOT NULL ,
   machine_id INT8 NOT NULL ,
@@ -97,6 +106,7 @@ CREATE TABLE erp_aps_constraint(
   constraint PK_erp_aps_constraint primary key (id)
 );
 
+create index IDX_APS_CONSTRAINT_MACHINE_ID on erp_aps_constraint (machine_id) ;
 CREATE TABLE erp_aps_op_routing(
   id INT8 NOT NULL ,
   org_id INT8  ,
@@ -121,6 +131,8 @@ CREATE TABLE erp_aps_op_routing(
   constraint PK_erp_aps_op_routing primary key (id)
 );
 
+create index IDX_APS_OP_ROUTING_OPERATION_ID on erp_aps_op_routing (operation_id) ;
+create index IDX_APS_OP_ROUTING_MACHINE_ID on erp_aps_op_routing (machine_id) ;
 CREATE TABLE erp_aps_dispatch_rule(
   id INT8 NOT NULL ,
   org_id INT8  ,
@@ -148,6 +160,7 @@ CREATE TABLE erp_aps_dispatch_rule(
   constraint PK_erp_aps_dispatch_rule primary key (id)
 );
 
+create index IDX_APS_DISPATCH_RULE_WORKCENTER_ID on erp_aps_dispatch_rule (workcenter_id) ;
 CREATE TABLE erp_aps_dispatch_log(
   id INT8 NOT NULL ,
   org_id INT8  ,
@@ -172,6 +185,8 @@ CREATE TABLE erp_aps_dispatch_log(
   constraint PK_erp_aps_dispatch_log primary key (id)
 );
 
+create index IDX_APS_DISPATCH_LOG_OPERATION_ORDER_ID on erp_aps_dispatch_log (operation_order_id) ;
+create index IDX_APS_DISPATCH_LOG_WORKCENTER_ID on erp_aps_dispatch_log (workcenter_id) ;
 
       COMMENT ON TABLE erp_md_organization IS 'ErpMdOrganization';
                 

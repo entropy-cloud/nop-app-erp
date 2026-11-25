@@ -15,6 +15,7 @@ CREATE TABLE erp_md_material_category(
   constraint PK_erp_md_material_category primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_MD_MATERIAL_CATEGORY_PARENT_ID on erp_md_material_category (PARENT_ID) ;
 CREATE TABLE erp_md_uom(
   ID BIGINT NOT NULL    COMMENT 'ID',
   CODE VARCHAR(20) NOT NULL    COMMENT '编码',
@@ -110,6 +111,7 @@ CREATE TABLE erp_md_settlement_method(
   constraint PK_erp_md_settlement_method primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_MD_SETTLEMENT_METHOD_DEFAULT_FUND_ACCOUNT_ID on erp_md_settlement_method (DEFAULT_FUND_ACCOUNT_ID) ;
 CREATE TABLE erp_md_partner_address(
   ID BIGINT NOT NULL    COMMENT 'ID',
   PARTNER_ID BIGINT NOT NULL    COMMENT '往来单位',
@@ -127,6 +129,7 @@ CREATE TABLE erp_md_partner_address(
   constraint PK_erp_md_partner_address primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_MD_PARTNER_ADDRESS_PARTNER_ID on erp_md_partner_address (PARTNER_ID) ;
 CREATE TABLE erp_md_partner_contact(
   ID BIGINT NOT NULL    COMMENT 'ID',
   PARTNER_ID BIGINT NOT NULL    COMMENT '往来单位',
@@ -145,6 +148,7 @@ CREATE TABLE erp_md_partner_contact(
   constraint PK_erp_md_partner_contact primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_MD_PARTNER_CONTACT_PARTNER_ID on erp_md_partner_contact (PARTNER_ID) ;
 CREATE TABLE erp_md_bank_account(
   ID BIGINT NOT NULL    COMMENT 'ID',
   PARTNER_ID BIGINT NOT NULL    COMMENT '往来单位',
@@ -163,6 +167,7 @@ CREATE TABLE erp_md_bank_account(
   constraint PK_erp_md_bank_account primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_MD_BANK_ACCOUNT_PARTNER_ID on erp_md_bank_account (PARTNER_ID) ;
 CREATE TABLE erp_md_exchange_rate(
   ID BIGINT NOT NULL    COMMENT 'ID',
   FROM_CURRENCY_ID BIGINT NOT NULL    COMMENT '源币种',
@@ -180,6 +185,8 @@ CREATE TABLE erp_md_exchange_rate(
   constraint PK_erp_md_exchange_rate primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_MD_EXCHANGE_RATE_FROM_CURRENCY_ID on erp_md_exchange_rate (FROM_CURRENCY_ID) ;
+create index IDX_MD_EXCHANGE_RATE_TO_CURRENCY_ID on erp_md_exchange_rate (TO_CURRENCY_ID) ;
 CREATE TABLE erp_md_subject(
   ID BIGINT NOT NULL    COMMENT 'ID',
   CODE VARCHAR(50) NOT NULL    COMMENT '科目编码',
@@ -209,6 +216,8 @@ CREATE TABLE erp_md_subject(
   constraint PK_erp_md_subject primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_MD_SUBJECT_PARENT_ID on erp_md_subject (PARENT_ID) ;
+create index IDX_MD_SUBJECT_CURRENCY_ID on erp_md_subject (CURRENCY_ID) ;
 CREATE TABLE erp_md_organization(
   ID BIGINT NOT NULL    COMMENT 'ID',
   CODE VARCHAR(50) NOT NULL    COMMENT '编码',
@@ -226,6 +235,8 @@ CREATE TABLE erp_md_organization(
   constraint PK_erp_md_organization primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_MD_ORGANIZATION_PARENT_ID on erp_md_organization (PARENT_ID) ;
+create index IDX_MD_ORGANIZATION_FUNCTIONAL_CURRENCY_ID on erp_md_organization (FUNCTIONAL_CURRENCY_ID) ;
 CREATE TABLE erp_md_employee(
   ID BIGINT NOT NULL    COMMENT 'ID',
   CODE VARCHAR(50) NOT NULL    COMMENT '工号',
@@ -245,6 +256,7 @@ CREATE TABLE erp_md_employee(
   constraint PK_erp_md_employee primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_MD_EMPLOYEE_PARTNER_ID on erp_md_employee (PARTNER_ID) ;
 CREATE TABLE erp_md_acct_schema(
   ID BIGINT NOT NULL    COMMENT 'ID',
   CODE VARCHAR(50) NOT NULL    COMMENT '账套编码',
@@ -265,6 +277,7 @@ CREATE TABLE erp_md_acct_schema(
   constraint PK_erp_md_acct_schema primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_MD_ACCT_SCHEMA_FUNCTIONAL_CURRENCY_ID on erp_md_acct_schema (FUNCTIONAL_CURRENCY_ID) ;
 CREATE TABLE erp_md_supplier_approval(
   ID BIGINT NOT NULL    COMMENT 'ID',
   PARTNER_ID BIGINT NOT NULL    COMMENT '供应商',
@@ -287,6 +300,9 @@ CREATE TABLE erp_md_supplier_approval(
   constraint PK_erp_md_supplier_approval primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_MD_SUPPLIER_APPROVAL_ORG_STATUS on erp_md_supplier_approval (ORG_ID,STATUS) ;
+create index IDX_MD_SUPPLIER_APPROVAL_PARTNER_ID on erp_md_supplier_approval (PARTNER_ID) ;
+create index IDX_MD_SUPPLIER_APPROVAL_MATERIAL_CATEGORY_ID on erp_md_supplier_approval (MATERIAL_CATEGORY_ID) ;
 CREATE TABLE erp_sys_config(
   ID BIGINT NOT NULL    COMMENT 'ID',
   CONFIG_KEY VARCHAR(200) NOT NULL    COMMENT '配置键',
@@ -322,6 +338,7 @@ CREATE TABLE erp_md_warehouse(
   constraint PK_erp_md_warehouse primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_MD_WAREHOUSE_MANAGER_ID on erp_md_warehouse (MANAGER_ID) ;
 CREATE TABLE erp_md_cost_center(
   ID BIGINT NOT NULL    COMMENT 'ID',
   CODE VARCHAR(50) NOT NULL    COMMENT '编码',
@@ -341,6 +358,8 @@ CREATE TABLE erp_md_cost_center(
   constraint PK_erp_md_cost_center primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_MD_COST_CENTER_MANAGER_ID on erp_md_cost_center (MANAGER_ID) ;
+create index IDX_MD_COST_CENTER_PARENT_ID on erp_md_cost_center (PARENT_ID) ;
 CREATE TABLE erp_md_acct_schema_coa(
   ID BIGINT NOT NULL    COMMENT 'ID',
   ACCT_SCHEMA_ID BIGINT NOT NULL    COMMENT '账套',
@@ -355,6 +374,7 @@ CREATE TABLE erp_md_acct_schema_coa(
   constraint PK_erp_md_acct_schema_coa primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_MD_ACCT_SCHEMA_COA_ACCT_SCHEMA_ID on erp_md_acct_schema_coa (ACCT_SCHEMA_ID) ;
 CREATE TABLE erp_md_subject_mapping(
   ID BIGINT NOT NULL    COMMENT 'ID',
   SOURCE_SUBJECT_ID BIGINT NOT NULL    COMMENT '源科目',
@@ -369,6 +389,7 @@ CREATE TABLE erp_md_subject_mapping(
   constraint PK_erp_md_subject_mapping primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_MD_SUBJECT_MAPPING_TARGET_SCHEMA on erp_md_subject_mapping (TARGET_ACCT_SCHEMA_ID) ;
 CREATE TABLE erp_md_material(
   ID BIGINT NOT NULL    COMMENT 'ID',
   CODE VARCHAR(50) NOT NULL    COMMENT '物料编码',
@@ -407,6 +428,10 @@ CREATE TABLE erp_md_material(
   constraint PK_erp_md_material primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_MD_MATERIAL_CATEGORY_ID on erp_md_material (CATEGORY_ID) ;
+create index IDX_MD_MATERIAL_UOM_ID on erp_md_material (UOM_ID) ;
+create index IDX_MD_MATERIAL_DEFAULT_WAREHOUSE_ID on erp_md_material (DEFAULT_WAREHOUSE_ID) ;
+create index IDX_MD_MATERIAL_DEFAULT_TAX_RATE_ID on erp_md_material (DEFAULT_TAX_RATE_ID) ;
 CREATE TABLE erp_md_location(
   ID BIGINT NOT NULL    COMMENT 'ID',
   WAREHOUSE_ID BIGINT NOT NULL    COMMENT '仓库ID',
@@ -423,6 +448,8 @@ CREATE TABLE erp_md_location(
   constraint PK_erp_md_location primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_MD_LOCATION_WAREHOUSE_ID on erp_md_location (WAREHOUSE_ID) ;
+create index IDX_MD_LOCATION_PARENT_ID on erp_md_location (PARENT_ID) ;
 CREATE TABLE erp_md_material_customs(
   ID BIGINT NOT NULL    COMMENT 'ID',
   CODE VARCHAR(50) NOT NULL    COMMENT '报关记录编码',
@@ -451,6 +478,10 @@ CREATE TABLE erp_md_material_customs(
   constraint PK_erp_md_material_customs primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_MD_MATERIAL_CUSTOMS_MATERIAL_ID on erp_md_material_customs (MATERIAL_ID) ;
+create index IDX_MD_MATERIAL_CUSTOMS_PARTNER_ID on erp_md_material_customs (PARTNER_ID) ;
+create index IDX_MD_MATERIAL_CUSTOMS_DECL_DATE on erp_md_material_customs (DECLARATION_DATE) ;
+create index IDX_MD_MATERIAL_CUSTOMS_SOURCE_BILL on erp_md_material_customs (SOURCE_BILL_TYPE,SOURCE_BILL_CODE) ;
 CREATE TABLE erp_md_material_sku(
   ID BIGINT NOT NULL    COMMENT 'ID',
   MATERIAL_ID BIGINT NOT NULL    COMMENT '物料ID',
@@ -474,6 +505,10 @@ CREATE TABLE erp_md_material_sku(
   constraint PK_erp_md_material_sku primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_MD_MATERIAL_SKU_MATERIAL_ID on erp_md_material_sku (MATERIAL_ID) ;
+create index IDX_MD_MATERIAL_SKU_UOM_ID on erp_md_material_sku (UOM_ID) ;
+create index IDX_MD_MATERIAL_SKU_TAX_RATE_ID on erp_md_material_sku (TAX_RATE_ID) ;
+create index IDX_MD_MATERIAL_SKU_BARCODE on erp_md_material_sku (BARCODE) ;
 CREATE TABLE erp_md_uom_conversion(
   ID BIGINT NOT NULL    COMMENT 'ID',
   MATERIAL_ID BIGINT NULL    COMMENT '物料(空表示通用)',
@@ -489,6 +524,9 @@ CREATE TABLE erp_md_uom_conversion(
   constraint PK_erp_md_uom_conversion primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_MD_UOM_CONVERSION_MATERIAL_ID on erp_md_uom_conversion (MATERIAL_ID) ;
+create index IDX_MD_UOM_CONVERSION_FROM_UOM_ID on erp_md_uom_conversion (FROM_UOM_ID) ;
+create index IDX_MD_UOM_CONVERSION_TO_UOM_ID on erp_md_uom_conversion (TO_UOM_ID) ;
 
    ALTER TABLE erp_md_material_category COMMENT '物料分类';
                 

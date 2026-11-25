@@ -129,6 +129,9 @@ CREATE TABLE erp_fin_ap_document(
   constraint PK_erp_fin_ap_document primary key (ID)
 );
 
+create index IDX_FIN_AP_DOCUMENT_STATUS on erp_fin_ap_document (STATUS) ;
+create index IDX_FIN_AP_DOCUMENT_PARTNER_ID on erp_fin_ap_document (PARTNER_ID) ;
+create index IDX_FIN_AP_DOCUMENT_INVOICE_ID on erp_fin_ap_document (INVOICE_ID) ;
 CREATE TABLE erp_ast_asset(
   ID NUMBER(20)  ,
   CODE VARCHAR2(50)  ,
@@ -158,6 +161,7 @@ CREATE TABLE erp_fin_voucher_template(
   constraint PK_erp_fin_voucher_template primary key (ID)
 );
 
+create index IDX_FIN_VOUCHER_TEMPLATE_ACCT_SCHEMA_ID on erp_fin_voucher_template (ACCT_SCHEMA_ID) ;
 CREATE TABLE erp_fin_accounting_period(
   ID NUMBER(20) NOT NULL ,
   CODE VARCHAR2(50) NOT NULL ,
@@ -184,6 +188,7 @@ CREATE TABLE erp_fin_accounting_period(
   constraint PK_erp_fin_accounting_period primary key (ID)
 );
 
+create index IDX_FIN_ACCOUNTING_PERIOD_ORG_STATUS on erp_fin_accounting_period (ORG_ID,STATUS) ;
 CREATE TABLE erp_fin_fund_account(
   ID NUMBER(20) NOT NULL ,
   CODE VARCHAR2(50) NOT NULL ,
@@ -207,6 +212,9 @@ CREATE TABLE erp_fin_fund_account(
   constraint PK_erp_fin_fund_account primary key (ID)
 );
 
+create index IDX_FIN_FUND_ACCOUNT_ORG_STATUS on erp_fin_fund_account (ORG_ID,STATUS) ;
+create index IDX_FIN_FUND_ACCOUNT_SUBJECT_ID on erp_fin_fund_account (SUBJECT_ID) ;
+create index IDX_FIN_FUND_ACCOUNT_CURRENCY_ID on erp_fin_fund_account (CURRENCY_ID) ;
 CREATE TABLE erp_fin_reconciliation(
   ID NUMBER(20) NOT NULL ,
   CODE VARCHAR2(50) NOT NULL ,
@@ -233,6 +241,11 @@ CREATE TABLE erp_fin_reconciliation(
   constraint PK_erp_fin_reconciliation primary key (ID)
 );
 
+create index IDX_FIN_RECONCILIATION_ORG_DOC_STATUS on erp_fin_reconciliation (ORG_ID,DOC_STATUS) ;
+create index IDX_FIN_RECONCILIATION_ORG_BUSINESS_DATE on erp_fin_reconciliation (ORG_ID,BUSINESS_DATE) ;
+create index IDX_FIN_RECONCILIATION_ACCT_SCHEMA_ID on erp_fin_reconciliation (ACCT_SCHEMA_ID) ;
+create index IDX_FIN_RECONCILIATION_PARTNER_ID on erp_fin_reconciliation (PARTNER_ID) ;
+create index IDX_FIN_RECONCILIATION_CURRENCY_ID on erp_fin_reconciliation (CURRENCY_ID) ;
 CREATE TABLE erp_fin_notes_receivable(
   ID NUMBER(20) NOT NULL ,
   CODE VARCHAR2(50) NOT NULL ,
@@ -298,6 +311,11 @@ CREATE TABLE erp_fin_employee_advance(
   constraint PK_erp_fin_employee_advance primary key (ID)
 );
 
+create index IDX_FIN_EMPLOYEE_ADVANCE_ORG_DOC_STATUS on erp_fin_employee_advance (ORG_ID,DOC_STATUS) ;
+create index IDX_FIN_EMPLOYEE_ADVANCE_ORG_BUSINESS_DATE on erp_fin_employee_advance (ORG_ID,BUSINESS_DATE) ;
+create index IDX_FIN_EMPLOYEE_ADVANCE_EMPLOYEE_ID on erp_fin_employee_advance (EMPLOYEE_ID) ;
+create index IDX_FIN_EMPLOYEE_ADVANCE_CURRENCY_ID on erp_fin_employee_advance (CURRENCY_ID) ;
+create index IDX_FIN_EMPLOYEE_ADVANCE_PROJECT_ID on erp_fin_employee_advance (PROJECT_ID) ;
 CREATE TABLE erp_fin_gl_mapping_rule(
   ID NUMBER(20) NOT NULL ,
   CODE VARCHAR2(50) NOT NULL ,
@@ -324,6 +342,9 @@ CREATE TABLE erp_fin_gl_mapping_rule(
   constraint PK_erp_fin_gl_mapping_rule primary key (ID)
 );
 
+create index IDX_FIN_GL_MAPPING_RULE_BIZ_KEY on erp_fin_gl_mapping_rule (BUSINESS_TYPE,ACCOUNT_KEY) ;
+create index IDX_FIN_GL_MAPPING_RULE_ORG_ID on erp_fin_gl_mapping_rule (ORG_ID) ;
+create index IDX_FIN_GL_MAPPING_RULE_ACCT_SCHEMA_ID on erp_fin_gl_mapping_rule (ACCT_SCHEMA_ID) ;
 CREATE TABLE erp_fin_intercompany_transfer_price(
   ID NUMBER(20) NOT NULL ,
   CODE VARCHAR2(50) NOT NULL ,
@@ -350,6 +371,8 @@ CREATE TABLE erp_fin_intercompany_transfer_price(
   constraint PK_erp_fin_intercompany_transfer_price primary key (ID)
 );
 
+create index IDX_FIN_INTERCOMPANY_TRANSFER_PRICE_FROM_TO on erp_fin_intercompany_transfer_price (FROM_ORG_ID,TO_ORG_ID) ;
+create index IDX_FIN_INTERCOMPANY_TRANSFER_PRICE_MATERIAL on erp_fin_intercompany_transfer_price (MATERIAL_ID) ;
 CREATE TABLE erp_fin_ap_document_log(
   ID NUMBER(20) NOT NULL ,
   DOCUMENT_ID NUMBER(20) NOT NULL ,
@@ -365,6 +388,7 @@ CREATE TABLE erp_fin_ap_document_log(
   constraint PK_erp_fin_ap_document_log primary key (ID)
 );
 
+create index IDX_FIN_AP_DOCUMENT_LOG_DOCUMENT_ID on erp_fin_ap_document_log (DOCUMENT_ID) ;
 CREATE TABLE erp_fin_voucher_template_line(
   ID NUMBER(20) NOT NULL ,
   TEMPLATE_ID NUMBER(20) NOT NULL ,
@@ -384,6 +408,7 @@ CREATE TABLE erp_fin_voucher_template_line(
   constraint PK_erp_fin_voucher_template_line primary key (ID)
 );
 
+create index IDX_FIN_VOUCHER_TEMPLATE_LINE_TEMPLATE_ID on erp_fin_voucher_template_line (TEMPLATE_ID) ;
 CREATE TABLE erp_fin_voucher(
   ID NUMBER(20) NOT NULL ,
   CODE VARCHAR2(50) NOT NULL ,
@@ -411,6 +436,10 @@ CREATE TABLE erp_fin_voucher(
   constraint PK_erp_fin_voucher primary key (ID)
 );
 
+create index IDX_FIN_VOUCHER_ORG_DOC_STATUS on erp_fin_voucher (ORG_ID,DOC_STATUS) ;
+create index IDX_FIN_VOUCHER_ACCT_SCHEMA_ID on erp_fin_voucher (ACCT_SCHEMA_ID) ;
+create index IDX_FIN_VOUCHER_PERIOD_ID on erp_fin_voucher (PERIOD_ID) ;
+create index IDX_FIN_VOUCHER_REVERSAL_OF_VOUCHER_ID on erp_fin_voucher (REVERSAL_OF_VOUCHER_ID) ;
 CREATE TABLE erp_fin_accounting_period_status(
   ID NUMBER(20) NOT NULL ,
   PERIOD_ID NUMBER(20) NOT NULL ,
@@ -432,6 +461,8 @@ CREATE TABLE erp_fin_accounting_period_status(
   constraint PK_erp_fin_accounting_period_status primary key (ID)
 );
 
+create index IDX_FIN_ACCOUNTING_PERIOD_STATUS_PERIOD_ID on erp_fin_accounting_period_status (PERIOD_ID) ;
+create index IDX_FIN_ACCOUNTING_PERIOD_STATUS_ACCT_SCHEMA_ID on erp_fin_accounting_period_status (ACCT_SCHEMA_ID) ;
 CREATE TABLE erp_fin_ar_ap_item(
   ID NUMBER(20) NOT NULL ,
   CODE VARCHAR2(50) NOT NULL ,
@@ -463,6 +494,13 @@ CREATE TABLE erp_fin_ar_ap_item(
   constraint PK_erp_fin_ar_ap_item primary key (ID)
 );
 
+create index IDX_FIN_AR_AP_ITEM_ORG_STATUS on erp_fin_ar_ap_item (ORG_ID,STATUS) ;
+create index IDX_FIN_AR_AP_ITEM_ORG_BUSINESS_DATE on erp_fin_ar_ap_item (ORG_ID,BUSINESS_DATE) ;
+create index IDX_FIN_AR_AP_ITEM_ACCT_SCHEMA_ID on erp_fin_ar_ap_item (ACCT_SCHEMA_ID) ;
+create index IDX_FIN_AR_AP_ITEM_PARTNER_ID on erp_fin_ar_ap_item (PARTNER_ID) ;
+create index IDX_FIN_AR_AP_ITEM_CURRENCY_ID on erp_fin_ar_ap_item (CURRENCY_ID) ;
+create index IDX_FIN_AR_AP_ITEM_PERIOD_ID on erp_fin_ar_ap_item (PERIOD_ID) ;
+create index IDX_FIN_AR_AP_ITEM_DIRECTION_STATUS on erp_fin_ar_ap_item (DIRECTION,STATUS) ;
 CREATE TABLE erp_fin_gl_balance(
   ID NUMBER(20) NOT NULL ,
   ORG_ID NUMBER(20) NOT NULL ,
@@ -491,6 +529,14 @@ CREATE TABLE erp_fin_gl_balance(
   constraint PK_erp_fin_gl_balance primary key (ID)
 );
 
+create index IDX_FIN_GL_BALANCE_ACCT_SCHEMA_ID on erp_fin_gl_balance (ACCT_SCHEMA_ID) ;
+create index IDX_FIN_GL_BALANCE_PERIOD_ID on erp_fin_gl_balance (PERIOD_ID) ;
+create index IDX_FIN_GL_BALANCE_SUBJECT_ID on erp_fin_gl_balance (SUBJECT_ID) ;
+create index IDX_FIN_GL_BALANCE_CURRENCY_ID on erp_fin_gl_balance (CURRENCY_ID) ;
+create index IDX_FIN_GL_BALANCE_PARTNER_ID on erp_fin_gl_balance (PARTNER_ID) ;
+create index IDX_FIN_GL_BALANCE_DEPARTMENT_ID on erp_fin_gl_balance (DEPARTMENT_ID) ;
+create index IDX_FIN_GL_BALANCE_PROJECT_ID on erp_fin_gl_balance (PROJECT_ID) ;
+create index IDX_FIN_GL_BALANCE_WAREHOUSE_ID on erp_fin_gl_balance (WAREHOUSE_ID) ;
 CREATE TABLE erp_fin_trial_balance(
   ID NUMBER(20) NOT NULL ,
   ORG_ID NUMBER(20) NOT NULL ,
@@ -515,6 +561,9 @@ CREATE TABLE erp_fin_trial_balance(
   constraint PK_erp_fin_trial_balance primary key (ID)
 );
 
+create index IDX_FIN_TRIAL_BALANCE_ACCT_SCHEMA_ID on erp_fin_trial_balance (ACCT_SCHEMA_ID) ;
+create index IDX_FIN_TRIAL_BALANCE_PERIOD_ID on erp_fin_trial_balance (PERIOD_ID) ;
+create index IDX_FIN_TRIAL_BALANCE_SUBJECT_ID on erp_fin_trial_balance (SUBJECT_ID) ;
 CREATE TABLE erp_fin_bank_statement(
   ID NUMBER(20) NOT NULL ,
   CODE VARCHAR2(50) NOT NULL ,
@@ -537,6 +586,8 @@ CREATE TABLE erp_fin_bank_statement(
   constraint PK_erp_fin_bank_statement primary key (ID)
 );
 
+create index IDX_FIN_BANK_STATEMENT_ORG_DOC_STATUS on erp_fin_bank_statement (ORG_ID,DOC_STATUS) ;
+create index IDX_FIN_BANK_STATEMENT_FUND_ACCOUNT_ID on erp_fin_bank_statement (FUND_ACCOUNT_ID) ;
 CREATE TABLE erp_fin_credit_facility(
   ID NUMBER(20) NOT NULL ,
   CODE VARCHAR2(50) NOT NULL ,
@@ -639,6 +690,12 @@ CREATE TABLE erp_fin_expense_claim(
   constraint PK_erp_fin_expense_claim primary key (ID)
 );
 
+create index IDX_FIN_EXPENSE_CLAIM_ORG_DOC_STATUS on erp_fin_expense_claim (ORG_ID,DOC_STATUS) ;
+create index IDX_FIN_EXPENSE_CLAIM_ORG_BUSINESS_DATE on erp_fin_expense_claim (ORG_ID,BUSINESS_DATE) ;
+create index IDX_FIN_EXPENSE_CLAIM_CLAIMANT_ID on erp_fin_expense_claim (CLAIMANT_ID) ;
+create index IDX_FIN_EXPENSE_CLAIM_DEPARTMENT_ID on erp_fin_expense_claim (DEPARTMENT_ID) ;
+create index IDX_FIN_EXPENSE_CLAIM_CURRENCY_ID on erp_fin_expense_claim (CURRENCY_ID) ;
+create index IDX_FIN_EXPENSE_CLAIM_SETTLE_ADVANCE_ID on erp_fin_expense_claim (SETTLE_ADVANCE_ID) ;
 CREATE TABLE erp_fin_voucher_line(
   ID NUMBER(20) NOT NULL ,
   VOUCHER_ID NUMBER(20) NOT NULL ,
@@ -672,6 +729,16 @@ CREATE TABLE erp_fin_voucher_line(
   constraint PK_erp_fin_voucher_line primary key (ID)
 );
 
+create index IDX_FIN_VOUCHER_LINE_VOUCHER_ID on erp_fin_voucher_line (VOUCHER_ID) ;
+create index IDX_FIN_VOUCHER_LINE_SUBJECT_ID on erp_fin_voucher_line (SUBJECT_ID) ;
+create index IDX_FIN_VOUCHER_LINE_CURRENCY_ID on erp_fin_voucher_line (CURRENCY_ID) ;
+create index IDX_FIN_VOUCHER_LINE_ACCT_SCHEMA_ID on erp_fin_voucher_line (ACCT_SCHEMA_ID) ;
+create index IDX_FIN_VOUCHER_LINE_PARTNER_ID on erp_fin_voucher_line (PARTNER_ID) ;
+create index IDX_FIN_VOUCHER_LINE_DEPARTMENT_ID on erp_fin_voucher_line (DEPARTMENT_ID) ;
+create index IDX_FIN_VOUCHER_LINE_PROJECT_ID on erp_fin_voucher_line (PROJECT_ID) ;
+create index IDX_FIN_VOUCHER_LINE_WAREHOUSE_ID on erp_fin_voucher_line (WAREHOUSE_ID) ;
+create index IDX_FIN_VOUCHER_LINE_MATERIAL_ID on erp_fin_voucher_line (MATERIAL_ID) ;
+create index IDX_FIN_VOUCHER_LINE_COST_CENTER_ID on erp_fin_voucher_line (COST_CENTER_ID) ;
 CREATE TABLE erp_fin_voucher_bill_r(
   ID NUMBER(20) NOT NULL ,
   VOUCHER_ID NUMBER(20) NOT NULL ,
@@ -688,6 +755,8 @@ CREATE TABLE erp_fin_voucher_bill_r(
   constraint PK_erp_fin_voucher_bill_r primary key (ID)
 );
 
+create index IDX_FIN_VOUCHER_BILL_R_VOUCHER_ID on erp_fin_voucher_bill_r (VOUCHER_ID) ;
+create index IDX_FIN_VOUCHER_BILL_R_BILL_CODE_BIZ_TYPE on erp_fin_voucher_bill_r (BILL_CODE,BUSINESS_TYPE) ;
 CREATE TABLE erp_fin_posting_exception(
   ID NUMBER(20) NOT NULL ,
   TRACE_ID VARCHAR2(50)  ,
@@ -720,6 +789,11 @@ CREATE TABLE erp_fin_posting_exception(
   constraint PK_erp_fin_posting_exception primary key (ID)
 );
 
+create index IDX_FIN_POSTING_EXCEPTION_ORG_STATUS on erp_fin_posting_exception (ORG_ID,STATUS) ;
+create index IDX_FIN_POSTING_EXCEPTION_TRACE_ID on erp_fin_posting_exception (TRACE_ID) ;
+create index IDX_FIN_POSTING_EXCEPTION_ACCT_SCHEMA_ID on erp_fin_posting_exception (ACCT_SCHEMA_ID) ;
+create index IDX_FIN_POSTING_EXCEPTION_VOUCHER_ID on erp_fin_posting_exception (VOUCHER_ID) ;
+create index IDX_FIN_POSTING_EXCEPTION_CURRENCY_ID on erp_fin_posting_exception (CURRENCY_ID) ;
 CREATE TABLE erp_fin_budget_scenario(
   ID NUMBER(20) NOT NULL ,
   CODE VARCHAR2(50) NOT NULL ,
@@ -753,6 +827,11 @@ CREATE TABLE erp_fin_budget_scenario(
   constraint PK_erp_fin_budget_scenario primary key (ID)
 );
 
+create index IDX_FIN_BUDGET_SCENARIO_ORG_YEAR on erp_fin_budget_scenario (ORG_ID,FISCAL_YEAR) ;
+create index IDX_FIN_BUDGET_SCENARIO_ACCT_SCHEMA_ID on erp_fin_budget_scenario (ACCT_SCHEMA_ID) ;
+create index IDX_FIN_BUDGET_SCENARIO_DOC_STATUS on erp_fin_budget_scenario (DOC_STATUS) ;
+create index IDX_FIN_BUDGET_SCENARIO_PARENT_SCENARIO_ID on erp_fin_budget_scenario (PARENT_SCENARIO_ID) ;
+create index IDX_FIN_BUDGET_SCENARIO_BUDGET_GROUP_CODE on erp_fin_budget_scenario (BUDGET_GROUP_CODE) ;
 CREATE TABLE erp_fin_intercompany_match(
   ID NUMBER(20) NOT NULL ,
   CODE VARCHAR2(50) NOT NULL ,
@@ -777,6 +856,7 @@ CREATE TABLE erp_fin_intercompany_match(
   constraint PK_erp_fin_intercompany_match primary key (ID)
 );
 
+create index IDX_FIN_INTERCOMPANY_MATCH_PERIOD_STATUS on erp_fin_intercompany_match (PERIOD_ID,STATUS) ;
 CREATE TABLE erp_fin_reconciliation_line(
   ID NUMBER(20) NOT NULL ,
   RECONCILIATION_ID NUMBER(20) NOT NULL ,
@@ -795,6 +875,9 @@ CREATE TABLE erp_fin_reconciliation_line(
   constraint PK_erp_fin_reconciliation_line primary key (ID)
 );
 
+create index IDX_FIN_RECONCILIATION_LINE_RECONCILIATION_ID on erp_fin_reconciliation_line (RECONCILIATION_ID) ;
+create index IDX_FIN_RECONCILIATION_LINE_PAYMENT_ITEM_ID on erp_fin_reconciliation_line (PAYMENT_ITEM_ID) ;
+create index IDX_FIN_RECONCILIATION_LINE_INVOICE_ITEM_ID on erp_fin_reconciliation_line (INVOICE_ITEM_ID) ;
 CREATE TABLE erp_fin_bad_debt(
   ID NUMBER(20) NOT NULL ,
   CODE VARCHAR2(50) NOT NULL ,
@@ -821,6 +904,13 @@ CREATE TABLE erp_fin_bad_debt(
   constraint PK_erp_fin_bad_debt primary key (ID)
 );
 
+create index IDX_FIN_BAD_DEBT_ORG_BUSINESS_DATE on erp_fin_bad_debt (ORG_ID,BUSINESS_DATE) ;
+create index IDX_FIN_BAD_DEBT_ACCT_SCHEMA_ID on erp_fin_bad_debt (ACCT_SCHEMA_ID) ;
+create index IDX_FIN_BAD_DEBT_PARTNER_ID on erp_fin_bad_debt (PARTNER_ID) ;
+create index IDX_FIN_BAD_DEBT_SOURCE_AR_AP_ITEM_ID on erp_fin_bad_debt (SOURCE_AR_AP_ITEM_ID) ;
+create index IDX_FIN_BAD_DEBT_CURRENCY_ID on erp_fin_bad_debt (CURRENCY_ID) ;
+create index IDX_FIN_BAD_DEBT_PERIOD_ID on erp_fin_bad_debt (PERIOD_ID) ;
+create index IDX_FIN_BAD_DEBT_VOUCHER_ID on erp_fin_bad_debt (VOUCHER_ID) ;
 CREATE TABLE erp_fin_bank_reconciliation(
   ID NUMBER(20) NOT NULL ,
   CODE VARCHAR2(50) NOT NULL ,
@@ -845,6 +935,9 @@ CREATE TABLE erp_fin_bank_reconciliation(
   constraint PK_erp_fin_bank_reconciliation primary key (ID)
 );
 
+create index IDX_FIN_BANK_RECONCILIATION_ORG_DOC_STATUS on erp_fin_bank_reconciliation (ORG_ID,DOC_STATUS) ;
+create index IDX_FIN_BANK_RECONCILIATION_FUND_ACCOUNT_ID on erp_fin_bank_reconciliation (FUND_ACCOUNT_ID) ;
+create index IDX_FIN_BANK_RECONCILIATION_STATEMENT_ID on erp_fin_bank_reconciliation (STATEMENT_ID) ;
 CREATE TABLE erp_fin_notes_payable(
   ID NUMBER(20) NOT NULL ,
   CODE VARCHAR2(50) NOT NULL ,
@@ -900,6 +993,10 @@ CREATE TABLE erp_fin_expense_claim_line(
   constraint PK_erp_fin_expense_claim_line primary key (ID)
 );
 
+create index IDX_FIN_EXPENSE_CLAIM_LINE_CLAIM_ID on erp_fin_expense_claim_line (CLAIM_ID) ;
+create index IDX_FIN_EXPENSE_CLAIM_LINE_PROJECT_ID on erp_fin_expense_claim_line (PROJECT_ID) ;
+create index IDX_FIN_EXPENSE_CLAIM_LINE_COST_CENTER_ID on erp_fin_expense_claim_line (COST_CENTER_ID) ;
+create index IDX_FIN_EXPENSE_CLAIM_LINE_SUBJECT_ID on erp_fin_expense_claim_line (SUBJECT_ID) ;
 CREATE TABLE erp_fin_bank_statement_line(
   ID NUMBER(20) NOT NULL ,
   STATEMENT_ID NUMBER(20) NOT NULL ,
@@ -926,6 +1023,9 @@ CREATE TABLE erp_fin_bank_statement_line(
   constraint PK_erp_fin_bank_statement_line primary key (ID)
 );
 
+create index IDX_FIN_BANK_STATEMENT_LINE_STATEMENT_ID on erp_fin_bank_statement_line (STATEMENT_ID) ;
+create index IDX_FIN_BANK_STATEMENT_LINE_CURRENCY_ID on erp_fin_bank_statement_line (CURRENCY_ID) ;
+create index IDX_FIN_BANK_STATEMENT_LINE_MATCHED_LINE_ID on erp_fin_bank_statement_line (MATCHED_LINE_ID) ;
 CREATE TABLE erp_fin_budget_line(
   ID NUMBER(20) NOT NULL ,
   SCENARIO_ID NUMBER(20) NOT NULL ,
@@ -955,6 +1055,10 @@ CREATE TABLE erp_fin_budget_line(
   constraint PK_erp_fin_budget_line primary key (ID)
 );
 
+create index IDX_FIN_BUDGET_LINE_SCENARIO_ID on erp_fin_budget_line (SCENARIO_ID) ;
+create index IDX_FIN_BUDGET_LINE_SUBJECT_ID on erp_fin_budget_line (SUBJECT_ID) ;
+create index IDX_FIN_BUDGET_LINE_PERIOD_ID on erp_fin_budget_line (PERIOD_ID) ;
+create index IDX_FIN_BUDGET_LINE_COST_CENTER_ID on erp_fin_budget_line (COST_CENTER_ID) ;
 CREATE TABLE erp_fin_budget_rollforward_log(
   ID NUMBER(20) NOT NULL ,
   ORG_ID NUMBER(20) NOT NULL ,
@@ -977,6 +1081,8 @@ CREATE TABLE erp_fin_budget_rollforward_log(
   constraint PK_erp_fin_budget_rollforward_log primary key (ID)
 );
 
+create index IDX_FIN_BUDGET_ROLLFORWARD_LOG_SCENARIO_ID on erp_fin_budget_rollforward_log (SCENARIO_ID) ;
+create index IDX_FIN_BUDGET_ROLLFORWARD_LOG_SOURCE_SCENARIO_ID on erp_fin_budget_rollforward_log (SOURCE_SCENARIO_ID) ;
 CREATE TABLE erp_fin_budget_carry_forward_log(
   ID NUMBER(20) NOT NULL ,
   ORG_ID NUMBER(20) NOT NULL ,
@@ -999,6 +1105,8 @@ CREATE TABLE erp_fin_budget_carry_forward_log(
   constraint PK_erp_fin_budget_carry_forward_log primary key (ID)
 );
 
+create index IDX_FIN_BUDGET_CARRY_FORWARD_LOG_SCENARIO_ID on erp_fin_budget_carry_forward_log (SCENARIO_ID) ;
+create index IDX_FIN_BUDGET_CARRY_FORWARD_LOG_SOURCE_SCENARIO_ID on erp_fin_budget_carry_forward_log (SOURCE_SCENARIO_ID) ;
 CREATE TABLE erp_fin_consolidation_elimination(
   ID NUMBER(20) NOT NULL ,
   CODE VARCHAR2(50) NOT NULL ,
@@ -1022,6 +1130,8 @@ CREATE TABLE erp_fin_consolidation_elimination(
   constraint PK_erp_fin_consolidation_elimination primary key (ID)
 );
 
+create index IDX_FIN_CONSOLIDATION_ELIMINATION_PERIOD_TYPE on erp_fin_consolidation_elimination (PERIOD_ID,ELIMINATION_TYPE) ;
+create index IDX_FIN_CONSOLIDATION_ELIMINATION_STATUS on erp_fin_consolidation_elimination (STATUS) ;
 CREATE TABLE erp_fin_bank_reconciliation_line(
   ID NUMBER(20) NOT NULL ,
   RECONCILIATION_ID NUMBER(20) NOT NULL ,
@@ -1041,6 +1151,7 @@ CREATE TABLE erp_fin_bank_reconciliation_line(
   constraint PK_erp_fin_bank_reconciliation_line primary key (ID)
 );
 
+create index IDX_FIN_BANK_RECONCILIATION_LINE_RECONCILIATION_ID on erp_fin_bank_reconciliation_line (RECONCILIATION_ID) ;
 CREATE TABLE erp_fin_budget_control_log(
   ID NUMBER(20) NOT NULL ,
   ORG_ID NUMBER(20) NOT NULL ,
@@ -1069,6 +1180,11 @@ CREATE TABLE erp_fin_budget_control_log(
   constraint PK_erp_fin_budget_control_log primary key (ID)
 );
 
+create index IDX_FIN_BUDGET_CONTROL_LOG_SCENARIO_ID on erp_fin_budget_control_log (SCENARIO_ID) ;
+create index IDX_FIN_BUDGET_CONTROL_LOG_BUDGET_LINE_ID on erp_fin_budget_control_log (BUDGET_LINE_ID) ;
+create index IDX_FIN_BUDGET_CONTROL_LOG_PERIOD_ID on erp_fin_budget_control_log (PERIOD_ID) ;
+create index IDX_FIN_BUDGET_CONTROL_LOG_ACTION_RESULT on erp_fin_budget_control_log (ACTION_RESULT) ;
+create index IDX_FIN_BUDGET_CONTROL_LOG_SOURCE_BILL on erp_fin_budget_control_log (SOURCE_BILL_TYPE,SOURCE_BILL_CODE) ;
 
       COMMENT ON TABLE erp_md_acct_schema IS '会计核算表(账套)';
                 

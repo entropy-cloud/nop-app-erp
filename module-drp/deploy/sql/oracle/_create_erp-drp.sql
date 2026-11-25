@@ -62,6 +62,8 @@ CREATE TABLE erp_drp_plan(
   constraint PK_erp_drp_plan primary key (ID)
 );
 
+create index IDX_DRP_PLAN_ORG_STATUS on erp_drp_plan (ORG_ID,STATUS) ;
+create index IDX_DRP_PLAN_ORG_BUSINESS_DATE on erp_drp_plan (ORG_ID,BUSINESS_DATE) ;
 CREATE TABLE erp_inv_drp_safety_stock_calc(
   ID NUMBER(20) NOT NULL ,
   CODE VARCHAR2(50) NOT NULL ,
@@ -87,6 +89,8 @@ CREATE TABLE erp_inv_drp_safety_stock_calc(
   constraint PK_erp_inv_drp_safety_stock_calc primary key (ID)
 );
 
+create index IDX_INV_DRP_SAFETY_STOCK_CALC_MATERIAL_ID on erp_inv_drp_safety_stock_calc (MATERIAL_ID) ;
+create index IDX_INV_DRP_SAFETY_STOCK_CALC_WAREHOUSE_ID on erp_inv_drp_safety_stock_calc (WAREHOUSE_ID) ;
 CREATE TABLE erp_drp_parameter(
   ID NUMBER(20) NOT NULL ,
   WAREHOUSE_ID NUMBER(20) NOT NULL ,
@@ -111,6 +115,10 @@ CREATE TABLE erp_drp_parameter(
   constraint PK_erp_drp_parameter primary key (ID)
 );
 
+create index IDX_DRP_PARAMETER_WAREHOUSE_ID on erp_drp_parameter (WAREHOUSE_ID) ;
+create index IDX_DRP_PARAMETER_MATERIAL_ID on erp_drp_parameter (MATERIAL_ID) ;
+create index IDX_DRP_PARAMETER_PREFERRED_SOURCE_WAREHOUSE_ID on erp_drp_parameter (PREFERRED_SOURCE_WAREHOUSE_ID) ;
+create index IDX_DRP_PARAMETER_PREFERRED_SUPPLIER_ID on erp_drp_parameter (PREFERRED_SUPPLIER_ID) ;
 CREATE TABLE erp_inv_drp_lead_time_record(
   ID NUMBER(20) NOT NULL ,
   ORG_ID NUMBER(20)  ,
@@ -134,6 +142,8 @@ CREATE TABLE erp_inv_drp_lead_time_record(
   constraint PK_erp_inv_drp_lead_time_record primary key (ID)
 );
 
+create index IDX_INV_DRP_LEAD_TIME_RECORD_SUPPLIER_ID on erp_inv_drp_lead_time_record (SUPPLIER_ID) ;
+create index IDX_INV_DRP_LEAD_TIME_RECORD_MATERIAL_ID on erp_inv_drp_lead_time_record (MATERIAL_ID) ;
 CREATE TABLE erp_inv_drp_supplier_score(
   ID NUMBER(20) NOT NULL ,
   ORG_ID NUMBER(20)  ,
@@ -166,6 +176,8 @@ CREATE TABLE erp_inv_drp_supplier_score(
   constraint PK_erp_inv_drp_supplier_score primary key (ID)
 );
 
+create index IDX_INV_DRP_SUPPLIER_SCORE_SUPPLIER_ID on erp_inv_drp_supplier_score (SUPPLIER_ID) ;
+create index IDX_INV_DRP_SUPPLIER_SCORE_MATERIAL_ID on erp_inv_drp_supplier_score (MATERIAL_ID) ;
 CREATE TABLE erp_drp_line(
   ID NUMBER(20) NOT NULL ,
   PLAN_ID NUMBER(20) NOT NULL ,
@@ -196,6 +208,11 @@ CREATE TABLE erp_drp_line(
   constraint PK_erp_drp_line primary key (ID)
 );
 
+create index IDX_DRP_LINE_ORG_STATUS on erp_drp_line (ORG_ID,STATUS) ;
+create index IDX_DRP_LINE_PLAN_ID on erp_drp_line (PLAN_ID) ;
+create index IDX_DRP_LINE_MATERIAL_ID on erp_drp_line (MATERIAL_ID) ;
+create index IDX_DRP_LINE_WAREHOUSE_ID on erp_drp_line (WAREHOUSE_ID) ;
+create index IDX_DRP_LINE_SOURCE_WAREHOUSE_ID on erp_drp_line (SOURCE_WAREHOUSE_ID) ;
 CREATE TABLE erp_drp_scenario(
   ID NUMBER(20) NOT NULL ,
   CODE VARCHAR2(50) NOT NULL ,
@@ -212,6 +229,8 @@ CREATE TABLE erp_drp_scenario(
   constraint PK_erp_drp_scenario primary key (ID)
 );
 
+create index IDX_DRP_SCENARIO_ORG_STATUS on erp_drp_scenario (ORG_ID,STATUS) ;
+create index IDX_DRP_SCENARIO_BASE_DRP_PLAN_ID on erp_drp_scenario (BASE_DRP_PLAN_ID) ;
 CREATE TABLE erp_inv_drp_cross_dock(
   ID NUMBER(20) NOT NULL ,
   CODE VARCHAR2(50) NOT NULL ,
@@ -241,6 +260,12 @@ CREATE TABLE erp_inv_drp_cross_dock(
   constraint PK_erp_inv_drp_cross_dock primary key (ID)
 );
 
+create index IDX_INV_DRP_CROSS_DOCK_ORG_STATUS on erp_inv_drp_cross_dock (ORG_ID,STATUS) ;
+create index IDX_INV_DRP_CROSS_DOCK_DRP_LINE_ID on erp_inv_drp_cross_dock (DRP_LINE_ID) ;
+create index IDX_INV_DRP_CROSS_DOCK_INBOUND_MOVE_ID on erp_inv_drp_cross_dock (INBOUND_MOVE_ID) ;
+create index IDX_INV_DRP_CROSS_DOCK_OUTBOUND_MOVE_ID on erp_inv_drp_cross_dock (OUTBOUND_MOVE_ID) ;
+create index IDX_INV_DRP_CROSS_DOCK_MATERIAL_ID on erp_inv_drp_cross_dock (MATERIAL_ID) ;
+create index IDX_INV_DRP_CROSS_DOCK_STAGING_LOCATION_ID on erp_inv_drp_cross_dock (STAGING_LOCATION_ID) ;
 CREATE TABLE erp_drp_scenario_version(
   ID NUMBER(20) NOT NULL ,
   SCENARIO_ID NUMBER(20) NOT NULL ,
@@ -258,6 +283,8 @@ CREATE TABLE erp_drp_scenario_version(
   constraint PK_erp_drp_scenario_version primary key (ID)
 );
 
+create index IDX_DRP_SCENARIO_VERSION_SCENARIO_ID on erp_drp_scenario_version (SCENARIO_ID) ;
+create index IDX_DRP_SCENARIO_VERSION_STATUS on erp_drp_scenario_version (STATUS) ;
 CREATE TABLE erp_drp_scenario_param(
   ID NUMBER(20) NOT NULL ,
   SCENARIO_ID NUMBER(20) NOT NULL ,
@@ -274,6 +301,10 @@ CREATE TABLE erp_drp_scenario_param(
   constraint PK_erp_drp_scenario_param primary key (ID)
 );
 
+create index IDX_DRP_SCENARIO_PARAM_SCENARIO_ID on erp_drp_scenario_param (SCENARIO_ID) ;
+create index IDX_DRP_SCENARIO_PARAM_MATERIAL_ID on erp_drp_scenario_param (MATERIAL_ID) ;
+create index IDX_DRP_SCENARIO_PARAM_WAREHOUSE_ID on erp_drp_scenario_param (WAREHOUSE_ID) ;
+create index IDX_DRP_SCENARIO_PARAM_PARAM_TYPE on erp_drp_scenario_param (PARAM_TYPE) ;
 CREATE TABLE erp_inv_drp_dock_appointment(
   ID NUMBER(20) NOT NULL ,
   WAREHOUSE_ID NUMBER(20) NOT NULL ,
@@ -295,6 +326,10 @@ CREATE TABLE erp_inv_drp_dock_appointment(
   constraint PK_erp_inv_drp_dock_appointment primary key (ID)
 );
 
+create index IDX_INV_DRP_DOCK_APPOINTMENT_ORG_STATUS on erp_inv_drp_dock_appointment (ORG_ID,STATUS) ;
+create index IDX_INV_DRP_DOCK_APPOINTMENT_WAREHOUSE_ID on erp_inv_drp_dock_appointment (WAREHOUSE_ID) ;
+create index IDX_INV_DRP_DOCK_APPOINTMENT_DOCK_ID on erp_inv_drp_dock_appointment (DOCK_ID) ;
+create index IDX_INV_DRP_DOCK_APPOINTMENT_CROSS_DOCK_ID on erp_inv_drp_dock_appointment (CROSS_DOCK_ID) ;
 
       COMMENT ON TABLE erp_md_organization IS 'ErpMdOrganization';
                 

@@ -1,0 +1,5 @@
+_chgType,ID,VOUCHER_ID,BILL_TYPE,BILL_CODE,BILL_LINE_CODE,BUSINESS_TYPE,DEL_VERSION,VERSION,CREATED_BY,CREATE_TIME,UPDATED_BY,UPDATE_TIME
+A,501,205,PERIOD_CLOSE,@var:ErpFinVoucherBillR@billCode_1,,PERIOD_CLOSE,0,0,autotest-ref,*,autotest-ref,*
+A,502,206,PERIOD_CLOSE,@var:ErpFinVoucherBillR@billCode_1,,PERIOD_CLOSE,0,0,autotest-ref,*,autotest-ref,*
+A,503,207,PROFIT_TO_RETAINED_EARNINGS,@var:ErpFinVoucherBillR@billCode_3,,PROFIT_TO_RETAINED_EARNINGS,0,0,autotest-ref,*,autotest-ref,*
+A,504,208,PROFIT_TO_RETAINED_EARNINGS,@var:ErpFinVoucherBillR@billCode_3,,PROFIT_TO_RETAINED_EARNINGS,0,0,autotest-ref,*,autotest-ref,*

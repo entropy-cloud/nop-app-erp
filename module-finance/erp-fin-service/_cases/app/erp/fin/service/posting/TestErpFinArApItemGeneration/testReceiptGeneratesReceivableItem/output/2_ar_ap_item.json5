@@ -1,8 +1,8 @@
 {
-  "id": "11",
+  "id": "701",
   "direction": "RECEIVABLE",
-  "sourceBillType": "RECEIPT",
-  "sourceBillCode": "@var:ErpFinVoucherBillR@billCode",
+  "sourceBillType": "@var:NopSysChangeLog@newValue_4",
+  "sourceBillCode": "@var:ErpFinArApItem@sourceBillCode",
   "status": "OPEN",
   "partnerId": "3",
   "amountFunctional": 200.0000,

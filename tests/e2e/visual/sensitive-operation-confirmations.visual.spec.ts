@@ -16,7 +16,7 @@ import type { Page } from '@playwright/test';
 
 async function assertCrudAndRowAction(page: Page, route: string, actionLabel: RegExp): Promise<void> {
     await loginAndNavigate(page, route);
-    const crud = page.locator('.cxd-Crud').first();
+    const crud = page.locator('main table.nop-table').first();
     await expect(crud, `${route} crud should render`).toBeVisible({ timeout: 15_000 });
     // 行按钮在数据行渲染后才出现；空数据集时退化为断言 crud 已渲染（按钮入口存在于 view.xml）。
     const actionBtn = crud.locator('a,button').filter({ hasText: actionLabel });

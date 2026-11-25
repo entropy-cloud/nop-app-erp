@@ -1,6 +1,6 @@
 
 CREATE TABLE erp_md_employee(
-  ID BIGINT NULL    COMMENT 'null',
+  ID BIGINT NOT NULL    COMMENT 'null',
   CODE VARCHAR(50) NULL    COMMENT 'null',
   NAME VARCHAR(200) NULL    COMMENT 'null',
   ORG_ID BIGINT NULL    COMMENT 'null',
@@ -9,7 +9,7 @@ CREATE TABLE erp_md_employee(
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
 CREATE TABLE erp_md_currency(
-  ID BIGINT NULL    COMMENT 'null',
+  ID BIGINT NOT NULL    COMMENT 'null',
   CODE VARCHAR(50) NULL    COMMENT 'null',
   NAME VARCHAR(200) NULL    COMMENT 'null',
   SYMBOL VARCHAR(50) NULL    COMMENT 'null',
@@ -19,7 +19,7 @@ CREATE TABLE erp_md_currency(
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
 CREATE TABLE erp_md_partner(
-  ID BIGINT NULL    COMMENT 'null',
+  ID BIGINT NOT NULL    COMMENT 'null',
   CODE VARCHAR(50) NULL    COMMENT 'null',
   NAME VARCHAR(200) NULL    COMMENT 'null',
   PARTNER_TYPE INTEGER NULL    COMMENT 'null',
@@ -29,7 +29,7 @@ CREATE TABLE erp_md_partner(
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
 CREATE TABLE erp_md_organization(
-  ID BIGINT NULL    COMMENT 'null',
+  ID BIGINT NOT NULL    COMMENT 'null',
   CODE VARCHAR(50) NULL    COMMENT 'null',
   NAME VARCHAR(200) NULL    COMMENT 'null',
   ORG_TYPE INTEGER NULL    COMMENT 'null',
@@ -39,7 +39,7 @@ CREATE TABLE erp_md_organization(
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
 CREATE TABLE erp_md_subject(
-  ID BIGINT NULL    COMMENT 'null',
+  ID BIGINT NOT NULL    COMMENT 'null',
   CODE VARCHAR(50) NULL    COMMENT 'null',
   NAME VARCHAR(200) NULL    COMMENT 'null',
   PARENT_ID BIGINT NULL    COMMENT 'null',
@@ -78,6 +78,7 @@ CREATE TABLE erp_prj_project_type(
   constraint PK_erp_prj_project_type primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_PRJ_PROJECT_TYPE_DEFAULT_SUBJECT_ID on erp_prj_project_type (DEFAULT_SUBJECT_ID) ;
 CREATE TABLE erp_prj_activity_type(
   ID BIGINT NOT NULL    COMMENT 'ID',
   CODE VARCHAR(50) NOT NULL    COMMENT '类型编码',
@@ -94,6 +95,7 @@ CREATE TABLE erp_prj_activity_type(
   constraint PK_erp_prj_activity_type primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_PRJ_ACTIVITY_TYPE_SUBJECT_ID on erp_prj_activity_type (SUBJECT_ID) ;
 CREATE TABLE erp_prj_project(
   ID BIGINT NOT NULL    COMMENT 'ID',
   CODE VARCHAR(50) NOT NULL    COMMENT '项目编码',
@@ -120,6 +122,11 @@ CREATE TABLE erp_prj_project(
   constraint PK_erp_prj_project primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_PRJ_PROJECT_ORG_STATUS on erp_prj_project (ORG_ID,STATUS) ;
+create index IDX_PRJ_PROJECT_PROJECT_TYPE_ID on erp_prj_project (PROJECT_TYPE_ID) ;
+create index IDX_PRJ_PROJECT_CUSTOMER_ID on erp_prj_project (CUSTOMER_ID) ;
+create index IDX_PRJ_PROJECT_CURRENCY_ID on erp_prj_project (CURRENCY_ID) ;
+create index IDX_PRJ_PROJECT_MANAGER_ID on erp_prj_project (MANAGER_ID) ;
 CREATE TABLE erp_prj_task(
   ID BIGINT NOT NULL    COMMENT 'ID',
   PROJECT_ID BIGINT NOT NULL    COMMENT '项目',
@@ -147,6 +154,11 @@ CREATE TABLE erp_prj_task(
   constraint PK_erp_prj_task primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_PRJ_TASK_STATUS on erp_prj_task (STATUS) ;
+create index IDX_PRJ_TASK_PROJECT_ID on erp_prj_task (PROJECT_ID) ;
+create index IDX_PRJ_TASK_PARENT_TASK_ID on erp_prj_task (PARENT_TASK_ID) ;
+create index IDX_PRJ_TASK_ASSIGNEE_ID on erp_prj_task (ASSIGNEE_ID) ;
+create index IDX_PRJ_TASK_DEPENDS_ON_ID on erp_prj_task (DEPENDS_ON_ID) ;
 CREATE TABLE erp_prj_project_user(
   ID BIGINT NOT NULL    COMMENT 'ID',
   PROJECT_ID BIGINT NOT NULL    COMMENT '项目',
@@ -164,6 +176,8 @@ CREATE TABLE erp_prj_project_user(
   constraint PK_erp_prj_project_user primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_PRJ_PROJECT_USER_PROJECT_ID on erp_prj_project_user (PROJECT_ID) ;
+create index IDX_PRJ_PROJECT_USER_USER_ID on erp_prj_project_user (USER_ID) ;
 CREATE TABLE erp_prj_budget(
   ID BIGINT NOT NULL    COMMENT 'ID',
   CODE VARCHAR(50) NOT NULL    COMMENT '单号',
@@ -186,6 +200,10 @@ CREATE TABLE erp_prj_budget(
   constraint PK_erp_prj_budget primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_PRJ_BUDGET_ORG_DOC_STATUS on erp_prj_budget (ORG_ID,DOC_STATUS) ;
+create index IDX_PRJ_BUDGET_ORG_BUSINESS_DATE on erp_prj_budget (ORG_ID,BUSINESS_DATE) ;
+create index IDX_PRJ_BUDGET_PROJECT_ID on erp_prj_budget (PROJECT_ID) ;
+create index IDX_PRJ_BUDGET_CURRENCY_ID on erp_prj_budget (CURRENCY_ID) ;
 CREATE TABLE erp_prj_cost_collection(
   ID BIGINT NOT NULL    COMMENT 'ID',
   CODE VARCHAR(50) NOT NULL    COMMENT '单号',
@@ -214,6 +232,10 @@ CREATE TABLE erp_prj_cost_collection(
   constraint PK_erp_prj_cost_collection primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_PRJ_COST_COLLECTION_ORG_DOC_STATUS on erp_prj_cost_collection (ORG_ID,DOC_STATUS) ;
+create index IDX_PRJ_COST_COLLECTION_ORG_BUSINESS_DATE on erp_prj_cost_collection (ORG_ID,BUSINESS_DATE) ;
+create index IDX_PRJ_COST_COLLECTION_PROJECT_ID on erp_prj_cost_collection (PROJECT_ID) ;
+create index IDX_PRJ_COST_COLLECTION_CURRENCY_ID on erp_prj_cost_collection (CURRENCY_ID) ;
 CREATE TABLE erp_prj_milestone(
   ID BIGINT NOT NULL    COMMENT 'ID',
   PROJECT_ID BIGINT NOT NULL    COMMENT '项目',
@@ -234,6 +256,8 @@ CREATE TABLE erp_prj_milestone(
   constraint PK_erp_prj_milestone primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_PRJ_MILESTONE_STATUS on erp_prj_milestone (STATUS) ;
+create index IDX_PRJ_MILESTONE_PROJECT_ID on erp_prj_milestone (PROJECT_ID) ;
 CREATE TABLE erp_prj_project_pnl(
   ID BIGINT NOT NULL    COMMENT 'ID',
   CODE VARCHAR(50) NOT NULL    COMMENT '单号',
@@ -272,6 +296,8 @@ CREATE TABLE erp_prj_project_pnl(
   constraint PK_erp_prj_project_pnl primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_PRJ_PROJECT_PNL_PROJECT_PERIOD on erp_prj_project_pnl (PROJECT_ID,PERIOD_FROM,PERIOD_TO) ;
+create index IDX_PRJ_PROJECT_PNL_ORG_CALC_STATUS on erp_prj_project_pnl (ORG_ID,CALC_STATUS) ;
 CREATE TABLE erp_prj_timesheet(
   ID BIGINT NOT NULL    COMMENT 'ID',
   CODE VARCHAR(50) NOT NULL    COMMENT '单号',
@@ -301,6 +327,12 @@ CREATE TABLE erp_prj_timesheet(
   constraint PK_erp_prj_timesheet primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_PRJ_TIMESHEET_ORG_STATUS on erp_prj_timesheet (ORG_ID,STATUS) ;
+create index IDX_PRJ_TIMESHEET_PROJECT_ID on erp_prj_timesheet (PROJECT_ID) ;
+create index IDX_PRJ_TIMESHEET_TASK_ID on erp_prj_timesheet (TASK_ID) ;
+create index IDX_PRJ_TIMESHEET_USER_ID on erp_prj_timesheet (USER_ID) ;
+create index IDX_PRJ_TIMESHEET_ACTIVITY_TYPE_ID on erp_prj_timesheet (ACTIVITY_TYPE_ID) ;
+create index IDX_PRJ_TIMESHEET_CURRENCY_ID on erp_prj_timesheet (CURRENCY_ID) ;
 CREATE TABLE erp_prj_budget_line(
   ID BIGINT NOT NULL    COMMENT 'ID',
   BUDGET_ID BIGINT NOT NULL    COMMENT '预算ID',
@@ -321,6 +353,9 @@ CREATE TABLE erp_prj_budget_line(
   constraint PK_erp_prj_budget_line primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_PRJ_BUDGET_LINE_BUDGET_ID on erp_prj_budget_line (BUDGET_ID) ;
+create index IDX_PRJ_BUDGET_LINE_SUBJECT_ID on erp_prj_budget_line (SUBJECT_ID) ;
+create index IDX_PRJ_BUDGET_LINE_TASK_ID on erp_prj_budget_line (TASK_ID) ;
 CREATE TABLE erp_prj_cost_collection_line(
   ID BIGINT NOT NULL    COMMENT 'ID',
   COST_COLLECTION_ID BIGINT NOT NULL    COMMENT '归集单ID',
@@ -341,6 +376,9 @@ CREATE TABLE erp_prj_cost_collection_line(
   constraint PK_erp_prj_cost_collection_line primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_PRJ_COST_COLLECTION_LINE_COST_COLLECTION_ID on erp_prj_cost_collection_line (COST_COLLECTION_ID) ;
+create index IDX_PRJ_COST_COLLECTION_LINE_SUBJECT_ID on erp_prj_cost_collection_line (SUBJECT_ID) ;
+create index IDX_PRJ_COST_COLLECTION_LINE_TASK_ID on erp_prj_cost_collection_line (TASK_ID) ;
 CREATE TABLE erp_prj_billing(
   ID BIGINT NOT NULL    COMMENT 'ID',
   CODE VARCHAR(50) NOT NULL    COMMENT '单号',
@@ -371,6 +409,12 @@ CREATE TABLE erp_prj_billing(
   constraint PK_erp_prj_billing primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_PRJ_BILLING_ORG_DOC_STATUS on erp_prj_billing (ORG_ID,DOC_STATUS) ;
+create index IDX_PRJ_BILLING_ORG_BUSINESS_DATE on erp_prj_billing (ORG_ID,BUSINESS_DATE) ;
+create index IDX_PRJ_BILLING_PROJECT_ID on erp_prj_billing (PROJECT_ID) ;
+create index IDX_PRJ_BILLING_CUSTOMER_ID on erp_prj_billing (CUSTOMER_ID) ;
+create index IDX_PRJ_BILLING_MILESTONE_ID on erp_prj_billing (MILESTONE_ID) ;
+create index IDX_PRJ_BILLING_CURRENCY_ID on erp_prj_billing (CURRENCY_ID) ;
 CREATE TABLE erp_prj_project_settlement(
   ID BIGINT NOT NULL    COMMENT 'ID',
   CODE VARCHAR(50) NOT NULL    COMMENT '单号',
@@ -409,6 +453,11 @@ CREATE TABLE erp_prj_project_settlement(
   constraint PK_erp_prj_project_settlement primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_PRJ_PROJECT_SETTLEMENT_ORG_DOC_STATUS on erp_prj_project_settlement (ORG_ID,DOC_STATUS) ;
+create index IDX_PRJ_PROJECT_SETTLEMENT_PROJECT_ID on erp_prj_project_settlement (PROJECT_ID) ;
+create index IDX_PRJ_PROJECT_SETTLEMENT_CUSTOMER_ID on erp_prj_project_settlement (CUSTOMER_ID) ;
+create index IDX_PRJ_PROJECT_SETTLEMENT_SETTLEMENT_TYPE on erp_prj_project_settlement (SETTLEMENT_TYPE) ;
+create index IDX_PRJ_PROJECT_SETTLEMENT_ASSET_CARD_ID on erp_prj_project_settlement (ASSET_CARD_ID) ;
 CREATE TABLE erp_prj_billing_line(
   ID BIGINT NOT NULL    COMMENT 'ID',
   BILLING_ID BIGINT NOT NULL    COMMENT '开票单ID',
@@ -427,6 +476,9 @@ CREATE TABLE erp_prj_billing_line(
   constraint PK_erp_prj_billing_line primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_PRJ_BILLING_LINE_BILLING_ID on erp_prj_billing_line (BILLING_ID) ;
+create index IDX_PRJ_BILLING_LINE_TASK_ID on erp_prj_billing_line (TASK_ID) ;
+create index IDX_PRJ_BILLING_LINE_SUBJECT_ID on erp_prj_billing_line (SUBJECT_ID) ;
 CREATE TABLE erp_prj_project_settlement_line(
   ID BIGINT NOT NULL    COMMENT 'ID',
   SETTLEMENT_ID BIGINT NOT NULL    COMMENT '结算单ID',
@@ -446,6 +498,8 @@ CREATE TABLE erp_prj_project_settlement_line(
   constraint PK_erp_prj_project_settlement_line primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_PRJ_PROJECT_SETTLEMENT_LINE_SETTLEMENT_ID on erp_prj_project_settlement_line (SETTLEMENT_ID) ;
+create index IDX_PRJ_PROJECT_SETTLEMENT_LINE_SUBJECT_ID on erp_prj_project_settlement_line (SUBJECT_ID) ;
 
    ALTER TABLE erp_md_employee COMMENT '职员';
                 

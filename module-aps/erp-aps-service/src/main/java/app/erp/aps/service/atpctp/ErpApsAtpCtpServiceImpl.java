@@ -202,6 +202,9 @@ public class ErpApsAtpCtpServiceImpl implements IErpApsAtpCtpService {
 
     /** 按物料追溯默认 BOM 工艺路线，构造影子工序（{@code newEntity()}，不持久化）。 */
     protected List<ErpApsOperationOrder> buildShadowOps(String materialId, BigDecimal qty) {
+        if (materialId == null || !materialId.matches("\\d+")) {
+            return new ArrayList<>();
+        }
         ErpMfgBom bom = findDefaultBom(materialId);
         if (bom == null) {
             return new ArrayList<>();

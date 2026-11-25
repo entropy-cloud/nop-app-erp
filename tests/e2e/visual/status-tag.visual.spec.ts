@@ -65,7 +65,7 @@ async function navigateAndWaitForTable(page: import('@playwright/test').Page, ro
   await page.waitForTimeout(2000);
   // Scroll the crud table horizontally to expose off-screen status columns
   // (AMIS uses column virtualization; without scroll, status col cells aren't in DOM)
-  const scrollContainer = page.locator('.cxd-Table-content,.ant-table-body,table').first();
+  const scrollContainer = page.locator('main table.nop-table').first();
   if (await scrollContainer.isVisible().catch(() => false)) {
     await scrollContainer.evaluate((el) => {
       el.scrollLeft = (el.scrollWidth || 5000);
@@ -79,22 +79,17 @@ test.describe('Status tag coloring (F5)', () => {
     test(`${a.route} :: ${a.label}`, async ({ page }) => {
       await navigateAndWaitForTable(page, a.route);
 
-      // The crud table should render at least one span.label (proving gen-control
-      // XPL was evaluated to AMIS tpl, which produced the colored span).
-      const allLabelSpans = page.locator('table tbody tr td span.label');
-      const spanCount = await allLabelSpans.count();
-      expect(spanCount, `${a.route}: at least one span.label should render`).toBeGreaterThan(0);
+      // Flux renders gen-control status markup as escaped text inside .nop-text,
+      // so assert on the rendered token text instead of the legacy AMIS span DOM.
+      const statusCells = page.locator('table tbody tr td .nop-text');
+      const cellTexts = await statusCells.allTextContents();
+      const statusTexts = cellTexts.filter((t) => t.includes('label-'));
+      expect(statusTexts.length, `${a.route}: at least one status tag should render`).toBeGreaterThan(0);
 
-      // At least one span should carry the expected color token (or token prefix)
-      const matchingClassNames: string[] = [];
-      for (let i = 0; i < spanCount; i++) {
-        const cn = await allLabelSpans.nth(i).getAttribute('class') || '';
-        matchingClassNames.push(cn);
-      }
-      const hasMatch = matchingClassNames.some((cn) => cn.includes(a.expectedClassToken));
+      const hasMatch = statusTexts.some((t) => t.includes(a.expectedClassToken));
       expect(
         hasMatch,
-        `${a.route}: expected at least one span.className to include "${a.expectedClassToken}". Got: ${JSON.stringify(matchingClassNames)}`,
+        `${a.route}: expected at least one status tag to include "${a.expectedClassToken}". Got: ${JSON.stringify(statusTexts)}`,
       ).toBe(true);
     });
   }
@@ -106,10 +101,10 @@ test.describe('Status tag coloring (F5)', () => {
       await navigateAndWaitForTable(page, a.route);
       // Soft pass: page loads without console errors (the fixtures.ts page fixture
       // already asserts no console errors after test). Span assertion is best-effort.
-      const spanCount = await page.locator('table tbody tr td span.label').count();
+      const spanCount = await page.locator('table tbody tr td .nop-text').filter({ hasText: 'label-' }).count();
       // We accept spanCount >= 0; the test passes as long as the page loaded.
       // Log for visibility but do not hard-assert.
-      console.log(`[soft-probe] ${a.route}: span.label count = ${spanCount}`);
+      console.log(`[soft-probe] ${a.route}: status tag count = ${spanCount}`);
     });
   }
 
@@ -117,7 +112,7 @@ test.describe('Status tag coloring (F5)', () => {
     // CANCELLED documents are rare in seed; this is a placeholder contract:
     // if a CANCELLED row appears, its span must have inline style text-decoration:line-through.
     await navigateAndWaitForTable(page, '/ErpPurOrder-main');
-    const cancelledSpans = page.locator('table tbody tr td span.label[style*="line-through"]');
+    const cancelledSpans = page.locator('table tbody tr td .nop-text').filter({ hasText: 'line-through' });
     const count = await cancelledSpans.count();
     if (count > 0) {
       const style = await cancelledSpans.first().getAttribute('style') || '';
@@ -131,12 +126,12 @@ test.describe('Status tag coloring (F5)', () => {
     // ErpPurOrder has 4 status columns: docStatus, approveStatus, paidStatus, receiveStatus.
     // Even with column virtualization, scrolling right should reveal more status spans.
     // We at least verify the first row has 1+ status span (proving gen-control works).
-    const firstRowSpans = page.locator('table tbody tr').first().locator('td span.label');
+    const firstRowSpans = page.locator('table tbody tr').first().locator('td .nop-text').filter({ hasText: 'label-' });
     const count = await firstRowSpans.count();
     expect(count, 'ErpPurOrder first row should have at least 1 status span').toBeGreaterThan(0);
 
     // Scroll the crud table horizontally to reveal more status columns and re-check
-    const crudTable = page.locator('.cxd-Table-content, .ant-table-content, table').first();
+    const crudTable = page.locator('main table.nop-table').first();
     if (await crudTable.isVisible().catch(() => false)) {
       await crudTable.evaluate((el) => el.scrollLeft = 5000).catch(() => {});
       await page.waitForTimeout(500);

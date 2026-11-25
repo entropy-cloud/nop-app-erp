@@ -59,6 +59,9 @@ CREATE TABLE erp_hr_department(
   constraint PK_erp_hr_department primary key (ID)
 );
 
+create index IDX_HR_DEPARTMENT_PARENT_ID on erp_hr_department (PARENT_ID) ;
+create index IDX_HR_DEPARTMENT_MANAGER_ID on erp_hr_department (MANAGER_ID) ;
+create index IDX_HR_DEPARTMENT_COST_CENTER_ID on erp_hr_department (COST_CENTER_ID) ;
 CREATE TABLE erp_hr_salary_item(
   ID NUMBER(20) NOT NULL ,
   CODE VARCHAR2(50) NOT NULL ,
@@ -141,6 +144,8 @@ CREATE TABLE erp_hr_payroll_bank_file(
   constraint PK_erp_hr_payroll_bank_file primary key (ID)
 );
 
+create index IDX_HR_PAYROLL_BANK_FILE_ORG_STATUS on erp_hr_payroll_bank_file (ORG_ID,STATUS) ;
+create index IDX_HR_PAYROLL_BANK_FILE_BANK_ID on erp_hr_payroll_bank_file (BANK_ID) ;
 CREATE TABLE erp_hr_shift(
   ID NUMBER(20) NOT NULL ,
   CODE VARCHAR2(50) NOT NULL ,
@@ -187,6 +192,7 @@ CREATE TABLE erp_hr_shift_rotation_pattern(
   constraint PK_erp_hr_shift_rotation_pattern primary key (ID)
 );
 
+create index IDX_HR_SHIFT_ROTATION_PATTERN_GROUP_ID on erp_hr_shift_rotation_pattern (GROUP_ID) ;
 CREATE TABLE erp_hr_competency(
   ID NUMBER(20) NOT NULL ,
   CODE VARCHAR2(50) NOT NULL ,
@@ -207,6 +213,7 @@ CREATE TABLE erp_hr_competency(
   constraint PK_erp_hr_competency primary key (ID)
 );
 
+create index IDX_HR_COMPETENCY_PARENT_ID on erp_hr_competency (PARENT_ID) ;
 CREATE TABLE erp_hr_position(
   ID NUMBER(20) NOT NULL ,
   CODE VARCHAR2(50) NOT NULL ,
@@ -225,6 +232,7 @@ CREATE TABLE erp_hr_position(
   constraint PK_erp_hr_position primary key (ID)
 );
 
+create index IDX_HR_POSITION_DEPARTMENT_ID on erp_hr_position (DEPARTMENT_ID) ;
 CREATE TABLE erp_hr_survey(
   ID NUMBER(20) NOT NULL ,
   CODE VARCHAR2(50) NOT NULL ,
@@ -255,6 +263,8 @@ CREATE TABLE erp_hr_survey(
   constraint PK_erp_hr_survey primary key (ID)
 );
 
+create index IDX_HR_SURVEY_ORG_STATUS on erp_hr_survey (ORG_ID,STATUS) ;
+create index IDX_HR_SURVEY_TARGET_DEPARTMENT_ID on erp_hr_survey (TARGET_DEPARTMENT_ID) ;
 CREATE TABLE erp_hr_competency_level(
   ID NUMBER(20) NOT NULL ,
   COMPETENCY_ID NUMBER(20) NOT NULL ,
@@ -271,6 +281,7 @@ CREATE TABLE erp_hr_competency_level(
   constraint PK_erp_hr_competency_level primary key (ID)
 );
 
+create index IDX_HR_COMPETENCY_LEVEL_COMPETENCY_ID on erp_hr_competency_level (COMPETENCY_ID) ;
 CREATE TABLE erp_hr_employee(
   ID NUMBER(20) NOT NULL ,
   CODE VARCHAR2(50) NOT NULL ,
@@ -314,6 +325,12 @@ CREATE TABLE erp_hr_employee(
   constraint PK_erp_hr_employee primary key (ID)
 );
 
+create index IDX_HR_EMPLOYEE_DEPARTMENT_ID on erp_hr_employee (DEPARTMENT_ID) ;
+create index IDX_HR_EMPLOYEE_POSITION_ID on erp_hr_employee (POSITION_ID) ;
+create index IDX_HR_EMPLOYEE_SUPERIOR_ID on erp_hr_employee (SUPERIOR_ID) ;
+create index IDX_HR_EMPLOYEE_COST_CENTER_ID on erp_hr_employee (COST_CENTER_ID) ;
+create index IDX_HR_EMPLOYEE_BANK_ACCOUNT_ID on erp_hr_employee (BANK_ACCOUNT_ID) ;
+create index IDX_HR_EMPLOYEE_USER_ACCOUNT_ID on erp_hr_employee (USER_ACCOUNT_ID) ;
 CREATE TABLE erp_hr_role_competency(
   ID NUMBER(20) NOT NULL ,
   POSITION_ID NUMBER(20) NOT NULL ,
@@ -330,6 +347,8 @@ CREATE TABLE erp_hr_role_competency(
   constraint PK_erp_hr_role_competency primary key (ID)
 );
 
+create index IDX_HR_ROLE_COMPETENCY_POSITION_ID on erp_hr_role_competency (POSITION_ID) ;
+create index IDX_HR_ROLE_COMPETENCY_COMPETENCY_ID on erp_hr_role_competency (COMPETENCY_ID) ;
 CREATE TABLE erp_hr_survey_question(
   ID NUMBER(20) NOT NULL ,
   SURVEY_ID NUMBER(20) NOT NULL ,
@@ -352,6 +371,7 @@ CREATE TABLE erp_hr_survey_question(
   constraint PK_erp_hr_survey_question primary key (ID)
 );
 
+create index IDX_HR_SURVEY_QUESTION_SURVEY_ID on erp_hr_survey_question (SURVEY_ID) ;
 CREATE TABLE erp_hr_survey_result(
   ID NUMBER(20) NOT NULL ,
   SURVEY_ID NUMBER(20) NOT NULL ,
@@ -372,6 +392,8 @@ CREATE TABLE erp_hr_survey_result(
   constraint PK_erp_hr_survey_result primary key (ID)
 );
 
+create index IDX_HR_SURVEY_RESULT_SURVEY_ID on erp_hr_survey_result (SURVEY_ID) ;
+create index IDX_HR_SURVEY_RESULT_DEPARTMENT_ID on erp_hr_survey_result (DEPARTMENT_ID) ;
 CREATE TABLE erp_hr_employment_contract(
   ID NUMBER(20) NOT NULL ,
   CODE VARCHAR2(50) NOT NULL ,
@@ -402,6 +424,11 @@ CREATE TABLE erp_hr_employment_contract(
   constraint PK_erp_hr_employment_contract primary key (ID)
 );
 
+create index IDX_HR_EMPLOYMENT_CONTRACT_ORG_STATUS on erp_hr_employment_contract (ORG_ID,STATUS) ;
+create index IDX_HR_EMPLOYMENT_CONTRACT_EMPLOYEE_ID on erp_hr_employment_contract (EMPLOYEE_ID) ;
+create index IDX_HR_EMPLOYMENT_CONTRACT_SALARY_CURRENCY_ID on erp_hr_employment_contract (SALARY_CURRENCY_ID) ;
+create index IDX_HR_EMPLOYMENT_CONTRACT_ATTACHMENT_FILE_ID on erp_hr_employment_contract (ATTACHMENT_FILE_ID) ;
+create index IDX_HR_EMPLOYMENT_CONTRACT_ORG_BUSINESS_DATE on erp_hr_employment_contract (ORG_ID,BUSINESS_DATE) ;
 CREATE TABLE erp_hr_leave_request(
   ID NUMBER(20) NOT NULL ,
   CODE VARCHAR2(50) NOT NULL ,
@@ -426,6 +453,10 @@ CREATE TABLE erp_hr_leave_request(
   constraint PK_erp_hr_leave_request primary key (ID)
 );
 
+create index IDX_HR_LEAVE_REQUEST_ORG_STATUS on erp_hr_leave_request (ORG_ID,STATUS) ;
+create index IDX_HR_LEAVE_REQUEST_EMPLOYEE_ID on erp_hr_leave_request (EMPLOYEE_ID) ;
+create index IDX_HR_LEAVE_REQUEST_APPROVER_ID on erp_hr_leave_request (APPROVER_ID) ;
+create index IDX_HR_LEAVE_REQUEST_ORG_BUSINESS_DATE on erp_hr_leave_request (ORG_ID,BUSINESS_DATE) ;
 CREATE TABLE erp_hr_leave_balance(
   ID NUMBER(20) NOT NULL ,
   EMPLOYEE_ID NUMBER(20) NOT NULL ,
@@ -445,6 +476,9 @@ CREATE TABLE erp_hr_leave_balance(
   constraint PK_erp_hr_leave_balance primary key (ID)
 );
 
+create index IDX_HR_LEAVE_BALANCE_EMPLOYEE_ID on erp_hr_leave_balance (EMPLOYEE_ID) ;
+create index IDX_HR_LEAVE_BALANCE_TYPE_YEAR on erp_hr_leave_balance (LEAVE_TYPE,FISCAL_YEAR) ;
+create index IDX_HR_LEAVE_BALANCE_ORG_BUSINESS_DATE on erp_hr_leave_balance (ORG_ID,BUSINESS_DATE) ;
 CREATE TABLE erp_hr_timesheet(
   ID NUMBER(20) NOT NULL ,
   CODE VARCHAR2(50) NOT NULL ,
@@ -465,6 +499,9 @@ CREATE TABLE erp_hr_timesheet(
   constraint PK_erp_hr_timesheet primary key (ID)
 );
 
+create index IDX_HR_TIMESHEET_ORG_STATUS on erp_hr_timesheet (ORG_ID,STATUS) ;
+create index IDX_HR_TIMESHEET_EMPLOYEE_ID on erp_hr_timesheet (EMPLOYEE_ID) ;
+create index IDX_HR_TIMESHEET_ORG_BUSINESS_DATE on erp_hr_timesheet (ORG_ID,BUSINESS_DATE) ;
 CREATE TABLE erp_hr_salary(
   ID NUMBER(20) NOT NULL ,
   EMPLOYEE_ID NUMBER(20) NOT NULL ,
@@ -511,6 +548,10 @@ CREATE TABLE erp_hr_salary(
   constraint PK_erp_hr_salary primary key (ID)
 );
 
+create index IDX_HR_SALARY_ORG_APPROVE_STATUS on erp_hr_salary (ORG_ID,APPROVE_STATUS) ;
+create index IDX_HR_SALARY_EMPLOYEE_ID on erp_hr_salary (EMPLOYEE_ID) ;
+create index IDX_HR_SALARY_BANK_FILE_ID on erp_hr_salary (BANK_FILE_ID) ;
+create index IDX_HR_SALARY_ORG_BUSINESS_DATE on erp_hr_salary (ORG_ID,BUSINESS_DATE) ;
 CREATE TABLE erp_hr_recruitment(
   ID NUMBER(20) NOT NULL ,
   CODE VARCHAR2(50) NOT NULL ,
@@ -540,6 +581,13 @@ CREATE TABLE erp_hr_recruitment(
   constraint PK_erp_hr_recruitment primary key (ID)
 );
 
+create index IDX_HR_RECRUITMENT_ORG_STATUS on erp_hr_recruitment (ORG_ID,STATUS) ;
+create index IDX_HR_RECRUITMENT_POSITION_ID on erp_hr_recruitment (POSITION_ID) ;
+create index IDX_HR_RECRUITMENT_DEPARTMENT_ID on erp_hr_recruitment (DEPARTMENT_ID) ;
+create index IDX_HR_RECRUITMENT_RESUME_ATTACHMENT_FILE_ID on erp_hr_recruitment (RESUME_ATTACHMENT_FILE_ID) ;
+create index IDX_HR_RECRUITMENT_INTERVIEWER_ID on erp_hr_recruitment (INTERVIEWER_ID) ;
+create index IDX_HR_RECRUITMENT_EMPLOYEE_ID on erp_hr_recruitment (EMPLOYEE_ID) ;
+create index IDX_HR_RECRUITMENT_ORG_BUSINESS_DATE on erp_hr_recruitment (ORG_ID,BUSINESS_DATE) ;
 CREATE TABLE erp_hr_social_insurance_base(
   ID NUMBER(20) NOT NULL ,
   EMPLOYEE_ID NUMBER(20) NOT NULL ,
@@ -559,6 +607,7 @@ CREATE TABLE erp_hr_social_insurance_base(
   constraint PK_erp_hr_social_insurance_base primary key (ID)
 );
 
+create index IDX_HR_SOCIAL_INSURANCE_BASE_EMPLOYEE_ID on erp_hr_social_insurance_base (EMPLOYEE_ID) ;
 CREATE TABLE erp_hr_tax_special_deduction(
   ID NUMBER(20) NOT NULL ,
   EMPLOYEE_ID NUMBER(20) NOT NULL ,
@@ -578,6 +627,7 @@ CREATE TABLE erp_hr_tax_special_deduction(
   constraint PK_erp_hr_tax_special_deduction primary key (ID)
 );
 
+create index IDX_HR_TAX_SPECIAL_DEDUCTION_EMPLOYEE_ID on erp_hr_tax_special_deduction (EMPLOYEE_ID) ;
 CREATE TABLE erp_hr_survey_response(
   ID NUMBER(20) NOT NULL ,
   SURVEY_ID NUMBER(20) NOT NULL ,
@@ -596,6 +646,8 @@ CREATE TABLE erp_hr_survey_response(
   constraint PK_erp_hr_survey_response primary key (ID)
 );
 
+create index IDX_HR_SURVEY_RESPONSE_SURVEY_ID on erp_hr_survey_response (SURVEY_ID) ;
+create index IDX_HR_SURVEY_RESPONSE_EMPLOYEE_ID on erp_hr_survey_response (EMPLOYEE_ID) ;
 CREATE TABLE erp_hr_employee_assessment(
   ID NUMBER(20) NOT NULL ,
   EMPLOYEE_ID NUMBER(20) NOT NULL ,
@@ -616,6 +668,10 @@ CREATE TABLE erp_hr_employee_assessment(
   constraint PK_erp_hr_employee_assessment primary key (ID)
 );
 
+create index IDX_HR_EMPLOYEE_ASSESSMENT_ORG_STATUS on erp_hr_employee_assessment (ORG_ID,STATUS) ;
+create index IDX_HR_EMPLOYEE_ASSESSMENT_EMPLOYEE_ID on erp_hr_employee_assessment (EMPLOYEE_ID) ;
+create index IDX_HR_EMPLOYEE_ASSESSMENT_ASSESSOR_ID on erp_hr_employee_assessment (ASSESSOR_ID) ;
+create index IDX_HR_EMPLOYEE_ASSESSMENT_ORG_BUSINESS_DATE on erp_hr_employee_assessment (ORG_ID,BUSINESS_DATE) ;
 CREATE TABLE erp_hr_gap_analysis(
   ID NUMBER(20) NOT NULL ,
   EMPLOYEE_ID NUMBER(20) NOT NULL ,
@@ -635,6 +691,8 @@ CREATE TABLE erp_hr_gap_analysis(
   constraint PK_erp_hr_gap_analysis primary key (ID)
 );
 
+create index IDX_HR_GAP_ANALYSIS_EMPLOYEE_ID on erp_hr_gap_analysis (EMPLOYEE_ID) ;
+create index IDX_HR_GAP_ANALYSIS_COMPETENCY_ID on erp_hr_gap_analysis (COMPETENCY_ID) ;
 CREATE TABLE erp_hr_development_plan(
   ID NUMBER(20) NOT NULL ,
   EMPLOYEE_ID NUMBER(20) NOT NULL ,
@@ -653,6 +711,9 @@ CREATE TABLE erp_hr_development_plan(
   constraint PK_erp_hr_development_plan primary key (ID)
 );
 
+create index IDX_HR_DEVELOPMENT_PLAN_ORG_STATUS on erp_hr_development_plan (ORG_ID,STATUS) ;
+create index IDX_HR_DEVELOPMENT_PLAN_EMPLOYEE_ID on erp_hr_development_plan (EMPLOYEE_ID) ;
+create index IDX_HR_DEVELOPMENT_PLAN_ORG_BUSINESS_DATE on erp_hr_development_plan (ORG_ID,BUSINESS_DATE) ;
 CREATE TABLE erp_hr_attendance(
   ID NUMBER(20) NOT NULL ,
   EMPLOYEE_ID NUMBER(20) NOT NULL ,
@@ -677,6 +738,9 @@ CREATE TABLE erp_hr_attendance(
   constraint PK_erp_hr_attendance primary key (ID)
 );
 
+create index IDX_HR_ATTENDANCE_EMPLOYEE_ID on erp_hr_attendance (EMPLOYEE_ID) ;
+create index IDX_HR_ATTENDANCE_LEAVE_REQUEST_ID on erp_hr_attendance (LEAVE_REQUEST_ID) ;
+create index IDX_HR_ATTENDANCE_ORG_BUSINESS_DATE on erp_hr_attendance (ORG_ID,BUSINESS_DATE) ;
 CREATE TABLE erp_hr_shift_assignment(
   ID NUMBER(20) NOT NULL ,
   ORG_ID NUMBER(20)  ,
@@ -702,6 +766,13 @@ CREATE TABLE erp_hr_shift_assignment(
   constraint PK_erp_hr_shift_assignment primary key (ID)
 );
 
+create index IDX_HR_SHIFT_ASSIGNMENT_ORG_STATUS on erp_hr_shift_assignment (ORG_ID,STATUS) ;
+create index IDX_HR_SHIFT_ASSIGNMENT_EMPLOYEE_ID on erp_hr_shift_assignment (EMPLOYEE_ID) ;
+create index IDX_HR_SHIFT_ASSIGNMENT_SHIFT_ID on erp_hr_shift_assignment (SHIFT_ID) ;
+create index IDX_HR_SHIFT_ASSIGNMENT_LEAVE_REQUEST_ID on erp_hr_shift_assignment (LEAVE_REQUEST_ID) ;
+create index IDX_HR_SHIFT_ASSIGNMENT_SWAP_REQUEST_ID on erp_hr_shift_assignment (SWAP_REQUEST_ID) ;
+create index IDX_HR_SHIFT_ASSIGNMENT_REPLACED_BY_ASSIGNMENT_ID on erp_hr_shift_assignment (REPLACED_BY_ASSIGNMENT_ID) ;
+create index IDX_HR_SHIFT_ASSIGNMENT_ORG_BUSINESS_DATE on erp_hr_shift_assignment (ORG_ID,BUSINESS_DATE) ;
 CREATE TABLE erp_hr_timesheet_line(
   ID NUMBER(20) NOT NULL ,
   TIMESHEET_ID NUMBER(20) NOT NULL ,
@@ -721,6 +792,10 @@ CREATE TABLE erp_hr_timesheet_line(
   constraint PK_erp_hr_timesheet_line primary key (ID)
 );
 
+create index IDX_HR_TIMESHEET_LINE_TIMESHEET_ID on erp_hr_timesheet_line (TIMESHEET_ID) ;
+create index IDX_HR_TIMESHEET_LINE_EMPLOYEE_ID on erp_hr_timesheet_line (EMPLOYEE_ID) ;
+create index IDX_HR_TIMESHEET_LINE_PROJECT_ID on erp_hr_timesheet_line (PROJECT_ID) ;
+create index IDX_HR_TIMESHEET_LINE_TASK_ID on erp_hr_timesheet_line (TASK_ID) ;
 CREATE TABLE erp_hr_salary_simulation(
   ID NUMBER(20) NOT NULL ,
   CODE VARCHAR2(50) NOT NULL ,
@@ -745,6 +820,11 @@ CREATE TABLE erp_hr_salary_simulation(
   constraint PK_erp_hr_salary_simulation primary key (ID)
 );
 
+create index IDX_HR_SALARY_SIMULATION_ORG_STATUS on erp_hr_salary_simulation (ORG_ID,STATUS) ;
+create index IDX_HR_SALARY_SIMULATION_SOURCE_SALARY_ID on erp_hr_salary_simulation (SOURCE_SALARY_ID) ;
+create index IDX_HR_SALARY_SIMULATION_REVIEWER_ID on erp_hr_salary_simulation (REVIEWER_ID) ;
+create index IDX_HR_SALARY_SIMULATION_CONVERTED_SALARY_ID on erp_hr_salary_simulation (CONVERTED_SALARY_ID) ;
+create index IDX_HR_SALARY_SIMULATION_ORG_BUSINESS_DATE on erp_hr_salary_simulation (ORG_ID,BUSINESS_DATE) ;
 CREATE TABLE erp_hr_survey_answer(
   ID NUMBER(20) NOT NULL ,
   RESPONSE_ID NUMBER(20) NOT NULL ,
@@ -761,6 +841,8 @@ CREATE TABLE erp_hr_survey_answer(
   constraint PK_erp_hr_survey_answer primary key (ID)
 );
 
+create index IDX_HR_SURVEY_ANSWER_RESPONSE_ID on erp_hr_survey_answer (RESPONSE_ID) ;
+create index IDX_HR_SURVEY_ANSWER_QUESTION_ID on erp_hr_survey_answer (QUESTION_ID) ;
 CREATE TABLE erp_hr_assessment_detail(
   ID NUMBER(20) NOT NULL ,
   ASSESSMENT_ID NUMBER(20) NOT NULL ,
@@ -777,6 +859,8 @@ CREATE TABLE erp_hr_assessment_detail(
   constraint PK_erp_hr_assessment_detail primary key (ID)
 );
 
+create index IDX_HR_ASSESSMENT_DETAIL_ASSESSMENT_ID on erp_hr_assessment_detail (ASSESSMENT_ID) ;
+create index IDX_HR_ASSESSMENT_DETAIL_COMPETENCY_ID on erp_hr_assessment_detail (COMPETENCY_ID) ;
 CREATE TABLE erp_hr_development_plan_item(
   ID NUMBER(20) NOT NULL ,
   PLAN_ID NUMBER(20) NOT NULL ,
@@ -798,6 +882,11 @@ CREATE TABLE erp_hr_development_plan_item(
   constraint PK_erp_hr_development_plan_item primary key (ID)
 );
 
+create index IDX_HR_DEVELOPMENT_PLAN_ITEM_STATUS on erp_hr_development_plan_item (STATUS) ;
+create index IDX_HR_DEVELOPMENT_PLAN_ITEM_PLAN_ID on erp_hr_development_plan_item (PLAN_ID) ;
+create index IDX_HR_DEVELOPMENT_PLAN_ITEM_COMPETENCY_ID on erp_hr_development_plan_item (COMPETENCY_ID) ;
+create index IDX_HR_DEVELOPMENT_PLAN_ITEM_GAP_ID on erp_hr_development_plan_item (GAP_ID) ;
+create index IDX_HR_DEVELOPMENT_PLAN_ITEM_MENTOR_ID on erp_hr_development_plan_item (MENTOR_ID) ;
 CREATE TABLE erp_hr_shift_swap_request(
   ID NUMBER(20) NOT NULL ,
   CODE VARCHAR2(50) NOT NULL ,
@@ -820,6 +909,13 @@ CREATE TABLE erp_hr_shift_swap_request(
   constraint PK_erp_hr_shift_swap_request primary key (ID)
 );
 
+create index IDX_HR_SHIFT_SWAP_REQUEST_ORG_STATUS on erp_hr_shift_swap_request (ORG_ID,STATUS) ;
+create index IDX_HR_SHIFT_SWAP_REQUEST_REQUESTER_ID on erp_hr_shift_swap_request (REQUESTER_ID) ;
+create index IDX_HR_SHIFT_SWAP_REQUEST_TARGET_EMPLOYEE_ID on erp_hr_shift_swap_request (TARGET_EMPLOYEE_ID) ;
+create index IDX_HR_SHIFT_SWAP_REQUEST_SOURCE_ASSIGNMENT_ID on erp_hr_shift_swap_request (SOURCE_ASSIGNMENT_ID) ;
+create index IDX_HR_SHIFT_SWAP_REQUEST_TARGET_ASSIGNMENT_ID on erp_hr_shift_swap_request (TARGET_ASSIGNMENT_ID) ;
+create index IDX_HR_SHIFT_SWAP_REQUEST_APPROVED_BY_ID on erp_hr_shift_swap_request (APPROVED_BY_ID) ;
+create index IDX_HR_SHIFT_SWAP_REQUEST_ORG_BUSINESS_DATE on erp_hr_shift_swap_request (ORG_ID,BUSINESS_DATE) ;
 CREATE TABLE erp_hr_salary_simulation_item_adj(
   ID NUMBER(20) NOT NULL ,
   SIMULATION_ID NUMBER(20) NOT NULL ,
@@ -841,6 +937,8 @@ CREATE TABLE erp_hr_salary_simulation_item_adj(
   constraint PK_erp_hr_salary_simulation_item_adj primary key (ID)
 );
 
+create index IDX_HR_SALARY_SIMULATION_ITEM_ADJ_SIMULATION_ID on erp_hr_salary_simulation_item_adj (SIMULATION_ID) ;
+create index IDX_HR_SALARY_SIMULATION_ITEM_ADJ_EMPLOYEE_ID on erp_hr_salary_simulation_item_adj (EMPLOYEE_ID) ;
 
       COMMENT ON TABLE erp_md_cost_center IS '成本中心';
                 

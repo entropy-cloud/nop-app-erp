@@ -227,7 +227,19 @@ public class ErpFinBudgetControlBiz implements IErpFinBudgetControlBiz {
         if (costCenterId != null) {
             lq.addFilter(eq("costCenterId", costCenterId));
         }
-        for (ErpFinBudgetLine line : lineDao.findAllByQuery(lq)) {
+        // 多条 APPROVED 方案命中同一维度时，取最近建立的方案（自包含测试/临时追加预算
+        // 应优先于基线种子方案），避免基线 HARD 预算遮蔽后续 WARN/NONE 场景。
+        List<ErpFinBudgetLine> lines = lineDao.findAllByQuery(lq);
+        lines.sort((a, b) -> {
+            String aid = a.getId() == null ? "" : a.getId().toString();
+            String bid = b.getId() == null ? "" : b.getId().toString();
+            try {
+                return Long.compare(Long.parseLong(bid), Long.parseLong(aid));
+            } catch (NumberFormatException e) {
+                return bid.compareTo(aid);
+            }
+        });
+        for (ErpFinBudgetLine line : lines) {
             ErpFinBudgetScenario scenario = line.getScenario();
             if (scenario != null && Objects.equals(scenario.getDocStatus(), ErpFinConstants.BUDGET_STATUS_APPROVED)) {
                 return new BudgetLineMatch(line, scenario);

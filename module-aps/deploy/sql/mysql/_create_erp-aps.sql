@@ -21,6 +21,8 @@ CREATE TABLE erp_aps_capacity_reservation(
   constraint PK_erp_aps_capacity_reservation primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_APS_CAPACITY_RESERVATION_OP_ORDER_ID on erp_aps_capacity_reservation (OPERATION_ORDER_ID) ;
+create index IDX_APS_CAPACITY_RESERVATION_MACHINE_ID on erp_aps_capacity_reservation (MACHINE_ID) ;
 CREATE TABLE erp_aps_operation_order(
   ID BIGINT NOT NULL    COMMENT 'ID',
   CODE VARCHAR(50) NOT NULL    COMMENT '编号',
@@ -58,6 +60,11 @@ CREATE TABLE erp_aps_operation_order(
   constraint PK_erp_aps_operation_order primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_APS_OPERATION_ORDER_ORG_STATUS on erp_aps_operation_order (ORG_ID,STATUS) ;
+create index IDX_APS_OPERATION_ORDER_WORK_ORDER_ID on erp_aps_operation_order (WORK_ORDER_ID) ;
+create index IDX_APS_OPERATION_ORDER_MACHINE_ID on erp_aps_operation_order (MACHINE_ID) ;
+create index IDX_APS_OPERATION_ORDER_ASSIGNED_TO_ID on erp_aps_operation_order (ASSIGNED_TO_ID) ;
+create index IDX_APS_OPERATION_ORDER_ORG_BUSINESS_DATE on erp_aps_operation_order (ORG_ID,BUSINESS_DATE) ;
 CREATE TABLE erp_aps_schedule(
   ID BIGINT NOT NULL    COMMENT 'ID',
   CODE VARCHAR(50) NOT NULL    COMMENT '编号',
@@ -79,6 +86,8 @@ CREATE TABLE erp_aps_schedule(
   constraint PK_erp_aps_schedule primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_APS_SCHEDULE_ORG_STATUS on erp_aps_schedule (ORG_ID,STATUS) ;
+create index IDX_APS_SCHEDULE_ORG_BUSINESS_DATE on erp_aps_schedule (ORG_ID,BUSINESS_DATE) ;
 CREATE TABLE erp_aps_constraint(
   ID BIGINT NOT NULL    COMMENT 'ID',
   MACHINE_ID BIGINT NOT NULL    COMMENT '工作中心/设备',
@@ -97,6 +106,7 @@ CREATE TABLE erp_aps_constraint(
   constraint PK_erp_aps_constraint primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_APS_CONSTRAINT_MACHINE_ID on erp_aps_constraint (MACHINE_ID) ;
 CREATE TABLE erp_aps_op_routing(
   ID BIGINT NOT NULL    COMMENT 'ID',
   ORG_ID BIGINT NULL    COMMENT '业务组织',
@@ -121,6 +131,8 @@ CREATE TABLE erp_aps_op_routing(
   constraint PK_erp_aps_op_routing primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_APS_OP_ROUTING_OPERATION_ID on erp_aps_op_routing (OPERATION_ID) ;
+create index IDX_APS_OP_ROUTING_MACHINE_ID on erp_aps_op_routing (MACHINE_ID) ;
 CREATE TABLE erp_aps_dispatch_rule(
   ID BIGINT NOT NULL    COMMENT 'ID',
   ORG_ID BIGINT NULL    COMMENT '业务组织',
@@ -148,6 +160,7 @@ CREATE TABLE erp_aps_dispatch_rule(
   constraint PK_erp_aps_dispatch_rule primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_APS_DISPATCH_RULE_WORKCENTER_ID on erp_aps_dispatch_rule (WORKCENTER_ID) ;
 CREATE TABLE erp_aps_dispatch_log(
   ID BIGINT NOT NULL    COMMENT 'ID',
   ORG_ID BIGINT NULL    COMMENT '业务组织',
@@ -172,6 +185,8 @@ CREATE TABLE erp_aps_dispatch_log(
   constraint PK_erp_aps_dispatch_log primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_APS_DISPATCH_LOG_OPERATION_ORDER_ID on erp_aps_dispatch_log (OPERATION_ORDER_ID) ;
+create index IDX_APS_DISPATCH_LOG_WORKCENTER_ID on erp_aps_dispatch_log (WORKCENTER_ID) ;
 
    ALTER TABLE erp_md_organization COMMENT 'ErpMdOrganization';
                 

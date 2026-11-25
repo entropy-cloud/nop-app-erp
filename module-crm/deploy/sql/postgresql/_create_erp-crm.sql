@@ -135,6 +135,7 @@ CREATE TABLE erp_crm_team(
   constraint PK_erp_crm_team primary key (id)
 );
 
+create index IDX_CRM_TEAM_TEAM_LEADER_ID on erp_crm_team (team_leader_id) ;
 CREATE TABLE erp_crm_campaign(
   id INT8 NOT NULL ,
   code VARCHAR(50) NOT NULL ,
@@ -197,6 +198,7 @@ CREATE TABLE erp_crm_forecast_period(
   constraint PK_erp_crm_forecast_period primary key (id)
 );
 
+create index IDX_CRM_FORECAST_PERIOD_ORG_STATUS on erp_crm_forecast_period (org_id,status) ;
 CREATE TABLE erp_crm_territory(
   id INT8 NOT NULL ,
   code VARCHAR(50) NOT NULL ,
@@ -221,6 +223,8 @@ CREATE TABLE erp_crm_territory(
   constraint PK_erp_crm_territory primary key (id)
 );
 
+create index IDX_CRM_TERRITORY_PARENT_ID on erp_crm_territory (parent_id) ;
+create index IDX_CRM_TERRITORY_MANAGER_ID on erp_crm_territory (manager_id) ;
 CREATE TABLE erp_crm_product_configurator(
   id INT8 NOT NULL ,
   code VARCHAR(50) NOT NULL ,
@@ -315,6 +319,9 @@ CREATE TABLE erp_crm_price_rule(
   constraint PK_erp_crm_price_rule primary key (id)
 );
 
+create index IDX_CRM_PRICE_RULE_PRODUCT_ID on erp_crm_price_rule (product_id) ;
+create index IDX_CRM_PRICE_RULE_CUSTOMER_ID on erp_crm_price_rule (customer_id) ;
+create index IDX_CRM_PRICE_RULE_CURRENCY_ID on erp_crm_price_rule (currency_id) ;
 CREATE TABLE erp_crm_stage(
   id INT8 NOT NULL ,
   code VARCHAR(50) NOT NULL ,
@@ -334,6 +341,7 @@ CREATE TABLE erp_crm_stage(
   constraint PK_erp_crm_stage primary key (id)
 );
 
+create index IDX_CRM_STAGE_TEAM_ID on erp_crm_stage (team_id) ;
 CREATE TABLE erp_crm_team_member(
   id INT8 NOT NULL ,
   team_id INT8 NOT NULL ,
@@ -348,6 +356,8 @@ CREATE TABLE erp_crm_team_member(
   constraint PK_erp_crm_team_member primary key (id)
 );
 
+create index IDX_CRM_TEAM_MEMBER_TEAM_ID on erp_crm_team_member (team_id) ;
+create index IDX_CRM_TEAM_MEMBER_USER_ID on erp_crm_team_member (user_id) ;
 CREATE TABLE erp_crm_lead_score_config_line(
   id INT8 NOT NULL ,
   config_id INT8 NOT NULL ,
@@ -370,6 +380,7 @@ CREATE TABLE erp_crm_lead_score_config_line(
   constraint PK_erp_crm_lead_score_config_line primary key (id)
 );
 
+create index IDX_CRM_LEAD_SCORE_CONFIG_LINE_CONFIG_ID on erp_crm_lead_score_config_line (config_id) ;
 CREATE TABLE erp_crm_forecast(
   id INT8 NOT NULL ,
   org_id INT8  ,
@@ -396,6 +407,11 @@ CREATE TABLE erp_crm_forecast(
   constraint PK_erp_crm_forecast primary key (id)
 );
 
+create index IDX_CRM_FORECAST_PERIOD_ID on erp_crm_forecast (period_id) ;
+create index IDX_CRM_FORECAST_TERRITORY_ID on erp_crm_forecast (territory_id) ;
+create index IDX_CRM_FORECAST_TEAM_ID on erp_crm_forecast (team_id) ;
+create index IDX_CRM_FORECAST_OWNER_ID on erp_crm_forecast (owner_id) ;
+create index IDX_CRM_FORECAST_CURRENCY_ID on erp_crm_forecast (currency_id) ;
 CREATE TABLE erp_crm_territory_assignment_rule(
   id INT8 NOT NULL ,
   org_id INT8  ,
@@ -418,6 +434,8 @@ CREATE TABLE erp_crm_territory_assignment_rule(
   constraint PK_erp_crm_territory_assignment_rule primary key (id)
 );
 
+create index IDX_CRM_TERRITORY_ASSIGNMENT_RULE_TERRITORY_ID on erp_crm_territory_assignment_rule (territory_id) ;
+create index IDX_CRM_TERRITORY_ASSIGNMENT_RULE_GROUP_ID on erp_crm_territory_assignment_rule (group_id) ;
 CREATE TABLE erp_crm_quota(
   id INT8 NOT NULL ,
   org_id INT8  ,
@@ -440,6 +458,10 @@ CREATE TABLE erp_crm_quota(
   constraint PK_erp_crm_quota primary key (id)
 );
 
+create index IDX_CRM_QUOTA_TERRITORY_ID on erp_crm_quota (territory_id) ;
+create index IDX_CRM_QUOTA_TEAM_ID on erp_crm_quota (team_id) ;
+create index IDX_CRM_QUOTA_OWNER_ID on erp_crm_quota (owner_id) ;
+create index IDX_CRM_QUOTA_CURRENCY_ID on erp_crm_quota (currency_id) ;
 CREATE TABLE erp_crm_lead_funnel(
   id INT8 NOT NULL ,
   org_id INT8  ,
@@ -470,6 +492,9 @@ CREATE TABLE erp_crm_lead_funnel(
   constraint PK_erp_crm_lead_funnel primary key (id)
 );
 
+create index IDX_CRM_LEAD_FUNNEL_TERRITORY_ID on erp_crm_lead_funnel (territory_id) ;
+create index IDX_CRM_LEAD_FUNNEL_TEAM_ID on erp_crm_lead_funnel (team_id) ;
+create index IDX_CRM_LEAD_FUNNEL_SOURCE_ID on erp_crm_lead_funnel (source_id) ;
 CREATE TABLE erp_crm_config_rule(
   id INT8 NOT NULL ,
   configurator_id INT8 NOT NULL ,
@@ -491,6 +516,7 @@ CREATE TABLE erp_crm_config_rule(
   constraint PK_erp_crm_config_rule primary key (id)
 );
 
+create index IDX_CRM_CONFIG_RULE_CONFIGURATOR_ID on erp_crm_config_rule (configurator_id) ;
 CREATE TABLE erp_crm_bundle_pricing_line(
   id INT8 NOT NULL ,
   bundle_id INT8 NOT NULL ,
@@ -509,6 +535,8 @@ CREATE TABLE erp_crm_bundle_pricing_line(
   constraint PK_erp_crm_bundle_pricing_line primary key (id)
 );
 
+create index IDX_CRM_BUNDLE_PRICING_LINE_BUNDLE_ID on erp_crm_bundle_pricing_line (bundle_id) ;
+create index IDX_CRM_BUNDLE_PRICING_LINE_PRODUCT_ID on erp_crm_bundle_pricing_line (product_id) ;
 CREATE TABLE erp_crm_sequence_step(
   id INT8 NOT NULL ,
   sequence_id INT8 NOT NULL ,
@@ -531,6 +559,7 @@ CREATE TABLE erp_crm_sequence_step(
   constraint PK_erp_crm_sequence_step primary key (id)
 );
 
+create index IDX_CRM_SEQUENCE_STEP_SEQUENCE_ID on erp_crm_sequence_step (sequence_id) ;
 CREATE TABLE erp_crm_sequence_assignment(
   id INT8 NOT NULL ,
   org_id INT8  ,
@@ -550,6 +579,7 @@ CREATE TABLE erp_crm_sequence_assignment(
   constraint PK_erp_crm_sequence_assignment primary key (id)
 );
 
+create index IDX_CRM_SEQUENCE_ASSIGNMENT_SEQUENCE_ID on erp_crm_sequence_assignment (sequence_id) ;
 CREATE TABLE erp_crm_lead(
   id INT8 NOT NULL ,
   code VARCHAR(50) NOT NULL ,
@@ -595,6 +625,16 @@ CREATE TABLE erp_crm_lead(
   constraint PK_erp_crm_lead primary key (id)
 );
 
+create index IDX_CRM_LEAD_ORG_DOC_STATUS on erp_crm_lead (org_id,doc_status) ;
+create index IDX_CRM_LEAD_PARTNER_ID on erp_crm_lead (partner_id) ;
+create index IDX_CRM_LEAD_SOURCE_ID on erp_crm_lead (source_id) ;
+create index IDX_CRM_LEAD_LEAD_STATUS_ID on erp_crm_lead (lead_status_id) ;
+create index IDX_CRM_LEAD_STAGE_ID on erp_crm_lead (stage_id) ;
+create index IDX_CRM_LEAD_CAMPAIGN_ID on erp_crm_lead (campaign_id) ;
+create index IDX_CRM_LEAD_OWNER_ID on erp_crm_lead (owner_id) ;
+create index IDX_CRM_LEAD_TEAM_ID on erp_crm_lead (team_id) ;
+create index IDX_CRM_LEAD_TERRITORY_ID on erp_crm_lead (territory_id) ;
+create index IDX_CRM_LEAD_LOST_REASON_ID on erp_crm_lead (lost_reason_id) ;
 CREATE TABLE erp_crm_forecast_accuracy(
   id INT8 NOT NULL ,
   forecast_id INT8  ,
@@ -620,6 +660,11 @@ CREATE TABLE erp_crm_forecast_accuracy(
   constraint PK_erp_crm_forecast_accuracy primary key (id)
 );
 
+create index IDX_CRM_FORECAST_ACCURACY_FORECAST_ID on erp_crm_forecast_accuracy (forecast_id) ;
+create index IDX_CRM_FORECAST_ACCURACY_PERIOD_ID on erp_crm_forecast_accuracy (period_id) ;
+create index IDX_CRM_FORECAST_ACCURACY_OWNER_ID on erp_crm_forecast_accuracy (owner_id) ;
+create index IDX_CRM_FORECAST_ACCURACY_TEAM_ID on erp_crm_forecast_accuracy (team_id) ;
+create index IDX_CRM_FORECAST_ACCURACY_TERRITORY_ID on erp_crm_forecast_accuracy (territory_id) ;
 CREATE TABLE erp_crm_funnel_stage_metrics(
   id INT8 NOT NULL ,
   funnel_id INT8 NOT NULL ,
@@ -646,6 +691,8 @@ CREATE TABLE erp_crm_funnel_stage_metrics(
   constraint PK_erp_crm_funnel_stage_metrics primary key (id)
 );
 
+create index IDX_CRM_FUNNEL_STAGE_METRICS_FUNNEL_ID on erp_crm_funnel_stage_metrics (funnel_id) ;
+create index IDX_CRM_FUNNEL_STAGE_METRICS_STAGE_ID on erp_crm_funnel_stage_metrics (stage_id) ;
 CREATE TABLE erp_crm_event(
   id INT8 NOT NULL ,
   code VARCHAR(50) NOT NULL ,
@@ -678,6 +725,13 @@ CREATE TABLE erp_crm_event(
   constraint PK_erp_crm_event primary key (id)
 );
 
+create index IDX_CRM_EVENT_ORG_STATUS on erp_crm_event (org_id,status) ;
+create index IDX_CRM_EVENT_EVENT_CATEGORY_ID on erp_crm_event (event_category_id) ;
+create index IDX_CRM_EVENT_RELATED_LEAD_ID on erp_crm_event (related_lead_id) ;
+create index IDX_CRM_EVENT_PARTNER_ID on erp_crm_event (partner_id) ;
+create index IDX_CRM_EVENT_CONTACT_ID on erp_crm_event (contact_id) ;
+create index IDX_CRM_EVENT_OWNER_ID on erp_crm_event (owner_id) ;
+create index IDX_CRM_EVENT_PARENT_EVENT_ID on erp_crm_event (parent_event_id) ;
 CREATE TABLE erp_crm_activity(
   id INT8 NOT NULL ,
   lead_id INT8 NOT NULL ,
@@ -696,6 +750,8 @@ CREATE TABLE erp_crm_activity(
   constraint PK_erp_crm_activity primary key (id)
 );
 
+create index IDX_CRM_ACTIVITY_LEAD_ID on erp_crm_activity (lead_id) ;
+create index IDX_CRM_ACTIVITY_OWNER_ID on erp_crm_activity (owner_id) ;
 CREATE TABLE erp_crm_lead_conv_log(
   id INT8 NOT NULL ,
   lead_id INT8 NOT NULL ,
@@ -714,6 +770,9 @@ CREATE TABLE erp_crm_lead_conv_log(
   constraint PK_erp_crm_lead_conv_log primary key (id)
 );
 
+create index IDX_CRM_LEAD_CONV_LOG_LEAD_ID on erp_crm_lead_conv_log (lead_id) ;
+create index IDX_CRM_LEAD_CONV_LOG_FROM_STAGE_ID on erp_crm_lead_conv_log (from_stage_id) ;
+create index IDX_CRM_LEAD_CONV_LOG_TO_STAGE_ID on erp_crm_lead_conv_log (to_stage_id) ;
 CREATE TABLE erp_crm_lead_score(
   id INT8 NOT NULL ,
   lead_id INT8 NOT NULL ,
@@ -735,6 +794,8 @@ CREATE TABLE erp_crm_lead_score(
   constraint PK_erp_crm_lead_score primary key (id)
 );
 
+create index IDX_CRM_LEAD_SCORE_LEAD_ID on erp_crm_lead_score (lead_id) ;
+create index IDX_CRM_LEAD_SCORE_CONFIG_ID on erp_crm_lead_score (config_id) ;
 CREATE TABLE erp_crm_forecast_line(
   id INT8 NOT NULL ,
   forecast_id INT8 NOT NULL ,
@@ -755,6 +816,8 @@ CREATE TABLE erp_crm_forecast_line(
   constraint PK_erp_crm_forecast_line primary key (id)
 );
 
+create index IDX_CRM_FORECAST_LINE_FORECAST_ID on erp_crm_forecast_line (forecast_id) ;
+create index IDX_CRM_FORECAST_LINE_LEAD_ID on erp_crm_forecast_line (lead_id) ;
 CREATE TABLE erp_crm_lead_seq_progress(
   id INT8 NOT NULL ,
   lead_id INT8 NOT NULL ,
@@ -774,6 +837,9 @@ CREATE TABLE erp_crm_lead_seq_progress(
   constraint PK_erp_crm_lead_seq_progress primary key (id)
 );
 
+create index IDX_CRM_LEAD_SEQ_PROGRESS_ORG_STATUS on erp_crm_lead_seq_progress (org_id,status) ;
+create index IDX_CRM_LEAD_SEQ_PROGRESS_LEAD_ID on erp_crm_lead_seq_progress (lead_id) ;
+create index IDX_CRM_LEAD_SEQ_PROGRESS_SEQUENCE_ID on erp_crm_lead_seq_progress (sequence_id) ;
 CREATE TABLE erp_crm_lead_score_line(
   id INT8 NOT NULL ,
   score_id INT8 NOT NULL ,
@@ -795,6 +861,8 @@ CREATE TABLE erp_crm_lead_score_line(
   constraint PK_erp_crm_lead_score_line primary key (id)
 );
 
+create index IDX_CRM_LEAD_SCORE_LINE_SCORE_ID on erp_crm_lead_score_line (score_id) ;
+create index IDX_CRM_LEAD_SCORE_LINE_CONFIG_LINE_ID on erp_crm_lead_score_line (config_line_id) ;
 
       COMMENT ON TABLE erp_md_partner IS '往来单位';
                 

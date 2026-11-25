@@ -1,0 +1,5 @@
+_chgType,ID,CODE,ORG_ID,ELIMINATION_TYPE,PERIOD_ID,PAIR_KEY,MATCH_ID,FROM_ORG_ID,TO_ORG_ID,ELIMINATION_AMOUNT,DRAFT_VOUCHER_ID,STATUS,DEL_VERSION,VERSION,CREATED_BY,CREATE_TIME,UPDATED_BY,UPDATE_TIME,REMARK
+A,901,@var:ErpFinConsolidationElimination@code,1,AR_AP,401,@var:ErpFinConsolidationElimination@pairKey_2,801,1,2,150.0000,505,DRAFT_VOUCHER,0,1,autotest-ref,*,autotest-ref,*,
+A,902,@var:ErpFinConsolidationElimination@code_1,1,AR_AP,401,@var:ErpFinConsolidationElimination@pairKey_1,802,1,2,400.0000,,CANDIDATE,0,0,autotest-ref,*,autotest-ref,*,
+A,903,@var:ErpFinConsolidationElimination@code_2,1,REVENUE_COST,401,@var:ErpFinConsolidationElimination@pairKey_2,801,1,2,150.0000,,CANDIDATE,0,0,autotest-ref,*,autotest-ref,*,
+A,904,@var:ErpFinConsolidationElimination@code_3,1,REVENUE_COST,401,@var:ErpFinConsolidationElimination@pairKey_1,802,1,2,400.0000,,CANDIDATE,0,0,autotest-ref,*,autotest-ref,*,

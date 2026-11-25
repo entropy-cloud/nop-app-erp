@@ -53,6 +53,7 @@ CREATE TABLE erp_b2b_code_mapping(
   constraint PK_erp_b2b_code_mapping primary key (id)
 );
 
+create index IDX_B2B_CODE_MAPPING_PARTNER_ID on erp_b2b_code_mapping (partner_id) ;
 CREATE TABLE erp_b2b_partner_profile(
   id INT8 NOT NULL ,
   code VARCHAR(50) NOT NULL ,
@@ -83,6 +84,8 @@ CREATE TABLE erp_b2b_partner_profile(
   constraint PK_erp_b2b_partner_profile primary key (id)
 );
 
+create index IDX_B2B_PARTNER_PROFILE_ORG_STATUS on erp_b2b_partner_profile (org_id,status) ;
+create index IDX_B2B_PARTNER_PROFILE_PARTNER_ID on erp_b2b_partner_profile (partner_id) ;
 CREATE TABLE erp_b2b_mft_certificate(
   id INT8 NOT NULL ,
   org_id INT8  ,
@@ -108,6 +111,7 @@ CREATE TABLE erp_b2b_mft_certificate(
   constraint PK_erp_b2b_mft_certificate primary key (id)
 );
 
+create index IDX_B2B_MFT_CERTIFICATE_PARTNER_ID on erp_b2b_mft_certificate (partner_id) ;
 CREATE TABLE erp_b2b_edi_doc(
   id INT8 NOT NULL ,
   code VARCHAR(50) NOT NULL ,
@@ -133,6 +137,9 @@ CREATE TABLE erp_b2b_edi_doc(
   constraint PK_erp_b2b_edi_doc primary key (id)
 );
 
+create index IDX_B2B_EDI_DOC_FORMAT_ID on erp_b2b_edi_doc (format_id) ;
+create index IDX_B2B_EDI_DOC_ATTACHMENT_FILE_ID on erp_b2b_edi_doc (attachment_file_id) ;
+create index IDX_B2B_EDI_DOC_ORG_BUSINESS_DATE on erp_b2b_edi_doc (org_id,business_date) ;
 CREATE TABLE erp_b2b_partner_credential(
   id INT8 NOT NULL ,
   partner_profile_id INT8 NOT NULL ,
@@ -152,6 +159,7 @@ CREATE TABLE erp_b2b_partner_credential(
   constraint PK_erp_b2b_partner_credential primary key (id)
 );
 
+create index IDX_B2B_PARTNER_CREDENTIAL_PARTNER_PROFILE_ID on erp_b2b_partner_credential (partner_profile_id) ;
 CREATE TABLE erp_b2b_test_exchange(
   id INT8 NOT NULL ,
   partner_profile_id INT8 NOT NULL ,
@@ -175,6 +183,7 @@ CREATE TABLE erp_b2b_test_exchange(
   constraint PK_erp_b2b_test_exchange primary key (id)
 );
 
+create index IDX_B2B_TEST_EXCHANGE_PARTNER_PROFILE_ID on erp_b2b_test_exchange (partner_profile_id) ;
 CREATE TABLE erp_b2b_certification_checklist(
   id INT8 NOT NULL ,
   partner_profile_id INT8 NOT NULL ,
@@ -195,6 +204,7 @@ CREATE TABLE erp_b2b_certification_checklist(
   constraint PK_erp_b2b_certification_checklist primary key (id)
 );
 
+create index IDX_B2B_CERTIFICATION_CHECKLIST_PARTNER_PROFILE_ID on erp_b2b_certification_checklist (partner_profile_id) ;
 CREATE TABLE erp_b2b_mft_config(
   id INT8 NOT NULL ,
   org_id INT8  ,
@@ -229,6 +239,10 @@ CREATE TABLE erp_b2b_mft_config(
   constraint PK_erp_b2b_mft_config primary key (id)
 );
 
+create index IDX_B2B_MFT_CONFIG_PARTNER_ID on erp_b2b_mft_config (partner_id) ;
+create index IDX_B2B_MFT_CONFIG_LOCAL_AS2_ID on erp_b2b_mft_config (local_as2_id) ;
+create index IDX_B2B_MFT_CONFIG_REMOTE_AS2_ID on erp_b2b_mft_config (remote_as2_id) ;
+create index IDX_B2B_MFT_CONFIG_CERT_ID on erp_b2b_mft_config (cert_id) ;
 CREATE TABLE erp_b2b_asn(
   id INT8 NOT NULL ,
   code VARCHAR(50) NOT NULL ,
@@ -253,6 +267,10 @@ CREATE TABLE erp_b2b_asn(
   constraint PK_erp_b2b_asn primary key (id)
 );
 
+create index IDX_B2B_ASN_ORG_STATUS on erp_b2b_asn (org_id,status) ;
+create index IDX_B2B_ASN_SOURCE_EDI_DOC_ID on erp_b2b_asn (source_edi_doc_id) ;
+create index IDX_B2B_ASN_PARTNER_ID on erp_b2b_asn (partner_id) ;
+create index IDX_B2B_ASN_ORG_BUSINESS_DATE on erp_b2b_asn (org_id,business_date) ;
 CREATE TABLE erp_b2b_edi_log(
   id INT8 NOT NULL ,
   edi_doc_id INT8  ,
@@ -273,6 +291,7 @@ CREATE TABLE erp_b2b_edi_log(
   constraint PK_erp_b2b_edi_log primary key (id)
 );
 
+create index IDX_B2B_EDI_LOG_EDI_DOC_ID on erp_b2b_edi_log (edi_doc_id) ;
 CREATE TABLE erp_b2b_mft_log(
   id INT8 NOT NULL ,
   org_id INT8  ,
@@ -306,6 +325,9 @@ CREATE TABLE erp_b2b_mft_log(
   constraint PK_erp_b2b_mft_log primary key (id)
 );
 
+create index IDX_B2B_MFT_LOG_ORG_STATUS on erp_b2b_mft_log (org_id,status) ;
+create index IDX_B2B_MFT_LOG_CONFIG_ID on erp_b2b_mft_log (config_id) ;
+create index IDX_B2B_MFT_LOG_MESSAGE_ID on erp_b2b_mft_log (message_id) ;
 CREATE TABLE erp_b2b_asn_line(
   id INT8 NOT NULL ,
   asn_id INT8 NOT NULL ,
@@ -324,6 +346,8 @@ CREATE TABLE erp_b2b_asn_line(
   constraint PK_erp_b2b_asn_line primary key (id)
 );
 
+create index IDX_B2B_ASN_LINE_ASN_ID on erp_b2b_asn_line (asn_id) ;
+create index IDX_B2B_ASN_LINE_MATERIAL_ID on erp_b2b_asn_line (material_id) ;
 
       COMMENT ON TABLE erp_md_organization IS 'ErpMdOrganization';
                 

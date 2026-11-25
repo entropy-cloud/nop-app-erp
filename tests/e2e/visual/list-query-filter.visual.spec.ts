@@ -19,7 +19,7 @@
 //
 // AMIS layout: asideFilter renders as a left sidebar with vertical-stacked form
 // items; query renders as a top horizontal form above the table. AMIS classes
-// `.cxd-AsideForm` / `.cxd-Form--filter` etc. may be present depending on the
+// `.cxd-AsideForm` / `.nop-form--filter` etc. may be present depending on the
 // page schema; we fall back to counting any form input inside the crud region.
 
 import { test, expect, loginAndNavigate } from '../fixtures';

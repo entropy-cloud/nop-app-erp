@@ -186,7 +186,9 @@ public class ErpCsTicketEscalateToQualityProcessor {
 
     /** 弱指针反查（sourceType=CS_TICKET + sourceCode=ticket.code）。 */
     protected ErpQaNonConformance findExistingNcr(String ticketCode, IServiceContext context) {
-        List<ErpQaNonConformance> found = qaNcrBiz.findList(buildNcrLookupQuery(ticketCode), null, context);
+        QueryBean q = buildNcrLookupQuery(ticketCode);
+        q.setLimit(1);
+        List<ErpQaNonConformance> found = qaNcrBiz.findList(q, null, context);
         return found.isEmpty() ? null : found.get(0);
     }
 
@@ -194,7 +196,6 @@ public class ErpCsTicketEscalateToQualityProcessor {
         QueryBean q = new QueryBean();
         q.addFilter(eq("sourceType", ErpCsConstants.NCR_SOURCE_TYPE_CS_TICKET));
         q.addFilter(eq("sourceCode", ticketCode));
-        q.setLimit(1);
         return q;
     }
 

@@ -137,6 +137,8 @@ Playwright `webServer` 自动启动 Quarkus 应用：
 E2E_ENGINE=flux npx playwright test
 ```
 
+> **启动实现（2026-11-25 起）**：`webServer.command` 调用 `scripts/start-e2e-server.sh start`。该脚本优先使用 nop-ib 的免打包启动能力 `ib-run-dev`（Quarkus fast-jar，JVM 参数经 `JAVA_TOOL_OPTIONS` 注入，参数清单单一真相源为 `scripts/e2e-jvm-args.txt`）；若 `ib-run-dev` 不可用则回退传统 `java -jar runner.jar`。两条路径都在启动前重置 H2 库（seed 非幂等）。手动启动/停止：`scripts/start-e2e-server.sh {start|stop|restart|status}`。
+
 webServer 命令含测试专用 JVM 参数：
 - `-Dquarkus.profile=test` — 激活 `%test` profile 块（`app-erp-all/application.yaml`），使 `nop.auth.skip-check-for-admin=true`（admin 兜底）+ **enforcement 三开关 ON**（`enable-action-auth`/`enable-data-auth`/`role-row-filter-enabled` 均 true，另有 `field-read.enabled: true` 保密字段读审计 + `use-user-id-for-audit-fields: true`；SoD 例外 `%test` 下 `erp-common.sod-enabled: false` config-gate 容纳单账号 E2E 范式，prod 保 true 强 SoD——plan 2026-08-11-0516-1）在 E2E 运行时生效。**P2.1 在 `%dev`/`%test` 预置的 skip-check 此前在 E2E 不生效**——`java -jar` 打包件默认激活空 default profile（`%dev` 仅 `mvn quarkus:dev` 自动激活），故须显式 `-Dquarkus.profile=test` 激活（plan 2026-08-09-2210-1 / P2.2a）。`%test` 块仅 nop.auth.*/erp.data-auth.*/erp.audit.*/erp-common.* 键（无 Quarkus 内建键）+ 顶层 `quarkus.devservices.enabled=false` 始终生效 → 无框架级 test-mode 副作用。`_tmp-server.sh` 镜像同步同款 flag（单一真相源 = `playwright.config.ts` webServer.command）。**（2026-08-23 漂移修正：本节曾陈述「三开关 OFF」，系 P2.4 翻开关前的旧口径；08-11 全 enforcement 栈 E2E 基线确立后 `%test` 实况即三开关 ON，见 `docs/testing/known-good-baselines.md` 2026-08-11 行）**
 - `-Dnop.auth.service-public=true` — 服务端认证旁路（sys 用户上下文）

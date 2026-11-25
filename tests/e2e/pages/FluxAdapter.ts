@@ -99,7 +99,9 @@ export class FluxAdapter implements EngineAdapter {
   // ── 对话框 ──
 
   dialog(page: Page): Locator {
-    return page.locator('[data-slot="dialog-surface"], [data-slot="dialog-content"]').first();
+    return page
+      .locator('[data-slot="dialog-surface"], [data-slot="dialog-content"], [role="dialog"]')
+      .first();
   }
 
   drawer(page: Page): Locator {
@@ -453,7 +455,9 @@ export class FluxAdapter implements EngineAdapter {
   // ── 确认对话框 ──
 
   async confirmDialogAction(page: Page): Promise<void> {
-    const alertDialog = page.locator('[data-slot="alert-dialog-content"]').first();
+    const alertDialog = page
+      .locator('[data-slot="alert-dialog-content"], [role="alertdialog"], [role="dialog"]')
+      .first();
     const dialogSurface = page.locator('[data-slot="dialog-surface"]').first();
 
     let confirmBtn: Locator;
@@ -462,21 +466,21 @@ export class FluxAdapter implements EngineAdapter {
     } else if (await dialogSurface.isVisible().catch(() => false)) {
       confirmBtn = dialogSurface.locator('[data-slot="surface-confirm-submit"]').first();
     } else {
-      await page
-        .locator('[data-slot="alert-dialog-content"], [data-slot="dialog-surface"]')
-        .first()
-        .waitFor({ state: 'visible', timeout: 10_000 });
-      confirmBtn = page
+      const dialog = page
         .locator(
-          '[data-slot="alert-dialog-action"], [data-slot="surface-confirm-submit"]',
+          '[data-slot="alert-dialog-content"], [data-slot="dialog-surface"], [role="alertdialog"], [role="dialog"]',
         )
         .first();
+      await dialog.waitFor({ state: 'visible', timeout: 10_000 });
+      confirmBtn = dialog.getByRole('button', { name: /确定|确认|OK/ }).first();
     }
 
     await confirmBtn.click();
 
     await page
-      .locator('[data-slot="alert-dialog-content"], [data-slot="dialog-surface"]')
+      .locator(
+        '[data-slot="alert-dialog-content"], [data-slot="dialog-surface"], [role="alertdialog"], [role="dialog"]',
+      )
       .first()
       .waitFor({ state: 'hidden', timeout: 10_000 })
       .catch(() => {});
@@ -551,7 +555,9 @@ export class FluxAdapter implements EngineAdapter {
   }
 
   async alertDialog(page: Page): Promise<void> {
-    const dialog = page.locator('[data-slot="alert-dialog-content"]').first();
+    const dialog = page
+      .locator('[data-slot="alert-dialog-content"], [role="alertdialog"], [role="dialog"]')
+      .first();
     await dialog.waitFor({ state: 'visible', timeout: 3000 });
     const okBtn = dialog.getByRole('button', { name: /确定|确认|OK/ }).first();
     await okBtn.click();

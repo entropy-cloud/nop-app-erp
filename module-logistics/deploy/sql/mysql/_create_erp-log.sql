@@ -18,7 +18,7 @@ CREATE TABLE erp_md_employee(
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
 CREATE TABLE erp_md_currency(
-  ID BIGINT NULL    COMMENT 'null',
+  ID BIGINT NOT NULL    COMMENT 'null',
   CODE VARCHAR(50) NULL    COMMENT 'null',
   NAME VARCHAR(200) NULL    COMMENT 'null',
   constraint PK_erp_md_currency primary key (ID)
@@ -52,6 +52,8 @@ CREATE TABLE erp_log_carrier(
   constraint PK_erp_log_carrier primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_LOG_CARRIER_GATEWAY_ID on erp_log_carrier (GATEWAY_ID) ;
+create index IDX_LOG_CARRIER_PARTNER_ID on erp_log_carrier (PARTNER_ID) ;
 CREATE TABLE erp_log_delivery_window(
   ID BIGINT NOT NULL    COMMENT 'ID',
   PARTNER_ID BIGINT NOT NULL    COMMENT '客户',
@@ -75,6 +77,7 @@ CREATE TABLE erp_log_delivery_window(
   constraint PK_erp_log_delivery_window primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_LOG_DELIVERY_WINDOW_PARTNER_ID on erp_log_delivery_window (PARTNER_ID) ;
 CREATE TABLE erp_log_carrier_config(
   ID BIGINT NOT NULL    COMMENT 'ID',
   CARRIER_ID BIGINT NOT NULL    COMMENT '承运商ID',
@@ -99,6 +102,7 @@ CREATE TABLE erp_log_carrier_config(
   constraint PK_erp_log_carrier_config primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_LOG_CARRIER_CONFIG_CARRIER_ID on erp_log_carrier_config (CARRIER_ID) ;
 CREATE TABLE erp_log_shipment(
   ID BIGINT NOT NULL    COMMENT 'ID',
   CODE VARCHAR(50) NOT NULL    COMMENT '单号',
@@ -145,6 +149,12 @@ CREATE TABLE erp_log_shipment(
   constraint PK_erp_log_shipment primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_LOG_SHIPMENT_ORG_STATUS on erp_log_shipment (ORG_ID,STATUS) ;
+create index IDX_LOG_SHIPMENT_CARRIER_ID on erp_log_shipment (CARRIER_ID) ;
+create index IDX_LOG_SHIPMENT_CARRIER_CONFIG_ID on erp_log_shipment (CARRIER_CONFIG_ID) ;
+create index IDX_LOG_SHIPMENT_FREIGHT_CURRENCY_ID on erp_log_shipment (FREIGHT_CURRENCY_ID) ;
+create index IDX_LOG_SHIPMENT_SHIPPER_ID on erp_log_shipment (SHIPPER_ID) ;
+create index IDX_LOG_SHIPMENT_ORG_BUSINESS_DATE on erp_log_shipment (ORG_ID,BUSINESS_DATE) ;
 CREATE TABLE erp_log_shipment_line(
   ID BIGINT NOT NULL    COMMENT 'ID',
   SHIPMENT_ID BIGINT NOT NULL    COMMENT '发运单ID',
@@ -163,6 +173,8 @@ CREATE TABLE erp_log_shipment_line(
   constraint PK_erp_log_shipment_line primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_LOG_SHIPMENT_LINE_SHIPMENT_ID on erp_log_shipment_line (SHIPMENT_ID) ;
+create index IDX_LOG_SHIPMENT_LINE_MATERIAL_ID on erp_log_shipment_line (MATERIAL_ID) ;
 CREATE TABLE erp_log_shipment_parcel(
   ID BIGINT NOT NULL    COMMENT 'ID',
   SHIPMENT_ID BIGINT NOT NULL    COMMENT '发运单ID',
@@ -185,6 +197,7 @@ CREATE TABLE erp_log_shipment_parcel(
   constraint PK_erp_log_shipment_parcel primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_LOG_SHIPMENT_PARCEL_SHIPMENT_ID on erp_log_shipment_parcel (SHIPMENT_ID) ;
 CREATE TABLE erp_log_shipment_log(
   ID BIGINT NOT NULL    COMMENT 'ID',
   SHIPMENT_ID BIGINT NOT NULL    COMMENT '发运单ID',
@@ -208,6 +221,8 @@ CREATE TABLE erp_log_shipment_log(
   constraint PK_erp_log_shipment_log primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_LOG_SHIPMENT_LOG_SHIPMENT_ID on erp_log_shipment_log (SHIPMENT_ID) ;
+create index IDX_LOG_SHIPMENT_LOG_GATEWAY_ID on erp_log_shipment_log (GATEWAY_ID) ;
 CREATE TABLE erp_log_delivery_booking(
   ID BIGINT NOT NULL    COMMENT 'ID',
   SHIPMENT_ID BIGINT NOT NULL    COMMENT '发运单',
@@ -229,6 +244,7 @@ CREATE TABLE erp_log_delivery_booking(
   constraint PK_erp_log_delivery_booking primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_LOG_DELIVERY_BOOKING_WINDOW_ID on erp_log_delivery_booking (WINDOW_ID) ;
 
    ALTER TABLE erp_md_partner COMMENT 'ErpMdPartner';
                 

@@ -1,6 +1,6 @@
 
 CREATE TABLE erp_md_location(
-  ID BIGINT NULL    COMMENT 'null',
+  ID BIGINT NOT NULL    COMMENT 'null',
   WAREHOUSE_ID BIGINT NULL    COMMENT 'null',
   CODE VARCHAR(50) NULL    COMMENT 'null',
   NAME VARCHAR(200) NULL    COMMENT 'null',
@@ -23,15 +23,16 @@ CREATE TABLE erp_mnt_equipment_category(
   constraint PK_erp_mnt_equipment_category primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_MNT_EQUIPMENT_CATEGORY_PARENT_ID on erp_mnt_equipment_category (PARENT_ID) ;
 CREATE TABLE erp_ast_asset(
-  ID BIGINT NULL    COMMENT 'null',
+  ID BIGINT NOT NULL    COMMENT 'null',
   CODE VARCHAR(50) NULL    COMMENT 'null',
   NAME VARCHAR(200) NULL    COMMENT 'null',
   constraint PK_erp_ast_asset primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
 CREATE TABLE erp_md_organization(
-  ID BIGINT NULL    COMMENT 'null',
+  ID BIGINT NOT NULL    COMMENT 'null',
   CODE VARCHAR(50) NULL    COMMENT 'null',
   NAME VARCHAR(200) NULL    COMMENT 'null',
   ORG_TYPE INTEGER NULL    COMMENT 'null',
@@ -41,7 +42,7 @@ CREATE TABLE erp_md_organization(
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
 CREATE TABLE erp_md_material(
-  ID BIGINT NULL    COMMENT 'null',
+  ID BIGINT NOT NULL    COMMENT 'null',
   CODE VARCHAR(50) NULL    COMMENT 'null',
   NAME VARCHAR(200) NULL    COMMENT 'null',
   MATERIAL_TYPE INTEGER NULL    COMMENT 'null',
@@ -50,7 +51,7 @@ CREATE TABLE erp_md_material(
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
 CREATE TABLE erp_md_employee(
-  ID BIGINT NULL    COMMENT 'null',
+  ID BIGINT NOT NULL    COMMENT 'null',
   CODE VARCHAR(50) NULL    COMMENT 'null',
   NAME VARCHAR(200) NULL    COMMENT 'null',
   ORG_ID BIGINT NULL    COMMENT 'null',
@@ -59,7 +60,7 @@ CREATE TABLE erp_md_employee(
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
 CREATE TABLE erp_md_warehouse(
-  ID BIGINT NULL    COMMENT 'null',
+  ID BIGINT NOT NULL    COMMENT 'null',
   CODE VARCHAR(50) NULL    COMMENT 'null',
   NAME VARCHAR(200) NULL    COMMENT 'null',
   WAREHOUSE_TYPE INTEGER NULL    COMMENT 'null',
@@ -69,7 +70,7 @@ CREATE TABLE erp_md_warehouse(
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
 CREATE TABLE erp_md_uom(
-  ID BIGINT NULL    COMMENT 'null',
+  ID BIGINT NOT NULL    COMMENT 'null',
   CODE VARCHAR(50) NULL    COMMENT 'null',
   NAME VARCHAR(200) NULL    COMMENT 'null',
   UOM_GROUP VARCHAR(50) NULL    COMMENT 'null',
@@ -78,7 +79,7 @@ CREATE TABLE erp_md_uom(
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
 CREATE TABLE erp_md_material_category(
-  ID BIGINT NULL    COMMENT 'null',
+  ID BIGINT NOT NULL    COMMENT 'null',
   CODE VARCHAR(50) NULL    COMMENT 'null',
   NAME VARCHAR(200) NULL    COMMENT 'null',
   PARENT_ID BIGINT NULL    COMMENT 'null',
@@ -103,6 +104,7 @@ CREATE TABLE erp_mnt_task_template(
   constraint PK_erp_mnt_task_template primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_MNT_TASK_TEMPLATE_EQUIPMENT_CATEGORY_ID on erp_mnt_task_template (EQUIPMENT_CATEGORY_ID) ;
 CREATE TABLE erp_mnt_equipment(
   ID BIGINT NOT NULL    COMMENT 'ID',
   CODE VARCHAR(50) NOT NULL    COMMENT '设备编码',
@@ -128,6 +130,11 @@ CREATE TABLE erp_mnt_equipment(
   constraint PK_erp_mnt_equipment primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_MNT_EQUIPMENT_ORG_STATUS on erp_mnt_equipment (ORG_ID,STATUS) ;
+create index IDX_MNT_EQUIPMENT_ASSET_ID on erp_mnt_equipment (ASSET_ID) ;
+create index IDX_MNT_EQUIPMENT_WORKCENTER_ID on erp_mnt_equipment (WORKCENTER_ID) ;
+create index IDX_MNT_EQUIPMENT_LOCATION_ID on erp_mnt_equipment (LOCATION_ID) ;
+create index IDX_MNT_EQUIPMENT_CATEGORY_ID on erp_mnt_equipment (CATEGORY_ID) ;
 CREATE TABLE erp_mnt_maintenance_team(
   ID BIGINT NOT NULL    COMMENT 'ID',
   CODE VARCHAR(50) NOT NULL    COMMENT '团队编码',
@@ -145,6 +152,7 @@ CREATE TABLE erp_mnt_maintenance_team(
   constraint PK_erp_mnt_maintenance_team primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_MNT_MAINTENANCE_TEAM_LEADER_ID on erp_mnt_maintenance_team (LEADER_ID) ;
 CREATE TABLE erp_mnt_task_template_line(
   ID BIGINT NOT NULL    COMMENT 'ID',
   TEMPLATE_ID BIGINT NOT NULL    COMMENT '任务模板ID',
@@ -163,6 +171,8 @@ CREATE TABLE erp_mnt_task_template_line(
   constraint PK_erp_mnt_task_template_line primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_MNT_TASK_TEMPLATE_LINE_TEMPLATE_ID on erp_mnt_task_template_line (TEMPLATE_ID) ;
+create index IDX_MNT_TASK_TEMPLATE_LINE_MATERIAL_ID on erp_mnt_task_template_line (MATERIAL_ID) ;
 CREATE TABLE erp_mnt_schedule(
   ID BIGINT NOT NULL    COMMENT 'ID',
   CODE VARCHAR(50) NOT NULL    COMMENT '计划编码',
@@ -190,6 +200,7 @@ CREATE TABLE erp_mnt_schedule(
   constraint PK_erp_mnt_schedule primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_MNT_SCHEDULE_EQUIPMENT_ID on erp_mnt_schedule (EQUIPMENT_ID) ;
 CREATE TABLE erp_mnt_request(
   ID BIGINT NOT NULL    COMMENT 'ID',
   CODE VARCHAR(50) NOT NULL    COMMENT '请求编码',
@@ -213,6 +224,8 @@ CREATE TABLE erp_mnt_request(
   constraint PK_erp_mnt_request primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_MNT_REQUEST_STATUS on erp_mnt_request (STATUS) ;
+create index IDX_MNT_REQUEST_EQUIPMENT_ID on erp_mnt_request (EQUIPMENT_ID) ;
 CREATE TABLE erp_mnt_downtime_entry(
   ID BIGINT NOT NULL    COMMENT 'ID',
   EQUIPMENT_ID BIGINT NOT NULL    COMMENT '设备ID',
@@ -231,6 +244,8 @@ CREATE TABLE erp_mnt_downtime_entry(
   constraint PK_erp_mnt_downtime_entry primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_MNT_DOWNTIME_ENTRY_EQUIPMENT_ID on erp_mnt_downtime_entry (EQUIPMENT_ID) ;
+create index IDX_MNT_DOWNTIME_ENTRY_RELATED_JOB_ORDER_ID on erp_mnt_downtime_entry (RELATED_JOB_ORDER_ID) ;
 CREATE TABLE erp_mnt_equipment_status_log(
   ID BIGINT NOT NULL    COMMENT 'ID',
   EQUIPMENT_ID BIGINT NOT NULL    COMMENT '设备ID',
@@ -249,6 +264,7 @@ CREATE TABLE erp_mnt_equipment_status_log(
   constraint PK_erp_mnt_equipment_status_log primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_MNT_EQUIPMENT_STATUS_LOG_EQUIPMENT_CHANGE_AT on erp_mnt_equipment_status_log (EQUIPMENT_ID,CHANGE_AT) ;
 CREATE TABLE erp_mnt_calibration(
   ID BIGINT NOT NULL    COMMENT 'ID',
   CODE VARCHAR(50) NOT NULL    COMMENT '单号',
@@ -276,6 +292,9 @@ CREATE TABLE erp_mnt_calibration(
   constraint PK_erp_mnt_calibration primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_MNT_CALIBRATION_ORG_DOC_STATUS on erp_mnt_calibration (ORG_ID,DOC_STATUS) ;
+create index IDX_MNT_CALIBRATION_ORG_BUSINESS_DATE on erp_mnt_calibration (ORG_ID,BUSINESS_DATE) ;
+create index IDX_MNT_CALIBRATION_EQUIPMENT_ID on erp_mnt_calibration (EQUIPMENT_ID) ;
 CREATE TABLE erp_mnt_maintenance_team_member(
   ID BIGINT NOT NULL    COMMENT 'ID',
   TEAM_ID BIGINT NOT NULL    COMMENT '团队ID',
@@ -292,6 +311,8 @@ CREATE TABLE erp_mnt_maintenance_team_member(
   constraint PK_erp_mnt_maintenance_team_member primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_MNT_MAINTENANCE_TEAM_MEMBER_TEAM_ID on erp_mnt_maintenance_team_member (TEAM_ID) ;
+create index IDX_MNT_MAINTENANCE_TEAM_MEMBER_EMPLOYEE_ID on erp_mnt_maintenance_team_member (EMPLOYEE_ID) ;
 CREATE TABLE erp_mnt_visit(
   ID BIGINT NOT NULL    COMMENT 'ID',
   CODE VARCHAR(50) NOT NULL    COMMENT '访问编码',
@@ -323,6 +344,10 @@ CREATE TABLE erp_mnt_visit(
   constraint PK_erp_mnt_visit primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_MNT_VISIT_ORG_STATUS on erp_mnt_visit (ORG_ID,STATUS) ;
+create index IDX_MNT_VISIT_ORG_BUSINESS_DATE on erp_mnt_visit (ORG_ID,BUSINESS_DATE) ;
+create index IDX_MNT_VISIT_SCHEDULE_ID on erp_mnt_visit (SCHEDULE_ID) ;
+create index IDX_MNT_VISIT_EQUIPMENT_ID on erp_mnt_visit (EQUIPMENT_ID) ;
 CREATE TABLE erp_mnt_visit_task(
   ID BIGINT NOT NULL    COMMENT 'ID',
   VISIT_ID BIGINT NOT NULL    COMMENT '维护访问ID',
@@ -342,6 +367,8 @@ CREATE TABLE erp_mnt_visit_task(
   constraint PK_erp_mnt_visit_task primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_MNT_VISIT_TASK_STATUS on erp_mnt_visit_task (STATUS) ;
+create index IDX_MNT_VISIT_TASK_VISIT_ID on erp_mnt_visit_task (VISIT_ID) ;
 CREATE TABLE erp_mnt_spare_part_usage(
   ID BIGINT NOT NULL    COMMENT 'ID',
   CODE VARCHAR(50) NOT NULL    COMMENT '单号',
@@ -369,6 +396,12 @@ CREATE TABLE erp_mnt_spare_part_usage(
   constraint PK_erp_mnt_spare_part_usage primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_MNT_SPARE_PART_USAGE_ORG_DOC_STATUS on erp_mnt_spare_part_usage (ORG_ID,DOC_STATUS) ;
+create index IDX_MNT_SPARE_PART_USAGE_ORG_BUSINESS_DATE on erp_mnt_spare_part_usage (ORG_ID,BUSINESS_DATE) ;
+create index IDX_MNT_SPARE_PART_USAGE_VISIT_ID on erp_mnt_spare_part_usage (VISIT_ID) ;
+create index IDX_MNT_SPARE_PART_USAGE_REQUEST_ID on erp_mnt_spare_part_usage (REQUEST_ID) ;
+create index IDX_MNT_SPARE_PART_USAGE_EQUIPMENT_ID on erp_mnt_spare_part_usage (EQUIPMENT_ID) ;
+create index IDX_MNT_SPARE_PART_USAGE_WAREHOUSE_ID on erp_mnt_spare_part_usage (WAREHOUSE_ID) ;
 CREATE TABLE erp_mnt_spare_part_usage_line(
   ID BIGINT NOT NULL    COMMENT 'ID',
   SPARE_PART_USAGE_ID BIGINT NOT NULL    COMMENT '备件消耗单ID',
@@ -389,6 +422,9 @@ CREATE TABLE erp_mnt_spare_part_usage_line(
   constraint PK_erp_mnt_spare_part_usage_line primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index IDX_MNT_SPARE_PART_USAGE_LINE_SPARE_PART_USAGE_ID on erp_mnt_spare_part_usage_line (SPARE_PART_USAGE_ID) ;
+create index IDX_MNT_SPARE_PART_USAGE_LINE_MATERIAL_ID on erp_mnt_spare_part_usage_line (MATERIAL_ID) ;
+create index IDX_MNT_SPARE_PART_USAGE_LINE_UO_M_ID on erp_mnt_spare_part_usage_line (UO_M_ID) ;
 
    ALTER TABLE erp_md_location COMMENT '库位';
                 

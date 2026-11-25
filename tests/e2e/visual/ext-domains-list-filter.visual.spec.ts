@@ -122,7 +122,7 @@ async function countCrudButtonsMatching(
   page: import('@playwright/test').Page,
   textRegex: RegExp,
 ): Promise<number> {
-  const crud = page.locator('.cxd-Crud').first();
+  const crud = page.locator('main table.nop-table').first();
   if (!(await crud.isVisible().catch(() => false))) {
     return 0;
   }
@@ -180,7 +180,7 @@ test.describe('Ext-domain readonly entity F2 pattern (plan 2026-07-21-0330-2)', 
   test('ext readonly entity row-view-button opens dialog (not drawer)', async ({ page }) => {
     await navigateAndWaitForPage(page, '/ErpLogShipmentLog-main');
 
-    const crud = page.locator('.cxd-Crud').first();
+    const crud = page.locator('main table.nop-table').first();
     const viewBtn = crud.locator('button, a').filter({ hasText: /^(查看|View)$/ }).first();
     const visible = await viewBtn.isVisible().catch(() => false);
     if (!visible) {
@@ -191,8 +191,8 @@ test.describe('Ext-domain readonly entity F2 pattern (plan 2026-07-21-0330-2)', 
 
     await page.waitForTimeout(2000);
 
-    const dialogVisible = await page.locator('.cxd-Modal, .cxd-Dialog').first().isVisible().catch(() => false);
-    const drawerVisible = await page.locator('.cxd-Drawer').first().isVisible().catch(() => false);
+    const dialogVisible = await page.locator('[role="dialog"], [role="dialog"]').first().isVisible().catch(() => false);
+    const drawerVisible = await page.locator('[data-slot="drawer-surface"]').first().isVisible().catch(() => false);
 
     if (!dialogVisible && !drawerVisible) {
       console.log('[soft-probe] /ErpLogShipmentLog-main: dialog/drawer not visible after click');

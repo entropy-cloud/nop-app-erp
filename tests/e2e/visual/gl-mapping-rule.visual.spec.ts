@@ -25,7 +25,7 @@ async function waitForCrud(page: import('@playwright/test').Page): Promise<void>
     { timeout: 20_000, message: `${ROUTE}: URL should include "${ROUTE}"` },
   ).toContain(ROUTE);
   await expect(
-    page.locator('.cxd-Crud').first(),
+    page.locator('main table.nop-table').first(),
     'ErpFinGlMappingRule list Crud should render',
   ).toBeVisible({ timeout: 20_000 });
 }
@@ -36,14 +36,13 @@ test.describe('A1 ErpFinGlMappingRule operator UI', () => {
 
     // Crud container rendered (proves page route + permission + codegen pipeline all wired)
     await expect(
-      page.locator('.cxd-Crud').first(),
+      page.locator('main table.nop-table').first(),
       'ErpFinGlMappingRule list Crud should render',
     ).toBeVisible({ timeout: 10_000 });
 
     // A1-specific: refresh-cache button visible in toolbar (proves @BizMutation refreshCache wired through)
-    const crud = page.locator('.cxd-Crud').first();
     await expect(
-      crud.getByRole('button', { name: /刷新缓存|Refresh Cache/ }),
+      page.getByRole('button', { name: /刷新缓存|Refresh Cache/ }).first(),
       'refresh-cache button should be visible in toolbar',
     ).toBeVisible({ timeout: 10_000 });
   });
@@ -58,23 +57,22 @@ test.describe('A1 ErpFinGlMappingRule operator UI', () => {
     // A1-specific structure by checking the underlying GraphQL response that
     // delivered the page schema.
     const schemaResponsePromise = page.waitForResponse(
-      (resp) => resp.url().includes('/graphql') && resp.status() === 200,
+      (resp) => resp.url().includes('/r/') && resp.status() === 200,
       { timeout: 15_000 },
     );
     await page.reload();
     const schemaResponse = await schemaResponsePromise;
-    expect(schemaResponse.status(), 'page reload GraphQL response should be 200').toBe(200);
+    expect(schemaResponse.status(), 'page reload REST response should be 200').toBe(200);
 
     // Verify Crud region rendered (post-reload)
     await expect(
-      page.locator('.cxd-Crud').first(),
+      page.locator('main table.nop-table').first(),
       'Crud should render after reload',
     ).toBeVisible({ timeout: 15_000 });
 
     // Verify refresh-cache button still visible (proves A1 @BizMutation wired)
-    const crud = page.locator('.cxd-Crud').first();
     await expect(
-      crud.getByRole('button', { name: /刷新缓存|Refresh Cache/ }),
+      page.getByRole('button', { name: /刷新缓存|Refresh Cache/ }).first(),
       'refresh-cache button should be visible after reload',
     ).toBeVisible({ timeout: 10_000 });
   });

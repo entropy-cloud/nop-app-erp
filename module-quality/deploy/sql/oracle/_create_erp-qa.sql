@@ -69,6 +69,8 @@ CREATE TABLE erp_qa_risk_register(
   constraint PK_erp_qa_risk_register primary key (ID)
 );
 
+create index IDX_QA_RISK_REGISTER_STATUS on erp_qa_risk_register (STATUS) ;
+create index IDX_QA_RISK_REGISTER_OWNER_ID on erp_qa_risk_register (OWNER_ID) ;
 CREATE TABLE erp_qa_sampling_plan(
   ID NUMBER(20) NOT NULL ,
   CODE VARCHAR2(50) NOT NULL ,
@@ -107,6 +109,7 @@ CREATE TABLE erp_qa_inspection_template(
   constraint PK_erp_qa_inspection_template primary key (ID)
 );
 
+create index IDX_QA_INSPECTION_TEMPLATE_MATERIAL_ID on erp_qa_inspection_template (MATERIAL_ID) ;
 CREATE TABLE erp_qa_quality_goal(
   ID NUMBER(20) NOT NULL ,
   CODE VARCHAR2(50) NOT NULL ,
@@ -129,6 +132,8 @@ CREATE TABLE erp_qa_quality_goal(
   constraint PK_erp_qa_quality_goal primary key (ID)
 );
 
+create index IDX_QA_QUALITY_GOAL_STATUS on erp_qa_quality_goal (STATUS) ;
+create index IDX_QA_QUALITY_GOAL_RESPONSIBLE_PERSON_ID on erp_qa_quality_goal (RESPONSIBLE_PERSON_ID) ;
 CREATE TABLE erp_qa_review(
   ID NUMBER(20) NOT NULL ,
   CODE VARCHAR2(50) NOT NULL ,
@@ -154,6 +159,7 @@ CREATE TABLE erp_qa_review(
   constraint PK_erp_qa_review primary key (ID)
 );
 
+create index IDX_QA_REVIEW_ORG_DOC_STATUS on erp_qa_review (ORG_ID,DOC_STATUS) ;
 CREATE TABLE erp_qa_calibration(
   ID NUMBER(20) NOT NULL ,
   CODE VARCHAR2(50) NOT NULL ,
@@ -182,6 +188,8 @@ CREATE TABLE erp_qa_calibration(
   constraint PK_erp_qa_calibration primary key (ID)
 );
 
+create index IDX_QA_CALIBRATION_ORG_DOC_STATUS on erp_qa_calibration (ORG_ID,DOC_STATUS) ;
+create index IDX_QA_CALIBRATION_ORG_BUSINESS_DATE on erp_qa_calibration (ORG_ID,BUSINESS_DATE) ;
 CREATE TABLE erp_qa_inspection(
   ID NUMBER(20) NOT NULL ,
   CODE VARCHAR2(50) NOT NULL ,
@@ -218,6 +226,13 @@ CREATE TABLE erp_qa_inspection(
   constraint PK_erp_qa_inspection primary key (ID)
 );
 
+create index IDX_QA_INSPECTION_ORG_DOC_STATUS on erp_qa_inspection (ORG_ID,DOC_STATUS) ;
+create index IDX_QA_INSPECTION_ORG_BUSINESS_DATE on erp_qa_inspection (ORG_ID,BUSINESS_DATE) ;
+create index IDX_QA_INSPECTION_MATERIAL_ID on erp_qa_inspection (MATERIAL_ID) ;
+create index IDX_QA_INSPECTION_TEMPLATE_ID on erp_qa_inspection (TEMPLATE_ID) ;
+create index IDX_QA_INSPECTION_SUPPLIER_ID on erp_qa_inspection (SUPPLIER_ID) ;
+create index IDX_QA_INSPECTION_WAREHOUSE_ID on erp_qa_inspection (WAREHOUSE_ID) ;
+create index IDX_QA_INSPECTION_INSPECTOR_ID on erp_qa_inspection (INSPECTOR_ID) ;
 CREATE TABLE erp_qa_inspection_template_line(
   ID NUMBER(20) NOT NULL ,
   TEMPLATE_ID NUMBER(20) NOT NULL ,
@@ -239,6 +254,7 @@ CREATE TABLE erp_qa_inspection_template_line(
   constraint PK_erp_qa_inspection_template_line primary key (ID)
 );
 
+create index IDX_QA_INSPECTION_TEMPLATE_LINE_TEMPLATE_ID on erp_qa_inspection_template_line (TEMPLATE_ID) ;
 CREATE TABLE erp_qa_spc_chart(
   ID NUMBER(20) NOT NULL ,
   CODE VARCHAR2(50) NOT NULL ,
@@ -272,6 +288,10 @@ CREATE TABLE erp_qa_spc_chart(
   constraint PK_erp_qa_spc_chart primary key (ID)
 );
 
+create index IDX_QA_SPC_CHART_ORG_DOC_STATUS on erp_qa_spc_chart (ORG_ID,DOC_STATUS) ;
+create index IDX_QA_SPC_CHART_MATERIAL_ID on erp_qa_spc_chart (MATERIAL_ID) ;
+create index IDX_QA_SPC_CHART_PARAMETER_ID on erp_qa_spc_chart (PARAMETER_ID) ;
+create index IDX_QA_SPC_CHART_IS_ACTIVE on erp_qa_spc_chart (IS_ACTIVE) ;
 CREATE TABLE erp_qa_inspection_line(
   ID NUMBER(20) NOT NULL ,
   INSPECTION_ID NUMBER(20) NOT NULL ,
@@ -294,6 +314,8 @@ CREATE TABLE erp_qa_inspection_line(
   constraint PK_erp_qa_inspection_line primary key (ID)
 );
 
+create index IDX_QA_INSPECTION_LINE_INSPECTION_ID on erp_qa_inspection_line (INSPECTION_ID) ;
+create index IDX_QA_INSPECTION_LINE_PARAMETER_ID on erp_qa_inspection_line (PARAMETER_ID) ;
 CREATE TABLE erp_qa_non_conformance(
   ID NUMBER(20) NOT NULL ,
   CODE VARCHAR2(50) NOT NULL ,
@@ -331,6 +353,10 @@ CREATE TABLE erp_qa_non_conformance(
   constraint PK_erp_qa_non_conformance primary key (ID)
 );
 
+create index IDX_QA_NON_CONFORMANCE_STATUS on erp_qa_non_conformance (STATUS) ;
+create index IDX_QA_NON_CONFORMANCE_MATERIAL_ID on erp_qa_non_conformance (MATERIAL_ID) ;
+create index IDX_QA_NON_CONFORMANCE_INSPECTION_ID on erp_qa_non_conformance (INSPECTION_ID) ;
+create index IDX_QA_NON_CONFORMANCE_SUPPLIER_ID on erp_qa_non_conformance (SUPPLIER_ID) ;
 CREATE TABLE erp_qa_spc_sample(
   ID NUMBER(20) NOT NULL ,
   CHART_ID NUMBER(20) NOT NULL ,
@@ -359,6 +385,9 @@ CREATE TABLE erp_qa_spc_sample(
   constraint PK_erp_qa_spc_sample primary key (ID)
 );
 
+create index IDX_QA_SPC_SAMPLE_CHART_ID on erp_qa_spc_sample (CHART_ID) ;
+create index IDX_QA_SPC_SAMPLE_SAMPLE_TIME on erp_qa_spc_sample (SAMPLE_TIME) ;
+create index IDX_QA_SPC_SAMPLE_IS_OUT_OF_CONTROL on erp_qa_spc_sample (IS_OUT_OF_CONTROL) ;
 CREATE TABLE erp_qa_spc_capability(
   ID NUMBER(20) NOT NULL ,
   CHART_ID NUMBER(20) NOT NULL ,
@@ -389,6 +418,8 @@ CREATE TABLE erp_qa_spc_capability(
   constraint PK_erp_qa_spc_capability primary key (ID)
 );
 
+create index IDX_QA_SPC_CAPABILITY_CHART_ID on erp_qa_spc_capability (CHART_ID) ;
+create index IDX_QA_SPC_CAPABILITY_PERIOD on erp_qa_spc_capability (CHART_ID,PERIOD_FROM,PERIOD_TO) ;
 CREATE TABLE erp_qa_action(
   ID NUMBER(20) NOT NULL ,
   NCR_ID NUMBER(20) NOT NULL ,
@@ -411,6 +442,8 @@ CREATE TABLE erp_qa_action(
   constraint PK_erp_qa_action primary key (ID)
 );
 
+create index IDX_QA_ACTION_STATUS on erp_qa_action (STATUS) ;
+create index IDX_QA_ACTION_NCR_ID on erp_qa_action (NCR_ID) ;
 CREATE TABLE erp_qa_recall(
   ID NUMBER(20) NOT NULL ,
   CODE VARCHAR2(50) NOT NULL ,
@@ -438,6 +471,11 @@ CREATE TABLE erp_qa_recall(
   constraint PK_erp_qa_recall primary key (ID)
 );
 
+create index IDX_QA_RECALL_APPROVE_STATUS on erp_qa_recall (APPROVE_STATUS) ;
+create index IDX_QA_RECALL_BUSINESS_DATE on erp_qa_recall (BUSINESS_DATE) ;
+create index IDX_QA_RECALL_SOURCE_NCR_ID on erp_qa_recall (SOURCE_NCR_ID) ;
+create index IDX_QA_RECALL_MATERIAL_ID on erp_qa_recall (MATERIAL_ID) ;
+create index IDX_QA_RECALL_BATCH_ID on erp_qa_recall (BATCH_ID) ;
 CREATE TABLE erp_qa_recall_target(
   ID NUMBER(20) NOT NULL ,
   RECALL_ID NUMBER(20) NOT NULL ,
@@ -460,6 +498,10 @@ CREATE TABLE erp_qa_recall_target(
   constraint PK_erp_qa_recall_target primary key (ID)
 );
 
+create index IDX_QA_RECALL_TARGET_RECALL_ID on erp_qa_recall_target (RECALL_ID) ;
+create index IDX_QA_RECALL_TARGET_PARTNER_ID on erp_qa_recall_target (PARTNER_ID) ;
+create index IDX_QA_RECALL_TARGET_SALES_DELIVERY_ID on erp_qa_recall_target (SALES_DELIVERY_ID) ;
+create index IDX_QA_RECALL_TARGET_GENERATED_RETURN_ID on erp_qa_recall_target (GENERATED_RETURN_ID) ;
 
       COMMENT ON TABLE erp_md_material IS '物料';
                 

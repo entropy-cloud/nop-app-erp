@@ -1,7 +1,7 @@
 _chgType,ID,VOUCHER_ID,BILL_TYPE,BILL_CODE,BILL_LINE_CODE,BUSINESS_TYPE,DEL_VERSION,VERSION,CREATED_BY,CREATE_TIME,UPDATED_BY,UPDATE_TIME
-A,17,14,EXCHANGE_GAIN_LOSS,@var:ErpFinVoucherBillR@billCode,,EXCHANGE_GAIN_LOSS,0,0,autotest-ref,*,autotest-ref,*
-A,23,18,PERIOD_CLOSE,@var:ErpFinVoucherBillR@billCode_5,,PERIOD_CLOSE,0,0,autotest-ref,*,autotest-ref,*
-A,34,29,PERIOD_CLOSE,@var:ErpFinVoucherBillR@billCode_5,,PERIOD_CLOSE,0,0,autotest-ref,*,autotest-ref,*
-A,38,35,EXCHANGE_GAIN_LOSS,@var:ErpFinVoucherBillR@billCode,,EXCHANGE_GAIN_LOSS,0,0,autotest-ref,*,autotest-ref,*
-A,42,39,EXCHANGE_GAIN_LOSS,@var:ErpFinVoucherBillR@billCode,,EXCHANGE_GAIN_LOSS,0,0,autotest-ref,*,autotest-ref,*
-A,48,43,PERIOD_CLOSE,@var:ErpFinVoucherBillR@billCode_5,,PERIOD_CLOSE,0,0,autotest-ref,*,autotest-ref,*
+A,601,202,EXCHANGE_GAIN_LOSS,@var:ErpFinVoucherBillR@billCode,,EXCHANGE_GAIN_LOSS,0,0,autotest-ref,*,autotest-ref,*
+A,602,203,PERIOD_CLOSE,@var:ErpFinVoucherBillR@billCode_5,,PERIOD_CLOSE,0,0,autotest-ref,*,autotest-ref,*
+A,603,204,PERIOD_CLOSE,@var:ErpFinVoucherBillR@billCode_5,,PERIOD_CLOSE,0,0,autotest-ref,*,autotest-ref,*
+A,604,205,EXCHANGE_GAIN_LOSS,@var:ErpFinVoucherBillR@billCode,,EXCHANGE_GAIN_LOSS,0,0,autotest-ref,*,autotest-ref,*
+A,605,206,EXCHANGE_GAIN_LOSS,@var:ErpFinVoucherBillR@billCode,,EXCHANGE_GAIN_LOSS,0,0,autotest-ref,*,autotest-ref,*
+A,606,207,PERIOD_CLOSE,@var:ErpFinVoucherBillR@billCode_5,,PERIOD_CLOSE,0,0,autotest-ref,*,autotest-ref,*

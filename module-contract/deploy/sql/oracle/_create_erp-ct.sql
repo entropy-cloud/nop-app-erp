@@ -92,6 +92,13 @@ CREATE TABLE erp_ct_contract(
   constraint PK_erp_ct_contract primary key (ID)
 );
 
+create index IDX_CT_CONTRACT_ORG_STATUS on erp_ct_contract (ORG_ID,STATUS) ;
+create index IDX_CT_CONTRACT_PARTNER_ID on erp_ct_contract (PARTNER_ID) ;
+create index IDX_CT_CONTRACT_CURRENCY_ID on erp_ct_contract (CURRENCY_ID) ;
+create index IDX_CT_CONTRACT_TEMPLATE_ID on erp_ct_contract (TEMPLATE_ID) ;
+create index IDX_CT_CONTRACT_PARENT_CONTRACT_ID on erp_ct_contract (PARENT_CONTRACT_ID) ;
+create index IDX_CT_CONTRACT_ATTACHMENT_FILE_ID on erp_ct_contract (ATTACHMENT_FILE_ID) ;
+create index IDX_CT_CONTRACT_ORG_BUSINESS_DATE on erp_ct_contract (ORG_ID,BUSINESS_DATE) ;
 CREATE TABLE erp_ct_contract_line(
   ID NUMBER(20) NOT NULL ,
   CONTRACT_ID NUMBER(20) NOT NULL ,
@@ -111,6 +118,8 @@ CREATE TABLE erp_ct_contract_line(
   constraint PK_erp_ct_contract_line primary key (ID)
 );
 
+create index IDX_CT_CONTRACT_LINE_CONTRACT_ID on erp_ct_contract_line (CONTRACT_ID) ;
+create index IDX_CT_CONTRACT_LINE_MATERIAL_ID on erp_ct_contract_line (MATERIAL_ID) ;
 CREATE TABLE erp_ct_contract_version(
   ID NUMBER(20) NOT NULL ,
   CONTRACT_ID NUMBER(20) NOT NULL ,
@@ -132,6 +141,9 @@ CREATE TABLE erp_ct_contract_version(
   constraint PK_erp_ct_contract_version primary key (ID)
 );
 
+create index IDX_CT_CONTRACT_VERSION_STATUS on erp_ct_contract_version (STATUS) ;
+create index IDX_CT_CONTRACT_VERSION_CONTRACT_ID on erp_ct_contract_version (CONTRACT_ID) ;
+create index IDX_CT_CONTRACT_VERSION_ATTACHMENT_FILE_ID on erp_ct_contract_version (ATTACHMENT_FILE_ID) ;
 CREATE TABLE erp_ct_approval_record(
   ID NUMBER(20) NOT NULL ,
   CONTRACT_ID NUMBER(20) NOT NULL ,
@@ -153,6 +165,9 @@ CREATE TABLE erp_ct_approval_record(
   constraint PK_erp_ct_approval_record primary key (ID)
 );
 
+create index IDX_CT_APPROVAL_RECORD_CONTRACT_ID on erp_ct_approval_record (CONTRACT_ID) ;
+create index IDX_CT_APPROVAL_RECORD_APPROVAL_MATRIX_ID on erp_ct_approval_record (APPROVAL_MATRIX_ID) ;
+create index IDX_CT_APPROVAL_RECORD_APPROVER_ID on erp_ct_approval_record (APPROVER_ID) ;
 CREATE TABLE erp_ct_rebate_agreement(
   ID NUMBER(20) NOT NULL ,
   CODE VARCHAR2(50) NOT NULL ,
@@ -178,6 +193,10 @@ CREATE TABLE erp_ct_rebate_agreement(
   constraint PK_erp_ct_rebate_agreement primary key (ID)
 );
 
+create index IDX_CT_REBATE_AGREEMENT_ORG_STATUS on erp_ct_rebate_agreement (ORG_ID,STATUS) ;
+create index IDX_CT_REBATE_AGREEMENT_CONTRACT_ID on erp_ct_rebate_agreement (CONTRACT_ID) ;
+create index IDX_CT_REBATE_AGREEMENT_PARTNER_ID on erp_ct_rebate_agreement (PARTNER_ID) ;
+create index IDX_CT_REBATE_AGREEMENT_ORG_BUSINESS_DATE on erp_ct_rebate_agreement (ORG_ID,BUSINESS_DATE) ;
 CREATE TABLE erp_ct_document(
   ID NUMBER(20) NOT NULL ,
   ORG_ID NUMBER(20)  ,
@@ -209,6 +228,8 @@ CREATE TABLE erp_ct_document(
   constraint PK_erp_ct_document primary key (ID)
 );
 
+create index IDX_CT_DOCUMENT_CONTRACT_ID on erp_ct_document (CONTRACT_ID) ;
+create index IDX_CT_DOCUMENT_ATTACHMENT_FILE_ID on erp_ct_document (ATTACHMENT_FILE_ID) ;
 CREATE TABLE erp_ct_invoice_plan(
   ID NUMBER(20) NOT NULL ,
   CONTRACT_LINE_ID NUMBER(20) NOT NULL ,
@@ -228,6 +249,7 @@ CREATE TABLE erp_ct_invoice_plan(
   constraint PK_erp_ct_invoice_plan primary key (ID)
 );
 
+create index IDX_CT_INVOICE_PLAN_CONTRACT_LINE_ID on erp_ct_invoice_plan (CONTRACT_LINE_ID) ;
 CREATE TABLE erp_ct_consumption_line(
   ID NUMBER(20) NOT NULL ,
   CONTRACT_LINE_ID NUMBER(20) NOT NULL ,
@@ -247,6 +269,7 @@ CREATE TABLE erp_ct_consumption_line(
   constraint PK_erp_ct_consumption_line primary key (ID)
 );
 
+create index IDX_CT_CONSUMPTION_LINE_CONTRACT_LINE_ID on erp_ct_consumption_line (CONTRACT_LINE_ID) ;
 CREATE TABLE erp_ct_volume_discount(
   ID NUMBER(20) NOT NULL ,
   CONTRACT_LINE_ID NUMBER(20) NOT NULL ,
@@ -265,6 +288,7 @@ CREATE TABLE erp_ct_volume_discount(
   constraint PK_erp_ct_volume_discount primary key (ID)
 );
 
+create index IDX_CT_VOLUME_DISCOUNT_CONTRACT_LINE_ID on erp_ct_volume_discount (CONTRACT_LINE_ID) ;
 CREATE TABLE erp_ct_signature_request(
   ID NUMBER(20) NOT NULL ,
   ORG_ID NUMBER(20)  ,
@@ -289,6 +313,10 @@ CREATE TABLE erp_ct_signature_request(
   constraint PK_erp_ct_signature_request primary key (ID)
 );
 
+create index IDX_CT_SIGNATURE_REQUEST_ORG_STATUS on erp_ct_signature_request (ORG_ID,STATUS) ;
+create index IDX_CT_SIGNATURE_REQUEST_CONTRACT_VERSION_ID on erp_ct_signature_request (CONTRACT_VERSION_ID) ;
+create index IDX_CT_SIGNATURE_REQUEST_PROVIDER_REQUEST_ID on erp_ct_signature_request (PROVIDER_REQUEST_ID) ;
+create index IDX_CT_SIGNATURE_REQUEST_ATTACHMENT_FILE_ID on erp_ct_signature_request (ATTACHMENT_FILE_ID) ;
 CREATE TABLE erp_ct_rebate_tier(
   ID NUMBER(20) NOT NULL ,
   REBATE_AGREEMENT_ID NUMBER(20) NOT NULL ,
@@ -306,6 +334,7 @@ CREATE TABLE erp_ct_rebate_tier(
   constraint PK_erp_ct_rebate_tier primary key (ID)
 );
 
+create index IDX_CT_REBATE_TIER_REBATE_AGREEMENT_ID on erp_ct_rebate_tier (REBATE_AGREEMENT_ID) ;
 CREATE TABLE erp_ct_rebate_accrual(
   ID NUMBER(20) NOT NULL ,
   REBATE_AGREEMENT_ID NUMBER(20) NOT NULL ,
@@ -327,6 +356,7 @@ CREATE TABLE erp_ct_rebate_accrual(
   constraint PK_erp_ct_rebate_accrual primary key (ID)
 );
 
+create index IDX_CT_REBATE_ACCRUAL_REBATE_AGREEMENT_ID on erp_ct_rebate_accrual (REBATE_AGREEMENT_ID) ;
 CREATE TABLE erp_ct_rebate_settlement(
   ID NUMBER(20) NOT NULL ,
   REBATE_AGREEMENT_ID NUMBER(20) NOT NULL ,
@@ -350,6 +380,9 @@ CREATE TABLE erp_ct_rebate_settlement(
   constraint PK_erp_ct_rebate_settlement primary key (ID)
 );
 
+create index IDX_CT_REBATE_SETTLEMENT_ORG_STATUS on erp_ct_rebate_settlement (ORG_ID,STATUS) ;
+create index IDX_CT_REBATE_SETTLEMENT_REBATE_AGREEMENT_ID on erp_ct_rebate_settlement (REBATE_AGREEMENT_ID) ;
+create index IDX_CT_REBATE_SETTLEMENT_ORG_BUSINESS_DATE on erp_ct_rebate_settlement (ORG_ID,BUSINESS_DATE) ;
 
       COMMENT ON TABLE erp_md_partner IS 'ErpMdPartner';
                 

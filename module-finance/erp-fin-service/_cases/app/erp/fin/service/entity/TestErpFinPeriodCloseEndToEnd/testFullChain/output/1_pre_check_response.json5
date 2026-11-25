@@ -1,5 +1,5 @@
 {
   "unsettledArApCodes": [
-    "@var:ErpFinArApItem@code"
+    "@var:ErpFinArApItem@sourceBillCode"
   ]
 }
