@@ -30,4 +30,36 @@
         <module>erp-crm-web</module>
         <module>erp-crm-app</module>
     </modules>
+
+    <!-- 父 POM 的 -Xmx1G/-XX:MaxMetaspaceSize=256m 不足以装配 19 域 ORM/GraphQL 模型，
+         surefire fork 会 OOM 并静默跳过测试类；项目级上调并保留 jacocoArgLine。 -->
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <id>default-test</id>
+                        <configuration>
+                            <argLine>${jacocoArgLine}
+                                -Xmx8G
+                                -Xms512m
+                                -XX:MaxMetaspaceSize=2g
+                                -XX:+UseG1GC
+                                -XX:+UseStringDeduplication</argLine>
+                        </configuration>
+                    </execution>
+                </executions>
+                <configuration>
+                    <argLine>${jacocoArgLine}
+                        -Xmx8G
+                        -Xms512m
+                        -XX:MaxMetaspaceSize=2g
+                        -XX:+UseG1GC
+                        -XX:+UseStringDeduplication</argLine>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
 </project>

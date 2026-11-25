@@ -27,4 +27,34 @@
         <module>erp-md-web</module>
         <module>erp-md-app</module>
     </modules>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <id>default-test</id>
+                        <configuration>
+                            <argLine>${jacocoArgLine}
+                                -Xmx8G
+                                -Xms512m
+                                -XX:MaxMetaspaceSize=2g
+                                -XX:+UseG1GC
+                                -XX:+UseStringDeduplication</argLine>
+                        </configuration>
+                    </execution>
+                </executions>
+                <configuration>
+                    <argLine>${jacocoArgLine}
+                        -Xmx8G
+                        -Xms512m
+                        -XX:MaxMetaspaceSize=2g
+                        -XX:+UseG1GC
+                        -XX:+UseStringDeduplication</argLine>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
 </project>
