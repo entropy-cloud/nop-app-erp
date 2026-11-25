@@ -66,3 +66,6 @@ module-*/erp-*-meta/module-meta.yaml
 docs/audits/check/**/*mvn-test*.log
 .env
 tmp/
+
+# nop-ib 本地构建缓存/任务日志（工具生成，非源码）
+.nop-ib/
