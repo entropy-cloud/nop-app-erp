@@ -1,5 +1,5 @@
 {
   "test": {
-    "workerMaxClasses": 1
+    "resetters": ["app.erp.common.test.ErpNopIbResetter"]
   }
 }
