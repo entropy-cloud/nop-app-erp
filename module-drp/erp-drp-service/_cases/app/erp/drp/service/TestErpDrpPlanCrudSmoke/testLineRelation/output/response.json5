@@ -5,11 +5,11 @@
     "hasPrev": null,
     "items": [
       {
-        "id": "5",
-        "planId": "4",
+        "id": "401",
+        "planId": "301",
         "lineNo": 1,
-        "materialId": "2",
-        "warehouseId": "3",
+        "materialId": "101",
+        "warehouseId": "201",
         "sourceWarehouseId": null,
         "replenishmentType": "TRANSFER",
         "replenishmentType_label": "TRANSFER-仓间调拨",

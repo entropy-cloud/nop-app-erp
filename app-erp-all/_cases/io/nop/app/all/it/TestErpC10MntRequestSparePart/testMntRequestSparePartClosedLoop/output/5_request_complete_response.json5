@@ -13,14 +13,14 @@
     "assignedTo": 2,
     "acceptedBy": null,
     "completedBy": null,
-    "completedAt": "*",
+    "completedAt": "@var:ErpMntRequest@completedAt",
     "remark": null,
     "delVersion": 0,
     "version": 3,
     "createdBy": "autotest-ref",
-    "createTime": "*",
+    "createTime": "@var:NopSysSequence@updateTime",
     "updatedBy": "autotest-ref",
-    "updateTime": "*"
+    "updateTime": "@var:ErpMntRequest@completedAt"
   },
   "status": 0
 }

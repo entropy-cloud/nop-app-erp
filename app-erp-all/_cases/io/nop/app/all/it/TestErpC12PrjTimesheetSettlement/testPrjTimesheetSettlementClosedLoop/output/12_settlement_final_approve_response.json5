@@ -1,11 +1,11 @@
 {
   "data": {
     "id": "@var:stlFinalId",
-    "code": "@var:ErpPrjProjectSettlement@code_1",
+    "code": "@var:ErpFinVoucherBillR@billCode_2",
     "projectId": "1",
     "orgId": "2",
     "customerId": "1",
-    "businessDate": "@var:ErpPrjCostCollection@businessDate",
+    "businessDate": "@var:ErpPrjProjectSettlement@businessDate",
     "settlementType": "FINAL",
     "settlementType_label": "FINAL-竣工结算",
     "pnlSnapshotId": "1",
@@ -26,17 +26,17 @@
     "approveStatus": "APPROVED",
     "approveStatus_label": "APPROVED-已通过",
     "approvedBy": "autotest",
-    "approvedAt": "*",
+    "approvedAt": "@var:ErpPrjProjectSettlement@approvedAt_1",
     "posted": true,
-    "postedAt": "*",
+    "postedAt": "@var:ErpFinVoucherLine@createTime_4",
     "postedBy": "autotest",
     "remark": null,
     "delVersion": 0,
     "version": 2,
     "createdBy": "autotest-ref",
-    "createTime": "*",
+    "createTime": "@var:ErpPrjProjectSettlementLine@updateTime_1",
     "updatedBy": "autotest-ref",
-    "updateTime": "*"
+    "updateTime": "@var:ErpPrjProjectSettlement@approvedAt_1"
   },
   "status": 0
 }

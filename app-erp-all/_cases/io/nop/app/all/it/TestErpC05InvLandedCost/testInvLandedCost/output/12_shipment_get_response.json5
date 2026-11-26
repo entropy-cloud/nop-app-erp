@@ -42,7 +42,7 @@
     "createTime": "@var:ErpLogShipment@createTime",
     "updatedBy": "autotest-ref",
     "updateTime": "@var:ErpLogShipment@createTime",
-    "businessDate": "@var:ErpFinVoucher@voucherDate",
+    "businessDate": "@var:ErpInvStockMove@businessDate",
     "posted": false
   },
   "status": 0

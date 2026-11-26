@@ -1,12 +1,12 @@
 {
   "data": {
-    "id": "100018",
+    "id": "101400",
     "code": "@var:ErpSalDelivery@code",
     "orgId": "2",
     "orderId": "@var:orderId",
     "customerId": "1",
     "warehouseId": "1",
-    "businessDate": "@var:ErpFinVoucher@voucherDate",
+    "businessDate": "@var:ErpInvStockMove@businessDate",
     "currencyId": "1",
     "exchangeRate": 1,
     "amountSource": 0,

@@ -20,9 +20,9 @@
     "delVersion": 0,
     "version": 1,
     "createdBy": "autotest-ref",
-    "createTime": "*",
+    "createTime": "@var:ErpInvTransferOrder@updateTime",
     "updatedBy": "autotest-ref",
-    "updateTime": "*"
+    "updateTime": "@var:ErpInvTransferOrder@updateTime_1"
   },
   "status": 0
 }

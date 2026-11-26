@@ -1,6 +1,6 @@
 {
   "data": {
-    "id": "100003",
+    "id": "100200",
     "code": "@var:ErpSalQuotation@code",
     "orgId": "2",
     "customerId": "1",
@@ -20,9 +20,9 @@
     "delVersion": 0,
     "version": 0,
     "createdBy": "autotest-ref",
-    "createTime": "*",
+    "createTime": "@var:ErpSalQuotation@updateTime",
     "updatedBy": "autotest-ref",
-    "updateTime": "*",
+    "updateTime": "@var:ErpSalQuotation@updateTime",
     "remark": "C15 商机转化报价单",
     "approvedBy": null,
     "approvedAt": null

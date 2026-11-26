@@ -6,15 +6,15 @@
     "inspectionType": "FINAL",
     "inspectionType_label": "FINAL-完工检验",
     "relatedBillType": "ERP_MFG_WORK_ORDER",
-    "relatedBillCode": "@var:woCode",
+    "relatedBillCode": "@var:ErpQaInspection@relatedBillCode",
     "relatedLineCode": null,
     "materialId": "@var:pId",
     "templateId": null,
     "supplierId": null,
     "warehouseId": "2",
     "batchNo": null,
-    "businessDate": "@var:ErpQaInspection@businessDate",
-    "inspectionDate": "@var:ErpQaInspection@businessDate",
+    "businessDate": "@var:ErpFinPostingException@voucherDate",
+    "inspectionDate": "@var:ErpFinPostingException@voucherDate",
     "lotQuantity": 2.0000,
     "sampleQuantity": 2.0000,
     "inspectorId": null,
@@ -33,9 +33,9 @@
     "delVersion": 0,
     "version": 1,
     "createdBy": "autotest-ref",
-    "createTime": "*",
+    "createTime": "@var:ErpQaInspection@createTime",
     "updatedBy": "autotest-ref",
-    "updateTime": "*"
+    "updateTime": "@var:ErpQaInspectionLine@updateTime_1"
   },
   "status": 0
 }

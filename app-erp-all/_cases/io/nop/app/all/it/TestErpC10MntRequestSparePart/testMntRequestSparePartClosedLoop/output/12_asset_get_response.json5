@@ -24,12 +24,14 @@
     "delVersion": 0,
     "version": 0,
     "createdBy": "sys",
-    "createTime": "*",
+    "createTime": "2026-11-26 10:53:41.122",
     "updatedBy": "sys",
-    "updateTime": "*",
+    "updateTime": "2026-11-26 10:53:41.122",
     "remark": "生产车间主设备",
     "accumulatedDepreciation": 6000.0000,
-    "netBookValue": 114000.0000
+    "netBookValue": 114000.0000,
+    "modelId": null,
+    "extFieldValues": null
   },
   "status": 0
 }

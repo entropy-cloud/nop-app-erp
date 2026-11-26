@@ -45,11 +45,11 @@
     "delVersion": 0,
     "version": 1,
     "createdBy": "autotest-ref",
-    "createTime": "*",
+    "createTime": "@var:NopSysSequence@updateTime_7",
     "updatedBy": "autotest-ref",
-    "updateTime": "*",
+    "updateTime": "@var:ErpMfgWorkOrderBomSnapshot@createTime",
     "snapshotBomVersion": null,
-    "snapshotBomId": "100013"
+    "snapshotBomId": "101100"
   },
   "status": 0
 }

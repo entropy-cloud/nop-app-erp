@@ -3,7 +3,7 @@
     "id": "@var:versionId",
     "contractId": "@var:contractId",
     "versionNo": 1,
-    "versionDate": "@var:ErpCtContract@businessDate",
+    "versionDate": "@var:ErpFinVoucher@voucherDate",
     "content": null,
     "attachmentFileId": null,
     "isCurrent": true,
@@ -15,9 +15,9 @@
     "delVersion": 0,
     "version": 1,
     "createdBy": "autotest-ref",
-    "createTime": "*",
+    "createTime": "@var:ErpCtContractVersion@createTime",
     "updatedBy": "autotest-ref",
-    "updateTime": "*"
+    "updateTime": "@var:ErpCtContractVersion@updateTime_1"
   },
   "status": 0
 }

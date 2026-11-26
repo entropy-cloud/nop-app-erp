@@ -1,12 +1,12 @@
 {
   "data": {
     "id": "@var:posReceiveId",
-    "code": "@var:ErpQaInspection@relatedBillCode_1",
+    "code": "@var:ErpInvStockMove@relatedBillCode",
     "orgId": "2",
     "orderId": null,
     "supplierId": "3",
     "warehouseId": "1",
-    "businessDate": "@var:ErpFinVoucher@voucherDate",
+    "businessDate": "@var:ErpInvStockMove@businessDate",
     "currencyId": "1",
     "exchangeRate": 1.00000000,
     "amountSource": 0.0000,
@@ -31,7 +31,7 @@
     "delVersion": 0,
     "version": 2,
     "createdBy": "autotest-ref",
-    "createTime": "@var:ErpPurReceive@updateTime_2",
+    "createTime": "@var:ErpPurReceive@createTime_1",
     "updatedBy": "autotest-ref",
     "updateTime": "@var:ErpPurReceive@updateTime_4"
   },

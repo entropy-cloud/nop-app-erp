@@ -2,7 +2,7 @@
   "unsettledArApCodes": [
     "ARAP-EA-001",
     "ARAP-EC-001",
-    "@var:ErpFinArApItem@code"
+    "@var:ErpFinArApItem@sourceBillCode"
   ],
   "unresolvedPostingExceptionKeys": [
     "depreciation:2#2026-07"

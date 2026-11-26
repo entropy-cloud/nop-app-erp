@@ -1,6 +1,6 @@
 {
   "data": {
-    "id": "100003",
+    "id": "100200",
     "code": "@var:ErpPurReceive@code",
     "orgId": "2",
     "orderId": "@var:poId",

@@ -1,6 +1,6 @@
 {
   "data": {
-    "id": "100017",
+    "id": "101600",
     "code": "@var:ErpInvLandedCost@code",
     "orgId": "2",
     "receiveId": "@var:receiveId",
@@ -15,7 +15,7 @@
     "approveStatus": "UNSUBMITTED",
     "approveStatus_label": "UNSUBMITTED-未提交",
     "posted": false,
-    "businessDate": "@var:ErpFinVoucher@voucherDate",
+    "businessDate": "@var:ErpInvStockMove@businessDate",
     "delVersion": 0,
     "version": 0,
     "createdBy": "autotest-ref",

@@ -1,6 +1,6 @@
 {
   "data": {
-    "id": "100001",
+    "id": "100100",
     "code": "@var:ErpAstAssetCategory@code",
     "name": "C11 自建工程类别",
     "depreciationMethod": "STRAIGHT_LINE",
@@ -10,9 +10,9 @@
     "delVersion": 0,
     "version": 0,
     "createdBy": "autotest-ref",
-    "createTime": "*",
+    "createTime": "@var:NopSysSequence@updateTime_1",
     "updatedBy": "autotest-ref",
-    "updateTime": "*",
+    "updateTime": "@var:NopSysSequence@updateTime_1",
     "cipSubjectId": "29",
     "depreciationSubjectId": null,
     "expenseSubjectId": null,

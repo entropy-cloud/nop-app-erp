@@ -5,10 +5,10 @@
     "hasPrev": null,
     "items": [
       {
-        "id": "5",
+        "id": "401",
         "code": "@var:ErpSalQuotation@code",
         "orgId": null,
-        "customerId": "2",
+        "customerId": "101",
         "businessDate": "@var:ErpSalQuotation@businessDate",
         "validFrom": null,
         "validTo": null,

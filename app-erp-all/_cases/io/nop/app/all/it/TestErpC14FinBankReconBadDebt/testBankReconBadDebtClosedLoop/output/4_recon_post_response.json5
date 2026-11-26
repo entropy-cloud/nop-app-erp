@@ -10,7 +10,7 @@
     "statementBalance": 1600.0000,
     "unreconciledDiff": 0.0000,
     "isBalanced": true,
-    "reconciledAt": "@var:ErpFinBankReconciliation@reconciledAt",
+    "reconciledAt": "@var:NopSysSequence@updateTime_2",
     "reconciledBy": null,
     "docStatus": "POSTED",
     "docStatus_label": "POSTED-已过账",
@@ -18,9 +18,9 @@
     "delVersion": 0,
     "version": 1,
     "createdBy": "autotest-ref",
-    "createTime": "@var:ErpFinBankReconciliation@updateTime",
+    "createTime": "@var:ErpFinBankReconciliationLine@updateTime_2",
     "updatedBy": "autotest-ref",
-    "updateTime": "*"
+    "updateTime": "@var:ErpFinVoucherBillR@updateTime"
   },
   "status": 0
 }

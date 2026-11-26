@@ -1,4 +1,4 @@
 _chgType,ID,VOUCHER_ID,BILL_TYPE,BILL_CODE,BILL_LINE_CODE,BUSINESS_TYPE,DEL_VERSION,VERSION,CREATED_BY,CREATE_TIME,UPDATED_BY,UPDATE_TIME
-A,60,57,DEPRECIATION,@var:ErpFinVoucherBillR@billCode_2,,DEPRECIATION,0,0,autotest-ref,*,autotest-ref,*
-A,64,61,DEPRECIATION,@var:ErpFinVoucherBillR@billCode_2,,DEPRECIATION,0,0,autotest-ref,*,autotest-ref,*
-A,68,65,DEPRECIATION,@var:ErpFinVoucherBillR@billCode_2,,DEPRECIATION,0,0,autotest-ref,*,autotest-ref,*
+A,801,601,DEPRECIATION,@var:ErpFinVoucherBillR@billCode_2,,DEPRECIATION,0,0,autotest-ref,*,autotest-ref,*
+A,802,602,DEPRECIATION,@var:ErpFinVoucherBillR@billCode_2,,DEPRECIATION,0,0,autotest-ref,*,autotest-ref,*
+A,803,603,DEPRECIATION,@var:ErpFinVoucherBillR@billCode_2,,DEPRECIATION,0,0,autotest-ref,*,autotest-ref,*

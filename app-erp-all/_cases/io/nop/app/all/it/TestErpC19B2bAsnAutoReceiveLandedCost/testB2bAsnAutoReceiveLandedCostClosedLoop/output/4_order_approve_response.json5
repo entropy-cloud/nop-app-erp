@@ -32,14 +32,14 @@
     "postedAt": null,
     "postedBy": null,
     "approvedBy": null,
-    "approvedAt": "*",
+    "approvedAt": "@var:ErpPurOrder@approvedAt",
     "remark": null,
     "delVersion": 0,
     "version": 2,
     "createdBy": "autotest-ref",
-    "createTime": "*",
+    "createTime": "@var:ErpPurOrder@updateTime",
     "updatedBy": "autotest-ref",
-    "updateTime": "*"
+    "updateTime": "@var:ErpPurOrder@approvedAt"
   },
   "status": 0
 }

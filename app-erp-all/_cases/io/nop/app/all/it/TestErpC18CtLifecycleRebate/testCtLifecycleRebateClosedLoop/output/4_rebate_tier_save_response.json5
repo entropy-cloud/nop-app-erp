@@ -1,15 +1,15 @@
 {
   "data": {
-    "id": "100003",
+    "id": "100300",
     "rebateAgreementId": "@var:agreementId",
     "fromAmount": 0,
     "rebatePercent": 2,
     "delVersion": 0,
     "version": 0,
     "createdBy": "autotest-ref",
-    "createTime": "*",
+    "createTime": "@var:ErpCtRebateTier@createTime",
     "updatedBy": "autotest-ref",
-    "updateTime": "*",
+    "updateTime": "@var:ErpCtRebateTier@createTime",
     "toAmount": null,
     "rebateAmount": null,
     "remark": null

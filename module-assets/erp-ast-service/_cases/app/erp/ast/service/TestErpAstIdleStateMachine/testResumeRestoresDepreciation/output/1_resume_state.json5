@@ -3,7 +3,7 @@
     "status": "IN_SERVICE"
   },
   {
-    "id": "14",
+    "id": "601",
     "period": "@var:ErpFinAccountingPeriod@code",
     "status": "EXECUTED",
     "actualAmount": 1000.0000,

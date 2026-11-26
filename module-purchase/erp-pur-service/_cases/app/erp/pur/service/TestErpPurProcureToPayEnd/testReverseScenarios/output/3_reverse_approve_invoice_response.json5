@@ -1,6 +1,6 @@
 {
   "data": {
-    "id": "16",
+    "id": "1001",
     "code": "@var:ErpFinArApItem@sourceBillCode",
     "orgId": "@var:ErpMdSubject@code",
     "supplierId": "2401",

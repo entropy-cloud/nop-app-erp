@@ -1,18 +1,18 @@
 {
   "data": {
-    "id": "100010",
+    "id": "100900",
     "code": "@var:ErpMfgMrpPlan@code",
     "orgId": "2",
-    "businessDate": "*",
+    "businessDate": "@var:ErpFinPostingException@voucherDate",
     "planningHorizonDays": 30,
     "status": "DRAFT",
     "status_label": "DRAFT-草稿",
     "delVersion": 0,
     "version": 0,
     "createdBy": "autotest-ref",
-    "createTime": "*",
+    "createTime": "@var:ErpMfgMrpPlan@updateTime",
     "updatedBy": "autotest-ref",
-    "updateTime": "*",
+    "updateTime": "@var:ErpMfgMrpPlan@updateTime",
     "remark": null
   },
   "status": 0

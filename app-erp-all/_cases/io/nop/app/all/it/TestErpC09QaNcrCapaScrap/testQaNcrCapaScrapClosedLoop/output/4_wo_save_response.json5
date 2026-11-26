@@ -1,6 +1,6 @@
 {
   "data": {
-    "id": "100008",
+    "id": "100800",
     "code": "@var:ErpMfgWorkOrder@code",
     "orgId": "2",
     "bomId": "@var:bomId",
@@ -8,7 +8,7 @@
     "plannedQuantity": 1,
     "completedQuantity": 0,
     "scrappedQuantity": 0,
-    "businessDate": "@var:ErpInvStockMove@businessDate",
+    "businessDate": "@var:ErpFinPostingException@voucherDate",
     "currencyId": "1",
     "materialCost": 0,
     "laborCost": 0,
@@ -29,9 +29,9 @@
     "delVersion": 0,
     "version": 0,
     "createdBy": "autotest-ref",
-    "createTime": "*",
+    "createTime": "@var:ErpMfgWorkOrder@createTime",
     "updatedBy": "autotest-ref",
-    "updateTime": "*",
+    "updateTime": "@var:ErpMfgWorkOrder@createTime",
     "routingId": null,
     "productionVersionId": null,
     "sourceMrpPlanId": null,

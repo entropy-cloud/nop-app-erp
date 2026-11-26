@@ -1,7 +1,7 @@
 {
   "data": {
     "id": "@var:woId",
-    "code": "@var:ErpFinBadDebt@code",
+    "code": "@var:ErpFinVoucherBillR@billCode_2",
     "orgId": "2",
     "acctSchemaId": "1",
     "docType": "WRITE_OFF",
@@ -16,14 +16,14 @@
     "approvalStatus": "APPROVED",
     "approvalStatus_label": "APPROVED-已通过",
     "periodId": "1",
-    "voucherId": "100019",
+    "voucherId": "100502",
     "remark": null,
     "delVersion": 0,
     "version": 2,
     "createdBy": "autotest-ref",
     "createTime": "@var:ErpFinBadDebt@createTime",
     "updatedBy": "autotest-ref",
-    "updateTime": "*"
+    "updateTime": "@var:ErpFinBadDebt@updateTime_2"
   },
   "status": 0
 }

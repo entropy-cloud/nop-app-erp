@@ -1,7 +1,7 @@
 {
   "data": {
-    "id": "100005",
-    "code": "@var:ErpInvStockMove@code",
+    "id": "100400",
+    "code": "@var:ErpFinPostingException@billHeadCode",
     "moveType": "INCOMING",
     "moveType_label": "INCOMING-入库",
     "orgId": "2",
@@ -23,9 +23,9 @@
     "delVersion": 0,
     "version": 1,
     "createdBy": "autotest-ref",
-    "createTime": "*",
+    "createTime": "@var:NopSysSequence@updateTime_4",
     "updatedBy": "autotest-ref",
-    "updateTime": "*",
+    "updateTime": "@var:ErpInvStockBalance@createTime",
     "originMoveId": null,
     "originReturnedMoveId": null
   },

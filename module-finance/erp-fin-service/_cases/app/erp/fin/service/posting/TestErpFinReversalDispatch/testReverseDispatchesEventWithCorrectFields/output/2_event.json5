@@ -1,7 +1,7 @@
 {
   "voucherId": "402",
   "reversalOfVoucherId": "401",
-  "billHeadCode": "@var:ErpFinArApItem@sourceBillCode",
+  "billHeadCode": "@var:ErpFinVoucherBillR@billCode_1",
   "businessType": "@var:NopSysChangeLog@newValue_4",
   "billType": "@var:NopSysChangeLog@newValue_4",
   "callCount": 1

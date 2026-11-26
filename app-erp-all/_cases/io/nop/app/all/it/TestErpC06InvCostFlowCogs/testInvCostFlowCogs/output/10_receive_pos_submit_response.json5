@@ -1,7 +1,7 @@
 {
   "data": {
     "id": "@var:posReceiveId",
-    "code": "@var:posReceiveCode",
+    "code": "@var:ErpPurReceive@code_1",
     "orgId": "2",
     "orderId": null,
     "supplierId": "3",
@@ -31,7 +31,7 @@
     "delVersion": 0,
     "version": 1,
     "createdBy": "autotest-ref",
-    "createTime": "@var:ErpPurReceive@updateTime_2",
+    "createTime": "@var:ErpPurReceive@createTime_1",
     "updatedBy": "autotest-ref",
     "updateTime": "@var:ErpPurReceive@updateTime_3"
   },

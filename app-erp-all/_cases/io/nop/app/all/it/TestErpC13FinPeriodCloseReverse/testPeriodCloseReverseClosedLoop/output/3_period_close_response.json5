@@ -7,22 +7,22 @@
     "year": 2026,
     "month": 7,
     "startDate": "2026-07-01",
-    "endDate": "*",
+    "endDate": "@var:ErpFinVoucher@voucherDate",
     "quarter": 3,
     "isAdjustment": false,
     "status": "CLOSED",
     "status_label": "CLOSED-已结账",
     "closedBy": null,
-    "closedAt": "*",
+    "closedAt": "@var:ErpFinTrialBalance@updateTime",
     "delVersion": 0,
     "version": 1,
     "createdBy": "sys",
-    "createTime": "*",
+    "createTime": "2026-11-26 10:53:11.812",
     "updatedBy": "autotest-ref",
-    "updateTime": "*",
+    "updateTime": "@var:ErpFinTrialBalance@updateTime",
     "reversedBy": null,
     "reverseCloseReason": null,
-    "reverseCloseAt": "*"
+    "reverseCloseAt": null
   },
   "status": 0
 }

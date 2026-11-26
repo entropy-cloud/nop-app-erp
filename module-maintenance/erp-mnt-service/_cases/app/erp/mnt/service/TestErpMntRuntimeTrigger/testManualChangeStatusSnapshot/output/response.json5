@@ -21,7 +21,7 @@
     "createdBy": "autotest-ref",
     "createTime": "@var:ErpMntEquipment@updateTime",
     "updatedBy": "autotest-ref",
-    "updateTime": "*"
+    "updateTime": "@var:ErpMntEquipmentStatusLog@updateTime"
   },
   "status": 0
 }

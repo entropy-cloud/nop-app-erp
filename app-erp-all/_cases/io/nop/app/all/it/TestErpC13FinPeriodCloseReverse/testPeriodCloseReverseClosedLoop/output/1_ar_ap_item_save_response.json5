@@ -1,14 +1,14 @@
 {
   "data": {
     "id": "100000",
-    "code": "@var:ErpFinArApItem@code",
+    "code": "@var:ErpFinArApItem@sourceBillCode",
     "orgId": "2",
     "acctSchemaId": "1",
     "direction": "RECEIVABLE",
     "direction_label": "RECEIVABLE-应收(AR)",
     "partnerId": "1",
     "sourceBillType": "AR_INVOICE",
-    "sourceBillCode": "@var:ErpFinArApItem@code",
+    "sourceBillCode": "@var:ErpFinArApItem@sourceBillCode",
     "businessDate": "@var:ErpFinArApItem@businessDate",
     "dueDate": "2026-07-15",
     "currencyId": "2",

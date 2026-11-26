@@ -1,11 +1,11 @@
 {
   "data": {
     "id": "@var:stlCloseId",
-    "code": "@var:ErpPrjProjectSettlement@code",
+    "code": "@var:ErpFinVoucherBillR@billCode_1",
     "projectId": "1",
     "orgId": "2",
     "customerId": "1",
-    "businessDate": "@var:ErpPrjCostCollection@businessDate",
+    "businessDate": "@var:ErpPrjProjectSettlement@businessDate",
     "settlementType": "CLOSE",
     "settlementType_label": "CLOSE-关闭转固",
     "pnlSnapshotId": "1",
@@ -19,24 +19,24 @@
     "retentionAmount": 0.0000,
     "retentionDueDate": null,
     "transferToAsset": true,
-    "assetCardId": "100012",
+    "assetCardId": "101100",
     "settlementVoucherCode": null,
     "docStatus": "APPROVED",
     "docStatus_label": null,
     "approveStatus": "APPROVED",
     "approveStatus_label": "APPROVED-已通过",
     "approvedBy": "autotest",
-    "approvedAt": "*",
+    "approvedAt": "@var:ErpPrjProjectSettlement@approvedAt",
     "posted": true,
-    "postedAt": "*",
+    "postedAt": "@var:ErpPrjProjectSettlement@approvedAt",
     "postedBy": "autotest",
     "remark": null,
     "delVersion": 0,
     "version": 3,
     "createdBy": "autotest-ref",
-    "createTime": "*",
+    "createTime": "@var:ErpPrjProjectSettlement@createTime",
     "updatedBy": "autotest-ref",
-    "updateTime": "*"
+    "updateTime": "@var:ErpPrjProjectSettlement@approvedAt"
   },
   "status": 0
 }

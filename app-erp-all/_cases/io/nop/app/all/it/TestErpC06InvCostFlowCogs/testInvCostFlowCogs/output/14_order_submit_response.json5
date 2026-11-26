@@ -7,7 +7,7 @@
     "contractId": null,
     "customerId": "1",
     "warehouseId": "1",
-    "businessDate": "@var:ErpFinVoucher@voucherDate",
+    "businessDate": "@var:ErpInvStockMove@businessDate",
     "deliveryDate": null,
     "currencyId": "1",
     "exchangeRate": 1.00000000,

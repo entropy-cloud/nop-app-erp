@@ -1,7 +1,7 @@
 {
   "data": {
-    "id": "100002",
-    "code": "@var:ErpQaInspection@relatedBillCode",
+    "id": "100200",
+    "code": "@var:ErpPurReceive@code",
     "orgId": "2",
     "supplierId": "3",
     "warehouseId": "1",

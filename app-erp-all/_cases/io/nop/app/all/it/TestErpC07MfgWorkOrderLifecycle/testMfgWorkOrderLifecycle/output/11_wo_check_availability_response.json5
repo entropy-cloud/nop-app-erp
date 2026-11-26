@@ -1,7 +1,7 @@
 {
   "data": {
     "id": "@var:woId",
-    "code": "@var:ErpInvReservation@sourceBillCode",
+    "code": "@var:ErpMfgWorkOrder@code",
     "orgId": "2",
     "bomId": "@var:bomId",
     "routingId": null,
@@ -31,7 +31,7 @@
     "approveStatus": "APPROVED",
     "approveStatus_label": "APPROVED-已通过",
     "approvedBy": null,
-    "approvedAt": "*",
+    "approvedAt": "@var:ErpMfgWorkOrder@approvedAt",
     "priority": "NORMAL",
     "priority_label": "NORMAL-普通",
     "posted": false,
@@ -45,11 +45,11 @@
     "delVersion": 0,
     "version": 3,
     "createdBy": "autotest-ref",
-    "createTime": "*",
+    "createTime": "@var:NopSysSequence@updateTime_7",
     "updatedBy": "autotest-ref",
-    "updateTime": "*",
+    "updateTime": "@var:ErpMfgWorkOrder@updateTime_3",
     "snapshotBomVersion": null,
-    "snapshotBomId": "100013"
+    "snapshotBomId": "101100"
   },
   "status": 0
 }

@@ -19,7 +19,7 @@
     "postedBy": null,
     "approvedBy": null,
     "approvedAt": "@var:ErpInvCostAdjust@postedAt",
-    "businessDate": "@var:ErpFinVoucher@voucherDate",
+    "businessDate": "@var:ErpInvStockMove@businessDate",
     "remark": null,
     "delVersion": 0,
     "version": 1,

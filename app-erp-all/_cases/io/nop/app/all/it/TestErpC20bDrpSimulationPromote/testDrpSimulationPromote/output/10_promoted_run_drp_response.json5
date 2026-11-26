@@ -8,17 +8,17 @@
     "status": "COMPUTED",
     "status_label": "COMPUTED-已计算",
     "totalReplenishmentQty": 10.0000,
-    "runAt": "*",
+    "runAt": "@var:ErpDrpPlan@runAt_3",
     "runBy": null,
     "orgId": "2",
     "remark": null,
     "delVersion": 0,
     "version": 1,
     "createdBy": "autotest-ref",
-    "createTime": "*",
+    "createTime": "@var:ErpDrpScenarioVersion@updateTime_2",
     "updatedBy": "autotest-ref",
-    "updateTime": "*",
-    "businessDate": "@var:ErpDrpPlan@businessDate"
+    "updateTime": "@var:ErpDrpPlan@runAt_3",
+    "businessDate": "@var:ErpDrpPlan@businessDate_2"
   },
   "status": 0
 }

@@ -1,7 +1,7 @@
 {
   "data": {
     "id": "@var:woId",
-    "code": "@var:ErpMfgWorkOrder@code",
+    "code": "@var:woCode",
     "orgId": "2",
     "bomId": "@var:bomId",
     "routingId": null,
@@ -14,7 +14,7 @@
     "plannedQuantity": 1.0000,
     "completedQuantity": 0.0000,
     "scrappedQuantity": 0.0000,
-    "businessDate": "@var:ErpInvStockMove@businessDate",
+    "businessDate": "@var:ErpFinPostingException@voucherDate",
     "plannedStartDate": null,
     "plannedEndDate": null,
     "actualStartDate": "2026-07-17",
@@ -31,7 +31,7 @@
     "approveStatus": "APPROVED",
     "approveStatus_label": "APPROVED-已通过",
     "approvedBy": null,
-    "approvedAt": "*",
+    "approvedAt": "@var:ErpMfgWorkOrder@approvedAt",
     "priority": "NORMAL",
     "priority_label": "NORMAL-普通",
     "posted": false,
@@ -45,11 +45,11 @@
     "delVersion": 0,
     "version": 5,
     "createdBy": "autotest-ref",
-    "createTime": "*",
+    "createTime": "@var:ErpMfgWorkOrder@createTime",
     "updatedBy": "autotest-ref",
-    "updateTime": "*",
+    "updateTime": "@var:ErpMfgWorkOrder@updateTime_5",
     "snapshotBomVersion": null,
-    "snapshotBomId": "100009"
+    "snapshotBomId": "100900"
   },
   "status": 0
 }

@@ -1,7 +1,7 @@
 {
   "data": {
     "id": "@var:negReceiveId",
-    "code": "@var:ErpQaInspection@relatedBillCode",
+    "code": "@var:ErpPurReceive@code",
     "orgId": "2",
     "orderId": null,
     "supplierId": "3",

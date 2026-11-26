@@ -1,6 +1,6 @@
 {
   "data": {
-    "id": "100011",
+    "id": "101000",
     "code": "@var:ErpMntSparePartUsage@code",
     "orgId": "2",
     "visitId": "@var:visitId",
@@ -17,9 +17,9 @@
     "delVersion": 0,
     "version": 0,
     "createdBy": "autotest-ref",
-    "createTime": "*",
+    "createTime": "@var:ErpMntSparePartUsage@updateTime",
     "updatedBy": "autotest-ref",
-    "updateTime": "*",
+    "updateTime": "@var:ErpMntSparePartUsage@updateTime",
     "approvedBy": null,
     "approvedAt": null,
     "postedAt": null,

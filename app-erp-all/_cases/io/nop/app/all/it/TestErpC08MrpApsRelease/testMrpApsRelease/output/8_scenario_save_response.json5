@@ -1,6 +1,6 @@
 {
   "data": {
-    "id": "100012",
+    "id": "101100",
     "code": "@var:ErpMfgMrpScenario@code",
     "orgId": "2",
     "baseMrpPlanId": "@var:planId",
@@ -9,9 +9,9 @@
     "delVersion": 0,
     "version": 0,
     "createdBy": "autotest-ref",
-    "createTime": "*",
+    "createTime": "@var:ErpMfgMrpScenario@updateTime",
     "updatedBy": "autotest-ref",
-    "updateTime": "*",
+    "updateTime": "@var:ErpMfgMrpScenario@updateTime",
     "description": null
   },
   "status": 0

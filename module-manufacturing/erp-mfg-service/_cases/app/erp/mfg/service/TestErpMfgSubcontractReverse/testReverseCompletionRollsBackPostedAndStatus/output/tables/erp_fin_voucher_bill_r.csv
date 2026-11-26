@@ -1,8 +1,8 @@
 _chgType,ID,VOUCHER_ID,BILL_TYPE,BILL_CODE,BILL_LINE_CODE,BUSINESS_TYPE,DEL_VERSION,VERSION,CREATED_BY,CREATE_TIME,UPDATED_BY,UPDATE_TIME
-A,13,10,PURCHASE_INPUT,@var:ErpFinVoucherBillR@billCode,,PURCHASE_INPUT,0,0,autotest-ref,*,autotest-ref,*
-A,21,18,SUBCONTRACT_ISSUE,@var:ErpFinVoucherBillR@billCode_6,,SUBCONTRACT_ISSUE,0,0,autotest-ref,*,autotest-ref,*
-A,30,27,SUBCONTRACT_RECEIPT,@var:ErpFinVoucherBillR@billCode_5,,SUBCONTRACT_RECEIPT,0,0,autotest-ref,*,autotest-ref,*
-A,34,31,SUBCONTRACT_FEE,@var:ErpFinVoucherBillR@billCode_4,,SUBCONTRACT_FEE,0,0,autotest-ref,*,autotest-ref,*
-A,38,35,SUBCONTRACT_FEE,@var:ErpFinVoucherBillR@billCode_4,,SUBCONTRACT_FEE,0,0,autotest-ref,*,autotest-ref,*
-A,42,39,SUBCONTRACT_RECEIPT,@var:ErpFinVoucherBillR@billCode_5,,SUBCONTRACT_RECEIPT,0,0,autotest-ref,*,autotest-ref,*
-A,46,43,SUBCONTRACT_ISSUE,@var:ErpFinVoucherBillR@billCode_6,,SUBCONTRACT_ISSUE,0,0,autotest-ref,*,autotest-ref,*
+A,801,601,PURCHASE_INPUT,@var:ErpFinVoucherBillR@billCode,,PURCHASE_INPUT,0,0,autotest-ref,*,autotest-ref,*
+A,802,602,SUBCONTRACT_ISSUE,@var:ErpFinVoucherBillR@billCode_6,,SUBCONTRACT_ISSUE,0,0,autotest-ref,*,autotest-ref,*
+A,803,603,SUBCONTRACT_RECEIPT,@var:ErpFinVoucherBillR@billCode_5,,SUBCONTRACT_RECEIPT,0,0,autotest-ref,*,autotest-ref,*
+A,804,604,SUBCONTRACT_FEE,@var:ErpFinVoucherBillR@billCode_4,,SUBCONTRACT_FEE,0,0,autotest-ref,*,autotest-ref,*
+A,805,605,SUBCONTRACT_FEE,@var:ErpFinVoucherBillR@billCode_4,,SUBCONTRACT_FEE,0,0,autotest-ref,*,autotest-ref,*
+A,806,606,SUBCONTRACT_RECEIPT,@var:ErpFinVoucherBillR@billCode_5,,SUBCONTRACT_RECEIPT,0,0,autotest-ref,*,autotest-ref,*
+A,807,607,SUBCONTRACT_ISSUE,@var:ErpFinVoucherBillR@billCode_6,,SUBCONTRACT_ISSUE,0,0,autotest-ref,*,autotest-ref,*

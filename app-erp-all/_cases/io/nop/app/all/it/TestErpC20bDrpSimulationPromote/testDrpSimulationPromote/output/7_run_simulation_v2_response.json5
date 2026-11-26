@@ -1,18 +1,18 @@
 {
   "data": {
-    "id": "100010",
+    "id": "100501",
     "scenarioId": "@var:scenarioId",
     "versionNo": 2,
-    "computedDrpPlanId": "100008",
+    "computedDrpPlanId": "100002",
     "snapshotSummary": "lines=1,totalReplenishment=30.0000",
     "status": "COMPLETED",
     "status_label": "COMPLETED-运算完成",
     "delVersion": 0,
     "version": 0,
     "createdBy": "autotest-ref",
-    "createTime": "*",
+    "createTime": "@var:ErpDrpScenarioVersion@createTime_1",
     "updatedBy": "autotest-ref",
-    "updateTime": "*",
+    "updateTime": "@var:ErpDrpScenarioVersion@createTime_1",
     "promotedPlanId": null
   },
   "status": 0

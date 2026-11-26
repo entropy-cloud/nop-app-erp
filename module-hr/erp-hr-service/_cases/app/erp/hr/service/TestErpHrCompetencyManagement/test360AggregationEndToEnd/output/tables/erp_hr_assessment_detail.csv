@@ -1,5 +1,5 @@
 _chgType,ID,ASSESSMENT_ID,COMPETENCY_ID,ACTUAL_LEVEL,COMMENT,SOURCE_TYPE,DEL_VERSION,VERSION,CREATED_BY,CREATE_TIME,UPDATED_BY,UPDATE_TIME
-A,6,5,3,4,,SELF,0,1,autotest-ref,*,autotest-ref,*
-A,7,5,3,4,,MANAGER,0,0,autotest-ref,*,autotest-ref,*
-A,8,5,3,4,,PEER,0,1,autotest-ref,*,autotest-ref,*
-A,9,5,3,4,,SUBORDINATE,0,0,autotest-ref,*,autotest-ref,*
+A,501,401,201,4,,SELF,0,1,autotest-ref,*,autotest-ref,*
+A,502,401,201,4,,MANAGER,0,0,autotest-ref,*,autotest-ref,*
+A,503,401,201,4,,PEER,0,1,autotest-ref,*,autotest-ref,*
+A,504,401,201,4,,SUBORDINATE,0,0,autotest-ref,*,autotest-ref,*

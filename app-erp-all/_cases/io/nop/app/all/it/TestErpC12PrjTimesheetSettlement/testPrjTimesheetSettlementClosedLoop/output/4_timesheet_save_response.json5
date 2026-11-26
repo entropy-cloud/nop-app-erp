@@ -1,6 +1,6 @@
 {
   "data": {
-    "id": "100003",
+    "id": "100300",
     "code": "@var:ErpPrjTimesheet@code",
     "orgId": "2",
     "projectId": "@var:prjId",
@@ -17,9 +17,9 @@
     "delVersion": 0,
     "version": 0,
     "createdBy": "autotest-ref",
-    "createTime": "*",
+    "createTime": "@var:ErpPrjTimesheet@createTime",
     "updatedBy": "autotest-ref",
-    "updateTime": "*",
+    "updateTime": "@var:ErpPrjTimesheet@createTime",
     "activityTypeId": null,
     "costAmount": null,
     "postedAt": null,

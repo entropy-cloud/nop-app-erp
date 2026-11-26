@@ -1,8 +1,8 @@
 _chgType,ID,VOUCHER_ID,BILL_TYPE,BILL_CODE,BILL_LINE_CODE,BUSINESS_TYPE,DEL_VERSION,VERSION,CREATED_BY,CREATE_TIME,UPDATED_BY,UPDATE_TIME
-A,15,12,PURCHASE_INPUT,@var:ErpFinVoucherBillR@billCode,,PURCHASE_INPUT,0,0,autotest-ref,*,autotest-ref,*
-A,18,16,PURCHASE_ORDER_COMMITMENT,@var:ErpFinVoucherBillR@billCode_6,,PURCHASE_ORDER_COMMITMENT,0,0,autotest-ref,*,autotest-ref,*
-A,25,22,PURCHASE_RETURN,@var:ErpFinVoucherBillR@billCode_2,,PURCHASE_RETURN,0,0,autotest-ref,*,autotest-ref,*
-A,29,27,PURCHASE_ORDER_COMMITMENT,@var:ErpFinVoucherBillR@billCode_6,,PURCHASE_ORDER_COMMITMENT,0,0,autotest-ref,*,autotest-ref,*
-A,36,32,AP_INVOICE,@var:ErpFinVoucherBillR@billCode_5,,AP_INVOICE,0,0,autotest-ref,*,autotest-ref,*
-A,42,38,AP_INVOICE,@var:ErpFinVoucherBillR@billCode_5,,AP_INVOICE,0,0,autotest-ref,*,autotest-ref,*
-A,45,43,PURCHASE_ORDER_COMMITMENT,@var:ErpFinVoucherBillR@billCode_6,,PURCHASE_ORDER_COMMITMENT,0,0,autotest-ref,*,autotest-ref,*
+A,901,701,PURCHASE_INPUT,@var:ErpFinVoucherBillR@billCode,,PURCHASE_INPUT,0,0,autotest-ref,*,autotest-ref,*
+A,902,702,PURCHASE_ORDER_COMMITMENT,@var:ErpFinVoucherBillR@billCode_6,,PURCHASE_ORDER_COMMITMENT,0,0,autotest-ref,*,autotest-ref,*
+A,903,703,PURCHASE_RETURN,@var:ErpFinVoucherBillR@billCode_2,,PURCHASE_RETURN,0,0,autotest-ref,*,autotest-ref,*
+A,904,704,PURCHASE_ORDER_COMMITMENT,@var:ErpFinVoucherBillR@billCode_6,,PURCHASE_ORDER_COMMITMENT,0,0,autotest-ref,*,autotest-ref,*
+A,905,705,AP_INVOICE,@var:ErpFinVoucherBillR@billCode_5,,AP_INVOICE,0,0,autotest-ref,*,autotest-ref,*
+A,906,706,AP_INVOICE,@var:ErpFinVoucherBillR@billCode_5,,AP_INVOICE,0,0,autotest-ref,*,autotest-ref,*
+A,907,707,PURCHASE_ORDER_COMMITMENT,@var:ErpFinVoucherBillR@billCode_6,,PURCHASE_ORDER_COMMITMENT,0,0,autotest-ref,*,autotest-ref,*

@@ -1,5 +1,5 @@
 _chgType,ID,RESPONSE_ID,QUESTION_ID,RATING_VALUE,SELECTED_OPTION,OPEN_TEXT,DEL_VERSION,VERSION,CREATED_BY,CREATE_TIME,UPDATED_BY,UPDATE_TIME
-A,10,9,4,5,,,0,0,autotest-ref,*,autotest-ref,*
-A,11,9,5,10,,,0,0,autotest-ref,*,autotest-ref,*
-A,7,6,4,4,,,0,0,autotest-ref,*,autotest-ref,*
-A,8,6,5,9,,,0,0,autotest-ref,*,autotest-ref,*
+A,401,301,201,4,,,0,0,autotest-ref,*,autotest-ref,*
+A,402,301,202,9,,,0,0,autotest-ref,*,autotest-ref,*
+A,403,302,201,5,,,0,0,autotest-ref,*,autotest-ref,*
+A,404,302,202,10,,,0,0,autotest-ref,*,autotest-ref,*

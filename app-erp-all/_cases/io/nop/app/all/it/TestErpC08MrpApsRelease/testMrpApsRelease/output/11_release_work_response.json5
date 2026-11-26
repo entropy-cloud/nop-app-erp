@@ -19,9 +19,9 @@
     "delVersion": 0,
     "version": 1,
     "createdBy": "autotest-ref",
-    "createTime": "*",
+    "createTime": "@var:ErpMfgMrpPlanLine@updateTime_6",
     "updatedBy": "autotest-ref",
-    "updateTime": "*"
+    "updateTime": "@var:ErpMfgMrpPlanLine@updateTime_12"
   },
   "status": 0
 }

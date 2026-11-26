@@ -1,6 +1,6 @@
 {
   "data": {
-    "id": "@var:NopWfInstance@bizObjId",
+    "id": "@var:receiptId",
     "code": "@var:ErpSalReceipt@code",
     "orgId": "2",
     "customerId": "1",

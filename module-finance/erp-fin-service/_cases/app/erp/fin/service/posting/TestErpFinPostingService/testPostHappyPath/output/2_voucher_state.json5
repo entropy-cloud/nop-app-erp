@@ -1,8 +1,8 @@
 {
-  "id": "9",
+  "id": "401",
   "docStatus": "POSTED",
   "isReversed": false,
-  "voucherType": "TRANSFER",
+  "voucherType": "@var:NopSysChangeLog@newValue_5",
   "totalDebit": 113.0000,
   "totalCredit": 113.0000
 }

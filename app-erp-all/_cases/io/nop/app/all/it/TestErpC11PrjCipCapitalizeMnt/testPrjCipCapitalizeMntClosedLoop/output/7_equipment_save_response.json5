@@ -1,6 +1,6 @@
 {
   "data": {
-    "id": "100046",
+    "id": "101000",
     "code": "@var:ErpMntEquipment@code",
     "name": "C11 测试设备",
     "orgId": "2",
@@ -13,9 +13,9 @@
     "delVersion": 0,
     "version": 0,
     "createdBy": "autotest-ref",
-    "createTime": "*",
+    "createTime": "@var:ErpMntEquipment@updateTime",
     "updatedBy": "autotest-ref",
-    "updateTime": "*",
+    "updateTime": "@var:ErpMntEquipment@updateTime",
     "workcenterId": null,
     "locationId": null,
     "serialNo": null,

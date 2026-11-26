@@ -1,6 +1,6 @@
 {
   "data": {
-    "id": "100005",
+    "id": "100300",
     "code": "@var:ErpFinBankReconciliation@code",
     "orgId": "2",
     "fundAccountId": "@var:faId",
@@ -10,15 +10,15 @@
     "statementBalance": 1600.0000,
     "unreconciledDiff": 0,
     "isBalanced": true,
-    "reconciledAt": "@var:ErpFinBankReconciliation@reconciledAt",
+    "reconciledAt": "@var:NopSysSequence@updateTime_2",
     "docStatus": "DRAFT",
     "docStatus_label": "DRAFT-草稿",
     "delVersion": 0,
     "version": 0,
     "createdBy": "autotest-ref",
-    "createTime": "@var:ErpFinBankReconciliation@updateTime",
+    "createTime": "@var:ErpFinBankReconciliationLine@updateTime_2",
     "updatedBy": "autotest-ref",
-    "updateTime": "@var:ErpFinBankReconciliation@updateTime",
+    "updateTime": "@var:ErpFinBankReconciliationLine@updateTime_2",
     "reconciledBy": null,
     "remark": null
   },

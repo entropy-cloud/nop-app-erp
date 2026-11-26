@@ -23,17 +23,17 @@
     "approveStatus": "APPROVED",
     "approveStatus_label": "APPROVED-已通过",
     "posted": true,
-    "postedAt": "*",
+    "postedAt": "@var:ErpPurReceive@postedAt",
     "postedBy": null,
     "approvedBy": null,
-    "approvedAt": "*",
+    "approvedAt": "@var:ErpPurReceive@postedAt",
     "remark": "Auto-created from ASN (B2B_ASN weak pointer)",
     "delVersion": 0,
     "version": 2,
     "createdBy": "autotest-ref",
-    "createTime": "*",
+    "createTime": "@var:ErpPurReceiveLine@updateTime",
     "updatedBy": "autotest-ref",
-    "updateTime": "*"
+    "updateTime": "@var:ErpInvDrpLeadTimeRecord@updateTime"
   },
   "status": 0
 }

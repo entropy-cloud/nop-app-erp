@@ -1,6 +1,6 @@
 {
   "data": {
-    "id": "100016",
+    "id": "101500",
     "code": "@var:ErpLogShipment@code",
     "orgId": "2",
     "carrierId": "@var:carrierId",
@@ -16,7 +16,7 @@
     "createTime": "@var:ErpLogShipment@createTime",
     "updatedBy": "autotest-ref",
     "updateTime": "@var:ErpLogShipment@createTime",
-    "businessDate": "@var:ErpFinVoucher@voucherDate",
+    "businessDate": "@var:ErpInvStockMove@businessDate",
     "posted": false,
     "carrierConfigId": null,
     "relatedBillType": null,

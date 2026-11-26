@@ -1,12 +1,12 @@
 {
   "data": {
     "id": "@var:receiveId",
-    "code": "@var:ErpPurReceive@code",
+    "code": "@var:ErpInvStockMove@relatedBillCode",
     "orgId": "2",
     "orderId": "@var:poId",
     "supplierId": "3",
     "warehouseId": "2",
-    "businessDate": "@var:ErpFinVoucher@voucherDate",
+    "businessDate": "@var:ErpInvStockMove@businessDate",
     "currencyId": "1",
     "exchangeRate": 1.00000000,
     "amountSource": 0.0000,

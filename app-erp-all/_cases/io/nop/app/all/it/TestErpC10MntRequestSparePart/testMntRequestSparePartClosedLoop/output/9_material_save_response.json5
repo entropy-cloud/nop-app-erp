@@ -1,6 +1,6 @@
 {
   "data": {
-    "id": "100004",
+    "id": "100300",
     "code": "@var:ErpMdMaterial@code",
     "name": "C10 备件测试物料",
     "materialType": "GOODS",
@@ -15,9 +15,9 @@
     "delVersion": 0,
     "version": 0,
     "createdBy": "autotest-ref",
-    "createTime": "*",
+    "createTime": "@var:ErpMdMaterial@updateTime",
     "updatedBy": "autotest-ref",
-    "updateTime": "*",
+    "updateTime": "@var:ErpMdMaterial@updateTime",
     "categoryId": null,
     "defaultWarehouseId": null,
     "minStock": null,

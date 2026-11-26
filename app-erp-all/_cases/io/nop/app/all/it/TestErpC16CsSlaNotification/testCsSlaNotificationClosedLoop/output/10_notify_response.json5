@@ -1,7 +1,7 @@
 {
   "data": [
     {
-      "id": "100009",
+      "id": "100102",
       "templateId": "7109",
       "notificationType": "cs.ticket-closed",
       "recipientUserId": "it-c16-user",
@@ -14,13 +14,13 @@
       "status_label": "SENT-已发送",
       "mergeGroupId": "cs.ticket-closed#it-c16-user",
       "mergeCount": 1,
-      "sentAt": "*",
+      "sentAt": "@var:ErpSysNotification@sentAt_2",
       "delVersion": 0,
       "version": 0,
       "createdBy": "autotest-ref",
-      "createTime": "*",
+      "createTime": "@var:ErpSysNotification@createTime_2",
       "updatedBy": "autotest-ref",
-      "updateTime": "*",
+      "updateTime": "@var:ErpSysNotification@createTime_2",
       "recipientPartnerId": null,
       "recipientDeptId": null,
       "errorMsg": null

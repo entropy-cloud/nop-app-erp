@@ -1,5 +1,5 @@
 _chgType,ID,VOUCHER_ID,BILL_TYPE,BILL_CODE,BILL_LINE_CODE,BUSINESS_TYPE,DEL_VERSION,VERSION,CREATED_BY,CREATE_TIME,UPDATED_BY,UPDATE_TIME
-A,29,26,CAPITALIZATION,@var:ErpFinVoucherBillR@billCode,,CAPITALIZATION,0,0,autotest-ref,*,autotest-ref,*
-A,33,30,DEPRECIATION,@var:ErpFinVoucherBillR@billCode_1,,DEPRECIATION,0,0,autotest-ref,*,autotest-ref,*
-A,37,34,DEPRECIATION,@var:ErpFinVoucherBillR@billCode_2,,DEPRECIATION,0,0,autotest-ref,*,autotest-ref,*
-A,46,40,DISPOSAL,@var:ErpFinVoucherBillR@billCode_3,,DISPOSAL,0,0,autotest-ref,*,autotest-ref,*
+A,901,701,CAPITALIZATION,@var:ErpFinVoucherBillR@billCode,,CAPITALIZATION,0,0,autotest-ref,*,autotest-ref,*
+A,902,702,DEPRECIATION,@var:ErpFinVoucherBillR@billCode_1,,DEPRECIATION,0,0,autotest-ref,*,autotest-ref,*
+A,903,703,DEPRECIATION,@var:ErpFinVoucherBillR@billCode_2,,DEPRECIATION,0,0,autotest-ref,*,autotest-ref,*
+A,904,704,DISPOSAL,@var:ErpFinVoucherBillR@billCode_3,,DISPOSAL,0,0,autotest-ref,*,autotest-ref,*

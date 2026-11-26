@@ -1,6 +1,6 @@
 {
   "data": {
-    "id": "100018",
+    "id": "101300",
     "invoiceId": "@var:invoiceId",
     "receiveLineId": "@var:receiveLineId1",
     "lineNo": 1,
@@ -12,9 +12,9 @@
     "delVersion": 0,
     "version": 0,
     "createdBy": "autotest-ref",
-    "createTime": "@var:ErpPurInvoiceLine@updateTime",
+    "createTime": "@var:ErpPurInvoiceLine@createTime",
     "updatedBy": "autotest-ref",
-    "updateTime": "@var:ErpPurInvoiceLine@updateTime",
+    "updateTime": "@var:ErpPurInvoiceLine@createTime",
     "taxAmount": null,
     "amount": null,
     "remark": null

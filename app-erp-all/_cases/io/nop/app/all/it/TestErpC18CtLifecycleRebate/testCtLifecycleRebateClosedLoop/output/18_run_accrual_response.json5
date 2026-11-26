@@ -20,10 +20,10 @@
     "delVersion": 0,
     "version": 1,
     "createdBy": "autotest-ref",
-    "createTime": "*",
+    "createTime": "@var:ErpCtRebateAgreement@updateTime",
     "updatedBy": "autotest-ref",
-    "updateTime": "*",
-    "businessDate": "@var:ErpCtContract@businessDate"
+    "updateTime": "@var:ErpCtRebateAccrual@createTime",
+    "businessDate": "@var:ErpFinVoucher@voucherDate"
   },
   "status": 0
 }

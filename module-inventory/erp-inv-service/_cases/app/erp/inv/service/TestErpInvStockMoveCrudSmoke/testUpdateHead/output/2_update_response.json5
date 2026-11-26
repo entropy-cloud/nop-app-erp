@@ -1,6 +1,6 @@
 {
   "data": {
-    "id": "3",
+    "id": "201",
     "code": "@var:ErpInvStockMove@code",
     "moveType": "INCOMING",
     "moveType_label": "INCOMING-入库",

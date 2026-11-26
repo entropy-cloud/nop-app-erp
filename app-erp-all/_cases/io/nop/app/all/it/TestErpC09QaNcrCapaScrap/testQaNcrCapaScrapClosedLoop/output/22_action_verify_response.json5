@@ -10,16 +10,16 @@
     "status": "COMPLETED",
     "status_label": "COMPLETED-已完成",
     "completedBy": null,
-    "completedAt": "*",
+    "completedAt": "@var:ErpQaAction@completedAt",
     "verificationPerson": 7501,
     "verificationDate": "2026-07-17",
     "remark": null,
     "delVersion": 0,
     "version": 3,
     "createdBy": "autotest-ref",
-    "createTime": "*",
+    "createTime": "@var:ErpQaAction@createTime",
     "updatedBy": "autotest-ref",
-    "updateTime": "*"
+    "updateTime": "@var:ErpQaAction@updateTime_3"
   },
   "status": 0
 }

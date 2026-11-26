@@ -1,6 +1,6 @@
 {
   "data": {
-    "id": "100001",
+    "id": "100100",
     "code": "@var:ErpPrjProject@code",
     "name": "C12 测试实施项目",
     "orgId": "2",
@@ -18,9 +18,9 @@
     "delVersion": 0,
     "version": 0,
     "createdBy": "autotest-ref",
-    "createTime": "*",
+    "createTime": "@var:ErpPrjProject@createTime",
     "updatedBy": "autotest-ref",
-    "updateTime": "*",
+    "updateTime": "@var:ErpPrjProject@createTime",
     "customerId": null,
     "managerId": null
   },

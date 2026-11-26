@@ -1,6 +1,6 @@
 {
   "data": {
-    "id": "100027",
+    "id": "102100",
     "costRollupId": "@var:rollupId",
     "lineNo": 10,
     "materialId": "@var:pId",
@@ -11,9 +11,9 @@
     "delVersion": 0,
     "version": 0,
     "createdBy": "autotest-ref",
-    "createTime": "*",
+    "createTime": "@var:NopSysSequence@updateTime_16",
     "updatedBy": "autotest-ref",
-    "updateTime": "*",
+    "updateTime": "@var:NopSysSequence@updateTime_16",
     "materialBand": "low",
     "overheadBand": "low",
     "laborBand": "low",

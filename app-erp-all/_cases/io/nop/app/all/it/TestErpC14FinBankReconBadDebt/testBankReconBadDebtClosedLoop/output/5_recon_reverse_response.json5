@@ -5,12 +5,12 @@
     "orgId": "2",
     "fundAccountId": "@var:faId",
     "statementId": "@var:stmtId",
-    "reconciliationDate": "*",
+    "reconciliationDate": "@var:ErpFinVoucher@voucherDate",
     "bookBalance": 1000.0000,
     "statementBalance": 1600.0000,
     "unreconciledDiff": 0.0000,
     "isBalanced": true,
-    "reconciledAt": "@var:ErpFinBankReconciliation@reconciledAt",
+    "reconciledAt": "@var:NopSysSequence@updateTime_2",
     "reconciledBy": null,
     "docStatus": "CANCELLED",
     "docStatus_label": "CANCELLED-已作废",
@@ -18,9 +18,9 @@
     "delVersion": 0,
     "version": 2,
     "createdBy": "autotest-ref",
-    "createTime": "@var:ErpFinBankReconciliation@updateTime",
+    "createTime": "@var:ErpFinBankReconciliationLine@updateTime_2",
     "updatedBy": "autotest-ref",
-    "updateTime": "*"
+    "updateTime": "@var:ErpFinVoucherLine@createTime_2"
   },
   "status": 0
 }

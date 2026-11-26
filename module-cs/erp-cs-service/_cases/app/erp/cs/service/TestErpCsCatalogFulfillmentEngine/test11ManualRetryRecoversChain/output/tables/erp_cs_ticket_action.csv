@@ -1,6 +1,6 @@
 _chgType,ID,TICKET_ID,ACTION_TYPE,FROM_STATUS,TO_STATUS,OPERATOR_ID,CONTENT,DEL_VERSION,VERSION,CREATED_BY,CREATE_TIME,UPDATED_BY,UPDATE_TIME
-A,3,9463,UPDATE_STATUS,,,autotest,FAILED: illegal transition: NEW -> CLOSED,0,0,autotest-ref,*,autotest-ref,*
-A,4,9463,UPDATE_STATUS,NEW,ASSIGNED,autotest,DONE: transition NEW -> ASSIGNED (assign edge),0,0,autotest-ref,*,autotest-ref,*
-A,5,9463,NOTE,ASSIGNED,IN_PROGRESS,autotest,fulfillment chain start processing,0,0,autotest-ref,*,autotest-ref,*
-A,6,9463,NOTIFY_CUSTOMER,,,autotest,DONE: customer notification dispatched,0,0,autotest-ref,*,autotest-ref,*
-A,9,9464,REQUEST_APPROVAL,,,autotest,IN_PROGRESS: approval request initiated (approver role: 客服主管),0,0,autotest-ref,*,autotest-ref,*
+A,101,9463,UPDATE_STATUS,,,autotest,FAILED: illegal transition: NEW -> CLOSED,0,0,autotest-ref,*,autotest-ref,*
+A,102,9463,UPDATE_STATUS,NEW,ASSIGNED,autotest,DONE: transition NEW -> ASSIGNED (assign edge),0,0,autotest-ref,*,autotest-ref,*
+A,103,9463,NOTE,ASSIGNED,IN_PROGRESS,autotest,fulfillment chain start processing,0,0,autotest-ref,*,autotest-ref,*
+A,104,9463,NOTIFY_CUSTOMER,,,autotest,DONE: customer notification dispatched,0,0,autotest-ref,*,autotest-ref,*
+A,105,9464,REQUEST_APPROVAL,,,autotest,IN_PROGRESS: approval request initiated (approver role: 客服主管),0,0,autotest-ref,*,autotest-ref,*

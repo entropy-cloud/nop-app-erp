@@ -1,7 +1,7 @@
 {
   "data": [
     {
-      "id": "100010",
+      "id": "100501",
       "employeeId": "2",
       "year": 2026,
       "month": 7,
@@ -30,10 +30,10 @@
       "delVersion": 0,
       "version": 0,
       "createdBy": "autotest-ref",
-      "createTime": "@var:ErpHrSalary@updateTime_1",
+      "createTime": "@var:ErpHrSalary@createTime_1",
       "updatedBy": "autotest-ref",
-      "updateTime": "@var:ErpHrSalary@updateTime_1",
-      "businessDate": "@var:ErpHrSalary@businessDate",
+      "updateTime": "@var:ErpHrSalary@createTime_1",
+      "businessDate": "@var:ErpHrSalary@businessDate_1",
       "posted": false,
       "paymentDate": null,
       "performanceFactor": null,

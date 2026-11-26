@@ -1,6 +1,6 @@
 {
   "data": {
-    "id": "100002",
+    "id": "100200",
     "code": "@var:ErpAstCip@code",
     "name": "C11 测试在建工程",
     "orgId": "2",
@@ -20,9 +20,9 @@
     "delVersion": 0,
     "version": 0,
     "createdBy": "autotest-ref",
-    "createTime": "*",
+    "createTime": "@var:NopSysSequence@updateTime_2",
     "updatedBy": "autotest-ref",
-    "updateTime": "*",
+    "updateTime": "@var:NopSysSequence@updateTime_2",
     "remark": "C11 CIP 在建工程（关联 seed 项目 PRJ-2026-001）",
     "completedAssetId": null,
     "postedAt": null,

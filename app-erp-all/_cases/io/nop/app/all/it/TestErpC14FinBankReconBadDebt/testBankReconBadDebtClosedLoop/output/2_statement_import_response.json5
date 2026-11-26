@@ -1,6 +1,6 @@
 {
   "data": {
-    "id": "100001",
+    "id": "100100",
     "code": "@var:ErpFinBankStatement@code",
     "orgId": "2",
     "fundAccountId": "@var:faId",
@@ -9,15 +9,15 @@
     "endingBalance": 1600,
     "totalDebit": 0,
     "totalCredit": 600,
-    "importTime": "@var:ErpFinBankStatement@importTime",
+    "importTime": "@var:ErpFinBankStatement@createTime",
     "docStatus": "DRAFT",
     "docStatus_label": "DRAFT-草稿",
     "delVersion": 0,
     "version": 0,
     "createdBy": "autotest-ref",
-    "createTime": "*",
+    "createTime": "@var:ErpFinBankStatement@createTime",
     "updatedBy": "autotest-ref",
-    "updateTime": "*",
+    "updateTime": "@var:ErpFinBankStatement@createTime",
     "remark": null
   },
   "status": 0
