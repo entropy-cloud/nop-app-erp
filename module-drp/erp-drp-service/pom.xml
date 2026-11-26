@@ -197,9 +197,9 @@
                 <configuration>
                     <argLine>
                         ${jacocoArgLine}
-                        -Xmx1G
-                        -Xms256m
-                        -XX:MaxMetaspaceSize=256m
+                        -Xmx8G
+                        -Xms512m
+                        -XX:MaxMetaspaceSize=2g
                         -XX:+UseG1GC
                         -XX:+UseStringDeduplication
                     </argLine>

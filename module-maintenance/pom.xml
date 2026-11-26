@@ -28,8 +28,6 @@
         <module>erp-mnt-app</module>
     </modules>
 
-    <!-- 父 POM 的 -Xmx1G/-XX:MaxMetaspaceSize=256m 不足以装配 19 域 ORM/GraphQL 模型，
-         surefire fork 会 OOM 并静默跳过测试类；项目级上调并保留 jacocoArgLine。 -->
     <build>
         <plugins>
             <plugin>

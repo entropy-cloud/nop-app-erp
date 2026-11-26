@@ -231,7 +231,7 @@
             <plugin>
                 <artifactId>maven-surefire-plugin</artifactId>
                 <configuration>
-                    <!-- 父 POM -Xmx1G 不足以装配 19 域 ORM/GraphQL 模型，项目级上调 -->
+                    <!-- 父 POM -Xmx8G 不足以装配 19 域 ORM/GraphQL 模型，项目级上调 -->
                     <argLine>${jacocoArgLine} -Xmx8G -Xms512m -XX:MaxMetaspaceSize=2g -XX:+UseG1GC -XX:+UseStringDeduplication</argLine>
                     <!-- 模块级串行化（集成测试路线图已知约束 1）：覆盖父 POM forkCount=4+parallel=classes，
                          消除并行 fork × 共享文件型 H2（db/erp.mv.db）删除/初始化/写库竞态。 -->
