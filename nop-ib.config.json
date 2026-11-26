@@ -1,0 +1,5 @@
+{
+  "test": {
+    "workerMaxClasses": 1
+  }
+}
