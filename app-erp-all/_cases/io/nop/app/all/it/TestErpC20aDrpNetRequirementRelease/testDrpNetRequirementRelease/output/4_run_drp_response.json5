@@ -8,7 +8,7 @@
     "status": "COMPUTED",
     "status_label": "COMPUTED-已计算",
     "totalReplenishmentQty": 120.0000,
-    "runAt": "@var:NopSysSequence@updateTime_2",
+    "runAt": "*",
     "runBy": null,
     "orgId": "2",
     "remark": null,

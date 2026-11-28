@@ -8,7 +8,7 @@
     "status": "APPROVED",
     "status_label": "APPROVED-已批准",
     "totalReplenishmentQty": 120.0000,
-    "runAt": "@var:NopSysSequence@updateTime_2",
+    "runAt": "*",
     "runBy": null,
     "orgId": "2",
     "remark": null,
