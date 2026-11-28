@@ -7,7 +7,7 @@
     "categoryId": "@var:catId",
     "currencyId": "1",
     "businessDate": "@var:ErpAstCip@businessDate",
-    "estimatedCompletionDate": "*",
+    "estimatedCompletionDate": "2026-12-31",
     "accumulatedCost": 0.0000,
     "isCompleted": false,
     "completedAssetId": null,
@@ -24,9 +24,9 @@
     "delVersion": 0,
     "version": 1,
     "createdBy": "autotest-ref",
-    "createTime": "*",
+    "createTime": "@var:NopSysSequence@updateTime_2",
     "updatedBy": "autotest-ref",
-    "updateTime": "*",
+    "updateTime": "@var:ErpAstCip@updateTime_1",
     "remark": "C11 CIP 在建工程（关联 seed 项目 PRJ-2026-001）"
   },
   "status": 0

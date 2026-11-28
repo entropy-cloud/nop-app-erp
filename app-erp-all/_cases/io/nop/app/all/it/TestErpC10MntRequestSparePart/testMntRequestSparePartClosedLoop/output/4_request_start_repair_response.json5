@@ -3,7 +3,7 @@
     "id": "@var:reqId",
     "code": "@var:reqCode",
     "equipmentId": "1",
-    "requestDate": "*",
+    "requestDate": "2026-07-17",
     "description": "数控机床主传动异响，需检修",
     "priority": "NORMAL",
     "priority_label": "NORMAL-普通",
@@ -18,9 +18,9 @@
     "delVersion": 0,
     "version": 2,
     "createdBy": "autotest-ref",
-    "createTime": "*",
+    "createTime": "@var:NopSysSequence@updateTime",
     "updatedBy": "autotest-ref",
-    "updateTime": "*"
+    "updateTime": "@var:ErpMntRequest@updateTime_2"
   },
   "status": 0
 }

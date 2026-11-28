@@ -12,16 +12,16 @@
     "onHand": 4.0000,
     "netRequirement": 6.0000,
     "plannedQuantity": 6.0000,
-    "plannedDate": "*",
+    "plannedDate": "2026-07-25",
     "parentLineId": null,
     "isFirmed": true,
     "convertedBillCode": "@var:ErpPurOrder@code",
     "delVersion": 0,
     "version": 1,
     "createdBy": "autotest-ref",
-    "createTime": "*",
+    "createTime": "@var:ErpMfgMrpPlanLine@updateTime_7",
     "updatedBy": "autotest-ref",
-    "updateTime": "*"
+    "updateTime": "@var:ErpMfgMrpPlanLine@updateTime_13"
   },
   "status": 0
 }

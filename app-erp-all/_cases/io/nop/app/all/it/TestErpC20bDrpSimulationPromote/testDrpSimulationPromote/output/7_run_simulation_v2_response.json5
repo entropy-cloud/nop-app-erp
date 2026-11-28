@@ -10,9 +10,9 @@
     "delVersion": 0,
     "version": 0,
     "createdBy": "autotest-ref",
-    "createTime": "*",
+    "createTime": "@var:ErpDrpScenarioVersion@createTime_1",
     "updatedBy": "autotest-ref",
-    "updateTime": "*",
+    "updateTime": "@var:ErpDrpScenarioVersion@createTime_1",
     "promotedPlanId": null
   },
   "status": 0

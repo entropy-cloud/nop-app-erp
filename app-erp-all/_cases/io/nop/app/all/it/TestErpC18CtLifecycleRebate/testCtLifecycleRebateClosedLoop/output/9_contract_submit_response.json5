@@ -11,8 +11,8 @@
     "partnerId": "1",
     "currencyId": "1",
     "totalAmount": null,
-    "startDate": "*",
-    "endDate": "*",
+    "startDate": "2026-01-01",
+    "endDate": "2027-12-31",
     "signDate": null,
     "status": "NEGOTIATION",
     "status_label": "NEGOTIATION-谈判中",
@@ -24,9 +24,9 @@
     "delVersion": 0,
     "version": 1,
     "createdBy": "autotest-ref",
-    "createTime": "*",
+    "createTime": "@var:ErpCtContract@createTime",
     "updatedBy": "autotest-ref",
-    "updateTime": "*",
+    "updateTime": "@var:ErpCtContractVersion@createTime",
     "businessDate": "@var:ErpFinVoucher@voucherDate"
   },
   "status": 0

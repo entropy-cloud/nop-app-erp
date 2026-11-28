@@ -11,8 +11,8 @@
     "partnerId": "1",
     "currencyId": "1",
     "totalAmount": null,
-    "startDate": "*",
-    "endDate": "*",
+    "startDate": "2026-01-01",
+    "endDate": "2027-12-31",
     "signDate": "@var:ErpFinVoucher@voucherDate",
     "status": "DRAFT",
     "status_label": "DRAFT-草稿",
@@ -24,9 +24,9 @@
     "delVersion": 0,
     "version": 5,
     "createdBy": "autotest-ref",
-    "createTime": "*",
+    "createTime": "@var:ErpCtContract@createTime",
     "updatedBy": "autotest-ref",
-    "updateTime": "*",
+    "updateTime": "@var:ErpCtContractVersion@createTime_1",
     "businessDate": "@var:ErpFinVoucher@voucherDate"
   },
   "status": 0

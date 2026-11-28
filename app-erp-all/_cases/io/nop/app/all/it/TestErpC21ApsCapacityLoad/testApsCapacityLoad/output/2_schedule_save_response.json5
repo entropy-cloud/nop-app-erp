@@ -14,9 +14,9 @@
     "delVersion": 0,
     "version": 0,
     "createdBy": "autotest-ref",
-    "createTime": "*",
+    "createTime": "@var:ErpApsSchedule@updateTime",
     "updatedBy": "autotest-ref",
-    "updateTime": "*",
+    "updateTime": "@var:ErpApsSchedule@updateTime",
     "businessDate": "@var:ErpApsOperationOrder@businessDate",
     "remark": null
   },

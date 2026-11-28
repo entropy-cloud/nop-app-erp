@@ -7,9 +7,9 @@
     "delVersion": 0,
     "version": 0,
     "createdBy": "autotest-ref",
-    "createTime": "*",
+    "createTime": "@var:NopSysSequence@updateTime_3",
     "updatedBy": "autotest-ref",
-    "updateTime": "*",
+    "updateTime": "@var:NopSysSequence@updateTime_3",
     "toAmount": null,
     "rebateAmount": null,
     "remark": null

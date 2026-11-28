@@ -28,15 +28,15 @@
     "approvedBy": "autotest",
     "approvedAt": "@var:ErpFinVoucherLine@createTime_4",
     "posted": true,
-    "postedAt": "*",
+    "postedAt": "@var:ErpFinVoucherLine@createTime_4",
     "postedBy": "autotest",
     "remark": null,
     "delVersion": 0,
     "version": 2,
     "createdBy": "autotest-ref",
-    "createTime": "*",
+    "createTime": "@var:ErpPrjProjectSettlementLine@updateTime_1",
     "updatedBy": "autotest-ref",
-    "updateTime": "*"
+    "updateTime": "@var:ErpFinVoucherLine@createTime_4"
   },
   "status": 0
 }
