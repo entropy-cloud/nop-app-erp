@@ -31,7 +31,7 @@
     "delVersion": 0,
     "version": 2,
     "createdBy": "autotest-ref",
-    "createTime": "@var:NopSysSequence@updateTime",
+    "createTime": "@var:ErpCsTicket@createTime",
     "updatedBy": "autotest-ref",
     "updateTime": "@var:ErpCsTicketAction@createTime",
     "approvedBy": null,

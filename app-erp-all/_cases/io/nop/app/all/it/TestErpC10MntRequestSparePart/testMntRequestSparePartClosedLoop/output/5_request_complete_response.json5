@@ -18,7 +18,7 @@
     "delVersion": 0,
     "version": 3,
     "createdBy": "autotest-ref",
-    "createTime": "@var:NopSysSequence@updateTime",
+    "createTime": "@var:ErpMntRequest@updateTime",
     "updatedBy": "autotest-ref",
     "updateTime": "@var:ErpMntRequest@completedAt"
   },

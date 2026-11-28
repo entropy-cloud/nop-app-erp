@@ -45,7 +45,7 @@
     "delVersion": 0,
     "version": 4,
     "createdBy": "autotest-ref",
-    "createTime": "@var:ErpMfgWorkOrder@createTime",
+    "createTime": "@var:NopSysSequence@updateTime_7",
     "updatedBy": "autotest-ref",
     "updateTime": "@var:ErpMfgWorkOrder@updateTime_4",
     "snapshotBomVersion": null,

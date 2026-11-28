@@ -23,7 +23,7 @@
     "receivedStatus": "UNRECEIVED",
     "receivedStatus_label": "UNRECEIVED-未收款",
     "posted": true,
-    "postedAt": "@var:ErpFinVoucherBillR@updateTime",
+    "postedAt": "@var:ErpSalInvoice@updateTime_2",
     "postedBy": null,
     "approvedBy": null,
     "approvedAt": "@var:ErpFinVoucherBillR@updateTime",
@@ -32,7 +32,7 @@
     "createdBy": "autotest-ref",
     "createTime": "@var:ErpSalInvoice@updateTime",
     "updatedBy": "autotest-ref",
-    "updateTime": "@var:ErpFinVoucherBillR@updateTime",
+    "updateTime": "@var:ErpSalInvoice@updateTime_2",
     "remark": null
   },
   "status": 0

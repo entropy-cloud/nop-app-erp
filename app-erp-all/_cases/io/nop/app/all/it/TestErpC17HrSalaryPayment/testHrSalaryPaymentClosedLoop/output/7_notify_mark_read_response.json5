@@ -15,7 +15,7 @@
     "status_label": "SENT-已发送",
     "mergeGroupId": "hr.salary-paid#it-c17-user",
     "mergeCount": 1,
-    "sentAt": "@var:ErpSysNotification@sentAt_1",
+    "sentAt": "@var:ErpSysNotification@createTime_1",
     "errorMsg": null,
     "delVersion": 0,
     "version": 0,

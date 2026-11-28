@@ -16,7 +16,7 @@
     "delVersion": 0,
     "version": 1,
     "createdBy": "autotest-ref",
-    "createTime": "@var:ErpB2bAsn@updateTime",
+    "createTime": "@var:NopSysSequence@updateTime_2",
     "updatedBy": "autotest-ref",
     "updateTime": "@var:ErpB2bAsn@updateTime_1",
     "businessDate": "@var:ErpPurOrder@businessDate"
