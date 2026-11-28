@@ -3,7 +3,7 @@
     "resetters": [
       "app.erp.common.test.ErpNopIbResetter"
     ],
-    "workerMaxClasses": 1,
+    "workerMaxClasses": 20,
     "forkTimeoutSeconds": 1800,
     "workerBudget": 2
   }
