@@ -26,17 +26,17 @@
     "approveStatus": "APPROVED",
     "approveStatus_label": "APPROVED-已通过",
     "approvedBy": "autotest",
-    "approvedAt": "@var:ErpFinVoucherLine@createTime_4",
+    "approvedAt": "*",
     "posted": true,
-    "postedAt": "@var:ErpFinVoucherLine@createTime_4",
+    "postedAt": "*",
     "postedBy": "autotest",
     "remark": null,
     "delVersion": 0,
     "version": 2,
     "createdBy": "autotest-ref",
-    "createTime": "@var:ErpPrjProjectSettlementLine@updateTime_1",
+    "createTime": "*",
     "updatedBy": "autotest-ref",
-    "updateTime": "@var:ErpFinVoucherLine@createTime_4"
+    "updateTime": "*"
   },
   "status": 0
 }

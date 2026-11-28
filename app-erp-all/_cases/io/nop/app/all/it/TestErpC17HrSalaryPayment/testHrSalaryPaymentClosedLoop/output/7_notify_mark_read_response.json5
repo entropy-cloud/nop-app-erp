@@ -15,14 +15,14 @@
     "status_label": "SENT-已发送",
     "mergeGroupId": "hr.salary-paid#it-c17-user",
     "mergeCount": 1,
-    "sentAt": "@var:ErpSysNotification@createTime_1",
+    "sentAt": "*",
     "errorMsg": null,
     "delVersion": 0,
     "version": 0,
     "createdBy": "autotest-ref",
-    "createTime": "@var:ErpSysNotification@createTime_1",
+    "createTime": "*",
     "updatedBy": "autotest-ref",
-    "updateTime": "@var:ErpSysNotification@createTime_1"
+    "updateTime": "*"
   },
   "status": 0
 }

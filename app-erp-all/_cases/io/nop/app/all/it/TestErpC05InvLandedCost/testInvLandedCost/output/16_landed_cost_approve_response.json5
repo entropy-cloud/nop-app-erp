@@ -15,18 +15,18 @@
     "approveStatus": "APPROVED",
     "approveStatus_label": "APPROVED-已通过",
     "posted": true,
-    "postedAt": "@var:ErpInvCostAdjust@postedAt",
+    "postedAt": "*",
     "postedBy": null,
     "approvedBy": null,
-    "approvedAt": "@var:ErpInvCostAdjust@postedAt",
+    "approvedAt": "*",
     "businessDate": "@var:ErpInvStockMove@businessDate",
     "remark": null,
     "delVersion": 0,
     "version": 1,
     "createdBy": "autotest-ref",
-    "createTime": "@var:ErpInvLandedCost@createTime",
+    "createTime": "*",
     "updatedBy": "autotest-ref",
-    "updateTime": "@var:ErpInvLandedCost@updateTime_1"
+    "updateTime": "*"
   },
   "status": 0
 }

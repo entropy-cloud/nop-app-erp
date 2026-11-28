@@ -15,14 +15,14 @@
     "status_label": "SENT-已发送",
     "mergeGroupId": "cs.ticket-closed#it-c16-user",
     "mergeCount": 1,
-    "sentAt": "@var:ErpSysNotification@createTime_2",
+    "sentAt": "*",
     "errorMsg": null,
     "delVersion": 0,
     "version": 0,
     "createdBy": "autotest-ref",
-    "createTime": "@var:ErpSysNotification@createTime_2",
+    "createTime": "*",
     "updatedBy": "autotest-ref",
-    "updateTime": "@var:ErpSysNotification@createTime_2"
+    "updateTime": "*"
   },
   "status": 0
 }

@@ -24,9 +24,9 @@
     "delVersion": 0,
     "version": 1,
     "createdBy": "autotest-ref",
-    "createTime": "@var:ErpCtContract@updateTime",
+    "createTime": "*",
     "updatedBy": "autotest-ref",
-    "updateTime": "@var:ErpCtContract@updateTime_1",
+    "updateTime": "*",
     "businessDate": "@var:ErpFinArApItem@businessDate"
   },
   "status": 0

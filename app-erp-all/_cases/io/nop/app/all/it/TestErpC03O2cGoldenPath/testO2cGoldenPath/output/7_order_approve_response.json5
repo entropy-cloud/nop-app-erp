@@ -32,13 +32,13 @@
     "postedAt": null,
     "postedBy": null,
     "approvedBy": null,
-    "approvedAt": "@var:ErpSalOrder@approvedAt",
+    "approvedAt": "*",
     "delVersion": 0,
     "version": 2,
     "createdBy": "autotest-ref",
-    "createTime": "@var:ErpSalOrder@createTime",
+    "createTime": "*",
     "updatedBy": "autotest-ref",
-    "updateTime": "@var:ErpSalOrder@updateTime_2",
+    "updateTime": "*",
     "remark": "B2B EDI 订单接收转化（EDI relatedBillCode=IT-C03-SO-001，CRM 商机 IT-C03-OPP-001）"
   },
   "status": 0

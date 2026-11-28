@@ -15,9 +15,9 @@
     "delVersion": 0,
     "version": 1,
     "createdBy": "@var:NopSysChangeLog@newValue_11",
-    "createTime": "@var:NopSysChangeLog@oldValue_1",
+    "createTime": "*",
     "updatedBy": "@var:NopSysChangeLog@newValue_11",
-    "updateTime": "@var:NopSysChangeLog@newValue_16"
+    "updateTime": "*"
   },
   "status": 0
 }

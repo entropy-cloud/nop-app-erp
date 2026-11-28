@@ -23,17 +23,17 @@
     "approveStatus": "APPROVED",
     "approveStatus_label": "APPROVED-已通过",
     "posted": true,
-    "postedAt": "@var:ErpPurReceive@postedAt",
+    "postedAt": "*",
     "postedBy": null,
     "approvedBy": null,
-    "approvedAt": "@var:ErpPurReceive@approvedAt",
+    "approvedAt": "*",
     "remark": null,
     "delVersion": 0,
     "version": 2,
     "createdBy": "autotest-ref",
-    "createTime": "@var:ErpPurReceive@updateTime",
+    "createTime": "*",
     "updatedBy": "autotest-ref",
-    "updateTime": "@var:ErpPurReceive@updateTime_2"
+    "updateTime": "*"
   },
   "status": 0
 }

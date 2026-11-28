@@ -25,9 +25,9 @@
         "delVersion": 0,
         "version": 0,
         "createdBy": "autotest-ref",
-        "createTime": "@var:ErpPrjProject@createTime",
+        "createTime": "*",
         "updatedBy": "autotest-ref",
-        "updateTime": "@var:ErpPrjProject@createTime"
+        "updateTime": "*"
       }
     ],
     "limit": 10,

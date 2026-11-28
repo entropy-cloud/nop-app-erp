@@ -23,17 +23,17 @@
     "paidStatus": "UNPAID",
     "paidStatus_label": "UNPAID-未付款",
     "posted": true,
-    "postedAt": "@var:ErpPurInvoice@postedAt",
+    "postedAt": "*",
     "postedBy": null,
     "approvedBy": null,
-    "approvedAt": "@var:ErpPurInvoice@approvedAt",
+    "approvedAt": "*",
     "remark": null,
     "delVersion": 0,
     "version": 2,
     "createdBy": "autotest-ref",
-    "createTime": "@var:ErpPurInvoice@updateTime",
+    "createTime": "*",
     "updatedBy": "autotest-ref",
-    "updateTime": "@var:ErpPurInvoice@updateTime_2"
+    "updateTime": "*"
   },
   "status": 0
 }

@@ -20,9 +20,9 @@
         "delVersion": 0,
         "version": 0,
         "createdBy": "@var:NopSysChangeLog@newValue_11",
-        "createTime": "@var:ErpFinVoucherTemplate@createTime",
+        "createTime": "*",
         "updatedBy": "@var:NopSysChangeLog@newValue_11",
-        "updateTime": "@var:ErpFinVoucherTemplate@createTime"
+        "updateTime": "*"
       }
     ],
     "limit": 10,

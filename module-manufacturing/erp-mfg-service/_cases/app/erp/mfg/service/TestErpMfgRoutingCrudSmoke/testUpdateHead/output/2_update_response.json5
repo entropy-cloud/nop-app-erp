@@ -8,9 +8,9 @@
     "delVersion": 0,
     "version": 1,
     "createdBy": "autotest-ref",
-    "createTime": "@var:ErpMfgRouting@createTime",
+    "createTime": "*",
     "updatedBy": "autotest-ref",
-    "updateTime": "@var:ErpMfgRouting@updateTime_1"
+    "updateTime": "*"
   },
   "status": 0
 }

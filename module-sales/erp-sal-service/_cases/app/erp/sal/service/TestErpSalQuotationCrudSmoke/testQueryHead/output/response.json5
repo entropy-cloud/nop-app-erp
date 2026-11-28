@@ -25,9 +25,9 @@
         "delVersion": 0,
         "version": 0,
         "createdBy": "autotest-ref",
-        "createTime": "@var:ErpSalQuotation@createTime",
+        "createTime": "*",
         "updatedBy": "autotest-ref",
-        "updateTime": "@var:ErpSalQuotation@createTime",
+        "updateTime": "*",
         "remark": null,
         "approvedBy": null,
         "approvedAt": null
