@@ -1,6 +1,9 @@
 {
   "test": {
-    "resetters": ["app.erp.common.test.ErpNopIbResetter"],
-    "workerMaxClasses": 1
+    "resetters": [
+      "app.erp.common.test.ErpNopIbResetter"
+    ],
+    "workerMaxClasses": 1,
+    "forkTimeoutSeconds": 1800
   }
 }
