@@ -7,7 +7,7 @@
     "categoryId": "@var:catId",
     "currencyId": "1",
     "businessDate": "@var:ErpAstCip@businessDate",
-    "estimatedCompletionDate": "2026-12-31",
+    "estimatedCompletionDate": "*",
     "accumulatedCost": 20000.0000,
     "isCompleted": true,
     "completedAssetId": "100500",

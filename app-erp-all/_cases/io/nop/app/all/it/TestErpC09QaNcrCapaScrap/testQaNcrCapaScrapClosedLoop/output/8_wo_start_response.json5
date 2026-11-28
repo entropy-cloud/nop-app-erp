@@ -17,7 +17,7 @@
     "businessDate": "@var:ErpFinPostingException@voucherDate",
     "plannedStartDate": null,
     "plannedEndDate": null,
-    "actualStartDate": "2026-07-17",
+    "actualStartDate": "*",
     "actualEndDate": null,
     "currencyId": "1",
     "materialCost": 0.0000,

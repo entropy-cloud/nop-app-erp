@@ -6,7 +6,7 @@
     "customerId": "1",
     "businessDate": "@var:ErpSalQuotation@businessDate",
     "validFrom": "@var:ErpSalQuotation@businessDate",
-    "validTo": "2026-12-31",
+    "validTo": "*",
     "currencyId": "1",
     "exchangeRate": 1,
     "totalAmount": 5000,

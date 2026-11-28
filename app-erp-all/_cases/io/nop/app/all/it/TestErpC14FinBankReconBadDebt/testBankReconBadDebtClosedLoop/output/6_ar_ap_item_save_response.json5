@@ -10,7 +10,7 @@
     "sourceBillType": "AR_INVOICE",
     "sourceBillCode": "@var:ErpFinArApItem@sourceBillCode",
     "businessDate": "@var:ErpFinArApItem@businessDate",
-    "dueDate": "2026-05-15",
+    "dueDate": "*",
     "currencyId": "1",
     "exchangeRate": 1,
     "amountSource": 1000,

@@ -10,7 +10,7 @@
     "sourceBillType": "ERP_MFG_MRP_DEMAND",
     "sourceBillCode": "@var:ErpMfgMrpDemand@sourceBillCode",
     "quantity": 10,
-    "requirementDate": "2026-07-25",
+    "requirementDate": "*",
     "delVersion": 0,
     "version": 0,
     "createdBy": "autotest-ref",

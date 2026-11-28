@@ -3,7 +3,7 @@
     "id": "@var:reqId",
     "code": "@var:reqCode",
     "equipmentId": "1",
-    "requestDate": "2026-07-17",
+    "requestDate": "*",
     "description": "数控机床主传动异响，需检修",
     "priority": "NORMAL",
     "priority_label": "NORMAL-普通",

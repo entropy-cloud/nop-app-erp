@@ -12,7 +12,7 @@
     "onHand": 0.0000,
     "netRequirement": 10.0000,
     "plannedQuantity": 10.0000,
-    "plannedDate": "2026-07-25",
+    "plannedDate": "*",
     "parentLineId": null,
     "isFirmed": true,
     "convertedBillCode": "@var:ErpMfgWorkOrder@code",

@@ -6,7 +6,7 @@
     "projectId": "@var:prjId",
     "taskId": "@var:taskId",
     "userId": "1",
-    "workDate": "2026-07-17",
+    "workDate": "*",
     "hours": 8.00,
     "activityTypeId": null,
     "currencyId": "1",

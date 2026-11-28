@@ -4,7 +4,7 @@
     "code": "@var:ErpMntVisit@code",
     "scheduleId": null,
     "equipmentId": "1",
-    "visitDate": "2026-07-17",
+    "visitDate": "*",
     "status": "IN_PROGRESS",
     "status_label": "IN_PROGRESS-执行中",
     "assignedTo": 2,

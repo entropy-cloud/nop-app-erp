@@ -6,7 +6,7 @@
     "actionType_label": "CAPA-纠正预防",
     "description": "返工筛选 + 工艺参数复核",
     "responsiblePerson": 7501,
-    "dueDate": "2026-07-24",
+    "dueDate": "*",
     "status": "COMPLETED",
     "status_label": "COMPLETED-已完成",
     "completedBy": null,

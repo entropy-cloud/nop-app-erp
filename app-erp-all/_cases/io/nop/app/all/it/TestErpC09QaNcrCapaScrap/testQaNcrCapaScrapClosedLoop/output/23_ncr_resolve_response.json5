@@ -2,7 +2,7 @@
   "data": {
     "id": "@var:ncrId",
     "code": "@var:ErpQaNonConformance@code",
-    "ncrDate": "2026-07-17",
+    "ncrDate": "*",
     "sourceType": "INSPECTION",
     "sourceCode": "@var:ErpQaInspection@code",
     "materialId": "@var:pId",

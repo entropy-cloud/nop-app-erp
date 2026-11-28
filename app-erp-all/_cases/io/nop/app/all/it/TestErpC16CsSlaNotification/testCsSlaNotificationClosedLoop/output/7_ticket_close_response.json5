@@ -18,7 +18,7 @@
     "isSlaCompleted": true,
     "startDateTime": "*",
     "endDateTime": "@var:ErpCsTicket@updateTime_5",
-    "duration": 193469,
+    "duration": "*",
     "progress": 0,
     "status": "CLOSED",
     "status_label": "CLOSED-已关闭",

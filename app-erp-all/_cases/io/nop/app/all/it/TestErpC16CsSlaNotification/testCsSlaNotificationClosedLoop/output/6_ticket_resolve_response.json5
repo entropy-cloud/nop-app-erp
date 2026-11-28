@@ -18,7 +18,7 @@
     "isSlaCompleted": true,
     "startDateTime": "*",
     "endDateTime": null,
-    "duration": 193469,
+    "duration": "*",
     "progress": 0,
     "status": "RESOLVED",
     "status_label": "RESOLVED-已解决",

@@ -4,7 +4,7 @@
     "code": "@var:ErpMntVisit@code",
     "scheduleId": null,
     "equipmentId": "1",
-    "visitDate": "2026-07-17",
+    "visitDate": "*",
     "status": "SCHEDULED",
     "status_label": "SCHEDULED-已排程",
     "assignedTo": 2,
