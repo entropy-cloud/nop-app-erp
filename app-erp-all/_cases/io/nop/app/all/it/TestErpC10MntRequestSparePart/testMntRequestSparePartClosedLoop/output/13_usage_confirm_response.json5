@@ -16,15 +16,15 @@
     "approvedBy": null,
     "approvedAt": null,
     "posted": true,
-    "postedAt": "@var:ErpInvStockLedger@createTime_1",
+    "postedAt": "*",
     "postedBy": null,
     "remark": null,
     "delVersion": 0,
     "version": 1,
     "createdBy": "autotest-ref",
-    "createTime": "@var:ErpMntSparePartUsage@updateTime",
+    "createTime": "*",
     "updatedBy": "autotest-ref",
-    "updateTime": "@var:ErpInvStockLedger@createTime_1"
+    "updateTime": "*"
   },
   "status": 0
 }

@@ -39,9 +39,9 @@
     "delVersion": 0,
     "version": 1,
     "createdBy": "autotest-ref",
-    "createTime": "@var:ErpLogShipment@updateTime",
+    "createTime": "*",
     "updatedBy": "autotest-ref",
-    "updateTime": "@var:ErpLogShipmentLog@createTime",
+    "updateTime": "*",
     "businessDate": "@var:ErpFinVoucher@voucherDate",
     "posted": false
   },

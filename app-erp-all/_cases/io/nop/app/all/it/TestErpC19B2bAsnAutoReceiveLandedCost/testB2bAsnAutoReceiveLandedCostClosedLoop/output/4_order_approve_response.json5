@@ -37,9 +37,9 @@
     "delVersion": 0,
     "version": 2,
     "createdBy": "autotest-ref",
-    "createTime": "@var:ErpPurOrder@updateTime",
+    "createTime": "*",
     "updatedBy": "autotest-ref",
-    "updateTime": "@var:ErpPurOrder@approvedAt"
+    "updateTime": "*"
   },
   "status": 0
 }

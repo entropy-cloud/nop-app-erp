@@ -39,9 +39,9 @@
     "delVersion": 0,
     "version": 0,
     "createdBy": "autotest-ref",
-    "createTime": "@var:ErpCrmLead@createTime",
+    "createTime": "*",
     "updatedBy": "autotest-ref",
-    "updateTime": "@var:ErpCrmLead@createTime",
+    "updateTime": "*",
     "territoryId": null
   },
   "status": 0

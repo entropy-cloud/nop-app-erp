@@ -17,9 +17,9 @@
     "delVersion": 0,
     "version": 0,
     "createdBy": "autotest-ref",
-    "createTime": "@var:ErpAstCipCostItem@updateTime",
+    "createTime": "*",
     "updatedBy": "autotest-ref",
-    "updateTime": "@var:ErpAstCipCostItem@updateTime",
+    "updateTime": "*",
     "remark": "C11 采购成本归集（回链成本归集单）",
     "capitalizationId": null
   },

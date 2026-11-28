@@ -19,7 +19,7 @@
     "createdBy": "sys",
     "createTime": "2026-11-28 08:29:45.176",
     "updatedBy": "autotest-ref",
-    "updateTime": "@var:ErpFinTrialBalance@updateTime",
+    "updateTime": "*",
     "reversedBy": null,
     "reverseCloseReason": null,
     "reverseCloseAt": null

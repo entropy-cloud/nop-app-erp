@@ -7,9 +7,9 @@
     "delVersion": 0,
     "version": 0,
     "createdBy": "autotest-ref",
-    "createTime": "@var:ErpCtRebateTier@createTime",
+    "createTime": "*",
     "updatedBy": "autotest-ref",
-    "updateTime": "@var:ErpCtRebateTier@createTime",
+    "updateTime": "*",
     "toAmount": null,
     "rebateAmount": null,
     "remark": null

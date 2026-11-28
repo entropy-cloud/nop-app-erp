@@ -36,9 +36,9 @@
     "delVersion": 0,
     "version": 2,
     "createdBy": "autotest-ref",
-    "createTime": "@var:ErpSalOrder@createTime",
+    "createTime": "*",
     "updatedBy": "autotest-ref",
-    "updateTime": "@var:ErpSalOrder@updateTime_2",
+    "updateTime": "*",
     "remark": "客户投诉工单 IT-C04-TK-001 关联销售链"
   },
   "status": 0

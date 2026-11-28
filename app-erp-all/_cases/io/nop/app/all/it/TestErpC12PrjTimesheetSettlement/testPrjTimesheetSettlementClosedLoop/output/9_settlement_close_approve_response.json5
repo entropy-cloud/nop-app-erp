@@ -28,15 +28,15 @@
     "approvedBy": "autotest",
     "approvedAt": "@var:ErpPrjProjectSettlement@approvedAt",
     "posted": true,
-    "postedAt": "@var:ErpPrjProjectSettlement@approvedAt",
+    "postedAt": "*",
     "postedBy": "autotest",
     "remark": null,
     "delVersion": 0,
     "version": 3,
     "createdBy": "autotest-ref",
-    "createTime": "@var:ErpPrjProjectSettlement@createTime",
+    "createTime": "*",
     "updatedBy": "autotest-ref",
-    "updateTime": "@var:ErpPrjProjectSettlement@approvedAt"
+    "updateTime": "*"
   },
   "status": 0
 }

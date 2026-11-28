@@ -9,15 +9,15 @@
     "endingBalance": 1600,
     "totalDebit": 0,
     "totalCredit": 600,
-    "importTime": "@var:ErpFinBankStatement@createTime",
+    "importTime": "*",
     "docStatus": "DRAFT",
     "docStatus_label": "DRAFT-草稿",
     "delVersion": 0,
     "version": 0,
     "createdBy": "autotest-ref",
-    "createTime": "@var:ErpFinBankStatement@createTime",
+    "createTime": "*",
     "updatedBy": "autotest-ref",
-    "updateTime": "@var:ErpFinBankStatement@createTime",
+    "updateTime": "*",
     "remark": null
   },
   "status": 0

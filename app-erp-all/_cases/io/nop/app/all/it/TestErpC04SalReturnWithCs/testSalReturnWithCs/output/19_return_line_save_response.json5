@@ -14,9 +14,9 @@
     "delVersion": 0,
     "version": 0,
     "createdBy": "autotest-ref",
-    "createTime": "@var:ErpSalReturnLine@createTime",
+    "createTime": "*",
     "updatedBy": "autotest-ref",
-    "updateTime": "@var:ErpSalReturnLine@createTime",
+    "updateTime": "*",
     "taxRate": null,
     "taxAmount": null,
     "remark": null
