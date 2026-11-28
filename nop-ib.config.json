@@ -7,6 +7,6 @@
     "forkTimeoutSeconds": 1800,
     "workerBudget": 2,
     "useSingleFork": true,
-    "batchSize": 10
+    "batchSize": 1
   }
 }
