@@ -5,6 +5,8 @@
     ],
     "workerMaxClasses": 20,
     "forkTimeoutSeconds": 1800,
-    "workerBudget": 2
+    "workerBudget": 2,
+    "useSingleFork": true,
+    "batchSize": 10
   }
 }
