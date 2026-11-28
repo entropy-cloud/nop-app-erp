@@ -26,3 +26,4 @@
 ## 可复用提示
 - 提示矩阵：`docs/skills/README.md`
 - 路线图目标执行 / 每个已验收计划一次提交：`docs/guides/roadmap-goal-execution.md`
+| run roadmap execution in explicit fast/parallel mode | `parallel-roadmap-execution.md` (+ `roadmap-goal-execution.md`) |
