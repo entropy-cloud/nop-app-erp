@@ -23,7 +23,7 @@
     "createTime": "@var:NopSysSequence@updateTime_2",
     "updatedBy": "autotest-ref",
     "updateTime": "@var:ErpCtRebateAccrual@createTime",
-    "businessDate": "@var:ErpFinVoucher@voucherDate"
+    "businessDate": "@var:ErpFinArApItem@businessDate"
   },
   "status": 0
 }

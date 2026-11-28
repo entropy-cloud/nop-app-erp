@@ -7,7 +7,7 @@
     "invoiceNo": null,
     "invoiceType": null,
     "invoiceType_label": null,
-    "businessDate": "@var:ErpFinVoucher@voucherDate",
+    "businessDate": "@var:ErpPurInvoice@businessDate",
     "currencyId": "6401",
     "exchangeRate": 1.00000000,
     "amountSource": 0.0000,

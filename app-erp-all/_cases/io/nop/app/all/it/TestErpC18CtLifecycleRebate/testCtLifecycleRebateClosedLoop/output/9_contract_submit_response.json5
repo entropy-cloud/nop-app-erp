@@ -24,10 +24,10 @@
     "delVersion": 0,
     "version": 1,
     "createdBy": "autotest-ref",
-    "createTime": "@var:ErpCtContract@createTime",
+    "createTime": "@var:ErpCtContract@updateTime",
     "updatedBy": "autotest-ref",
-    "updateTime": "@var:ErpCtContractVersion@createTime",
-    "businessDate": "@var:ErpFinVoucher@voucherDate"
+    "updateTime": "@var:ErpCtContract@updateTime_1",
+    "businessDate": "@var:ErpFinArApItem@businessDate"
   },
   "status": 0
 }

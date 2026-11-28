@@ -33,7 +33,7 @@
     "createdBy": "autotest-ref",
     "createTime": "@var:NopSysSequence@updateTime",
     "updatedBy": "autotest-ref",
-    "updateTime": "@var:ErpSysNotification@createTime_1",
+    "updateTime": "@var:ErpCsTicket@updateTime_4",
     "approvedBy": null,
     "approvedAt": null,
     "businessDate": "@var:ErpCsTicket@businessDate",

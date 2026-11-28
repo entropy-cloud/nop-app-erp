@@ -25,7 +25,7 @@
     "delVersion": 0,
     "version": 2,
     "createdBy": "autotest-ref",
-    "createTime": "@var:ErpDrpLine@updateTime_1",
+    "createTime": "@var:NopSysSequence@updateTime_2",
     "updatedBy": "autotest-ref",
     "updateTime": "@var:ErpInvTransferOrder@updateTime"
   },

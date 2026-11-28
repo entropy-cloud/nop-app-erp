@@ -17,9 +17,9 @@
     "delVersion": 0,
     "version": 3,
     "createdBy": "sys",
-    "createTime": "2026-11-28 09:55:29.299",
+    "createTime": "2026-11-28 10:14:08.417",
     "updatedBy": "autotest-ref",
-    "updateTime": "@var:ErpFinVoucherBillR@updateTime_2",
+    "updateTime": "@var:ErpFinVoucherLine@createTime_8",
     "reversedBy": null,
     "reverseCloseReason": "C13 端到端反结账：验证期末凭证红冲与模块状态回开",
     "reverseCloseAt": "@var:ErpFinAccountingPeriod@reverseCloseAt"

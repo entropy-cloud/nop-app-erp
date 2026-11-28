@@ -15,7 +15,7 @@
     "delVersion": 0,
     "version": 1,
     "createdBy": "autotest-ref",
-    "createTime": "@var:ErpSysNotification@createTime_1",
+    "createTime": "@var:ErpCsTicket@updateTime_4",
     "updatedBy": "autotest-ref",
     "updateTime": "@var:ErpCsSurvey@respondedAt",
     "status": "COMPLETED",

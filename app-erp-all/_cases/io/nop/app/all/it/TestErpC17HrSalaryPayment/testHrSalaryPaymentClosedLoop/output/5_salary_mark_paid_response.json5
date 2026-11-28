@@ -38,7 +38,7 @@
     "createdBy": "autotest-ref",
     "createTime": "@var:ErpHrSalary@updateTime",
     "updatedBy": "autotest-ref",
-    "updateTime": "@var:ErpFinVoucherLine@createTime_6",
+    "updateTime": "@var:ErpHrSalary@updateTime_5",
     "approvedBy": "0",
     "approvedAt": "@var:ErpHrSalary@approvedAt",
     "businessDate": "@var:ErpHrSalary@businessDate_1",

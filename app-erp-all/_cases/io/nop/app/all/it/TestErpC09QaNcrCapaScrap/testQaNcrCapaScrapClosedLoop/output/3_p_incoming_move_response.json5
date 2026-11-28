@@ -25,7 +25,7 @@
     "createdBy": "autotest-ref",
     "createTime": "@var:ErpInvStockMove@createTime",
     "updatedBy": "autotest-ref",
-    "updateTime": "@var:ErpInvStockMove@updateTime_1",
+    "updateTime": "@var:ErpInvStockLedger@updateTime",
     "originMoveId": null,
     "originReturnedMoveId": null
   },

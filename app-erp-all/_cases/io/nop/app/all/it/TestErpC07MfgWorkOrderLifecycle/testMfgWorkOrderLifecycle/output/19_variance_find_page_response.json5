@@ -29,9 +29,9 @@
         "delVersion": 0,
         "version": 1,
         "createdBy": "autotest-ref",
-        "createTime": "*",
+        "createTime": "@var:ErpMfgCostVariance@updateTime_1",
         "updatedBy": "autotest-ref",
-        "updateTime": "*"
+        "updateTime": "@var:ErpFinVoucherLine@createTime_4"
       },
       {
         "id": "102301",
@@ -58,9 +58,9 @@
         "delVersion": 0,
         "version": 1,
         "createdBy": "autotest-ref",
-        "createTime": "*",
+        "createTime": "@var:ErpMfgCostVariance@updateTime_1",
         "updatedBy": "autotest-ref",
-        "updateTime": "*"
+        "updateTime": "@var:ErpMfgCostVariance@updateTime_7"
       },
       {
         "id": "102302",
@@ -87,9 +87,9 @@
         "delVersion": 0,
         "version": 1,
         "createdBy": "autotest-ref",
-        "createTime": "*",
+        "createTime": "@var:ErpMfgCostVariance@updateTime_1",
         "updatedBy": "autotest-ref",
-        "updateTime": "*"
+        "updateTime": "@var:ErpMfgCostVariance@updateTime_7"
       },
       {
         "id": "102303",
@@ -116,9 +116,9 @@
         "delVersion": 0,
         "version": 1,
         "createdBy": "autotest-ref",
-        "createTime": "*",
+        "createTime": "@var:ErpMfgCostVariance@updateTime_1",
         "updatedBy": "autotest-ref",
-        "updateTime": "*"
+        "updateTime": "@var:ErpMfgCostVariance@updateTime_7"
       },
       {
         "id": "102304",
@@ -145,9 +145,9 @@
         "delVersion": 0,
         "version": 1,
         "createdBy": "autotest-ref",
-        "createTime": "*",
+        "createTime": "@var:ErpMfgCostVariance@updateTime_1",
         "updatedBy": "autotest-ref",
-        "updateTime": "*"
+        "updateTime": "@var:ErpMfgCostVariance@updateTime_7"
       }
     ],
     "limit": 20,

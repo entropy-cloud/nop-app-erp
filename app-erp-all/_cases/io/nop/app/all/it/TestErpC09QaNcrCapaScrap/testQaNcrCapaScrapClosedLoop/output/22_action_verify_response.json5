@@ -10,7 +10,7 @@
     "status": "COMPLETED",
     "status_label": "COMPLETED-已完成",
     "completedBy": null,
-    "completedAt": "@var:ErpQaAction@completedAt",
+    "completedAt": "@var:ErpQaAction@updateTime_2",
     "verificationPerson": 7501,
     "verificationDate": "2026-07-17",
     "remark": null,

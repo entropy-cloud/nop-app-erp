@@ -6,7 +6,7 @@
     "inspectionType": "FINAL",
     "inspectionType_label": "FINAL-完工检验",
     "relatedBillType": "ERP_MFG_WORK_ORDER",
-    "relatedBillCode": "@var:ErpQaInspection@relatedBillCode",
+    "relatedBillCode": "@var:ErpMfgWorkOrder@code",
     "relatedLineCode": null,
     "materialId": "@var:pId",
     "templateId": null,
@@ -33,7 +33,7 @@
     "delVersion": 0,
     "version": 1,
     "createdBy": "autotest-ref",
-    "createTime": "@var:ErpQaInspection@createTime",
+    "createTime": "@var:NopSysSequence@updateTime_9",
     "updatedBy": "autotest-ref",
     "updateTime": "@var:ErpQaInspectionLine@updateTime_1"
   },

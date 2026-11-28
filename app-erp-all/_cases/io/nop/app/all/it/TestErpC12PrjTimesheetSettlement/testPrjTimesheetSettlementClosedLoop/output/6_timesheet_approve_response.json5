@@ -25,7 +25,7 @@
     "createdBy": "autotest-ref",
     "createTime": "@var:ErpPrjTimesheet@createTime",
     "updatedBy": "autotest-ref",
-    "updateTime": "@var:ErpPrjTimesheet@updateTime_2"
+    "updateTime": "@var:ErpPrjTimesheet@approvedAt"
   },
   "status": 0
 }

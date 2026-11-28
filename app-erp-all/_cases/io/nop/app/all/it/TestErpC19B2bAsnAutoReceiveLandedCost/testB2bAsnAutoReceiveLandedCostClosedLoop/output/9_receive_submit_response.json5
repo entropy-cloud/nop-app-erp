@@ -31,7 +31,7 @@
     "delVersion": 0,
     "version": 1,
     "createdBy": "autotest-ref",
-    "createTime": "@var:ErpB2bAsn@updateTime_2",
+    "createTime": "@var:ErpPurReceiveLine@updateTime",
     "updatedBy": "autotest-ref",
     "updateTime": "@var:ErpPurReceive@updateTime_1"
   },

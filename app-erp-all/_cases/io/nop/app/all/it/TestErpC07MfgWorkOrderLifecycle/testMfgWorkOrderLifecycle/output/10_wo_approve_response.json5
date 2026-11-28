@@ -45,9 +45,9 @@
     "delVersion": 0,
     "version": 2,
     "createdBy": "autotest-ref",
-    "createTime": "*",
+    "createTime": "@var:NopSysSequence@updateTime_7",
     "updatedBy": "autotest-ref",
-    "updateTime": "*",
+    "updateTime": "@var:NopSysSequence@updateTime_11",
     "snapshotBomVersion": null,
     "snapshotBomId": "101100"
   },

@@ -8,7 +8,7 @@
     "status": "COMPUTED",
     "status_label": "COMPUTED-已计算",
     "totalReplenishmentQty": 120.0000,
-    "runAt": "@var:ErpDrpPlan@runAt",
+    "runAt": "@var:NopSysSequence@updateTime_2",
     "runBy": null,
     "orgId": "2",
     "remark": null,
@@ -17,7 +17,7 @@
     "createdBy": "autotest-ref",
     "createTime": "@var:ErpDrpPlan@createTime",
     "updatedBy": "autotest-ref",
-    "updateTime": "@var:ErpDrpLine@updateTime_1",
+    "updateTime": "@var:NopSysSequence@updateTime_2",
     "businessDate": "@var:ErpDrpPlan@businessDate"
   },
   "status": 0

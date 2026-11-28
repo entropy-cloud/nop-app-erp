@@ -10,7 +10,7 @@
     "status": "COMPLETED",
     "status_label": "COMPLETED-已完成",
     "completedBy": null,
-    "completedAt": "@var:ErpQaAction@completedAt",
+    "completedAt": "@var:ErpQaAction@updateTime_2",
     "verificationPerson": null,
     "verificationDate": null,
     "remark": null,
@@ -19,7 +19,7 @@
     "createdBy": "autotest-ref",
     "createTime": "@var:ErpQaAction@createTime",
     "updatedBy": "autotest-ref",
-    "updateTime": "@var:ErpQaAction@completedAt"
+    "updateTime": "@var:ErpQaAction@updateTime_2"
   },
   "status": 0
 }

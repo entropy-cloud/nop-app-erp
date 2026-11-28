@@ -4,7 +4,7 @@
     "code": "@var:ErpB2bAsn@code",
     "orgId": "2",
     "partnerId": "3",
-    "shipmentDate": "@var:ErpPurOrder@businessDate",
+    "shipmentDate": "@var:ErpB2bAsn@businessDate",
     "trackingNo": "IT-C19-TRK-001",
     "relatedBillType": "PO_ORDER",
     "relatedBillCode": "@var:ErpPurOrder@code",
@@ -16,7 +16,7 @@
     "createTime": "@var:NopSysSequence@updateTime_2",
     "updatedBy": "autotest-ref",
     "updateTime": "@var:NopSysSequence@updateTime_2",
-    "businessDate": "@var:ErpPurOrder@businessDate",
+    "businessDate": "@var:ErpB2bAsn@businessDate",
     "sourceEdiDocId": null,
     "estimatedArrivalDate": null,
     "remark": null

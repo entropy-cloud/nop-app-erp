@@ -18,7 +18,7 @@
     "createdBy": "autotest-ref",
     "createTime": "@var:NopSysSequence@updateTime_2",
     "updatedBy": "autotest-ref",
-    "updateTime": "@var:ErpB2bAsn@updateTime_2",
+    "updateTime": "@var:ErpPurReceiveLine@updateTime",
     "businessDate": "@var:ErpPurReceive@businessDate"
   },
   "status": 0

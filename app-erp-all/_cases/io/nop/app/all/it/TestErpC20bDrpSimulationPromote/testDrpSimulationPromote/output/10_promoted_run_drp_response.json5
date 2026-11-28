@@ -15,7 +15,7 @@
     "delVersion": 0,
     "version": 1,
     "createdBy": "autotest-ref",
-    "createTime": "@var:ErpDrpScenarioVersion@updateTime_2",
+    "createTime": "@var:ErpDrpPlan@createTime_3",
     "updatedBy": "autotest-ref",
     "updateTime": "@var:ErpDrpPlan@runAt_3",
     "businessDate": "@var:ErpDrpPlan@businessDate_2"

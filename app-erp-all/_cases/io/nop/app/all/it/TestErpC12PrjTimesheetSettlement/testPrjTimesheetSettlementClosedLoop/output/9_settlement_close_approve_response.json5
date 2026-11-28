@@ -28,7 +28,7 @@
     "approvedBy": "autotest",
     "approvedAt": "@var:ErpPrjProjectSettlement@approvedAt",
     "posted": true,
-    "postedAt": "@var:ErpPrjProjectSettlement@approvedAt",
+    "postedAt": "@var:ErpFinVoucherLine@createTime_2",
     "postedBy": "autotest",
     "remark": null,
     "delVersion": 0,
@@ -36,7 +36,7 @@
     "createdBy": "autotest-ref",
     "createTime": "@var:ErpPrjProjectSettlement@createTime",
     "updatedBy": "autotest-ref",
-    "updateTime": "@var:ErpPrjProjectSettlement@approvedAt"
+    "updateTime": "@var:ErpPrjProjectSettlement@updateTime_3"
   },
   "status": 0
 }

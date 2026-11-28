@@ -10,7 +10,7 @@
     "assignedTo": 2,
     "completedBy": null,
     "completedAt": null,
-    "startTime": "@var:ErpMntEquipmentStatusLog@createTime",
+    "startTime": "@var:ErpMntVisit@startTime",
     "endTime": null,
     "totalMinutes": null,
     "visitType": "RESPONSIVE",

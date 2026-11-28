@@ -12,9 +12,9 @@
     "delVersion": 0,
     "version": 0,
     "createdBy": "autotest-ref",
-    "createTime": "@var:ErpPurInvoiceLine@createTime",
+    "createTime": "@var:ErpPurInvoiceLine@updateTime",
     "updatedBy": "autotest-ref",
-    "updateTime": "@var:ErpPurInvoiceLine@createTime",
+    "updateTime": "@var:ErpPurInvoiceLine@updateTime",
     "taxAmount": null,
     "amount": null,
     "remark": null

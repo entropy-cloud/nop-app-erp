@@ -1,7 +1,7 @@
 _chgType,ID,VOUCHER_ID,BILL_TYPE,BILL_CODE,BILL_LINE_CODE,BUSINESS_TYPE,DEL_VERSION,VERSION,CREATED_BY,CREATE_TIME,UPDATED_BY,UPDATE_TIME
-A,100300,100100,EXCHANGE_GAIN_LOSS,@var:ErpFinVoucherBillR@billCode,,EXCHANGE_GAIN_LOSS,0,0,autotest-ref,*,autotest-ref,*
+A,100300,100100,EXCHANGE_GAIN_LOSS,@var:ErpFinVoucherBillR@billCode_4,,EXCHANGE_GAIN_LOSS,0,0,autotest-ref,*,autotest-ref,*
 A,100301,100101,PERIOD_CLOSE,@var:ErpFinVoucherBillR@billCode_5,,PERIOD_CLOSE,0,0,autotest-ref,*,autotest-ref,*
 A,100302,100102,PERIOD_CLOSE,@var:ErpFinVoucherBillR@billCode_5,,PERIOD_CLOSE,0,0,autotest-ref,*,autotest-ref,*
-A,100303,100103,EXCHANGE_GAIN_LOSS,@var:ErpFinVoucherBillR@billCode,,EXCHANGE_GAIN_LOSS,0,0,autotest-ref,*,autotest-ref,*
-A,100304,100104,EXCHANGE_GAIN_LOSS,@var:ErpFinVoucherBillR@billCode,,EXCHANGE_GAIN_LOSS,0,0,autotest-ref,*,autotest-ref,*
+A,100303,100103,EXCHANGE_GAIN_LOSS,@var:ErpFinVoucherBillR@billCode_4,,EXCHANGE_GAIN_LOSS,0,0,autotest-ref,*,autotest-ref,*
+A,100304,100104,EXCHANGE_GAIN_LOSS,@var:ErpFinVoucherBillR@billCode_4,,EXCHANGE_GAIN_LOSS,0,0,autotest-ref,*,autotest-ref,*
 A,100305,100105,PERIOD_CLOSE,@var:ErpFinVoucherBillR@billCode_5,,PERIOD_CLOSE,0,0,autotest-ref,*,autotest-ref,*
