@@ -83,7 +83,7 @@ v3.2 落地契约（flux PickerSchema，composite-schemas.ts:172-249，picker-tr
                         autoLoad: true,
                         loadAction: {
                             action: 'ajax',
-                            args: { url: '/r/PageProvider__getPage', method: 'post', data: { path: XuiHelper.getRelationPickerUrl(dispMeta, propMeta, objMeta) } }
+                            args: { url: '/r/PageProvider__getPage', method: 'post', data: { path: XuiHelper.getRelationPickerUrl(dispMeta, propMeta, objMeta) }, responseAdaptor: 'return (payload && payload.pickerSchema) || (payload && payload.data && payload.data.pickerSchema) || payload;' }
                         }
                     }
                 });
@@ -119,7 +119,7 @@ v3.2 落地契约（flux PickerSchema，composite-schemas.ts:172-249，picker-tr
                         autoLoad: true,
                         loadAction: {
                             action: 'ajax',
-                            args: { url: '/r/PageProvider__getPage', method: 'post', data: { path: '/nop/auth/pages/NopAuthRole/picker.page.yaml' } }
+                            args: { url: '/r/PageProvider__getPage', method: 'post', data: { path: '/nop/auth/pages/NopAuthRole/picker.page.yaml' }, responseAdaptor: 'return (payload && payload.pickerSchema) || (payload && payload.data && payload.data.pickerSchema) || payload;' }
                         }
                     }
                 });
@@ -155,7 +155,7 @@ v3.2 落地契约（flux PickerSchema，composite-schemas.ts:172-249，picker-tr
                         autoLoad: true,
                         loadAction: {
                             action: 'ajax',
-                            args: { url: '/r/PageProvider__getPage', method: 'post', data: { path: '/nop/auth/pages/NopAuthUser/picker.page.yaml' } }
+                            args: { url: '/r/PageProvider__getPage', method: 'post', data: { path: '/nop/auth/pages/NopAuthUser/picker.page.yaml' }, responseAdaptor: 'return (payload && payload.pickerSchema) || (payload && payload.data && payload.data.pickerSchema) || payload;' }
                         }
                     }
                 });
@@ -207,7 +207,7 @@ v3.2 落地契约（flux PickerSchema，composite-schemas.ts:172-249，picker-tr
                         autoLoad: true,
                         loadAction: {
                             action: 'ajax',
-                            args: { url: '/r/PageProvider__getPage', method: 'post', data: { path: pickerUrl } }
+                            args: { url: '/r/PageProvider__getPage', method: 'post', data: { path: pickerUrl }, responseAdaptor: 'return (payload && payload.pickerSchema) || (payload && payload.data && payload.data.pickerSchema) || payload;' }
                         }
                     }
                 });
@@ -258,7 +258,7 @@ v3.2 落地契约（flux PickerSchema，composite-schemas.ts:172-249，picker-tr
                         autoLoad: true,
                         loadAction: {
                             action: 'ajax',
-                            args: { url: '/r/PageProvider__getPage', method: 'post', data: { path: pickerUrl } }
+                            args: { url: '/r/PageProvider__getPage', method: 'post', data: { path: pickerUrl }, responseAdaptor: 'return (payload && payload.pickerSchema) || (payload && payload.data && payload.data.pickerSchema) || payload;' }
                         }
                     }
                 });
