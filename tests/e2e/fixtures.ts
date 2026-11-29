@@ -2,10 +2,17 @@ import { test as base, expect } from '@playwright/test';
 import { getEngine } from './pages';
 import type { EngineAdapter } from './pages';
 import { loginAndNavigate, login, navigateTo } from './pages/Navigation';
+import { isStrictValueSpec, resetDbForStrictValueSpec } from './db-reset';
 
 export { loginAndNavigate, login, navigateTo };
 
-export const test = base.extend<{ engine: EngineAdapter }>({
+export const test = base.extend<{ engine: EngineAdapter; _dbReset: void }>({
+  // auto fixture: restart with fresh DB once per strict-value spec file so
+  // seed-driven absolute assertions are not polluted by earlier specs
+  _dbReset: [async ({}, use, testInfo) => {
+    if (isStrictValueSpec(testInfo.file)) resetDbForStrictValueSpec(testInfo.file);
+    await use();
+  }, { auto: true }],
   engine: async ({}, use) => {
     await use(getEngine());
   },

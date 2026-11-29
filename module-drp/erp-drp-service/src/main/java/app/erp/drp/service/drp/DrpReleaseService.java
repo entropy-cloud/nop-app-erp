@@ -124,6 +124,11 @@ public class DrpReleaseService {
         if (plan == null) {
             return;
         }
+        // releaseLine 每行已可能推进过 plan；批量入口随后再调用时须幂等，否则
+        // 状态机守卫会把已 EXECUTED 的计划判为非法迁移（docs/bugs/2026-08-23-drp-release-approved-double-advance.md）
+        if (Objects.equals(plan.getStatus(), ErpDrpConstants.DRP_PLAN_STATUS_EXECUTED)) {
+            return;
+        }
         QueryBean q = new QueryBean();
         q.addFilter(eq("planId", planId));
         List<ErpDrpLine> all = daoProvider.daoFor(ErpDrpLine.class).findAllByQuery(q);
