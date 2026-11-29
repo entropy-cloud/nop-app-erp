@@ -21,8 +21,28 @@ import { DEFAULT_NAV_TIMEOUT } from './types';
 export const DEFAULT_USER = process.env.E2E_USER || 'nop';
 export const DEFAULT_PASS = process.env.E2E_PASSWORD || '123';
 
+/**
+ * `goto` with a bounded retry for connection-refused windows. Strict-value spec
+ * files restart the E2E server with a fresh DB in an auto fixture; the JVM may
+ * briefly stop listening while the new instance binds. Navigation must wait it
+ * out rather than surfacing ERR_CONNECTION_REFUSED as a test failure.
+ */
+async function gotoWithRetry(page: Page, url: string): Promise<void> {
+  const maxAttempts = 15;
+  for (let attempt = 1; ; attempt++) {
+    try {
+      await page.goto(url, { waitUntil: 'domcontentloaded', timeout: DEFAULT_NAV_TIMEOUT });
+      return;
+    } catch (err) {
+      const refused = String(err).includes('ERR_CONNECTION_REFUSED');
+      if (!refused || attempt >= maxAttempts) throw err;
+      await page.waitForTimeout(2000);
+    }
+  }
+}
+
 export async function login(page: Page, username = DEFAULT_USER, password = DEFAULT_PASS): Promise<void> {
-  await page.goto('/', { waitUntil: 'domcontentloaded', timeout: DEFAULT_NAV_TIMEOUT });
+  await gotoWithRetry(page, '/');
 
   const usernameInput = page.locator('input[name="username"]');
   await usernameInput.waitFor({ state: 'visible', timeout: 20_000 });
@@ -44,7 +64,7 @@ export async function login(page: Page, username = DEFAULT_USER, password = DEFA
 }
 
 export async function navigateTo(page: Page, hashRoute: string): Promise<void> {
-  await page.goto(`/#${hashRoute}`, { waitUntil: 'domcontentloaded', timeout: DEFAULT_NAV_TIMEOUT });
+  await gotoWithRetry(page, `/#${hashRoute}`);
   await page.waitForTimeout(4000);
 }
 
