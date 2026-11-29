@@ -365,6 +365,26 @@ export class FluxAdapter implements EngineAdapter {
         continue;
       }
 
+      // 回退：flux 字典字段的实际 data-field 可能是 `xxx_label` 变体，或以中文 label
+      // 作为可访问名渲染（dialog 中 combobox "类型"）。按可访问名定位后再选选项。
+      const byLabel = dialog.getByRole('combobox', { name: fieldKey }).first();
+      if (await byLabel.count().then((c) => c > 0)) {
+        await byLabel.click();
+        await page.waitForTimeout(400);
+        let clicked = false;
+        for (const option of optionTexts) {
+          if (await this.clickVisibleComboboxItem(page, option)) {
+            clicked = true;
+            break;
+          }
+        }
+        if (clicked) {
+          await page.waitForTimeout(300);
+          if (i < fieldLabels.length - 1) await page.waitForTimeout(500);
+          continue;
+        }
+      }
+
       // 回退：select-wrapper + #key-control
       const selectWrapper = dialog
         .locator('[data-slot="select-wrapper"]')

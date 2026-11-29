@@ -6,9 +6,10 @@ runAmisFormWrite({
   textFields: {
     code: `AMIS-PARTNER-${Date.now()}`,
     name: 'AMIS Form Write Partner',
+    status: true,
   },
   dictFields: [
-    { label: ['partnerType', 'Partner Type'], option: ['CUSTOMER', '客户', 'Customer'] },
+    { label: ['partnerType'], option: ['客户', 'CUSTOMER', 'Customer'] },
   ],
   editTextField: { name: 'name', value: 'AMIS Form Write UPDATED' },
   verifySelection: 'id',

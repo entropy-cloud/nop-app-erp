@@ -168,7 +168,7 @@ export interface AmisDictField {
 export interface AmisFormWriteOptions {
   entityName: string;
   route: string;
-  textFields: Record<string, string>;
+  textFields: Record<string, string | boolean | number>;
   dictFields: AmisDictField[];
   editTextField: { name: string; value: string };
   verifySelection: string;

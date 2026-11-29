@@ -56,6 +56,20 @@ wait_ready() {
   return 1
 }
 
+# restart = stop + start. `ib-run-dev --stop` can return while the old JVM is
+# still shutting down; if start() then runs wait_ready it sees the OLD server
+# and returns before the new one binds, producing ERR_CONNECTION_REFUSED in
+# the first test after a DB reset. Wait until the port is truly closed first.
+wait_down() {
+  for _ in $(seq 1 60); do
+    local code
+    code="$(curl -s -o /dev/null -w '%{http_code}' --max-time 1 "http://127.0.0.1:$PORT/" || true)"
+    case "$code" in 200|302|401|403) sleep 0.5;; *) return 0;; esac
+  done
+  echo "server did not stop on $PORT" >&2
+  return 1
+}
+
 start() {
   fresh_db
   mkdir -p "$REPO/_tmp"
@@ -95,6 +109,7 @@ stop() {
     done
     kill -9 "$pid" 2>/dev/null || true
   fi
+  wait_down
   echo "stopped $MODULE"
 }
 

@@ -145,6 +145,8 @@ test.describe('E3.8 asset audit trail', () => {
         {
           code, name: `E2E 资产 ${code}`,
           acquisitionDate: '2026-08-01', originalValue: 10000, currentValue: 10000,
+          // P2-CK-ast2-014: DRAFT→IN_SERVICE requires complete depreciation factors
+          usefulLifeMonths: 60, residualValue: 500, depreciationMethod: 'STRAIGHT_LINE',
           status: 'DRAFT', currencyId: SEED.CURRENCY,
         },
         'id',
