@@ -100,7 +100,10 @@ stop() {
     "$IBRUN_DEV" "$MODULE" --stop
   fi
   local pid
-  pid="$(lsof -ti :"$PORT" 2>/dev/null || true)"
+  # Only the LISTEN socket owner is the server. A plain `lsof -ti :PORT` also
+  # matches the Playwright worker's ESTABLISHED keep-alive connections, so
+  # killing it would SIGKILL the test process that invoked this restart.
+  pid="$(lsof -nP -tiTCP:"$PORT" -sTCP:LISTEN 2>/dev/null || true)"
   if [[ -n "$pid" ]]; then
     kill "$pid" 2>/dev/null || true
     for _ in $(seq 1 20); do
