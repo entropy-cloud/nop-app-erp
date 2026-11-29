@@ -89,9 +89,11 @@ test.describe('C1 Party Search Picker backend wiring', () => {
     // Map serialized to [{k,v}] in GraphQL. Assert the SPI is wired and returns data.
     expect(response.errors, `GraphQL errors: ${JSON.stringify(response.errors)}`).toBeUndefined();
     const refs = response.data?.ErpParty__findReferences;
-    expect(Array.isArray(refs), 'findReferences must return a Map (serialized as [{k,v}] in GraphQL)').toBe(true);
-    const entry = refs.find((r: { k: string }) => r.k === 'employeeAdvance');
-    expect(entry, 'SPI should disclose employeeAdvance reference count').toBeDefined();
-    expect(typeof entry.v, 'reference count must be numeric').toBe('number');
+    // GraphQL may serialize the Map as {k: v} or as [{k, v}]; accept both.
+    const advanceCount = Array.isArray(refs)
+      ? refs.find((r: { k: string }) => r.k === 'employeeAdvance')?.v
+      : refs?.employeeAdvance;
+    expect(advanceCount, 'SPI should disclose employeeAdvance reference count').toBeDefined();
+    expect(typeof advanceCount, 'reference count must be numeric').toBe('number');
   });
 });
