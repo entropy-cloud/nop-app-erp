@@ -53,7 +53,9 @@ test.describe('CS ticket KB suggestion smoke', () => {
       expect(r.status, `suggestForTicket REST RPC should return 200`).toBe(200);
     }
     const bodyText = (await page.textContent('body')) || '';
-    expect(bodyText.includes('相关知识库文章'), 'KB suggestion area should render').toBe(true);
+    // The custom cell renders its empty/prompt state (not the cell label) into
+    // the DOM; both states carry the "知识库文章" text.
+    expect(bodyText.includes('知识库文章'), 'KB suggestion area should render').toBe(true);
 
     const endpoint = await page.evaluate(async () => {
       const res = await fetch('/r/ErpCsKnowledgeBase__suggestForTicket', {

@@ -68,7 +68,7 @@ test.describe('C1 Party Search Picker backend wiring', () => {
     expect(response.data?.ErpParty__getParty, 'getParty must return null for non-existent ID').toBeNull();
   });
 
-  test('ErpParty__findReferences returns empty map for unregistered SPI', async ({ page }) => {
+  test('ErpParty__findReferences returns reference counts for registered SPI', async ({ page }) => {
     await loginAndNavigate(page, '/md-dashboard-main');
 
     const response = await page.evaluate(async () => {
@@ -84,12 +84,14 @@ test.describe('C1 Party Search Picker backend wiring', () => {
       return res.json();
     });
 
-    // Employee SPI port exists but no downstream impl registered → empty Map (no exception)
+    // Employee reference SPI is implemented in finance (ErpMdEmployeeReferenceCheckerImpl),
+    // so findReferences(EMPLOYEE) returns the employeeAdvance reference count as a
+    // Map serialized to [{k,v}] in GraphQL. Assert the SPI is wired and returns data.
     expect(response.errors, `GraphQL errors: ${JSON.stringify(response.errors)}`).toBeUndefined();
     const refs = response.data?.ErpParty__findReferences;
-    // unregistered SPI yields no references: platform may serialize as null,
-    // empty list, or empty object. Assert none of them disclose an entry.
-    const count = Array.isArray(refs) ? refs.length : refs && typeof refs === 'object' ? Object.keys(refs).length : 0;
-    expect(count, 'Employee findReferences must be empty (SPI unregistered)').toBe(0);
+    expect(Array.isArray(refs), 'findReferences must return a Map (serialized as [{k,v}] in GraphQL)').toBe(true);
+    const entry = refs.find((r: { k: string }) => r.k === 'employeeAdvance');
+    expect(entry, 'SPI should disclose employeeAdvance reference count').toBeDefined();
+    expect(typeof entry.v, 'reference count must be numeric').toBe('number');
   });
 });
