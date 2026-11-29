@@ -8,7 +8,7 @@ runAmisFormWrite({
     name: 'AMIS Form Write Partner',
   },
   dictFields: [
-    { label: ['类型', 'Partner Type'], option: ['CUSTOMER', '客户', 'Customer'] },
+    { label: ['partnerType', 'Partner Type'], option: ['CUSTOMER', '客户', 'Customer'] },
   ],
   editTextField: { name: 'name', value: 'AMIS Form Write UPDATED' },
   verifySelection: 'id',

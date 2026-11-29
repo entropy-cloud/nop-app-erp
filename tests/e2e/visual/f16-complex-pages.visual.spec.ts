@@ -41,7 +41,7 @@ async function openFirstRowDrawer(page: Page, actionText: string[]): Promise<Loc
 }
 
 test.describe('F16 — complex pages flux DOM rendering (low-risk batch)', () => {
-  test('finance ErpFinVoucher edit drawer renders quickTemplate + autoBalance buttons', async ({ page }) => {
+  test('finance ErpFinVoucher edit drawer renders quickTemplate button + balanceBadge', async ({ page }) => {
     await navigateAndWaitForCrud(page, '/ErpFinVoucher-main');
     const drawer = await openFirstRowDrawer(page, ['编辑', 'Edit']);
     if (!drawer) {
@@ -52,9 +52,11 @@ test.describe('F16 — complex pages flux DOM rendering (low-risk batch)', () =>
       async () => drawer.locator('button:has-text("快捷模板")').count(),
       { timeout: 20_000, message: 'quickTemplate button should render' },
     ).toBeGreaterThan(0);
+    // The autoBalance button was intentionally removed; the balanceBadge text
+    // is now the live 借贷平衡 / 借贷不平衡 indicator.
     await expect.poll(
-      async () => drawer.locator('button').filter({ hasText: /刷新合计|借贷自动平衡/ }).count(),
-      { timeout: 10_000 },
+      async () => drawer.getByText(/借贷平衡|借贷不平衡/).count(),
+      { timeout: 10_000, message: 'balanceBadge should render 借贷平衡 / 借贷不平衡' },
     ).toBeGreaterThan(0);
   });
 

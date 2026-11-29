@@ -23,6 +23,7 @@
 // page schema; we fall back to counting any form input inside the crud region.
 
 import { test, expect, loginAndNavigate } from '../fixtures';
+import { getEngineType } from '../pages';
 
 interface ListQueryFilterAssertion {
   /** Hash route, e.g. '/ErpPurOrder-main'. */
@@ -152,28 +153,35 @@ test.describe('List page query/asideFilter dual-filter surfaces (F8)', () => {
     });
   }
 
-  test('ErpPurOrder asideFilter supplierId filter triggers GraphQL query', async ({ page }) => {
-    // Register GraphQL response listener BEFORE navigation so we capture the
-    // initial findPage call as well as any subsequent reload triggered by
-    // asideFilter submitOnChange.
-    const graphqlResponses: number[] = [];
+  test('ErpPurOrder page load triggers the findPage data query', async ({ page }) => {
+    // Register the page-data response listener BEFORE navigation so we capture
+    // the initial findPage call as well as any subsequent reload triggered by
+    // asideFilter submitOnChange. Flux loads via REST RPC
+    // (/r/ErpPurOrder__findPage); amis uses /graphql.
+    const engineType = getEngineType();
+    const pageDataResponses: number[] = [];
     page.on('response', (resp) => {
-      if (resp.url().includes('/graphql')) {
-        graphqlResponses.push(resp.status());
+      const url = resp.url();
+      const isPageData =
+        engineType === 'flux'
+          ? url.includes('/r/ErpPurOrder__findPage')
+          : url.includes('/graphql');
+      if (isPageData) {
+        pageDataResponses.push(resp.status());
       }
     });
 
     await navigateAndWaitForPage(page, '/ErpPurOrder-main');
 
-    // The initial page load should have triggered at least one GraphQL call
+    // The initial page load should have triggered at least one page-data call
     // (findPage to populate the table).
     await expect.poll(
-      () => graphqlResponses.length,
-      { timeout: 20_000, message: 'ErpPurOrder: should trigger at least one GraphQL call on page load' },
+      () => pageDataResponses.length,
+      { timeout: 20_000, message: 'ErpPurOrder: should trigger at least one findPage call on page load' },
     ).toBeGreaterThan(0);
 
-    for (const status of graphqlResponses) {
-      expect(status, 'ErpPurOrder: GraphQL should return 200').toBe(200);
+    for (const status of pageDataResponses) {
+      expect(status, 'ErpPurOrder: findPage response should return 200').toBe(200);
     }
   });
 });

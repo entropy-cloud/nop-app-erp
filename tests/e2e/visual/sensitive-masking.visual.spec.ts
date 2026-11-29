@@ -7,7 +7,7 @@
 // logistics (apiKey / apiSecret) sensitive fields.
 //
 // Assertion strategy (DOM text, not pixel):
-//   - list grid col: hr bankAccountId renders `****NNNN` (right-4 mask)
+//   - list grid col: hr bankAccountId renders `********` (FULL mask; backend returns `******`)
 //   - view form cells: hr idCardNo `X******NNNN`, mobilePhone `NNN****NNNN`;
 //     logistics apiKey `XX****NNNN`, apiSecret `****NNNN`
 //
@@ -37,7 +37,7 @@ const LOG_CFG_CODE = 'LOG-MASK-CFG-E2E';
 const HR_SEED = {
   idCardNo: '110101199001011234', // tpl: LEFT(.,1)+'******'+RIGHT(.,4) -> '1******1234'
   mobilePhone: '13812340000', // tpl: LEFT(.,3)+'****'+RIGHT(.,4) -> '138****0000'
-  bankAccountId: '1', // existing ErpMdBankAccount id; tpl: '****'+RIGHT(.,4) -> '****1'
+  bankAccountId: '1', // existing ErpMdBankAccount id; backend now returns FULL '******' -> tpl yields '********'
   socialSecurityNo: 'SH123456789', // tpl: '******' (fully masked)
 };
 const HR_MASKS = {
@@ -45,6 +45,7 @@ const HR_MASKS = {
   mobilePhone: '138****0000',
   socialSecurityNo: '******',
 };
+const HR_BANK_FULL_MASK = '********';
 
 // logistics seed values + expected masks.
 // NOTE: apiKey/apiSecret are xmeta published="false" (write-only credentials — the
@@ -143,18 +144,22 @@ test.describe('Sensitive field masking (hr + logistics)', () => {
       await navigateTo(page, '/ErpHrEmployee-main');
       await expect(page.locator('table tbody tr').first()).toBeVisible({ timeout: 30_000 });
 
-      // --- list grid: bankAccountId col renders `****N..` mask (FK id masked) ---
-      // bankAccountId is col ~9 (beyond AMIS virtualization viewport), so scroll right.
+      // --- list grid: bankAccountId col renders the FULL `********` mask ---
+      // Backend now returns `******` for bankAccountId, so the client tpl yields
+      // `********` — masked string present, no plaintext digits in the mask.
+      // bankAccountId is col ~9 (beyond virtualization viewport), so scroll right.
       await scrollTableRight(page);
       await expect
         .poll(
-          async () => {
-            const body = (await page.textContent('body')) || '';
-            return /\*{4}\d+/.test(body);
-          },
-          { timeout: 20_000, message: 'hr list bankAccountId should render ****N mask' },
+          async () => (await page.textContent('body')) || '',
+          { timeout: 20_000, message: 'hr list bankAccountId should render FULL ******** mask' },
         )
-        .toBe(true);
+        .toContain(HR_BANK_FULL_MASK);
+      const listBody = (await page.textContent('body')) || '';
+      expect(
+        listBody,
+        'hr list bankAccountId mask must not include plaintext digits',
+      ).not.toMatch(/\*{4}\d/);
 
       // --- view drawer: idCardNo / mobilePhone / socialSecurityNo masked ---
       await openViewForRow(page, HR_MASK_CODE);

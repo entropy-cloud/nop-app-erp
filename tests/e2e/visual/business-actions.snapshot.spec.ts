@@ -299,6 +299,12 @@ async function driveModeB(page: Page, setup: ModeBSetup, actionLabel: string, su
     if (!saved?.id) throw new Error(`[M2.2-B] __save for ${setup.entity} returned no id`);
 
     const crud = await reloadMatrixList(page, setup.entity);
+    if (setup.entity === 'ErpInvStockMove') {
+      // Default order puts the freshly-saved row on page 4 of 37. Filter by
+      // code via the query form (PageObject/adapter, no raw selectors) so the
+      // row is on page 1 before we look for it.
+      await crud.search('code', setup.cleanupFilterValue);
+    }
     const row = await crud.findRowByText(setup.cleanupFilterValue);
     if (!row) throw new Error(`[M2.2-B] row ${setup.cleanupFilterValue} not found in ${setup.entity} list`);
     await engine.rowAction(row, new RegExp(actionLabel));
@@ -316,6 +322,12 @@ async function driveModeB(page: Page, setup: ModeBSetup, actionLabel: string, su
     }
     await page.waitForLoadState('networkidle', { timeout: 10_000 }).catch(() => {});
     await page.waitForTimeout(500);
+
+    if (setup.entity === 'ErpInvStockMove') {
+      // Re-apply the code filter after the refresh so the post-execution row
+      // remains on the current page for findRowByText.
+      await crud.search('code', setup.cleanupFilterValue);
+    }
 
     // Mask the seq-generated id cell of the self-contained row (cross-run drift).
     // Runtime probe: this flux build renders table cells WITHOUT data-field
