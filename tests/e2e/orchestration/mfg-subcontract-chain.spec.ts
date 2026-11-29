@@ -40,13 +40,13 @@ import {
  *      （relatedBillType=ERP_MFG_SUBCONTRACT_RECEIPT）各存在一条。
  *   3. 三段 GL 凭证 + assertVoucherLines 凭证行精确数值断言：
  *      SUBCONTRACT_ISSUE `{code}-SI` Dr 1408 委外物资 10 / Cr 1401 原材料 10
- *      SUBCONTRACT_RECEIPT `{code}-SR` Dr 1405 产成品 50 / Cr 1408 委外物资 50
+ *      SUBCONTRACT_RECEIPT `{code}-SR` Dr 1405 产成品 60 / Cr 1408 委外物资 60
  *      SUBCONTRACT_FEE `{code}-SF` Dr 1408 委外物资 50 / Cr 2202 应付账款 50
  *   4. posted=true（COMPLETED 后由 postProcessingFee 标记）。
  *   5. 非法迁移守卫（DRAFT 直接 issueMaterials 抛 ERR_SUBCONTRACT_ILLEGAL_STATUS_TRANSITION）。
  *
  * 确定性期望值（见 helper SUBCONTRACT_EXPECT）：组件用量 2 × moving-average unitCost 5 = issueCost 10；
- *   processingFee 50；receivedQty 1 → receiptUnitCost 50/1 = 50 → receiptCost 50。
+ *   processingFee 50 + 发料 10；receivedQty 1 → receiptUnitCost 60/1 = 60 → receiptCost 60（P1-CK-mfg3-001）。
  *
  * 清理：链路创建不可逆下游产物（库存流水/余额、GL 凭证），全栈共享同一 H2 实例，不清理会污染
  *   下游数值断言基线。finally 调 cleanupSubcontract 逐域逻辑删除。
@@ -454,7 +454,7 @@ test.describe('manufacturing SubcontractOrder full lifecycle orchestration brows
         { subjectCode: '1401', dcDirection: 'CREDIT', debitAmount: 0, creditAmount: -SUBCONTRACT_EXPECT.issueCost },
       ]);
 
-      // SUBCONTRACT_RECEIPT 红字：Dr 1405=-receiptCost / Cr 1408=-receiptCost
+      // SUBCONTRACT_RECEIPT 红字：Dr 1405=-60 / Cr 1408=-60（receiptCost=加工费50+发料10，P1-CK-mfg3-001）
       const revReceiptVid = await findVoucherIdByBillCode(page, r.codes.order + '-SR', 'REVERSAL');
       expect(revReceiptVid, 'SUBCONTRACT_RECEIPT REVERSAL voucher should exist').toBeTruthy();
       await assertVoucherLines(page, revReceiptVid, [

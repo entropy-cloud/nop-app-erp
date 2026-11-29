@@ -29,7 +29,7 @@ import {
  *   - `MaintenanceExpensePostingDispatcher.buildEvent:79`：`linkedVisit = maintenance.getMaintenanceVisitId() != null`。
  *   - `MaintenanceExpenseAcctDocProvider.createFacts:60-64`：
  *       linkedVisit=true  → Dr 6602 / **Cr 2502 维修中转清算**（备件已由 mnt 出库，不再贷存货）。
- *       linkedVisit=false → Dr 6602 / Cr 1002 银行存款（独立维修，无关联备件出库）。
+ *       linkedVisit=false → Dr 6602 / Cr 1403 存货（SPARE_PART 消耗；无备件行时才 Cr 1002 银行）。
  *
  * 跨域并存防双重扣减语义：
  *   - mnt `MAINTENANCE_ISSUE`：Dr 6602 维修费用 / Cr 1403 存货（备件实物出库，50）。
@@ -37,8 +37,8 @@ import {
  *   备件 50 元成本仅由 mnt 一次贷记 1403 存货；assets 不再贷 1403，改贷 2502 中转清算，
  *   两域凭证加总不重复扣减存货。
  *
- * 对照（测试 2，linkedVisit=false）：assets 独立维修无关联 visit → Cr 1002 银行存款（与 0215-1
- * `ast-maintenance.action.spec.ts` 路径一致，确认分支差异）。
+ * 对照（测试 2，linkedVisit=false）：assets 独立维修且费用均为 SPARE_PART → Cr 1403 存货（P2-CK-ast2-013，
+ * 与 linkedVisit=true 的 Cr 2502 分支区分）。
  *
  * Phase 1 Decision（Explore 裁定）：
  *   - 测试专用备件物料隔离（非种子 MAT-001），对齐 0704-2/0606-2 范式，使 mnt 备件出库 unitCost
@@ -53,7 +53,7 @@ import {
  *     mnt MAINTENANCE_ISSUE Dr 6602=50 / Cr 1403=50；
  *     assets MaintenanceCost SPARE_PART=50 → totalCost=50 → MAINTENANCE_EXPENSE Dr 6602=50 / Cr 2502=50。
  *   测试 2（linkedVisit=false 对照）：assets MaintenanceCost SPARE_PART=80 → totalCost=80
- *     → MAINTENANCE_EXPENSE Dr 6602=80 / Cr 1002=80。
+ *     → MAINTENANCE_EXPENSE Dr 6602=80 / Cr 1403=80。
  *
  * 清理（依赖反向顺序，两测试各自 try/finally 独立隔离）：
  *   测试 1：assets 凭证（billHeadCode=maintenance.code）→ mnt 凭证（billHeadCode=usage.code+"-MI"）
@@ -260,7 +260,7 @@ test.describe('maintenance × assets linked-visit anti-double-deduct (cross-doma
     }
   });
 
-  test('linkedVisit=false 对照: assets MAINTENANCE_EXPENSE Dr6602/Cr1002 bank (independent maintenance, no visit link)', async ({ page }) => {
+  test('linkedVisit=false 对照: assets MAINTENANCE_EXPENSE Dr6602/Cr1403 inventory (SPARE_PART, no visit link)', async ({ page }) => {
     await loginAndNavigate(page, '/ErpAstMaintenance-main');
 
     // assets 独立维修：createMaintenance 不传 maintenanceVisitId → linkedVisit=false
@@ -310,11 +310,11 @@ test.describe('maintenance × assets linked-visit anti-double-deduct (cross-doma
       expect(posted.posted, 'MAINTENANCE_EXPENSE posting → posted=true').toBe(true);
 
       // assets MAINTENANCE_EXPENSE 凭证行精确数值断言：
-      // linkedVisit=false → Dr 6602 维修费用=80 / Cr 1002 银行存款=80（独立维修无关联备件出库）
+      // linkedVisit=false → Dr 6602 维修费用=80 / Cr 1403 存货=80（SPARE_PART 消耗，P2-CK-ast2-013）
       const astVoucherId = await findVoucherIdByBillCode(page, mntCode, 'NORMAL');
       await assertVoucherLines(page, astVoucherId, [
         { subjectCode: '6602', dcDirection: 'DEBIT', debitAmount: ASSET_COST_2, creditAmount: 0 },
-        { subjectCode: '1002', dcDirection: 'CREDIT', debitAmount: 0, creditAmount: ASSET_COST_2 },
+        { subjectCode: '1403', dcDirection: 'CREDIT', debitAmount: 0, creditAmount: ASSET_COST_2 },
       ]);
     } finally {
       // 清理：assets 凭证 → 费用行 → 维修工单

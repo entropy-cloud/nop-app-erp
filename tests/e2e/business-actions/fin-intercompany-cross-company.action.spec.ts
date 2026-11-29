@@ -34,7 +34,7 @@ import {
  *       对称性断言（Decision C：SO 执行方=卖方；AR 始终在 seller、AP 始终在 buyer）
  *   (3) **reverseApprove 红冲** —— PO approve → reverseApprove → 原配对凭证 isReversed=true +
  *       红冲凭证行借贷互换（按 Phase 1 期望值表：dcDirection 不变 + debit↔credit 互换）
- *   (4) **同法人控制对照** —— 同法人组织（种子 ERP-CO id=2，无转移定价规则）PO/SO approve →
+ *   (4) **同法人控制对照** —— 新建 COMPANY 组织（无转移定价规则，种子 org2 已被 ICTP-001 覆盖）PO/SO approve →
  *       显式断言无 INTERCOMPANY 凭证（counterparty=null → skip 零凭证）
  *
  * **自包含跨法人 setup**（不复用固定 orgId=2 的 `runP2pChain`/`runO2cChain`——同法人 skip 无配对凭证）：
@@ -309,12 +309,18 @@ test.describe('Finance intercompany cross-company PO/SO paired voucher browser-l
     }
   });
 
-  test('(4) same-legal-entity control: PO/SO approve on seed org (no transfer pricing rule) → no INTERCOMPANY vouchers', async ({ page }) => {
+  test('(4) same-legal-entity control: PO/SO approve on fresh org (no transfer pricing rule) → no INTERCOMPANY vouchers', async ({ page }) => {
     await loginAndNavigate(page, '/ErpPurOrder-main');
 
-    // 种子 ERP-CO id=2 是 COMPANY 法人根，但无转移定价规则 → resolveCounterpartyLegalEntity 返回 null → skip 零凭证
-    const po = await setupOrder(page, 'ErpPurOrder', 'ErpPurOrderLine', SEED.ORG, 'supplierId', SUPPLIER, PO_WITH_TAX, 'receiveStatus');
-    const so = await setupOrder(page, 'ErpSalOrder', 'ErpSalOrderLine', SEED.ORG, 'customerId', CUSTOMER, SO_WITH_TAX, 'deliveryStatus');
+    // fresh COMPANY 法人根，无转移定价规则（种子 org2 已有 ICTP-001 org1→org2 active）→
+    // resolveCounterpartyLegalEntity 返回 null → skip 零凭证
+    const noRuleOrg = await createViaSave(
+      page, 'ErpMdOrganization',
+      { code: `IC-NO-RULE-${Date.now()}`, name: 'E2E 无转移定价法人', orgType: 'COMPANY', status: 'ACTIVE', functionalCurrencyId: CURRENCY },
+      'id',
+    );
+    const po = await setupOrder(page, 'ErpPurOrder', 'ErpPurOrderLine', noRuleOrg.id, 'supplierId', SUPPLIER, PO_WITH_TAX, 'receiveStatus');
+    const so = await setupOrder(page, 'ErpSalOrder', 'ErpSalOrderLine', noRuleOrg.id, 'customerId', CUSTOMER, SO_WITH_TAX, 'deliveryStatus');
     try {
       await callMutationOk(page, 'ErpPurOrder', 'submitForApproval', { id: po.orderId }, 'id');
       await callMutationOk(page, 'ErpPurOrder', 'approve', { id: po.orderId }, 'id');
@@ -334,6 +340,7 @@ test.describe('Finance intercompany cross-company PO/SO paired voucher browser-l
     } finally {
       await cleanupOrder(page, po);
       await cleanupOrder(page, so);
+      await deleteById(page, 'ErpMdOrganization', noRuleOrg.id);
     }
   });
 });

@@ -1130,11 +1130,11 @@ export interface SubcontractMrpReleaseResult {
  * 期望值（确定性派生）：
  *   组件备货 10 × unitCost 5 → moving-average unitCost 5。
  *   发料 line.quantity 2 × unitCost 5 = issueCost 10（组件为测试专用物料，无种子余额混合）。
- *   加工费 processingFee 50；收货 receivedQty 1 → receiptUnitCost 50/1 = 50 → receiptCost 50。
+ *   加工费 processingFee 50 + 发料 10；收货 receivedQty 1 → receiptUnitCost 60/1 = 60 → receiptCost 60（P1-CK-mfg3-001）。
  *
  * 凭证科目分解（SubcontractPostingDispatcher billHeadCode 后缀 -SI/-SR/-SF）：
  *   SUBCONTRACT_ISSUE  Dr 1408 委外物资 / Cr 1401 原材料（SUBJECT_FINISHED_GOODS=1401）—— issueCost 10。
- *   SUBCONTRACT_RECEIPT Dr 1405 产成品 / Cr 1408 委外物资 —— receiptCost 50。
+ *   SUBCONTRACT_RECEIPT Dr 1405 产成品 / Cr 1408 委外物资 —— receiptCost 60。
  *   SUBCONTRACT_FEE     Dr 1408 委外物资 / Cr 2202 应付账款 —— processingFee 50。
  */
 export const SUBCONTRACT_EXPECT = {
@@ -1144,8 +1144,8 @@ export const SUBCONTRACT_EXPECT = {
   issueCost: 10,
   processingFee: 50,
   receivedQty: 1,
-  receiptUnitCost: 50,
-  receiptCost: 50,
+  receiptUnitCost: 60,
+  receiptCost: 60,
 } as const;
 
 const SUB_BDATE = '2026-07-13';

@@ -298,7 +298,8 @@ test.describe('Finance ErpFinBudgetScenario rollForward (3 strategies) + carryFo
       );
       expect(after.fiscalYear, '__get should confirm fiscalYear 2025').toBe(2025);
       expect(after.docStatus, '__get should confirm DRAFT').toBe('DRAFT');
-      expect(after.approveStatus, '__get should confirm approveStatus DRAFT').toBe('DRAFT');
+      // production 在 rollForward 中显式置 APPROVE_STATUS_UNSUBMITTED（P2-CK-fin3-006），非 DRAFT
+      expect(after.approveStatus, '__get should confirm approveStatus UNSUBMITTED').toBe('UNSUBMITTED');
       expect(after.parentScenarioId, '__get should confirm parentScenarioId → source').toBe(setup.source.id);
 
       // 目标方案行金额 100% 复制 = 1000
@@ -396,8 +397,8 @@ test.describe('Finance ErpFinBudgetScenario rollForward (3 strategies) + carryFo
       expect(after.docStatus, '__get should confirm source CLOSED').toBe('CLOSED');
 
       setup.carryBillCode = `CARRY-FORWARD-${setup.source.code}-${setup.target.code}`;
-      // REMAINING_FULL：1000 − 400 = 600（appendCarryForwardLines 写 subjectCode=CARRY-FORWARD-{sourceCode}）
-      const carried = await findBudgetLineAmount(page, setup.target.id, `CARRY-FORWARD-${setup.source.code}`);
+      // REMAINING_FULL：1000 − 400 = 600（appendCarryForwardLines 复用源行 subjectCode）
+      const carried = await findBudgetLineAmount(page, setup.target.id, subjectCode);
       expect(carried, 'REMAINING_FULL carried amount = budget − actual = 600').toBe(600);
 
       const logCount = await countBudgetCarryForwardLogs(page, setup.source.id);
@@ -431,7 +432,7 @@ test.describe('Finance ErpFinBudgetScenario rollForward (3 strategies) + carryFo
 
       setup.carryBillCode = `CARRY-FORWARD-${setup.source.code}-${setup.target.code}`;
       // REMAINING_RATIO：(1000−400) × 0.5 = 300（config erp-fin.budget-carry-forward-ratio 默认 0.5）
-      const carried = await findBudgetLineAmount(page, setup.target.id, `CARRY-FORWARD-${setup.source.code}`);
+      const carried = await findBudgetLineAmount(page, setup.target.id, subjectCode);
       expect(carried, 'REMAINING_RATIO carried amount = remaining × 0.5 = 300').toBe(300);
     } finally {
       await cleanupCarryForward(page, setup);
@@ -461,8 +462,8 @@ test.describe('Finance ErpFinBudgetScenario rollForward (3 strategies) + carryFo
       expect(updated.docStatus, 'source scenario should transition to CLOSED').toBe('CLOSED');
 
       setup.carryBillCode = `CARRY-FORWARD-${setup.source.code}-${setup.target.code}`;
-      // USED_FULL：actual = 400
-      const carried = await findBudgetLineAmount(page, setup.target.id, `CARRY-FORWARD-${setup.source.code}`);
+      // USED_FULL：actual = 400（追加行沿用源行 subjectCode）
+      const carried = await findBudgetLineAmount(page, setup.target.id, subjectCode);
       expect(carried, 'USED_FULL carried amount = actual = 400').toBe(ACTUAL_AMOUNT);
     } finally {
       await cleanupCarryForward(page, setup);

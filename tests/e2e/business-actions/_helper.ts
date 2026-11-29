@@ -101,7 +101,8 @@ export async function callMutationOk(
  *
  * 机制：经 `/r/LoginApi__login` REST 登录取 accessToken（纯 HTTP，无 UI 表单依赖），单次调用
  * 显式注入 `Authorization: Bearer` header（与 GraphQLClient P2.4 修正同机制——server 对 header
- * 与 cookie 双接受）。不触碰浏览器 cookie 会话：page 后续 GraphQLClient 调用仍为原身份。
+ * 与 cookie 双接受）。POST 后还原__Host-nop-token cookie（server 响应会覆写为 as-user token），
+ * 使 page 后续 GraphQLClient 调用仍为原身份。
  */
 export async function callMutationOkAsUser(
   page: Page,
@@ -112,6 +113,9 @@ export async function callMutationOkAsUser(
   selection = 'id',
   password = '123',
 ): Promise<any> {
+  // server 每次 /graphql 响应会把 __Host-nop-token 写成当前调用者 token；as-user POST 后必须还原 admin cookie，
+  // 否则后续 verifyState/cleanup（GraphQLClient 从 cookie 取 token）将以审批人身份执行。
+  const adminTokenCookie = (await page.context().cookies()).find((c) => c.name === '__Host-nop-token');
   const loginResp = await page.request.post('/r/LoginApi__login', {
     data: { loginType: 1, principalId: username, principalSecret: password },
   });
@@ -124,6 +128,9 @@ export async function callMutationOkAsUser(
     headers: { Authorization: `Bearer ${token}` },
     data: { query },
   });
+  if (adminTokenCookie) {
+    await page.context().addCookies([adminTokenCookie]);
+  }
   const json: any = await resp.json();
   const errors = json?.errors ?? null;
   const data = json?.data?.[`${entityName}__${action}`] ?? null;

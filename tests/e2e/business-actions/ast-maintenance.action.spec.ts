@@ -19,7 +19,7 @@ import { cleanupVoucherByBillCode, findVoucherIdByBillCode, assertVoucherLines }
  * 费用化/资本化双路径过账触发可观测性（posted 标志翻转）+ reverse 红冲 + cancel 异常路径。
  *
  * 0742-1 叠加双路径凭证行精确数值断言：
- *   - MAINTENANCE_EXPENSE：Dr 6602 / Cr 1002，金额=totalCost=300；红冲同向取负。
+ *   - MAINTENANCE_EXPENSE：Dr 6602=300 / Cr 1403=100(SPARE_PART) / Cr 1002=200(LABOR)，共 3 行；红冲同向取负（P2-CK-ast2-013）。
  *   - MAINTENANCE_CAPITALIZATION：Dr 1601 / Cr 1002，金额=capitalizedAmount=250；红冲同向取负。
  *
  * 权威状态机（ErpAstMaintenanceProcessor，maintenance-status 字典）：
@@ -28,8 +28,8 @@ import { cleanupVoucherByBillCode, findVoucherIdByBillCode, assertVoucherLines }
  *   cancel: DRAFT/SUBMITTED → CANCELLED
  *
  * 双路径裁决：
- *   - EXPENSE（费用化）：post → MAINTENANCE_EXPENSE 凭证 Dr 6602(维修费用) / Cr 1002(银行存款，
- *     独立维修无 maintenanceVisitId)。科目均已在种子（6602 经 0215-1 补齐，1002 种子 id=2）。
+ *   - EXPENSE（费用化）：post → MAINTENANCE_EXPENSE 凭证 Dr 6602(维修费用) / Cr 1403(SPARE_PART 备件消耗)
+ *     / Cr 1002(其余费用，银行存款)。科目均已在种子。
  *   - CAPITALIZE（资本化）：post → 资产原值增量 + 折旧重算 + MAINTENANCE_CAPITALIZATION 凭证
  *     Dr 1601(固定资产) / Cr 1002(银行存款)。1601 经 0215-1 补齐。
  *
@@ -118,7 +118,7 @@ test.describe('assets ErpAstMaintenance lifecycle (EXPENSE + CAPITALIZE dual pat
         page, 'ErpAstMaintenance', 'approve', { id: mnt.id }, 'id status',
       );
 
-      // post → POSTED + MAINTENANCE_EXPENSE 凭证（Dr 6602 / Cr 1002）
+      // post → POSTED + MAINTENANCE_EXPENSE 凭证（Dr 6602 / Cr 1403 / Cr 1002）
       const posted = await callMutationOk(
         page, 'ErpAstMaintenance', 'post', { id: mnt.id }, 'id status posted',
       );
@@ -129,14 +129,15 @@ test.describe('assets ErpAstMaintenance lifecycle (EXPENSE + CAPITALIZE dual pat
       expect(verified.status, '__get should confirm POSTED').toBe('POSTED');
       expect(verified.posted, '__get should confirm posted=true').toBe(true);
 
-      // MAINTENANCE_EXPENSE 正向凭证行精确数值断言（0742-1）：
-      //   Dr 6602(维修费用) / Cr 1002(银行存款，独立维修 linkedVisit=false)，金额=totalCost=300
-      // 金额派生：LABOR(200) + SPARE_PART(100) = totalCost 300。billHeadCode = mntCode。
+      // MAINTENANCE_EXPENSE 正向凭证行精确数值断言（0742-1 + P2-CK-ast2-013）：
+      //   Dr 6602(维修费用) 300 / Cr 1403(SPARE_PART 存货) 100 / Cr 1002(银行存款) 200，共 3 行。
+      // 金额派生：LABOR(200) → 1002；SPARE_PART(100) → 1403；totalCost 300。billHeadCode = mntCode。
       const expNormalVoucherId = await findVoucherIdByBillCode(page, mntCode, 'NORMAL');
       expect(expNormalVoucherId, 'MAINTENANCE_EXPENSE NORMAL voucher should exist').toBeTruthy();
       await assertVoucherLines(page, expNormalVoucherId, [
         { subjectCode: '6602', dcDirection: 'DEBIT', debitAmount: 300, creditAmount: 0 },
-        { subjectCode: '1002', dcDirection: 'CREDIT', debitAmount: 0, creditAmount: 300 },
+        { subjectCode: '1403', dcDirection: 'CREDIT', debitAmount: 0, creditAmount: 100 },
+        { subjectCode: '1002', dcDirection: 'CREDIT', debitAmount: 0, creditAmount: 200 },
       ]);
 
       // reverse → COMPLETED + 红冲凭证 + posted=false
@@ -151,18 +152,17 @@ test.describe('assets ErpAstMaintenance lifecycle (EXPENSE + CAPITALIZE dual pat
       expect(verifiedRev.status, '__get should confirm COMPLETED after reverse').toBe('COMPLETED');
       expect(verifiedRev.posted, '__get should confirm posted=false').toBe(false);
 
-      // MAINTENANCE_EXPENSE 红冲凭证行断言（0742-1）：REVERSAL 同向取负（Dr 6602=-300 / Cr 1002=-300）
+      // MAINTENANCE_EXPENSE 红冲凭证行断言：REVERSAL 同向取负（6602=-300 / 1403=-100 / 1002=-200）
       const expReversalVoucherId = await findVoucherIdByBillCode(page, mntCode, 'REVERSAL');
       expect(expReversalVoucherId, 'MAINTENANCE_EXPENSE REVERSAL voucher should exist').toBeTruthy();
       await assertVoucherLines(page, expReversalVoucherId, [
         { subjectCode: '6602', dcDirection: 'DEBIT', debitAmount: -300, creditAmount: 0 },
-        { subjectCode: '1002', dcDirection: 'CREDIT', debitAmount: 0, creditAmount: -300 },
+        { subjectCode: '1403', dcDirection: 'CREDIT', debitAmount: 0, creditAmount: -100 },
+        { subjectCode: '1002', dcDirection: 'CREDIT', debitAmount: 0, creditAmount: -200 },
       ]);
-
-      // 清理凭证（billHeadCode=mntCode，NORMAL+REVERSAL）
-      await cleanupVoucherByBillCode(page, mntCode);
     } finally {
-      // finally 兜底：费用行 → 维修工单
+      // finally 兜底：凭证（billHeadCode=mntCode，NORMAL+REVERSAL）→ 费用行 → 维修工单
+      await cleanupVoucherByBillCode(page, mntCode);
       await deleteByFilter(page, 'ErpAstMaintenanceCost', eqFilter('maintenanceId', mnt.id));
       await deleteById(page, 'ErpAstMaintenance', mnt.id);
     }

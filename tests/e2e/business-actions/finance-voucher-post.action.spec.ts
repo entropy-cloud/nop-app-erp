@@ -21,7 +21,7 @@ import type { Page } from '@playwright/test';
  *   (c) `post` 返回 Long scalar（非实体），不经选择集——直接构造 `mutation($e:PostingEventInput){ ErpFinVoucher__post(event:$e) }`
  *       原始查询（与 2004-2 `reverse` scalar Long 处理范式一致），不与 `_helper.ts callMutation`（总包选择集）兼容。
  *
- * 幂等语义：源单据已过账（按业财回链 ErpFinVoucherBillR 反查 NORMAL+POSTED+未冲销凭证）返回 null。
+ * 幂等语义：源单据已过账（按业财回链 ErpFinVoucherBillR 反查 NORMAL+POSTED+未冲销凭证）返回已存在凭证 id，不新建凭证。
  *
  * 注意：ErpFinVoucher 是过账产物本身，`posted` 字段是源单据标记不是凭证标记——凭证 docStatus=POSTED 才是
  * 凭证级过账标记。本 spec 断言凭证头字段（code/voucherType/postingType/docStatus/totalDebit/totalCredit）+
@@ -37,7 +37,7 @@ const BDATE = '2026-07-09'; // 落在种子 OPEN 期间 2026-07（id=1，resolve
 const POSTING_EVENT_INPUT = 'PostingEventInput';
 
 /**
- * 经 `ErpFinVoucher__post(event:$e)` 创建过账凭证。返回新凭证 id；幂等命中（源单已过账）返回 null。
+ * 经 `ErpFinVoucher__post(event:$e)` 创建过账凭证。返回新凭证 id；幂等命中（源单已过账）返回已存在凭证 id。
  *
  * `post` 返回 Long scalar，故直接构造原始 mutation（无选择集），event 经 GraphQL variable + 显式 input 类型。
  */
@@ -79,7 +79,7 @@ function buildLandedCostEvent(billHeadCode: string): Record<string, unknown> {
 }
 
 test.describe('finance ErpFinVoucher manual post (LANDED_COST)', () => {
-  test('happy path: post creates voucher with head + lines, idempotent re-post returns null', async ({ page }) => {
+  test('happy path: post creates voucher with head + lines, idempotent re-post returns existing voucher id', async ({ page }) => {
     await loginAndNavigate(page, '/ErpFinVoucher-main');
 
     const billHeadCode = `E2E-VCH-POST-happy-${Date.now()}`;
@@ -120,10 +120,10 @@ test.describe('finance ErpFinVoucher manual post (LANDED_COST)', () => {
         { subjectCode: '2202', dcDirection: 'CREDIT', debitAmount: 0, creditAmount: 100 },
       ]);
 
-      // 幂等路径：重复 post 同 billHeadCode → 返回 null（源单已过账，alreadyPosted 命中）
+      // 幂等路径：重复 post 同 billHeadCode → 返回已存在凭证 id（源单已过账，alreadyPosted 命中）
       const { voucherId: idempotentId, errors: idempotentErrors } = await postVoucher(page, event);
       expect(idempotentErrors, 'idempotent re-post should not return GraphQL errors').toBeNull();
-      expect(idempotentId, 'idempotent re-post should return null (already posted)').toBeNull();
+      expect(idempotentId, 'idempotent re-post should return existing voucher id').toBe(voucherId);
     } finally {
       // 清理：按 billHeadCode 删凭证行+凭证+回链（post 仅写 voucher/voucher_line/voucher_bill_r，不写 gl_balance）
       await cleanupVoucherByBillCode(page, billHeadCode);
