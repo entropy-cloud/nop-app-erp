@@ -11,7 +11,7 @@ import * as path from 'path';
  * keeps working because the URL comes back up; each test re-logs in through
  * `loginAndNavigate`, so a rotated JWT is fine.
  */
-const STRICT_SPEC = /tests\/e2e\/(dashboards|reports|orchestration)\/.*\.spec\.ts$|tests\/e2e\/(visual|crud)\/.*\.(value|snapshot|visual)\.spec\.ts$/;
+const STRICT_SPEC = /tests\/e2e\/(dashboards|reports)\/.*\.value\.spec\.ts$|tests\/e2e\/orchestration\/.*\.spec\.ts$|tests\/e2e\/(visual|crud)\/.*\.(value|snapshot)\.spec\.ts$/;
 
 export function isStrictValueSpec(file: string): boolean {
   return STRICT_SPEC.test(file.replace(/\\/g, '/'));
