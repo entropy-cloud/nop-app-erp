@@ -1,5 +1,6 @@
 import { test, expect, loginAndNavigate } from '../fixtures';
 import { GraphQLClient, getEngine } from '../pages';
+import { loginAsRole } from '../negative/_helper';
 import type { Page } from '@playwright/test';
 import * as zlib from 'zlib';
 import * as fs from 'fs';
@@ -58,12 +59,23 @@ export interface ReportValueAssertion {
   variables: Record<string, unknown>;
   responseKey: string;
   expectedTokens: string[];
+  /** 读路径脱敏角色：数值列（MD SKU 价格）对无授权用户返 null，
+   *  需以种子授权角色登录才能断言明文种子值。未指定则用平台 admin（nop）。 */
+  role?: string;
+  /** 脱敏为 null 的明文值：断言其不出现在渲染 HTML 中（值保留但不披露）。 */
+  absentTokens?: string[];
 }
 
 export function assertReportRenderedWithValue(cfg: ReportValueAssertion): void {
   test.describe(`${cfg.reportLabel} report render values`, () => {
     test('renderHtml returns HTML containing deterministic seed values', async ({ page }) => {
-      await loginAndNavigate(page, cfg.route);
+      if (cfg.role) {
+        // 仅确立身份：报表值由下方 GraphQL 裸调用取回，不依赖报表页面路由
+        //（部分授权角色的菜单路由不可达，但仍可调用 renderHtml）。
+        await loginAsRole(page, cfg.role);
+      } else {
+        await loginAndNavigate(page, cfg.route);
+      }
 
       const json: any = await new GraphQLClient(page).raw(cfg.query, cfg.variables);
       const html: string = json?.data?.[cfg.responseKey] ?? '';
@@ -76,6 +88,13 @@ export function assertReportRenderedWithValue(cfg: ReportValueAssertion): void {
           normalized.includes(normToken),
           `rendered HTML should contain token "${token}"`,
         ).toBe(true);
+      }
+      for (const token of cfg.absentTokens ?? []) {
+        const normToken = token.replace(/,/g, '');
+        expect(
+          normalized.includes(normToken),
+          `rendered HTML should NOT disclose masked token "${token}"`,
+        ).toBe(false);
       }
     });
   });

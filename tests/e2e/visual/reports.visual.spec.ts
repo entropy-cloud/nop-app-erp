@@ -233,13 +233,13 @@ assertReportRendered({
 assertReportRendered({
   reportLabel: 'hr-employee-net-balance',
   route: '/employee-net-balance',
-  expectedTokens: ['员工净余额报表', '张三员工往来', '员工欠公司'],
+  expectedTokens: ['员工净余额报表', '张三员工往来', 'Employee owes company'],
 });
 
 assertReportRendered({
   reportLabel: 'hr-payroll-simulation-comparison',
   route: '/payroll-simulation-comparison',
-  // simulationId is input-number (fillable). '赵明'/'部门小计' are data/labels.
+  // simulationId is input-number (fillable). '赵明'/'Department subtotal' are data/labels.
   fill: { simulationId: '1' },
-  expectedTokens: ['薪酬模拟对比报表', '赵明', '部门小计'],
+  expectedTokens: ['薪酬模拟对比报表', '赵明', 'Department subtotal'],
 });
