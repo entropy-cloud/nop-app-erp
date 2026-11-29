@@ -71,6 +71,7 @@ start() {
     fi
     export JAVA_TOOL_OPTIONS="$(jvm_options)"
     "$IBRUN_DEV" "$MODULE" "" --framework quarkus --profile test --port "$PORT" --start
+    wait_ready
     cp "$DEV_DIR/app.log" "$LOG" 2>/dev/null || true
   else
     echo "nop-ib launcher unavailable; falling back to traditional java -jar" >&2
