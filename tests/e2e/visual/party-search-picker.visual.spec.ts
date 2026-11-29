@@ -77,7 +77,7 @@ test.describe('C1 Party Search Picker backend wiring', () => {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           query: `query {
-            ErpParty__findReferences(partyType: "EMPLOYEE", partyId: "1") { k v }
+            ErpParty__findReferences(partyType: "EMPLOYEE", partyId: "1")
           }`,
         }),
       });

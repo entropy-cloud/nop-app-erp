@@ -40,9 +40,8 @@ test.describe('CS ticket KB suggestion smoke', () => {
 
     await subjectInput.fill('打印机故障');
 
-    // kbSuggestion data-source lives on the 审计信息 tab (sendOn: subject.length >= 2),
-    // so it only mounts once that tab is activated.
-    await engine.switchToTab(page, '审计信息');
+    // kbSuggestion data-source lives on the 基本信息 tab next to the subject field,
+    // so it is mounted while the subject is typed.
 
     await page.waitForTimeout(6000);
 
