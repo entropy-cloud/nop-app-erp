@@ -73,7 +73,7 @@ test.describe('report download role-account reachability (WI-01)', () => {
       expect(resp.status(), `${c.domain} download should be authorized for ${c.roleAccount}`).toBe(200);
       const buf = await resp.body();
       expect(buf.length, 'download payload must be non-empty').toBeGreaterThan(0);
-      expect(buf.subarray(0, 4).toString('latin1'), 'XLSX magic (PK zip header)').toBe('PK\x03\x04');
+      expect(new TextDecoder('latin1').decode(buf.subarray(0, 4)), 'XLSX magic (PK zip header)').toBe('PK\x03\x04');
     });
   }
 });
