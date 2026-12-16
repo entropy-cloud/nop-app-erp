@@ -17,34 +17,54 @@ export async function login(
   password: string = DEFAULT_PASS,
 ): Promise<void> {
   await page.goto('/#/auth/login');
-  await page.waitForTimeout(1500);
 
   const usernameInput = page.locator('input[name="username"]').first();
-  if ((await usernameInput.count()) === 0 || !(await usernameInput.isVisible())) {
+  const deadline = Date.now() + 15_000;
+  for (;;) {
+    if ((await usernameInput.count()) > 0 && (await usernameInput.isVisible())) break;
     // already authenticated (token persisted in sessionStorage) — nothing to do
-    return;
+    if (!location.hash.includes('login')) return;
+    if (Date.now() > deadline) throw new Error('flux login: login form never rendered');
+    await sleep(150);
   }
 
   await usernameInput.fill(username);
   await page.locator('input[name="password"]').first().fill(password);
-  await page.waitForTimeout(500);
 
   const loginBtn = page.getByRole('button', { name: /Sign in|登录/ }).first();
   await loginBtn.click();
 
-  const deadline = Date.now() + 30_000;
+  const leaveDeadline = Date.now() + 30_000;
   for (;;) {
     if (!location.hash.includes('login')) break;
-    if (Date.now() > deadline) throw new Error('flux login: hash did not leave /auth/login: ' + location.hash);
-    await sleep(200);
+    if (Date.now() > leaveDeadline) throw new Error('flux login: hash did not leave /auth/login: ' + location.hash);
+    await sleep(100);
   }
-  await page.waitForTimeout(2000);
+  // settle: wait for the shell chrome (avatar/user area) instead of a fixed sleep
+  const settleDeadline = Date.now() + 8_000;
+  for (;;) {
+    const ready = await page.evaluate(`(function(){ return !!document.querySelector('[data-slot="avatar"]'); })()`);
+    if (ready) break;
+    if (Date.now() > settleDeadline) break; // non-fatal: proceed to the target route
+    await sleep(100);
+  }
 }
 
 export async function navigateTo(page: any, hashRoute: string): Promise<void> {
   const target = `/#${hashRoute}`;
   await page.goto(target);
-  await page.waitForTimeout(4000);
+  // settle: wait for the route's crud container or page body instead of a fixed 4s
+  const deadline = Date.now() + 12_000;
+  for (;;) {
+    const ready = await page.evaluate(`(function(){
+      var h = location.hash || '';
+      if (h.indexOf('${hashRoute}') === -1) return false;
+      return !!document.querySelector('.nop-crud, .nop-page, [data-slot="page-body"]');
+    })()`);
+    if (ready) { await sleep(300); return; }
+    if (Date.now() > deadline) { await sleep(300); return; }
+    await sleep(100);
+  }
 }
 
 export async function loginAndNavigate(page: any, hashRoute: string): Promise<void> {

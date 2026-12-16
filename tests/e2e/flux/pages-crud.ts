@@ -15,4 +15,9 @@ export class FluxCrudListPage extends CrudListPage {
   async goto(hashRoute: string): Promise<void> {
     await fluxLoginAndNavigate(this.page, hashRoute);
   }
+
+  /** Parallel workers contend for CPU — wait longer than the serial default. */
+  async waitForList(timeoutMs = 60_000): Promise<void> {
+    await super.waitForList(timeoutMs);
+  }
 }
