@@ -42,8 +42,9 @@ export async function loginRpc(
   username?: string,
   password?: string,
 ): Promise<string> {
-  const user = username ?? process.env.E2E_USER ?? 'nop';
-  const pass = password ?? process.env.E2E_PASSWORD ?? '123';
+  const _env = (globalThis as any)?.process?.env ?? {};
+  const user = username ?? _env.E2E_USER ?? 'nop';
+  const pass = password ?? _env.E2E_PASSWORD ?? '123';
 
   if (isPlaywrightRequest(request)) {
     const resp = await request.post('/r/LoginApi__login', {

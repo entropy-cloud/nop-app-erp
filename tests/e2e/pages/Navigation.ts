@@ -18,8 +18,10 @@ import { DEFAULT_NAV_TIMEOUT } from './types';
  * login flow. The local implementation preserves existing behavior for the
  * ~180 dependent specs.
  */
-export const DEFAULT_USER = process.env.E2E_USER || 'nop';
-export const DEFAULT_PASS = process.env.E2E_PASSWORD || '123';
+// flux-test in-page specs have no Node process — read defensively.
+const _env = (globalThis as any)?.process?.env ?? {};
+export const DEFAULT_USER = _env.E2E_USER || 'nop';
+export const DEFAULT_PASS = _env.E2E_PASSWORD || '123';
 
 /**
  * `goto` with a bounded retry for connection-refused windows. Strict-value spec

@@ -1,6 +1,6 @@
 # Flux Test E2E 迁移 Roadmap — nop-app-erp（307 specs → 上游 flux-test 运行器）
 
-> 最后更新：2026-12-16（v1 初稿；触发来源：nop-entropy `ai-dev/backlog/flux-test-e2e-migration-roadmap.md` W6.1/W6.2 完成——前置消费验证已通过）
+> 最后更新：2026-12-16（v2：E0–E3 done，E4 进行中；触发来源：nop-entropy `ai-dev/backlog/flux-test-e2e-migration-roadmap.md` W6.1/W6.2 完成——前置消费验证已通过）
 > Source（上游分析与验证）：
 > - nop-entropy `ai-dev/analysis/2026-12-16-flux-test-erp-e2e-migration-analysis.md`（307 specs 分层统计与策略建议）
 > - nop-entropy `ai-dev/backlog/flux-test-e2e-migration-roadmap.md`（W1–W5 全部 done，含 §执行经验：页内导航规则 / 幂等 RPC 登录 / `__FLUX_DEVTOOLS__` 启用缝 / CLI 分发布局）
@@ -22,13 +22,25 @@
 
 | # | Work Item | Status | Deps |
 |---|-----------|--------|------|
-| E0 | 提交前置改动：`app-erp-all/pom.xml` 依赖接线 + 提交本 roadmap 与 nop-entropy 分析文档副本 | todo | — |
-| E1 | 去浏览器化：125 个 GraphQL 数据断言 spec 改为 Node fetch 直连（复用 `start-e2e-server.sh` 端口 8011；`loginAndNavigate` 降级为 `LoginApi__login` 取 token）——按目录族分批（crud → business-actions → dashboards） | todo | E0 |
-| E2 | flux-test 运行面接入：移植 nop-entropy-e2e `scripts/run-flux-test.sh`（JAR 内 CLI 暂存布局 + esbuild）与 `_shared.ts`/`_crud.ts` helpers（本仓 token key 以 `fixtures.ts` 实测为准，勿假设与 entropy 相同） | todo | E0 |
-| E3 | 试点 3 specs：选 crud 族 1 个 + dashboards 1 个 + mobile 1 个迁移为 `*.flux-spec.ts` 跑绿；`page.route` 类 mock 逐 site 裁定（本仓如有 route mock，映射到 gateway intercept 或宿主 mock 层） | todo | E2 |
-| E4 | 分波全量迁移：visual（flux-test `--visual write/compare` 重录基线）→ orchestration → negative → examples；每波以「该目录 flux-test 全绿 + 断言等价性登记」收口 | todo | E3 |
+| E0 | 提交前置改动：`app-erp-all/pom.xml` 依赖接线 + 提交本 roadmap 与 nop-entropy 分析文档副本 | done | — |
+| E1 | 去 GraphQL 化：全部数据断言走 REST `/r/{Entity}__{action}`。落地为 `tests/e2e/flux/rest-client.ts`（RestClient + GraphQL 兼容客户端：同方法面、`raw()/post()` 内嵌 GraphQL 字符串翻译为 REST，保留 `extensions['nop-error-code']` 信封形状；shim `page.request.post('/graphql')` 在传输层强制翻译） | done | E0 |
+| E2 | flux-test 运行面接入：`scripts/run-flux-test.sh`（m2 JAR 解压 test-support + 预构建 driver IIFE + cwd 懒加载 esbuild）+ 页内适配层 `tests/e2e/flux/{compat,pw-page,navigation,pages,pages-crud,runtime}.ts`（Playwright 兼容 test/expect/locator，hash-only 页内导航，fetch 埋点 response 事件） | done | E0 |
+| E3 | 试点跑绿：crud 族 `aps.smoke` 首条绿；排障修复 nop-chaos-next `main.tsx` 全局 `__FLUX_FAIL_ON_SCHEMA_DIAGNOSTICS__`（strict 下把宿主页面 error 级诊断升级为编译中断 → 页面永久 "Schema is preparing."），已删除并重建部署（nop-chaos-next 提交 6592412） | done | E2 |
+| E4 | 分波全量迁移：297 条 `*.flux-spec.ts` 已生成；**crud 族 40/42 绿**（2026-12-16 逐条实测）。余 2 条待收口：`cs-kb-suggestion.smoke`（KB 建议自定义 cell 依赖 suggestForTicket data-source 触发 + 直调曾 500，需查后端日志）、`master-data.write.amis`（flux 编辑对话框 name 字段经 shim 驱动的 UI 修改未持久化）。AMIS-engine DOM 断言（`.cxd-*`）在 flux 副本统一 `describe.skip`（前端已无 AMIS 渲染）。其余族已生成待逐族调试 | in-progress | E3 |
 | E5 | Playwright 退出：删 `@playwright/test` 依赖与配置（vendored `e2e-shared` 按 nop-entropy 先例冻结为源副本）；CI 切 flux-test | todo | E4 |
 | E6 | 文档收口：`docs/testing/`（如 e2e 指南）更新为 flux-test 运行面；normative 不写迁移史 | todo | E5 |
+
+### E4 执行经验（2026-12-16）
+
+- 页内 spec 任何非 fragment 导航都会杀死运行中的 spec —— 全部导航走 `flux/navigation.ts`（hash-only + UI 表单登录，token 落 sessionStorage `auth:v2`）。
+- 宿主页面 console.error 的 `[flux] schema error`（严格校验上报的 unknown-property 等）由每个 spec 的 `ignoreConsoleErrors` 导出豁免——页面内容噪音，不是 spec 失败。
+- `CrudListPage` 在 flux 下必须用 `FluxCrudListPage`（`flux/pages.ts` 已以 `CrudListPage` 名字导出 flux 变体）。
+- visual 快照：compat `expect(page).toHaveScreenshot(name)` 已接线 `ft.expectVisualSnapshot`（`--visual write|compare`，基线在 `tests/e2e/__snapshots__/`，compare 不自动写基线）。
+- REST 子表补齐：REST `__get` 不返回子表；compat GraphQLClient.get 在 selection 含 `lines{` 时经 `{Entity}Line__findPage`（FK=`{camel(实体去Erp)}Id` eq 过滤）补齐，命名漂移时回退全量分页 + `*Id` 客户端匹配。
+- runner 的 GraphQL→REST 翻译器 `parseGraphQlOperation` 对「首个顶层键无前导 `{`/`,`」的键要显式加引号（曾致 `data:$d` 形态全挂，表现为 mask 下的静默失败——务必用 `raw('mutation($d:X__save_input){X__save(data:$d){id}}')` 形态做单测）。
+- 多 spec 批跑前必须 `flux-test daemon stop`：helper 文件改动不改变 spec mtime，daemon 会回喂旧 bundle（batch1/2/3 三次踩坑）。
+- headless 视口须显式设为桌面尺寸（1440×900）：窄视口把 flux select 翻到 `select-mobile-trigger` 移动变体，桌面 selector 全部落空。
+- Radix 风格 trigger（combobox/dropdown）要用完整 pointer 序列（pointerdown/mousedown/pointerup/mouseup/click）驱动，单发 `click()` 不开 popover。
 
 ## 硬约束
 

@@ -5,7 +5,8 @@ import { FluxAdapter } from './FluxAdapter';
 let cachedEngine: EngineAdapter | null = null;
 
 export function getEngineType(): EngineType {
-  const raw = process.env.E2E_ENGINE;
+  // flux-test in-page specs have no Node process — default to flux there.
+  const raw = (globalThis as any).process?.env?.E2E_ENGINE;
   if (raw === 'flux') return 'flux';
   if (raw === 'amis') return 'amis';
   return 'flux';

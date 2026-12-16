@@ -3,7 +3,7 @@ import type { Page as PlaywrightPage } from '@playwright/test';
 import type { CrudPageConfig, EngineAdapter } from './types';
 import { BasePage } from './Page';
 import { FormDialog } from './FormDialog';
-import { GraphQLClient } from './GraphQlClient';
+import { GraphQLClient } from './GraphQLClient';
 
 export class CrudListPage extends BasePage {
   protected config: CrudPageConfig;
@@ -213,16 +213,16 @@ export class CrudListPage extends BasePage {
 
   // ── 断言 ──
 
+  // 断言不再依赖 @playwright/test 的 expect（flux-test 页内 bundle 无法引入
+  // playwright-core）：直接按 locator 语义抛错，Playwright 与 flux-test 两侧行为一致。
   async assertEntityExists(text: string): Promise<void> {
-    const { expect } = await import('@playwright/test');
     const row = await this.findRowByText(text);
-    expect(row).not.toBeNull();
+    if (!row) throw new Error(`assertEntityExists: row not found for "${text}"`);
   }
 
   async assertEntityNotExists(text: string): Promise<void> {
-    const { expect } = await import('@playwright/test');
     const row = await this.findRowByText(text);
-    expect(row).toBeNull();
+    if (row) throw new Error(`assertEntityNotExists: row unexpectedly found for "${text}"`);
   }
 
   /**
