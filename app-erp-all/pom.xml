@@ -208,6 +208,16 @@
             <artifactId>nop-web-site</artifactId>
         </dependency>
 
+        <!-- e2e: flux debugger kernel + ft driver (flux-test), separate JARs -->
+        <dependency>
+            <groupId>io.github.entropy-cloud</groupId>
+            <artifactId>nop-flux-debugger</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>io.github.entropy-cloud</groupId>
+            <artifactId>nop-flux-test-support</artifactId>
+        </dependency>
+
         <!-- 数据库驱动 -->
         <dependency>
             <groupId>io.quarkus</groupId>
