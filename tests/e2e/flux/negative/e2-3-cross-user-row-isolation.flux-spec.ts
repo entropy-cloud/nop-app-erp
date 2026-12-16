@@ -44,7 +44,7 @@ import {
 const SAL_FIELDS = 'id code';
 const QA_FIELDS = 'id code';
 const MNT_FIELDS = 'id code';
-const UNIQUE_TAG = `E23-${process.pid}-${Date.now()}`;
+const UNIQUE_TAG = `E23-0-${Date.now()}`;
 
 /** 共享最小 ErpSalOrder 头字段（DRAFT/UNSUBMITTED，不触发表单业务校验/过账）。 */
 function salOrderData(code: string) {

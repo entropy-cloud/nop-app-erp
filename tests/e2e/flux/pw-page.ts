@@ -534,11 +534,38 @@ export class PwLike {
     // endpoint /r/{Entity}__{action} at this boundary (see parseGraphQlOperation).
     let bodyData = opts.data;
     let targetUrl = url;
+    let wrapOp: string | null = null;
     if (typeof targetUrl === 'string' && /\/graphql(\?|$)/.test(targetUrl) && method === 'POST' && bodyData?.query) {
-      const { parseGraphQlOperation } = await import('./rest-client');
-      const parsed = parseGraphQlOperation(String(bodyData.query), bodyData.variables);
+      const { parseGraphQlOperations } = await import('./rest-client');
+      const ops = parseGraphQlOperations(String(bodyData.query), bodyData.variables);
+      wrapOp = ops.map((o) => o.alias ?? o.operation).join('|') || null;
+      // multi-op: execute sequentially, single-op: single endpoint
+      if (ops.length > 1) {
+        const data: Record<string, unknown> = {};
+        let firstError: { message: string; extensions: Record<string, unknown> } | null = null;
+        let status = 0;
+        for (const op of ops) {
+          const resp2 = await this.rpc('POST', `/r/${op.operation}`, { headers, data: op.body });
+          const j2: any = await resp2.json();
+          if (j2.status === 0) data[op.alias ?? op.operation] = j2.data;
+          else if (!firstError) {
+            status = -1;
+            firstError = { message: (j2.raw && (j2.raw.msg || j2.raw.message)) || `status=${j2.status}`, extensions: { 'nop-error-code': j2.raw && j2.raw.code, 'nop-status': j2.status } };
+          }
+        }
+        return {
+          ok: () => status === 0,
+          status: () => (status === 0 ? 200 : 500),
+          json: async () => ({ status, data: firstError ? null : data, errors: firstError ? [firstError] : null, extensions: firstError ? firstError.extensions : null }),
+          text: async () => JSON.stringify({ status, data: firstError ? null : data, errors: firstError ? [firstError] : null }),
+          body: async () => new Uint8Array(),
+          arrayBuffer: async () => new ArrayBuffer(0),
+        };
+      }
+      const parsed = ops[0];
       targetUrl = `/r/${parsed.operation}`;
       bodyData = parsed.body;
+      wrapOp = parsed.alias ?? parsed.operation;
     }
 
     const target = /^https?:/.test(targetUrl) ? targetUrl : new URL(targetUrl, location.origin).toString();
@@ -549,6 +576,15 @@ export class PwLike {
     const text = new TextDecoder('utf-8').decode(raw);
     let json: any;
     try { json = JSON.parse(text); } catch { json = text; }
+    if (wrapOp && json && typeof json === 'object' && 'status' in json) {
+      // legacy GraphQL envelope shape: data keyed by operation name
+      json = {
+        status: json.status,
+        data: json.status === 0 ? { [wrapOp]: (json as any).data } : null,
+        errors: json.status === 0 ? null : [{ message: (json as any).msg ?? `status=${json.status}` }],
+        extensions: { 'nop-error-code': (json as any).code, 'nop-status': json.status },
+      };
+    }
     return {
       ok: () => resp.ok,
       status: () => resp.status,

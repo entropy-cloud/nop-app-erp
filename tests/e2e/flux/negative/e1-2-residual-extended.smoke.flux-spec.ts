@@ -61,7 +61,7 @@ const ACTIONS: DomainAction[] = [
 test.describe('E1.2 residual+extended: enforcement closed-loop', () => {
   test('restricted denied for all residual+extended approve/reverseApprove', async ({ page }) => {
     await loginAsRole(page, 'restricted');
-    await page.goto('/', { waitUntil: 'domcontentloaded' });
+    await page.goto('/#/auth/login');
     await page.waitForTimeout(1500);
     for (const a of ACTIONS) {
       const rej = await callMutation(page, a.entity, a.action, { id: DUMMY_ID }, 'id');
@@ -79,7 +79,7 @@ test.describe('E1.2 residual+extended: enforcement closed-loop', () => {
   for (const [role, actions] of byRole) {
     test(`authorized role ${role} enforcement passes (${actions.length} actions)`, async ({ page }) => {
       await loginAsRole(page, role);
-      await page.goto('/', { waitUntil: 'domcontentloaded' });
+      await page.goto('/#/auth/login');
       await page.waitForTimeout(1500);
       for (const a of actions) {
         const rej = await callMutation(page, a.entity, a.action, { id: DUMMY_ID }, 'id');

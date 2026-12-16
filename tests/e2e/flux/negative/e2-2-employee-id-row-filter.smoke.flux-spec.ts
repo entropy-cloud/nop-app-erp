@@ -40,7 +40,7 @@ import {
 
 const QA_FIELDS = 'id code';
 const MNT_FIELDS = 'id code';
-const UNIQUE_TAG = `E22-${process.pid}-${Date.now()}`;
+const UNIQUE_TAG = `E22-0-${Date.now()}`;
 
 /** 共享最小 ErpQaInspection 头字段（DRAFT/UNSUBMITTED，不触发表单业务校验/过账）。 */
 function qaInspectionData(code: string, inspectorId: number) {

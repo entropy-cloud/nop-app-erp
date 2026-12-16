@@ -19,10 +19,11 @@ import type { Page } from '@playwright/test';
  */
 
 async function getSiteMapIds(page: Page): Promise<Set<string>> {
-  const cookies = await page.context().cookies();
-  const tokenCookie =
-    cookies.find((c) => c.name === '__Host-nop-token') ??
-    cookies.find((c) => c.name === 'nop-token');
+  const tokenValue = await page.evaluate(`(function(){
+    var s2 = JSON.parse(sessionStorage.getItem('auth:v2') || sessionStorage.getItem('auth:tokens:v1') || 'null');
+    return (s2 && s2.state && s2.state.tokens && s2.state.tokens.accessToken) || null;
+  })()`);
+  const tokenCookie = tokenValue ? { name: 'nop-token', value: tokenValue } : undefined;
   const headers: Record<string, string> = {};
   if (tokenCookie) headers['Authorization'] = `Bearer ${tokenCookie.value}`;
   const resp = await page.request.post('/r/SiteMapApi__getSiteMap', { headers, data: {} });
@@ -47,7 +48,7 @@ async function getSiteMapIds(page: Page): Promise<Set<string>> {
 test.describe('E1.2 menu filter: deny-by-default role filtering', () => {
   test('(a) B-class 5 domains hidden + (c) notify visible + (d) sys/l10n hidden for role-restricted', async ({ page }) => {
     await loginAsRole(page, 'restricted');
-    await page.goto('/', { waitUntil: 'domcontentloaded' });
+    await page.goto('/#/auth/login');
     await page.waitForTimeout(1500);
 
     const ids = await getSiteMapIds(page);
@@ -69,7 +70,7 @@ test.describe('E1.2 menu filter: deny-by-default role filtering', () => {
 
   test('(b) role-based filtering: 财务员 sees erp-fin + erp-ct (M2.8 seeds), not pur/sal/others', async ({ page }) => {
     await loginAsRole(page, '财务员');
-    await page.goto('/', { waitUntil: 'domcontentloaded' });
+    await page.goto('/#/auth/login');
     await page.waitForTimeout(1500);
 
     const ids = await getSiteMapIds(page);
@@ -95,7 +96,7 @@ test.describe('E1.2 menu filter: deny-by-default role filtering', () => {
 
   test('(b2) 采购员 role-based filtering: cross-domain deny', async ({ page }) => {
     await loginAsRole(page, '采购员');
-    await page.goto('/', { waitUntil: 'domcontentloaded' });
+    await page.goto('/#/auth/login');
     await page.waitForTimeout(1500);
 
     const ids = await getSiteMapIds(page);
@@ -130,7 +131,7 @@ test.describe('E1.2 menu filter: deny-by-default role filtering', () => {
 test.describe('E1.2 menu filter: md-domain positive visibility (roles seed comma-fix proof)', () => {
   test('(e) 采购员 sees /erp-md TOPM + md SUBM, still denied unauthorized domains', async ({ page }) => {
     await loginAsRole(page, '采购员');
-    await page.goto('/', { waitUntil: 'domcontentloaded' });
+    await page.goto('/#/auth/login');
     await page.waitForTimeout(1500);
 
     const ids = await getSiteMapIds(page);
@@ -152,7 +153,7 @@ test.describe('E1.2 menu filter: md-domain positive visibility (roles seed comma
   // %dev 剖面 getSiteMap 不过滤，本 spec 的 %test 三开关 ON 剖面才是可见性权威）。
   test('(f) 生产计划员 sees ErpMfgMrpPlan-main/ErpMfgForecast-main/mfg-mrp via FNPT cascade-up, denied unrelated domains', async ({ page }) => {
     await loginAsRole(page, '生产计划员');
-    await page.goto('/', { waitUntil: 'domcontentloaded' });
+    await page.goto('/#/auth/login');
     await page.waitForTimeout(1500);
 
     const ids = await getSiteMapIds(page);

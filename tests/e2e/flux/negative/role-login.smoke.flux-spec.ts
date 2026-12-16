@@ -45,12 +45,14 @@ async function loginViaGraphql(
  * 用于证明 `loginAsRole` 的 UI 登录确实建立了预期身份的会话。
  */
 async function readLoggedInUsername(page: Page): Promise<string> {
-  const cookies = await page.context().cookies();
-  const token = cookies.find((c) => c.name === '__Host-nop-token')?.value ?? '';
+  const token = await page.evaluate(`(function(){
+    var s2 = JSON.parse(sessionStorage.getItem('auth:v2') || sessionStorage.getItem('auth:tokens:v1') || 'null');
+    return (s2 && s2.state && s2.state.tokens && s2.state.tokens.accessToken) || '';
+  })()`);
   const parts = token.split('.');
   if (parts.length < 2) return '';
   try {
-    const payload = JSON.parse(Buffer.from(parts[1], 'base64').toString('utf8'));
+    const payload = JSON.parse(atob(parts[1]));
     return payload.preferred_username ?? '';
   } catch {
     return '';
