@@ -197,9 +197,9 @@ function fmt(v: unknown): string {
   }
 }
 
-function buildExpectation(actual: unknown, negated: boolean): Expectation {
+function buildExpectation(actual: unknown, negated: boolean, userMessage?: string): Expectation {
   const assert = (cond: boolean, msg: string) => {
-    if (negated ? cond : !cond) fail(negated ? `expected NOT ${msg}` : msg);
+    if (negated ? cond : !cond) fail(userMessage ?? (negated ? `expected NOT ${msg}` : msg));
   };
   const isLocator = actual instanceof PwLocator;
 
@@ -357,30 +357,53 @@ function buildExpectation(actual: unknown, negated: boolean): Expectation {
   return expectation;
 }
 
-export function expect(actual: unknown): Expectation {
-  return buildExpectation(actual, false);
+export function expect(actual: unknown, message?: string): Expectation {
+  return buildExpectation(actual, false, message);
 }
 
-expect.poll = async <T>(
+expect.poll = <T>(
   fn: () => T | Promise<T>,
   opts: { timeout?: number; intervals?: number[]; message?: string } = {},
-): Promise<T> => {
+): any => {
+  // Playwright semantics: poll returns a THENABLE with assertion methods
+  // (`await expect.poll(fn).toBeGreaterThan(0)`). Build a wrapper whose
+  // assertion methods await the polled value internally.
   const timeout = opts.timeout ?? 10_000;
-  const deadline = Date.now() + timeout;
-  let last: unknown;
-  for (;;) {
-    try {
-      const value = await fn();
-      if (value !== undefined && value !== false && value !== null) return value as T;
-      last = value;
-    } catch (e) {
-      last = e;
+  const pollPromise = (async (): Promise<unknown> => {
+    const deadline = Date.now() + timeout;
+    let last: unknown;
+    for (;;) {
+      try {
+        const value = await fn();
+        if (value) return value;
+        last = value;
+      } catch (e) {
+        last = e;
+      }
+      if (Date.now() > deadline) {
+        throw new Error(`expect.poll timeout after ${timeout}ms: ${opts.message ?? ''} last=${fmt(last)}`);
+      }
+      await new Promise((r) => setTimeout(r, 250));
     }
-    if (Date.now() > deadline) {
-      throw new Error(`expect.poll timeout after ${timeout}ms: ${opts.message ?? ''} last=${fmt(last)}`);
-    }
-    await new Promise((r) => setTimeout(r, 250));
+  })();
+  const wrapper: any = () => pollPromise;
+  wrapper.then = (onF: any, onR: any) => pollPromise.then(onF, onR);
+  wrapper.catch = (onR: any) => pollPromise.catch(onR);
+  const build = (method: string, negated = false) => (...args: any[]) =>
+    (async () => {
+      const value = await pollPromise;
+      const e = buildExpectation(value, negated, opts.message);
+      return (e as any)[method](...args);
+    })();
+  for (const method of [
+    'toBe', 'toEqual', 'toBeGreaterThan', 'toBeGreaterThanOrEqual', 'toBeLessThan',
+    'toBeLessThanOrEqual', 'toBeCloseTo', 'toContain', 'toMatch', 'toHaveProperty',
+    'toHaveLength', 'toBeTruthy', 'toBeFalsy', 'toBeNull', 'toBeUndefined', 'toBeDefined',
+  ]) {
+    wrapper[method] = build(method);
   }
+  wrapper.not = new Proxy({}, { get: (_t, prop: string) => (typeof prop === 'string' ? build(prop, true) : undefined) });
+  return wrapper;
 };
 
 export { PwLike, PwLocator };

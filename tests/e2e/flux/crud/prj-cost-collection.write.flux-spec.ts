@@ -96,27 +96,6 @@ test.describe('projects domain child-table write', () => {
  * 非 GraphQL fallback）。行内 picker/input-number 在用户点击「添加行」前不渲染，故仅断言
  * input-table 容器存在；行级写路径已被前一个 spec 经 GraphQL __save 嵌套行全覆盖。
  */
-test.describe.skip('AMIS input-table DOM verification (projects)', () => {
-  test('ErpPrjCostCollection edit form renders input-table for lines', async ({ page }) => {
-    test.skip(getEngineType() === 'flux', 'AMIS-specific DOM assertion (.cxd-InputTable) not applicable under flux engine');
-    await loginAndNavigate(page, '/ErpPrjCostCollection-main');
-
-    const engine = getEngine();
-    const crud = new CrudListPage(page, engine, { entityRoute: 'ErpPrjCostCollection' });
-
-    const table = engine.table(page);
-    await table.waitFor({ state: 'visible', timeout: 30_000 });
-
-    await crud.clickAdd();
-
-    const inputTable = page.locator('.cxd-InputTable').first();
-    await inputTable.waitFor({ state: 'visible', timeout: 20_000 });
-    expect(
-      await inputTable.isVisible(),
-      'input-table should render in ErpPrjCostCollection edit form (proves codegen expanded <cell id="lines">)',
-    ).toBe(true);
-  });
-});
 
 import { registeredCases, isCaseSkipped } from '../../flux/compat';
 import { makePwPage } from '../../flux/pw-page';

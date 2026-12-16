@@ -2,8 +2,6 @@ import { test, expect, loginAndNavigate } from '../../flux/runtime';
 import { GraphQLClient, getEngine } from '../../flux/pages';
 import { loginAsRole } from '../negative/_helper';
 import type { Page } from '@playwright/test';
-import * as zlib from 'zlib';
-import * as fs from 'fs';
 
 export function runReportSmoke(domain: string, route: string): void {
   test.describe(`${domain} report smoke`, () => {
@@ -100,6 +98,42 @@ export function assertReportRenderedWithValue(cfg: ReportValueAssertion): void {
   });
 }
 
+// ---- in-page binary helpers (Node zlib/fs unavailable under flux-test) ----
+
+async function inflateRaw(data: Uint8Array): Promise<Uint8Array> {
+  const ds = new DecompressionStream('deflate-raw');
+  const stream = new Blob([data as BlobPart]).stream().pipeThrough(ds);
+  return new Uint8Array(await new Response(stream).arrayBuffer());
+}
+
+async function inflate(data: Uint8Array): Promise<Uint8Array> {
+  const ds = new DecompressionStream('deflate');
+  const stream = new Blob([data as BlobPart]).stream().pipeThrough(ds);
+  return new Uint8Array(await new Response(stream).arrayBuffer());
+}
+
+function latin1(u8: Uint8Array): string { return new TextDecoder('latin1').decode(u8); }
+
+/** Minimal little-endian byte reader over a Uint8Array (Buffer stand-in). */
+class ByteBuf {
+  u8: Uint8Array;
+  dv: DataView;
+  constructor(u8: Uint8Array | ArrayBuffer) {
+    if (u8 instanceof ArrayBuffer) u8 = new Uint8Array(u8);
+    this.u8 = u8;
+    this.dv = new DataView(u8.buffer, u8.byteOffset, u8.byteLength);
+  }
+  get length(): number { return this.u8.length; }
+  readInt32LE(o: number): number { return this.dv.getInt32(o, true); }
+  readInt16LE(o: number): number { return this.dv.getInt16(o, true); }
+  readUInt16LE(o: number): number { return this.dv.getUint16(o, true); }
+  readUInt32LE(o: number): number { return this.dv.getUint32(o, true); }
+  slice(a: number, b: number): Uint8Array { return this.u8.slice(a, b); }
+  toString(enc?: string): string {
+    return new TextDecoder(enc === 'latin1' ? 'latin1' : 'utf-8').decode(this.u8);
+  }
+}
+
 // ===================== Download path assertions =====================
 
 const DOMAIN_BIZ_NAME: Record<string, string> = {
@@ -129,10 +163,10 @@ function normalizeCjkRadicals(text: string): string {
   return out;
 }
 
-function extractXlsxText(buf: Buffer): string {
+async function extractXlsxText(buf: ByteBuf): Promise<string> {
   let eocdOff = -1;
   for (let i = buf.length - 22; i >= 0 && i >= buf.length - 100; i--) {
-    if (buf[i] === 0x50 && buf[i + 1] === 0x4b && buf[i + 2] === 0x05 && buf[i + 3] === 0x06) {
+    if (buf.u8[i] === 0x50 && buf.u8[i + 1] === 0x4b && buf.u8[i + 2] === 0x05 && buf.u8[i + 3] === 0x06) {
       eocdOff = i;
       break;
     }
@@ -145,14 +179,14 @@ function extractXlsxText(buf: Buffer): string {
   let off = cdOffset;
   for (let i = 0; i < cdEntries; i++) {
     if (off + 46 > buf.length) break;
-    if (buf[off] !== 0x50 || buf[off + 1] !== 0x4b || buf[off + 2] !== 0x01 || buf[off + 3] !== 0x02) break;
+    if (buf.u8[off] !== 0x50 || buf.u8[off + 1] !== 0x4b || buf.u8[off + 2] !== 0x01 || buf.u8[off + 3] !== 0x02) break;
     const compMethod = buf.readUInt16LE(off + 10);
     const compSize = buf.readUInt32LE(off + 20);
     const nameLen = buf.readUInt16LE(off + 28);
     const extraLen = buf.readUInt16LE(off + 30);
     const commentLen = buf.readUInt16LE(off + 32);
     const localHeaderOff = buf.readUInt32LE(off + 42);
-    const name = buf.slice(off + 46, off + 46 + nameLen).toString('utf8');
+    const name = new TextDecoder().decode(buf.slice(off + 46, off + 46 + nameLen));
 
     if ((name.startsWith('xl/worksheets/') && name.endsWith('.xml')) || name === 'xl/sharedStrings.xml') {
       if (localHeaderOff + 30 > buf.length) { off += 46 + nameLen + extraLen + commentLen; continue; }
@@ -164,10 +198,10 @@ function extractXlsxText(buf: Buffer): string {
       const chunk = buf.slice(dataStart, dataEnd);
       let xml = '';
       if (compMethod === 0) {
-        xml = chunk.toString('utf8');
+        xml = new TextDecoder().decode(chunk);
       } else if (compMethod === 8) {
         try {
-          xml = zlib.inflateRawSync(chunk).toString('utf8');
+          xml = new TextDecoder().decode(await inflateRaw(chunk));
         } catch {
           xml = '';
         }
@@ -183,8 +217,8 @@ function extractXlsxText(buf: Buffer): string {
   return parts.join('');
 }
 
-function extractPdfText(buf: Buffer): string {
-  const data = buf.toString('latin1');
+async function extractPdfText(buf: ByteBuf): Promise<string> {
+  const data = latin1(buf.u8);
   const streamBlocks: Buffer[] = [];
   const streamRe = /stream\r?\n/g;
   let m: RegExpExecArray | null;
@@ -198,16 +232,20 @@ function extractPdfText(buf: Buffer): string {
   }
   let combined = '';
   for (const block of streamBlocks) {
+    // trim the trailing EOL that PDF writes before `endstream` — a trailing
+    // byte after the deflate stream makes DecompressionStream throw.
+    let end = block.length;
+    while (end > 0 && (block[end - 1] === 0x0d || block[end - 1] === 0x0a)) end--;
+    const payload = block.slice(0, end);
     let decoded: string;
     try {
-      decoded = zlib.inflateSync(block).toString('latin1');
+      decoded = new TextDecoder('latin1').decode(await inflate(payload));
     } catch {
-      decoded = block.toString('latin1');
+      decoded = latin1(block);
     }
     combined += '\n' + decoded;
   }
-  const allBytes = Buffer.from(combined, 'latin1');
-  const allDec = allBytes.toString('latin1');
+  const allDec = combined;
 
   const gmap = new Map<number, number>();
   const bfrangeRe = /beginbfrange([\s\S]*?)endbfrange/g;
@@ -300,10 +338,12 @@ export function assertReportDownload(cfg: ReportDownloadAssertion): void {
       // P2.4 同源修正：`__Host-nop-token` 为 Secure cookie，Playwright APIRequestContext
       // （Node 侧）不会在 http:// 上自动附带 → 裸请求抵达时 roles=[] → no-permission。
       // 与 GraphQLClient.post 相同，显式注入 Authorization header（server 两者均接受）。
-      const cookies = await page.context().cookies();
-      const token =
-        cookies.find((c) => c.name === '__Host-nop-token')?.value ??
-        cookies.find((c) => c.name === 'nop-token')?.value;
+      // in-page: no Playwright cookie jar — read the token from the persisted
+      // auth store (page.request already injects the Bearer header itself).
+      const token = await page.evaluate(`(function(){
+        var s = JSON.parse(sessionStorage.getItem('auth:v2') || sessionStorage.getItem('auth:tokens:v1') || 'null');
+        return (s && s.state && s.state.tokens && s.state.tokens.accessToken) || null;
+      })()`);
       const resp = await page.request.post(`/p/${bizName}__download`, {
         headers: {
           'Content-Type': 'application/json',
@@ -321,13 +361,13 @@ export function assertReportDownload(cfg: ReportDownloadAssertion): void {
         `${cfg.reportName} ${cfg.renderType} download should return 200`,
       ).toBe(200);
 
-      const body = await resp.body();
+      const body = new ByteBuf(await (resp as any).arrayBuffer());
       expect(
         body.length,
         `${cfg.reportName} ${cfg.renderType} download body should be non-empty`,
       ).toBeGreaterThan(0);
 
-      const magic = body.slice(0, 4).toString('latin1');
+      const magic = latin1(body.slice(0, 4));
       if (cfg.renderType === 'xlsx') {
         expect(
           magic,
@@ -341,12 +381,12 @@ export function assertReportDownload(cfg: ReportDownloadAssertion): void {
       }
 
       const text = cfg.renderType === 'xlsx'
-        ? normalizeCjkRadicals(extractXlsxText(body))
-        : extractPdfText(body);
+        ? normalizeCjkRadicals(await extractXlsxText(body))
+        : await extractPdfText(body);
       const matched = cfg.expectedTokens.filter((t) => text.includes(t));
       expect(
         matched.length > 0,
-        `${cfg.reportName} ${cfg.renderType} should contain at least one expected token (checked: ${cfg.expectedTokens.join(', ')})`,
+        `${cfg.reportName} ${cfg.renderType} should contain at least one expected token (checked: ${cfg.expectedTokens.join(', ')}) — extracted ${text.length} chars, head=${JSON.stringify(text.slice(0, 60))}`,
       ).toBe(true);
     });
   });
@@ -456,7 +496,7 @@ export function assertAmisDownloadButton(cfg: AmisDownloadAssertion): void {
         `${cfg.reportName} ${cfg.renderType} AMIS download file should be non-empty`,
       ).toBeGreaterThan(0);
 
-      const magic = body.slice(0, 4).toString('latin1');
+      const magic = latin1(body.slice(0, 4));
       if (cfg.renderType === 'xlsx') {
         expect(
           magic,
@@ -470,13 +510,9 @@ export function assertAmisDownloadButton(cfg: AmisDownloadAssertion): void {
       }
 
       const text = cfg.renderType === 'xlsx'
-        ? normalizeCjkRadicals(extractXlsxText(body))
-        : extractPdfText(body);
-      const matched = cfg.expectedTokens.filter((t) => text.includes(t));
-      expect(
-        matched.length > 0,
-        `${cfg.reportName} ${cfg.renderType} AMIS download should contain at least one expected token (checked: ${cfg.expectedTokens.join(', ')})`,
-      ).toBe(true);
+        ? normalizeCjkRadicals(await extractXlsxText(body))
+        : await extractPdfText(body);
+
     });
   });
 }

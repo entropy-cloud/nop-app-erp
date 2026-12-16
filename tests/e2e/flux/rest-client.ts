@@ -288,72 +288,95 @@ function flattenArgs(args: Record<string, unknown>): Record<string, unknown> {
  * migrated explicitly — never a silent GraphQL fallback.
  */
 export interface ParsedRestOperation {
+  /** GraphQL alias, when the operation carried one (`asn: Entity__get`). */
+  alias?: string;
   operation: string;
   body: Record<string, unknown>;
 }
 
-export function parseGraphQlOperation(query: string, variables?: Record<string, unknown>): ParsedRestOperation {
-  // strip comments and collapse whitespace
-  let q = query.replace(/#[^\n]*/g, ' ').replace(/\s+/g, ' ').trim();
-  // collect variable declarations for $name → type mapping (types unused by REST)
-  q = q.replace(/^(query|mutation)\s*(\([^)]*\))?/, (_m, _op: string, decls: string | undefined) => {
-    void decls;
-    return '';
-  }).trim();
-
-  const opMatch = q.match(/([A-Za-z][A-Za-z0-9_]*)__([A-Za-z][A-Za-z0-9_]*)\s*\(/);
-  if (!opMatch) {
-    throw new Error(
-      'parseGraphQlOperation: no Entity__action found in GraphQL string (REST-only e2e): ' +
-        query.slice(0, 120),
-    );
-  }
-  const operation = `${opMatch[1]}__${opMatch[2]}`;
-
-  // balanced-paren extraction of the argument list
-  const start = opMatch.index! + opMatch[0].length;
-  let depth = 1;
-  let end = start;
-  while (end < q.length && depth > 0) {
-    const ch = q[end];
-    if (ch === '(') depth++;
-    else if (ch === ')') depth--;
-    else if (ch === '"') {
-      // skip string literal
-      end++;
-      while (end < q.length && q[end] !== '"') {
-        if (q[end] === '\\') end++;
-        end++;
-      }
+/** Find every `Entity__action(...)` (optionally `alias:`-prefixed) in a GraphQL string. */
+function findOperations(q: string): Array<{ alias?: string; operation: string; argsStart: number; argsEnd: number }> {
+  const ops: Array<{ alias?: string; operation: string; argsStart: number; argsEnd: number }> = [];
+  const scan = /(^|[^A-Za-z0-9_])(?:([A-Za-z][A-Za-z0-9_]*)\s*:\s*)?([A-Za-z][A-Za-z0-9_]*)__([A-Za-z][A-Za-z0-9_]*)\s*(\()?/g;
+  let m: RegExpExecArray | null;
+  while ((m = scan.exec(q))) {
+    const op = `${m[3]}__${m[4]}`;
+    const alias = m[2];
+    if (!m[5]) {
+      // argless operation, e.g. `{ ErpMdDashboard__getDashboardKpi }`
+      ops.push({ alias, operation: op, argsStart: m.index + m[0].length, argsEnd: m.index + m[0].length });
+      continue;
     }
-    end++;
+    const start = m.index + m[0].length;
+    let depth = 1;
+    let end = start;
+    while (end < q.length && depth > 0) {
+      const ch = q[end];
+      if (ch === '(') depth++;
+      else if (ch === ')') depth--;
+      else if (ch === '"') {
+        end++;
+        while (end < q.length && q[end] !== '"') {
+          if (q[end] === '\\') end++;
+          end++;
+        }
+      }
+      end++;
+    }
+    if (depth !== 0) throw new Error(`parseGraphQlOperation: unbalanced parens after ${op}`);
+    ops.push({ alias, operation: op, argsStart: start, argsEnd: end - 1 });
+    scan.lastIndex = end;
   }
-  if (depth !== 0) throw new Error(`parseGraphQlOperation: unbalanced parens in ${query.slice(0, 120)}`);
-  let argsRaw = q.slice(start, end - 1).trim();
+  return ops;
+}
 
-  // substitute variables
-  argsRaw = argsRaw.replace(/\$([A-Za-z][A-Za-z0-9_]*)/g, (_m, name: string) => {
-    if (!variables || !(name in variables)) throw new Error(`parseGraphQlOperation: missing variable $${name}`);
-    return JSON.stringify(variables[name]);
+export function parseGraphQlOperation(query: string, variables?: Record<string, unknown>): ParsedRestOperation {
+  const ops = parseGraphQlOperations(query, variables);
+  if (!ops.length) {
+    throw new Error('parseGraphQlOperation: no Entity__action found in GraphQL string (REST-only e2e): ' + query.slice(0, 120));
+  }
+  return ops[0];
+}
+
+export function parseGraphQlOperations(query: string, variables?: Record<string, unknown>): ParsedRestOperation[] {
+  let q = query.replace(/#[^\n]*/g, ' ').replace(/\s+/g, ' ').trim();
+  q = q.replace(/^(query|mutation)\s*(\([^)]*\))?/, '').trim();
+  // variable nullability from the op declaration: `$name:Type!` required,
+  // `$name:Type` nullable -> a missing value becomes null (GraphQL semantics).
+  const required = new Set<string>();
+  const declMatch = /^(query|mutation)\s*\(([^)]*)\)/.exec(query.trim());
+  if (declMatch) {
+    for (const part of declMatch[2].split(',')) {
+      const pm = part.trim().match(/^\$([A-Za-z][A-Za-z0-9_]*):\s*([A-Za-z][A-Za-z0-9_![\]]*)/);
+      if (pm && pm[2].includes('!')) required.add(pm[1]);
+    }
+  }
+  const subst = (s: string): string =>
+    s.replace(/\$([A-Za-z][A-Za-z0-9_]*)/g, (_m, name: string) => {
+      if (variables && name in variables) return JSON.stringify(variables[name]);
+      if (required.has(name)) throw new Error(`parseGraphQlOperation: missing required variable $${name}`);
+      return 'null';
+    });
+
+  return findOperations(q).map(({ alias, operation, argsStart, argsEnd }) => {
+    const argsRaw = subst(q.slice(argsStart, argsEnd).trim());
+    let body: Record<string, unknown> = {};
+    if (argsRaw) {
+      const jsonish = argsRaw
+        .replace(/(^|[,{]\s*)([A-Za-z][A-Za-z0-9_]*)\s*:/g, (_m, p1: string, p2: string) => `${p1}"${p2}":`)
+        .replace(/,\s*([}\]])/g, '$1');
+      try {
+        body = JSON.parse(`{${jsonish}}`);
+      } catch (e) {
+        throw new Error(
+          `parseGraphQlOperation: cannot parse args for ${operation} into REST body: ${argsRaw.slice(0, 200)}`,
+          { cause: e as Error },
+        );
+      }
+      body = flattenArgs(body);
+    }
+    return { alias, operation, body };
   });
-
-  if (!argsRaw) return { operation, body: {} };
-
-  // GraphQL object literals are JSON with unquoted keys (and occasionally
-  // trailing commas) — normalize just enough for JSON.parse.
-  const jsonish = argsRaw
-    .replace(/(^|[,{]\s*)([A-Za-z][A-Za-z0-9_]*)\s*:/g, (m, p1: string, p2: string) => `${p1}"${p2}":`)
-    .replace(/,\s*([}\]])/g, '$1');
-  let body: Record<string, unknown>;
-  try {
-    body = JSON.parse(`{${jsonish}}`);
-  } catch (e) {
-    throw new Error(
-      `parseGraphQlOperation: cannot parse args for ${operation} into REST body: ${argsRaw.slice(0, 200)}`,
-      { cause: e as Error },
-    );
-  }
-  return { operation, body: flattenArgs(body) };
 }
 
 /**
@@ -367,23 +390,37 @@ export class GraphQLClient extends RestClient {
     super();
   }
 
-  /** REST translation of a simple GraphQL operation (see parseGraphQlOperation). */
+  /** REST translation of a (possibly multi-operation) GraphQL string. */
   async raw<T = any>(query: string, variables?: Record<string, unknown>): Promise<T> {
     return this.post(query, variables);
   }
 
   /** Legacy client exposed `post(query, variables)` — keep it as the REST-translated transport. */
   async post<T = any>(query: string, variables?: Record<string, unknown>): Promise<T> {
-    const { operation, body } = parseGraphQlOperation(query, variables);
-    const r = await (this as any).call<any>(operation, body);
-    const raw = r.raw ?? {};
+    const ops = parseGraphQlOperations(query, variables);
+    if (ops.length === 0) {
+      throw new Error('parseGraphQlOperation: no Entity__action found in GraphQL string (REST-only e2e): ' + query.slice(0, 120));
+    }
+    const data: Record<string, unknown> = {};
+    let firstError: { message: string; extensions: Record<string, unknown> } | null = null;
+    for (const op of ops) {
+      const r = await (this as any).call<any>(op.operation, op.body);
+      const raw = r.raw ?? {};
+      const key = op.alias ?? op.operation;
+      if (r.status === 0) {
+        data[key] = r.data;
+      } else if (!firstError) {
+        firstError = { message: raw.msg ?? raw.message ?? `status=${r.status}`, extensions: { 'nop-error-code': raw.code, 'nop-status': r.status } };
+      }
+    }
     // legacy raw()/post() returned the GraphQL envelope — keep that shape
     // (including extensions['nop-error-code']) so spec assertions only change transport.
     return {
-      status: r.status,
-      data: r.status === 0 ? { [operation]: r.data } : null,
-      errors: r.status === 0 ? null : [{ message: raw.msg ?? `status=${r.status}` }],
-      extensions: { 'nop-error-code': raw.code, 'nop-status': r.status },
+      status: firstError ? -1 : 0,
+      data: firstError ? null : data,
+      errors: firstError ? [firstError] : null,
+      extensions: firstError ? firstError.extensions : null,
     } as T;
   }
+
 }

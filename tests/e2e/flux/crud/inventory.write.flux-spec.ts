@@ -183,30 +183,6 @@ test.describe('inventory domain child-table write', () => {
  * 非 GraphQL fallback）。行内 picker/input-number 在用户点击「添加行」前不渲染，故仅断言
  * input-table 容器存在；行级写路径已被前 3 个 spec 经 GraphQL __save 嵌套行全覆盖。
  */
-test.describe.skip('AMIS input-table DOM verification (inventory)', () => {
-  test('ErpInvStockMove edit form renders input-table for lines', async ({ page }) => {
-    test.skip(getEngineType() === 'flux', 'AMIS-specific DOM assertion (.cxd-InputTable) not applicable under flux engine');
-    const engine = getEngine();
-    const crud = new CrudListPage(page, engine, { entityRoute: 'ErpInvStockMove' });
-
-    await crud.navigate();
-    await crud.waitForList();
-
-    await crud.clickAdd();
-
-    const modal = page.locator('.cxd-Modal, .cxd-Drawer').last();
-    const linesTab = modal.locator('.cxd-Tabs .cxd-Tabs-link').filter({ hasText: /明细行|Lines/ }).first();
-    await linesTab.click();
-    await page.waitForTimeout(300);
-
-    const inputTable = modal.locator('.cxd-InputTable').first();
-    await inputTable.waitFor({ state: 'visible', timeout: 20_000 });
-    expect(
-      await inputTable.isVisible(),
-      'input-table should render in ErpInvStockMove edit form (proves codegen expanded <cell id="lines">)',
-    ).toBe(true);
-  });
-});
 
 import { registeredCases, isCaseSkipped } from '../../flux/compat';
 import { makePwPage } from '../../flux/pw-page';

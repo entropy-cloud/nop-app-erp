@@ -238,41 +238,6 @@ test.describe('sales domain child-table write', () => {
  * F12 更新（plan 2026-07-21-0330-3）：ErpPurOrder form 已切换 layoutControl="tabs"，
  * input-table 不再在打开 add dialog 后立即可见——需先点击「明细行」tab。
  */
-test.describe.skip('AMIS input-table DOM verification', () => {
-  test('ErpPurOrder edit form renders input-table for lines', async ({ page }) => {
-    test.skip(getEngineType() === 'flux', 'AMIS-specific DOM assertion (.cxd-InputTable) not applicable under flux engine');
-    const engine = getEngine();
-    const crud = new CrudListPage(page, engine, { entityRoute: 'ErpPurOrder' });
-
-    await crud.navigate();
-    await crud.waitForList();
-
-    // 点击 add 按钮打开新增表单（弹窗 / drawer）
-    const dialog = await crud.clickAdd();
-
-    // F12 tabs: form 现在用 layoutControl="tabs"，input-table 在「明细行」tab 内。
-    // 默认活动 tab 是「基本信息」，需切到「明细行」tab 后 input-table 才可见。
-    const modalOrDialog = page.locator('.cxd-Modal, .cxd-Drawer').last();
-    // 等待 Tabs 容器渲染
-    await modalOrDialog.locator('.cxd-Tabs').first().waitFor({ state: 'visible', timeout: 15_000 }).catch(() => {});
-    const linesTab = modalOrDialog.locator('.cxd-Tabs a').filter({ hasText: '明细行' }).first();
-    if (await linesTab.count() > 0) {
-      await linesTab.click({ force: true }).catch(() => {});
-      await page.waitForTimeout(1000);
-    }
-
-    // 等待表单内 input-table 控件出现（AMIS cxd-InputTable 类）
-    const inputTable = page.locator('.cxd-InputTable').first();
-    await inputTable.waitFor({ state: 'visible', timeout: 20_000 });
-    expect(await inputTable.isVisible(), 'input-table should render in ErpPurOrder edit form').toBe(true);
-
-    // 断言 input-table 至少含 1 个 picker 控件（物料列）+ 3 个 input-number 控件（quantity/unitPrice/taxRate）
-    const pickerCount = await page.locator('.cxd-Picker').count();
-    expect(pickerCount, 'at least one picker (materialId) should render inside input-table').toBeGreaterThan(0);
-    const inputNumberCount = await page.locator('.cxd-Number').count();
-    expect(inputNumberCount, 'at least 3 input-number (qty/price/tax) should render').toBeGreaterThanOrEqual(3);
-  });
-});
 
 import { registeredCases, isCaseSkipped } from '../../flux/compat';
 import { makePwPage } from '../../flux/pw-page';

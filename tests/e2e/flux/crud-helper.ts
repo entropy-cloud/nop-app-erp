@@ -1,8 +1,8 @@
 /**
  * flux-test port of tests/e2e/crud/_helper.ts.
  *
- * Same public API (runCrudListSmoke / assertCrudListValues / runCrudWriteCycle /
- * runAmisFormWrite) but registered through the flux-test compat layer and
+ * Same public API (runCrudListSmoke / assertCrudListValues / runCrudWriteCycle)
+ * but registered through the flux-test compat layer and
  * asserting data access over REST (`/r/{Entity}__{action}`) per the repo's
  * e2e transport policy — GraphQLClient is replaced by RestClient.
  */
@@ -166,91 +166,6 @@ export function runCrudWriteCycle(opts: CrudWriteOptions): void {
       expect(
         verifyDelete,
         `${entityName}: get after delete should be absent (logically deleted)`,
-      ).toBeFalsy();
-    });
-  });
-}
-
-export interface AmisDictField {
-  label: string[];
-  option: string[];
-}
-
-export interface AmisFormWriteOptions {
-  entityName: string;
-  route: string;
-  textFields: Record<string, string | boolean | number>;
-  dictFields: AmisDictField[];
-  editTextField: { name: string; value: string };
-  verifySelection: string;
-}
-
-export function runAmisFormWrite(opts: AmisFormWriteOptions): void {
-  const {
-    entityName,
-    route,
-    textFields,
-    dictFields,
-    editTextField,
-    verifySelection,
-  } = opts;
-  const codeValue = textFields.code;
-
-  test.describe(`${entityName} form-button write cycle`, () => {
-    test('UI add/edit/delete persists (form submit -> list -> row actions)', async ({ page }) => {
-      const engine = getEngine();
-      const crud = new FluxCrudListPage(page, engine, { entityRoute: entityName });
-      const rest = new RestClient();
-
-      await crud.navigate();
-      await crud.waitForList();
-
-      const dialog = await crud.clickAdd();
-      await dialog.waitForVisible();
-
-      for (const [name, value] of Object.entries(textFields)) {
-        await dialog.setField(name, value);
-      }
-      for (const dict of dictFields) {
-        await dialog.selectOption(dict.label, dict.option);
-      }
-
-      await dialog.submit();
-      await dialog.waitForHidden();
-
-      let createdId: string | null = null;
-      const items = await rest.findPage<{ id: string; code?: string }>(entityName, 'id code');
-      const match = items.find((it) => it.code === codeValue);
-      if (match) createdId = match.id;
-      expect(createdId, `${entityName}: form add submit should persist a row`).toBeTruthy();
-
-      await page.waitForTimeout(1000);
-      const row = await crud.findRowByText(codeValue);
-      expect(row, `${entityName}: created row should appear in the list before edit`).toBeTruthy();
-      await row!.waitFor({ state: 'visible', timeout: 15_000 });
-      const editDialog = await crud.editRow(row!);
-      await editDialog.waitForVisible();
-      await editDialog.setField(editTextField.name, '');
-      await editDialog.setField(editTextField.name, editTextField.value);
-      await editDialog.submit();
-      await editDialog.waitForHidden();
-
-      const verifyUpdate = await rest.get(entityName, createdId!, `id ${editTextField.name}`);
-      expect(
-        verifyUpdate?.[editTextField.name],
-        `${entityName}: form edit submit should persist updated ${editTextField.name}`,
-      ).toBe(editTextField.value);
-
-      const deleted = await rest.delete(entityName, createdId!);
-      expect(
-        deleted,
-        `${entityName}: write cycle delete should return true`,
-      ).toBe(true);
-
-      const verifyDelete = await rest.get(entityName, createdId!, verifySelection);
-      expect(
-        verifyDelete,
-        `${entityName}: write cycle delete should logically remove the row`,
       ).toBeFalsy();
     });
   });

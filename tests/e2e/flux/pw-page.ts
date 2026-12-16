@@ -545,10 +545,18 @@ export class PwLike {
     const init: RequestInit = { method, headers };
     if (bodyData !== undefined) { headers['Content-Type'] = 'application/json'; init.body = JSON.stringify(bodyData); }
     const resp = await fetch(target, init);
-    const text = await resp.text();
+    const raw = await resp.arrayBuffer();
+    const text = new TextDecoder('utf-8').decode(raw);
     let json: any;
     try { json = JSON.parse(text); } catch { json = text; }
-    return { ok: () => resp.ok, status: () => resp.status, json: async () => json, text: async () => text };
+    return {
+      ok: () => resp.ok,
+      status: () => resp.status,
+      json: async () => json,
+      text: async () => text,
+      body: async () => new Uint8Array(raw),
+      arrayBuffer: async () => raw,
+    };
   }
 }
 

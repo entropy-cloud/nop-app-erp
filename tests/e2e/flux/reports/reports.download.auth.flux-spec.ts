@@ -57,10 +57,10 @@ test.describe('report download role-account reachability (WI-01)', () => {
 
       // __Host-nop-token 为 Secure cookie，Node 侧请求不自动附带（P2.4 同源修正同款）——
       // 从浏览器 cookie 取值显式注入 Authorization（server 两者均接受）。
-      const cookies = await page.context().cookies();
-      const token =
-        cookies.find((ck) => ck.name === '__Host-nop-token')?.value ??
-        cookies.find((ck) => ck.name === 'nop-token')?.value;
+            const token = await page.evaluate(`(function(){
+        var s2 = JSON.parse(sessionStorage.getItem('auth:v2') || sessionStorage.getItem('auth:tokens:v1') || 'null');
+        return (s2 && s2.state && s2.state.tokens && s2.state.tokens.accessToken) || null;
+      })()`);
       expect(token, 'role login must yield nop-token cookie').toBeTruthy();
 
       const resp = await page.request.post(`/p/${c.bizName}__download`, {
