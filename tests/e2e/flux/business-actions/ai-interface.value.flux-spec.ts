@@ -1,6 +1,6 @@
 import { test, expect, loginAndNavigate } from '../../flux/runtime';
 import { GraphQLClient } from '../../flux/pages';
-import { rpc } from '../pages/RpcClient';
+import { rpc } from '../pages/RpcClient'; // RpcClient is page.request based — works in-page
 
 /** 从浏览器会话提取 token（cookie → Authorization Bearer），供 /r/ 通道复用同身份（e1-2 先例）。 */
 async function bearerFromPage(page: import('@playwright/test').Page): Promise<string | undefined> {

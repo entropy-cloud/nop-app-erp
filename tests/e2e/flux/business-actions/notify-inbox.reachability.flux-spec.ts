@@ -7,7 +7,7 @@
  * 本探针即红。断言链 = 登录角色管线健全 → 直航路由页面渲染 → 菜单组「通知中心」可见。
  */
 import { test, expect } from '../../flux/runtime';
-import { login, navigateTo } from '../pages/Navigation';
+import { login, navigateTo } from '../../flux/navigation';
 
 test('notify-inbox menu reachable: role pipeline → inbox page renders → menu group visible', async ({ page }) => {
   await login(page);
