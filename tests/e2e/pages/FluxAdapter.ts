@@ -73,11 +73,12 @@ export class FluxAdapter implements EngineAdapter {
   // ── CRUD 搜索 ──
 
   searchField(page: Page, fieldName: string): Locator {
-    // 契约：查询表单字段也是 wrap 字段，带 data-field；回退旧结构
+    // 契约：查询表单字段也是 wrap 字段，带 data-field；flux GenPage 生成名带
+    // filter_ 前缀与 __like/__eq 后缀（如 filter_code__like），一并回退旧结构
     return page
       .locator('[data-slot="crud-query"]')
       .locator(
-        `[data-field="${fieldName}"] input, [data-field="${fieldName}"] textarea, input[name="${fieldName}"], #${fieldName}-control`,
+        `[data-field="${fieldName}"] input, [data-field="${fieldName}"] textarea, [data-field$="_${fieldName}__like"] input, [data-field$="_${fieldName}__eq"] input, [data-field="${fieldName}__like"] input, [data-field="${fieldName}__eq"] input, input[name="${fieldName}"], #${fieldName}-control`,
       )
       .first();
   }

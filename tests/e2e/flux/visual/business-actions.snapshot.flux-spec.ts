@@ -175,7 +175,12 @@ async function findMatrixRow(page: Page, entity: string, rowCode: string): Promi
   const engine = getEngine();
   const crud = new CrudListPage(page, engine, { entityRoute: entity });
   await crud.navigate();
-  const row = await crud.findRowByText(rowCode);
+  let row = await crud.findRowByText(rowCode);
+  if (!row && typeof (crud as any).search === 'function') {
+    // Seed rows can fall off page 1 when earlier cases added rows; pin by code.
+    await crud.search('code', rowCode);
+    row = await crud.findRowByText(rowCode);
+  }
   if (!row) throw new Error(`[M2.2] seed row "${rowCode}" not found in ${entity} list`);
   return row;
 }
@@ -281,31 +286,53 @@ const MODE_B_SETUPS: ModeBSetup[] = [
 
 // The m22-B test body logs in once and lands directly on the entity list
 // (loginAndNavigate). Re-entering Navigation.login afterwards would time out:
-// its username-input wait only resolves on an unauthenticated context. A full
-// document reload (page.reload — a same-URL page.goto would be a same-document
-// hash navigation and never refetch) picks up freshly saved rows instead.
+// its username-input wait only resolves on an unauthenticated context. A
+// document reload (page.reload) kills the inspected CDP target mid-spec
+// ("Inspected target navigated or closed") — all navigation must stay in-page.
+// Hash-hop to a neutral route and back forces the entity page to remount and
+// refetch, picking up freshly saved rows without a document navigation.
 async function reloadMatrixList(page: Page, entity: string): Promise<CrudListPage> {
   const engine = getEngine();
-  await page.reload({ waitUntil: 'domcontentloaded' });
+  await loginAndNavigate(page, '/dashboard');
   const crud = new CrudListPage(page, engine, { entityRoute: entity });
+  await crud.navigate();
   await crud.waitForList();
   return crud;
+}
+
+// The flux query form's 搜索 button does not react to synthetic events, so a
+// filter-based pin is unreachable. Instead raise the page size and walk the
+// pagination links until the seeded row is on screen.
+async function findRowAcrossPages(page: Page, crud: CrudListPage, code: string): Promise<Locator | null> {
+  await page
+    .locator('[data-slot="table-pagination"] select')
+    .first()
+    .selectOption('100')
+    .catch(() => {});
+  await page.waitForTimeout(1500);
+  for (let i = 0; i < 8; i++) {
+    const row = await crud.findRowByText(code);
+    if (row) return row;
+    const next = page.locator('[data-slot="pagination-link"][aria-label="下一页"]').first();
+    if (!(await next.isVisible().catch(() => false))) return null;
+    if ((await next.getAttribute('aria-disabled')) === 'true') return null;
+    await next.click();
+    await page.waitForTimeout(1500);
+  }
+  return null;
 }
 
 async function driveModeB(page: Page, setup: ModeBSetup, actionLabel: string, suffix: string): Promise<void> {
   const engine = getEngine();
   try {
+    // Pre-clean: a previous run aborted at spec-timeout skips the finally
+    // cleanup, and the leftover row would fail __save on the unique code.
+    await deleteByFilter(page, setup.entity, eqFilter('code', setup.cleanupFilterValue)).catch(() => {});
     const saved = await createViaSave(page, setup.entity, setup.data, 'id code');
     if (!saved?.id) throw new Error(`[M2.2-B] __save for ${setup.entity} returned no id`);
 
     const crud = await reloadMatrixList(page, setup.entity);
-    if (setup.entity === 'ErpInvStockMove') {
-      // Default order puts the freshly-saved row on page 4 of 37. Filter by
-      // code via the query form (PageObject/adapter, no raw selectors) so the
-      // row is on page 1 before we look for it.
-      await crud.search('code', setup.cleanupFilterValue);
-    }
-    const row = await crud.findRowByText(setup.cleanupFilterValue);
+    const row = await findRowAcrossPages(page, crud, setup.cleanupFilterValue);
     if (!row) throw new Error(`[M2.2-B] row ${setup.cleanupFilterValue} not found in ${setup.entity} list`);
     await engine.rowAction(row, new RegExp(actionLabel));
     const dialog = page.locator(ALERT_DIALOG).first();
@@ -323,19 +350,13 @@ async function driveModeB(page: Page, setup: ModeBSetup, actionLabel: string, su
     await page.waitForLoadState('networkidle', { timeout: 10_000 }).catch(() => {});
     await page.waitForTimeout(500);
 
-    if (setup.entity === 'ErpInvStockMove') {
-      // Re-apply the code filter after the refresh so the post-execution row
-      // remains on the current page for findRowByText.
-      await crud.search('code', setup.cleanupFilterValue);
-    }
-
     // Mask the seq-generated id cell of the self-contained row (cross-run drift).
     // Runtime probe: this flux build renders table cells WITHOUT data-field
     // attributes, so the id cell is located by its exact seq-id text (the id is
     // known from the __save response) — column-structure changes then fail
     // loudly here instead of silently baking an unmasked seq id into the
     // baseline (plan-audit m-2 zero-match guard semantics preserved).
-    const newRow = await crud.findRowByText(setup.cleanupFilterValue);
+    const newRow = await findRowAcrossPages(page, crud, setup.cleanupFilterValue);
     if (!newRow) throw new Error(`[M2.2-B] row ${setup.cleanupFilterValue} vanished after mutation`);
     const idCell = newRow
       .locator('td')

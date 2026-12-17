@@ -322,6 +322,9 @@ export class PwLocator {
   async type(text: string): Promise<void> {
     await this.fill(text);
   }
+  async clear(): Promise<void> {
+    await this.fill('');
+  }
   async press(key: string): Promise<void> {
     const el = this.candidates()[0] as HTMLElement | undefined;
     el?.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true }));
@@ -427,6 +430,18 @@ export class PwLike {
     // Playwright form: page.evaluate(fn, arg) — serialize the function and
     // invoke it with the (JSON) argument; we run in-page so `document` is live.
     return this.ft.evaluate(`(${expr.toString()})(${JSON.stringify(arg ?? null)})`);
+  }
+  async waitForFunction(fn: string | ((...args: any[]) => any), arg?: unknown, opts: any = {}): Promise<void> {
+    const timeout = opts.timeout ?? 15_000;
+    const expr = typeof fn === 'string' ? fn : `(${fn.toString()})(${JSON.stringify(arg ?? null)})`;
+    const deadline = Date.now() + timeout;
+    for (;;) {
+      let ok = false;
+      try { ok = !!(await this.ft.evaluate(expr)); } catch {}
+      if (ok) return;
+      if (Date.now() > deadline) throw new Error('waitForFunction timeout');
+      await sleep(100);
+    }
   }
   async waitForTimeout(ms: number): Promise<void> { await sleep(ms); }
   async waitForLoadState(_state?: string, _opts?: any): Promise<void> {

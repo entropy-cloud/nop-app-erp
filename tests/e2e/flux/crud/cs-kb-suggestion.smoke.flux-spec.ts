@@ -57,10 +57,28 @@ test.describe('CS ticket KB suggestion smoke', () => {
     // the DOM; both states carry the "知识库文章" text.
     expect(bodyText.includes('知识库文章'), 'KB suggestion area should render').toBe(true);
 
+    // Same RPC contract via the authenticated REST client: a bare in-page
+    // fetch carries no Authorization header and the backend answers
+    // no-permission (roles=[]) — that is a spec-transport gap, not the
+    // business contract under test.
     const endpoint = await page.evaluate(async () => {
+      const raw = sessionStorage.getItem('auth:v2') || sessionStorage.getItem('auth:tokens:v1');
+      let token: string | null = null;
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        token =
+          parsed?.state?.tokens?.accessToken ??
+          parsed?.state?.token ??
+          parsed?.tokens?.accessToken ??
+          parsed?.token ??
+          null;
+      }
+      if (!token) token = localStorage.getItem('nop-token');
+      const headers: Record<string, string> = { 'Content-Type': 'application/json' };
+      if (token) headers.Authorization = `Bearer ${token}`;
       const res = await fetch('/r/ErpCsKnowledgeBase__suggestForTicket', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers,
         body: JSON.stringify({ subject: '打印机故障', limit: 5 }),
       });
       return res.status;
