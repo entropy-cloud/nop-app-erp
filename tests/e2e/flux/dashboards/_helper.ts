@@ -58,3 +58,50 @@ export function assertDashboardKpiValues(cfg: DashboardKpiAssertion): void {
     });
   });
 }
+
+export interface DashboardKpiDeltaAssertion {
+  domain: string;
+  route: string;
+  query: string;
+  variables: Record<string, unknown>;
+  responseKey: string;
+  /** scenario writes the entities the KPI should reflect, then KPI is re-read. */
+  scenario: (page: any) => Promise<void>;
+  /** expected KPI change: after - before (field -> delta). */
+  expectedDelta: Record<string, number>;
+}
+
+/**
+ * Delta-based KPI assertion (immune to shared-DB pollution): read the KPI
+ * before the scenario, run the scenario (which writes entities), re-read the
+ * KPI, and assert after === before + expectedDelta per field. Absolute seed
+ * numbers are never asserted, so prior test residue in other windows/dimensions
+ * cannot break the check.
+ */
+export function assertDashboardKpiDelta(cfg: DashboardKpiDeltaAssertion): void {
+  test.describe(`${cfg.domain} dashboard KPI delta`, () => {
+    test('getDashboardKpi changes by the scenario-written delta', async ({ page }) => {
+      await loginAndNavigate(page, cfg.route);
+      const gql = new GraphQLClient(page);
+
+      const readKpi = async (): Promise<Record<string, number>> => {
+        const json: any = await gql.raw(cfg.query, cfg.variables);
+        const kpi = json?.data?.[cfg.responseKey];
+        expect(kpi, `KPI map should be present at data.${cfg.responseKey}`).toBeTruthy();
+        return kpi;
+      };
+
+      const before = await readKpi();
+      await cfg.scenario(page);
+      const after = await readKpi();
+
+      for (const [field, delta] of Object.entries(cfg.expectedDelta)) {
+        const actual = Number(after[field]) - Number(before[field]);
+        expect(
+          actual,
+          `${cfg.domain}.${field} should change by ${delta} (before=${before[field]} after=${after[field]})`,
+        ).toBe(delta);
+      }
+    });
+  });
+}
