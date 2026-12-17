@@ -54,3 +54,6 @@ erp-md.exchange-rate-api-provider=mock
 erp-md.exchange-rate-api-key=test-key
 erp-md.exchange-rate-api-rate-limit-rps=100
 erp-md.exchange-rate-api-cache-ttl-secs=60
+# E2E 并行执行：允许同账号多会话并存（默认 false = 新登录挤下线同账号既有会话，
+# 导致并行 worker 间歇 roles=[] no-permission，2026-12-18 实证）
+nop.auth.login.allow-multiple-sessions-same-user=true

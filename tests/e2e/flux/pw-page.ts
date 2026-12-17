@@ -45,11 +45,12 @@ export interface FtLike {
   getByRole(role: string, opts?: { name?: string | RegExp; level?: number }): FtLocatorLike;
   getByText(text: string | RegExp, opts?: any): FtLocatorLike;
   getByTestId(id: string, opts?: any): FtLocatorLike;
+  getByPlaceholder(text: string | RegExp, opts?: any): FtLocatorLike;
   reload(): Promise<void>;
   url?(): Promise<string>;
   keyboard: { press(chord: string): Promise<void>; type(text: string): Promise<void> };
   mouse: any;
-  setViewportSize(w: number, h: number): Promise<void>;
+  setViewportSize(w: number | { width: number; height: number }, h?: number): Promise<void>;
   screenshot(opts?: any): Promise<unknown>;
   addInitScript(source: string): Promise<void>;
   setInputFiles(sel: string, files: any): Promise<void>;
@@ -97,10 +98,11 @@ function installFetchDispatcher(ft: FtLike): void {
 
 /** Playwright-Locator-shaped wrapper over an ft locator + document access. */
 export class PwLocator {
+  private alts: Array<{ sel: string; opts: PwLocator['opts'] }> = [];
   constructor(
     private ft: FtLike,
     private sel: string,
-    private opts: { name?: string | RegExp; level?: number; role?: string; hasText?: string | RegExp; nth?: number; cls?: string; label?: string | RegExp } = {},
+    private opts: { name?: string | RegExp; level?: number; role?: string; hasText?: string | RegExp; nth?: number; cls?: string; label?: string | RegExp; placeholder?: string | RegExp; exact?: boolean } = {},
     private doc: Document = document,
     private parent?: PwLocator,
   ) {}
@@ -118,6 +120,9 @@ export class PwLocator {
   getByTestId(id: string): PwLocator {
     return new PwLocator(this.ft, `[data-testid="${id}"]`, this.opts, this.doc, this);
   }
+  getByPlaceholder(placeholder: string | RegExp, opts: any = {}): PwLocator {
+    return new PwLocator(this.ft, '[placeholder]', { ...this.opts, ...opts, placeholder }, this.doc, this.parent);
+  }
   getByLabel(label: string | RegExp, opts: any = {}): PwLocator {
     // Playwright getByLabel: form control associated via <label for>, aria-label
     // or wrapper label text. Implemented as text-candidate resolution on demand
@@ -129,8 +134,10 @@ export class PwLocator {
     return new PwLocator(this.ft, this.sel, { ...this.opts, hasText: opts.hasText }, this.doc, this.parent);
   }
   or(other: PwLocator): PwLocator {
-    // union not supported in DOM CSS; fall back to the first selector
-    return new PwLocator(this.ft, this.sel, this.opts, this.doc, this.parent);
+    // union: register the alternative locator so candidates() matches either
+    const merged = new PwLocator(this.ft, this.sel, this.opts, this.doc, this.parent);
+    merged.alts = [...this.alts, { sel: other.sel, opts: other.opts }, ...other.alts];
+    return merged;
   }
   first(): PwLocator {
     return new PwLocator(this.ft, this.sel, { ...this.opts, nth: 0 }, this.doc, this.parent);
@@ -152,7 +159,10 @@ export class PwLocator {
     if (m) {
       return { selector: (m[1] + (m[4] ?? '')).trim() || '*', textContains: m[3] };
     }
-    return { selector: this.sel };
+    // Playwright selector chains: `sel >> visible=true` — the shim resolves
+    // visibility at the isVisible stage, so just strip the chain suffix.
+    const stripped = this.sel.replace(/\s*>>\s*visible=true\s*/g, ',').replace(/,\s*,/g, ',').replace(/^[,\s]+|[,\s]+$/g, '');
+    return { selector: stripped || this.sel };
   }
 
   /** Root elements to search within: parent scope chain or the document. */
@@ -162,10 +172,29 @@ export class PwLocator {
   }
 
   private candidates(): Element[] {
+    const primary = this.collectOne(this.sel, this.opts);
+    const seen = new Set<Element>();
+    const out: Element[] = [];
+    for (const el of primary) {
+      if (!seen.has(el)) { seen.add(el); out.push(el); }
+    }
+    for (const alt of this.alts) {
+      for (const el of this.collectOne(alt.sel, alt.opts)) {
+        if (!seen.has(el)) { seen.add(el); out.push(el); }
+      }
+    }
+    if (this.opts.nth !== undefined) {
+      const i = this.opts.nth! < 0 ? out.length + this.opts.nth! : this.opts.nth!;
+      return out[i] ? [out[i]] : [];
+    }
+    return out;
+  }
+
+  private collectOne(sel: string, opts: PwLocator['opts']): Element[] {
     const roots = this.roots();
     let base: Element[] = [];
-    if (this.opts.role) {
-      const role = this.opts.role;
+    if (opts.role) {
+      const role = opts.role;
       const map: Record<string, string> = {
         button: 'button, [role="button"], input[type="submit"], input[type="button"]',
         link: 'a, [role="link"]',
@@ -176,6 +205,7 @@ export class PwLocator {
         menuitem: '[role="menuitem"]',
         dialog: '[role="dialog"]',
         heading: 'h1,h2,h3,h4,h5,h6',
+        spinbutton: 'input[type="number"], [role="spinbutton"]',
       };
       const scopeSel = map[role] ?? `[role="${role}"]`;
       base = roots.flatMap((r) =>
@@ -183,30 +213,45 @@ export class PwLocator {
           ? Array.from(this.doc.querySelectorAll(scopeSel))
           : Array.from(r.querySelectorAll(scopeSel)),
       );
-      if (this.opts.name) {
-        const pat = this.opts.name;
+      if (opts.name) {
+        const pat = opts.name;
+        const exact = (this.opts as { exact?: boolean }).exact === true;
         base = base.filter((el) => {
           const label = (el.getAttribute('aria-label') || (el as HTMLElement).innerText || el.textContent || '').trim();
-          return typeof pat === 'string' ? label.includes(pat) : pat.test(label);
+          if (typeof pat === 'string') return exact ? label === pat : label.includes(pat);
+          return pat.test(label);
         });
       }
-    } else if (this.opts.hasText !== undefined) {
-      const sel = this.sel || '*';
+    } else if (opts.placeholder !== undefined) {
+      // Playwright getByPlaceholder: form controls whose placeholder attribute
+      // matches the string (substring) or RegExp.
+      const pat = opts.placeholder;
+      const controls = roots.flatMap((r) =>
+        r === this.doc.documentElement
+          ? Array.from(this.doc.querySelectorAll('input[placeholder], textarea[placeholder]'))
+          : Array.from(r.querySelectorAll('input[placeholder], textarea[placeholder]')),
+      );
+      base = controls.filter((el) => {
+        const ph = el.getAttribute('placeholder') ?? '';
+        return typeof pat === 'string' ? ph.includes(pat) : pat.test(ph);
+      });
+    } else if (opts.hasText !== undefined) {
+      const scope = sel || '*';
       base = roots.flatMap((r) =>
         r === this.doc.documentElement
-          ? Array.from(this.doc.querySelectorAll(sel))
-          : Array.from(r.querySelectorAll(sel)),
+          ? Array.from(this.doc.querySelectorAll(scope))
+          : Array.from(r.querySelectorAll(scope)),
       );
       base = base.filter((el) => {
         const t = (el as HTMLElement).innerText ?? el.textContent ?? '';
-        return typeof this.opts.hasText === 'string'
-          ? t.includes(this.opts.hasText)
-          : (this.opts.hasText as RegExp).test(t);
+        return typeof opts.hasText === 'string'
+          ? t.includes(opts.hasText)
+          : (opts.hasText as RegExp).test(t);
       });
-    } else if (this.opts.label !== undefined) {
+    } else if (opts.label !== undefined) {
       // Playwright getByLabel semantics: <label for=id>, aria-label, or
       // aria-labelledby text match against form controls.
-      const pat = this.opts.label;
+      const pat = opts.label;
       const controls = roots.flatMap((r) =>
         r === this.doc.documentElement
           ? Array.from(this.doc.querySelectorAll('input, textarea, select, [role="textbox"]'))
@@ -247,10 +292,6 @@ export class PwLocator {
       if (norm.textContains !== undefined) {
         base = base.filter((el) => ((el as HTMLElement).innerText ?? el.textContent ?? '').includes(norm.textContains!));
       }
-    }
-    if (this.opts.nth !== undefined) {
-      const i = this.opts.nth! < 0 ? base.length + this.opts.nth! : this.opts.nth!;
-      return base[i] ? [base[i]] : [];
     }
     return base;
   }
@@ -404,8 +445,11 @@ export class PwLike {
     }
   }
 
-  locator(sel: string): PwLocator { return new PwLocator(this.ft, sel); }
+  locator(sel: string, opts?: any): PwLocator { return new PwLocator(this.ft, sel, opts ?? {}); }
   getByRole(role: string, opts: any = {}): PwLocator { return new PwLocator(this.ft, role, { ...opts, role }); }
+  getByPlaceholder(placeholder: string | RegExp, opts: any = {}): PwLocator {
+    return new PwLocator(this.ft, '[placeholder]', { ...opts, placeholder });
+  }
   getByText(text: string | RegExp, opts: any = {}): PwLocator { return new PwLocator(this.ft, String(text), { hasText: text }); }
   getByTestId(id: string): PwLocator { return new PwLocator(this.ft, `[data-testid="${id}"]`); }
   getByLabel(label: string | RegExp, opts: any = {}): PwLocator { return new PwLocator(this.ft, '', { ...opts, label }); }
@@ -476,7 +520,13 @@ export class PwLike {
             clearTimeout(timer);
             window.fetch = orig;
             const clone = resp.clone();
-            resolve({ status: () => resp.status, url: () => url, json: () => clone.json(), text: () => clone.text() });
+            resolve({
+              ok: () => resp.status >= 200 && resp.status < 300,
+              status: () => resp.status,
+              url: () => url,
+              json: () => clone.json(),
+              text: () => clone.text(),
+            });
           }
         } catch {}
         return resp;
@@ -502,13 +552,16 @@ export class PwLike {
     style.textContent = opts?.content ?? '';
     document.head.appendChild(style);
   }
-  async setViewportSize(w: number, h: number): Promise<void> {
+  async setViewportSize(w: number | { width: number; height: number }, h?: number): Promise<void> {
+    // Playwright form: setViewportSize({width, height}); also accept (w, h).
+    const width = typeof w === 'object' ? w.width : w;
+    const height = typeof w === 'object' ? w.height : h;
     // The driver's emulation bridge may not be armed yet when a spec sets the
     // viewport first thing on a fresh tab ("Invalid parameters") — retry.
     let lastErr: unknown;
     for (let i = 0; i < 4; i++) {
       try {
-        await this.ft.setViewportSize(w, h);
+        await this.ft.setViewportSize(width, height);
         return;
       } catch (e) {
         lastErr = e;

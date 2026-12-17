@@ -1,5 +1,5 @@
 import { test, expect, loginAndNavigate } from '../business-actions/_helper';
-import { callMutationOk, callMutation, verifyState, createViaSave } from '../business-actions/_helper';
+import { callMutationOk, callMutation, verifyState, createViaSave, deleteByFilter, eqFilter, andFilter, findItems } from '../business-actions/_helper';
 import type { Page } from '@playwright/test';
 
 /**
@@ -82,8 +82,19 @@ test.describe('USC-04 mobile viewport: inbox + responsive + DIRECT approval', ()
 
   test('③ ErpHrLeaveRequest mobile approval: submit → 375px row-approve click → status=APPROVED', async ({ page }) => {
     const code = `${TAG}-LV`;
-    // 1. GraphQL 建单（DRAFT 最小集）
+    // Pre-clean：此前失败运行跳过尾部 cleanup，遗留同员工同窗口的 APPROVED/SUBMITTED
+    // 休假单会触发后端 leave-date-overlap 守卫，拒绝本 run 的 submit（2026-12-18 实证）。
     await loginAndNavigate(page, '/ErpHrLeaveRequest-main');
+    const stale = await findItems<any>(page, 'ErpHrLeaveRequest',
+      andFilter(
+        eqFilter('employeeId', 1),
+        eqFilter('startDate', '2026-12-01'),
+        eqFilter('endDate', '2026-12-02'),
+      ), 'id status');
+    for (const item of stale) {
+      await callMutationOk(page, 'ErpHrLeaveRequest', 'delete', { id: item.id }, 'id');
+    }
+    // 1. GraphQL 建单（DRAFT 最小集）
     const saved = await createViaSave(page, 'ErpHrLeaveRequest', leaveData(code), 'id code');
     expect(saved?.code).toBe(code);
     const id = String(saved.id);
