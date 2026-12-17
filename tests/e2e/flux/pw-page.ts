@@ -502,7 +502,21 @@ export class PwLike {
     style.textContent = opts?.content ?? '';
     document.head.appendChild(style);
   }
-  async setViewportSize(w: number, h: number): Promise<void> { await this.ft.setViewportSize(w, h); }
+  async setViewportSize(w: number, h: number): Promise<void> {
+    // The driver's emulation bridge may not be armed yet when a spec sets the
+    // viewport first thing on a fresh tab ("Invalid parameters") — retry.
+    let lastErr: unknown;
+    for (let i = 0; i < 4; i++) {
+      try {
+        await this.ft.setViewportSize(w, h);
+        return;
+      } catch (e) {
+        lastErr = e;
+        await sleep(400);
+      }
+    }
+    throw lastErr;
+  }
   async screenshot(opts: any = {}): Promise<any> { return this.ft.screenshot(opts); }
   keyboard = { press: (k: string) => this.ft.keyboard.press(k), type: (t: string) => this.ft.keyboard.type(t) };
   async context(): Promise<any> {

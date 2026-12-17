@@ -28,10 +28,13 @@ done
 for w in $(seq 0 $((WORKERS-1))); do
   if [[ -f "$OUT/worker-$w.list" ]]; then
     (
-      args=()
-      while read -r spec; do args+=(--spec "$spec"); done < "$OUT/worker-$w.list"
-      node "$CLI" --driver-bundle "$DRIVER" --base-url "$BASE_URL" --timeout "$TIMEOUT" "${args[@]}" \
-        > "$OUT/worker-$w.log" 2>&1
+      # The CLI honors only the first --spec flag, so run one CLI invocation
+      # per spec and append to the worker log (exit code of the batch is the
+      # last spec's; per-spec results are grepped from the log below).
+      while read -r spec; do
+        node "$CLI" --driver-bundle "$DRIVER" --base-url "$BASE_URL" --timeout "$TIMEOUT" \
+          --spec "$spec" >> "$OUT/worker-$w.log" 2>&1 || true
+      done < "$OUT/worker-$w.list"
     ) &
   fi
 done

@@ -308,6 +308,16 @@ export const ROLE_ACCOUNTS: Record<string, { username: string; password: string 
  */
 export async function loginAsRole(page: Page, roleOrUser: string): Promise<void> {
   const account = ROLE_ACCOUNTS[roleOrUser] ?? ROLE_ACCOUNTS.restricted;
+  // sessionStorage is per-origin: specs that start with loginAsRole directly
+  // (no loginAndNavigate first) run on about:blank, where the auth-store write
+  // lands on the opaque origin and is invisible to the app origin after the
+  // subsequent goto — the page then falls back to a stale localStorage token
+  // and every mutation answers no-permission. Bootstrap onto the app origin
+  // first so the write lands where the app reads it.
+  if (!location.href.includes('/#/')) {
+    await page.goto(`/#/ErpSalOrder-main`, { waitUntil: 'domcontentloaded' });
+    await page.waitForTimeout(1000);
+  }
   // flux-test in-page variant: a full session clear + SPA login form is not
   // reachable without a document reload (which kills the in-page spec), so the
   // identity switch goes through the REST login RPC and rewrites the persisted

@@ -24,7 +24,8 @@ import type { Page } from '@playwright/test';
  */
 
 const MOBILE = { width: 375, height: 812 };
-const TAG = `MOB-${process.pid}-${Date.now()}`;
+// In-page specs have no `process` — derive uniqueness from time + random.
+const TAG = `MOB-${Date.now()}-${Math.floor(Math.random() * 1e6)}`;
 
 /** 沿 hr-leave-attendance.action.spec.ts :61-77 建单最小集。 */
 function leaveData(code: string) {
