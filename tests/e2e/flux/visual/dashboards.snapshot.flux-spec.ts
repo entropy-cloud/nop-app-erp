@@ -74,10 +74,10 @@ async function driveAndSnapshot(page: Page, cfg: DashboardSnapshot): Promise<voi
         },
         { timeout: 30_000 },
       );
-      await page.getByRole('button', { name: /刷新|Refresh/ }).first().click();
+      await page.locator('main').getByRole('button', { name: /刷新|Refresh/ }).first().click();
       await reloadResponsePromise;
     } else {
-      await page.getByRole('button', { name: /刷新|Refresh/ }).first().click().catch(() => {});
+      await page.locator('main').getByRole('button', { name: /刷新|Refresh/ }).first().click().catch(() => {});
       await page.waitForTimeout(1000);
     }
   }
