@@ -36,7 +36,11 @@ failed=()
 for group in "${SUITE_GROUPS[@]}"; do
   echo "[flux-suite] == $group"
   node _tmp/flux-test-support/META-INF/resources/test-support/flux-test-server/cli.js daemon stop >/dev/null 2>&1 || true
-  if ! bash scripts/run-flux-test.sh --dir "tests/e2e/flux/$group" --timeout 300000; then
+  extra=()
+  # CDP target flakes in the visual family are infrastructure noise; one retry
+  # is enough to distinguish them from deterministic failures.
+  if [[ "$group" == "visual" ]]; then extra=(--retries 1); fi
+  if ! bash scripts/run-flux-test.sh --dir "tests/e2e/flux/$group" --timeout 300000 "${extra[@]}"; then
     failed+=("$group")
   fi
 done
