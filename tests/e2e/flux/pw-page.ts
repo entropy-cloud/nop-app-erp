@@ -78,7 +78,20 @@ function installFetchDispatcher(ft: FtLike): void {
   w.__pwOrigFetch = orig;
   window.fetch = async (...args: any[]) => {
     const resp = await orig(...(args as [RequestInfo, RequestInit?]));
-    const url = String(args[0]);
+    const url = String((args[0] as any)?.url ?? args[0]);
+    const init = args[1] as RequestInit | undefined;
+    const postData =
+      typeof init?.body === 'string'
+        ? init.body
+        : init?.body == null
+          ? null
+          : (() => {
+              try {
+                return JSON.stringify(init.body);
+              } catch {
+                return null;
+              }
+            })();
     try {
       for (const l of w.__pwResponseListeners) {
         l({
@@ -87,6 +100,7 @@ function installFetchDispatcher(ft: FtLike): void {
           ok: () => resp.ok,
           json: () => resp.clone().json(),
           text: () => resp.clone().text(),
+          request: () => ({ postData: () => postData }),
         });
       }
     } catch {
@@ -155,6 +169,11 @@ export class PwLocator {
   // ── resolution ───────────────────────────────────────────────
   /** Translate Playwright-only CSS pseudo-classes into a plain selector + text filter. */
   private normalize(): { selector: string; textContains?: string } {
+    // Playwright text engine: `text=foo`, `text="foo"`.
+    const textEngine = this.sel.match(/^text=(?:"([^"]*)"|'([^']*)'|(.*))$/);
+    if (textEngine) {
+      return { selector: '*', textContains: textEngine[1] ?? textEngine[2] ?? textEngine[3] ?? '' };
+    }
     const m = this.sel.match(/^(.*?):has-text\((["'])(.*?)\2\)(.*)$/);
     if (m) {
       return { selector: (m[1] + (m[4] ?? '')).trim() || '*', textContains: m[3] };
@@ -339,6 +358,28 @@ export class PwLocator {
   async getAttribute(name: string): Promise<string | null> {
     const el = this.candidates()[0];
     return el ? el.getAttribute(name) : null;
+  }
+  /**
+   * Playwright `locator.evaluate(fn, arg)`: run `fn(element, arg)` in the page.
+   * The element is handed over by temporarily tagging it with a unique data
+   * attribute and re-querying it inside the page evaluation (DOM nodes cannot
+   * cross the ft.evaluate string boundary).
+   */
+  async evaluate<T = unknown>(expr: string | ((...args: any[]) => T), arg?: unknown): Promise<T> {
+    const el = this.candidates()[0] as HTMLElement | undefined;
+    if (!el) return undefined as T;
+    const marker = `pw_eval_${Math.random().toString(36).slice(2)}`;
+    el.setAttribute('data-pw-eval', marker);
+    try {
+      const lookup = `document.querySelector('[data-pw-eval="${marker}"]')`;
+      const body =
+        typeof expr === 'string'
+          ? `(() => { const element = ${lookup}; return (${expr}); })()`
+          : `(() => { const element = ${lookup}; return (${expr.toString()})(element, ${JSON.stringify(arg ?? null)}); })()`;
+      return (await this.ft.evaluate(body)) as T;
+    } finally {
+      el.removeAttribute('data-pw-eval');
+    }
   }
   async click(opts: any = {}): Promise<void> {
     const el = this.candidates().find((e) => (getComputedStyle(e).display !== 'none'));

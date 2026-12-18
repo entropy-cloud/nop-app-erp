@@ -12,6 +12,7 @@ import {
   findItems,
   GraphQLClient,
 } from './_helper';
+import { navigateTo } from '../../flux/navigation';
 
 /**
  * Notify inbox 浏览器层 E2E（plan 2026-07-19-2200-3 Phase 4）。

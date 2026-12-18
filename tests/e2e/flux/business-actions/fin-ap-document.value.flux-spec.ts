@@ -12,6 +12,14 @@ import { GraphQLClient } from '../../flux/pages';
 
 const SUPPLIER_SEED = { id: '3', name: '北方钢铁供应商' } as const;
 
+/** Browser-safe UTF-8 → base64 (the flux-test spec runs in-page, no Node Buffer). */
+function toBase64(text: string): string {
+  const bytes = new TextEncoder().encode(text);
+  let binary = '';
+  for (const byte of bytes) binary += String.fromCharCode(byte);
+  return btoa(binary);
+}
+
 test.describe('finance AP document ingestion pipeline', () => {
   test('upload → parse → classify → draft invoice (prefill, manual gate kept)', async ({ page }) => {
     await loginAndNavigate(page, '/ErpFinApDocument-main');
@@ -27,7 +35,7 @@ test.describe('finance AP document ingestion pipeline', () => {
       '税额：130.00',
       '价税合计（大写）壹仟壹佰叁拾元整 1,130.00',
     ].join('\n');
-    const base64 = Buffer.from(content, 'utf-8').toString('base64');
+    const base64 = toBase64(content);
 
     const uploadArgs = { fileName: `e2e-apd-${ts}.txt`, mimeType: 'text/plain', fileBase64: base64 };
     let docId: string | null = null;
@@ -87,7 +95,7 @@ test.describe('finance AP document ingestion pipeline', () => {
     const ts = Date.now();
 
     const content = '收据\n收款单位：不知名公司\n金额：50.00\n';
-    const base64 = Buffer.from(content, 'utf-8').toString('base64');
+    const base64 = toBase64(content);
     let docId: string | null = null;
     try {
       const doc = await gql.callMutationOk<any>(
