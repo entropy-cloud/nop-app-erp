@@ -76,3 +76,10 @@ export async function loginAndNavigate(page: any, hashRoute: string): Promise<vo
   await login(page);
   await navigateTo(page, hashRoute);
 }
+
+/** Force a route remount without reloading the document (reload kills the in-page spec). */
+export async function remountRoute(page: any, hashRoute: string): Promise<void> {
+  await page.goto(`/#/__remount__${Date.now()}`);
+  await sleep(300);
+  await navigateTo(page, hashRoute);
+}

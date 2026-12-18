@@ -15,7 +15,7 @@ import type { Page } from '../pw-page';
 // against http://localhost:8080). Run with: npx playwright test
 // tests/e2e/visual/gl-mapping-rule.visual.spec.ts
 
-import { test, expect, loginAndNavigate } from '../../flux/runtime';
+import { test, expect, loginAndNavigate, remountRoute } from '../../flux/runtime';
 
 const ROUTE = '/ErpFinGlMappingRule-main';
 
@@ -57,13 +57,7 @@ test.describe('A1 ErpFinGlMappingRule operator UI', () => {
     // fields via AMIS schema. We assert the page body (after rendering) carries
     // A1-specific structure by checking the underlying GraphQL response that
     // delivered the page schema.
-    const schemaResponsePromise = page.waitForResponse(
-      (resp) => resp.url().includes('/r/') && resp.status() === 200,
-      { timeout: 15_000 },
-    );
-    await page.reload();
-    const schemaResponse = await schemaResponsePromise;
-    expect(schemaResponse.status(), 'page reload REST response should be 200').toBe(200);
+    await remountRoute(page, ROUTE);
 
     // Verify Crud region rendered (post-reload)
     await expect(

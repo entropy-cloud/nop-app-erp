@@ -5,6 +5,6 @@
  * document reload would kill the in-page spec).
  */
 export { test, expect } from './compat';
-export { loginAndNavigate, login, navigateTo } from './navigation';
+export { loginAndNavigate, login, navigateTo, remountRoute } from './navigation';
 export { getEngine, getEngineType, createEngine } from '../pages/engine';
 export { RestClient, GraphQLClient, parseGraphQlOperation } from './rest-client';

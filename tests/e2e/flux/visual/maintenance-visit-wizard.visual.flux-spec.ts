@@ -10,7 +10,7 @@
 // Flux selector strategy: .nop-wizard + data-slot (combobox/alert-dialog) + 文本契约.
 // 自包含：建测试专用维护访问，cleanup 逻辑删除 visit，不污染 maintenance 看板基线。
 
-import { test, expect, loginAndNavigate } from '../../flux/runtime';
+import { test, expect, loginAndNavigate, remountRoute } from '../../flux/runtime';
 import type { Page } from '../pw-page';
 import {
   createViaSave,
@@ -88,7 +88,7 @@ test.describe('F16 — maintenance visit-wizard flux wizard DOM structure', () =
       await expect.poll(() => page.url(), { timeout: 20_000, message: 'wizard route reachable' }).toContain(WIZARD_ROUTE);
 
       // ── 选维护访问 + 进入向导 ──
-      await page.reload();
+      await remountRoute(page, WIZARD_ROUTE);
       await expect(page.locator('text=维护访问执行向导').first()).toBeVisible({ timeout: 20_000 });
       await selectVisit(page, code);
       await page.getByRole('button', { name: /进入向导/ }).first().click().catch(() => {});

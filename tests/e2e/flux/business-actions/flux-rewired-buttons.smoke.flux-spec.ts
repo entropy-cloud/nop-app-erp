@@ -1,4 +1,5 @@
 import { test, expect, loginAndNavigate, createViaSave, callMutationOk, verifyState, deleteById } from './_helper';
+import { remountRoute } from '../../flux/navigation';
 
 /**
  * flux 手写页按钮重接线冒烟（plan 2026-10-05-0400-1 Phase 3）。
@@ -28,8 +29,8 @@ test.describe('flux rewired buttons smoke', () => {
     // 选盘点单（actionForm.takeId select，绑定 stockTakeData 派生选项；batch-4 起为 select）
     // 数据源在建单前已加载——跨路由往返强制重挂载，使 select 选项包含新建单
     // （同路由 reload/goto 会触发 SPA 白屏怪癖，见 batch-3 执行记录）
-    await page.goto('/#/erp-crm', { waitUntil: 'domcontentloaded' });
-    await page.goto('/#/stock-take-flow', { waitUntil: 'domcontentloaded' });
+    // 跨路由往返强制重挂载，使 select 选项包含新建单
+    await remountRoute(page, '/stock-take-flow');
     await page.waitForTimeout(4_000);
     const takeSelect = page.getByRole('combobox', { name: /盘点单|Stock Take Order/ });
     await expect(takeSelect).toBeVisible({ timeout: 15_000 });

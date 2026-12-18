@@ -12,7 +12,7 @@ import type { Page } from '../pw-page';
 // 自包含：建测试专用期间，cleanup 不污染 finance 看板基线。
 // 与 fin-period-close-wizard.action.spec.ts 互补：action spec 断言状态机翻转数值，本 spec 断言 DOM 结构可达。
 
-import { test, expect, loginAndNavigate } from '../../flux/runtime';
+import { test, expect, loginAndNavigate, remountRoute } from '../../flux/runtime';
 import {
   createViaSave,
   callMutationOk,
@@ -89,7 +89,7 @@ test.describe('F16 — period-close-wizard flux wizard DOM structure', () => {
       await expect.poll(() => page.url(), { timeout: 20_000, message: 'wizard route reachable' }).toContain(WIZARD_ROUTE);
 
       // ── 2. 选期间 + 进入向导 → flux wizard 结构 ──
-      await page.reload();
+      await remountRoute(page, WIZARD_ROUTE);
       await expect(page.locator('text=期末结账向导').first()).toBeVisible({ timeout: 20_000 });
       await selectPeriod(page, period.code);
       // 进入向导（触发 periodData data-source）

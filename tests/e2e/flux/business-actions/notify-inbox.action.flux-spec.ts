@@ -12,7 +12,7 @@ import {
   findItems,
   GraphQLClient,
 } from './_helper';
-import { navigateTo } from '../../flux/navigation';
+import { remountRoute } from '../../flux/navigation';
 
 /**
  * Notify inbox 浏览器层 E2E（plan 2026-07-19-2200-3 Phase 4）。
@@ -273,7 +273,7 @@ test.describe('Notify inbox actions (findUnread/findRead/countUnread/markRead/ma
 
       // 标记已读（后端 mutation）+ 整页重导航重载四源链
       await callMutationOk(page, 'ErpSysNotification', 'markRead', { notificationId: ids[0] }, 'id');
-      await navigateTo(page, '/ErpSysNotification-inbox');
+      await remountRoute(page, '/ErpSysNotification-inbox');
 
       // 切到「全部」tab：派生源应同时含未读+已读——该通知仍可见且已读列渲染「已读」
       await page.getByRole('tab', { name: /全部|All/ }).click();
