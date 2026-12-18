@@ -25,15 +25,18 @@ if [[ ${#SUITE_GROUPS[@]} -eq 0 ]]; then
 fi
 
 if [[ "$RESTART" == true ]]; then
-  echo "[flux-suite] restarting backend with a fresh database"
-  bash scripts/start-e2e-server.sh restart >/dev/null 2>&1 || {
-    echo "[flux-suite] backend restart failed" >&2
-    exit 1
-  }
+  echo "[flux-suite] restarting backend with a fresh database before every group"
 fi
 
 failed=()
 for group in "${SUITE_GROUPS[@]}"; do
+  if [[ "$RESTART" == true ]]; then
+    bash scripts/start-e2e-server.sh restart >/dev/null 2>&1 || {
+      echo "[flux-suite] backend restart failed for $group" >&2
+      failed+=("$group")
+      continue
+    }
+  fi
   echo "[flux-suite] == $group"
   node _tmp/flux-test-support/META-INF/resources/test-support/flux-test-server/cli.js daemon stop >/dev/null 2>&1 || true
   extra=()
