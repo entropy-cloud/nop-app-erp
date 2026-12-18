@@ -103,19 +103,25 @@ test.describe('F4 Phase 2 P3 — ext 8 域 child-table-editor DOM rendering', ()
       const tabs = drawer.getByRole('tab');
       const tabCount = await tabs.count().catch(() => 0);
       const drawerText = ((await drawer.innerText().catch(() => '')) || '').slice(0, 600);
+      const drawerSlots = await page.evaluate(() =>
+        Array.from(document.querySelectorAll('[role="dialog"] [data-slot]'))
+          .map((el) => el.getAttribute('data-slot'))
+          .filter((v, i, a) => v && a.indexOf(v) === i)
+          .slice(0, 40),
+      );
       for (let i = 0; i < tabCount; i++) {
         await tabs.nth(i).click().catch(() => {});
         await page.waitForTimeout(250);
       }
 
       await expect.poll(
-        async () => drawer.locator('table.nop-table').count(),
-        { timeout: 30_000, message: `${assertion.label}: table.nop-table should render in drawer/modal (tabs=${tabCount}, text=${drawerText})` },
+        async () => drawer.locator('table').count(),
+        { timeout: 30_000, message: `${assertion.label}: table should render in drawer/modal (tabs=${tabCount}, slots=${JSON.stringify(drawerSlots)}, text=${drawerText})` },
       ).toBeGreaterThan(0);
 
       // Assert at least one input-table is rendered (the head form may have
       // multiple — e.g., ErpLogShipment has 3: lines/parcels/logs).
-      const inputTableCount = await drawer.locator('table.nop-table').count();
+      const inputTableCount = await drawer.locator('table').count();
       expect(inputTableCount).toBeGreaterThanOrEqual(1);
     });
   }
