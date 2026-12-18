@@ -115,7 +115,7 @@ export class PwLocator {
     return new PwLocator(this.ft, role, { ...opts, role }, this.doc, this);
   }
   getByText(text: string | RegExp, opts: any = {}): PwLocator {
-    return new PwLocator(this.ft, String(text), { ...opts, hasText: text }, this.doc, this);
+    return new PwLocator(this.ft, '*', { ...opts, hasText: text }, this.doc, this);
   }
   getByTestId(id: string): PwLocator {
     return new PwLocator(this.ft, `[data-testid="${id}"]`, this.opts, this.doc, this);
@@ -293,6 +293,17 @@ export class PwLocator {
         base = base.filter((el) => ((el as HTMLElement).innerText ?? el.textContent ?? '').includes(norm.textContains!));
       }
     }
+    // getByRole(...).filter({ hasText }) must intersect both constraints; the
+    // role branch above returns early and would otherwise drop hasText,
+    // silently resolving to the first role match (e.g. clicking 查看 instead
+    // of 作废 in a row action list).
+    if (opts.role && opts.hasText !== undefined) {
+      const pat = opts.hasText;
+      base = base.filter((el) => {
+        const t = (el as HTMLElement).innerText ?? el.textContent ?? '';
+        return typeof pat === 'string' ? t.includes(pat) : pat.test(t);
+      });
+    }
     return base;
   }
 
@@ -450,7 +461,7 @@ export class PwLike {
   getByPlaceholder(placeholder: string | RegExp, opts: any = {}): PwLocator {
     return new PwLocator(this.ft, '[placeholder]', { ...opts, placeholder });
   }
-  getByText(text: string | RegExp, opts: any = {}): PwLocator { return new PwLocator(this.ft, String(text), { hasText: text }); }
+  getByText(text: string | RegExp, opts: any = {}): PwLocator { return new PwLocator(this.ft, '*', { ...opts, hasText: text }); }
   getByTestId(id: string): PwLocator { return new PwLocator(this.ft, `[data-testid="${id}"]`); }
   getByLabel(label: string | RegExp, opts: any = {}): PwLocator { return new PwLocator(this.ft, '', { ...opts, label }); }
 
@@ -681,3 +692,11 @@ export class PwLike {
 export function makePwPage(ft: FtLike): any {
   return new PwLike(ft);
 }
+
+// Playwright-compatible type aliases for specs that used `@playwright/test`
+// types. The flux-test runner strips type-only imports at bundle time; these
+// aliases keep editor/typecheck surfaces working after the Playwright
+// dependency is removed (E5).
+export type Page = PwLike;
+export type Locator = PwLocator;
+export type Response = any;

@@ -1,3 +1,4 @@
+import type { Page } from '../pw-page';
 import { test, expect, loginAndNavigate, input, createViaSave, callMutationOk, verifyState, eqFilter, andFilter, deleteByFilter, deleteById } from './_helper';
 import { findFirst, findItems, SEED, cleanupVoucherByBillCode } from '../orchestration/_helper';
 
@@ -34,7 +35,7 @@ import { findFirst, findItems, SEED, cleanupVoucherByBillCode } from '../orchest
 const MOVE_REQ_TYPE = 'i_app_erp_inv_biz_StockMoveRequest';
 const BDATE = '2026-07-11';
 
-async function cleanupMove(page: import('@playwright/test').Page, move: { id?: any; code?: string } | null): Promise<void> {
+async function cleanupMove(page: Page, move: { id?: any; code?: string } | null): Promise<void> {
   if (!move) return;
   if (move.code) await cleanupVoucherByBillCode(page, move.code);
   if (move.id != null) {

@@ -1,3 +1,4 @@
+import type { Page } from '../pw-page';
 import {
   test,
   expect,
@@ -69,7 +70,7 @@ interface Setup {
   costCollection: any;
 }
 
-async function seedSetup(page: import('@playwright/test').Page, tag: string): Promise<Setup> {
+async function seedSetup(page: Page, tag: string): Promise<Setup> {
   const ts = Date.now();
   const project = await createViaSave(
     page, 'ErpPrjProject',
@@ -109,7 +110,7 @@ async function seedSetup(page: import('@playwright/test').Page, tag: string): Pr
   return { project, billing, costCollection };
 }
 
-async function cleanupSetup(page: import('@playwright/test').Page, s: Setup, settlement: any): Promise<void> {
+async function cleanupSetup(page: Page, s: Setup, settlement: any): Promise<void> {
   if (settlement?.code) await cleanupVoucherByBillCode(page, settlement.code);
   if (settlement?.id) {
     await deleteByFilter(page, 'ErpPrjProjectSettlementLine', eqFilter('settlementId', settlement.id));

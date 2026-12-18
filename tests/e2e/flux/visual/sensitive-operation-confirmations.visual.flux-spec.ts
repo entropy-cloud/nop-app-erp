@@ -1,5 +1,5 @@
 import { test, expect, loginAndNavigate } from '../../flux/runtime';
-import type { Page } from '@playwright/test';
+import type { Page } from '../pw-page';
 
 /**
  * 敏感操作确认流程视觉层 E2E（plan 2026-07-23-1145-2 Phase 3）。

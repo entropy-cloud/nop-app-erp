@@ -1,3 +1,4 @@
+import type { Page } from '../pw-page';
 import {
   test,
   expect,
@@ -47,7 +48,7 @@ function uniq(tag: string): string {
   return `${tag}-${Date.now()}-${_seq}`;
 }
 
-async function createPartner(page: import('@playwright/test').Page, tag: string): Promise<{ id: string }> {
+async function createPartner(page: Page, tag: string): Promise<{ id: string }> {
   return createViaSave(
     page,
     'ErpMdPartner',
@@ -72,7 +73,7 @@ interface ItemOpts {
   tag: string;
 }
 
-async function createItem(page: import('@playwright/test').Page, o: ItemOpts): Promise<{ id: string }> {
+async function createItem(page: Page, o: ItemOpts): Promise<{ id: string }> {
   const status = o.status || 'OPEN';
   const settled = status === 'SETTLED' ? o.amount : 0;
   const open = status === 'SETTLED' ? 0 : o.amount;
@@ -111,7 +112,7 @@ interface ReconLineIn {
 }
 
 async function createRecon(
-  page: import('@playwright/test').Page,
+  page: Page,
   direction: string,
   partnerId: string | number,
   businessDate: string,
@@ -132,7 +133,7 @@ async function createRecon(
 }
 
 async function cleanupRecon(
-  page: import('@playwright/test').Page,
+  page: Page,
   partnerId: string | number | null,
   reconId: string | number | null,
   itemIds: Array<string | number>,

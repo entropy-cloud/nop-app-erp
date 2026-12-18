@@ -1,3 +1,4 @@
+import type { Page } from '../pw-page';
 import { test, expect, loginAndNavigate, callMutation, callMutationOk, verifyState } from './_helper';
 
 /**
@@ -70,12 +71,12 @@ function transferData(code: string, inTransitWarehouseId?: string) {
   };
 }
 
-async function createTransfer(page: import('@playwright/test').Page, code: string, inTransitWarehouseId?: string) {
+async function createTransfer(page: Page, code: string, inTransitWarehouseId?: string) {
   const { createViaSave } = await import('./_helper');
   return createViaSave(page, 'ErpInvTransferOrder', transferData(code, inTransitWarehouseId), 'id code inTransitWarehouseId');
 }
 
-async function cleanupTransfer(page: import('@playwright/test').Page, id: string) {
+async function cleanupTransfer(page: Page, id: string) {
   const { callMutation } = await import('./_helper');
   await callMutation(page, 'ErpInvTransferOrder', 'delete', { id }, 'id');
 }

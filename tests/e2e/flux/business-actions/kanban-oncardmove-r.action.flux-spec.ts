@@ -1,3 +1,4 @@
+import type { Page } from '../pw-page';
 import { test, expect, loginAndNavigate, createViaSave, verifyState, deleteById, deleteByFilter, eqFilter, GraphQLClient } from './_helper';
 import { readFileSync } from 'fs';
 import { resolve } from 'path';
@@ -16,7 +17,7 @@ import { resolve } from 'path';
  * prj startTask（种子任务查找，f13 同款）；cs assign/start/resolve/cancel 四分支（plan 契约）。
  */
 
-type Page = import('@playwright/test').Page;
+type Page = Page;
 
 async function postR(page: Page, url: string, body: Record<string, unknown>) {
   return page.evaluate(

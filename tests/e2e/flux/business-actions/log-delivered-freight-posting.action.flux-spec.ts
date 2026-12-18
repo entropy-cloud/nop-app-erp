@@ -1,3 +1,4 @@
+import type { Page } from '../pw-page';
 import { test, expect, loginAndNavigate, createViaSave, callMutationOk, callMutation, verifyState, deleteById, deleteByFilter, eqFilter, findFirst, findPageTotal } from './_helper';
 import { findVoucherIdByBillCode, assertVoucherLines, cleanupVoucherByBillCode } from '../orchestration/_helper';
 
@@ -44,7 +45,7 @@ import { findVoucherIdByBillCode, assertVoucherLines, cleanupVoucherByBillCode }
 const GATEWAY_ID_MOCK = 'mock';
 const FREIGHT_AMOUNT = 100;
 
-async function seedCarrier(page: import('@playwright/test').Page, tag: string): Promise<{ id: string; code: string }> {
+async function seedCarrier(page: Page, tag: string): Promise<{ id: string; code: string }> {
   const code = `E2E-LOG-DEL-CAR-${tag}-${Date.now()}`;
   const c = await createViaSave(
     page, 'ErpLogCarrier',
@@ -57,7 +58,7 @@ async function seedCarrier(page: import('@playwright/test').Page, tag: string): 
   return c;
 }
 
-async function seedShipment(page: import('@playwright/test').Page, carrierId: string | number, tag: string): Promise<{ id: string; code: string; status: string }> {
+async function seedShipment(page: Page, carrierId: string | number, tag: string): Promise<{ id: string; code: string; status: string }> {
   const code = `E2E-LOG-DEL-SHP-${tag}-${Date.now()}`;
   return createViaSave(
     page, 'ErpLogShipment',
@@ -72,11 +73,11 @@ async function seedShipment(page: import('@playwright/test').Page, carrierId: st
   );
 }
 
-async function countVouchersByBillCode(page: import('@playwright/test').Page, billCode: string): Promise<number> {
+async function countVouchersByBillCode(page: Page, billCode: string): Promise<number> {
   return findPageTotal(page, 'ErpFinVoucherBillR', eqFilter('billCode', billCode));
 }
 
-async function cleanupDeliveredChain(page: import('@playwright/test').Page, shipmentCode: string, shipmentId?: string | number, carrierId?: string | number): Promise<void> {
+async function cleanupDeliveredChain(page: Page, shipmentCode: string, shipmentId?: string | number, carrierId?: string | number): Promise<void> {
   if (shipmentCode) {
     await cleanupVoucherByBillCode(page, shipmentCode);
   }

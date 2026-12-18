@@ -1,3 +1,4 @@
+import type { Page } from '../pw-page';
 import {
   test,
   expect,
@@ -51,7 +52,7 @@ function uniq(tag: string): string {
 }
 
 async function createNote(
-  page: import('@playwright/test').Page,
+  page: Page,
   overrides: Record<string, unknown> = {},
 ): Promise<{ id: string; code: string }> {
   return createViaSave(
@@ -77,7 +78,7 @@ async function createNote(
 }
 
 async function cleanupNote(
-  page: import('@playwright/test').Page,
+  page: Page,
   note: { id?: string; code?: string } | null,
   extra: { creditFacilityId?: string | number | null } = {},
 ): Promise<void> {

@@ -8,7 +8,7 @@ import {
   eqFilter,
 } from './_helper';
 import { GraphQLClient } from '../../flux/pages';
-import type { Page } from '@playwright/test';
+import type { Page } from '../pw-page';
 
 /**
  * finance ErpFinCashForecast 现金预测 refreshForecast DIRECT 浏览器层 E2E

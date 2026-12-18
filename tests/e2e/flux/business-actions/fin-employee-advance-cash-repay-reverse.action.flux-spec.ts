@@ -18,7 +18,7 @@ import {
   findItems,
   findFirst,
 } from '../orchestration/_helper';
-import type { Page } from '@playwright/test';
+import type { Page } from '../pw-page';
 
 /**
  * Finance ErpFinEmployeeAdvance reverseCashRepay 反向现金还款红冲闭环浏览器层 E2E

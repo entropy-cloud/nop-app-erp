@@ -1,3 +1,4 @@
+import type { Page } from '../pw-page';
 import {
   test,
   expect,
@@ -33,7 +34,7 @@ function uniq(tag: string): string {
   return `${tag}-${Date.now()}-${_seq}`;
 }
 
-async function seedRecruitment(page: import('@playwright/test').Page, tag: string): Promise<{ id: string; status: string }> {
+async function seedRecruitment(page: Page, tag: string): Promise<{ id: string; status: string }> {
   return createViaSave(
     page,
     'ErpHrRecruitment',
@@ -48,7 +49,7 @@ async function seedRecruitment(page: import('@playwright/test').Page, tag: strin
   );
 }
 
-async function cleanupHireLinkage(page: import('@playwright/test').Page, employeeId: string | number): Promise<void> {
+async function cleanupHireLinkage(page: Page, employeeId: string | number): Promise<void> {
   const contract = await findFirst(page, 'ErpHrEmploymentContract', eqFilter('employeeId', employeeId), 'id');
   if (contract) {
     await deleteById(page, 'ErpHrEmploymentContract', (contract as any).id);

@@ -11,6 +11,7 @@
 // 自包含：建测试专用维护访问，cleanup 逻辑删除 visit，不污染 maintenance 看板基线。
 
 import { test, expect, loginAndNavigate } from '../../flux/runtime';
+import type { Page } from '../pw-page';
 import {
   createViaSave,
   callMutationOk,
@@ -29,7 +30,7 @@ function uniq(tag: string): string {
 }
 
 /** 经 flux combobox 选择维护访问（trigger → 输入过滤 → 点 combobox-item）。 */
-async function selectVisit(page: import('@playwright/test').Page, code: string): Promise<void> {
+async function selectVisit(page: Page, code: string): Promise<void> {
   const trigger = page.locator('[data-slot="combobox-trigger"], [role="combobox"]').first();
   await trigger.click();
   await page.waitForTimeout(400);
@@ -45,7 +46,7 @@ async function selectVisit(page: import('@playwright/test').Page, code: string):
 }
 
 /** 点击 flux confirm dialog 的确认按钮（alert-dialog-action 或 surface-confirm-submit）。 */
-async function confirmFluxDialog(page: import('@playwright/test').Page): Promise<void> {
+async function confirmFluxDialog(page: Page): Promise<void> {
   const alertDialog = page.locator('[data-slot="alert-dialog-content"]').first();
   const dialogSurface = page.locator('[data-slot="dialog-surface"]').first();
   await expect.poll(

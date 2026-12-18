@@ -1,3 +1,4 @@
+import type { Page } from '../pw-page';
 import {
   test,
   expect,
@@ -45,7 +46,7 @@ interface Template {
 }
 
 async function seedTemplate(
-  page: import('@playwright/test').Page,
+  page: Page,
   templateId: number,
   eventType: string,
 ): Promise<Template> {
@@ -70,7 +71,7 @@ async function seedTemplate(
 }
 
 async function dispatch(
-  page: import('@playwright/test').Page,
+  page: Page,
   eventType: string,
   context: Record<string, unknown>,
 ): Promise<number[]> {
@@ -85,7 +86,7 @@ async function dispatch(
   return list.map((r: any) => r.id);
 }
 
-async function fetchUnreadIds(page: import('@playwright/test').Page, eventType: string): Promise<number[]> {
+async function fetchUnreadIds(page: Page, eventType: string): Promise<number[]> {
   // findUnread 返回 List<ErpSysNotification>，必须指定 selection；走 raw GraphQL
   // 显式传 userId=RECIPIENT（'1'，userId 形态）——GraphQLClient（P2.4）从 __Host-nop-token
   // cookie 注入 Bearer，服务端 ctx.getUserId()='1' 与收件人同形态；所有权守卫
@@ -104,7 +105,7 @@ async function fetchUnreadIds(page: import('@playwright/test').Page, eventType: 
   return rows.filter((r) => r.notificationType === eventType).map((r) => r.id);
 }
 
-async function fetchCountUnread(page: import('@playwright/test').Page): Promise<number> {
+async function fetchCountUnread(page: Page): Promise<number> {
   // countUnread 返回 long（标量），无需 selection；显式 userId='nop'（详见 fetchUnreadIds 注释）
   const gql = new GraphQLClient(page);
   const json: any = await gql.raw('query{ ErpSysNotification__countUnread(userId:"1") }');
@@ -113,7 +114,7 @@ async function fetchCountUnread(page: import('@playwright/test').Page): Promise<
   return Number(v || 0);
 }
 
-async function fetchReadIds(page: import('@playwright/test').Page, eventType: string): Promise<number[]> {
+async function fetchReadIds(page: Page, eventType: string): Promise<number[]> {
   const gql = new GraphQLClient(page);
   const json: any = await gql.raw(
     'query{ ErpSysNotification__findRead(userId:"1"){ id notificationType } }',

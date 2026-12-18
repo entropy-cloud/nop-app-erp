@@ -1,3 +1,4 @@
+import type { Page } from '../pw-page';
 import { test, expect, loginAndNavigate, createViaSave, callMutationOk, callMutation, verifyState, deleteById } from './_helper';
 
 /**
@@ -32,7 +33,7 @@ import { test, expect, loginAndNavigate, createViaSave, callMutationOk, callMuta
  * 清理：删 ErpB2bEdiDoc（无下游产物；ErpB2bEdiLog 经 ediDocId 残留但不阻断——逻辑删除可选）。
  */
 
-async function seedEdiDoc(page: import('@playwright/test').Page, tag: string, state: string): Promise<{ id: string; state: string; retryCount: number | string }> {
+async function seedEdiDoc(page: Page, tag: string, state: string): Promise<{ id: string; state: string; retryCount: number | string }> {
   const code = `E2E-B2B-EDI-${tag}-${Date.now()}`;
   return createViaSave(
     page, 'ErpB2bEdiDoc',

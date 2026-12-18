@@ -25,7 +25,7 @@
 
 import { test, expect, login, navigateTo } from '../../flux/runtime';
 import { GraphQLClient } from '../../flux/pages';
-import type { Page } from '@playwright/test';
+import type { Page } from '../pw-page';
 
 const HR_MASK_CODE = 'HR-EMP-MASK-E2E';
 const LOG_CARRIER_CODE = 'LOG-MASK-CARRIER-E2E';

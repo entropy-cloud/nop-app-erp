@@ -6,19 +6,6 @@ on:
   pull_request:
     branches: [master]
   workflow_dispatch:
-    inputs:
-      base_url:
-        description: 'Base URL for E2E tests (overrides Playwright webServer)'
-        required: false
-        default: ''
-      frontend_dev_mode:
-        description: 'Use frontend dev mode (true/false)'
-        required: false
-        default: 'false'
-      e2e_engine:
-        description: 'E2E engine (default flux; amis only for migration comparison)'
-        required: false
-        default: ''
 
 env:
   CI: true
@@ -26,7 +13,7 @@ env:
 jobs:
   e2e:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
       - name: Set up JDK 21
@@ -39,24 +26,19 @@ jobs:
         run: mvn clean install -DskipTests -Dquarkus.package.type=uber-jar
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: 'npm'
           cache-dependency-path: package-lock.json
       - name: Install dependencies
         run: npm ci
-      - name: Install Playwright browsers
-        run: npx playwright install --with-deps chromium
-      - name: Run E2E tests
+      - name: Start E2E server
+        run: bash scripts/start-e2e-server.sh start
+      - name: Run flux-test E2E tests
         run: npm run e2e
-        env:
-          BASE_URL: ${{ github.event.inputs.base_url || '' }}
-          FRONTEND_DEV_MODE: ${{ github.event.inputs.frontend_dev_mode || 'false' }}
-          E2E_ENGINE: ${{ github.event.inputs.e2e_engine || '' }}
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
-          name: playwright-report
+          name: flux-test-report
           path: |
-            playwright-report/
-            test-results/
+            _tmp/flux-runs/
           retention-days: 30

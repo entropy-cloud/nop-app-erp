@@ -25,7 +25,7 @@
  */
 
 import { test, expect } from '../../flux/runtime';
-import type { Page } from '@playwright/test';
+import type { Page } from '../pw-page';
 import { login } from '../../flux/navigation';
 import { GraphQLClient } from '../../flux/pages';
 import {

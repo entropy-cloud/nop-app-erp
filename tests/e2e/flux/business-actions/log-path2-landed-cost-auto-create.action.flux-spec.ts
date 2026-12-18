@@ -1,3 +1,4 @@
+import type { Page } from '../pw-page';
 import {
   test,
   expect,
@@ -74,7 +75,7 @@ function uniq(tag: string): string {
   return `${tag}-${Date.now()}-${_seq}`;
 }
 
-async function seedCarrier(page: import('@playwright/test').Page, tag: string): Promise<{ id: string; code: string }> {
+async function seedCarrier(page: Page, tag: string): Promise<{ id: string; code: string }> {
   const code = uniq(`E2E-P2-CAR-${tag}`);
   return createViaSave(
     page, 'ErpLogCarrier',
@@ -86,7 +87,7 @@ async function seedCarrier(page: import('@playwright/test').Page, tag: string): 
   );
 }
 
-async function seedReceive(page: import('@playwright/test').Page, tag: string): Promise<{ id: string; code: string }> {
+async function seedReceive(page: Page, tag: string): Promise<{ id: string; code: string }> {
   const code = uniq(`E2E-P2-RCV-${tag}`);
   // docStatus=DRAFT (erp-pur/doc-status 仅 DRAFT/ACTIVE/CANCELLED)；receiveStatus=UNRECEIVED
   // (erp-pur/receive-status 仅 UNRECEIVED/PARTIAL/RECEIVED)；approveStatus=UNSUBMITTED (wf/approve-status)
@@ -103,7 +104,7 @@ async function seedReceive(page: import('@playwright/test').Page, tag: string): 
 }
 
 async function seedShipment(
-  page: import('@playwright/test').Page,
+  page: Page,
   carrierId: string | number,
   receiveCode: string,
   tag: string,
@@ -125,7 +126,7 @@ async function seedShipment(
 }
 
 async function findLandedCostByReceiveId(
-  page: import('@playwright/test').Page,
+  page: Page,
   receiveId: string | number,
 ): Promise<{ id: string; code: string; docStatus: string; approveStatus: string; totalCostAmount: string | number; currencyId: string | number; supplierId: string | number; allocationMethod: string } | null> {
   return findFirst(
@@ -136,7 +137,7 @@ async function findLandedCostByReceiveId(
 }
 
 async function findFreightLine(
-  page: import('@playwright/test').Page,
+  page: Page,
   landedCostId: string | number,
 ): Promise<{ id: string; costElement: string; amount: string | number; apPartnerId: string | number } | null> {
   return findFirst(
@@ -147,7 +148,7 @@ async function findFreightLine(
 }
 
 async function cleanupPath2(
-  page: import('@playwright/test').Page,
+  page: Page,
   ctx: { landedCostId?: string | number; shipmentId?: string | number; carrierId?: string | number; receiveId?: string | number },
 ): Promise<void> {
   if (ctx.landedCostId != null) {

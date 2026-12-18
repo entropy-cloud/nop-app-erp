@@ -16,7 +16,7 @@ import {
   cleanupArApByCode,
   findItems,
 } from '../orchestration/_helper';
-import type { Page } from '@playwright/test';
+import type { Page } from '../pw-page';
 
 /**
  * Finance ErpFinEmployeeAdvance 员工借款现金还款（EMPLOYEE_ADVANCE_SETTLE 现金还款路径）浏览器层 E2E

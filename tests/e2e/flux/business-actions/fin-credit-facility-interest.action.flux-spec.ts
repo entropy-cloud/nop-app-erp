@@ -13,7 +13,7 @@ import {
   eqFilter,
 } from '../orchestration/_helper';
 import { GraphQLClient } from '../../flux/pages';
-import type { Page } from '@playwright/test';
+import type { Page } from '../pw-page';
 
 /**
  * finance ErpFinCreditFacility 授信利息计提 accrueInterest DIRECT 浏览器层 E2E

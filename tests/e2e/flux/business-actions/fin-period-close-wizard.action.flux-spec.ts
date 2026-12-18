@@ -1,3 +1,4 @@
+import type { Page } from '../pw-page';
 import {
   test,
   expect,
@@ -47,7 +48,7 @@ function uniq(tag: string): string {
   return `${tag}-${Date.now()}-${_seq}`;
 }
 
-async function createTestPeriod(page: import('@playwright/test').Page, year: number, month: number): Promise<{ id: string; code: string }> {
+async function createTestPeriod(page: Page, year: number, month: number): Promise<{ id: string; code: string }> {
   const code = uniq(`E2E-WIZ-${year}-${month}`);
   const start = `${year}-${String(month).padStart(2, '0')}-01`;
   const endDay = new Date(year, month, 0).getDate();
@@ -77,7 +78,7 @@ interface CleanupCtx {
   code?: string;
 }
 
-async function cleanupPeriod(page: import('@playwright/test').Page, ctx: CleanupCtx): Promise<void> {
+async function cleanupPeriod(page: Page, ctx: CleanupCtx): Promise<void> {
   // 凭证（PERIOD-CLOSE-/FX-REVAL- 前缀，closePeriod 生成的损益结转/汇兑重估凭证，含 reverseClose 红冲同 billCode）
   if (ctx.code) {
     await cleanupVoucherByBillCode(page, `PERIOD-CLOSE-${ctx.code}`);

@@ -1,3 +1,4 @@
+import type { Page } from '../pw-page';
 import {
   test,
   expect,
@@ -70,7 +71,7 @@ interface PeriodCtx {
   periodCode: string;
 }
 
-async function createTestPeriod(page: import('@playwright/test').Page, tag: string): Promise<PeriodCtx> {
+async function createTestPeriod(page: Page, tag: string): Promise<PeriodCtx> {
   const code = uniq(`E2E-IC-MATCH-${tag}`);
   const saved = await createViaSave(
     page,
@@ -99,7 +100,7 @@ interface VoucherCtx {
 }
 
 async function seedIntercompanyVoucher(
-  page: import('@playwright/test').Page,
+  page: Page,
   billType: 'INTERCOMPANY_SALE' | 'INTERCOMPANY_PURCHASE',
   orgId: number,
   periodId: string,
@@ -141,7 +142,7 @@ async function seedIntercompanyVoucher(
 // ---------- scalar-return @BizMutation 原语（gql.raw 无选择集，对齐 finance-voucher-post 范式） ----------
 
 async function runMatchingRaw(
-  page: import('@playwright/test').Page,
+  page: Page,
   periodId: string | number,
 ): Promise<{ count: number | null; errors: any[] | null; json: any }> {
   const gql = new GraphQLClient(page);
@@ -156,7 +157,7 @@ async function runMatchingRaw(
 }
 
 async function generateEliminationCandidatesRaw(
-  page: import('@playwright/test').Page,
+  page: Page,
   periodId: string | number,
 ): Promise<{ count: number | null; errors: any[] | null; json: any }> {
   const gql = new GraphQLClient(page);
@@ -171,7 +172,7 @@ async function generateEliminationCandidatesRaw(
 }
 
 async function postEliminationRaw(
-  page: import('@playwright/test').Page,
+  page: Page,
   candidateId: string | number,
 ): Promise<{ voucherId: number | null; errors: any[] | null; json: any }> {
   const gql = new GraphQLClient(page);
@@ -187,7 +188,7 @@ async function postEliminationRaw(
 }
 
 async function checkDualSideConsistencyRaw(
-  page: import('@playwright/test').Page,
+  page: Page,
   pairKey: string,
   periodId: string | number,
 ): Promise<{ report: any | null; errors: any[] | null; json: any }> {
@@ -213,7 +214,7 @@ interface ScenarioCtx {
   candidateIds?: (string | number)[];
 }
 
-async function cleanupScenario(page: import('@playwright/test').Page, ctx: ScenarioCtx): Promise<void> {
+async function cleanupScenario(page: Page, ctx: ScenarioCtx): Promise<void> {
   if (!ctx) return;
   // 1. DRAFT 抵消凭证（postElimination 产物，candidate.code 反查 bill_r）
   for (const candId of ctx.candidateIds ?? []) {

@@ -1,6 +1,6 @@
 import { test, expect, loginAndNavigate } from '../business-actions/_helper';
 import { callMutationOk, callMutation, verifyState, createViaSave, deleteByFilter, eqFilter, andFilter, findItems } from '../business-actions/_helper';
-import type { Page } from '@playwright/test';
+import type { Page } from '../pw-page';
 
 /**
  * USC-04 移动可达 Web 审批与待办体验（plan 2026-10-01-0830-1）。

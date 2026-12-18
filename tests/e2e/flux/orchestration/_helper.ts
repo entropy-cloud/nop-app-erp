@@ -1,5 +1,5 @@
 import { test, expect, loginAndNavigate } from '../../flux/runtime';
-import type { Page } from '@playwright/test';
+import type { Page } from '../pw-page';
 import { GraphQLClient } from '../../flux/pages';
 
 /**

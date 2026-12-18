@@ -1,3 +1,4 @@
+import type { Page } from '../pw-page';
 import { test, expect, loginAndNavigate, createViaSave, callMutationOk, callMutation, verifyState, deleteById } from './_helper';
 
 /**
@@ -31,7 +32,7 @@ import { test, expect, loginAndNavigate, createViaSave, callMutationOk, callMuta
 
 const GATEWAY_ID_MOCK = 'mock';
 
-async function seedCarrier(page: import('@playwright/test').Page, tag: string): Promise<{ id: string }> {
+async function seedCarrier(page: Page, tag: string): Promise<{ id: string }> {
   return createViaSave(
     page, 'ErpLogCarrier',
     {
@@ -45,7 +46,7 @@ async function seedCarrier(page: import('@playwright/test').Page, tag: string): 
   );
 }
 
-async function seedShipment(page: import('@playwright/test').Page, carrierId: string | number, tag: string, status = 'DRAFT'): Promise<{ id: string; status: string }> {
+async function seedShipment(page: Page, carrierId: string | number, tag: string, status = 'DRAFT'): Promise<{ id: string; status: string }> {
   return createViaSave(
     page, 'ErpLogShipment',
     {

@@ -1,3 +1,4 @@
+import type { Page } from '../pw-page';
 // DOM assertions for F8 list page query/asideFilter dual-filter surfaces (plan 2026-07-20-0629-2).
 //
 // Validates the 8 list pages (4 readonly + 4 editable main lists) per
@@ -104,7 +105,7 @@ const ASSERTIONS: ListQueryFilterAssertion[] = [
   },
 ];
 
-async function navigateAndWaitForPage(page: import('@playwright/test').Page, route: string): Promise<void> {
+async function navigateAndWaitForPage(page: Page, route: string): Promise<void> {
   await loginAndNavigate(page, route);
   await expect.poll(
     () => page.url(),

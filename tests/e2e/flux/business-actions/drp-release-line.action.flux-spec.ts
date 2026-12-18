@@ -1,3 +1,4 @@
+import type { Page } from '../pw-page';
 import { test, expect, loginAndNavigate, createViaSave, callMutationOk, callMutation, verifyState, findFirst, deleteByFilter, deleteById, eqFilter } from './_helper';
 
 /**
@@ -51,7 +52,7 @@ function uniq(tag: string): string {
   return `${tag}-${Date.now()}-${_seq}`;
 }
 
-async function seedMaterial(page: import('@playwright/test').Page, tag: string): Promise<{ id: string }> {
+async function seedMaterial(page: Page, tag: string): Promise<{ id: string }> {
   return createViaSave(
     page, 'ErpMdMaterial',
     {
@@ -67,7 +68,7 @@ async function seedMaterial(page: import('@playwright/test').Page, tag: string):
   );
 }
 
-async function seedPlan(page: import('@playwright/test').Page, tag: string): Promise<{ id: string }> {
+async function seedPlan(page: Page, tag: string): Promise<{ id: string }> {
   return createViaSave(
     page, 'ErpDrpPlan',
     {
@@ -90,7 +91,7 @@ interface LineOpts {
   sourceWarehouseId?: number;
 }
 
-async function seedLine(page: import('@playwright/test').Page, o: LineOpts): Promise<{ id: string; status: string }> {
+async function seedLine(page: Page, o: LineOpts): Promise<{ id: string; status: string }> {
   return createViaSave(
     page, 'ErpDrpLine',
     {
@@ -114,7 +115,7 @@ interface ParamOpts {
   preferredSupplierId?: number;
 }
 
-async function seedParameter(page: import('@playwright/test').Page, o: ParamOpts): Promise<{ id: string }> {
+async function seedParameter(page: Page, o: ParamOpts): Promise<{ id: string }> {
   return createViaSave(
     page, 'ErpDrpParameter',
     {
@@ -130,7 +131,7 @@ async function seedParameter(page: import('@playwright/test').Page, o: ParamOpts
   );
 }
 
-async function deleteTransferOrder(page: import('@playwright/test').Page, code: string): Promise<void> {
+async function deleteTransferOrder(page: Page, code: string): Promise<void> {
   const order = await findFirst<any>(page, 'ErpInvTransferOrder', eqFilter('code', code), 'id');
   if (order) {
     await deleteByFilter(page, 'ErpInvTransferOrderLine', eqFilter('transferId', order.id));
@@ -138,7 +139,7 @@ async function deleteTransferOrder(page: import('@playwright/test').Page, code: 
   }
 }
 
-async function deletePurchaseOrder(page: import('@playwright/test').Page, code: string): Promise<void> {
+async function deletePurchaseOrder(page: Page, code: string): Promise<void> {
   const order = await findFirst<any>(page, 'ErpPurOrder', eqFilter('code', code), 'id');
   if (order) {
     await deleteByFilter(page, 'ErpPurOrderLine', eqFilter('orderId', order.id));

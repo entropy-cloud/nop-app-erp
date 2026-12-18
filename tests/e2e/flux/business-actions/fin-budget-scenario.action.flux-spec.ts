@@ -1,3 +1,4 @@
+import type { Page } from '../pw-page';
 import {
   test,
   expect,
@@ -74,7 +75,7 @@ interface BudgetSetup {
   lineIds: Array<string | number>;
 }
 
-async function createDraftScenario(page: import('@playwright/test').Page, controlLevel = 'NONE'): Promise<BudgetSetup> {
+async function createDraftScenario(page: Page, controlLevel = 'NONE'): Promise<BudgetSetup> {
   const code = uniq('E2E-BUD-SCN');
   const scenario = await createViaSave(
     page,
@@ -125,7 +126,7 @@ async function createDraftScenario(page: import('@playwright/test').Page, contro
   return setup;
 }
 
-async function cleanupBudget(page: import('@playwright/test').Page, setup: BudgetSetup): Promise<void> {
+async function cleanupBudget(page: Page, setup: BudgetSetup): Promise<void> {
   if (!setup) return;
   if (setup.scenarioCode) {
     // BUDGET 凭证（正向 + 红冲）经 billCode=scenario.code 关联，cleanupVoucherByBillCode 覆盖凭证行+凭证+回链

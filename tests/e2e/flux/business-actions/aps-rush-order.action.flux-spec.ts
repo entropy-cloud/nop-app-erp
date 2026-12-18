@@ -1,3 +1,4 @@
+import type { Page } from '../pw-page';
 import { test, expect, loginAndNavigate, createViaSave, callMutationOk, verifyState, deleteById, deleteByFilter, eqFilter } from './_helper';
 
 /**
@@ -37,7 +38,7 @@ const HORIZON_END = '2026-07-20T00:00:00';
 const MACHINE_ID = '100';
 const WORK_ORDER_ID = '1';
 
-async function seedSchedule(page: import('@playwright/test').Page, tag: string): Promise<{ id: string }> {
+async function seedSchedule(page: Page, tag: string): Promise<{ id: string }> {
   return createViaSave(
     page, 'ErpApsSchedule',
     {
@@ -54,7 +55,7 @@ async function seedSchedule(page: import('@playwright/test').Page, tag: string):
 }
 
 async function seedOpOrder(
-  page: import('@playwright/test').Page,
+  page: Page,
   tag: string,
   opts: { priority: number; earliestStart?: string; latestEnd?: string },
 ): Promise<{ id: string; status: string }> {

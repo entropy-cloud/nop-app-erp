@@ -142,6 +142,7 @@
                                 body: [
                                     {
                                         type: 'data-source', name: 'kbSuggestion',
+                                        dependsOn: ['subject'],
                                         sendOn: 'subject && subject.length >= 2',
                                         action: 'ajax',
                                         args: {
@@ -235,6 +236,7 @@
                                 body: [
                                     {
                                         type: 'data-source', name: 'kbSuggestion',
+                                        dependsOn: ['subject'],
                                         sendOn: 'subject && subject.length >= 2',
                                         action: 'ajax',
                                         args: {

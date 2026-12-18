@@ -1,3 +1,4 @@
+import type { Page } from '../pw-page';
 import {
   test,
   expect,
@@ -40,7 +41,7 @@ function uniq(tag: string): string {
   return `${tag}-${Date.now()}-${_seq}`;
 }
 
-async function createEmployee(page: import('@playwright/test').Page, tag: string): Promise<{ id: string }> {
+async function createEmployee(page: Page, tag: string): Promise<{ id: string }> {
   return createViaSave(
     page,
     'ErpHrEmployee',
@@ -59,7 +60,7 @@ async function createEmployee(page: import('@playwright/test').Page, tag: string
   );
 }
 
-async function createShift(page: import('@playwright/test').Page, code: string): Promise<{ id: string }> {
+async function createShift(page: Page, code: string): Promise<{ id: string }> {
   return createViaSave(
     page,
     'ErpHrShift',
@@ -81,7 +82,7 @@ async function createShift(page: import('@playwright/test').Page, code: string):
 
 /** 建 1 对 (source, target) assignment：A 员工 shiftA + B 员工 shiftB 同日 */
 async function buildSwapPair(
-  page: import('@playwright/test').Page,
+  page: Page,
   empA: { id: string },
   empB: { id: string },
   shiftA: { id: string },
@@ -105,14 +106,14 @@ async function buildSwapPair(
   return { source, target };
 }
 
-async function cleanupEmployee(page: import('@playwright/test').Page, employeeId: string | number): Promise<void> {
+async function cleanupEmployee(page: Page, employeeId: string | number): Promise<void> {
   // 按 employeeId 反查 assignment.id，再删 swap (sourceAssignmentId/targetAssignmentId 引用)
   await deleteByFilter(page, 'ErpHrShiftSwapRequest', eqFilter('requesterId', employeeId));
   await deleteByFilter(page, 'ErpHrShiftAssignment', eqFilter('employeeId', employeeId));
   await deleteById(page, 'ErpHrEmployee', employeeId);
 }
 
-async function cleanupShift(page: import('@playwright/test').Page, shiftId: string | number): Promise<void> {
+async function cleanupShift(page: Page, shiftId: string | number): Promise<void> {
   await deleteById(page, 'ErpHrShift', shiftId);
 }
 

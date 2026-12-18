@@ -1,3 +1,4 @@
+import type { Page } from '../pw-page';
 import {
   test,
   expect,
@@ -76,7 +77,7 @@ function newCtx(): Ctx {
   return { budgetLineIds: [] };
 }
 
-async function setupEmployee(page: import('@playwright/test').Page, ctx: Ctx): Promise<void> {
+async function setupEmployee(page: Page, ctx: Ctx): Promise<void> {
   const partnerCode = uniq('EP');
   const partner = await createViaSave(page, 'ErpMdPartner', {
     code: partnerCode, name: `E2E Bud Partner ${partnerCode}`,
@@ -92,7 +93,7 @@ async function setupEmployee(page: import('@playwright/test').Page, ctx: Ctx): P
 }
 
 async function setupApprovedBudgetScenario(
-  page: import('@playwright/test').Page,
+  page: Page,
   ctx: Ctx,
   controlLevel: 'HARD' | 'WARN',
 ): Promise<void> {
@@ -118,7 +119,7 @@ async function setupApprovedBudgetScenario(
   await callMutationOk(page, 'ErpFinBudgetScenario', 'approve', { id: scenario.id }, 'id');
 }
 
-async function setupClaim(page: import('@playwright/test').Page, ctx: Ctx): Promise<void> {
+async function setupClaim(page: Page, ctx: Ctx): Promise<void> {
   const code = uniq('EC');
   const claim = await createViaSave(page, 'ErpFinExpenseClaim', {
     code, orgId: ORG, claimantId: ctx.employeeId, departmentId: ORG,
@@ -139,7 +140,7 @@ async function setupClaim(page: import('@playwright/test').Page, ctx: Ctx): Prom
   ctx.lineId = line.id;
 }
 
-async function cleanupCtx(page: import('@playwright/test').Page, ctx: Ctx): Promise<void> {
+async function cleanupCtx(page: Page, ctx: Ctx): Promise<void> {
   if (!ctx) return;
   if (ctx.claimCode) {
     await deleteByFilter(page, 'ErpFinBudgetControlLog', eqFilter('sourceBillCode', ctx.claimCode));

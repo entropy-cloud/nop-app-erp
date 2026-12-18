@@ -1,3 +1,4 @@
+import type { Page } from '../pw-page';
 import { test, expect, loginAndNavigate, createViaSave, callMutationOk, callMutation, verifyState, eqFilter, findPageTotal, deleteByFilter, deleteById } from './_helper';
 
 /**
@@ -28,7 +29,7 @@ const MATERIAL_ID = '4'; // MAT-004 包装（种子无 stock_balance/PO/forecast
 const WAREHOUSE_ID = '1'; // WH-MAIN
 const ORG_ID = '2'; // 种子 ERP-CO（__save 强制 org FK 校验）
 
-async function seedParameter(page: import('@playwright/test').Page, orgId: number, tag: string): Promise<{ id: string }> {
+async function seedParameter(page: Page, orgId: number, tag: string): Promise<{ id: string }> {
   return createViaSave(
     page, 'ErpDrpParameter',
     {
@@ -42,7 +43,7 @@ async function seedParameter(page: import('@playwright/test').Page, orgId: numbe
   );
 }
 
-async function seedPlan(page: import('@playwright/test').Page, orgId: number, tag: string): Promise<{ id: string; status: string }> {
+async function seedPlan(page: Page, orgId: number, tag: string): Promise<{ id: string; status: string }> {
   return createViaSave(
     page, 'ErpDrpPlan',
     {

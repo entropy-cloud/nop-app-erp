@@ -1,3 +1,4 @@
+import type { Page } from '../pw-page';
 import { test, expect, loginAndNavigate, createViaSave, callMutationOk, findPageTotal, findItems, eqFilter, andFilter, input, deleteByFilter, deleteById } from './_helper';
 
 /**
@@ -25,7 +26,7 @@ const CURRENCY_ID = '1';
 const WAREHOUSE_ID = '2';
 const BDATE = '2026-07-20';
 
-async function seedPurchaseOrder(page: import('@playwright/test').Page, tag: string): Promise<{ id: string; lineIds: string[] }> {
+async function seedPurchaseOrder(page: Page, tag: string): Promise<{ id: string; lineIds: string[] }> {
   const po = await createViaSave(
     page, 'ErpPurOrder',
     {
@@ -45,7 +46,7 @@ async function seedPurchaseOrder(page: import('@playwright/test').Page, tag: str
   return { id: po.id, lineIds: (po.lines ?? []).map((l: any) => l.id) };
 }
 
-async function seedSalesOrder(page: import('@playwright/test').Page, tag: string): Promise<{ id: string }> {
+async function seedSalesOrder(page: Page, tag: string): Promise<{ id: string }> {
   const so = await createViaSave(
     page, 'ErpSalOrder',
     {

@@ -10,7 +10,7 @@ import {
   andFilter,
 } from './_helper';
 import { GraphQLClient } from '../../flux/pages';
-import type { Page } from '@playwright/test';
+import type { Page } from '../pw-page';
 
 /**
  * sales 定价 3 实体日期范围有效性校验钩子浏览器层 E2E（plan 2026-07-26-0500-3）。

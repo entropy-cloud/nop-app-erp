@@ -1,3 +1,4 @@
+import type { Page } from '../pw-page';
 import {
   test,
   expect,
@@ -61,7 +62,7 @@ interface SimSetup {
   taxConfigId: string;
 }
 
-async function setupSimChain(page: import('@playwright/test').Page, tag: string): Promise<SimSetup> {
+async function setupSimChain(page: Page, tag: string): Promise<SimSetup> {
   const employee = await createViaSave(
     page,
     'ErpHrEmployee',
@@ -123,7 +124,7 @@ async function setupSimChain(page: import('@playwright/test').Page, tag: string)
  * 故构造原始 mutation（无选择集，对齐 finance-voucher-post scalar return 范式）。
  */
 async function applyBatchRaw(
-  page: import('@playwright/test').Page,
+  page: Page,
   simulationId: number,
   scope: Record<string, unknown>,
   adjustType: string,
@@ -136,7 +137,7 @@ async function applyBatchRaw(
   return { data: json?.data?.ErpHrSalarySimulation__applyBatchAdjustment ?? null, errors: json?.errors ?? null };
 }
 
-async function cleanupSim(page: import('@playwright/test').Page, s: SimSetup, simulationId?: string): Promise<void> {
+async function cleanupSim(page: Page, s: SimSetup, simulationId?: string): Promise<void> {
   if (simulationId) {
     await deleteByFilter(page, 'ErpHrSalarySimulationItemAdjustment', eqFilter('simulationId', simulationId));
     // 删转正式 salary（convertToFormal 产物）

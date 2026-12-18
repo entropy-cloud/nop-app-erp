@@ -1,3 +1,4 @@
+import type { Page } from '../pw-page';
 import {
   test,
   expect,
@@ -63,7 +64,7 @@ function uniq(tag: string): string {
 }
 
 async function createNote(
-  page: import('@playwright/test').Page,
+  page: Page,
   overrides: Record<string, unknown> = {},
 ): Promise<{ id: string; code: string }> {
   return createViaSave(
@@ -87,7 +88,7 @@ async function createNote(
   );
 }
 
-async function createFundAccount(page: import('@playwright/test').Page): Promise<{ id: string }> {
+async function createFundAccount(page: Page): Promise<{ id: string }> {
   return createViaSave(
     page,
     'ErpFinFundAccount',
@@ -106,7 +107,7 @@ async function createFundAccount(page: import('@playwright/test').Page): Promise
 }
 
 async function cleanupNote(
-  page: import('@playwright/test').Page,
+  page: Page,
   note: { id?: string; code?: string } | null,
   opts: { discountId?: string | number | null; fundAccountId?: string | number | null } = {},
 ): Promise<void> {

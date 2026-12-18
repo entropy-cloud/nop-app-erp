@@ -1,5 +1,5 @@
 import { test, expect, loginAndNavigate } from '../../flux/runtime';
-import type { Page, Locator } from '@playwright/test';
+import type { Page, Locator, Response } from '../pw-page';
 
 /**
  * AI 截屏仅诊断不裁决——本文件所有 assertSnapshot / assertXxxPixelSnapshot 调用结果为 pass/fail 唯一裁决依据。
@@ -365,7 +365,7 @@ export function assertReportRendered(cfg: ReportVisualAssertion): void {
       // request as soon as the page mounts. Register the listener BEFORE
       // navigation (plan 2026-09-01-0527-2: the legacy AMIS orchestration —
       // `/graphql` + renderHtml body + 渲染报表 button click — no longer exists).
-      const responsePredicate = (resp: import('@playwright/test').Response): boolean => {
+      const responsePredicate = (resp: Response): boolean => {
         if (!resp.url().includes('/r/')) return false;
         return (
           resp.url().includes('renderHtml') || decodeURIComponent(resp.url()).includes('renderHtml')

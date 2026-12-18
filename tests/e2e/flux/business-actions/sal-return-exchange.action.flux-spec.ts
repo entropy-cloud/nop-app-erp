@@ -7,7 +7,7 @@ import {
   findItems,
   SEED,
 } from '../orchestration/_helper';
-import type { Page } from '@playwright/test';
+import type { Page } from '../pw-page';
 
 /**
  * sales ErpSalReturn 换货出库单生成业务动作浏览器层 E2E（RC-R1.51 P1-RC-025，UC-SAL-06 断言②④）。

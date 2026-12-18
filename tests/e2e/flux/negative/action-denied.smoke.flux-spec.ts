@@ -6,6 +6,7 @@ import {
   callMutation,
 } from './_helper';
 import { createViaSave, callMutationOk, verifyState, deleteById } from '../business-actions/_helper';
+import type { Page } from '../pw-page';
 
 /**
  * 负向隔离测试原语冒烟 demo（plan 2026-08-09-2210-2 / P2.3，permissions-enforcement mission）。
@@ -50,7 +51,7 @@ interface DemoSetup {
 }
 
 async function setupMinimalChain(
-  page: import('@playwright/test').Page,
+  page: Page,
   tag: string,
   year: number,
 ): Promise<DemoSetup> {
@@ -141,7 +142,7 @@ async function setupMinimalChain(
 }
 
 async function cleanupMinimalChain(
-  page: import('@playwright/test').Page,
+  page: Page,
   s: DemoSetup,
   salaryId?: string | number,
 ): Promise<void> {

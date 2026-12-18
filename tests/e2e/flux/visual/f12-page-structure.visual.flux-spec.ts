@@ -1,3 +1,4 @@
+import type { Page } from '../pw-page';
 // DOM assertions for F12 — page structure (tabs / dashboard) rendering
 // (plan 2026-07-21-0330-3-f12-page-structure-tabs-wizards.md +
 //  plan 2026-07-22-0845-1-f12-tier-d-and-dashboard-drawer-successor.md).
@@ -118,7 +119,7 @@ const DRAWER_ASSERTIONS: F12DrawerAssertion[] = [
   },
 ];
 
-async function navigateAndWaitForCrud(page: import('@playwright/test').Page, route: string): Promise<void> {
+async function navigateAndWaitForCrud(page: Page, route: string): Promise<void> {
   await loginAndNavigate(page, route);
   await expect.poll(
     () => page.url(),

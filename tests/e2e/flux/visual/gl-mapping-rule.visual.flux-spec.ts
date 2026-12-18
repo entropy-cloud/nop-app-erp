@@ -1,3 +1,4 @@
+import type { Page } from '../pw-page';
 // DOM assertions for A1 ErpFinGlMappingRule operator UI (plan 2026-07-21-0827-1 Phase 3).
 //
 // Validates the operator UI contract:
@@ -18,7 +19,7 @@ import { test, expect, loginAndNavigate } from '../../flux/runtime';
 
 const ROUTE = '/ErpFinGlMappingRule-main';
 
-async function waitForCrud(page: import('@playwright/test').Page): Promise<void> {
+async function waitForCrud(page: Page): Promise<void> {
   await loginAndNavigate(page, ROUTE);
   await expect.poll(
     () => page.url(),

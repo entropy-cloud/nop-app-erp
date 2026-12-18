@@ -1,3 +1,4 @@
+import type { Page } from '../pw-page';
 import { test, expect, loginAndNavigate, createViaSave, callMutationOk, verifyState, deleteById, deleteByFilter, eqFilter, findFirst, findItems } from './_helper';
 
 /**
@@ -31,7 +32,7 @@ const UOM_ID = '1';
 const MAT_A = '1'; // MAT-001 种子物料，uoMId=1
 const MAT_B = '2'; // MAT-002 种子物料，uoMId=1
 
-async function seedPurchaseOrder(page: import('@playwright/test').Page, tag: string): Promise<{ id: string; code: string }> {
+async function seedPurchaseOrder(page: Page, tag: string): Promise<{ id: string; code: string }> {
   const code = `E2E-B2B-PO-LL-${tag}-${Date.now()}`;
   const po = await createViaSave(
     page, 'ErpPurOrder',
@@ -46,7 +47,7 @@ async function seedPurchaseOrder(page: import('@playwright/test').Page, tag: str
 }
 
 async function seedPoLine(
-  page: import('@playwright/test').Page,
+  page: Page,
   orderId: string | number,
   lineNo: number,
   materialId: number,
@@ -60,7 +61,7 @@ async function seedPoLine(
   );
 }
 
-async function seedMatchedAsn(page: import('@playwright/test').Page, poCode: string, tag: string): Promise<{ id: string; code: string }> {
+async function seedMatchedAsn(page: Page, poCode: string, tag: string): Promise<{ id: string; code: string }> {
   const code = `E2E-B2B-ASN-LL-${tag}-${Date.now()}`;
   return createViaSave(
     page, 'ErpB2bAsn',
@@ -74,7 +75,7 @@ async function seedMatchedAsn(page: import('@playwright/test').Page, poCode: str
 }
 
 async function seedAsnLine(
-  page: import('@playwright/test').Page,
+  page: Page,
   asnId: string | number,
   lineNo: number,
   materialId: number,
@@ -88,7 +89,7 @@ async function seedAsnLine(
 }
 
 async function cleanupChain(
-  page: import('@playwright/test').Page,
+  page: Page,
   asnCode: string | null,
   asnId?: string | number,
   poId?: string | number,

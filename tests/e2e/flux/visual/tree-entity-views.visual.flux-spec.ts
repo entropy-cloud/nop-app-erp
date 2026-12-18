@@ -23,7 +23,7 @@
 // button + tree-select parentId cell must be wired.
 
 import { test, expect, loginAndNavigate } from '../../flux/runtime';
-import type { Page } from '@playwright/test';
+import type { Page } from '../pw-page';
 
 interface TreeEntityAssertion {
   /** Hash route for the main crud page, e.g. '/ErpMdMaterialCategory-main'. */

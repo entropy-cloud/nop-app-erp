@@ -1,3 +1,4 @@
+import type { Page } from '../pw-page';
 import { test, expect, loginAndNavigate, createViaSave, deleteById, GraphQLClient } from './_helper';
 
 /**
@@ -19,7 +20,7 @@ import { test, expect, loginAndNavigate, createViaSave, deleteById, GraphQLClien
 const JO = 'JSONObject';
 
 async function renderTemplate(
-  page: import('@playwright/test').Page,
+  page: Page,
   businessType: string,
   ctx: Record<string, unknown>,
 ): Promise<{ rows: any[] | null; errors: any[] | null; json: any }> {

@@ -1,3 +1,4 @@
+import type { Page } from '../pw-page';
 import {
   test,
   expect,
@@ -55,7 +56,7 @@ interface PayrollSetup {
 }
 
 async function setupPayrollChain(
-  page: import('@playwright/test').Page,
+  page: Page,
   tag: string,
   year: number,
 ): Promise<PayrollSetup> {
@@ -144,7 +145,7 @@ async function setupPayrollChain(
   };
 }
 
-async function cleanupSetup(page: import('@playwright/test').Page, s: PayrollSetup): Promise<void> {
+async function cleanupSetup(page: Page, s: PayrollSetup): Promise<void> {
   for (const cid of s.insuranceConfigIds) {
     await deleteById(page, 'ErpHrSocialInsuranceConfig', cid);
   }

@@ -13,7 +13,7 @@ import { test, loginAndNavigate } from '../../flux/runtime';
 import { CrudListPage, getEngine } from '../../flux/pages';
 import { assertCrudPixelSnapshot, assertBusinessActionPixelSnapshot } from '../visual/_helper';
 import { createViaSave, deleteByFilter, eqFilter } from '../business-actions/_helper';
-import type { Page, Locator } from '@playwright/test';
+import type { Page, Locator } from '../pw-page';
 
 interface ActionSnapshotCfg {
   /** Domain short label. */
@@ -158,6 +158,10 @@ interface MatrixRowCfg {
   surface: 'alert' | 'page' | 'drawer';
   /** extra settle for heavy multi-tab page dialogs. */
   settleMs?: number;
+  /** Mode C: fill required fields so the submit reaches the domain guard. */
+  prepare?: (page: Page, dialog: Locator) => Promise<void>;
+  /** Mode C: the specific domain rejection this row must produce. */
+  guardPattern?: RegExp;
 }
 
 async function surfaceFor(page: Page, kind: MatrixRowCfg['surface']): Promise<Locator> {
@@ -391,12 +395,33 @@ for (const { setup, actionLabel, suffix } of MODE_B_ROWS) {
 
 // ── Mode C: guard rejection toast rendering (zero state change) ──────────────
 
+async function pickAssignee(page: Page, dialog: Locator): Promise<void> {
+  await dialog.getByRole('button', { name: '未选择' }).first().click();
+  const picker = page.locator('[role="dialog"]').nth(1);
+  await picker.waitFor({ state: 'visible', timeout: 8_000 });
+  await picker
+    .locator('tr, [role="row"], [data-slot*="row"]')
+    .filter({ hasText: 'nop' })
+    .first()
+    .click();
+  await picker.getByRole('button', { name: '确认' }).first().click();
+  await page.waitForTimeout(500);
+}
+
+async function fillResolution(page: Page): Promise<void> {
+  const field = page.locator('input[name="resolution"], textarea[name="resolution"]').first();
+  if (await field.count()) {
+    await field.fill('E2E guard probe resolution');
+  }
+}
+
 async function driveModeC(page: Page, cfg: MatrixRowCfg): Promise<void> {
   const engine = getEngine();
   const row = await findMatrixRow(page, cfg.entity, cfg.rowCode);
   await engine.rowAction(row, new RegExp(cfg.actionLabel));
   const dialog = page.locator(ALERT_DIALOG).first();
   await dialog.waitFor({ state: 'visible', timeout: 8_000 });
+  if (cfg.prepare) await cfg.prepare(page, dialog);
   await dialog.getByRole('button', { name: /确定|确认|OK/ }).first().click();
   // The rejection toast MUST render; absence is a failure (waitFor throws).
   await assertBusinessActionPixelSnapshot(page, {
@@ -404,19 +429,31 @@ async function driveModeC(page: Page, cfg: MatrixRowCfg): Promise<void> {
     waitForSelector: TOAST,
     mask: [page.locator('[data-sonner-toaster]')],
   });
+  // A bare "some toast appeared" assertion would also accept transport or
+  // client-validation failures. Each row pins the domain guard it must hit.
+  const rejection = page.locator(TOAST).filter({ hasText: cfg.guardPattern! }).first();
+  await rejection.waitFor({ state: 'visible', timeout: 10_000 });
   await page.keyboard.press('Escape');
   await dialog.waitFor({ state: 'hidden', timeout: 5_000 }).catch(() => {});
 }
 
 const MODE_C_ROWS: MatrixRowCfg[] = [
-  { domain: 'manufacturing', entity: 'ErpMfgWorkOrder', rowCode: 'WO-2026-003', actionLabel: '作废', suffix: 'cancel-guard-toast', surface: 'alert' },
-  { domain: 'cs', entity: 'ErpCsTicket', rowCode: 'TKT-2026-002', actionLabel: '分派', suffix: 'assign-guard-toast', surface: 'alert' },
-  { domain: 'cs', entity: 'ErpCsTicket', rowCode: 'TKT-2026-002', actionLabel: '开始处理', suffix: 'start-guard-toast', surface: 'alert' },
-  { domain: 'cs', entity: 'ErpCsTicket', rowCode: 'TKT-2026-002', actionLabel: '关闭', suffix: 'close-guard-toast', surface: 'alert' },
-  { domain: 'cs', entity: 'ErpCsTicket', rowCode: 'TKT-2026-001', actionLabel: '开始处理', suffix: 'start-resolved-guard-toast', surface: 'alert' },
-  { domain: 'cs', entity: 'ErpCsTicket', rowCode: 'TKT-2026-001', actionLabel: '解决', suffix: 'resolve-guard-toast', surface: 'alert' },
-  { domain: 'crm', entity: 'ErpCrmLead', rowCode: 'LEAD-2026-001', actionLabel: '资质认定', suffix: 'qualify-guard-toast', surface: 'alert' },
-  { domain: 'quality', entity: 'ErpQaNonConformance', rowCode: 'NCR-2026-002', actionLabel: '解决', suffix: 'resolve-guard-toast', surface: 'alert' },
+  { domain: 'manufacturing', entity: 'ErpMfgWorkOrder', rowCode: 'WO-2026-003', actionLabel: '作废', suffix: 'cancel-guard-toast', surface: 'alert',
+    guardPattern: /当前状态\[IN_PROCESS\]不允许此操作/ },
+  { domain: 'cs', entity: 'ErpCsTicket', rowCode: 'TKT-2026-002', actionLabel: '分派', suffix: 'assign-guard-toast', surface: 'alert',
+    prepare: pickAssignee, guardPattern: /当前状态\[IN_PROGRESS\]不允许此操作，期望\[NEW\]/ },
+  { domain: 'cs', entity: 'ErpCsTicket', rowCode: 'TKT-2026-002', actionLabel: '开始处理', suffix: 'start-guard-toast', surface: 'alert',
+    guardPattern: /当前状态\[IN_PROGRESS\]不允许此操作，期望\[ASSIGNED\]/ },
+  { domain: 'cs', entity: 'ErpCsTicket', rowCode: 'TKT-2026-002', actionLabel: '关闭', suffix: 'close-guard-toast', surface: 'alert',
+    guardPattern: /当前状态\[IN_PROGRESS\]不允许此操作，期望\[RESOLVED\]/ },
+  { domain: 'cs', entity: 'ErpCsTicket', rowCode: 'TKT-2026-001', actionLabel: '开始处理', suffix: 'start-resolved-guard-toast', surface: 'alert',
+    guardPattern: /当前状态\[RESOLVED\]不允许此操作，期望\[ASSIGNED\]/ },
+  { domain: 'cs', entity: 'ErpCsTicket', rowCode: 'TKT-2026-001', actionLabel: '解决', suffix: 'resolve-guard-toast', surface: 'alert',
+    prepare: fillResolution, guardPattern: /当前状态\[RESOLVED\]不允许此操作，期望\[IN_PROGRESS\]/ },
+  { domain: 'crm', entity: 'ErpCrmLead', rowCode: 'LEAD-2026-001', actionLabel: '资质认定', suffix: 'qualify-guard-toast', surface: 'alert',
+    guardPattern: /当前单据状态=QUALIFIED，不允许执行该操作/ },
+  { domain: 'quality', entity: 'ErpQaNonConformance', rowCode: 'NCR-2026-002', actionLabel: '解决', suffix: 'resolve-guard-toast', surface: 'alert',
+    prepare: fillResolution, guardPattern: /无 CAPA 措施时 resolve 须提供 noCapaReason/ },
 ];
 
 for (const cfg of MODE_C_ROWS) {

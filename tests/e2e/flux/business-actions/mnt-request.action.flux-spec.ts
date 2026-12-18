@@ -1,3 +1,4 @@
+import type { Page } from '../pw-page';
 import { test, expect, loginAndNavigate, createViaSave, callMutationOk, callMutation, verifyState, deleteById, deleteByFilter, eqFilter } from './_helper';
 
 /**
@@ -31,7 +32,7 @@ import { test, expect, loginAndNavigate, createViaSave, callMutationOk, callMuta
 const EQ_ID = '1';
 const REQUESTED_BY = 2;
 
-async function seedRequest(page: import('@playwright/test').Page, tag: string): Promise<{ id: string }> {
+async function seedRequest(page: Page, tag: string): Promise<{ id: string }> {
   return createViaSave(
     page, 'ErpMntRequest',
     {

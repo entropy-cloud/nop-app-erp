@@ -1,3 +1,4 @@
+import type { Page } from '../pw-page';
 import {
   test,
   expect,
@@ -100,7 +101,7 @@ interface CrossCompanySetup {
  * 产出 buyerCo / sellerCo 两个不同法人根。规则 fromOrgId=sellerCo / toOrgId=buyerCo 编码
  * intercompany 交易关系（PO 查 toOrgId=买方法人 → 对手=fromOrgId=卖方；SO 查 fromOrgId=卖方 → 对手=toOrgId=买方）。
  */
-async function setupCrossCompanyOrgs(page: import('@playwright/test').Page): Promise<CrossCompanySetup> {
+async function setupCrossCompanyOrgs(page: Page): Promise<CrossCompanySetup> {
   const ts = Date.now();
   const buyerCo = await createViaSave(
     page, 'ErpMdOrganization',
@@ -137,7 +138,7 @@ async function setupCrossCompanyOrgs(page: import('@playwright/test').Page): Pro
   return { buyerCo, sellerCo, buyerDiv, sellerDiv, rule };
 }
 
-async function cleanupCrossCompanyOrgs(page: import('@playwright/test').Page, s: CrossCompanySetup): Promise<void> {
+async function cleanupCrossCompanyOrgs(page: Page, s: CrossCompanySetup): Promise<void> {
   if (!s) return;
   if (s.rule) await deleteById(page, 'ErpFinIntercompanyTransferPrice', s.rule.id);
   if (s.buyerDiv) await deleteById(page, 'ErpMdOrganization', s.buyerDiv.id);
@@ -157,7 +158,7 @@ interface OrderCtx {
 }
 
 async function setupOrder(
-  page: import('@playwright/test').Page,
+  page: Page,
   entity: string,
   lineEntity: string,
   orgId: any,
@@ -189,7 +190,7 @@ async function setupOrder(
   return ctx;
 }
 
-async function cleanupOrder(page: import('@playwright/test').Page, ctx: OrderCtx): Promise<void> {
+async function cleanupOrder(page: Page, ctx: OrderCtx): Promise<void> {
   if (!ctx) return;
   // intercompany 配对凭证 + 红冲凭证 + COMMITMENT 凭证（config 启用时同 billCode 共存，cleanupVoucherByBillCode 已 postingType/billType-agnostic 全覆盖）
   if (ctx.orderCode) await cleanupVoucherByBillCode(page, ctx.orderCode);

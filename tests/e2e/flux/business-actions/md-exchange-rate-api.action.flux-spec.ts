@@ -10,7 +10,7 @@ import {
   deleteByFilter,
   deleteById,
 } from './_helper';
-import type { Page } from '@playwright/test';
+import type { Page } from '../pw-page';
 
 /**
  * Master-data ErpMdCurrency 汇率查询 API 客户端 refreshRatesFromApi 浏览器层 E2E

@@ -1,3 +1,4 @@
+import type { Page } from '../pw-page';
 import {
   test,
   expect,
@@ -60,7 +61,7 @@ function uniq(tag: string): string {
   return `${tag}-${Date.now()}-${_seq}`;
 }
 
-async function createFundAccount(page: import('@playwright/test').Page): Promise<{ id: string }> {
+async function createFundAccount(page: Page): Promise<{ id: string }> {
   return createViaSave(
     page,
     'ErpFinFundAccount',
@@ -78,7 +79,7 @@ async function createFundAccount(page: import('@playwright/test').Page): Promise
   );
 }
 
-async function createStatement(page: import('@playwright/test').Page, fundAccountId: string | number): Promise<{ id: string; code: string }> {
+async function createStatement(page: Page, fundAccountId: string | number): Promise<{ id: string; code: string }> {
   return createViaSave(
     page,
     'ErpFinBankStatement',
@@ -96,7 +97,7 @@ async function createStatement(page: import('@playwright/test').Page, fundAccoun
 }
 
 async function createStatementLine(
-  page: import('@playwright/test').Page,
+  page: Page,
   statementId: string | number,
   dcDirection: string,
   amount: number,
@@ -118,7 +119,7 @@ async function createStatementLine(
 }
 
 async function cleanupBankRecon(
-  page: import('@playwright/test').Page,
+  page: Page,
   reconId: string | number | null,
   reconCode: string | null,
   statementId: string | number | null,

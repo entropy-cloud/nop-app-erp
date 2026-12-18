@@ -1,3 +1,4 @@
+import type { Page } from '../pw-page';
 import { test, expect, loginAndNavigate, createViaSave, callMutationOk, callMutation, verifyState, deleteById, input } from './_helper';
 
 /**
@@ -24,7 +25,7 @@ import { test, expect, loginAndNavigate, createViaSave, callMutationOk, callMuta
 const MATERIAL_ID = '1';
 const BDATE = '2026-07-09';
 
-async function seedBatch(page: import('@playwright/test').Page, tag: string): Promise<{ id: string }> {
+async function seedBatch(page: Page, tag: string): Promise<{ id: string }> {
   return createViaSave(
     page, 'ErpInvBatch',
     {
@@ -39,7 +40,7 @@ async function seedBatch(page: import('@playwright/test').Page, tag: string): Pr
   );
 }
 
-async function seedRecall(page: import('@playwright/test').Page, tag: string, batchId?: string): Promise<{ id: string; status: string; approveStatus: string }> {
+async function seedRecall(page: Page, tag: string, batchId?: string): Promise<{ id: string; status: string; approveStatus: string }> {
   const data: Record<string, unknown> = {
     code: `E2E-QA-REC-${tag}-${Date.now()}`,
     recallName: `E2E Recall ${tag}`,

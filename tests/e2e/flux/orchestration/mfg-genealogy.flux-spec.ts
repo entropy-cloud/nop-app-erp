@@ -11,7 +11,7 @@ import {
   SEED,
 } from './_helper';
 import { GraphQLClient } from '../../flux/pages';
-import type { Page } from '@playwright/test';
+import type { Page } from '../pw-page';
 
 /**
  * 制造域批次基因追溯浏览器层 E2E（plan 2026-07-11-0730-1 Phase 1）。

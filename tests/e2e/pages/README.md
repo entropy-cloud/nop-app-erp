@@ -17,16 +17,14 @@ tests/e2e/pages/
 └── README.md
 ```
 
-## 引擎切换
+## 引擎与运行面
 
-本项目**唯一渲染目标是 flux**（flux-only，强制），所有测试经 `E2E_ENGINE` 环境变量选择引擎适配器，无需修改测试代码：
+本项目**唯一渲染目标是 flux**（flux-only，强制）。自 E5 起，本目录冻结为 `@nop-chaos/e2e-shared` 的源副本：**不再从 nop-chaos-next 同步**，需要修改时直接在本目录进行并保留来源说明。
+
+E2E 运行入口是 flux-test：
 
 ```bash
-# 默认：Flux 引擎（缺省即 flux，2026-08-04 起强制）
-E2E_ENGINE=flux npx playwright test
-
-# 仅迁移期对照：AMIS 引擎（显式 opt-in，AMIS 已非渲染目标，禁止新增 AMIS 用例）
-E2E_ENGINE=amis npx playwright test
+bash scripts/run-flux-test.sh --dir tests/e2e/flux
 ```
 
 引擎选择逻辑集中在 `pages/engine.ts` 的 `getEngine()` 函数中，由 `fixtures.ts` 自动注入为 Playwright fixture `engine`。所有 `_helper.ts` 和 PageObject 内部调用 `getEngine()`，不硬编码引擎实例。

@@ -14,7 +14,7 @@ import {
   cleanupVoucherByBillCode,
   findFirst,
 } from '../orchestration/_helper';
-import type { Page } from '@playwright/test';
+import type { Page } from '../pw-page';
 
 /**
  * Finance ErpFinBadDebt reverseBadDebtProvision 反向坏账准备计提红冲闭环浏览器层 E2E

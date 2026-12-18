@@ -1,3 +1,4 @@
+import type { Page } from '../pw-page';
 import { test, expect, loginAndNavigate, createViaSave, callMutationOk, callMutation, verifyState, findFirst, deleteByFilter, deleteById, eqFilter, GraphQLClient } from './_helper';
 
 /**
@@ -54,7 +55,7 @@ interface ContractOpts {
   tag: string;
 }
 
-async function seedActiveContract(page: import('@playwright/test').Page, o: ContractOpts): Promise<{ id: string; status: string }> {
+async function seedActiveContract(page: Page, o: ContractOpts): Promise<{ id: string; status: string }> {
   const c = await createViaSave(
     page, 'ErpCtContract',
     {
@@ -77,7 +78,7 @@ async function seedActiveContract(page: import('@playwright/test').Page, o: Cont
   return c;
 }
 
-async function seedContractLine(page: import('@playwright/test').Page, contractId: string | number): Promise<{ id: string }> {
+async function seedContractLine(page: Page, contractId: string | number): Promise<{ id: string }> {
   return createViaSave(
     page, 'ErpCtContractLine',
     {
@@ -92,7 +93,7 @@ async function seedContractLine(page: import('@playwright/test').Page, contractI
   );
 }
 
-async function seedInvoicePlan(page: import('@playwright/test').Page, contractLineId: string | number, amount: number): Promise<{ id: string; isInvoiced: boolean }> {
+async function seedInvoicePlan(page: Page, contractLineId: string | number, amount: number): Promise<{ id: string; isInvoiced: boolean }> {
   return createViaSave(
     page, 'ErpCtInvoicePlan',
     {
@@ -106,7 +107,7 @@ async function seedInvoicePlan(page: import('@playwright/test').Page, contractLi
   );
 }
 
-async function deleteApInvoiceDraft(page: import('@playwright/test').Page, billCode: string): Promise<void> {
+async function deleteApInvoiceDraft(page: Page, billCode: string): Promise<void> {
   const inv = await findFirst<any>(page, 'ErpPurInvoice', eqFilter('code', billCode), 'id');
   if (inv) {
     await deleteByFilter(page, 'ErpPurInvoiceLine', eqFilter('invoiceId', inv.id));
@@ -114,7 +115,7 @@ async function deleteApInvoiceDraft(page: import('@playwright/test').Page, billC
   }
 }
 
-async function deleteArInvoiceDraft(page: import('@playwright/test').Page, billCode: string): Promise<void> {
+async function deleteArInvoiceDraft(page: Page, billCode: string): Promise<void> {
   const inv = await findFirst<any>(page, 'ErpSalInvoice', eqFilter('code', billCode), 'id');
   if (inv) {
     await deleteByFilter(page, 'ErpSalInvoiceLine', eqFilter('invoiceId', inv.id));

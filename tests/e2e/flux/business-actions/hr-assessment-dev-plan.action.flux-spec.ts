@@ -1,3 +1,4 @@
+import type { Page } from '../pw-page';
 import {
   test,
   expect,
@@ -53,7 +54,7 @@ interface AssessmentSetup {
 }
 
 async function setupAssessmentChain(
-  page: import('@playwright/test').Page,
+  page: Page,
   tag: string,
 ): Promise<AssessmentSetup> {
   const c1 = await createViaSave(
@@ -144,7 +145,7 @@ async function setupAssessmentChain(
 }
 
 async function seedDetail(
-  page: import('@playwright/test').Page,
+  page: Page,
   assessmentId: string | number,
   competencyId: string | number,
   actualLevel: number,
@@ -164,7 +165,7 @@ async function seedDetail(
 }
 
 async function cleanupChain(
-  page: import('@playwright/test').Page,
+  page: Page,
   s: AssessmentSetup,
   planId?: string,
 ): Promise<void> {

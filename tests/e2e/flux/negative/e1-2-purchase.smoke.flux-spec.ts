@@ -6,7 +6,7 @@ import {
   callMutation,
   ENFORCEMENT_ERROR_CODES,
 } from './_helper';
-import type { Page } from '@playwright/test';
+import type { Page } from '../pw-page';
 
 /**
  * E1.2 purchase 域 enforcement 覆盖闭环 Proof（plan 2026-08-10-1404-1 Phase 3）。

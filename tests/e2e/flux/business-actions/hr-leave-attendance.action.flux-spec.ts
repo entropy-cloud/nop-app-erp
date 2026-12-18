@@ -1,3 +1,4 @@
+import type { Page } from '../pw-page';
 import {
   test,
   expect,
@@ -39,7 +40,7 @@ function uniq(tag: string): string {
   return `${tag}-${Date.now()}-${_seq}`;
 }
 
-async function createEmployee(page: import('@playwright/test').Page, tag: string): Promise<{ id: string }> {
+async function createEmployee(page: Page, tag: string): Promise<{ id: string }> {
   return createViaSave(
     page,
     'ErpHrEmployee',
@@ -59,7 +60,7 @@ async function createEmployee(page: import('@playwright/test').Page, tag: string
 }
 
 async function createLeave(
-  page: import('@playwright/test').Page,
+  page: Page,
   employeeId: string | number,
   tag: string,
   startDate: string,
@@ -81,7 +82,7 @@ async function createLeave(
   );
 }
 
-async function cleanupEmployee(page: import('@playwright/test').Page, employeeId: string | number): Promise<void> {
+async function cleanupEmployee(page: Page, employeeId: string | number): Promise<void> {
   await deleteByFilter(page, 'ErpHrLeaveRequest', eqFilter('employeeId', employeeId));
   await deleteByFilter(page, 'ErpHrAttendance', eqFilter('employeeId', employeeId));
   await deleteById(page, 'ErpHrEmployee', employeeId);

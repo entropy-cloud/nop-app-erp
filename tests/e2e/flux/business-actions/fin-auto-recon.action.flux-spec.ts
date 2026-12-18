@@ -1,3 +1,4 @@
+import type { Page } from '../pw-page';
 import {
   test,
   expect,
@@ -47,7 +48,7 @@ function uniq(tag: string): string {
   return `${tag}-${Date.now()}-${_seq}`;
 }
 
-async function createPartner(page: import('@playwright/test').Page, tag: string): Promise<{ id: string }> {
+async function createPartner(page: Page, tag: string): Promise<{ id: string }> {
   return createViaSave(
     page,
     'ErpMdPartner',
@@ -62,7 +63,7 @@ async function createPartner(page: import('@playwright/test').Page, tag: string)
 }
 
 async function createOpenItem(
-  page: import('@playwright/test').Page,
+  page: Page,
   partnerId: string | number,
   sourceBillType: string,
   tag: string,
@@ -101,7 +102,7 @@ interface CleanupCtx {
   reconciliationIds: Array<string | number>;
 }
 
-async function cleanupAutoRecon(page: import('@playwright/test').Page, ctx: CleanupCtx): Promise<void> {
+async function cleanupAutoRecon(page: Page, ctx: CleanupCtx): Promise<void> {
   for (const reconId of ctx.reconciliationIds) {
     await deleteByFilter(page, 'ErpFinReconciliationLine', eqFilter('reconciliationId', reconId));
     await deleteById(page, 'ErpFinReconciliation', reconId);
@@ -119,7 +120,7 @@ async function cleanupAutoRecon(page: import('@playwright/test').Page, ctx: Clea
  * strategy ∈ {FIFO, BY_AMOUNT, BY_RATIO}。
  */
 async function runAutoReconStrategy(
-  page: import('@playwright/test').Page,
+  page: Page,
   strategy: string,
 ): Promise<void> {
   const partner = await createPartner(page, strategy);

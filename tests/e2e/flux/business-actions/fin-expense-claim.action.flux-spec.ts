@@ -1,3 +1,4 @@
+import type { Page } from '../pw-page';
 import {
   test,
   expect,
@@ -70,7 +71,7 @@ interface Ctx {
   lineId?: string | number;
 }
 
-async function setupEmployee(page: import('@playwright/test').Page): Promise<Ctx> {
+async function setupEmployee(page: Page): Promise<Ctx> {
   const ctx: Ctx = {};
   const partnerCode = uniq('EP');
   const partner = await createViaSave(
@@ -99,7 +100,7 @@ async function setupEmployee(page: import('@playwright/test').Page): Promise<Ctx
 }
 
 async function setupClaim(
-  page: import('@playwright/test').Page,
+  page: Page,
   ctx: Ctx,
   paymentMode: 'OWN_ACCOUNT' | 'COMPANY_ACCOUNT',
   amountWithoutTax: number,
@@ -137,7 +138,7 @@ async function setupClaim(
   ctx.lineId = line.id;
 }
 
-async function cleanupCtx(page: import('@playwright/test').Page, ctx: Ctx): Promise<void> {
+async function cleanupCtx(page: Page, ctx: Ctx): Promise<void> {
   if (!ctx) return;
   if (ctx.claimCode) {
     await cleanupArApByCode(page, ctx.claimCode);

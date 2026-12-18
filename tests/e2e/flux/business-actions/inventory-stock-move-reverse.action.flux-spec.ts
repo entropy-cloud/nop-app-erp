@@ -1,3 +1,4 @@
+import type { Page } from '../pw-page';
 import { test, expect, loginAndNavigate, input, callMutationOk, callMutation, verifyState, eqFilter, andFilter, deleteByFilter, deleteById } from './_helper';
 import { cleanupVoucherByBillCode } from '../orchestration/_helper';
 
@@ -40,7 +41,7 @@ function incomingRequest(remark: string) {
   });
 }
 
-async function cleanupMove(page: import('@playwright/test').Page, move: { id?: any; code?: string } | null): Promise<void> {
+async function cleanupMove(page: Page, move: { id?: any; code?: string } | null): Promise<void> {
   if (!move) return;
   if (move.code) await cleanupVoucherByBillCode(page, move.code);
   if (move.id != null) {

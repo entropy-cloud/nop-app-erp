@@ -1,3 +1,4 @@
+import type { Page } from '../pw-page';
 import {
   test,
   expect,
@@ -58,7 +59,7 @@ function uniq(tag: string): string {
  * 自包含建测试资产类别 + 测试资产（用于盘点范围隔离）。
  * 返回 { categoryId, assetId, assetCode }。
  */
-async function setupIsolatedAsset(page: import('@playwright/test').Page): Promise<{
+async function setupIsolatedAsset(page: Page): Promise<{
   categoryId: string; assetId: string; assetCode: string;
 }> {
   const category = await createViaSave(

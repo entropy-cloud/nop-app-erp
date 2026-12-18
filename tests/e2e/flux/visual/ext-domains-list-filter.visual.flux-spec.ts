@@ -1,3 +1,4 @@
+import type { Page } from '../pw-page';
 // DOM assertions for F8 ext-domain list page asideFilter/query (plan 2026-07-21-0330-2).
 //
 // Validates 5 sampled ext-domain list pages per
@@ -99,7 +100,7 @@ const EXT_READONLY_ASSERTIONS: ExtReadonlyAssertion[] = [
   { route: '/ErpCrmFunnelStageMetrics-main', label: 'crm FunnelStageMetrics readonly' },
 ];
 
-async function navigateAndWaitForPage(page: import('@playwright/test').Page, route: string): Promise<void> {
+async function navigateAndWaitForPage(page: Page, route: string): Promise<void> {
   await loginAndNavigate(page, route);
   await expect.poll(
     () => page.url(),
@@ -119,7 +120,7 @@ function countLabelMatches(bodyText: string, labelAlternatives: string[][]): num
 }
 
 async function countCrudButtonsMatching(
-  page: import('@playwright/test').Page,
+  page: Page,
   textRegex: RegExp,
 ): Promise<number> {
   const crud = page.locator('main table.nop-table').first();

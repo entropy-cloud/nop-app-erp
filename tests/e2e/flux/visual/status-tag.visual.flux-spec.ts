@@ -1,3 +1,4 @@
+import type { Page } from '../pw-page';
 // DOM className/color assertions for status tag coloring (plan F5).
 //
 // This is the first business-entity visual spec under tests/e2e/visual/.
@@ -49,7 +50,7 @@ const SOFT_PROBES: StatusAssertion[] = [
   { route: '/ErpHrLeaveRequest-main', label: 'hr leave status (no seed data)', expectedClassToken: 'label-' },
 ];
 
-async function navigateAndWaitForTable(page: import('@playwright/test').Page, route: string): Promise<void> {
+async function navigateAndWaitForTable(page: Page, route: string): Promise<void> {
   await loginAndNavigate(page, route);
   // Wait for URL to reflect hash route
   await expect.poll(

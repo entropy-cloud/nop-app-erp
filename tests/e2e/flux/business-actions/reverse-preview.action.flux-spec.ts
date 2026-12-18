@@ -10,7 +10,7 @@ import {
     eqFilter,
 } from './_helper';
 import { GraphQLClient } from '../../flux/pages';
-import type { Page } from '@playwright/test';
+import type { Page } from '../pw-page';
 
 /**
  * 反审核冲销预览动作浏览器层 E2E（plan 2026-07-23-1145-2 Phase 3）。

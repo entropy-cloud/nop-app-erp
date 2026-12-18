@@ -17,7 +17,7 @@
 
 import { test, expect, loginAndNavigate } from '../../flux/runtime';
 import { FluxAdapter } from '../../flux/pages';
-import type { Locator, Page } from '@playwright/test';
+import type { Locator, Page } from '../pw-page';
 
 const flux = new FluxAdapter();
 

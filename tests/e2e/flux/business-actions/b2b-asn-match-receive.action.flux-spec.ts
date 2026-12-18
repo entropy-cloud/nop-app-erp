@@ -1,3 +1,4 @@
+import type { Page } from '../pw-page';
 import { test, expect, loginAndNavigate, createViaSave, callMutationOk, callMutation, verifyState, deleteById, deleteByFilter, eqFilter, findFirst } from './_helper';
 
 /**
@@ -38,7 +39,7 @@ const BDATE = '2026-07-10';
 const ASN_QTY = 10;
 const PO_QTY = 10;
 
-async function seedPurchaseOrder(page: import('@playwright/test').Page, tag: string): Promise<{ id: string; code: string }> {
+async function seedPurchaseOrder(page: Page, tag: string): Promise<{ id: string; code: string }> {
   const code = `E2E-B2B-PO-${tag}-${Date.now()}`;
   const po = await createViaSave(
     page, 'ErpPurOrder',
@@ -52,7 +53,7 @@ async function seedPurchaseOrder(page: import('@playwright/test').Page, tag: str
   return po;
 }
 
-async function seedPoLine(page: import('@playwright/test').Page, orderId: string | number, tag: string): Promise<{ id: string }> {
+async function seedPoLine(page: Page, orderId: string | number, tag: string): Promise<{ id: string }> {
   return createViaSave(
     page, 'ErpPurOrderLine',
     { orderId, lineNo: 1, materialId: '1', uoMId: '1', quantity: PO_QTY, unitPrice: 5, amount: 50 },
@@ -60,7 +61,7 @@ async function seedPoLine(page: import('@playwright/test').Page, orderId: string
   );
 }
 
-async function seedAsn(page: import('@playwright/test').Page, poCode: string, tag: string, status = 'RECEIVED'): Promise<{ id: string; code: string; status: string }> {
+async function seedAsn(page: Page, poCode: string, tag: string, status = 'RECEIVED'): Promise<{ id: string; code: string; status: string }> {
   const code = `E2E-B2B-ASN-${tag}-${Date.now()}`;
   return createViaSave(
     page, 'ErpB2bAsn',
@@ -73,7 +74,7 @@ async function seedAsn(page: import('@playwright/test').Page, poCode: string, ta
   );
 }
 
-async function seedAsnLine(page: import('@playwright/test').Page, asnId: string | number, tag: string): Promise<{ id: string }> {
+async function seedAsnLine(page: Page, asnId: string | number, tag: string): Promise<{ id: string }> {
   return createViaSave(
     page, 'ErpB2bAsnLine',
     { asnId, lineNo: 1, materialId: '1', shippedQty: ASN_QTY, quantity: ASN_QTY },
@@ -81,7 +82,7 @@ async function seedAsnLine(page: import('@playwright/test').Page, asnId: string 
   );
 }
 
-async function cleanupAsnChain(page: import('@playwright/test').Page, asnCode: string, asnId?: string | number, poId?: string | number): Promise<void> {
+async function cleanupAsnChain(page: Page, asnCode: string, asnId?: string | number, poId?: string | number): Promise<void> {
   if (asnCode) {
     const rcv = await findFirst<any>(page, 'ErpPurReceive', eqFilter('code', `RCV-FROM-ASN-${asnCode}`), 'id');
     if (rcv) await deleteById(page, 'ErpPurReceive', rcv.id);

@@ -1,3 +1,4 @@
+import type { Page, Response } from '../pw-page';
 // Action spec for F13 — projects task kanban state machine (startTask / completeTask / blockTask / unblockTask)
 // (plan 2026-07-22-0845-3-f13-non-standard-views-kanban-timeline-calendar.md §Phase 4).
 //
@@ -25,7 +26,7 @@ interface Task {
   title: string;
 }
 
-async function findTodoTask(page: import('@playwright/test').Page): Promise<Task | null> {
+async function findTodoTask(page: Page): Promise<Task | null> {
   const gql = new GraphQLClient(page);
   const json: any = await gql.raw(
     `query{ ErpPrjTask__findPage(filter_status:"TODO",limit:1){ items{ id status title } total } }`,
@@ -35,7 +36,7 @@ async function findTodoTask(page: import('@playwright/test').Page): Promise<Task
   return items.length > 0 ? items[0] : null;
 }
 
-async function fetchTaskStatus(page: import('@playwright/test').Page, taskId: number): Promise<string | null> {
+async function fetchTaskStatus(page: Page, taskId: number): Promise<string | null> {
   const gql = new GraphQLClient(page);
   const json: any = await gql.raw(
     `query(${'$'}id:String){ ErpPrjTask__get(id:${'$'}id){ id status } }`,
@@ -44,7 +45,7 @@ async function fetchTaskStatus(page: import('@playwright/test').Page, taskId: nu
   return json?.data?.ErpPrjTask__get?.status ?? null;
 }
 
-async function startTask(page: import('@playwright/test').Page, taskId: number): Promise<any> {
+async function startTask(page: Page, taskId: number): Promise<any> {
   const gql = new GraphQLClient(page);
   return gql.raw(
     `mutation(${'$'}id:String){ ErpPrjTask__startTask(taskId:${'$'}id){ id status } }`,
@@ -52,7 +53,7 @@ async function startTask(page: import('@playwright/test').Page, taskId: number):
   );
 }
 
-async function completeTask(page: import('@playwright/test').Page, taskId: number): Promise<any> {
+async function completeTask(page: Page, taskId: number): Promise<any> {
   const gql = new GraphQLClient(page);
   return gql.raw(
     `mutation(${'$'}id:String){ ErpPrjTask__completeTask(taskId:${'$'}id){ id status } }`,
@@ -60,7 +61,7 @@ async function completeTask(page: import('@playwright/test').Page, taskId: numbe
   );
 }
 
-async function blockTask(page: import('@playwright/test').Page, taskId: number, blockReason: string): Promise<any> {
+async function blockTask(page: Page, taskId: number, blockReason: string): Promise<any> {
   const gql = new GraphQLClient(page);
   return gql.raw(
     `mutation(${'$'}id:String,${'$'}r:String){ ErpPrjTask__blockTask(taskId:${'$'}id,blockReason:${'$'}r){ id status } }`,
@@ -68,7 +69,7 @@ async function blockTask(page: import('@playwright/test').Page, taskId: number, 
   );
 }
 
-async function unblockTask(page: import('@playwright.test').Page, taskId: number): Promise<any> {
+async function unblockTask(page: Page, taskId: number): Promise<any> {
   const gql = new GraphQLClient(page);
   return gql.raw(
     `mutation(${'$'}id:String){ ErpPrjTask__unblockTask(taskId:${'$'}id){ id status } }`,

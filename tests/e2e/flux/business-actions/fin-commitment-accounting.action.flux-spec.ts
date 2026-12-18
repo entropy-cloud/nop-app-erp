@@ -1,3 +1,4 @@
+import type { Page } from '../pw-page';
 import {
   test,
   expect,
@@ -105,7 +106,7 @@ function newOrderCtx(entity: string, lineEntity: string): OrderOnlyCtx {
 }
 
 async function setupOrderOnly(
-  page: import('@playwright/test').Page,
+  page: Page,
   entity: string,
   lineEntity: string,
   partnerField: string,
@@ -138,15 +139,15 @@ async function setupOrderOnly(
   return ctx;
 }
 
-async function setupPurchaseOrderOnly(page: import('@playwright/test').Page): Promise<OrderOnlyCtx> {
+async function setupPurchaseOrderOnly(page: Page): Promise<OrderOnlyCtx> {
   return setupOrderOnly(page, 'ErpPurOrder', 'ErpPurOrderLine', 'supplierId', SUPPLIER, PO_WITH_TAX, 'receiveStatus');
 }
 
-async function setupSalesOrderOnly(page: import('@playwright/test').Page): Promise<OrderOnlyCtx> {
+async function setupSalesOrderOnly(page: Page): Promise<OrderOnlyCtx> {
   return setupOrderOnly(page, 'ErpSalOrder', 'ErpSalOrderLine', 'customerId', CUSTOMER, SO_WITH_TAX, 'deliveryStatus');
 }
 
-async function cleanupOrderOnly(page: import('@playwright/test').Page, ctx: OrderOnlyCtx): Promise<void> {
+async function cleanupOrderOnly(page: Page, ctx: OrderOnlyCtx): Promise<void> {
   if (!ctx) return;
   // 承付凭证 + 红冲凭证（共用 order.code 经 voucher_bill_r 反查，cleanupVoucherByBillCode 已 postingType-agnostic 覆盖）
   if (ctx.orderCode) {

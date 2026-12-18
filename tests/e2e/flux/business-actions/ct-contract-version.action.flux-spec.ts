@@ -1,3 +1,4 @@
+import type { Page } from '../pw-page';
 import { test, expect, loginAndNavigate, createViaSave, callMutationOk, callMutation, verifyState, deleteById } from './_helper';
 
 /**
@@ -21,7 +22,7 @@ const PARTNER_CUSTOMER_ID = '1';
 const ORG_ID = '2';
 const CURRENCY_ID = '1';
 
-async function seedContract(page: import('@playwright/test').Page, tag: string): Promise<{ id: string }> {
+async function seedContract(page: Page, tag: string): Promise<{ id: string }> {
   return createViaSave(
     page, 'ErpCtContract',
     {
@@ -42,7 +43,7 @@ async function seedContract(page: import('@playwright/test').Page, tag: string):
   );
 }
 
-async function seedVersion(page: import('@playwright/test').Page, contractId: string | number, tag: string): Promise<{ id: string; status: string; isCurrent: boolean }> {
+async function seedVersion(page: Page, contractId: string | number, tag: string): Promise<{ id: string; status: string; isCurrent: boolean }> {
   return createViaSave(
     page, 'ErpCtContractVersion',
     {

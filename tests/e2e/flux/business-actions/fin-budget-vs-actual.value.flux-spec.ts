@@ -1,3 +1,4 @@
+import type { Page } from '../pw-page';
 import {
   test,
   expect,
@@ -79,7 +80,7 @@ function newCtx(): Ctx {
   return { budgetLineIds: [] };
 }
 
-async function setupFull(page: import('@playwright/test').Page): Promise<Ctx> {
+async function setupFull(page: Page): Promise<Ctx> {
   const ctx = newCtx();
 
   const partnerCode = uniq('EP');
@@ -138,7 +139,7 @@ async function setupFull(page: import('@playwright/test').Page): Promise<Ctx> {
   return ctx;
 }
 
-async function getBudgetVsActual(page: import('@playwright/test').Page): Promise<any[]> {
+async function getBudgetVsActual(page: Page): Promise<any[]> {
   const json: any = await new GraphQLClient(page).raw(
     `query{ ErpFinBudgetLine__getBudgetVsActual(acctSchemaId:"${ACCT_SCHEMA}",periodId:"${PERIOD}",subjectId:"${SUBJECT_EXPENSE_ID}"){ subjectId subjectCode subjectName budgetAmount commitmentAmount actualAmount availableAmount } }`,
   );
@@ -152,7 +153,7 @@ function findRow(rows: any[]): any | null {
 
 /** 直置 COMMITMENT 凭证（postingType=COMMITMENT + POSTED + isReversed=false），A4.1.6 门控清单②。 */
 async function seedCommitmentVoucher(
-  page: import('@playwright/test').Page,
+  page: Page,
   amount: number,
 ): Promise<{ voucherId: string | number }> {
   const code = uniq('VC');
@@ -180,7 +181,7 @@ async function seedCommitmentVoucher(
 
 /** 清理直置 COMMITMENT 凭证（行 → 头，反依赖链）。 */
 async function cleanupCommitmentVoucher(
-  page: import('@playwright/test').Page,
+  page: Page,
   cmt: { voucherId: string | number },
 ): Promise<void> {
   if (!cmt) return;
@@ -188,7 +189,7 @@ async function cleanupCommitmentVoucher(
   await deleteById(page, 'ErpFinVoucher', cmt.voucherId);
 }
 
-async function cleanupCtx(page: import('@playwright/test').Page, ctx: Ctx): Promise<void> {
+async function cleanupCtx(page: Page, ctx: Ctx): Promise<void> {
   if (!ctx) return;
   if (ctx.claimCode) {
     await cleanupArApByCode(page, ctx.claimCode);

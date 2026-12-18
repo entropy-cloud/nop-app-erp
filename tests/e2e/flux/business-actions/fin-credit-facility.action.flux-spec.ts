@@ -8,7 +8,7 @@ import {
   verifyState,
   deleteById,
 } from './_helper';
-import type { Page } from '@playwright/test';
+import type { Page } from '../pw-page';
 
 /**
  * finance ErpFinCreditFacility 银行授信额度占用契约 DIRECT 浏览器层 E2E

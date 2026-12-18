@@ -1,3 +1,4 @@
+import type { Page } from '../pw-page';
 // DOM 结构断言 for 期末结账向导（flux-native wizard rewrite）。
 // plan 2026-08-03-1232-3-flux-f16-complex-pages-rewrite.md §Phase 1.
 //
@@ -30,7 +31,7 @@ function uniq(tag: string): string {
   return `${tag}-${Date.now()}-${_seq}`;
 }
 
-async function createTestPeriod(page: import('@playwright/test').Page): Promise<{ id: string; code: string }> {
+async function createTestPeriod(page: Page): Promise<{ id: string; code: string }> {
   const code = uniq('E2E-WIZVIS');
   const saved = await createViaSave(
     page,
@@ -46,7 +47,7 @@ async function createTestPeriod(page: import('@playwright/test').Page): Promise<
   return { id: saved.id, code: saved.code };
 }
 
-async function cleanupPeriod(page: import('@playwright/test').Page, period: { id: string; code: string }): Promise<void> {
+async function cleanupPeriod(page: Page, period: { id: string; code: string }): Promise<void> {
   if (period?.code) {
     await cleanupVoucherByBillCode(page, `PERIOD-CLOSE-${period.code}`);
     await cleanupVoucherByBillCode(page, `FX-REVAL-${period.code}`);
@@ -59,7 +60,7 @@ async function cleanupPeriod(page: import('@playwright/test').Page, period: { id
 }
 
 /** 经 flux combobox 选择期间（trigger → 输入过滤 → 点 combobox-item）。 */
-async function selectPeriod(page: import('@playwright/test').Page, code: string): Promise<void> {
+async function selectPeriod(page: Page, code: string): Promise<void> {
   const trigger = page.locator('[data-slot="combobox-trigger"], [role="combobox"]').first();
   await trigger.click();
   await page.waitForTimeout(400);

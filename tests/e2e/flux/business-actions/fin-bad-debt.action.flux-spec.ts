@@ -1,3 +1,4 @@
+import type { Page } from '../pw-page';
 import {
   test,
   expect,
@@ -61,7 +62,7 @@ function uniq(tag: string): string {
   return `${tag}-${Date.now()}-${_seq}`;
 }
 
-async function createPartner(page: import('@playwright/test').Page, tag: string): Promise<{ id: string }> {
+async function createPartner(page: Page, tag: string): Promise<{ id: string }> {
   return createViaSave(
     page,
     'ErpMdPartner',
@@ -76,7 +77,7 @@ async function createPartner(page: import('@playwright/test').Page, tag: string)
 }
 
 async function createOpenArItem(
-  page: import('@playwright/test').Page,
+  page: Page,
   partnerId: string | number,
   tag: string,
   amount = AMOUNT,
@@ -116,7 +117,7 @@ interface CleanupCtx {
   provisionVoucherId?: number | null;
 }
 
-async function cleanupBadDebt(page: import('@playwright/test').Page, ctx: CleanupCtx): Promise<void> {
+async function cleanupBadDebt(page: Page, ctx: CleanupCtx): Promise<void> {
   for (const code of ctx.debtCodes ?? []) {
     await cleanupVoucherByBillCode(page, code);
   }

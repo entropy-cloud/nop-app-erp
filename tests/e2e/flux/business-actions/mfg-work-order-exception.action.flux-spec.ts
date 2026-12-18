@@ -1,3 +1,4 @@
+import type { Page } from '../pw-page';
 import {
   test,
   expect,
@@ -38,7 +39,7 @@ import {
 const PRODUCT_ID = '1'; // MAT-001
 const BDATE = '2026-07-10';
 
-async function seedBom(page: import('@playwright/test').Page, tag: string): Promise<{ id: string }> {
+async function seedBom(page: Page, tag: string): Promise<{ id: string }> {
   return createViaSave(
     page, 'ErpMfgBom',
     { code: `E2E-MFG-BOM-EX-${tag}-${Date.now()}`, productId: PRODUCT_ID, bomType: 'NORMAL' },
@@ -47,7 +48,7 @@ async function seedBom(page: import('@playwright/test').Page, tag: string): Prom
 }
 
 async function seedWorkOrder(
-  page: import('@playwright/test').Page,
+  page: Page,
   tag: string,
   bomId: string,
   plannedQty = 10,
@@ -69,7 +70,7 @@ async function seedWorkOrder(
 
 /** 审批 + 齐套 + 开工 → IN_PROCESS（复用 0335-1 范式）。 */
 async function seedToInProcess(
-  page: import('@playwright/test').Page,
+  page: Page,
   tag: string,
 ): Promise<{ wo: { id: string }; bom: { id: string } }> {
   const bom = await seedBom(page, tag);
@@ -82,7 +83,7 @@ async function seedToInProcess(
 }
 
 async function cleanupWoBom(
-  page: import('@playwright/test').Page,
+  page: Page,
   wo: { id: string } | null,
   bom: { id: string } | null,
 ): Promise<void> {

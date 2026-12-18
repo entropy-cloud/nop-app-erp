@@ -1,3 +1,4 @@
+import type { Page } from '../pw-page';
 import {
   test,
   expect,
@@ -41,7 +42,7 @@ function uniq(tag: string): string {
   return `${tag}-${Date.now()}-${_seq}`;
 }
 
-async function createEmployee(page: import('@playwright/test').Page, tag: string): Promise<{ id: string }> {
+async function createEmployee(page: Page, tag: string): Promise<{ id: string }> {
   return createViaSave(
     page,
     'ErpHrEmployee',
@@ -61,7 +62,7 @@ async function createEmployee(page: import('@playwright/test').Page, tag: string
 }
 
 async function createShift(
-  page: import('@playwright/test').Page,
+  page: Page,
   code: string,
   startTime = '09:00',
   endTime = '17:00',
@@ -87,7 +88,7 @@ async function createShift(
 }
 
 async function createAttendance(
-  page: import('@playwright/test').Page,
+  page: Page,
   employeeId: string | number,
   date: string,
   clockIn: string | null,
@@ -111,14 +112,14 @@ async function createAttendance(
   );
 }
 
-async function cleanupEmployee(page: import('@playwright/test').Page, employeeId: string | number): Promise<void> {
+async function cleanupEmployee(page: Page, employeeId: string | number): Promise<void> {
   await deleteByFilter(page, 'ErpHrShiftSwapRequest', eqFilter('requesterId', employeeId));
   await deleteByFilter(page, 'ErpHrShiftAssignment', eqFilter('employeeId', employeeId));
   await deleteByFilter(page, 'ErpHrAttendance', eqFilter('employeeId', employeeId));
   await deleteById(page, 'ErpHrEmployee', employeeId);
 }
 
-async function cleanupShift(page: import('@playwright/test').Page, shiftId: string | number): Promise<void> {
+async function cleanupShift(page: Page, shiftId: string | number): Promise<void> {
   await deleteById(page, 'ErpHrShift', shiftId);
 }
 

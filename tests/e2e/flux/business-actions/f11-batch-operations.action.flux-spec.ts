@@ -1,3 +1,4 @@
+import type { Page } from '../pw-page';
 import {
   test,
   expect,
@@ -46,7 +47,7 @@ function uniq(tag: string): string {
   return `${tag}-${Date.now()}-${_seq}`;
 }
 
-async function createPurOrderSubmitted(page: import('@playwright/test').Page, tag: string) {
+async function createPurOrderSubmitted(page: Page, tag: string) {
   const head: any = await createViaSave(
     page, 'ErpPurOrder',
     {
@@ -65,7 +66,7 @@ async function createPurOrderSubmitted(page: import('@playwright/test').Page, ta
   return head;
 }
 
-async function createPurOrderUnsubmitted(page: import('@playwright/test').Page, tag: string) {
+async function createPurOrderUnsubmitted(page: Page, tag: string) {
   return createViaSave(
     page, 'ErpPurOrder',
     {
@@ -77,7 +78,7 @@ async function createPurOrderUnsubmitted(page: import('@playwright/test').Page, 
   );
 }
 
-async function createSalOrderSubmitted(page: import('@playwright/test').Page, tag: string) {
+async function createSalOrderSubmitted(page: Page, tag: string) {
   const head: any = await createViaSave(
     page, 'ErpSalOrder',
     {
@@ -96,7 +97,7 @@ async function createSalOrderSubmitted(page: import('@playwright/test').Page, ta
   return head;
 }
 
-async function createQaInspectionPending(page: import('@playwright/test').Page, tag: string) {
+async function createQaInspectionPending(page: Page, tag: string) {
   return createViaSave(
     page, 'ErpQaInspection',
     {
@@ -109,7 +110,7 @@ async function createQaInspectionPending(page: import('@playwright/test').Page, 
   );
 }
 
-async function createPartnerActive(page: import('@playwright/test').Page, tag: string) {
+async function createPartnerActive(page: Page, tag: string) {
   return createViaSave(
     page, 'ErpMdPartner',
     {
@@ -120,14 +121,14 @@ async function createPartnerActive(page: import('@playwright/test').Page, tag: s
   );
 }
 
-async function cleanupPurOrders(page: import('@playwright/test').Page, ids: Array<string | number>) {
+async function cleanupPurOrders(page: Page, ids: Array<string | number>) {
   for (const id of ids) {
     await deleteByFilter(page, 'ErpPurOrderLine', eqFilter('orderId', id));
     await deleteById(page, 'ErpPurOrder', id);
   }
 }
 
-async function cleanupSalOrders(page: import('@playwright/test').Page, ids: Array<string | number>) {
+async function cleanupSalOrders(page: Page, ids: Array<string | number>) {
   for (const id of ids) {
     await deleteByFilter(page, 'ErpSalOrderLine', eqFilter('orderId', id));
     await deleteById(page, 'ErpSalOrder', id);

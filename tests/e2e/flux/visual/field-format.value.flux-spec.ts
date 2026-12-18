@@ -1,3 +1,4 @@
+import type { Page } from '../pw-page';
 // DOM text assertions for F6 field formatting (千分位 + date + decimal precision).
 //
 // Validates that <gen-control><c:script>return {type:'number', kilometer:true, precision:N}</c:script></gen-control>
@@ -31,7 +32,7 @@ interface FieldFormatAssertion {
   expectedRegex: RegExp;
 }
 
-async function navigateAndWaitForTable(page: import('@playwright/test').Page, route: string): Promise<void> {
+async function navigateAndWaitForTable(page: Page, route: string): Promise<void> {
   await loginAndNavigate(page, route);
   await expect.poll(
     () => page.url(),

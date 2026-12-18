@@ -1,3 +1,4 @@
+import type { Page } from '../pw-page';
 import {
   test,
   expect,
@@ -92,7 +93,7 @@ function newCtx(): Ctx {
 
 /** 建+submit+approve 预算方案（生成 BUDGET 凭证存预算余量），controlLevel 决定控制路径。 */
 async function setupApprovedBudgetScenario(
-  page: import('@playwright/test').Page,
+  page: Page,
   controlLevel: 'HARD' | 'WARN' | 'NONE',
 ): Promise<Ctx> {
   const ctx = newCtx();
@@ -131,7 +132,7 @@ async function setupApprovedBudgetScenario(
 }
 
 /** 建采购订单（totalAmountWithTax=ORDER_AMOUNT，超预算）+ 行，返回 ctx 补充 poCode/poId/poLineIds。 */
-async function setupPurchaseOrder(page: import('@playwright/test').Page, ctx: Ctx): Promise<Ctx> {
+async function setupPurchaseOrder(page: Page, ctx: Ctx): Promise<Ctx> {
   const code = uniq('E2E-BUDCTL-PO');
   const po = await createViaSave(
     page,
@@ -159,7 +160,7 @@ async function setupPurchaseOrder(page: import('@playwright/test').Page, ctx: Ct
   return ctx;
 }
 
-async function cleanupCtx(page: import('@playwright/test').Page, ctx: Ctx): Promise<void> {
+async function cleanupCtx(page: Page, ctx: Ctx): Promise<void> {
   if (!ctx) return;
   // ControlLog（WARN 路径持久化；HARD 路径回滚无残留，删除幂等）
   if (ctx.poCode) {

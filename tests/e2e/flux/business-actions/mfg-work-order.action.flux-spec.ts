@@ -1,3 +1,4 @@
+import type { Page } from '../pw-page';
 import { test, expect, loginAndNavigate, createViaSave, callMutationOk, callMutation, verifyState, deleteById } from './_helper';
 
 /**
@@ -25,7 +26,7 @@ import { test, expect, loginAndNavigate, createViaSave, callMutationOk, callMuta
 const PRODUCT_ID = '1';
 const BDATE = '2026-07-09';
 
-async function seedBom(page: import('@playwright/test').Page, tag: string): Promise<{ id: string }> {
+async function seedBom(page: Page, tag: string): Promise<{ id: string }> {
   return createViaSave(
     page, 'ErpMfgBom',
     {
@@ -37,7 +38,7 @@ async function seedBom(page: import('@playwright/test').Page, tag: string): Prom
   );
 }
 
-async function seedWorkOrder(page: import('@playwright/test').Page, tag: string, bomId?: string): Promise<{ id: string; status: string; approveStatus: string }> {
+async function seedWorkOrder(page: Page, tag: string, bomId?: string): Promise<{ id: string; status: string; approveStatus: string }> {
   return createViaSave(
     page, 'ErpMfgWorkOrder',
     {

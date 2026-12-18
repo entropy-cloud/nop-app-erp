@@ -1,3 +1,4 @@
+import type { Page } from '../pw-page';
 // DOM assertions for F2 readonly entity view structure (plan 2026-07-20-0629-2).
 //
 // Validates the 6 readonly entities (4 inventory + 2 finance) per
@@ -39,7 +40,7 @@ const ASSERTIONS: ReadonlyViewAssertion[] = [
   { route: '/ErpFinTrialBalance-main', label: 'finance TrialBalance readonly' },
 ];
 
-async function navigateAndWaitForTable(page: import('@playwright/test').Page, route: string): Promise<void> {
+async function navigateAndWaitForTable(page: Page, route: string): Promise<void> {
   await loginAndNavigate(page, route);
   await expect.poll(
     () => page.url(),
@@ -56,7 +57,7 @@ async function navigateAndWaitForTable(page: import('@playwright/test').Page, ro
  * both live inside this container.
  */
 async function countCrudButtonsMatching(
-  page: import('@playwright/test').Page,
+  page: Page,
   textRegex: RegExp,
 ): Promise<number> {
   const crud = page.locator('main table.nop-table').first();

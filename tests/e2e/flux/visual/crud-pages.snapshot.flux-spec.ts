@@ -28,7 +28,7 @@
 import { test, loginAndNavigate } from '../../flux/runtime';
 import { CrudListPage, getEngine } from '../../flux/pages';
 import { assertCrudPixelSnapshot } from './_helper';
-import type { Page } from '@playwright/test';
+import type { Page } from '../pw-page';
 
 type CrudSnapshotState =
   | 'list' // grid + data rows + toolbar + pagination

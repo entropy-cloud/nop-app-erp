@@ -1,3 +1,4 @@
+import type { Page } from '../pw-page';
 import { test, expect, loginAndNavigate, createViaSave, callMutationOk, callMutation, verifyState, deleteById } from './_helper';
 
 /**
@@ -22,7 +23,7 @@ import { test, expect, loginAndNavigate, createViaSave, callMutationOk, callMuta
 const HORIZON_START = '2026-07-10T00:00:00';
 const HORIZON_END = '2026-07-20T00:00:00';
 
-async function seedSchedule(page: import('@playwright/test').Page, tag: string): Promise<{ id: string; status: string }> {
+async function seedSchedule(page: Page, tag: string): Promise<{ id: string; status: string }> {
   return createViaSave(
     page, 'ErpApsSchedule',
     {

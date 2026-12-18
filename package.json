@@ -2,11 +2,10 @@
   "name": "nop-app-erp-e2e",
   "version": "1.0.0",
   "private": true,
-  "description": "Playwright E2E smoke regression suite for nop-app-erp dashboards and reports",
+  "description": "Flux-test E2E suite for nop-app-erp dashboards, reports, CRUD and business actions",
   "scripts": {
-    "e2e": "E2E_ENGINE=flux playwright test",
-    "e2e:dashboards": "E2E_ENGINE=flux playwright test tests/e2e/dashboards/",
-    "e2e:reports": "E2E_ENGINE=flux playwright test tests/e2e/reports/",
+    "e2e": "bash scripts/run-flux-test.sh --dir tests/e2e/flux",
+    "e2e:spec": "bash scripts/run-flux-test.sh --spec",
     "validate:flux": "bash scripts/validate-flux-pages.sh",
     "validate:flux:fresh": "bash tools/validate-flux-fresh.sh",
     "check:xdsl": "node tools/check-xdsl-invariants.mjs",
@@ -15,7 +14,6 @@
     "check:plan-gates:self-test": "node tools/check-plan-gates.mjs --self-test",
     "check:unbounded-queries": "node tools/enum-unbounded-queries.mjs",
     "check:unbounded-queries:self-test": "node tools/enum-unbounded-queries.mjs --self-test",
-    "report": "playwright show-report",
     "check:flux-baseline": "node tools/check-flux-baseline.mjs",
     "check:flux-baseline:self-test": "node tools/check-flux-baseline.mjs --self-test",
     "check:build-output-hygiene": "node tools/check-build-output-hygiene.mjs",
@@ -23,7 +21,6 @@
     "test:flux": "bash scripts/run-flux-test.sh"
   },
   "devDependencies": {
-    "@playwright/test": "^1.40.0",
     "js-yaml": "^5.4.3",
     "esbuild": "^0.27.0"
   }

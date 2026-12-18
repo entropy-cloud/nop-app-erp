@@ -1,3 +1,4 @@
+import type { Page } from '../pw-page';
 import {
   test,
   expect,
@@ -74,7 +75,7 @@ function uniq(tag: string): string {
   return `${tag}-${Date.now()}-${_seq}`;
 }
 
-async function createTestAsset(page: import('@playwright/test').Page, tag: string) {
+async function createTestAsset(page: Page, tag: string) {
   const code = uniq(`E2E-AST-VADJ-ASSET-${tag}`);
   return await createViaSave(
     page, 'ErpAstAsset',
@@ -98,7 +99,7 @@ async function createTestAsset(page: import('@playwright/test').Page, tag: strin
 }
 
 async function createTestAdjustment(
-  page: import('@playwright/test').Page,
+  page: Page,
   tag: string,
   assetId: any,
   adjustmentType: string,
@@ -126,7 +127,7 @@ async function createTestAdjustment(
 }
 
 async function cleanupAdjustmentChain(
-  page: import('@playwright/test').Page,
+  page: Page,
   adjustmentCode: string,
   adjustmentId: any,
   assetId: any,

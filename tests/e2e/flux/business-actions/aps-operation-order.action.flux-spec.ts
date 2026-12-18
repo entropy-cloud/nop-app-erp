@@ -1,3 +1,4 @@
+import type { Page } from '../pw-page';
 import { test, expect, loginAndNavigate, createViaSave, callMutationOk, verifyState, deleteById, deleteByFilter, eqFilter } from './_helper';
 
 /**
@@ -35,7 +36,7 @@ const HORIZON_END = '2026-07-20T00:00:00';
 const MACHINE_ID = '100'; // 无 FK 约束，与 Java 测试 MACHINE_A=100L 一致
 const WORK_ORDER_ID = '1'; // 无 FK 约束
 
-async function seedSchedule(page: import('@playwright/test').Page, tag: string): Promise<{ id: string; status: string }> {
+async function seedSchedule(page: Page, tag: string): Promise<{ id: string; status: string }> {
   return createViaSave(
     page, 'ErpApsSchedule',
     {
@@ -51,7 +52,7 @@ async function seedSchedule(page: import('@playwright/test').Page, tag: string):
   );
 }
 
-async function seedOpOrder(page: import('@playwright/test').Page, tag: string, opts: { latestEnd?: string } = {}): Promise<{ id: string; status: string }> {
+async function seedOpOrder(page: Page, tag: string, opts: { latestEnd?: string } = {}): Promise<{ id: string; status: string }> {
   const data: Record<string, unknown> = {
     code: `E2E-APS-OP-${tag}-${Date.now()}`,
     workOrderId: WORK_ORDER_ID,

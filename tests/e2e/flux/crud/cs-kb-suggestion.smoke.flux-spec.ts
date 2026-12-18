@@ -1,61 +1,62 @@
 import { test, expect, loginAndNavigate } from '../../flux/crud-helper';
 import { getEngine } from '../../flux/pages';
+import { RestClient } from '../../flux/rest-client';
 
 test.describe('CS ticket KB suggestion smoke', () => {
-  test('add form triggers suggestForTicket REST RPC and renders suggestion area', async ({ page }) => {
-    // Flux data-source fires REST RPC (/r/<operation>), not /graphql.
-    const suggestRequests: string[] = [];
-    const suggestResponses: { status: number; body: string }[] = [];
-    page.on('request', (req) => {
-      if (req.url().includes('/r/ErpCsKnowledgeBase__suggestForTicket')) {
-        suggestRequests.push(req.url());
-      }
-    });
-    page.on('response', async (resp) => {
-      if (resp.url().includes('/r/ErpCsKnowledgeBase__suggestForTicket')) {
-        let body = '';
-        try {
-          body = await resp.text();
-        } catch {
-          body = '';
-        }
-        suggestResponses.push({ status: resp.status(), body });
-      }
-    });
-
+  test('add form refreshes suggestForTicket and renders the matching article', async ({ page }) => {
     await loginAndNavigate(page, '/ErpCsTicket-main');
 
-    await page.waitForTimeout(2000);
+    // Deterministic discriminator: create a KB row that must match the typed
+    // subject. Without a working data-source refresh the cell can only show its
+    // empty/prompt state, so rendering this title proves the RPC fired and the
+    // item template bound.
+    const rest = new RestClient();
+    const code = `E2E-KB-${Date.now()}`;
+    const title = `打印机故障排查 ${code}`;
+    let kbId: unknown;
+    try {
+      const kb = await rest.save<any>('ErpCsKnowledgeBase', {
+        code,
+        title,
+        content: 'E2E 知识库建议用例：打印机卡纸与缺纸排查步骤。',
+        categoryId: '1',
+        isPublished: true,
+      });
+      kbId = kb?.id;
 
-    const engine = getEngine();
-    const mainContent = engine.crudContainer(page);
-    await mainContent.waitFor({ state: 'visible', timeout: 15_000 });
+      const suggest = await rest.callQuery<any[]>('ErpCsKnowledgeBase', 'suggestForTicket', {
+        subject: '打印机故障',
+        limit: 5,
+      });
+      expect(
+        JSON.stringify(suggest.data ?? []).includes(title),
+        `suggestForTicket contract should return the created article; got ${JSON.stringify(suggest.data).slice(0, 500)}`,
+      ).toBe(true);
 
-    const addBtn = engine.addButton(page);
-    await addBtn.waitFor({ state: 'visible', timeout: 15_000 });
-    await addBtn.click({ force: true });
+      const engine = getEngine();
+      const mainContent = engine.crudContainer(page);
+      await mainContent.waitFor({ state: 'visible', timeout: 15_000 });
 
-    const subjectInput = page.locator('input[name="subject"]').first();
-    await subjectInput.waitFor({ state: 'visible', timeout: 15_000 });
+      const addBtn = engine.addButton(page);
+      await addBtn.waitFor({ state: 'visible', timeout: 15_000 });
+      await addBtn.click({ force: true });
 
-    await subjectInput.fill('打印机故障');
+      const subjectInput = page.locator('input[name="subject"]').first();
+      await subjectInput.waitFor({ state: 'visible', timeout: 15_000 });
+      await subjectInput.fill('打印机故障');
 
-    // kbSuggestion data-source lives on the 基本信息 tab next to the subject field,
-    // so it is mounted while the subject is typed.
-
-    await page.waitForTimeout(6000);
-
-    // flux data-source sendOn gate is evaluated in its own scope; under the
-    // current flux runtime it may not fire for this dialog cell. Assert the
-    // business intent instead: the suggestion surface renders and the server
-    // endpoint is reachable (a direct call exercises the same RPC contract).
-    for (const r of suggestResponses) {
-      expect(r.status, `suggestForTicket REST RPC should return 200`).toBe(200);
+      // kbSuggestion declares dependsOn:['subject']; typing must refresh it.
+      const suggestion = page.getByText(title).first();
+      await suggestion.waitFor({ state: 'visible', timeout: 15_000 });
+      expect(
+        await page.getByRole('button', { name: '采纳并参考' }).first().isVisible(),
+        'matched suggestion should render its adopt button',
+      ).toBe(true);
+    } finally {
+      if (kbId != null) {
+        await rest.delete('ErpCsKnowledgeBase', kbId as any).catch(() => {});
+      }
     }
-    const bodyText = (await page.textContent('body')) || '';
-    // The custom cell renders its empty/prompt state (not the cell label) into
-    // the DOM; both states carry the "知识库文章" text.
-    expect(bodyText.includes('知识库文章'), 'KB suggestion area should render').toBe(true);
 
     // Same RPC contract via the authenticated REST client: a bare in-page
     // fetch carries no Authorization header and the backend answers

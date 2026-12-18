@@ -1,3 +1,4 @@
+import type { Page } from '../pw-page';
 import {
   test,
   expect,
@@ -47,7 +48,7 @@ function uniq(tag: string): string {
   return `${tag}-${Date.now()}-${_seq}`;
 }
 
-async function createEmployee(page: import('@playwright/test').Page, tag: string): Promise<{ id: string }> {
+async function createEmployee(page: Page, tag: string): Promise<{ id: string }> {
   return createViaSave(
     page,
     'ErpHrEmployee',
@@ -67,7 +68,7 @@ async function createEmployee(page: import('@playwright/test').Page, tag: string
 }
 
 async function createShift(
-  page: import('@playwright/test').Page,
+  page: Page,
   code: string,
 ): Promise<{ id: string }> {
   return createViaSave(
@@ -90,7 +91,7 @@ async function createShift(
 }
 
 async function createLeave(
-  page: import('@playwright/test').Page,
+  page: Page,
   employeeId: string | number,
   tag: string,
   startDate: string,
@@ -113,7 +114,7 @@ async function createLeave(
 }
 
 async function assignSingle(
-  page: import('@playwright/test').Page,
+  page: Page,
   employeeId: string | number,
   shiftId: string | number,
   assignmentDate: string,
@@ -132,7 +133,7 @@ async function assignSingle(
 }
 
 async function findAssignment(
-  page: import('@playwright/test').Page,
+  page: Page,
   employeeId: string | number,
   assignmentDate: string,
 ): Promise<any | null> {
@@ -148,7 +149,7 @@ async function findAssignment(
 }
 
 async function cleanupAll(
-  page: import('@playwright/test').Page,
+  page: Page,
   employeeId: string | number,
   shiftId: string | number,
 ): Promise<void> {

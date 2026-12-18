@@ -1,3 +1,4 @@
+import type { Page } from '../pw-page';
 import { test, expect, loginAndNavigate, createViaSave, callMutationOk, verifyState, deleteById } from './_helper';
 
 /**
@@ -32,7 +33,7 @@ const MATERIAL_ID = '4'; // MAT-004 包装
 const WAREHOUSE_ID = '2'; // WH-RAW（区别于 drp-plan-engine 的 WH-MAIN，三元组隔离）
 const ORG_ID = '2'; // 种子 ERP-CO（__save 强制 org FK 校验）
 
-async function seedParameter(page: import('@playwright/test').Page, tag: string): Promise<{ id: string; safetyStock: number | string }> {
+async function seedParameter(page: Page, tag: string): Promise<{ id: string; safetyStock: number | string }> {
   return createViaSave(
     page, 'ErpDrpParameter',
     {
@@ -46,7 +47,7 @@ async function seedParameter(page: import('@playwright/test').Page, tag: string)
   );
 }
 
-async function seedCalc(page: import('@playwright/test').Page, tag: string): Promise<{ id: string }> {
+async function seedCalc(page: Page, tag: string): Promise<{ id: string }> {
   return createViaSave(
     page, 'ErpInvDrpSafetyStockCalc',
     {

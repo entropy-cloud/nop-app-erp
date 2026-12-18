@@ -1,7 +1,7 @@
 import { test, expect, loginAndNavigate } from '../../flux/runtime';
 import { GraphQLClient, getEngine } from '../../flux/pages';
 import { loginAsRole } from '../negative/_helper';
-import type { Page } from '@playwright/test';
+import type { Page } from '../pw-page';
 
 export function runReportSmoke(domain: string, route: string): void {
   test.describe(`${domain} report smoke`, () => {

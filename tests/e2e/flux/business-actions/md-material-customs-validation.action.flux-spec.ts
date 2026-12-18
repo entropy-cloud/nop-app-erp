@@ -7,7 +7,7 @@ import {
   deleteById,
 } from './_helper';
 import { GraphQLClient } from '../../flux/pages';
-import type { Page } from '@playwright/test';
+import type { Page } from '../pw-page';
 
 /**
  * master-data 物料报关记录 3 校验钩子浏览器层 E2E（plan 2026-07-26-1500-1）。

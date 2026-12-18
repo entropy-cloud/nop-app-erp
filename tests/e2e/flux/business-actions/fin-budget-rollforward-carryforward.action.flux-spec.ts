@@ -15,7 +15,7 @@ import {
   deleteById,
 } from './_helper';
 import { cleanupVoucherByBillCode } from '../orchestration/_helper';
-import type { Page } from '@playwright/test';
+import type { Page } from '../pw-page';
 
 /**
  * Finance ErpFinBudgetScenario 滚动预算自动复制（rollForward）+ 预算结转（carryForward）浏览器层 E2E

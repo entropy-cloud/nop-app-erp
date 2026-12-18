@@ -1,5 +1,5 @@
 import { test, expect, loginAsRole } from './_helper';
-import type { Page } from '@playwright/test';
+import type { Page } from '../pw-page';
 
 /**
  * E1.2 菜单过滤负向验证（plan 2026-08-10-1404-1 Phase 2，permissions-enforcement mission）。

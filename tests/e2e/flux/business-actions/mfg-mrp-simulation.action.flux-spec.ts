@@ -1,3 +1,4 @@
+import type { Page } from '../pw-page';
 import { test, expect, loginAndNavigate, createViaSave, callMutationOk, callMutation, verifyState, findFirst, findItems, deleteByFilter, deleteById, eqFilter, GraphQLClient } from './_helper';
 
 /**
@@ -45,7 +46,7 @@ function uniq(tag: string): string {
   return `${tag}-${Date.now()}-${_seq}`;
 }
 
-async function seedMaterial(page: import('@playwright/test').Page, tag: string): Promise<{ id: string }> {
+async function seedMaterial(page: Page, tag: string): Promise<{ id: string }> {
   return createViaSave(
     page, 'ErpMdMaterial',
     {
@@ -61,7 +62,7 @@ async function seedMaterial(page: import('@playwright/test').Page, tag: string):
   );
 }
 
-async function seedBaselinePlan(page: import('@playwright/test').Page, tag: string): Promise<{ id: string }> {
+async function seedBaselinePlan(page: Page, tag: string): Promise<{ id: string }> {
   return createViaSave(
     page, 'ErpMfgMrpPlan',
     {
@@ -76,7 +77,7 @@ async function seedBaselinePlan(page: import('@playwright/test').Page, tag: stri
 }
 
 async function seedDemand(
-  page: import('@playwright/test').Page,
+  page: Page,
   planId: string | number,
   materialId: string | number,
   qty: number,
@@ -100,7 +101,7 @@ async function seedDemand(
 }
 
 async function seedScenario(
-  page: import('@playwright/test').Page,
+  page: Page,
   basePlanId: string | number,
   tag: string,
 ): Promise<{ id: string; status: string }> {
@@ -117,7 +118,7 @@ async function seedScenario(
 }
 
 async function seedParam(
-  page: import('@playwright/test').Page,
+  page: Page,
   scenarioId: string | number,
   paramType: string,
   value: number,
@@ -135,7 +136,7 @@ async function seedParam(
 }
 
 async function resetScenarioToDraft(
-  page: import('@playwright/test').Page,
+  page: Page,
   scenarioId: string | number,
 ): Promise<void> {
   const gql = new GraphQLClient(page);
@@ -146,7 +147,7 @@ async function resetScenarioToDraft(
 }
 
 async function findLineByMaterial(
-  page: import('@playwright/test').Page,
+  page: Page,
   computedPlanId: string | number,
   materialId: string | number,
 ): Promise<{ plannedQuantity: number; netRequirement: number; materialId: number } | null> {
@@ -159,7 +160,7 @@ async function findLineByMaterial(
 }
 
 async function cleanupSimulation(
-  page: import('@playwright/test').Page,
+  page: Page,
   ctx: {
     scenarioId: string | number;
     baselinePlanId: string | number;

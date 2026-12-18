@@ -1,6 +1,6 @@
 import { test, loginAndNavigate } from '../../flux/runtime';
 import { assertReportPixelSnapshot, assertSnapshot, pickFluxDate } from './_helper';
-import type { Page } from '@playwright/test';
+import type { Page, Response } from '../pw-page';
 
 // Pixel-snapshot layer (plan 2026-07-17-2010-2 Phase 2; /r/ predicate realigned
 // by plan 2026-09-01-0527-2).
@@ -34,7 +34,7 @@ async function driveReportToState(page: Page, cfg: ReportSnapshot): Promise<void
   // Flux report pages auto-fetch on load (data-source action ajax → REST
   // /r/<Biz>__renderHtml). Register the listener BEFORE navigation; no 渲染报表
   // button click is needed (and clicking is unreliable/deduped under flux).
-  const responsePredicate = (resp: import('@playwright/test').Response): boolean => {
+  const responsePredicate = (resp: Response): boolean => {
     if (!resp.url().includes('/r/')) return false;
     return (
       resp.url().includes('renderHtml') || decodeURIComponent(resp.url()).includes('renderHtml')

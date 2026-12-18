@@ -1,6 +1,6 @@
 import { test, loginAndNavigate } from '../../flux/runtime';
 import { assertSnapshot, pickFluxDate } from './_helper';
-import type { Page, Locator } from '@playwright/test';
+import type { Page, Locator, Response } from '../pw-page';
 
 // Pixel-snapshot layer (plan 2026-07-17-2010-2 Phase 2; inventory determinism
 // by plan 2026-09-01-0527-2).
@@ -39,7 +39,7 @@ interface DashboardSnapshot {
 
 async function driveAndSnapshot(page: Page, cfg: DashboardSnapshot): Promise<void> {
   const kpiAction = 'getDashboardKpi';
-  let initialResponsePromise: Promise<import('@playwright/test').Response | null> | null = null;
+  let initialResponsePromise: Promise<Response | null> | null = null;
 
   if (!cfg.skipKpiWait) {
     initialResponsePromise = page.waitForResponse(

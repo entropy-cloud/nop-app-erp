@@ -1,3 +1,4 @@
+import type { Page } from '../pw-page';
 // DOM assertions for F4 Phase 2 P3 — ext 8 域子表行内编辑渲染验证
 // (plan 2026-07-21-0330-1-f4p2-child-table-editor-p3-ext-domains.md).
 //
@@ -50,7 +51,7 @@ const ASSERTIONS: ChildTableAssertion[] = [
   { route: '/ErpDrpPlan-main', label: 'drp Plan view drawer (lines sub-grid-view)', openAction: 'row-view-button' },
 ];
 
-async function navigateAndWaitForCrud(page: import('@playwright/test').Page, route: string): Promise<void> {
+async function navigateAndWaitForCrud(page: Page, route: string): Promise<void> {
   await loginAndNavigate(page, route);
   await expect.poll(
     () => page.url(),

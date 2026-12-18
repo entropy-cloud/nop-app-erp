@@ -1,3 +1,4 @@
+import type { Page } from '../pw-page';
 import { test, expect, loginAndNavigate, createViaSave, callMutationOk, callMutation, verifyState, findFirst, deleteByFilter, deleteById, eqFilter, andFilter } from './_helper';
 
 /**
@@ -52,7 +53,7 @@ function uniq(tag: string): string {
   return `${tag}-${Date.now()}-${_seq}`;
 }
 
-async function seedAgreement(page: import('@playwright/test').Page, status: string): Promise<{ id: string }> {
+async function seedAgreement(page: Page, status: string): Promise<{ id: string }> {
   return createViaSave(
     page, 'ErpCtRebateAgreement',
     {
@@ -69,7 +70,7 @@ async function seedAgreement(page: import('@playwright/test').Page, status: stri
   );
 }
 
-async function seedTier(page: import('@playwright/test').Page, agreementId: string | number, percent: number): Promise<{ id: string }> {
+async function seedTier(page: Page, agreementId: string | number, percent: number): Promise<{ id: string }> {
   return createViaSave(
     page, 'ErpCtRebateTier',
     {

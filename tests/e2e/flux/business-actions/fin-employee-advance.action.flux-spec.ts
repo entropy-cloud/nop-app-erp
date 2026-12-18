@@ -1,3 +1,4 @@
+import type { Page } from '../pw-page';
 import {
   test,
   expect,
@@ -81,7 +82,7 @@ interface Ctx {
   lineId?: string | number;
 }
 
-async function setupEmployee(page: import('@playwright/test').Page): Promise<Ctx> {
+async function setupEmployee(page: Page): Promise<Ctx> {
   const ctx: Ctx = {};
   const partnerCode = uniq('EP');
   const partner = await createViaSave(page, 'ErpMdPartner', {
@@ -98,7 +99,7 @@ async function setupEmployee(page: import('@playwright/test').Page): Promise<Ctx
   return ctx;
 }
 
-async function setupAdvance(page: import('@playwright/test').Page, ctx: Ctx, amount: number): Promise<void> {
+async function setupAdvance(page: Page, ctx: Ctx, amount: number): Promise<void> {
   const code = uniq('EA');
   const advance = await createViaSave(page, 'ErpFinEmployeeAdvance', {
     code, orgId: ORG, employeeId: ctx.employeeId, advanceType: 'EXPENSE_ADVANCE',
@@ -112,7 +113,7 @@ async function setupAdvance(page: import('@playwright/test').Page, ctx: Ctx, amo
 }
 
 async function setupClaim(
-  page: import('@playwright/test').Page,
+  page: Page,
   ctx: Ctx,
   amountWithoutTax: number,
   taxAmount: number,
@@ -140,7 +141,7 @@ async function setupClaim(
 
 /** 经 ErpFinVoucherBillR(billCode + billType) 反查凭证 id（同 billCode 多业务类型区分）。 */
 async function findVoucherIdByBillCodeAndType(
-  page: import('@playwright/test').Page,
+  page: Page,
   billCode: string,
   billType: string,
 ): Promise<number | null> {
@@ -152,7 +153,7 @@ async function findVoucherIdByBillCodeAndType(
   return links.length > 0 ? links[0].voucherId : null;
 }
 
-async function cleanupCtx(page: import('@playwright/test').Page, ctx: Ctx): Promise<void> {
+async function cleanupCtx(page: Page, ctx: Ctx): Promise<void> {
   if (!ctx) return;
   if (ctx.claimCode) {
     await cleanupArApByCode(page, ctx.claimCode);

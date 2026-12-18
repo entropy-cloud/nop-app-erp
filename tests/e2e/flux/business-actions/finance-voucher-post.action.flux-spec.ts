@@ -3,7 +3,7 @@ import {
   eqFilter, deleteByFilter,
   findItems, cleanupVoucherByBillCode, assertVoucherLines, SEED,
 } from '../orchestration/_helper';
-import type { Page } from '@playwright/test';
+import type { Page } from '../pw-page';
 
 /**
  * finance voucher 手工 post E2E（plan 2026-07-11-2329-2 Phase 2）。

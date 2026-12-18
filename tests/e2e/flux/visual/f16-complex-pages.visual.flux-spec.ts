@@ -12,7 +12,7 @@
 // (flux-guide/13-testing.md). Row-dependent drawers skip gracefully if no seed row.
 
 import { test, expect, loginAndNavigate } from '../../flux/runtime';
-import type { Locator, Page } from '@playwright/test';
+import type { Locator, Page } from '../pw-page';
 
 async function navigateAndWaitForCrud(page: Page, route: string): Promise<void> {
   await loginAndNavigate(page, route);

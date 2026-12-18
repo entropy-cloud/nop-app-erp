@@ -12,7 +12,7 @@ import {
   findVoucherIdByBillCode,
   assertVoucherLines,
 } from '../orchestration/_helper';
-import type { Page } from '@playwright/test';
+import type { Page } from '../pw-page';
 
 /**
  * finance ErpFinNotesReceivable 多币种票据贴现浏览器层 E2E

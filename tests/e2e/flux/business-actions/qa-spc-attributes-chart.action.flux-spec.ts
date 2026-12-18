@@ -1,3 +1,4 @@
+import type { Page } from '../pw-page';
 import { test, expect, loginAndNavigate, createViaSave, verifyState, deleteById, GraphQLClient } from './_helper';
 
 /**
@@ -24,7 +25,7 @@ interface SpcChartSeed {
 }
 
 async function seedAttributesChart(
-  page: import('@playwright/test').Page,
+  page: Page,
   tag: string,
   chartType: string,
 ): Promise<SpcChartSeed> {
@@ -50,7 +51,7 @@ async function seedAttributesChart(
 }
 
 async function seedSample(
-  page: import('@playwright/test').Page,
+  page: Page,
   chartId: string,
   subgroupNo: number,
   defectCount: number,

@@ -9,7 +9,7 @@
 // Pages requiring seed IDs skip gracefully if no data (codegen-level coverage via ErpAllFluxPagesTest).
 
 import { test, expect, loginAndNavigate } from '../../flux/runtime';
-import type { Page } from '@playwright/test';
+import type { Page } from '../pw-page';
 
 async function navigateAndReady(page: Page, route: string): Promise<void> {
   await loginAndNavigate(page, route);

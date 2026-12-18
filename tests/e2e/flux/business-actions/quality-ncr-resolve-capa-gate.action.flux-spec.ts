@@ -1,3 +1,4 @@
+import type { Page } from '../pw-page';
 import { test, expect, loginAndNavigate, createViaSave, callMutationOk, callMutation, verifyState, deleteById, deleteByFilter, eqFilter } from './_helper';
 
 /**
@@ -24,7 +25,7 @@ import { test, expect, loginAndNavigate, createViaSave, callMutationOk, callMuta
 const MATERIAL_ID = '1';
 const VERIFICATION_PERSON = 2;
 
-async function seedNcr(page: import('@playwright/test').Page, tag: string): Promise<{ id: string }> {
+async function seedNcr(page: Page, tag: string): Promise<{ id: string }> {
   return createViaSave(
     page, 'ErpQaNonConformance',
     {

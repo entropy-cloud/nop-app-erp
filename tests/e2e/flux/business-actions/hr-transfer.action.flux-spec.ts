@@ -1,3 +1,4 @@
+import type { Page } from '../pw-page';
 import {
   test,
   expect,
@@ -48,7 +49,7 @@ interface TransferSetup {
 }
 
 async function setupTransferChain(
-  page: import('@playwright/test').Page,
+  page: Page,
   tag: string,
   employmentStatus = 'ACTIVE',
 ): Promise<TransferSetup> {
@@ -138,7 +139,7 @@ async function setupTransferChain(
 }
 
 async function cleanupTransfer(
-  page: import('@playwright/test').Page,
+  page: Page,
   s: TransferSetup,
 ): Promise<void> {
   // 删调动后所有合同（含源 TERMINATED + 新建 ACTIVE）—— 按 employeeId 反查

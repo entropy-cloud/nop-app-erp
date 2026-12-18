@@ -9,7 +9,7 @@ import {
   assertVoucherLines,
   SEED,
 } from '../orchestration/_helper';
-import type { Page } from '@playwright/test';
+import type { Page } from '../pw-page';
 
 /**
  * purchase ErpPurReturn 业务动作浏览器层 E2E（plan 2026-07-10-0335-1 Phase 2）。

@@ -1,3 +1,4 @@
+import type { Page } from '../pw-page';
 import { test, expect, loginAndNavigate, createViaSave, callMutationOk, callMutationOkAsUser, callMutation, verifyState, eqFilter, andFilter, findPageTotal, findFirst, deleteByFilter, deleteById } from './_helper';
 
 /**
@@ -34,7 +35,7 @@ interface ContractOpts {
   tag: string;
 }
 
-async function seedContract(page: import('@playwright/test').Page, o: ContractOpts): Promise<{ id: string; status: string }> {
+async function seedContract(page: Page, o: ContractOpts): Promise<{ id: string; status: string }> {
   return createViaSave(
     page, 'ErpCtContract',
     {
@@ -63,7 +64,7 @@ async function seedContract(page: import('@playwright/test').Page, o: ContractOp
  * admin skip-check 不能代审；身份切换经 /r/LoginApi__login REST token（callMutationOkAsUser），
  * 规避 loginAsRole UI 登录表单 20s race（08-11 白名单 test-infra 类）。
  */
-async function terminateAndApprove(page: import('@playwright/test').Page, contractId: string): Promise<void> {
+async function terminateAndApprove(page: Page, contractId: string): Promise<void> {
   await callMutationOk(page, 'ErpCtContract', 'terminate', { contractId }, 'id');
   // findFirst 形参即 filter 本体（_helper.findFirst(page, entity, filter, selection)）——
   // 不可包 {filter:...} 外壳（plain-map 无 $type → nop.err.core.filter.op-is-null 静默空结果）。

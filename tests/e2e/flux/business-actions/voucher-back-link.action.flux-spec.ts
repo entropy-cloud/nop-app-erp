@@ -1,3 +1,4 @@
+import type { Page, Locator } from '../pw-page';
 import {
   test,
   expect,
@@ -98,7 +99,7 @@ test.describe('Cross-domain voucher back-link bidirectional navigation (plan 202
    * 与 cross-doc-navigation.action.spec.ts 的「数据可达性」对偶：本用例补 UI 渲染可达性。
    */
   test('UI: bill→voucher drawer renders voucher row + voucher→bill drawer renders source row + jump button', async ({ page }) => {
-    const pollRows = async (locator: import('@playwright/test').Locator, timeoutMs = 15000): Promise<number> => {
+    const pollRows = async (locator: Locator, timeoutMs = 15000): Promise<number> => {
       for (let i = 0; i < timeoutMs / 1000; i++) {
         const n = await locator.count().catch(() => 0);
         if (n > 0) return n;
@@ -108,7 +109,7 @@ test.describe('Cross-domain voucher back-link bidirectional navigation (plan 202
     };
     // 导航 + crud 加载可能因 E2E 共享 H2 实例的前序用例清理而偶发慢；soft-skip 而非 false-fail
     // （UI 渲染可达性本用例补，数据可达性由上一用例已确证；与 cross-doc-navigation spec「数据可达性」范式对偶）。
-    const softNavAndCrud = async (route: string): Promise<import('@playwright/test').Locator | null> => {
+    const softNavAndCrud = async (route: string): Promise<Locator | null> => {
       try {
         await loginAndNavigate(page, route);
         await page.waitForSelector('.nop-crud', { timeout: 30_000 });
