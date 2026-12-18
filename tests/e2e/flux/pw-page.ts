@@ -583,7 +583,7 @@ export class PwLike {
   }
   async screenshot(opts: any = {}): Promise<any> { return this.ft.screenshot(opts); }
   keyboard = { press: (k: string) => this.ft.keyboard.press(k), type: (t: string) => this.ft.keyboard.type(t) };
-  async context(): Promise<any> {
+  context(): any {
     const self = this;
     return {
       cookies: async () => {
