@@ -1,12 +1,12 @@
-# Playwright E2E 冒烟回归运行手册
+# Flux-test E2E 运行手册
 
 ## 概述
 
-本手册指导如何运行 `nop-app-erp` 的 Playwright E2E 冒烟回归套件，覆盖 10 域看板 + 24 域报表页面 + 18 域 CRUD 列表/表单页 + 1 KB 建议定向冒烟 + 29 个数据驱动数值断言 spec + 13 域 CRUD 数据驱动列表断言 spec + 4 域 CRUD 写路径 spec（master-data GraphQL 层 + master-data 表单 UI 写路径层 + quality GraphQL 层 + maintenance GraphQL 层）+ 90 业务动作 spec（inventory StockMove 状态机+过账 / CRM Lead 状态迁移 / CS Ticket 六态状态机 / maintenance Visit 5 态+设备联动副作用 + maintenance Request 自定义 status 5 态 + maintenance Request→Visit 响应式副作用编排（accept 生成 DRAFT Visit 字段断言） / projects Task 4 态+DAG 门控 + projects 工时过账生命周期 submit/approve/cancel + PROJECT_COST_COLLECTION 凭证行 Dr 5101/Cr 2211 + 红冲 / projects 结算过账 CLOSE createSettlement→approve→posted + Dr 1601/Cr 1603 + reverseSettlement 红冲 + 资产卡片回退 / projects 损益结转 FINAL/INTERIM approve→posted + Dr 5101/Cr 6001 + 条件性 4103 本年利润 + reverseSettlement 红冲 + INTERIM 对照 / quality CAPA 3 态 + NCR 无 CAPA 路径 + NCR resolve CAPA 闭包门控跨实体依赖 + NCR SCRAP 过账凭证行 + NCR reverseNcr 红字凭证行断言 + NCR RETURN 处置退货编排 / manufacturing WorkOrder DIRECT 审批轴+域迁移 + manufacturing WorkOrder 异常分支 stop/resume/close/cancel + 部分完工 willFinish 门控 / purchase Return DIRECT 审批轴+posted / sales Return DIRECT 审批轴+posted / quality Recall DIRECT 审批轴+locateTargets/close / finance voucher 手工 post（业财过账工厂+入口，LANDED_COST 最简 PostingEvent） / finance 核销单生命周期（create→post→reverse + 双面对账查询 + 5 validateLine 守卫负路径，自包含 partner 隔离） / finance 银行对账生命周期（generate→post→reverse 三态状态机 + BANK_RECON_ADJ 未达调整凭证 + 红冲，自包含 FundAccount+对账单 setup） / finance 坏账生命周期（writeOff→submit→approve DIRECT 审批轴 + recover 收回 + runBadDebtProvision 期末计提，自包含 partner+OPEN AR 项隔离） / finance 自动核销（runAutoReconciliation FIFO/BY_AMOUNT/BY_RATIO 三策略 config 门控 + 自包含 partner+OPEN AR 对隔离） / finance 预算方案生命周期 submit/approve/reject/cancel + BUDGET 影子凭证行数值断言（正向/红冲同向取负，按 ErpMdSubject.direction 借贷）+ 非法迁移守卫 / finance 预算控制 hook（PO approve HARD 阻断事务回滚无 ControlLog 持久化 + WARN 放行 ControlLog WARNED 持久化，config 门控 budget-check-enabled + budget-purchase-expense-subject-code=6601）+ getBudgetVsActual 对比查询结构断言 / finance 多币种票据贴现 FX 6051 触发+抑制对照 / finance 多币种应收票据 honor/endorse/collect 生命周期 FX 路径（FX endorse Dr 2202/Cr 1121 functional + collect 无凭证 + honor Dr 1002/Cr 1121 functional + dishonor 无凭证+守卫 + 单币种对照）/ contract 合同 6 动作状态机 + contract 版本 finalize/sign + contract 返利计提引擎 runAccrual（PROGRESSIVE 逐张 posted 发票聚合 + ErpCtRebateAccrual 行写入 + 非法守卫） + contract 返利结算 postSettlement（DRAFT→POSTED + 跨域负额 credit memo 发票 AP/AR + creditMemoBillCode=CT-REBATE-{id} + accruals isSettled 翻转 + 非法态守卫，无 GL 凭证） + contract 发票计划触发跨域编排 triggerInvoice（INBOUND→AP / OUTBOUND→AR 发票草稿）+ triggerDuePlans 批量入口 / drp 净需求引擎 runDrp/resetToDraft/approvePlan + drp 安全库存 calculate/confirmWriteback + drp 行释放跨域编排 releaseLine（TRANSFER→ErpInvTransferOrder / PURCHASE→ErpPurOrder 双路径）+ drp 批量释放 releaseApproved（APPROVED plan 全行 ORDERED + 计划 EXECUTED + 下游单据创建断言 + SUGGESTED-only no-op 守卫） / assets 折旧引擎+CIP 转固链+盘点 8 动作+维修费用化/资本化+减值/重估 VALUE_ADJUSTMENT 3 种调整类型 DIRECT useApproval 审批轴 / hr 薪酬引擎+模拟 What-If+招聘漏斗+休假审批+考勤打卡+排班 4 实体+人才发展 4 实体（评估→差距→发展计划闭环）+员工调动合同联动 / aps 排产方案状态机 publish/archive + aps 排产引擎 scheduleForward/scheduleBackward / b2b EDI 信封状态机出站+入站生命周期+retry / logistics 发运单 advise→completeShipment→cancelShipment + mock 承运商网关 + inventory 到岸成本审核生命周期 approve→LANDED_COST 过账凭证行 Dr 1401/Cr 2202 + maintenance 备件消耗 confirm→MAINTENANCE_ISSUE 过账凭证行 Dr 6602/Cr 1403，经 GraphQL 调自定义 `@BizMutation`）+ 2 跨域编排链 spec（P2P PO→Receive→Invoice / O2C SO→Delivery→Invoice 全链审批+过账产物，经 GraphQL 驱动）+ 4 制造链编排 spec（manufacturing WorkOrder+MaterialIssue+JobCard 三聚合根协作 齐套→领料→报工→完工，经 GraphQL 驱动 + 生产差异计算 config-gated auto-calc 满量完工触发 ErpMfgCostVariance 5 类差异行 + PRODUCTION_VARIANCE 凭证行精确数值断言 + 批次基因追溯 config-gated write-on-completion inputLot→outputLot 基因链 + forwardTrace/backwardTrace 追溯查询 + 质检门控 Gate 1 config+BOM.inspectionRequired 阻断完工负路径+对照路径）+ 2 反向冲销 spec（业财闭环方向二：财务侧 `ErpFinVoucher__reverse` 红字冲销 + 域监听者回退，`p2p-reverse.spec.ts` / `o2c-reverse.spec.ts`）+ 3 剩余 DIRECT 业务动作 spec（库存物理冲销 `ErpInvStockMoveBiz__reverse` DONE→反向移动单+relatedBill 挂链+方向取反 / 域 reverseApprove DIRECT 轴 `ErpPurInvoice__reverseApprove` APPROVED→REJECTED+posted 红冲 / Recall generateReturns 跨域建退货单 批次追溯→ErpSalReturn 创建，`inventory-stock-move-reverse.action.spec.ts` / `p2p-reverse-approve.spec.ts` / `quality-recall-generate-returns.action.spec.ts`）+ 1 看板 AMIS 前端渲染层 spec（10 域，`dashboards.visual.spec.ts`，DOM 结构 + echarts canvas + 2 非参数化域数值 token）+ 1 报表 AMIS 前端渲染层 spec（24 域，`reports.visual.spec.ts`，AMIS service reload 注入 renderHtml 响应），共 235 测试（2026-07 期历史口径；2026-08-23 刷新全量计数见下方「分层运行」节）。
+本手册指导如何运行 `nop-app-erp` 的 flux-test E2E 套件（唯一运行器 flux-test；spec 位于 `tests/e2e/flux/`），覆盖 10 域看板 + 24 域报表页面 + 18 域 CRUD 列表/表单页 + 1 KB 建议定向冒烟 + 29 个数据驱动数值断言 spec + 13 域 CRUD 数据驱动列表断言 spec + 4 域 CRUD 写路径 spec（master-data GraphQL 层 + master-data 表单 UI 写路径层 + quality GraphQL 层 + maintenance GraphQL 层）+ 90 业务动作 spec（inventory StockMove 状态机+过账 / CRM Lead 状态迁移 / CS Ticket 六态状态机 / maintenance Visit 5 态+设备联动副作用 + maintenance Request 自定义 status 5 态 + maintenance Request→Visit 响应式副作用编排（accept 生成 DRAFT Visit 字段断言） / projects Task 4 态+DAG 门控 + projects 工时过账生命周期 submit/approve/cancel + PROJECT_COST_COLLECTION 凭证行 Dr 5101/Cr 2211 + 红冲 / projects 结算过账 CLOSE createSettlement→approve→posted + Dr 1601/Cr 1603 + reverseSettlement 红冲 + 资产卡片回退 / projects 损益结转 FINAL/INTERIM approve→posted + Dr 5101/Cr 6001 + 条件性 4103 本年利润 + reverseSettlement 红冲 + INTERIM 对照 / quality CAPA 3 态 + NCR 无 CAPA 路径 + NCR resolve CAPA 闭包门控跨实体依赖 + NCR SCRAP 过账凭证行 + NCR reverseNcr 红字凭证行断言 + NCR RETURN 处置退货编排 / manufacturing WorkOrder DIRECT 审批轴+域迁移 + manufacturing WorkOrder 异常分支 stop/resume/close/cancel + 部分完工 willFinish 门控 / purchase Return DIRECT 审批轴+posted / sales Return DIRECT 审批轴+posted / quality Recall DIRECT 审批轴+locateTargets/close / finance voucher 手工 post（业财过账工厂+入口，LANDED_COST 最简 PostingEvent） / finance 核销单生命周期（create→post→reverse + 双面对账查询 + 5 validateLine 守卫负路径，自包含 partner 隔离） / finance 银行对账生命周期（generate→post→reverse 三态状态机 + BANK_RECON_ADJ 未达调整凭证 + 红冲，自包含 FundAccount+对账单 setup） / finance 坏账生命周期（writeOff→submit→approve DIRECT 审批轴 + recover 收回 + runBadDebtProvision 期末计提，自包含 partner+OPEN AR 项隔离） / finance 自动核销（runAutoReconciliation FIFO/BY_AMOUNT/BY_RATIO 三策略 config 门控 + 自包含 partner+OPEN AR 对隔离） / finance 预算方案生命周期 submit/approve/reject/cancel + BUDGET 影子凭证行数值断言（正向/红冲同向取负，按 ErpMdSubject.direction 借贷）+ 非法迁移守卫 / finance 预算控制 hook（PO approve HARD 阻断事务回滚无 ControlLog 持久化 + WARN 放行 ControlLog WARNED 持久化，config 门控 budget-check-enabled + budget-purchase-expense-subject-code=6601）+ getBudgetVsActual 对比查询结构断言 / finance 多币种票据贴现 FX 6051 触发+抑制对照 / finance 多币种应收票据 honor/endorse/collect 生命周期 FX 路径（FX endorse Dr 2202/Cr 1121 functional + collect 无凭证 + honor Dr 1002/Cr 1121 functional + dishonor 无凭证+守卫 + 单币种对照）/ contract 合同 6 动作状态机 + contract 版本 finalize/sign + contract 返利计提引擎 runAccrual（PROGRESSIVE 逐张 posted 发票聚合 + ErpCtRebateAccrual 行写入 + 非法守卫） + contract 返利结算 postSettlement（DRAFT→POSTED + 跨域负额 credit memo 发票 AP/AR + creditMemoBillCode=CT-REBATE-{id} + accruals isSettled 翻转 + 非法态守卫，无 GL 凭证） + contract 发票计划触发跨域编排 triggerInvoice（INBOUND→AP / OUTBOUND→AR 发票草稿）+ triggerDuePlans 批量入口 / drp 净需求引擎 runDrp/resetToDraft/approvePlan + drp 安全库存 calculate/confirmWriteback + drp 行释放跨域编排 releaseLine（TRANSFER→ErpInvTransferOrder / PURCHASE→ErpPurOrder 双路径）+ drp 批量释放 releaseApproved（APPROVED plan 全行 ORDERED + 计划 EXECUTED + 下游单据创建断言 + SUGGESTED-only no-op 守卫） / assets 折旧引擎+CIP 转固链+盘点 8 动作+维修费用化/资本化+减值/重估 VALUE_ADJUSTMENT 3 种调整类型 DIRECT useApproval 审批轴 / hr 薪酬引擎+模拟 What-If+招聘漏斗+休假审批+考勤打卡+排班 4 实体+人才发展 4 实体（评估→差距→发展计划闭环）+员工调动合同联动 / aps 排产方案状态机 publish/archive + aps 排产引擎 scheduleForward/scheduleBackward / b2b EDI 信封状态机出站+入站生命周期+retry / logistics 发运单 advise→completeShipment→cancelShipment + mock 承运商网关 + inventory 到岸成本审核生命周期 approve→LANDED_COST 过账凭证行 Dr 1401/Cr 2202 + maintenance 备件消耗 confirm→MAINTENANCE_ISSUE 过账凭证行 Dr 6602/Cr 1403，经 GraphQL 调自定义 `@BizMutation`）+ 2 跨域编排链 spec（P2P PO→Receive→Invoice / O2C SO→Delivery→Invoice 全链审批+过账产物，经 GraphQL 驱动）+ 4 制造链编排 spec（manufacturing WorkOrder+MaterialIssue+JobCard 三聚合根协作 齐套→领料→报工→完工，经 GraphQL 驱动 + 生产差异计算 config-gated auto-calc 满量完工触发 ErpMfgCostVariance 5 类差异行 + PRODUCTION_VARIANCE 凭证行精确数值断言 + 批次基因追溯 config-gated write-on-completion inputLot→outputLot 基因链 + forwardTrace/backwardTrace 追溯查询 + 质检门控 Gate 1 config+BOM.inspectionRequired 阻断完工负路径+对照路径）+ 2 反向冲销 spec（业财闭环方向二：财务侧 `ErpFinVoucher__reverse` 红字冲销 + 域监听者回退，`p2p-reverse.spec.ts` / `o2c-reverse.spec.ts`）+ 3 剩余 DIRECT 业务动作 spec（库存物理冲销 `ErpInvStockMoveBiz__reverse` DONE→反向移动单+relatedBill 挂链+方向取反 / 域 reverseApprove DIRECT 轴 `ErpPurInvoice__reverseApprove` APPROVED→REJECTED+posted 红冲 / Recall generateReturns 跨域建退货单 批次追溯→ErpSalReturn 创建，`inventory-stock-move-reverse.action.spec.ts` / `p2p-reverse-approve.spec.ts` / `quality-recall-generate-returns.action.spec.ts`）+ 1 看板 AMIS 前端渲染层 spec（10 域，`dashboards.visual.spec.ts`，DOM 结构 + echarts canvas + 2 非参数化域数值 token）+ 1 报表 AMIS 前端渲染层 spec（24 域，`reports.visual.spec.ts`，AMIS service reload 注入 renderHtml 响应），共 235 测试（2026-07 期历史口径；2026-08-23 刷新全量计数见下方「分层运行」节）。
 
 测试层级：**冒烟级**（页面 DOM 渲染 + 关键元素存在 + GraphQL `/graphql` 请求返回 200 + 无未捕获 console error）。非像素级视觉回归。
 
-> **运行模式（强制）**：本套件以 **flux 渲染模式**运行——`E2E_ENGINE` 缺省即 `flux`（`tests/e2e/pages/engine.ts` 缺省值，2026-08-04 起翻转），全部 spec 经引擎无关 PageObject/adapter（`EngineAdapter`）在 flux 下执行；`E2E_ENGINE=amis` 仅保留作迁移期对照（AMIS 已非渲染目标，详见下方「渲染模式与 flux 调试三路径」）。
+> **运行模式（强制）**：本项目唯一渲染目标是 flux。E2E 由 flux-test 运行（`bash scripts/run-flux-test.sh`）；AMIS 仅保留为历史语义对照，已无运行入口。
 
 在冒烟级之上，核心域（finance/sales/purchase）+ 运营域（inventory/assets/projects）+ 扩展域（manufacturing/maintenance/quality）+ 扩展域 CRM/客服/人力（纯报表域，无看板）+ 主数据域（master-data，看板 KPI + 预警 + 2 报表）已叠加**数据驱动数值断言层**（`*.value.spec.ts`）：直接经 GraphQL query 取后端聚合原始值，断言匹配确定性期望值。详见下方「数据驱动数值断言层」。
 
@@ -14,12 +14,11 @@
 
 ## 前置条件
 
-1. **JDK 17+**（项目使用 Java 25）
+1. **JDK 21+**（项目使用 Java 25）
 2. **Maven 3.9+**
 3. **Node.js 18+**（项目使用 Node 25）
-4. **Google Chrome**（系统安装，Playwright `channel: 'chrome'`）
-   - 若已安装 Playwright bundled chromium，config 会自动检测并优先使用
-5. **预构建 uber-jar**：`mvn clean install -DskipTests` 产出 `app-erp-all/target/app-erp-all-1.0-SNAPSHOT-runner.jar`
+4. **flux-test 支持 JAR**：`nop-flux-test-support` 已在本地 m2（由 `app-erp-all` 的依赖接线解析；`scripts/run-flux-test.sh` 从中解压 CLI/driver）
+5. **后端产物**：`mvn clean install -DskipTests` 产出 runner jar；或使用 `scripts/start-e2e-server.sh` 的 nop-ib fast-jar 快速路径
 
 ## 安装依赖
 
@@ -36,7 +35,7 @@ npm install
 - ORM 实体一律 `ext:web-renderer="flux"`（由 `scripts/flip-orm-to-flux.sh` 幂等维护，使 codegen 生成的 `_erp-{xx}.action-auth.xml` 持久 FLUX，`mvn clean install` 不会回翻）
 - 服务器端 `nop.web.render-mode: flux`（`app-erp-all/application.yaml`）使 `PageProvider__getPage` 输出 flux JSON
 - 浏览器壳层（nop-chaos-next SPA）按 site map `pageType=flux` 路由到 `FluxRouteEntry` 渲染
-- **E2E 引擎强制**：E2E 以 flux 引擎运行——`E2E_ENGINE` 缺省即 `flux`（2026-08-04 起缺省翻转，`npx playwright test` / `npm run e2e` 无需显式设置）；`E2E_ENGINE=amis` 仅用于迁移期对照，禁止产出新的 AMIS 用例
+- **E2E 引擎强制**：E2E 以 flux 引擎运行（唯一渲染目标）；运行入口 `bash scripts/run-flux-test.sh`，AMIS 已无运行入口
 
 当 E2E 失败且怀疑根因在**前端渲染/控件**时，按下列三路径定位（顺序执行，勿直接在本仓库修跨仓库前端产物）：
 
@@ -86,21 +85,16 @@ flux 内置**运行时 monitor**（复用 env.notify/action 钩子，不修改 f
 ### 参考基线
 
 - **nop-entropy 中的 e2e**：`nop-entropy-wt/nop-entropy-master/nop-entropy-e2e/packages/`（`nop-auth-e2e` / `nop-code-e2e` / `nop-job-e2e` 等）——真实后端（Quarkus）+ 页面级测试的写法范本。
-- **共享基础设施 `@nop-chaos/e2e-shared`**：源码源在 `nop-chaos-next/packages/e2e-shared/`（PageObject 基类、AMIS/Flux 双引擎 adapter、`RpcClient`/`GraphQlClient`、登录与导航、fixtures），经 `nop-chaos-next/scripts/sync-e2e-shared.sh` 分发到 nop-entropy-e2e；设计文档 `nop-chaos-next/docs/design/e2e-shared-infrastructure.md`。**本项目不再自造平行基础设施**，需要新能力先到 e2e-shared 补，再同步回来。
+- **共享基础设施 `@nop-chaos/e2e-shared`**：本仓库 `tests/e2e/pages/` 为冻结源副本（E5 起，见下节）；设计来源 `nop-chaos-next/docs/design/e2e-shared-infrastructure.md` 仅作历史参考。需要新能力时直接在本目录补充。
 
-#### e2e-shared 修改流程（强制，2026-08-03 起）
+#### e2e-shared 源副本（强制，E5 起冻结）
 
-`@nop-chaos/e2e-shared` **源在 `nop-chaos-next/packages/e2e-shared/src/`**，所有项目（本仓库 `tests/e2e/pages/`、nop-entropy-e2e 各包）都是它的**分发副本**。需要新能力时的固定流程：
-
-1. **改源**：在 `nop-chaos-next/packages/e2e-shared/src/` 修改/新增（debug 工具、PageObject、adapter 方法等），`index.ts` 同步导出；`npx tsc --noEmit -p packages/e2e-shared/tsconfig.json` 通过；
-2. **分发**：`bash nop-chaos-next/scripts/sync-e2e-shared.sh <target>`（目标如 `nop-app-erp/tests/e2e/pages`）——rsync 覆盖 `src/`，写 `e2e-shared-version.txt` 版本标记 + `package.json` 的 `file:` 依赖；
-3. **目标项目核对**：同步后在本项目跑受影响的 e2e（或至少 tsc/类型检查），确认副本可用。
+`@nop-chaos/e2e-shared` 在本仓库 `tests/e2e/pages/` 以**源副本**形式冻结：不再从 nop-chaos-next 同步，也不修改上游。需要新能力时直接在本目录实现，并在 `tests/e2e/pages/README.md` 记录来源与本地差异。
 
 **注意事项**：
 
-- 同步是**整体覆盖**：目标项目的本地适配文件（本项目历史上有 `Navigation.ts`/`fixtures.ts`/`index.ts` 等本地分歧版本）会被源版覆盖——本地特有改动要么并入源版，要么同步后重新应用（本项目的本地漂移清单见下文「已知差距」）；
-- 本项目 `tests/e2e/pages/package.json` 的 `@nop-chaos/e2e-shared` 是 `file:` 指向 nop-chaos-next 源目录的依赖，**`file:` 依赖不自动跟随源改动**，改源后必须显式重新分发；
-- 与 `nop-chaos-flux` 的分工：flux 控件/渲染器能力先进 `nop-chaos-flux`（测试+契约），adapter/PageObject 能力先进 e2e-shared 源版，最后同步回本项目（与下文「PageObject 模式」规则一致）。
+- 冻结后不存在「同步覆盖」：本地适配文件（`Navigation.ts`/`FluxAdapter.ts` 等）就是权威副本；
+- 与 `nop-chaos-flux` 的分工不变：flux 控件/渲染器能力先进 `nop-chaos-flux`（测试+契约），本项目只消费。
 
 ### PageObject 模式（强制）
 
@@ -129,60 +123,24 @@ flux 内置**运行时 monitor**（复用 env.notify/action 钩子，不修改 f
 
 ## 启动方式
 
-### 方式 A：自动启动（推荐首次）
-
-Playwright `webServer` 自动启动 Quarkus 应用：
+### 启动后端
 
 ```bash
-E2E_ENGINE=flux npx playwright test
+bash scripts/start-e2e-server.sh start     # fresh-DB + 测试 JVM 参数（scripts/e2e-jvm-args.txt）
+bash scripts/start-e2e-server.sh status
+bash scripts/start-e2e-server.sh stop
 ```
 
-> **启动实现（2026-11-25 起）**：`webServer.command` 调用 `scripts/start-e2e-server.sh start`。该脚本优先使用 nop-ib 的免打包启动能力 `ib-run-dev`（Quarkus fast-jar，JVM 参数经 `JAVA_TOOL_OPTIONS` 注入，参数清单单一真相源为 `scripts/e2e-jvm-args.txt`）；若 `ib-run-dev` 不可用则回退传统 `java -jar runner.jar`。两条路径都在启动前重置 H2 库（seed 非幂等）。手动启动/停止：`scripts/start-e2e-server.sh {start|stop|restart|status}`。
+脚本优先使用 nop-ib 的 `ib-run-dev`（Quarkus fast-jar）；不可用时回退 `java -jar runner.jar`。两条路径都在启动前重置 H2 库（seed 非幂等）。测试专用 JVM 参数（`%test` profile、enforcement 开关、各域 config-gated 特性）的单一真相源是 `scripts/e2e-jvm-args.txt`。
 
-webServer 命令含测试专用 JVM 参数：
-- `-Dquarkus.profile=test` — 激活 `%test` profile 块（`app-erp-all/application.yaml`），使 `nop.auth.skip-check-for-admin=true`（admin 兜底）+ **enforcement 三开关 ON**（`enable-action-auth`/`enable-data-auth`/`role-row-filter-enabled` 均 true，另有 `field-read.enabled: true` 保密字段读审计 + `use-user-id-for-audit-fields: true`；SoD 例外 `%test` 下 `erp-common.sod-enabled: false` config-gate 容纳单账号 E2E 范式，prod 保 true 强 SoD——plan 2026-08-11-0516-1）在 E2E 运行时生效。**P2.1 在 `%dev`/`%test` 预置的 skip-check 此前在 E2E 不生效**——`java -jar` 打包件默认激活空 default profile（`%dev` 仅 `mvn quarkus:dev` 自动激活），故须显式 `-Dquarkus.profile=test` 激活（plan 2026-08-09-2210-1 / P2.2a）。`%test` 块仅 nop.auth.*/erp.data-auth.*/erp.audit.*/erp-common.* 键（无 Quarkus 内建键）+ 顶层 `quarkus.devservices.enabled=false` 始终生效 → 无框架级 test-mode 副作用。`_tmp-server.sh` 镜像同步同款 flag（单一真相源 = `playwright.config.ts` webServer.command）。**（2026-08-23 漂移修正：本节曾陈述「三开关 OFF」，系 P2.4 翻开关前的旧口径；08-11 全 enforcement 栈 E2E 基线确立后 `%test` 实况即三开关 ON，见 `docs/testing/known-good-baselines.md` 2026-08-11 行）**
-- `-Dnop.auth.service-public=true` — 服务端认证旁路（sys 用户上下文）
-- `-Dnop.auth.login.allow-create-default-user=true` — 自动创建测试用户 `nop`/`123`（**无害 fallback**：P1.5b auth CSV 种子使 `addDefaultUser()` 的 `dao.count()>0` 守卫跳过，flag 退化为抗种子回退兜底，不创建重复 nop；plan 2026-08-09-2210-1 / P2.2a 裁决保留）
-  - `-Dnop.orm.init-database-data=true` — 部署期种子数据初始化（seed 资产全量按拓扑序装载；权威计数源 = `app-erp-all/src/main/resources/_vfs/_init-data/` 实仓 `ls *.csv | wc -l`，逐批明细表数不在此内联求和——lesson-13 计数漂移纪律，见下方「种子库启动」）
-  - `-Derp-qua.ncr-default-acct-schema=1` — NCR SCRAP 过账 acctSchemaId（种子 ACCT-FIN-01，plan 2026-07-10-1800-1）
-  - `-Derp-fin.bad-debt-allowance-subject-code=1231` / `-Derp-fin.bad-debt-expense-subject-code=6701` / `-Derp-fin.ar-subject-code=1122` — 坏账核销/收回/计提凭证科目编码（requireSubject config 默认 null，未配置抛 ERR_CLOSE_SUBJECT_NOT_CONFIGURED；种子 erp_md_subject.csv 补齐 1231/6701，1122 已在种子，plan 2026-07-12-0413-2）
-  - `-Derp-fin.auto-reconcile=true` — 启用自动核销引擎（`ErpFinReconciliationBizModel.runAutoReconciliation` config 门控，默认 false 关闭抛 ERR_AUTO_RECON_DISABLED；plan 2026-07-12-1321-2）
-  - `-Derp-fin.budget-check-enabled=true` + `-Derp-fin.budget-purchase-expense-subject-code=6601` — 启用预算控制 hook（`ErpPurOrderProcessor.validateBusinessRulesForApprove → IErpFinBudgetControlBiz.check` config 双门控，默认 false 关闭向后兼容；科目 6601 销售费用经 resolveBudgetSubjectId findByCode 解析，种子 id=8；无匹配 APPROVED 预算方案时返回 PASS，不影响既有 PO 审批流；plan 2026-07-14-0606-1）
-  - `-Derp-fin.expense-budget-check-enabled=true` + `-Derp-fin.budget-expense-subject-code=6602` — 启用报销预算控制 hook（`ErpFinExpenseClaimProcessor.runBudgetCheckHook` config 独立门控，默认 false 关闭向后兼容；科目 6602 折旧费用经 resolveBudgetSubjectId findByCode 解析，种子 id=31；无匹配 APPROVED 预算方案时返回 PASS；plan 2026-07-14-1218-2）
-  - `-Derp-prj.default-payroll-subject-id=2211` — 工时过账贷方科目编码（应付职工薪酬，`ErpPrjConfigs.defaultPayrollSubjectCode()` 按 code 直填 BILL_DATA_CREDIT_SUBJECT_CODE；config 键名含 `-id` 后缀但值为科目**编码**非种子行 ID，与借方 projectType.defaultSubjectId=数字ID 非对称；未配置抛 ERR_PAYROLL_SUBJECT_NOT_CONFIGURED；种子 erp_md_subject.csv 补齐 2211，plan 2026-07-14-0742-2）
-  - `-Derp-mnt.spare-part-posting-enabled=true` — 启用维修备件消耗 GL 过账（MAINTENANCE_ISSUE，config 默认 false 关闭向后兼容；plan 2026-07-14-0606-2）
-  - `-Derp-mnt.labor-posting-enabled=true` + `-Derp-mnt.default-labor-hourly-rate=80` — 启用维修工时费用化 GL 过账（MAINTENANCE_LABOR，Dr 6602 折旧费用 / Cr 2211 应付职工薪酬；config 默认 false 关闭向后兼容；rate 单位「元/小时」测试值 80，使 totalMinutes=60 → laborCost=80 确定性派生；plan 2026-07-18-0949-1）
-  - `-Derp-b2b.asn-auto-create-receive=true` — 启用 ASN→采购入库自动创建（`ErpB2bAsnBizModel.createReceiveFromAsn` config 门控，默认 false 关闭向后兼容；plan 2026-07-14-0941-2）
-   - `-Derp-log.webhook-signature-required=false` — 跳过物流 webhook HMAC-SHA256 验签（`ErpLogShipmentBizModel.handleTrackingWebhook` config 门控，默认 true 开启验签；测试用降低 setup 复杂度；plan 2026-07-14-0941-2）
-   - `-Derp-log.path2-landed-cost-auto-create=true` — 启用 logistics path-2 采购运费→到岸成本自动创建（`ErpLogShipmentBizModel.handlePurchaseReceiptDelivered` config 门控，默认 false 关闭向后兼容；PURCHASE_RECEIPT DELIVERED 时调 `IErpInvLandedCostBiz.generateFreightLandedCost` 自动创建 DRAFT 到岸成本单（FREIGHT 费用行）；plan 2026-07-19-0849-2）
-   - `-Derp-fin.notes-fx-gain-loss-enabled=true` — 启用外币票据贴现 exchangeGainLoss 派生（cash-at-spot plug 范式，config 默认 false 关闭向后兼容；外币票据 `discount(exchangeRate=spotRate)` mutation 触发 Builder 派生；plan 2026-07-19-0730-1）
-   - `-Derp-fin.gl-mapping.org-dimension-enabled=true` — 启用 GL Mapping 规则 orgId 维度精确匹配（`ErpFinGlMappingResolver` cache 按 `(orgId, businessType, accountKey)` 分桶 + `matches` exact 校验 + `specificity` 含 orgId 计数；config 默认 false = org-agnostic 向后兼容。GL Mapping hook（`resolveSubjects` 调 resolver）本身无条件 active，仅 orgId 维度由此 config 门控；`fin-gl-mapping-routing.action.spec.ts` orgId 维度断言组依赖此 arg；plan 2026-07-26-0410-1）
-   - `-Derp-fin.budget-commitment-enabled=true` + `-Derp-fin.budget-commitment-subject-code=2202` + `-Derp-fin.budget-commitment-sales-subject-code=5001` — 启用承付会计（COMMITMENT 影子凭证）三接入点（订单审核 commit / 订单反审核作废 release-on-cancel / 发票审核 release-on-invoice-approve，`IErpFinBudgetCommitmentBiz` SPI 经 `ErpPurOrderProcessor`/`ErpSalOrderProcessor`/`ErpPurInvoiceProcessor`/`ErpSalInvoiceProcessor` 钩子触发；config 默认 false 关闭向后兼容）；采购承付科目 2202 应付账款（LIABILITY/CREDIT，id=5）+ 销售承付科目 5001 主营业务收入（INCOME/CREDIT，id=6），经 `resolveBudgetSubjectId` findByCode 解析。**已知副作用**：config 启用后既有 P2P/O2C 链路（`runP2pChain`/`runO2cChain`）在 PO/SO code 上额外生成 COMMITMENT + 红冲凭证（独立 postingType/billType，不影响 NORMAL/BUDGET 凭证断言）；`cleanupP2p`/`cleanupO2c` 已扩展清理 PO/SO code 承付凭证（plan 2026-07-26-0410-2）
-   - `-Derp-fin.intercompany-posting-enabled=true` — 启用跨公司 Intercompany PO/SO 配对凭证（`IErpFinIntercompanyTransferBiz.onTradeDocumentApproved/onTradeDocumentReversed` SPI 经 `ErpPurOrderProcessor`/`ErpSalOrderProcessor` approve/reverseApprove/cancel 钩子触发；config 默认 false 关闭向后兼容；复用既有 inventory intercompany 总开关）。**既有链路零回归**：`runP2pChain`/`runO2cChain` 固定 orgId=2（ERP-CO），fresh-DB 无 `erp_fin_intercompany_transfer_price.csv` 种子 → `resolveCounterpartyLegalEntity` 返回 null → skip 零凭证；intercompany hook 两域均非阻塞 try-catch 无 release-hook 容错不对称问题。跨法人 setup 须自包含建跨法人组织对 + 转移定价规则（种子仅 1 COMPANY 根）；配对凭证反查按 `ErpFinVoucherBillR.billType`（INTERCOMPANY_SALE/PURCHASE）非 postingType（plan 2026-07-26-0500-1）
-   - `-Derp-fin.consolidation-elimination-enabled=true` — 启用公司间合并抵消候选识别 + 草稿凭证生成（`ErpFinConsolidationEliminationBizModel.generateEliminationCandidates/postElimination` `@BizMutation` config-gate，默认 false 关闭向后兼容；`runMatching`/`checkDualSideConsistency` 无 config gate 不受影响）。**自包含直置配对凭证 setup**：经 `ErpFinAccountingPeriod__save` 建测试专用 OPEN 期间 + `ErpFinVoucher__save` 直置 SALE/PURCHASE 配对凭证 + `ErpFinVoucherBillR__save` 挂 billCode（镜像 JUnit `seedIntercompanyVoucher`/`seedOpenPeriod` 范式，零跨 spec 干扰）；scalar-returning @BizMutation（int/Long）经 `gql.raw` 无选择集范式（plan 2026-07-26-1407-1）
-   - `-Derp-fin.budget-roll-forward-enabled=true` + `-Derp-fin.budget-carry-forward-enabled=true` — 启用预算滚动复制 + 结转两入口（`ErpFinBudgetScenarioBizModel.rollForward/carryForward` `@BizMutation` config-gate，默认 false 关闭向后兼容；`ErpFinBudgetScenarioProcessor.isRollForwardEnabled/isCarryForwardEnabled` 守卫）。**自包含 setup**：经 `ErpMdSubject__save`（唯一 code EXPENSE/DEBIT 隔离 actual 聚合）+ `ErpFinAccountingPeriod__save`（source/target 年度期间，rollForward 期间重映射）+ `ErpFinBudgetScenario__save` 直置 APPROVED/DRAFT（绕 submit/approve 状态机避免 BUDGET 影子凭证污染）+ actual voucher 直置（postingType=NORMAL/POSTED/isReversed=false，`aggregateActualForLine` 排除 BUDGET/COMMITMENT）；3 策略（FIXED_PERCENTAGE 100% / ZERO_BASED 清零 / INCREMENTAL ×(1+0.05)）+ 4 规则（REMAINING_FULL/RATIO/USED_FULL/NONE）行金额确定性派生断言 + RollforwardLog/CarryForwardLog 审计写入；**voucher code precision 50 约束**：scenario code 用单字符短前缀规避结转凭证 code 拼接超长（plan 2026-07-26-1407-2）
-   - `-Derp-mfg.simulation-enabled=true` + `-Derp-drp.simulation-enabled=true` — 启用 MRP/DRP 仿真引擎入口（`ErpMfgMrpScenarioBizModel.runSimulation/promoteToFormalPlan` + `ErpDrpScenarioBizModel.runSimulation/promoteToFormalPlan` `@BizMutation` 内 config-gate，`compareVersions` `@BizQuery` 无 gate；config 默认 false 关闭向后兼容保护既有单次 MRP/DRP 测试零回归，对齐 `simulation-engine.md §配置项`）。**config-gate 关闭时的 `ERR_*_SIMULATION_DISABLED` 守卫** 经 JUnit `TestErpMfgMrpSimulation`/`TestErpDrpSimulation` 场景 1 已覆盖，webServer JVM args 全局启用无法 per-spec toggle（对齐 `b2b-asn`/`intercompany` 等 config-gated 特性的 webServer JVM arg 范式，浏览器层不重复关闭路径）。**ParamResolver 缓存约束**：进程内 `Map<scenarioId, params>` `computeIfAbsent` 首次加载不刷新（设计 AP-06），浏览器层 webServer JVM 单实例无 invalidateCache mutation 可达 → `compareVersions` 两版本同 params delta=0，断言降级为结构非空（精确 delta 由 JUnit 已覆盖）；**自包含 setup**：无种子 MRP/DRP plan/parameter CSV，建测试专用物料 + baseline plan + demand（MRP）/parameter（DRP）+ scenario + scenarioParam 隔离（plan 2026-07-26-0500-2）
-   - `-Derp-md.exchange-rate-api-enabled=true` + `-Derp-md.exchange-rate-api-provider=mock` + `-Derp-md.exchange-rate-api-key=test-key` + `-Derp-md.exchange-rate-api-rate-limit-rps=100` + `-Derp-md.exchange-rate-api-cache-ttl-secs=60` — 启用 master-data 汇率查询 API 客户端 `refreshRatesFromApi` `@BizMutation` config-gate（`ErpMdExchangeRateApiClientFactory` config-gated 默认 false 关闭向后兼容；5 配置项）。**config-gate 关闭时的 `ERR_EXCHANGE_RATE_API_UNAVAILABLE` 守卫** 经 JUnit `testConfigGatedDefaultDisabled` 已覆盖，webServer JVM args 全局启用无法 per-spec toggle（对齐 `simulation`/`intercompany` 等 config-gated 特性范式，浏览器层不重复关闭路径）。**自包含 setup**：种子 `erp_md_currency.csv` 仅含 CNY+USD（EUR 不在种子）→ 经 `ErpMdCurrency__save` 自包含建 code="EUR" 币种，使 refreshRatesFromApi 写入 2 条汇率（USD→CNY 7.20 / USD→EUR 0.92，MockExchangeRateApiClient 固定汇率表）；**MIDDLE/SPOT 隔离**：BizModel 写 rateType=MIDDLE，种子 erp_md_exchange_rate.csv 用 SPOT → cleanup 按 fromCurrencyId=USD AND rateType=MIDDLE 仅删本 spec 产物不触碰种子（`field-format.value.spec.ts` 依赖种子 7.25 8 位精度渲染）；rate-limit-rps 调高 100 避免浏览器层单 spec 误触限流（RATE_LIMITED 错误路径经 JUnit 已覆盖，浏览器层 watch-only residual，见下方「已知限制」）（plan 2026-07-26-1407-3）
-- `rm -f db/erp.mv.db` — fresh-DB 重置（seed 非幂等，每次启动前清库）
-- 页面模型校验保持默认开启（`nop.web.validate-page-model=true`，application.yaml 默认值）——`ErpCsTicket.view.xml`/`ErpHrEmployee.view.xml` layout 缺陷已修复（见 `docs/bugs/`），启动期页面校验安全网已恢复
-
-### 方式 B：复用已运行实例（开发调试推荐）
-
-先手动启动应用：
+### 运行 E2E
 
 ```bash
-lsof -ti :8011 | xargs kill -9 2>/dev/null  # 清理端口（app-erp-all 固定 quarkus.http.port=8011）
-java -Dfile.encoding=UTF8 \
-     -Dnop.auth.service-public=true \
-     -Dnop.auth.login.allow-create-default-user=true \
-     -jar app-erp-all/target/app-erp-all-1.0-SNAPSHOT-runner.jar
+bash scripts/run-flux-test.sh --dir tests/e2e/flux          # 全量
+bash scripts/run-flux-test.sh --spec tests/e2e/flux/crud/cs-kb-suggestion.smoke.flux-spec.ts
 ```
 
-然后运行测试（跳过 webServer）：
-
-```bash
-E2E_ENGINE=flux SKIP_WEBSERVER=1 npx playwright test
-```
+`BASE_URL` 缺省 `http://127.0.0.1:8011`。flux-test runner 不自启 server；先启动后端。多 spec 批跑前执行 `flux-test daemon stop`（helper 改动不改变 spec mtime，daemon 可能回喂旧 bundle）。
 
 ### 种子库启动（演示 / 数据可见性）
 
@@ -220,22 +178,19 @@ java -Dfile.encoding=UTF8 \
 
 ## 分层运行
 
-> 以下全部命令均在 **flux 引擎**下运行（`E2E_ENGINE` 缺省即 `flux`；显式 `E2E_ENGINE=amis` 仅作迁移期对照，不产生新用例）。
-
 | 级别 | 命令 | 用途 |
 | --- | --- | --- |
-| 单文件 | `npx playwright test tests/e2e/dashboards/finance.smoke.spec.ts --workers=1` | 调试单个页面 |
-| 看板套件 | `npx playwright test tests/e2e/dashboards/ --workers=1` | 看板回归 |
-| 报表套件 | `npx playwright test tests/e2e/reports/ --workers=1` | 报表回归（含 48 下载产物用例 + 10 AMIS 下载按钮用例） |
-| CRUD 套件 | `npx playwright test tests/e2e/crud/ --workers=1` | 18 域 CRUD 列表/表单回归 + 13 域列表断言 + 写路径 |
-| 列表断言套件 | `npx playwright test tests/e2e/crud/*.list-value.spec.ts --workers=1` | 13 域 findPage seed 行断言 |
-| 写路径套件 | `npx playwright test tests/e2e/crud/*.write.spec.ts --workers=1` | CRUD 写持久化验证（create/update/delete） |
-| 业务动作套件 | `npx playwright test tests/e2e/business-actions/ --workers=1` | **114 spec / 314 测试（2026-08-23 计数刷新，18 域）**自定义 @BizMutation 经 GraphQL 全栈可达 + 状态机迁移 + 跨实体依赖门控（plan 2026-07-19-0849-1 +1 b2b ASN 行级回填 / plan 2026-07-19-0849-2 +1 logistics path-2 到岸成本自动创建 / plan 2026-07-26-0410-1 +1 finance GL Mapping 凭证科目路由 / plan 2026-07-26-0410-2 +1 finance 承付会计三接入点 / plan 2026-07-26-0500-1 +1 finance 跨公司 Intercompany PO/SO 配对凭证 / plan 2026-07-26-0500-2 +1 MRP 仿真引擎 + 1 DRP 仿真引擎 / plan 2026-07-26-1407-1 +1 finance 公司间配对 + 合并抵消四入口 / plan 2026-07-26-1407-2 +1 finance 预算滚动复制 + 结转 / plan 2026-07-26-1407-3 +1 master-data 汇率查询 API 客户端） |
-| 跨域编排套件 | `npx playwright test tests/e2e/orchestration/ --workers=1` | P2P/O2C 全链审批 + 业财过账产物（stockMove/voucher/AR-AP）+ 制造链三聚合根协作（齐套→领料→报工→完工）+ 生产差异 + 批次基因追溯 + 质检门控阻断完工 + 财务侧反向冲销（红字凭证 + 域监听者回退） |
-| 像素截图基线套件 | `E2E_ENGINE=flux BASE_URL=http://127.0.0.1:8011 SKIP_WEBSERVER=1 npx playwright test tests/e2e/visual/*.snapshot.spec.ts --workers=1` | 19 看板 + 30 报表 + 69 CRUD 页面 + 57 业务动作像素级视觉回归（`toHaveScreenshot`，共 175 测试 / 173 基线 PNG——2 业务动作 skipped 无 PNG；报表层 M2.3 plan 2026-09-03-0400-3 缺省态 +6，构成表见「像素级截图视觉回归层」节） |
-| 全套件 | `npx playwright test --workers=1` | 提交前完整回归 |
+| 单文件 | `bash scripts/run-flux-test.sh --spec tests/e2e/flux/dashboards/finance.smoke.flux-spec.ts` | 调试单个页面 |
+| 看板套件 | `bash scripts/run-flux-test.sh --dir tests/e2e/flux/dashboards` | 看板回归 |
+| 报表套件 | `bash scripts/run-flux-test.sh --dir tests/e2e/flux/reports` | 报表回归（含下载产物与像素快照） |
+| CRUD 套件 | `bash scripts/run-flux-test.sh --dir tests/e2e/flux/crud` | CRUD 列表/表单/写路径 |
+| 业务动作套件 | `bash scripts/run-flux-test.sh --dir tests/e2e/flux/business-actions` | @BizMutation 状态机、跨实体门控、凭证行 |
+| 跨域编排套件 | `bash scripts/run-flux-test.sh --dir tests/e2e/flux/orchestration` | P2P/O2C 全链、制造链、反向冲销 |
+| 负向隔离套件 | `bash scripts/run-flux-test.sh --dir tests/e2e/flux/negative` | 权限、角色、菜单过滤 |
+| 像素截图套件 | `bash scripts/run-flux-test.sh --dir tests/e2e/flux/visual --visual compare` | 视觉回归（基线 `tests/e2e/__snapshots__/`） |
+| 全套件 | `bash scripts/run-flux-test.sh --dir tests/e2e/flux` | 提交前完整回归 |
 
-全套件运行时间：约 1.5 小时（**2026-08-23 计数刷新，`--list` 权威口径**：主门六目录 602 测试 = dashboards 33 / negative 61 / crud 68（含 4 skipped）/ reports 106 / orchestration 20 / business-actions 314（含 4 skipped），另 examples 18 / visual 180（2026-09-05 刷新：299 测试 = 242 passed + 6 skipped + 51 预存 AMIS 遗留/feasibility 红灯，构成见「像素级截图视觉回归层」与 `_exploration/` 口径说明节）；`--workers=1`。下述「343 测试」为 2026-07 期历史口径，枚举保留作覆盖面索引）：约 35 分钟（343 测试：冒烟 + 数值断言 + CRUD 列表断言 + 4 写路径 spec（master-data GraphQL + master-data 表单 UI 写路径 + quality + maintenance）+ 65 业务动作 spec（inventory StockMove + inventory StockMove reverse 物理冲销 + CRM Lead + CS Ticket + CS CannedResponse 宏匹配 + maintenance Visit + maintenance Request + maintenance Request→Visit 副作用编排 + maintenance 备件消耗 confirm+MAINTENANCE_ISSUE 过账凭证行 + projects Task + projects 工时过账生命周期 submit/approve/cancel+PROJECT_COST_COLLECTION 凭证行 + projects 结算过账 CLOSE createSettlement→approve→posted+Dr 1601/Cr 1603+reverseSettlement 红冲+资产卡片回退 + projects 损益结转 FINAL/INTERIM approve→posted+Dr 5101/Cr 6001+条件性 4103+reverseSettlement 红冲+INTERIM 对照 + quality CAPA/NCR + quality NCR resolve CAPA 门控 + quality NCR SCRAP 过账凭证行 + quality NCR reverseNcr 红字凭证行 + quality NCR RETURN 处置退货编排 + quality Recall generateReturns 跨域建退货单 + manufacturing WorkOrder + manufacturing WorkOrder 异常分支+部分完工 + purchase Return + sales Return + quality Recall + inventory 到岸成本 approve+LANDED_COST 过账凭证行 + finance voucher post + finance 核销单生命周期 create→post→reverse + 双面对账 + finance 银行对账 generate→post→reverse + BANK_RECON_ADJ 未达调整凭证 + finance 坏账 writeOff→submit→approve + recover + runBadDebtProvision + finance 自动核销 runAutoReconciliation FIFO/BY_AMOUNT/BY_RATIO 三策略 config 门控 + finance 预算方案生命周期 submit/approve/reject/cancel + BUDGET 影子凭证行数值断言 + finance 预算控制 hook（PO approve HARD 阻断/WARN 放行 + getBudgetVsActual，config 门控 budget-check-enabled + budget-purchase-expense-subject-code=6601） + contract 合同生命周期 6 动作状态机 activate/suspend/resume/terminate/expire/amend + contract 版本 finalize/sign + contract 返利计提引擎 runAccrual + contract 返利结算 postSettlement（跨域负额 credit memo+计提翻转，无 GL 凭证） + contract 发票计划触发跨域编排 triggerInvoice/triggerDuePlans + drp 净需求引擎 runDrp/resetToDraft/approvePlan + drp 安全库存 calculate/confirmWriteback + drp 行释放跨域编排 releaseLine TRANSFER→调拨单/PURCHASE→采购订单 + drp 批量释放 releaseApproved（全行 ORDERED+plan EXECUTED+SUGGESTED-only no-op 守卫） + assets 折旧引擎 executeDepreciation/reverseDepreciation + assets CIP 转固链 + assets 盘点 8 动作 + assets 维修费用化/资本化 + assets 减值/重估 VALUE_ADJUSTMENT 3 种调整类型 DIRECT useApproval 审批轴 + hr 薪酬引擎 calculateSalary/voidSalary+markPaid/generateBankFile 守卫 + hr 薪酬模拟 What-If 生命周期 + hr 招聘漏斗 6 动作+hire 员工联动 + hr 休假审批+考勤打卡 + hr 排班 assignSingle/assignBatch/copyFromPeriod/calcAttendance + hr 排班 generateRotation 错峰引擎+regenerate=true 重建 + hr 排班 swap submit/approve/reject/cancel 状态机+双向 shiftId 交换 + hr 评估→差距→发展计划闭环 completeAssessment 自动 gap refresh+gapSeverity 多档+refreshGapAnalysisWithLevels+generateDevelopmentPlan+updatePlanItemStatus+completePlan + hr 员工调动 transferEmployee handleContract=YES/NO/AUTO 三分支合同联动 + aps 排产方案状态机 publish/archive + aps 工序排产引擎 scheduleForward/scheduleBackward + b2b EDI 信封状态机出站/入站生命周期+retry + logistics 发运单 advise→completeShipment→cancelShipment+mock 承运商网关）+ 2 跨域编排 spec（P2P + O2C）+ 1 域 reverseApprove DIRECT 轴 spec（P2P Invoice reverseApprove）+ 4 制造链编排 spec（WorkOrder+MaterialIssue+JobCard 三聚合根协作 + 生产差异计算 config-gated auto-calc + 批次基因追溯 config-gated write-on-completion + 质检门控 Gate 1 阻断完工）+ 2 反向冲销 spec（P2P + O2C 财务侧红冲）+ 1 看板前端渲染层 spec（10 域 visual）+ 1 报表前端渲染层 spec（24 域 visual）+ 1 报表下载产物回归层 spec（24 域 × {xlsx,pdf} = 48 用例）+ 1 报表 AMIS 下载按钮回归层 spec（5 域抽样 × {xlsx,pdf} = 10 用例，0413-1），含每测试 UI 登录；`--workers=1`）。
+`BASE_URL` 缺省 `http://127.0.0.1:8011`。像素快照 `--visual write` 写基线；CI 与回归只用 `compare`（缺基线即失败，不自动写）。
 
 ## 数据驱动数值断言层
 
@@ -856,7 +811,7 @@ useWorkflow 审批轴浏览器层覆盖需 nop-entropy 平台工作流引擎支�
 - **范式**：`assertCrudPixelSnapshot(page, opts)`（`_helper.ts`，只增不改纪律）委托既有 `assertSnapshot`——字体固化 + canonical mask `header`/`canvas` + `maxDiffPixelRatio: 0.01` 容差；`skipEchartsSettle` 缺省 `true`（CRUD 目标页以无 canvas 的表格/表单为主，页面数据同步由 PageObject 等待层承担）。
 - **矩阵**：基础 44 行 = 18 crud 域主单据列表态（R01~R18，与 `crud/` 冒烟套件同源选型）+ 18 add-form 打开态（R19~R36）+ 非标准视图 6 页（R37~R42：tree-list / readonly ×2 / kanban / timeline / org-chart）+ 固定种子码 drawer 态 2 页（R43 edit / R44 view）；successor 计划追加 Batch D（次级实体列表态 15）+ Batch E（主单据 edit-drawer 态 10）至 69。spec 为 cfg 驱动单文件（镜像 dashboards.snapshot 结构），交互统一走引擎无关 PageObject（`CrudListPage` / `FormDialog`），spec 零框架 selector。
 - **mask 清单**：canonical `header`（会话身份）+ `canvas`（CRUD 页 0 匹配时为无害 no-op）；44 行逐行按 M0.1 §mask 时机标准五条判定动态区域并实测（全量网格审计列 x ≥ 2031 视口外 / add-form 未持久化无 stamp / drawer 视口内 stamp 遮挡实证 / kanban·timeline 卡片为静态种子日期），**均无附加 `opts.mask`**。残留风险（未来列结构/宽度变更使审计列进入视口）由目录级三连跑漂移检出，按兜底处置（该行 `opts.mask` 或降级 DOM 层断言）登记——见 plan 2026-09-03-0400-1 附录 A。
-- **运行命令**：`BASE_URL=http://127.0.0.1:8011 SKIP_WEBSERVER=1 npx playwright test tests/e2e/visual/crud-pages.snapshot.spec.ts --workers=1`（69 测试约 10 分钟；每批落地期分批验证命令同源）。
+- **运行命令**：`bash scripts/run-flux-test.sh --spec tests/e2e/flux/visual/crud-pages.snapshot.flux-spec.ts`（69 测试约 10 分钟；每批落地期分批验证命令同源）。
 - **基线平台**：macOS + Chrome `channel: 'chrome'`（`-chromium-darwin` 后缀隔离，沿 2010-2 口径）。
 
 ### 业务动作像素层（M2.2，plan 2026-09-03-0400-2）
@@ -867,7 +822,7 @@ useWorkflow 审批轴浏览器层覆盖需 nop-entropy 平台工作流引擎支�
   - **模式 B 执行后列表态（4 行，4 域）**：GraphQL `__save` 建自包含行（`E2E-BAS-*` 确定性编码）→ `page.reload()` 全文档重载拾取新行（同 URL `page.goto` 为同文档 hash 导航不触发重取；`Navigation.login` 表单等待仅在未认证上下文可解，故单次登录后禁再入）→ alert-dialog 确认执行 mutation → toast 消失 + 刷新 → 截列表态（新行 id 单元格 mask，按 `__save` 返回 seq id 精确文本定位——本 flux build 表格 td 无 `data-field` 属性）→ `deleteByFilter(code)` cleanup。
   - **模式 C 拒绝 Toast 渲染存在性（8 行，4 域）**：种子终态行点动作 → confirm → 后端守卫（状态机非法迁移/CAPA 门，首语句抛错先于任何 ORM 写）→ sonner error toast 必须渲染（`waitForSelector('[data-sonner-toast]')`，缺失即失败）→ 截图（toaster mask 防文案漂移；元素缺席 = 无遮挡块 = diff 失败，存在性断言不被 mask 削弱）。
 - **mask 清单**：canonical `header`/`canvas` 之外仅两类附加 mask——模式 C 8 行 `[data-sonner-toaster]`（toast 文案防漂移，`waitForSelector` 强制存在性）；模式 B 4 行新行 id 单元格（seq 生成 id 跨 run 漂移防护，零匹配守卫响亮失败）；其余行经 M2.1 既有几何实证零附加 mask。全集经独立 plan-audit（iteration 1 APPROVE）。
-- **运行命令**：`BASE_URL=http://127.0.0.1:8011 SKIP_WEBSERVER=1 npx playwright test tests/e2e/visual/business-actions.snapshot.spec.ts --workers=1`（57 测试约 9 分钟；分批落地期 `--update-snapshots` 仅限首批采集且以 `-g "m22-A|m22-B|m22-C"` 限定，不触碰既有基线）。
+- **运行命令**：`bash scripts/run-flux-test.sh --spec tests/e2e/flux/visual/business-actions.snapshot.flux-spec.ts`（57 测试约 9 分钟；基线采集用 `--visual write`，回归用 `--visual compare`，不触碰既有基线）。
 - **基线平台**：macOS + Chrome `channel: 'chrome'`（`-chromium-darwin` 后缀，沿 2010-2 口径）；3 次新鲜运行全绿实证（2026-09-06，55 passed + 2 skipped × 3 连跑零漂移）。
 - **状态安全**：模式 A/C 全部行零状态变更（confirm 取消零后端调用 / 守卫首语句抛错先于 ORM 写，无 REQUIRES_NEW 旁路写者）；模式 B 自包含行 cleanup 后零残留（4 域既有 business-actions spec 复跑全绿 + GraphQL 直查 `E2E-BAS-*` total=0 双证据）——写路径采集与种子驱动基线互不污染。
 
@@ -876,7 +831,7 @@ useWorkflow 审批轴浏览器层覆盖需 nop-entropy 平台工作流引擎支�
 - **范式**：`assertReportPixelSnapshot(page, opts)`（`_helper.ts`，只增不改纪律）委托既有 `assertSnapshot`——字体固化 + canonical mask `header`/`canvas` + 1% 容差；`skipEchartsSettle` 缺省 `true`（报表页渲染种子冻结 HTML 表格，无 echarts canvas，与 2010-2 既有报表基线采集方式一致）。页面驱动沿用 `reports.snapshot.spec.ts` 的 `driveReportToState` 范式（auto-fetch `/r/<Biz>__renderHtml` → fill/fillDates 确定性填充 → 重载等待 → networkidle + 500ms 沉降）。
 - **矩阵**（30 快照态，全 24 AMIS 报表页面 1:1；逐行矩阵见 plan Appendix A）：既有 24 页面 × 1 态（2010-2 首建 6 + 1721-1 页面扩面 +18，PNG 零修改保留）+ **缺省参渲染态 +6**（page.yaml 无缺省值的参数化页面：fin-ar-ap-aging 空日期=全域 / mfg-crp-load / mnt-downtime-summary / prj-timesheet-detail / cs-ticket-sla-csat-summary / crm-forecast-accuracy，基线名 `<label>-report-default.png`）。5 页两态塌缩为 1 态（page.yaml 缺省 = 唯一 seeded 值 `1`，fill 为 no-op：fin ×4 + hr-payroll-simulation-comparison，plan Appendix A.2-1）；ast-disposal 零参等效单态（空日期区间 = 冻结 2 行种子，plan A.2-2）。
 - **mask 清单**：全集 30 态**零附加 `opts.mask`** 仅 canonical `header`/`canvas`（报表页无 canvas 时为无害 no-op）——0527-2 已移除 page.yaml `${NOW()}` 缺省（全 25 报表 page.yaml 零 `${NOW()}`）；`.xpt.xml` 模板零渲染时间戳；会话可变区仅 shell header。全集经独立 plan-audit 双迭代批准（iteration 2 APPROVE，plan Draft Review Record 含 task id）。
-- **运行命令**：`BASE_URL=http://127.0.0.1:8011 SKIP_WEBSERVER=1 npx playwright test tests/e2e/visual/reports.snapshot.spec.ts --workers=1`（30 测试约 4.2 分钟；缺省态测试 `--update-snapshots` 仅限首批采集且以 `-g "default-state"` 限定，不触碰既有基线）。
+- **运行命令**：`bash scripts/run-flux-test.sh --spec tests/e2e/flux/visual/reports.snapshot.flux-spec.ts`（30 测试约 4.2 分钟；基线采集用 `--visual write`，回归用 `--visual compare`，不触碰既有基线）。
 - **基线平台**：macOS + Chrome `channel: 'chrome'`（`-chromium-darwin` 后缀，沿 2010-2 口径）；三连跑 3 × 30 passed 零漂移实证（2026-09-06，fresh-DB runner）。
 
 ### `_exploration/` 口径说明
@@ -915,21 +870,18 @@ useWorkflow 审批轴浏览器层覆盖需 nop-entropy 平台工作流引擎支�
 ```bash
 # 1. 复跑确认漂移仅来自预期变更（非真实缺陷）
 BASE_URL=http://127.0.0.1:8011 SKIP_WEBSERVER=1 \
-  npx playwright test tests/e2e/visual/dashboards.snapshot.spec.ts tests/e2e/visual/reports.snapshot.spec.ts \
-  tests/e2e/visual/crud-pages.snapshot.spec.ts tests/e2e/visual/business-actions.snapshot.spec.ts \
-  --workers=1
+# 1. 回归四个官方像素套件
+bash scripts/run-flux-test.sh --dir tests/e2e/flux/visual --visual compare
 
-# 2. 审视 diff 报告（test-results/*-actual.png vs baseline）确认无回归
+# 2. 审视 diff 产物（_tmp/flux-runs/<run>/）确认无回归
 
 # 3. 重录受影响基线
-BASE_URL=http://127.0.0.1:8011 SKIP_WEBSERVER=1 \
-  npx playwright test tests/e2e/visual/crud-pages.snapshot.spec.ts \
-  --workers=1 --update-snapshots
+bash scripts/run-flux-test.sh --spec tests/e2e/flux/visual/crud-pages.snapshot.flux-spec.ts --visual write
 ```
 
 ### 已知限制
 
-- **同 OS/浏览器版本基线**：基线捕获于 macOS + Chrome `channel: 'chrome'`，跨 OS（Linux CI 无头）或浏览器版本变化需重新捕获分支专属基线（Playwright snapshot 文件名含 `-chromium-darwin` 平台后缀自动隔离）。
+- **同 OS/浏览器版本基线**：基线与捕获时的 OS/浏览器版本绑定；跨 OS（Linux CI 无头）或浏览器版本变化须重新捕获分支专属基线。
 - **跨浏览器矩阵**（Firefox/WebKit/移动视口）：本计划 Non-Goal，AMIS 主目标为 Chromium，归 successor（触发条件：需支持非 Chromium 浏览器时）。
 - **报表下载产物字节级 diff**：本层仅覆盖 AMIS 前端渲染 HTML 注入容器的像素比对，不覆盖 XLSX/PDF 下载产物（由 `reports.download.spec.ts` 二进制有效性回归层覆盖；字节级 diff 仍 open optimization candidate）。
 - **canvas 内容真实性**：canvas 经 canonical mask 屏蔽像素比对（防御动画漂移），不直接断言 echarts 图表数据正确性（数值正确性由 `*.value.spec.ts` + DOM 内容层 `*.visual.spec.ts` 共同覆盖）。
@@ -971,7 +923,7 @@ BASE_URL=http://127.0.0.1:8011 SKIP_WEBSERVER=1 \
 
 1. **同步重录，禁止单面**：DOM 断言基线（`*.visual.spec.ts` / `*.value.spec.ts` 期望值）与像素断言基线（`*-snapshots/*.png`）必须同步重录。DOM 与像素层消费同一渲染结果，单面重录会使两层对同一渲染态给出矛盾裁决。
 2. **重录前置**：先复跑确认漂移仅来自预期变更（非真实缺陷），审视 diff 报告（`test-results/*-actual.png` vs baseline）后再重录（命令见上方「基线更新流程」段）。
-3. **`--update-snapshots` 边界**：仅用于确认漂移合法后的基线重录；CI 中重录同样走该 flag，但 PR review 必须人工核查 mask 合理性——mask 区域不得扩大到掩盖真实布局回归的程度（如把正文区域整体 mask 换取绿灯属违规）。
+3. **`--visual write` 边界**：仅用于确认漂移合法后的基线重录；CI 中重录同样走该 flag，但 PR review 必须人工核查 mask 合理性——mask 区域不得扩大到掩盖真实布局回归的程度（如把正文区域整体 mask 换取绿灯属违规）。
 4. **对账**：`git diff --stat tests/e2e/visual/**-snapshots/` 变更须与触发源（seed/模板/mask 变更清单）一一对账，无源头的变化不得合入。
 
 ### 5. 快照重录合规声明协议（载体裁决）
@@ -1011,7 +963,7 @@ Playwright 截图断言 API 的权威名为 **`toHaveScreenshot`**（`_helper.ts
 
 ### 9. CI 集成约定
 
-- **CI 入口**：`.github/workflows/e2e.yml`（ubuntu-latest + JDK 21 + `mvn clean install -DskipTests -Dquarkus.package.type=uber-jar` + node 20 + `npx playwright install --with-deps chromium` + `npm run e2e`，`E2E_ENGINE=flux`）。
+- **CI 入口**：`.github/workflows/e2e.yml`（ubuntu-latest + JDK 21 + `mvn clean install -DskipTests -Dquarkus.package.type=uber-jar` + node 22 + `scripts/start-e2e-server.sh start` + `npm run e2e`（flux-test））。
 - **E2E 运行不依赖 AI**：所有视觉断言在 playwright headed/headless CI 中独立运行；`playwright.config.ts` **不引入任何 AI 模型/服务调用**（roadmap §横切 4 硬约束）。AI 仅在失败后的根因诊断层介入（见 §1），不进入断言执行路径。
 - **四要素在位**：字体固化（`SNAPSHOT_FONT_CHAIN` 注入，防御 CI 镜像字体漂移）+ mask（canonical header/canvas + opts.mask）+ 容差（`maxDiffPixelRatio: 0.01` 全局默认）+ flux webServer（`-Dnop.web.render-mode=flux`，fresh-DB 语义沿 1143-1）。
 - **基线平台隔离**：现有基线捕获于 macOS + Chrome（快照名含 `-chromium-darwin` 后缀）；Linux CI 跑像素层需分支专属基线（见上方「已知限制」段）——扩面（M2.x）如需 CI 像素门禁，先捕获对应平台基线并登记 `known-good-baselines.md`。
@@ -1248,8 +1200,8 @@ mvn test -pl app-erp-all                                # 全量（含既有 12 
 ## 文件结构
 
 ```
-package.json                          # @playwright/test 依赖 + scripts
-playwright.config.ts                  # 配置（端口/webServer/testDir/channel）
+package.json                          # flux-test scripts（无 Playwright 依赖）
+tests/e2e/flux/                       # 活动 flux-test spec 树（入口 scripts/run-flux-test.sh）
 tests/e2e/
 ├── auth.ts                           # 登录 helper（performLogin + loginAndNavigate）
 ├── fixtures.ts                       # test 扩展（console error 检查器）
