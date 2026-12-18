@@ -35,7 +35,9 @@ test.describe('flux rewired buttons smoke', () => {
     await expect(takeSelect).toBeVisible({ timeout: 15_000 });
     // flux 自定义 combobox：点击展开 dialog 列表，按单号点选 option（value=id 由组件内部承载）
     await takeSelect.click();
-    await page.getByRole('option', { name: new RegExp(code) }).first().click();
+    const takeOption = page.getByRole('option', { name: new RegExp(code) }).first();
+    await takeOption.waitFor({ state: 'visible', timeout: 10_000 });
+    await takeOption.click();
     await expect(takeSelect).toContainText(code, { timeout: 5_000 });
 
     // 点击重接线按钮 → 确认对话框 → /r/ 请求
