@@ -1,4 +1,5 @@
 import type { Page } from '../pw-page';
+import { FluxAdapter } from '../../flux/pages';
 // DOM assertions for F4 Phase 2 P3 — ext 8 域子表行内编辑渲染验证
 // (plan 2026-07-21-0330-1-f4p2-child-table-editor-p3-ext-domains.md).
 //
@@ -81,25 +82,40 @@ test.describe('F4 Phase 2 P3 — ext 8 域 child-table-editor DOM rendering', ()
       // Hover the first row to reveal row actions (some AMIS variants hide them until hover)
       await firstRow.hover();
 
-      // Click the row action button to open the drawer/dialog
-      const actionBtn = crud.locator(`button:has-text("查看"), button:has-text("编辑"), [data-id="${assertion.openAction}"]`).first();
-      await expect.poll(
-        async () => actionBtn.count(),
-        { timeout: 10_000, message: `${assertion.label}: row action button should appear` },
-      ).toBeGreaterThan(0);
-      await actionBtn.click();
+      // Row action button lives in the flux table-actions slot (possibly in
+      // the "更多" dropdown) — drive it through the adapter, not raw selectors.
+      const engine = new FluxAdapter();
+      await engine.rowAction(
+        firstRow,
+        assertion.openAction === 'row-view-button' ? /查看|View/ : /编辑|更新|Edit/,
+      );
 
-      // Wait for drawer/dialog to render and input-table to mount inside
-      // AMIS input-table mounts after the form data is fetched (lazy render).
-      const inputTable = page.locator('[role="dialog"], [data-slot="drawer-surface"]').locator('table.nop-table').first();
+      // Wait for drawer/dialog to render and input-table to mount inside.
+      const drawer = page
+        .locator(
+          '[role="dialog"], [data-slot="drawer-surface"], [data-slot="dialog-surface"], [data-slot="drawer-content"], [data-slot="dialog-content"]',
+        )
+        .first();
+      await drawer.waitFor({ state: 'visible', timeout: 15_000 });
+
+      // flux tabs mount lazily (mountOnEnter): activate each tab so every
+      // sub-grid region (lines/parcels/logs, ...) is mounted before counting.
+      const tabs = drawer.getByRole('tab');
+      const tabCount = await tabs.count().catch(() => 0);
+      const drawerText = ((await drawer.innerText().catch(() => '')) || '').slice(0, 600);
+      for (let i = 0; i < tabCount; i++) {
+        await tabs.nth(i).click().catch(() => {});
+        await page.waitForTimeout(250);
+      }
+
       await expect.poll(
-        async () => inputTable.count(),
-        { timeout: 30_000, message: `${assertion.label}: table.nop-table should render in drawer/modal` },
+        async () => drawer.locator('table.nop-table').count(),
+        { timeout: 30_000, message: `${assertion.label}: table.nop-table should render in drawer/modal (tabs=${tabCount}, text=${drawerText})` },
       ).toBeGreaterThan(0);
 
       // Assert at least one input-table is rendered (the head form may have
       // multiple — e.g., ErpLogShipment has 3: lines/parcels/logs).
-      const inputTableCount = await page.locator('[role="dialog"], [data-slot="drawer-surface"]').locator('table.nop-table').count();
+      const inputTableCount = await drawer.locator('table.nop-table').count();
       expect(inputTableCount).toBeGreaterThanOrEqual(1);
     });
   }

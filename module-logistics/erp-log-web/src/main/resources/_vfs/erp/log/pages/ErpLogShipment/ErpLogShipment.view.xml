@@ -45,12 +45,21 @@
                             const dangerVals = ['REJECTED','CANCELLED','FAILED','DISHONORED','OVERDUE','DOWN','TERMINATED','WRITE_OFF'];
                             const warningVals = ['ON_HOLD','SUSPENDED','EXPIRED','RETRYING'];
                             const primaryVals = ['SUBMITTED','IN_PROGRESS','PARTIAL','PARTIALLY_TRANSFERRED','WORK_IN_PROGRESS','PROCESSING','NEGOTIATION','OPEN','UNDER_MAINTENANCE','COLLECTION_PENDING','DISCOUNTED','ENDORSED','ISSUED'];
-                            function quote(v){return "'" + v + "'";}
-                            function inList(vals){return "[" + vals.map(quote).join(",") + "].indexOf(" + valueProp + ") >= 0";}
-                            const expr = inList(successVals) + " ? 'success' : "
-                                + inList(dangerVals) + " ? 'danger' : "
-                                + inList(warningVals) + " ? 'warning' : "
-                                + inList(primaryVals) + " ? 'primary' : 'default'";
+                            const _lists = [successVals, dangerVals, warningVals, primaryVals];
+                            const _exprs = [];
+                            for (let _i = 0; _i < _lists.length; _i++) {
+                                let _s = "[";
+                                for (let _j = 0; _j < _lists[_i].length; _j++) {
+                                    if (_j > 0) _s += ",";
+                                    _s += "'" + _lists[_i][_j] + "'";
+                                }
+                                _s += "].indexOf(" + valueProp + ") >= 0";
+                                _exprs.push(_s);
+                            }
+                            const expr = _exprs[0] + " ? 'success' : "
+                                + _exprs[1] + " ? 'danger' : "
+                                + _exprs[2] + " ? 'warning' : "
+                                + _exprs[3] + " ? 'primary' : 'default'";
                             return {
                                 cell: { type: "text", text: '<span class="label label-${' + expr + "}"
                                     + ">"
