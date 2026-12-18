@@ -37,7 +37,7 @@ body:
       selection: id notificationType channel subject body payloadJson sentAt status
   - type: data-source
     name: allData
-    formula: '${(unreadData ?? []).concat(readData ?? []).filter((n) => (!filterForm?.notificationType || n.notificationType === filterForm.notificationType) && (!filterForm?.channel || n.channel === filterForm.channel) && (!filterForm?.status || n.status === filterForm.status) && (!filterForm?.sentAtFrom || (n.sentAt ?? "") >= filterForm.sentAtFrom) && (!filterForm?.sentAtTo || (n.sentAt ?? "").slice(0, 10) <= filterForm.sentAtTo)).sort((a, b) => (b.sentAt ?? "").localeCompare(a.sentAt ?? ""))}'
+    formula: '${(unreadData ?? []).concat(readData ?? []).filter((n) => (!notificationType || n.notificationType === notificationType) && (!channel || n.channel === channel) && (!status || n.status === status) && (!sentAtFrom || (n.sentAt ?? "") >= sentAtFrom) && (!sentAtTo || (n.sentAt ?? "").slice(0, 10) <= sentAtTo)).sort((a, b) => (b.sentAt ?? "").localeCompare(a.sentAt ?? ""))}'
   - type: data-source
     name: readIds
     formula: '${(readData ?? []).map((n) => n.id)}'
@@ -150,171 +150,171 @@ body:
                 action: refreshSource
                 targetId: allData
 
-  - type: tabs
-    name: inboxTabs
-    className: m-3
-    items:
-      -
-        title: "未读"
-        i18nEn: "Unread"
-        body:
-          - type: crud
-            name: unreadCrud
-            syncLocation: false
-            headerToolbar: []
-            footerToolbar:
-              - type: pagination
-            source: ${unreadData ?? []}
-            columns:
-              - name: notificationType
-                label: "类型"
-                i18nEn: "Type"
-                width: 160
-              - name: channel
-                label: "渠道"
-                i18nEn: "Channel"
-                width: 80
-              - name: subject
-                label: "标题"
-                i18nEn: "Subject"
-              - name: sentAt
-                label: "发送时间"
-                i18nEn: "Sent At"
-                width: 180
-              - type: button
-                label: "查看"
-                i18nEn: "View"
-                variant: primary
-                onClick:
-                  action: openDrawer
-                  args:
-                    title: "${subject}"
-                    size: lg
-                    body:
-                      - type: tpl
-                        tpl: "<p><b>类型:</b> ${notificationType}</p><p><b>渠道:</b> ${channel}</p><p><b>发送时间:</b> ${sentAt}</p><p><b>状态:</b> ${status}</p><hr/><p><b>正文:</b></p><div>${body}</div><hr/><p><b>负载 JSON:</b></p><pre>${payloadJson}</pre>"
-                        i18nEn: "<p><b>Type:</b> ${notificationType}</p><p><b>Channel:</b> ${channel}</p><p><b>Sent At:</b> ${sentAt}</p><p><b>Status:</b> ${status}</p><hr/><p><b>Body:</b></p><div>${body}</div><hr/><p><b>Payload JSON:</b></p><pre>${payloadJson}</pre>"
-              - type: button
-                label: "标记已读"
-                i18nEn: "Mark Read"
-                variant: secondary
-                icon: "check"
-                onClick:
+      - type: tabs
+        name: inboxTabs
+        className: m-3
+        items:
+          -
+            title: "未读"
+            i18nEn: "Unread"
+            body:
+              - type: crud
+                name: unreadCrud
+                syncLocation: false
+                headerToolbar: []
+                footerToolbar:
+                  - type: pagination
+                source: ${unreadData ?? []}
+                columns:
+                  - name: notificationType
+                    label: "类型"
+                    i18nEn: "Type"
+                    width: 160
+                  - name: channel
+                    label: "渠道"
+                    i18nEn: "Channel"
+                    width: 80
+                  - name: subject
+                    label: "标题"
+                    i18nEn: "Subject"
+                  - name: sentAt
+                    label: "发送时间"
+                    i18nEn: "Sent At"
+                    width: 180
+                  - type: button
+                    label: "查看"
+                    i18nEn: "View"
+                    variant: primary
+                    onClick:
+                      action: openDrawer
+                      args:
+                        title: "${subject}"
+                        size: lg
+                        body:
+                          - type: tpl
+                            tpl: "<p><b>类型:</b> ${notificationType}</p><p><b>渠道:</b> ${channel}</p><p><b>发送时间:</b> ${sentAt}</p><p><b>状态:</b> ${status}</p><hr/><p><b>正文:</b></p><div>${body}</div><hr/><p><b>负载 JSON:</b></p><pre>${payloadJson}</pre>"
+                            i18nEn: "<p><b>Type:</b> ${notificationType}</p><p><b>Channel:</b> ${channel}</p><p><b>Sent At:</b> ${sentAt}</p><p><b>Status:</b> ${status}</p><hr/><p><b>Body:</b></p><div>${body}</div><hr/><p><b>Payload JSON:</b></p><pre>${payloadJson}</pre>"
+                  - type: button
+                    label: "标记已读"
+                    i18nEn: "Mark Read"
+                    variant: secondary
+                    icon: "check"
+                    onClick:
+                      action: ajax
+                      args:
+                        url: '/r/ErpSysNotification__markRead'
+                        method: post
+                        data:
+                          notificationId: "${id}"
+                      then:
+                        - action: refreshSource
+                          targetId: unreadCountData
+                        - action: refreshSource
+                          targetId: unreadData
+                        - action: refreshSource
+                          targetId: readData
+                        - action: refreshSource
+                          targetId: allData
+
+          -
+            title: "已读"
+            i18nEn: "Read"
+            body:
+              - type: crud
+                name: readCrud
+                syncLocation: false
+                headerToolbar: []
+                footerToolbar:
+                  - type: pagination
+                source: ${readData ?? []}
+                columns:
+                  - name: notificationType
+                    label: "类型"
+                    i18nEn: "Type"
+                    width: 160
+                  - name: channel
+                    label: "渠道"
+                    i18nEn: "Channel"
+                    width: 80
+                  - name: subject
+                    label: "标题"
+                    i18nEn: "Subject"
+                  - name: sentAt
+                    label: "发送时间"
+                    i18nEn: "Sent At"
+                    width: 180
+                  - type: button
+                    label: "查看"
+                    i18nEn: "View"
+                    variant: primary
+                    onClick:
+                      action: openDrawer
+                      args:
+                        title: "${subject}"
+                        size: lg
+                        body:
+                          - type: tpl
+                            tpl: "<p><b>类型:</b> ${notificationType}</p><p><b>渠道:</b> ${channel}</p><p><b>发送时间:</b> ${sentAt}</p><p><b>状态:</b> ${status}</p><hr/><p><b>正文:</b></p><div>${body}</div><hr/><p><b>负载 JSON:</b></p><pre>${payloadJson}</pre>"
+                            i18nEn: "<p><b>Type:</b> ${notificationType}</p><p><b>Channel:</b> ${channel}</p><p><b>Sent At:</b> ${sentAt}</p><p><b>Status:</b> ${status}</p><hr/><p><b>Body:</b></p><div>${body}</div><hr/><p><b>Payload JSON:</b></p><pre>${payloadJson}</pre>"
+
+          -
+            title: "全部"
+            i18nEn: "All"
+            body:
+              - type: crud
+                name: allCrud
+                loadAction:
                   action: ajax
                   args:
-                    url: '/r/ErpSysNotification__markRead'
+                    url: '@query:ErpSysNotification__findPage'
                     method: post
                     data:
-                      notificationId: "${id}"
-                  then:
-                    - action: refreshSource
-                      targetId: unreadCountData
-                    - action: refreshSource
-                      targetId: unreadData
-                    - action: refreshSource
-                      targetId: readData
-                    - action: refreshSource
-                      targetId: allData
-
-      -
-        title: "已读"
-        i18nEn: "Read"
-        body:
-          - type: crud
-            name: readCrud
-            syncLocation: false
-            headerToolbar: []
-            footerToolbar:
-              - type: pagination
-            source: ${readData ?? []}
-            columns:
-              - name: notificationType
-                label: "类型"
-                i18nEn: "Type"
-                width: 160
-              - name: channel
-                label: "渠道"
-                i18nEn: "Channel"
-                width: 80
-              - name: subject
-                label: "标题"
-                i18nEn: "Subject"
-              - name: sentAt
-                label: "发送时间"
-                i18nEn: "Sent At"
-                width: 180
-              - type: button
-                label: "查看"
-                i18nEn: "View"
-                variant: primary
-                onClick:
-                  action: openDrawer
-                  args:
-                    title: "${subject}"
-                    size: lg
-                    body:
-                      - type: tpl
-                        tpl: "<p><b>类型:</b> ${notificationType}</p><p><b>渠道:</b> ${channel}</p><p><b>发送时间:</b> ${sentAt}</p><p><b>状态:</b> ${status}</p><hr/><p><b>正文:</b></p><div>${body}</div><hr/><p><b>负载 JSON:</b></p><pre>${payloadJson}</pre>"
-                        i18nEn: "<p><b>Type:</b> ${notificationType}</p><p><b>Channel:</b> ${channel}</p><p><b>Sent At:</b> ${sentAt}</p><p><b>Status:</b> ${status}</p><hr/><p><b>Body:</b></p><div>${body}</div><hr/><p><b>Payload JSON:</b></p><pre>${payloadJson}</pre>"
-
-      -
-        title: "全部"
-        i18nEn: "All"
-        body:
-          - type: crud
-            name: allCrud
-            loadAction:
-              action: ajax
-              args:
-                url: '@query:ErpSysNotification__findPage'
-                method: post
-                data:
-                  query:
-                    offset: 0
-                    limit: 100
-                    filter: '${filterForm?.notificationType ? {$type: "and", $body: [{$type: "eq", name: "recipientUserId", value: "1"}, {$type: "eq", name: "notificationType", value: filterForm.notificationType}]} : {$type: "eq", name: "recipientUserId", value: "1"}}'
-              dependsOn: ['filterForm']
-            syncLocation: false
-            headerToolbar: []
-            footerToolbar:
-              - type: pagination
-            source: ${allData ?? []}
-            columns:
-              - name: notificationType
-                label: "类型"
-                i18nEn: "Type"
-                width: 160
-              - name: channel
-                label: "渠道"
-                i18nEn: "Channel"
-                width: 80
-              - name: subject
-                label: "标题"
-                i18nEn: "Subject"
-              - name: status
-                label: "生命周期"
-                i18nEn: "Lifecycle"
-                width: 100
-              - name: id
-                label: "已读"
-                i18nEn: "Read"
-                type: tpl
-                tpl: '<span class="${ARRAYINCLUDES(readIds ?? [], id) ? ''text-muted'' : ''text-danger font-bold''}">${ARRAYINCLUDES(readIds ?? [], id) ? "已读" : "未读"}</span>'
-                width: 80
-              - name: sentAt
-                label: "发送时间"
-                i18nEn: "Sent At"
-                width: 180
-              - type: button
-                label: "查看"
-                i18nEn: "View"
-                variant: primary
-                onClick:
-                  action: openDrawer
-                  args:
-                    title: "${subject}"
-                    size: lg
-                    body:
-                      - type: tpl
-                        tpl: "<p><b>类型:</b> ${notificationType}</p><p><b>渠道:</b> ${channel}</p><p><b>发送时间:</b> ${sentAt}</p><p><b>状态:</b> ${status}</p><p><b>已读:</b> ${read}</p><hr/><p><b>正文:</b></p><div>${body}</div><hr/><p><b>负载 JSON:</b></p><pre>${payloadJson}</pre>"
-                        i18nEn: "<p><b>Type:</b> ${notificationType}</p><p><b>Channel:</b> ${channel}</p><p><b>Sent At:</b> ${sentAt}</p><p><b>Status:</b> ${status}</p><p><b>Read:</b> ${read}</p><hr/><p><b>Body:</b></p><div>${body}</div><hr/><p><b>Payload JSON:</b></p><pre>${payloadJson}</pre>"
+                      query:
+                        offset: 0
+                        limit: 100
+                        filter: '${notificationType ? {$type: "and", $body: [{$type: "eq", name: "recipientUserId", value: "1"}, {$type: "eq", name: "notificationType", value: notificationType}]} : {$type: "eq", name: "recipientUserId", value: "1"}}'
+                  dependsOn: ['notificationType', 'channel', 'status', 'sentAtFrom', 'sentAtTo']
+                syncLocation: false
+                headerToolbar: []
+                footerToolbar:
+                  - type: pagination
+                source: ${allData ?? []}
+                columns:
+                  - name: notificationType
+                    label: "类型"
+                    i18nEn: "Type"
+                    width: 160
+                  - name: channel
+                    label: "渠道"
+                    i18nEn: "Channel"
+                    width: 80
+                  - name: subject
+                    label: "标题"
+                    i18nEn: "Subject"
+                  - name: status
+                    label: "生命周期"
+                    i18nEn: "Lifecycle"
+                    width: 100
+                  - name: id
+                    label: "已读"
+                    i18nEn: "Read"
+                    type: tpl
+                    tpl: '<span class="${ARRAYINCLUDES(readIds ?? [], id) ? ''text-muted'' : ''text-danger font-bold''}">${ARRAYINCLUDES(readIds ?? [], id) ? "已读" : "未读"}</span>'
+                    width: 80
+                  - name: sentAt
+                    label: "发送时间"
+                    i18nEn: "Sent At"
+                    width: 180
+                  - type: button
+                    label: "查看"
+                    i18nEn: "View"
+                    variant: primary
+                    onClick:
+                      action: openDrawer
+                      args:
+                        title: "${subject}"
+                        size: lg
+                        body:
+                          - type: tpl
+                            tpl: "<p><b>类型:</b> ${notificationType}</p><p><b>渠道:</b> ${channel}</p><p><b>发送时间:</b> ${sentAt}</p><p><b>状态:</b> ${status}</p><p><b>已读:</b> ${read}</p><hr/><p><b>正文:</b></p><div>${body}</div><hr/><p><b>负载 JSON:</b></p><pre>${payloadJson}</pre>"
+                            i18nEn: "<p><b>Type:</b> ${notificationType}</p><p><b>Channel:</b> ${channel}</p><p><b>Sent At:</b> ${sentAt}</p><p><b>Status:</b> ${status}</p><p><b>Read:</b> ${read}</p><hr/><p><b>Body:</b></p><div>${body}</div><hr/><p><b>Payload JSON:</b></p><pre>${payloadJson}</pre>"
