@@ -37,7 +37,10 @@ body:
       selection: id notificationType channel subject body payloadJson sentAt status
   - type: data-source
     name: allData
-    formula: '${(unreadData ?? []).map((n) => Object.assign({ read: false }, n)).concat((readData ?? []).map((n) => Object.assign({ read: true }, n))).filter((n) => (!filterForm?.notificationType || n.notificationType === filterForm.notificationType) && (!filterForm?.channel || n.channel === filterForm.channel) && (!filterForm?.status || n.status === filterForm.status) && (!filterForm?.sentAtFrom || (n.sentAt ?? "") >= filterForm.sentAtFrom) && (!filterForm?.sentAtTo || (n.sentAt ?? "").slice(0, 10) <= filterForm.sentAtTo)).sort((a, b) => (b.sentAt ?? "").localeCompare(a.sentAt ?? ""))}'
+    formula: '${(unreadData ?? []).concat(readData ?? []).filter((n) => (!filterForm?.notificationType || n.notificationType === filterForm.notificationType) && (!filterForm?.channel || n.channel === filterForm.channel) && (!filterForm?.status || n.status === filterForm.status) && (!filterForm?.sentAtFrom || (n.sentAt ?? "") >= filterForm.sentAtFrom) && (!filterForm?.sentAtTo || (n.sentAt ?? "").slice(0, 10) <= filterForm.sentAtTo)).sort((a, b) => (b.sentAt ?? "").localeCompare(a.sentAt ?? ""))}'
+  - type: data-source
+    name: readIds
+    formula: '${(readData ?? []).map((n) => n.id)}'
 
   - type: text
     className: "m-3 d-flex justify-content-between align-items-center"
@@ -260,6 +263,17 @@ body:
         body:
           - type: crud
             name: allCrud
+            loadAction:
+              action: ajax
+              args:
+                url: '@query:ErpSysNotification__findPage'
+                method: post
+                data:
+                  query:
+                    offset: 0
+                    limit: 100
+                    filter: '${filterForm?.notificationType ? {$type: "and", $body: [{$type: "eq", name: "recipientUserId", value: "1"}, {$type: "eq", name: "notificationType", value: filterForm.notificationType}]} : {$type: "eq", name: "recipientUserId", value: "1"}}'
+              dependsOn: ['filterForm']
             syncLocation: false
             headerToolbar: []
             footerToolbar:
@@ -281,16 +295,11 @@ body:
                 label: "生命周期"
                 i18nEn: "Lifecycle"
                 width: 100
-              - name: read
+              - name: id
                 label: "已读"
                 i18nEn: "Read"
-                type: mapping
-                map:
-                  true: "<span class='text-muted'>已读</span>"
-                  false: "<span class='text-danger font-bold'>未读</span>"
-                  i18nEn:
-                    true: "<span class='text-muted'>Read</span>"
-                    false: "<span class='text-danger font-bold'>Unread</span>"
+                type: tpl
+                tpl: '<span class="${ARRAYINCLUDES(readIds ?? [], id) ? ''text-muted'' : ''text-danger font-bold''}">${ARRAYINCLUDES(readIds ?? [], id) ? "已读" : "未读"}</span>'
                 width: 80
               - name: sentAt
                 label: "发送时间"

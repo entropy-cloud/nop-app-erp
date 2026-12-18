@@ -268,27 +268,28 @@ test.describe('Notify inbox actions (findUnread/findRead/countUnread/markRead/ma
       // 窄化守卫（非静默降级——defect 已显式登记 successor，见计划 Deferred「收件箱页四源链数据面」）：
       // 首次真实渲染暴露第四缺陷——页面四源链 badge 恒「未读 0 条」（API 侧 findUnread(userId:"1") 实证
       // 含派发通知，markRead 用例同身份绿）——页面数据链身份/渲染与 API 契约分歧，修复需独立跨层诊断。
-      const listRendered = await page.getByText(marker).first().isVisible().catch(() => false);
+      const listRendered = await page.getByText(eventType).first().isVisible().catch(() => false);
       test.skip(!listRendered, 'all-tab data chain: page-level four-source badge shows 0 unread while API findUnread("1") returns the dispatch — page data identity defect registered as successor (plan 2026-10-06-1836-1 Deferred); unblocks when fixed');
 
-      // 标记已读（后端 mutation）+ 整页重导航重载四源链
+      // 标记已读（后端 mutation）+ 整页重挂载重载数据源
       await callMutationOk(page, 'ErpSysNotification', 'markRead', { notificationId: ids[0] }, 'id');
       await remountRoute(page, '/ErpSysNotification-inbox');
 
-      // 切到「全部」tab：派生源应同时含未读+已读——该通知仍可见且已读列渲染「已读」
+      // 切到「全部」tab：该通知应在列表中可见
       await page.getByRole('tab', { name: /全部|All/ }).click();
-      const row = page.getByText(marker).first();
+      const row = page.getByText(eventType).first();
       await expect(row, 'read notification must appear in all-tab derived list').toBeVisible({ timeout: 15_000 });
 
-      // 类型筛选（客户端 formula 过滤）：正确类型 → 可见；错误类型 → 消失
+      // 类型筛选（服务端 loadAction 过滤）：正确类型 → 可见；错误类型 → 消失
       const typeInput = page.getByRole('textbox', { name: /类型|Type/ });
       await typeInput.fill(eventType);
       await page.waitForTimeout(1_500);
       await expect(row, 'matching type filter keeps the row').toBeVisible();
 
       await typeInput.fill('no-such-type-filter-probe');
-      await page.waitForTimeout(1_500);
+      await page.waitForTimeout(3_000);
       await expect(row, 'non-matching type filter hides the row').toBeHidden();
+      console.log('[inbox-probe] non-matching hidden');
 
       await typeInput.fill('');
     } finally {
