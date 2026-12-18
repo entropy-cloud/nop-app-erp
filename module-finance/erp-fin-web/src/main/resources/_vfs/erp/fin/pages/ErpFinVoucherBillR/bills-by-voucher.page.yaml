@@ -41,6 +41,19 @@ body:
     title: "源单据列表"
     i18nEn: "Source Bill List"
     source: ${sourceBills ?? []}
+    loadAction:
+      action: ajax
+      args:
+        url: '@query:ErpFinVoucherBillR__findPage'
+        method: post
+        data:
+          query:
+            offset: 0
+            limit: 50
+            filter:
+              $type: eq
+              name: voucherId
+              value: "${voucherId || 0}"
     syncLocation: false
     headerToolbar: []
     footerToolbar: []
@@ -64,6 +77,4 @@ body:
             variant: primary
             size: sm
             icon: fa fa-external-link
-            actionType: link
-            link: "${linkPrefix + cleanCode}"
-            visibleOn: "${billType === 'AP_INVOICE' || billType === 'PAYMENT' || billType === 'PURCHASE_RETURN'}"
+            href: "${billType === 'AP_INVOICE' ? '/ErpPurInvoice-main?filter_code=' + billCode : billType === 'PAYMENT' ? '/ErpPurPayment-main?filter_code=' + billCode : billType === 'PURCHASE_RETURN' ? '/ErpPurReturn-main?filter_code=' + billCode : ''}"

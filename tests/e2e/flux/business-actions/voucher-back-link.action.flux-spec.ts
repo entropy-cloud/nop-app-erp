@@ -139,7 +139,7 @@ test.describe('Cross-domain voucher back-link bidirectional navigation (plan 202
       var txt = (d.length ? d[d.length-1].innerText || '' : '').slice(0,150);
       return { dialogs: d.length, rows: rows, txt: txt };
     })()`);
-    console.error('[vdiag]', JSON.stringify(diag));
+    console.log('[vdiag]', JSON.stringify(diag));
 
 const drawer = page.locator('[role="dialog"]').last();
     let lastRows = -1;
