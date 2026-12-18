@@ -365,18 +365,18 @@ expect.poll = <T>(
   fn: () => T | Promise<T>,
   opts: { timeout?: number; intervals?: number[]; message?: string } = {},
 ): any => {
-  // Playwright semantics: poll returns a THENABLE with assertion methods
-  // (`await expect.poll(fn).toBeGreaterThan(0)`). Build a wrapper whose
-  // assertion methods await the polled value internally.
+  // Playwright semantics: expect.poll(fn).<matcher>(args) retries until the
+  // MATCHER passes (not merely until fn returns a truthy value).
   const timeout = opts.timeout ?? 10_000;
-  const pollPromise = (async (): Promise<unknown> => {
+  const build = (method: string, negated = false) => async (...args: any[]) => {
     const deadline = Date.now() + timeout;
     let last: unknown;
     for (;;) {
       try {
         const value = await fn();
-        if (value) return value;
-        last = value;
+        const e = buildExpectation(value, negated, opts.message);
+        const out = await (e as any)[method](...args);
+        return out ?? value;
       } catch (e) {
         last = e;
       }
@@ -385,16 +385,8 @@ expect.poll = <T>(
       }
       await new Promise((r) => setTimeout(r, 250));
     }
-  })();
-  const wrapper: any = () => pollPromise;
-  wrapper.then = (onF: any, onR: any) => pollPromise.then(onF, onR);
-  wrapper.catch = (onR: any) => pollPromise.catch(onR);
-  const build = (method: string, negated = false) => (...args: any[]) =>
-    (async () => {
-      const value = await pollPromise;
-      const e = buildExpectation(value, negated, opts.message);
-      return (e as any)[method](...args);
-    })();
+  };
+  const wrapper: any = {};
   for (const method of [
     'toBe', 'toEqual', 'toBeGreaterThan', 'toBeGreaterThanOrEqual', 'toBeLessThan',
     'toBeLessThanOrEqual', 'toBeCloseTo', 'toContain', 'toMatch', 'toHaveProperty',

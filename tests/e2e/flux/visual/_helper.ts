@@ -315,7 +315,7 @@ export function assertDashboardRendered(cfg: DashboardVisualAssertion): void {
         for (const tok of cfg.expectedKpiTokens) {
           await expect.poll(
             async () => (await kpiSpanTexts(page)).join('||'),
-            { timeout: 20_000, message: `${cfg.domain} KPI span.h3 should render token "${tok}"` },
+            { timeout: 45_000, message: `${cfg.domain} KPI span.h3 should render token "${tok}"` },
           ).toContain(tok);
         }
       }

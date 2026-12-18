@@ -45,6 +45,7 @@ body:
 
   - type: data-source
     name: kpiData
+    dependsOn: ['filterForm']
     action: ajax
     args:
       url: '@query:ErpFinDashboard__getDashboardKpi'
@@ -145,6 +146,7 @@ body:
 
   - type: data-source
     name: trendData
+    dependsOn: ['filterForm']
     action: ajax
     args:
       url: '@query:ErpFinDashboard__getDashboardTrend'
@@ -181,6 +183,7 @@ body:
 
   - type: data-source
     name: cashFlowData
+    dependsOn: ['filterForm']
     action: ajax
     args:
       url: '@query:ErpFinDashboard__findCashFlowAlert'
