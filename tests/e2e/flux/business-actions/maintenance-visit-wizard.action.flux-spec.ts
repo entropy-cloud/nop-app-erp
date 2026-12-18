@@ -1,4 +1,4 @@
-import { test, expect, loginAndNavigate, createViaSave, callMutationOk, verifyState, deleteById } from './_helper';
+import { test, expect, loginAndNavigate, createViaSave, callMutationOk, verifyState, deleteById, findItems, eqFilter } from './_helper';
 import { GraphQLClient } from '../../flux/pages';
 
 /**
@@ -56,11 +56,15 @@ test.describe('maintenance visit-wizard action E2E (F4 tasks aggregate-save + wi
     expect(visit.id, '__save with tasks should create a DRAFT visit').toBeTruthy();
     expect(visit.status, 'new visit status=DRAFT').toBe('DRAFT');
 
-    // 验证 tasks 子集合经聚合保存后可达（__get 含 tasks 子集合）
-    const withTasks = await verifyState(page, 'ErpMntVisit', visit.id, 'id status tasks{ id lineNo taskDescription status }');
-    expect(withTasks.tasks, 'aggregated tasks sub-collection should be persisted').toBeTruthy();
-    expect(withTasks.tasks.length, 'one task row should be saved').toBe(1);
-    expect(withTasks.tasks[0].taskDescription, 'task description should match').toBe(taskCode);
+    // 验证 tasks 子集合经聚合保存后可达（REST __get 只回头部 DTO，显式子表反查）
+    const tasks = await findItems<any>(
+      page,
+      'ErpMntVisitTask',
+      eqFilter('visitId', visit.id),
+      'id lineNo taskDescription status',
+    );
+    expect(tasks.length, 'one task row should be saved').toBe(1);
+    expect(tasks[0].taskDescription, 'task description should match').toBe(taskCode);
 
     try {
       // ── Step 2: schedule（DRAFT → SCHEDULED，wizard Step 1 "开始执行" 前置）──

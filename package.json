@@ -18,6 +18,7 @@
     "check:flux-baseline:self-test": "node tools/check-flux-baseline.mjs --self-test",
     "check:build-output-hygiene": "node tools/check-build-output-hygiene.mjs",
     "check:build-output-hygiene:self-test": "node tools/check-build-output-hygiene.mjs --self-test",
+    "check:e2e-structure": "node tools/check-e2e-page-structure.mjs",
     "test:flux": "bash scripts/run-flux-test.sh"
   },
   "devDependencies": {

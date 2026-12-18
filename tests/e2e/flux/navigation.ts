@@ -52,19 +52,24 @@ export async function login(
 
 export async function navigateTo(page: any, hashRoute: string): Promise<void> {
   const target = `/#${hashRoute}`;
-  await page.goto(target);
-  // settle: wait for the route's crud container or page body instead of a fixed 4s
-  const deadline = Date.now() + 12_000;
-  for (;;) {
-    const ready = await page.evaluate(`(function(){
-      var h = location.hash || '';
-      if (h.indexOf('${hashRoute}') === -1) return false;
-      return !!document.querySelector('.nop-crud, .nop-page, [data-slot="page-body"]');
-    })()`);
-    if (ready) { await sleep(300); return; }
-    if (Date.now() > deadline) { await sleep(300); return; }
-    await sleep(100);
+  // Route registration is async (menu/site map load); an early hash change can
+  // be redirected to the default page. Retry until the requested hash sticks.
+  for (let attempt = 0; attempt < 3; attempt++) {
+    await page.goto(target);
+    // settle: wait for the route's crud container or page body instead of a fixed 4s
+    const deadline = Date.now() + 12_000;
+    for (;;) {
+      const state = await page.evaluate(`(function(){
+        var h = location.hash || '';
+        return { onRoute: h.indexOf('${hashRoute}') !== -1,
+                 ready: !!document.querySelector('.nop-crud, .nop-page, [data-slot="page-body"]') };
+      })()`);
+      if (state.onRoute && state.ready) { await sleep(300); return; }
+      if (Date.now() > deadline) break;
+      await sleep(100);
+    }
   }
+  await sleep(300);
 }
 
 export async function loginAndNavigate(page: any, hashRoute: string): Promise<void> {

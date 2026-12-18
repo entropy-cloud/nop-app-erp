@@ -1,7 +1,5 @@
 import type { Page } from '../pw-page';
 import { test, expect, loginAndNavigate, createViaSave, verifyState, deleteById, deleteByFilter, eqFilter, GraphQLClient } from './_helper';
-import { readFileSync } from 'fs';
-import { resolve } from 'path';
 
 /**
  * 三看板 onCardMove /r/ 直发探针（plan 2026-10-06-0355-2 Phase 2）。
@@ -36,21 +34,9 @@ async function postR(page: Page, url: string, body: Record<string, unknown>) {
 }
 
 test.describe('kanban onCardMove /r/ direct URL (plan 2026-10-06-0355-2)', () => {
-  test('structural: three kanban files carry zero @mutation: and /r/ in place', async () => {
-    const files = [
-      'module-projects/erp-prj-web/src/main/resources/_vfs/erp/prj/pages/ErpPrjTask/kanban.flux.yaml',
-      'module-cs/erp-cs-web/src/main/resources/_vfs/erp/cs/pages/ErpCsTicket/kanban.flux.yaml',
-      'module-crm/erp-crm-web/src/main/resources/_vfs/erp/crm/pages/ErpCrmLead/opportunity-kanban.flux.yaml',
-    ];
-    for (const f of files) {
-      const text = readFileSync(resolve(__dirname, '../../../', f), 'utf-8');
-      expect(text, `${f} must not use @mutation:`).not.toContain('@mutation:');
-    }
-    const prj = readFileSync(resolve(__dirname, '../../../', files[0]), 'utf-8');
-    expect(prj, 'prj branches use /r/ direct form').toContain('/r/ErpPrjTask__startTask');
-    expect(prj, 'prj data payload carries no stray i18nEn key').not.toContain('i18nEn: Blocked via kanban drag');
-  });
-
+  // Structural assertions (three kanban files: zero @mutation:, /r/ in place,
+  // no stray i18nEn key) live in tools/check-e2e-page-structure.mjs because
+  // flux-test specs run in-page and cannot read the filesystem.
   test('prj startTask branch: /r/ scalar body flips task to IN_PROGRESS', async ({ page }) => {
     await loginAndNavigate(page, '/prj-task-kanban');
     const gql = new GraphQLClient(page);

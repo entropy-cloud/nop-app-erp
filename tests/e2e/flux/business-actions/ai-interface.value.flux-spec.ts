@@ -69,9 +69,10 @@ test.describe('E3.6 AI interface layer (dual channel + guardrails + identity aud
     });
     const json: any = await resp.json();
     expect(json?.status, 'denied call should be non-zero status').not.toBe(0);
+    const rejectionText = JSON.stringify(json);
     expect(
-      JSON.stringify(json),
-      'rejection should carry no-permission / 没有访问权限 token',
+      rejectionText,
+      `rejection should carry no-permission / 没有访问权限 token; got ${rejectionText}`,
     ).toContain('没有访问权限');
   });
 
@@ -87,7 +88,7 @@ test.describe('E3.6 AI interface layer (dual channel + guardrails + identity aud
     expect(restrictedToken, 'role-restricted REST login should return token').toBeTruthy();
 
     const ts = Date.now();
-    const base64 = Buffer.from(`收据\n收款单位：无权限上传探测\n金额：1.00\n`, 'utf-8').toString('base64');
+    const base64 = btoa(String.fromCharCode(...new TextEncoder().encode(`收据\n收款单位：无权限上传探测\n金额：1.00\n`)));
     const resp = await page.request.post('/r/ErpFinApDocument__uploadApDocument', {
       headers: { Authorization: `Bearer ${restrictedToken}` },
       data: { fileName: `p2e-deny-${ts}.txt`, mimeType: 'text/plain', fileBase64: base64 },
@@ -111,7 +112,7 @@ test.describe('E3.6 AI interface layer (dual channel + guardrails + identity aud
 
     const ts = Date.now();
     const content = `增值税专用发票\n名称：北方钢铁供应商\n发票号码：AI-ID-${ts}\n开票日期：2026年08月22日\n金额（不含税）：500.00\n税额：65.00\n价税合计（大写）伍佰陆拾伍元整 565.00\n`;
-    const base64 = Buffer.from(content, 'utf-8').toString('base64');
+    const base64 = btoa(String.fromCharCode(...new TextEncoder().encode(content)));
 
     let docId: string | null = null;
     try {

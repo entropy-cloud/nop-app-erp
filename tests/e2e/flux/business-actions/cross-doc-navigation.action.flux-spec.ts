@@ -41,9 +41,12 @@ async function seedPurchaseOrder(page: Page, tag: string): Promise<{ id: string;
         { lineNo: 2, materialId: MATERIAL_ID, uoMId: UOM_ID, quantity: 20, unitPrice: 4, taxRate: 13, amount: 80, taxAmount: 10.4, amountWithTax: 90.4 },
       ],
     },
-    'id lines { id }',
+    'id',
   );
-  return { id: po.id, lineIds: (po.lines ?? []).map((l: any) => l.id) };
+  // The save response selection is not a reliable child-table view (REST
+  // returns the head DTO); read the persisted lines back explicitly.
+  const lines = await findItems<any>(page, 'ErpPurOrderLine', eqFilter('orderId', po.id), 'id');
+  return { id: po.id, lineIds: lines.map((l: any) => l.id) };
 }
 
 async function seedSalesOrder(page: Page, tag: string): Promise<{ id: string }> {
@@ -122,15 +125,21 @@ test.describe('F9 cross-document navigation: data reachability + copy-line persi
         approveStatus: 'UNSUBMITTED',
         lines: receiveLines,
       },
-      'id lines { id lineNo materialId quantity }',
+      'id',
     );
 
     expect(receive.id, 'Receive should be created').toBeTruthy();
-    expect((receive.lines ?? []).length, 'Receive should have 2 lines mapped from PO').toBe(2);
+    const persistedReceiveLines = await findItems<any>(
+      page,
+      'ErpPurReceiveLine',
+      eqFilter('receiveId', receive.id),
+      'id lineNo materialId quantity',
+    );
+    expect(persistedReceiveLines.length, 'Receive should have 2 lines mapped from PO').toBe(2);
     // Verify copy-line material/quantity mapping preserved (orderLineId may be normalized by backend)
-    expect(receive.lines[0].materialId, 'Receive line 1 materialId should match PO line').toBe(MATERIAL_ID);
-    expect(Number(receive.lines[0].quantity), 'Receive line 1 quantity should match PO line 1 (10)').toBe(10);
-    expect(Number(receive.lines[1].quantity), 'Receive line 2 quantity should match PO line 2 (20)').toBe(20);
+    expect(persistedReceiveLines[0].materialId, 'Receive line 1 materialId should match PO line').toBe(MATERIAL_ID);
+    expect(Number(persistedReceiveLines[0].quantity), 'Receive line 1 quantity should match PO line 1 (10)').toBe(10);
+    expect(Number(persistedReceiveLines[1].quantity), 'Receive line 2 quantity should match PO line 2 (20)').toBe(20);
 
     // Cleanup (reverse dependency order: receive lines → receive → po lines → po)
     await deleteByFilter(page, 'ErpPurReceiveLine', eqFilter('receiveId', receive.id));

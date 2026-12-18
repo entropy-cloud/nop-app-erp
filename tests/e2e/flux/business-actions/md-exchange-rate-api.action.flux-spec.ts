@@ -55,11 +55,11 @@ interface RateRow {
   validFrom?: string;
 }
 
-interface RateWithCode {
+interface RateWithIds {
   rate: string | number;
   rateType: string;
-  fromCurrency: { code: string };
-  toCurrency: { code: string };
+  fromCurrencyId: string | number;
+  toCurrencyId: string | number;
 }
 
 function uniq(tag: string): string {
@@ -110,27 +110,27 @@ test.describe('Master-data ErpMdCurrency refreshRatesFromApi (D1 exchange-rate A
       expect(eurRow!.fromCurrencyId, 'EUR row fromCurrencyId should be USD').toBe(USD_ID);
 
       // ---- (2) findPage reverse-query: persisted fields with currency code join ----
-      const persisted = await findExchangeRatesByBase<RateWithCode>(
+      const persisted = await findExchangeRatesByBase<RateWithIds>(
         page,
         USD_ID,
-        'rate rateType fromCurrency{ code } toCurrency{ code }',
+        'rate rateType fromCurrencyId toCurrencyId',
       );
       // 隔离本 spec 产物（rateType=MIDDLE），排除种子 SPOT 行（USD→CNY 7.25 validFrom=2026-01-01）
       const middleRows = persisted.filter(r => r.rateType === RATE_TYPE_MIDDLE);
-      const byToCode = new Map<string, RateWithCode>();
+      const byToId = new Map<string, RateWithIds>();
       for (const r of middleRows) {
-        byToCode.set(r.toCurrency.code, r);
+        byToId.set(String(r.toCurrencyId), r);
       }
-      const cnyPersisted = byToCode.get('CNY');
+      const cnyPersisted = byToId.get(String(CNY_ID));
       expect(cnyPersisted, 'findPage should persist USD→CNY MIDDLE row').toBeTruthy();
       expect(Number(cnyPersisted!.rate), 'persisted USD→CNY rate = 7.20').toBeCloseTo(7.20, 6);
-      expect(cnyPersisted!.fromCurrency.code, 'persisted fromCurrency code = USD').toBe('USD');
-      expect(cnyPersisted!.toCurrency.code, 'persisted toCurrency code = CNY').toBe('CNY');
+      expect(cnyPersisted!.fromCurrencyId, 'persisted fromCurrencyId = USD').toBe(USD_ID);
+      expect(cnyPersisted!.toCurrencyId, 'persisted toCurrencyId = CNY').toBe(CNY_ID);
 
-      const eurPersisted = byToCode.get('EUR');
+      const eurPersisted = byToId.get(String(eurId));
       expect(eurPersisted, 'findPage should persist USD→EUR MIDDLE row').toBeTruthy();
       expect(Number(eurPersisted!.rate), 'persisted USD→EUR rate = 0.92').toBeCloseTo(0.92, 6);
-      expect(eurPersisted!.toCurrency.code, 'persisted toCurrency code = EUR').toBe('EUR');
+      expect(eurPersisted!.toCurrencyId, 'persisted toCurrencyId = EUR').toBe(eurId);
 
       // ---- (3) idempotent rewrite: second refresh overwrites same interval, no accumulation ----
       const countBefore = (
@@ -159,12 +159,12 @@ test.describe('Master-data ErpMdCurrency refreshRatesFromApi (D1 exchange-rate A
       expect(countAfter, '2nd refresh should overwrite (upsert), not accumulate').toBe(countBefore);
 
       // 断言 rewrite 后 rate 值仍稳定（mock 确定性 + cache 复用）
-      const afterRates = await findExchangeRatesByBase<RateWithCode>(
+      const afterRates = await findExchangeRatesByBase<RateWithIds>(
         page,
         USD_ID,
-        'rate rateType fromCurrency{ code } toCurrency{ code }',
+        'rate rateType fromCurrencyId toCurrencyId',
       );
-      const afterCny = afterRates.find(r => r.rateType === RATE_TYPE_MIDDLE && r.toCurrency.code === 'CNY');
+      const afterCny = afterRates.find(r => r.rateType === RATE_TYPE_MIDDLE && String(r.toCurrencyId) === String(CNY_ID));
       expect(afterCny, 'USD→CNY MIDDLE row should still exist after rewrite').toBeTruthy();
       expect(Number(afterCny!.rate), 'USD→CNY rate stable after idempotent rewrite = 7.20').toBeCloseTo(7.20, 6);
     } finally {

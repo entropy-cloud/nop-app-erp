@@ -21,7 +21,6 @@ body:
             $type: eq
             name: billCode
             value: "${billCode}"
-      selection: id billType billCode businessType voucher.id voucher.code voucher.voucherType voucher.postingType voucher.isReversed voucher.totalDebit voucher.totalCredit
 
   - type: text
     className: m-3
@@ -34,38 +33,32 @@ body:
     title: "关联凭证列表"
     i18nEn: "Related Voucher List"
     source: ${voucherLinkData?.items ?? []}
+    loadAction:
+      action: ajax
+      args:
+        url: '@query:ErpFinVoucherBillR__findPage'
+        method: post
+        data:
+          query:
+            offset: 0
+            limit: 50
+            filter:
+              $type: eq
+              name: billCode
+              value: "${billCode}"
     syncLocation: false
     headerToolbar: []
     footerToolbar: []
     columns:
-      - name: voucher.code
-        label: "凭证号"
-        i18nEn: "Voucher No"
+      - name: voucherId
+        label: "凭证ID"
+        i18nEn: "Voucher ID"
       - name: businessType
         label: "业务类型"
         i18nEn: "Business Type"
-      - name: voucher.voucherType
-        label: "凭证字"
-        i18nEn: "Voucher Type"
-      - name: voucher.postingType
-        label: "过账类型"
-        i18nEn: "Posting Type"
-        type: tpl
-        tpl: '<span class="label label-${voucher.postingType == "REVERSAL" ? "danger" : "success"}">${voucher.postingType}</span>'
-      - name: voucher.totalDebit
-        label: "借方合计"
-        i18nEn: "Total Debit"
-        type: number
-        precision: 2
-      - name: voucher.totalCredit
-        label: "贷方合计"
-        i18nEn: "Total Credit"
-        type: number
-        precision: 2
-      - name: voucher.isReversed
-        label: "红冲状态"
-        type: tpl
-        tpl: '<span class="label label-${voucher.isReversed ? "danger" : "default"}">${voucher.isReversed ? "已红冲" : "正常"}</span>'
-        i18nEn:
-          label: "Red-Reverse Status"
-          tpl: '<span class="label label-${voucher.isReversed ? "danger" : "default"}">${voucher.isReversed ? "Red-Reversed" : "Normal"}</span>'
+      - name: billType
+        label: "单据类型"
+        i18nEn: "Bill Type"
+      - name: billCode
+        label: "单据编号"
+        i18nEn: "Bill Code"

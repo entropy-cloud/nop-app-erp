@@ -86,7 +86,10 @@ export async function callMutationOk(
   selection = 'id',
 ): Promise<any> {
   const { data, errors } = await callMutation(page, entityName, action, args, selection);
-  expect(errors, `${entityName}__${action} should not return GraphQL errors`).toBeNull();
+  expect(
+    errors,
+    `${entityName}__${action} should not return GraphQL errors: ${JSON.stringify(errors)}`,
+  ).toBeNull();
   expect(data, `${entityName}__${action} should succeed`).toBeTruthy();
   return data;
 }
@@ -110,31 +113,43 @@ export async function callMutationOkAsUser(
   entityName: string,
   action: string,
   args: Record<string, unknown>,
-  selection = 'id',
+  _selection = 'id',
   password = '123',
 ): Promise<any> {
-  // server 每次 /graphql 响应会把 __Host-nop-token 写成当前调用者 token；as-user POST 后必须还原 admin cookie，
-  // 否则后续 verifyState/cleanup（GraphQLClient 从 cookie 取 token）将以审批人身份执行。
-  const adminTokenCookie = (await page.context().cookies()).find((c) => c.name === '__Host-nop-token');
-  const loginResp = await page.request.post('/r/LoginApi__login', {
-    data: { loginType: 1, principalId: username, principalSecret: password },
-  });
+  const login = (principalId: string, principalSecret: string) =>
+    page.request.post('/r/LoginApi__login', {
+      data: { loginType: 1, principalId, principalSecret },
+    });
+
+  const loginResp = await login(username, password);
   const loginJson: any = await loginResp.json();
   const token = loginJson?.data?.accessToken ?? null;
   expect(token, `/r/LoginApi__login(${username}) should return accessToken`).toBeTruthy();
-  const parts = Object.entries(args).map(([name, v]) => `${name}:${JSON.stringify(v)}`);
-  const query = `mutation{ ${entityName}__${action}(${parts.join(',')}){ ${selection} } }`;
-  const resp = await page.request.post('/graphql', {
-    headers: { Authorization: `Bearer ${token}` },
-    data: { query },
-  });
-  if (adminTokenCookie) {
-    await page.context().addCookies([adminTokenCookie]);
-  }
-  const json: any = await resp.json();
-  const errors = json?.errors ?? null;
-  const data = json?.data?.[`${entityName}__${action}`] ?? null;
-  expect(errors, `${entityName}__${action} (as ${username}) should not return GraphQL errors`).toBeNull();
+
+  // Run the mutation with credentials:'omit' so the admin session cookie does
+  // not outrank the as-user Bearer token (server prefers the cookie).
+  const json: any = await page.evaluate(
+    async ({ url, token, args }: { url: string; token: string; args: Record<string, unknown> }) => {
+      const resp = await fetch(url, {
+        method: 'POST',
+        credentials: 'omit',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+        body: JSON.stringify(args),
+      });
+      return resp.json();
+    },
+    { url: `/r/${entityName}__${action}`, token, args },
+  );
+
+  // Restore the admin identity for cookie-based helpers/cleanup.
+  await login('nop', '123');
+
+  const errors = json?.status === 0 ? null : [{ message: json?.msg, code: json?.code }];
+  const data = json?.status === 0 ? (json?.data ?? null) : null;
+  expect(
+    errors,
+    `${entityName}__${action} (as ${username}) should not return GraphQL errors: ${JSON.stringify(errors)}`,
+  ).toBeNull();
   expect(data, `${entityName}__${action} (as ${username}) should succeed`).toBeTruthy();
   return data;
 }

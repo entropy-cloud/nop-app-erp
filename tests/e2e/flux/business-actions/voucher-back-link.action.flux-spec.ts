@@ -163,7 +163,7 @@ const drawer = page.locator('[role="dialog"]').last();
     }
     // 凭证数据落到 table cell——证明 voucher.* relation selection 经 adaptor 落到渲染
     await expect.poll(
-      async () => drawer.locator('table').last().filter({ hasText: 'AP_INVOICE' }).count(),
+      async () => drawer.locator('table').filter({ hasText: 'AP_INVOICE' }).count(),
       { timeout: 15_000, message: 'bill→voucher table should render AP_INVOICE businessType' },
     ).toBeGreaterThan(0);
     await page.locator('[role="dialog"] button, button:has-text("关闭"), button:has-text("Close")').first().click().catch(() => {});

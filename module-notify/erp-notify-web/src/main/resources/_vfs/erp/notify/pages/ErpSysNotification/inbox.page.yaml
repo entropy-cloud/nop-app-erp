@@ -150,7 +150,7 @@ body:
   - type: tabs
     name: inboxTabs
     className: m-3
-    tabs:
+    items:
       -
         title: "未读"
         i18nEn: "Unread"

@@ -662,7 +662,9 @@ export class PwLike {
     if (!token) {
       try { token = localStorage.getItem('nop-token'); } catch {}
     }
-    if (token) headers.Authorization = `Bearer ${token}`;
+    if (token && !Object.keys(headers).some((k) => k.toLowerCase() === 'authorization')) {
+      headers.Authorization = `Bearer ${token}`;
+    }
 
     // Transport policy: e2e specs never hit /graphql. Legacy spec code that
     // POSTs a GraphQL operation through page.request is translated to the REST
@@ -705,6 +707,11 @@ export class PwLike {
 
     const target = /^https?:/.test(targetUrl) ? targetUrl : new URL(targetUrl, location.origin).toString();
     const init: RequestInit = { method, headers };
+    // An explicit Authorization header is an identity override (as-user E2E
+    // helpers): ambient session cookies must not outrank it.
+    if (Object.keys(headers).some((k) => k.toLowerCase() === 'authorization')) {
+      init.credentials = 'omit';
+    }
     if (bodyData !== undefined) { headers['Content-Type'] = 'application/json'; init.body = JSON.stringify(bodyData); }
     const resp = await fetch(target, init);
     const raw = await resp.arrayBuffer();
