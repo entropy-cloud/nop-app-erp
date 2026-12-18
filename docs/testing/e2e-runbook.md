@@ -836,7 +836,7 @@ useWorkflow 审批轴浏览器层覆盖需 nop-entropy 平台工作流引擎支�
 
 ### `_exploration/` 口径说明
 
-目录级命令 `npx playwright test tests/e2e/visual/` 会一并执行 `_exploration/` 下 3 个 spec：`snapshot-feasibility.exploration`（8 张基线变体）+ `snapshot-feasibility.measure`（严格 `maxDiffPixels: 0` 口径，5 测试）+ `complex-pages.snapshot`（纯截图采集无断言）。其中 feasibility 基线捕获于 AMIS 渲染期（2010-2 可行性裁决），flux-only 切换后处于**预存红灯**（2026-09-03 目录级四族失败分账 Family D，见 `docs/logs/2026/09-03.md`；归 flux 迁移 owner 域 successor 处置，其基线 PNG 至今字节未改动），不属 4 个正式 snapshot 套件的门禁通过集。
+`tests/e2e/visual/_exploration/` 下的 3 个旧 spec（`snapshot-feasibility.exploration` 8 张基线变体 + `snapshot-feasibility.measure` 严格 `maxDiffPixels: 0` 口径 5 测试 + `complex-pages.snapshot` 纯截图采集无断言）不属于正式 snapshot 套件的门禁通过集。feasibility 基线捕获于 AMIS 渲染期（2010-2 可行性裁决），flux-only 后为**预存红灯**（2026-09-03 目录级四族失败分账 Family D，见 `docs/logs/2026/09-03.md`；基线 PNG 至今字节未改动）。
 
 ### 可行性裁决依据（Phase 1 Explore）
 
@@ -1095,7 +1095,7 @@ mask 区域与扩面边界的**最终值**待 M0.1 裁决（plan `2026-09-01-030
 失败时查看 trace：
 
 ```bash
-npx playwright show-trace test-results/<test-name>/trace.zip
+# flux-test 失败产物：_tmp/flux-runs/<run>/{*.failed.png,*.console.json,*.network.json,results.json}
 ```
 
 ## 冒烟层数据存在性约定（R3.2 / P1-MA5-012）
@@ -1313,7 +1313,7 @@ tests/e2e/
 
 - 范式：`page.setViewportSize({ width: 375, height: 812 })`（Desktop Chrome project 内，无需新 project/device）；GraphQL 三原语与 login 路径视口无关。
 - 实测渲染形态（2026-10-01，ErpHrLeaveRequest 列表页 375px）：`data-responsive="narrow"` 标记激活（responsiveMarker=1）；卡片化 DOM（table-responsive-expanded）未触发（cardDom=0）；桌面表格行保留（desktopRows=3）；行级定位失配（FluxAdapter tr/td 契约窄屏失配→行按钮经「更多」dropdown 或裁切不可达）→ D5(b) GraphQL 驱动降级（具名 residual：窄屏行定位方法归 FluxAdapter e2e-shared 改造 successor）。
-- 分层运行：`npx playwright test tests/e2e/mobile`（5 tests：3 审批/inbox/responsive + 2 PDA 双视口）；套件计数 5（mobile 新分层）。
+- 分层运行：`bash scripts/run-flux-test.sh --dir tests/e2e/flux/mobile`（5 tests：3 审批/inbox/responsive + 2 PDA 双视口）；套件计数 5（mobile 新分层）。
 
 ### PDA 作业面冒烟（USC-05，plan 2026-10-01-0930-1）
 
