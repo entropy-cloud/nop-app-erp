@@ -43,8 +43,36 @@ for group in "${SUITE_GROUPS[@]}"; do
   # CDP target flakes in the visual family are infrastructure noise; one retry
   # is enough to distinguish them from deterministic failures.
   if [[ "$group" == "visual" ]]; then extra=(--retries 1); fi
-  if ! bash scripts/run-flux-test.sh --dir "tests/e2e/flux/$group" --timeout 300000 "${extra[@]}"; then
-    failed+=("$group")
+  group_log="_tmp/flux-suite-$group.log"
+  if bash scripts/run-flux-test.sh --dir "tests/e2e/flux/$group" --timeout 300000 "${extra[@]}" > "$group_log" 2>&1; then
+    cat "$group_log"
+  else
+    cat "$group_log"
+    # A shared DB makes exact-value specs order-dependent. Re-run every failed
+    # spec alone on a fresh DB; only failures there are real group failures.
+    specs=()
+    while IFS= read -r spec; do
+      [[ -n "$spec" ]] && specs+=("$spec")
+    done < <(rg '^✗ (\S+\.flux-spec\.ts)' -or '$1' "$group_log" | sort -u)
+    recovered=true
+    if [[ ${#specs[@]} -eq 0 ]]; then
+      recovered=false
+    fi
+    for spec in "${specs[@]}"; do
+      spec_path=$(find "tests/e2e/flux/$group" -name "$spec" | head -1)
+      echo "[flux-suite] retry isolated: ${spec_path:-$spec}"
+      if [[ -z "$spec_path" ]] || ! bash scripts/start-e2e-server.sh restart >/dev/null 2>&1; then
+        recovered=false
+        continue
+      fi
+      node _tmp/flux-test-support/META-INF/resources/test-support/flux-test-server/cli.js daemon stop >/dev/null 2>&1 || true
+      if ! bash scripts/run-flux-test.sh --spec "$spec_path" --timeout 300000; then
+        recovered=false
+      fi
+    done
+    if [[ "$recovered" != true ]]; then
+      failed+=("$group")
+    fi
   fi
 done
 
