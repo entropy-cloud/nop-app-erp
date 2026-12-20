@@ -1,6 +1,6 @@
 # Roadmap：特性追溯与模型治理体系（feature traceability & model governance）
 
-> **Status**: active
+> **Status**: done（2026-12-20 收口：30/30 checkbox 全勾，M1–M5 全交付；完成总结见 docs/logs/2026/12-20.md）
 > **目标**：让"特性 → 实现 → 测试 → 文档"全程机器可追溯；让数据模型、状态机、API 元数据成为**机器可分析的唯一事实源**；让 AI 注解与工具校验通过 ID 锚定有机结合。
 > **决策记录**：本 roadmap 的关键设计选择（ID 格式、SSOT 选择、渲染投影策略、AI 注解模式）在各 Work Item 的 "Decision" 标注，理由见对应条目。
 
