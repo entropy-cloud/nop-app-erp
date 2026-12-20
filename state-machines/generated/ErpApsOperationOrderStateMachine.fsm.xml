@@ -1,14 +1,11 @@
 <?xml version="1.0" encoding="UTF-8" ?>
-<!-- 机械抽取自 ErpApsOperationOrderStateMachine.transitions()（tools/extract-state-machines.mjs）；人工修订后请重跑校验 -->
-<!-- final: inferred -->
+<!-- provenance: dynamic (erp-state-machine-guard-table/1 D.json sha256=53377e49cce23c6c116bc5c27f62f41e69ec1f2149645442ea22b250b5f742c4)；生成器 tools/extract-state-machines.mjs（D 驱动）；人工修订后请重跑校验 -->
 <state-machine initial="DRAFT" stateProp="docStatus" stateValueType="string">
   <state id="CANCELLED" final="true">
     <description>终态</description>
   </state>
   <state id="DRAFT">
-    <description>初始状态；可逆终态（isTerminal=true 但存在出边）</description>
-    <transition id="schedule_DRAFT_to_PLANNED" event="schedule" target="PLANNED"/>
-    <transition id="markUnschedulable_DRAFT_to_UNSCHEDULABLE" event="markUnschedulable" target="UNSCHEDULABLE"/>
+    <description>初始状态</description>
     <transition id="cancel_DRAFT_to_CANCELLED" event="cancel" target="CANCELLED"/>
   </state>
   <state id="FINISHED" final="true">
@@ -18,22 +15,16 @@
     <transition id="unhold_HOLD_to_PLANNED" event="unhold" target="PLANNED"/>
   </state>
   <state id="IN_PROGRESS">
-    <transition id="complete_IN_PROGRESS_to_FINISHED" event="complete" target="FINISHED"/>
     <transition id="cancel_IN_PROGRESS_to_CANCELLED" event="cancel" target="CANCELLED"/>
+    <transition id="complete_IN_PROGRESS_to_FINISHED" event="complete" target="FINISHED"/>
   </state>
   <state id="ON_HOLD">
     <transition id="unhold_ON_HOLD_to_PLANNED" event="unhold" target="PLANNED"/>
   </state>
   <state id="PLANNED">
-    <description>可逆终态（isTerminal=true 但存在出边）</description>
-    <transition id="start_PLANNED_to_IN_PROGRESS" event="start" target="IN_PROGRESS"/>
     <transition id="cancel_PLANNED_to_CANCELLED" event="cancel" target="CANCELLED"/>
-    <transition id="revertToDraft_PLANNED_to_DRAFT" event="revertToDraft" target="DRAFT"/>
     <transition id="hold_PLANNED_to_HOLD" event="hold" target="HOLD"/>
-    <transition id="shortageHold_PLANNED_to_ON_HOLD" event="shortageHold" target="ON_HOLD"/>
-  </state>
-  <state id="UNSCHEDULABLE">
-    <description>可逆终态（isTerminal=true 但存在出边）</description>
-    <transition id="schedule_UNSCHEDULABLE_to_PLANNED" event="schedule" target="PLANNED"/>
+    <transition id="revertToDraft_PLANNED_to_DRAFT" event="revertToDraft" target="DRAFT"/>
+    <transition id="start_PLANNED_to_IN_PROGRESS" event="start" target="IN_PROGRESS"/>
   </state>
 </state-machine>

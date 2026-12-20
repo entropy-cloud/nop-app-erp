@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" ?>
-<!-- 机械抽取自 ErpB2bEdiDocStateMachine.transitions()（tools/extract-state-machines.mjs）；人工修订后请重跑校验 -->
-<!-- final: inferred -->
+<!-- provenance: dynamic (erp-state-machine-guard-table/1 D.json sha256=53377e49cce23c6c116bc5c27f62f41e69ec1f2149645442ea22b250b5f742c4)；生成器 tools/extract-state-machines.mjs（D 驱动）；人工修订后请重跑校验 -->
 <state-machine initial="TO_SEND" stateProp="docStatus" stateValueType="string">
   <state id="ACKNOWLEDGED" final="true">
     <description>终态</description>
@@ -12,26 +11,22 @@
     <description>终态</description>
   </state>
   <state id="ERROR">
-    <description>可逆终态（isTerminal=true 但存在出边）</description>
-    <transition id="retry_ERROR_to_TO_SEND" event="retry" target="TO_SEND"/>
-    <transition id="retry_ERROR_to_RECEIVED" event="retry" target="RECEIVED"/>
     <transition id="cancel_ERROR_to_CANCELLED" event="cancel" target="CANCELLED"/>
   </state>
   <state id="RECEIVED">
-    <description>初始状态；可逆终态（isTerminal=true 但存在出边）</description>
-    <transition id="markError_RECEIVED_to_ERROR" event="markError" target="ERROR"/>
+    <description>初始状态</description>
     <transition id="archive_RECEIVED_to_ARCHIVED" event="archive" target="ARCHIVED"/>
+    <transition id="markError_RECEIVED_to_ERROR" event="markError" target="ERROR"/>
   </state>
   <state id="SENT">
-    <description>可逆终态（isTerminal=true 但存在出边）</description>
+    <transition id="cancel_SENT_to_CANCELLED" event="cancel" target="CANCELLED"/>
     <transition id="markAcknowledged_SENT_to_ACKNOWLEDGED" event="markAcknowledged" target="ACKNOWLEDGED"/>
     <transition id="markError_SENT_to_ERROR" event="markError" target="ERROR"/>
-    <transition id="cancel_SENT_to_CANCELLED" event="cancel" target="CANCELLED"/>
   </state>
   <state id="TO_SEND">
-    <description>初始状态；可逆终态（isTerminal=true 但存在出边）</description>
-    <transition id="markSent_TO_SEND_to_SENT" event="markSent" target="SENT"/>
-    <transition id="markError_TO_SEND_to_ERROR" event="markError" target="ERROR"/>
+    <description>初始状态</description>
     <transition id="cancel_TO_SEND_to_CANCELLED" event="cancel" target="CANCELLED"/>
+    <transition id="markError_TO_SEND_to_ERROR" event="markError" target="ERROR"/>
+    <transition id="markSent_TO_SEND_to_SENT" event="markSent" target="SENT"/>
   </state>
 </state-machine>

@@ -1,29 +1,30 @@
 <?xml version="1.0" encoding="UTF-8" ?>
-<!-- 机械抽取自 ErpFinNotesReceivableStateMachine.transitions()（tools/extract-state-machines.mjs）；人工修订后请重跑校验 -->
-<!-- final: inferred -->
+<!-- provenance: dynamic (erp-state-machine-guard-table/1 D.json sha256=53377e49cce23c6c116bc5c27f62f41e69ec1f2149645442ea22b250b5f742c4)；生成器 tools/extract-state-machines.mjs（D 驱动）；人工修订后请重跑校验 -->
 <state-machine initial="RECEIVED" stateProp="docStatus" stateValueType="string">
   <state id="COLLECTION_PENDING">
-    <transition id="honor_COLLECTION_PENDING_to_HONORED" event="honor" target="HONORED"/>
     <transition id="dishonor_COLLECTION_PENDING_to_DISHONORED" event="dishonor" target="DISHONORED"/>
+    <transition id="honor_COLLECTION_PENDING_to_HONORED" event="honor" target="HONORED"/>
+    <transition id="writeOff_COLLECTION_PENDING_to_WRITE_OFF" event="writeOff" target="WRITE_OFF"/>
   </state>
-  <state id="DISCOUNTED" final="true">
-    <description>终态</description>
+  <state id="DISCOUNTED">
+    <transition id="collect_DISCOUNTED_to_COLLECTION_PENDING" event="collect" target="COLLECTION_PENDING"/>
+    <transition id="writeOff_DISCOUNTED_to_WRITE_OFF" event="writeOff" target="WRITE_OFF"/>
   </state>
   <state id="DISHONORED" final="true">
     <description>终态</description>
   </state>
-  <state id="ENDORSED" final="true">
-    <description>终态</description>
+  <state id="ENDORSED">
+    <transition id="writeOff_ENDORSED_to_WRITE_OFF" event="writeOff" target="WRITE_OFF"/>
   </state>
   <state id="HONORED" final="true">
     <description>终态</description>
   </state>
   <state id="RECEIVED">
-    <description>初始状态；可逆终态（isTerminal=true 但存在出边）</description>
-    <transition id="receive_RECEIVED_to_RECEIVED" event="receive" target="RECEIVED"/>
+    <description>初始状态</description>
+    <transition id="collect_RECEIVED_to_COLLECTION_PENDING" event="collect" target="COLLECTION_PENDING"/>
     <transition id="discount_RECEIVED_to_DISCOUNTED" event="discount" target="DISCOUNTED"/>
     <transition id="endorse_RECEIVED_to_ENDORSED" event="endorse" target="ENDORSED"/>
-    <transition id="collect_RECEIVED_to_COLLECTION_PENDING" event="collect" target="COLLECTION_PENDING"/>
+    <transition id="receive_RECEIVED_to_RECEIVED" event="receive" target="RECEIVED"/>
     <transition id="writeOff_RECEIVED_to_WRITE_OFF" event="writeOff" target="WRITE_OFF"/>
   </state>
   <state id="WRITE_OFF" final="true">

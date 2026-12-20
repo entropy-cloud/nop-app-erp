@@ -1,28 +1,25 @@
 <?xml version="1.0" encoding="UTF-8" ?>
-<!-- 机械抽取自 ErpMdSupplierApprovalStateMachine.transitions()（tools/extract-state-machines.mjs）；人工修订后请重跑校验 -->
+<!-- provenance: dynamic (erp-state-machine-guard-table/1 D.json sha256=53377e49cce23c6c116bc5c27f62f41e69ec1f2149645442ea22b250b5f742c4)；生成器 tools/extract-state-machines.mjs（D 驱动）；人工修订后请重跑校验 -->
+<!-- final: inferred -->
 <state-machine initial="APPLIED" stateProp="docStatus" stateValueType="string">
   <state id="APPLIED">
-    <description>初始状态；可逆终态（isTerminal=true 但存在出边）</description>
+    <description>初始状态</description>
     <transition id="approve_APPLIED_to_APPROVED" event="approve" target="APPROVED"/>
-    <transition id="suspend_APPLIED_to_SUSPENDED" event="suspend" target="SUSPENDED"/>
     <transition id="reject_APPLIED_to_REJECTED" event="reject" target="REJECTED"/>
+    <transition id="suspend_APPLIED_to_SUSPENDED" event="suspend" target="SUSPENDED"/>
   </state>
   <state id="APPROVED">
-    <description>可逆终态（isTerminal=true 但存在出边）</description>
     <transition id="probate_APPROVED_to_PROBATION" event="probate" target="PROBATION"/>
     <transition id="suspend_APPROVED_to_SUSPENDED" event="suspend" target="SUSPENDED"/>
   </state>
   <state id="PROBATION">
-    <description>可逆终态（isTerminal=true 但存在出边）</description>
     <transition id="approve_PROBATION_to_APPROVED" event="approve" target="APPROVED"/>
     <transition id="suspend_PROBATION_to_SUSPENDED" event="suspend" target="SUSPENDED"/>
   </state>
   <state id="REJECTED">
-    <description>可逆终态（isTerminal=true 但存在出边）</description>
     <transition id="apply_REJECTED_to_APPLIED" event="apply" target="APPLIED"/>
   </state>
   <state id="SUSPENDED">
-    <description>可逆终态（isTerminal=true 但存在出边）</description>
     <transition id="reinstate_SUSPENDED_to_APPROVED" event="reinstate" target="APPROVED"/>
   </state>
 </state-machine>

@@ -1,30 +1,20 @@
 <?xml version="1.0" encoding="UTF-8" ?>
-<!-- 机械抽取自 ErpAstAssetStateMachine.transitions()（tools/extract-state-machines.mjs）；人工修订后请重跑校验 -->
+<!-- provenance: dynamic (erp-state-machine-guard-table/1 D.json sha256=53377e49cce23c6c116bc5c27f62f41e69ec1f2149645442ea22b250b5f742c4)；生成器 tools/extract-state-machines.mjs（D 驱动）；人工修订后请重跑校验 -->
 <state-machine initial="DRAFT" stateProp="docStatus" stateValueType="string">
   <state id="DRAFT">
-    <description>初始状态；可逆终态（isTerminal=true 但存在出边）</description>
+    <description>初始状态</description>
     <transition id="capitalize_DRAFT_to_IN_SERVICE" event="capitalize" target="IN_SERVICE"/>
   </state>
   <state id="IDLE">
-    <description>可逆终态（isTerminal=true 但存在出边）</description>
     <transition id="resume_IDLE_to_IN_SERVICE" event="resume" target="IN_SERVICE"/>
-    <transition id="disposeScrap_IDLE_to_SCRAPPED" event="disposeScrap" target="SCRAPPED"/>
-    <transition id="disposeSell_IDLE_to_SOLD" event="disposeSell" target="SOLD"/>
+    <transition id="shortageDispose_IDLE_to_SCRAPPED" event="shortageDispose" target="SCRAPPED"/>
   </state>
   <state id="IN_SERVICE">
-    <description>可逆终态（isTerminal=true 但存在出边）</description>
     <transition id="reverseCapitalize_IN_SERVICE_to_DRAFT" event="reverseCapitalize" target="DRAFT"/>
+    <transition id="shortageDispose_IN_SERVICE_to_SCRAPPED" event="shortageDispose" target="SCRAPPED"/>
     <transition id="suspend_IN_SERVICE_to_IDLE" event="suspend" target="IDLE"/>
-    <transition id="disposeScrap_IN_SERVICE_to_SCRAPPED" event="disposeScrap" target="SCRAPPED"/>
-    <transition id="disposeSell_IN_SERVICE_to_SOLD" event="disposeSell" target="SOLD"/>
-    <transition id="inventoryShortageDisposal_IN_SERVICE_to_SCRAPPED" event="inventoryShortageDisposal" target="SCRAPPED"/>
   </state>
-  <state id="SCRAPPED">
-    <description>可逆终态（isTerminal=true 但存在出边）</description>
-    <transition id="reverseDisposal_SCRAPPED_to_IN_SERVICE" event="reverseDisposal" target="IN_SERVICE"/>
-  </state>
-  <state id="SOLD">
-    <description>可逆终态（isTerminal=true 但存在出边）</description>
-    <transition id="reverseDisposal_SOLD_to_IN_SERVICE" event="reverseDisposal" target="IN_SERVICE"/>
+  <state id="SCRAPPED" final="true">
+    <description>终态</description>
   </state>
 </state-machine>

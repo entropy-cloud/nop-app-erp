@@ -1,22 +1,20 @@
 <?xml version="1.0" encoding="UTF-8" ?>
-<!-- 机械抽取自 ErpPurReturnApprovalStateMachine.transitions()（tools/extract-state-machines.mjs）；人工修订后请重跑校验 -->
+<!-- provenance: dynamic (erp-state-machine-guard-table/1 D.json sha256=53377e49cce23c6c116bc5c27f62f41e69ec1f2149645442ea22b250b5f742c4)；生成器 tools/extract-state-machines.mjs（D 驱动）；人工修订后请重跑校验 -->
 <state-machine initial="UNSUBMITTED" stateProp="docStatus" stateValueType="string">
-  <state id="APPROVED">
-    <description>可逆终态（isTerminal=true 但存在出边）</description>
+  <state id="APPROVED" final="true">
+    <description>终态；可逆终态（isTerminal=true 但存在出边）</description>
     <transition id="reverseApprove_APPROVED_to_REJECTED" event="reverseApprove" target="REJECTED"/>
   </state>
   <state id="REJECTED">
-    <description>可逆终态（isTerminal=true 但存在出边）</description>
     <transition id="submit_REJECTED_to_SUBMITTED" event="submit" target="SUBMITTED"/>
   </state>
   <state id="SUBMITTED">
-    <description>可逆终态（isTerminal=true 但存在出边）</description>
     <transition id="approve_SUBMITTED_to_APPROVED" event="approve" target="APPROVED"/>
     <transition id="reject_SUBMITTED_to_REJECTED" event="reject" target="REJECTED"/>
     <transition id="withdraw_SUBMITTED_to_UNSUBMITTED" event="withdraw" target="UNSUBMITTED"/>
   </state>
   <state id="UNSUBMITTED">
-    <description>初始状态；可逆终态（isTerminal=true 但存在出边）</description>
+    <description>初始状态</description>
     <transition id="submit_UNSUBMITTED_to_SUBMITTED" event="submit" target="SUBMITTED"/>
   </state>
 </state-machine>

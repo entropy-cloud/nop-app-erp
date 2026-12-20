@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" ?>
-<!-- 机械抽取自 ErpFinNotesPayableStateMachine.transitions()（tools/extract-state-machines.mjs）；人工修订后请重跑校验 -->
-<!-- final: inferred -->
+<!-- provenance: dynamic (erp-state-machine-guard-table/1 D.json sha256=53377e49cce23c6c116bc5c27f62f41e69ec1f2149645442ea22b250b5f742c4)；生成器 tools/extract-state-machines.mjs（D 驱动）；人工修订后请重跑校验 -->
 <state-machine initial="ISSUED" stateProp="docStatus" stateValueType="string">
   <state id="DISHONORED" final="true">
     <description>终态</description>
@@ -9,10 +8,10 @@
     <description>终态</description>
   </state>
   <state id="ISSUED">
-    <description>初始状态；可逆终态（isTerminal=true 但存在出边）</description>
-    <transition id="issue_ISSUED_to_ISSUED" event="issue" target="ISSUED"/>
-    <transition id="honor_ISSUED_to_HONORED" event="honor" target="HONORED"/>
+    <description>初始状态</description>
     <transition id="dishonor_ISSUED_to_DISHONORED" event="dishonor" target="DISHONORED"/>
+    <transition id="honor_ISSUED_to_HONORED" event="honor" target="HONORED"/>
+    <transition id="issue_ISSUED_to_ISSUED" event="issue" target="ISSUED"/>
     <transition id="writeOff_ISSUED_to_WRITE_OFF" event="writeOff" target="WRITE_OFF"/>
   </state>
   <state id="WRITE_OFF" final="true">

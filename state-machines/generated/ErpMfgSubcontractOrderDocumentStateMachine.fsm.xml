@@ -1,23 +1,21 @@
 <?xml version="1.0" encoding="UTF-8" ?>
-<!-- 机械抽取自 ErpMfgSubcontractOrderDocumentStateMachine.transitions()（tools/extract-state-machines.mjs）；人工修订后请重跑校验 -->
-<!-- final: inferred -->
+<!-- provenance: dynamic (erp-state-machine-guard-table/1 D.json sha256=53377e49cce23c6c116bc5c27f62f41e69ec1f2149645442ea22b250b5f742c4)；生成器 tools/extract-state-machines.mjs（D 驱动）；人工修订后请重跑校验 -->
 <state-machine initial="DRAFT" stateProp="docStatus" stateValueType="string">
   <state id="APPROVED">
-    <description>可逆终态（isTerminal=true 但存在出边）</description>
-    <transition id="issueMaterials_APPROVED_to_ISSUED" event="issueMaterials" target="ISSUED"/>
     <transition id="cancel_APPROVED_to_CANCELLED" event="cancel" target="CANCELLED"/>
+    <transition id="issueMaterials_APPROVED_to_ISSUED" event="issueMaterials" target="ISSUED"/>
   </state>
   <state id="CANCELLED" final="true">
     <description>终态</description>
   </state>
-  <state id="COMPLETED">
-    <description>可逆终态（isTerminal=true 但存在出边）</description>
+  <state id="COMPLETED" final="true">
+    <description>终态；可逆终态（isTerminal=true 但存在出边）</description>
     <transition id="reverseCompletion_COMPLETED_to_CANCELLED" event="reverseCompletion" target="CANCELLED"/>
   </state>
   <state id="DRAFT">
-    <description>初始状态；可逆终态（isTerminal=true 但存在出边）</description>
-    <transition id="submit_DRAFT_to_SUBMITTED" event="submit" target="SUBMITTED"/>
+    <description>初始状态</description>
     <transition id="cancel_DRAFT_to_CANCELLED" event="cancel" target="CANCELLED"/>
+    <transition id="submit_DRAFT_to_SUBMITTED" event="submit" target="SUBMITTED"/>
   </state>
   <state id="ISSUED">
     <transition id="receiveFinished_ISSUED_to_RECEIVED" event="receiveFinished" target="RECEIVED"/>
@@ -26,13 +24,11 @@
     <transition id="postProcessingFee_RECEIVED_to_COMPLETED" event="postProcessingFee" target="COMPLETED"/>
   </state>
   <state id="REJECTED">
-    <description>可逆终态（isTerminal=true 但存在出边）</description>
     <transition id="submit_REJECTED_to_SUBMITTED" event="submit" target="SUBMITTED"/>
   </state>
   <state id="SUBMITTED">
-    <description>可逆终态（isTerminal=true 但存在出边）</description>
     <transition id="approve_SUBMITTED_to_APPROVED" event="approve" target="APPROVED"/>
-    <transition id="reject_SUBMITTED_to_REJECTED" event="reject" target="REJECTED"/>
     <transition id="cancel_SUBMITTED_to_CANCELLED" event="cancel" target="CANCELLED"/>
+    <transition id="reject_SUBMITTED_to_REJECTED" event="reject" target="REJECTED"/>
   </state>
 </state-machine>

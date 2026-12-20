@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" ?>
-<!-- 机械抽取自 ErpQaNonConformanceStateMachine.transitions()（tools/extract-state-machines.mjs）；人工修订后请重跑校验 -->
-<!-- final: inferred -->
+<!-- provenance: dynamic (erp-state-machine-guard-table/1 D.json sha256=53377e49cce23c6c116bc5c27f62f41e69ec1f2149645442ea22b250b5f742c4)；生成器 tools/extract-state-machines.mjs（D 驱动）；人工修订后请重跑校验 -->
 <state-machine initial="OPEN" stateProp="docStatus" stateValueType="string">
   <state id="CANCELLED" final="true">
     <description>终态</description>
@@ -9,19 +8,16 @@
     <description>终态</description>
   </state>
   <state id="IN_REVIEW">
-    <description>可逆终态（isTerminal=true 但存在出边）</description>
+    <transition id="cancel_IN_REVIEW_to_CANCELLED" event="cancel" target="CANCELLED"/>
     <transition id="resolve_IN_REVIEW_to_RESOLVED" event="resolve" target="RESOLVED"/>
     <transition id="upgradeToRecall_IN_REVIEW_to_ESCALATED_TO_RECALL" event="upgradeToRecall" target="ESCALATED_TO_RECALL"/>
-    <transition id="cancel_IN_REVIEW_to_CANCELLED" event="cancel" target="CANCELLED"/>
   </state>
   <state id="OPEN">
-    <description>初始状态；可逆终态（isTerminal=true 但存在出边）</description>
-    <transition id="submitReview_OPEN_to_IN_REVIEW" event="submitReview" target="IN_REVIEW"/>
+    <description>初始状态</description>
     <transition id="cancel_OPEN_to_CANCELLED" event="cancel" target="CANCELLED"/>
+    <transition id="submitReview_OPEN_to_IN_REVIEW" event="submitReview" target="IN_REVIEW"/>
   </state>
-  <state id="RESOLVED">
-    <description>可逆终态（isTerminal=true 但存在出边）</description>
-    <transition id="postNcr_RESOLVED_to_RESOLVED" event="postNcr" target="RESOLVED"/>
-    <transition id="reverseNcr_RESOLVED_to_RESOLVED" event="reverseNcr" target="RESOLVED"/>
+  <state id="RESOLVED" final="true">
+    <description>终态</description>
   </state>
 </state-machine>

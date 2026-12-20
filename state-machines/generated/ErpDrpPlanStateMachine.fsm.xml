@@ -1,19 +1,16 @@
 <?xml version="1.0" encoding="UTF-8" ?>
-<!-- 机械抽取自 ErpDrpPlanStateMachine.transitions()（tools/extract-state-machines.mjs）；人工修订后请重跑校验 -->
-<!-- final: inferred -->
+<!-- provenance: dynamic (erp-state-machine-guard-table/1 D.json sha256=53377e49cce23c6c116bc5c27f62f41e69ec1f2149645442ea22b250b5f742c4)；生成器 tools/extract-state-machines.mjs（D 驱动）；人工修订后请重跑校验 -->
 <state-machine initial="DRAFT" stateProp="docStatus" stateValueType="string">
   <state id="APPROVED">
-    <description>可逆终态（isTerminal=true 但存在出边）</description>
-    <transition id="resetToDraft_APPROVED_to_DRAFT" event="resetToDraft" target="DRAFT"/>
     <transition id="advanceToExecuted_APPROVED_to_EXECUTED" event="advanceToExecuted" target="EXECUTED"/>
+    <transition id="resetToDraft_APPROVED_to_DRAFT" event="resetToDraft" target="DRAFT"/>
   </state>
   <state id="COMPUTED">
-    <description>可逆终态（isTerminal=true 但存在出边）</description>
     <transition id="approvePlan_COMPUTED_to_APPROVED" event="approvePlan" target="APPROVED"/>
     <transition id="resetToDraft_COMPUTED_to_DRAFT" event="resetToDraft" target="DRAFT"/>
   </state>
   <state id="DRAFT">
-    <description>初始状态；可逆终态（isTerminal=true 但存在出边）</description>
+    <description>初始状态</description>
     <transition id="runDrp_DRAFT_to_COMPUTED" event="runDrp" target="COMPUTED"/>
   </state>
   <state id="EXECUTED" final="true">

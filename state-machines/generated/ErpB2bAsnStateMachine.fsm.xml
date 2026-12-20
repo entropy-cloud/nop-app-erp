@@ -1,13 +1,11 @@
 <?xml version="1.0" encoding="UTF-8" ?>
-<!-- 机械抽取自 ErpB2bAsnStateMachine.transitions()（tools/extract-state-machines.mjs）；人工修订后请重跑校验 -->
-<!-- final: inferred -->
+<!-- provenance: dynamic (erp-state-machine-guard-table/1 D.json sha256=53377e49cce23c6c116bc5c27f62f41e69ec1f2149645442ea22b250b5f742c4)；生成器 tools/extract-state-machines.mjs（D 驱动）；人工修订后请重跑校验 -->
 <state-machine initial="RECEIVED" stateProp="docStatus" stateValueType="string">
   <state id="MATCHED">
-    <description>可逆终态（isTerminal=true 但存在出边）</description>
     <transition id="createReceiveFromAsn_MATCHED_to_RECEIVED_TO_STOCK" event="createReceiveFromAsn" target="RECEIVED_TO_STOCK"/>
   </state>
   <state id="RECEIVED">
-    <description>初始状态；可逆终态（isTerminal=true 但存在出边）</description>
+    <description>初始状态</description>
     <transition id="matchPurchaseOrder_RECEIVED_to_MATCHED" event="matchPurchaseOrder" target="MATCHED"/>
   </state>
   <state id="RECEIVED_TO_STOCK" final="true">

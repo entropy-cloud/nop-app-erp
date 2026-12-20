@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8" ?>
-<!-- 机械抽取自 ErpAstMergeDocumentStateMachine.transitions()（tools/extract-state-machines.mjs）；人工修订后请重跑校验 -->
-<!-- final: inferred -->
+<!-- provenance: dynamic (erp-state-machine-guard-table/1 D.json sha256=53377e49cce23c6c116bc5c27f62f41e69ec1f2149645442ea22b250b5f742c4)；生成器 tools/extract-state-machines.mjs（D 驱动）；人工修订后请重跑校验 -->
 <state-machine initial="DRAFT" stateProp="docStatus" stateValueType="string">
   <state id="ACTIVE" final="true">
-    <description>终态</description>
+    <description>终态；可逆终态（isTerminal=true 但存在出边）</description>
+    <transition id="approve_ACTIVE_to_ACTIVE" event="approve" target="ACTIVE"/>
   </state>
   <state id="DRAFT">
-    <description>初始状态；可逆终态（isTerminal=true 但存在出边）</description>
+    <description>初始状态</description>
     <transition id="approve_DRAFT_to_ACTIVE" event="approve" target="ACTIVE"/>
   </state>
 </state-machine>

@@ -1,21 +1,18 @@
 <?xml version="1.0" encoding="UTF-8" ?>
-<!-- 机械抽取自 ErpPrjTaskStateMachine.transitions()（tools/extract-state-machines.mjs）；人工修订后请重跑校验 -->
-<!-- final: inferred -->
+<!-- provenance: dynamic (erp-state-machine-guard-table/1 D.json sha256=53377e49cce23c6c116bc5c27f62f41e69ec1f2149645442ea22b250b5f742c4)；生成器 tools/extract-state-machines.mjs（D 驱动）；人工修订后请重跑校验 -->
 <state-machine initial="TODO" stateProp="docStatus" stateValueType="string">
   <state id="BLOCKED">
-    <description>可逆终态（isTerminal=true 但存在出边）</description>
     <transition id="unblock_BLOCKED_to_IN_PROGRESS" event="unblock" target="IN_PROGRESS"/>
   </state>
   <state id="DONE" final="true">
     <description>终态</description>
   </state>
   <state id="IN_PROGRESS">
-    <description>可逆终态（isTerminal=true 但存在出边）</description>
-    <transition id="complete_IN_PROGRESS_to_DONE" event="complete" target="DONE"/>
     <transition id="block_IN_PROGRESS_to_BLOCKED" event="block" target="BLOCKED"/>
+    <transition id="complete_IN_PROGRESS_to_DONE" event="complete" target="DONE"/>
   </state>
   <state id="TODO">
-    <description>初始状态；可逆终态（isTerminal=true 但存在出边）</description>
+    <description>初始状态</description>
     <transition id="start_TODO_to_IN_PROGRESS" event="start" target="IN_PROGRESS"/>
   </state>
 </state-machine>

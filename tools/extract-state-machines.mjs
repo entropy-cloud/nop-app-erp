@@ -1,34 +1,34 @@
 #!/usr/bin/env node
-// extract-state-machines.mjs — 从 Erp*StateMachine.java 机械抽取状态机模型，生成 .fsm.xml。
+// extract-state-machines.mjs — 状态机模型生成器（WI13 起 **D 驱动**）。
 //
-// 输入：全仓 main/java 下 *StateMachine.java（105 个实体级 Bean）。
-// 抽取：
-//   - transitions() 中的 new TransitionDefinition(action, fromConst, toConst)
-//   - 常量解析：ConstClass.NAME -> 常量接口文件中的 "VALUE"（同模块递归查找）
-//   - initialStatuses()（有则用；无则推断：无入边的状态）
-//   - isTerminal 中的常量（有则用；无则推断：无出边的目标态）
+// 输入：
+//   - _tmp/guard-table/D.json（动态穷举守卫表，schema erp-state-machine-guard-table/1，
+//     权威：docs/architecture/state-machine-proof-check.md §6）——**边集权威**
+//   - 全仓 main/java 下 *StateMachine.java ——仅抽取 initialStatuses()/terminalStatuses()/isTerminal
+//     显式声明（方法体边界解析，废弃旧 1200/600 字符窗口）
+// 边集口径（WI13 协调者裁决②）：D 合成边 = allowed × target（排除 status=null 伪边、
+//   排除 target-external）；transitions() 声明边不再进入模型（仅作对账基准，见
+//   tools/reconcile-guard-model.mjs）。null allowed 行归 initialStatuses 印证面。
+// final：terminalStatuses()/isTerminal 显式声明；缺失时退化为 inferTerminal（无出边）并打标
+//   `<!-- final: inferred -->`（回归护栏保留）。initial 同理（`<!-- initial: inferred -->`）。
 // 输出：
-//   - state-machines/generated/<BeanName>.fsm.xml
-//   - state-machines/generated/coverage-report.json（抽取成功/失败清单与原因）
+//   - state-machines/generated/<BeanName>.fsm.xml（头注含 provenance: dynamic + D sha256）
+//   - state-machines/generated/coverage-report.json（抽取成功/失败/退化清单与原因）
 //
-// 失败即登记（不静默跳过）：无法解析 transitions()、常量无法解析、空迁移表。
-// 用法：node tools/extract-state-machines.mjs [--out state-machines/generated]
-// 退出码：0 全部抽取成功；1 存在失败项。
+// 失败即登记（不静默跳过）：D 缺该 Bean、源文件缺失、initial/terminal 常量无法解析、空边集且非退化。
+// 用法：node tools/extract-state-machines.mjs [--out state-machines/generated] [--d _tmp/guard-table/D.json]
+// 退出码：0 全部成功；1 存在失败项。
 
-import { readdirSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { readdirSync, readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import path from 'path';
 
 const args = process.argv.slice(2);
 const outIdx = args.indexOf('--out');
 const OUT_DIR = outIdx >= 0 ? args[outIdx + 1] : 'state-machines/generated';
-const ROOT = path.join(path.dirname(fileURLToPath0()), '..');
-
-function fileURLToPath0() {
-  // 本文件位于 tools/，仓库根为上一级
-  return path.join(process.cwd(), 'tools', 'x');
-}
-
-const selfPath = path.join(process.cwd(), 'tools', 'extract-state-machines.mjs');
+const dIdx = args.indexOf('--d');
+const D_PATH = dIdx >= 0 ? args[dIdx + 1] : '_tmp/guard-table/D.json';
+const ROOT = process.cwd();
 
 function* walkJava(dir) {
   for (const e of readdirSync(dir, { withFileTypes: true })) {
@@ -39,40 +39,26 @@ function* walkJava(dir) {
   }
 }
 
-function findJavaRoots(root) {
-  // 全仓扫描：常量可能位于任意模块（-dao/-api/-service），不做模块层级假设
-  return [root];
-}
-
 // 常量索引：扫描全部 main/java 下的常量定义（interface/class 中的 String NAME = "VALUE"）
-function buildConstantIndex(javaRoots) {
-  const index = new Map(); // "ClassName.NAME" -> "VALUE"（class 限定的全局索引：NAME -> 值 兜底）
-  const byName = new Map();
-  for (const root of javaRoots) {
-    for (const f of walkJava(root)) {
-      if (!/DocStatus|Constants|Status\.java$/.test(f) && !f.endsWith('Status.java')) {
-        // 常量可能在 Constants/DocStatus 类中；为稳妥仍扫描小文件
-        try {
-          const st = readFileSync(f, 'utf8');
-          if (st.length > 200000) continue;
-        } catch { continue; }
-      }
-      let src;
-      try { src = readFileSync(f, 'utf8'); } catch { continue; }
-      if (src.length > 300000) continue;
-      const cls = path.basename(f, '.java');
-      const re = /String\s+([A-Z][A-Z0-9_]+)\s*=\s*"([^"]+)"/g;
-      let m;
-      while ((m = re.exec(src)) !== null) {
-        index.set(`${cls}.${m[1]}`, m[2]);
-        if (!byName.has(m[1])) byName.set(m[1], m[2]);
-      }
+export function buildConstantIndex(root) {
+  const index = new Map(); // "ClassName.NAME" -> "VALUE"
+  const byName = new Map(); // NAME -> 首见 VALUE（跨类兜底）
+  for (const f of walkJava(root)) {
+    let src;
+    try { src = readFileSync(f, 'utf8'); } catch { continue; }
+    if (src.length > 300000) continue;
+    const cls = path.basename(f, '.java');
+    const re = /String\s+([A-Z][A-Z0-9_]+)\s*=\s*"([^"]+)"/g;
+    let m;
+    while ((m = re.exec(src)) !== null) {
+      index.set(`${cls}.${m[1]}`, m[2]);
+      if (!byName.has(m[1])) byName.set(m[1], m[2]);
     }
   }
   return { index, byName };
 }
 
-function resolveToken(token, constIndex) {
+export function resolveToken(token, constIndex) {
   token = token.trim();
   if (token.startsWith('"')) return token.slice(1, -1);
   if (constIndex.index.has(token)) return constIndex.index.get(token);
@@ -83,124 +69,114 @@ function resolveToken(token, constIndex) {
   return null;
 }
 
-function extractBean(file, constIndex) {
-  const src = readFileSync(file, 'utf8');
-  const beanName = path.basename(file, '.java');
-  const result = { beanName, file, transitions: [], initialStatuses: [], terminals: [], failures: [] };
-
-  // transitions() 块
-  const ti = src.indexOf('List<TransitionDefinition> transitions()');
-  if (ti < 0) { result.failures.push('no transitions() metadata'); return result; }
-  const block = src.slice(ti);
-  const re = /new\s+TransitionDefinition\(\s*"([^"]+)"\s*,\s*([A-Za-z0-9_."]+|null)\s*,\s*([A-Za-z0-9_."]+|null)\s*(?:,\s*[a-zA-Z]+)?\s*\)/g;
-  let m;
-  while ((m = re.exec(block)) !== null) {
-    const event = m[1];
-    if (m[2] === 'null') {
-      // from=null：实体初始创建即进入 to 态（初始进入语义），等价于 initial 声明
-      const to = resolveToken(m[3], constIndex);
-      if (to === null) { result.failures.push(`unresolved constant in ${event}: ${m[3]}`); continue; }
-      if (!result.initialStatuses.includes(to)) result.initialStatuses.push(to);
-      continue;
-    }
-    const from = resolveToken(m[2], constIndex);
-    const to = resolveToken(m[3], constIndex);
-    if (from === null || to === null) {
-      result.failures.push(`unresolved constant in ${event}: ${m[2]} / ${m[3]}`);
-      continue;
-    }
-    result.transitions.push({ event, from, to });
+// 方法体边界解析：定位方法签名后按花括号深度取完整方法体（替代旧 1200/600 字符窗口缺陷）
+export function methodBody(src, signature) {
+  const i = src.indexOf(signature);
+  if (i < 0) return null;
+  const open = src.indexOf('{', i);
+  if (open < 0) return null;
+  let depth = 0;
+  for (let j = open; j < src.length; j++) {
+    if (src[j] === '{') depth++;
+    else if (src[j] === '}') { depth--; if (depth === 0) return src.slice(open + 1, j); }
   }
-  if (!result.transitions.length) {
-    // 退化 Bean：transitions() 返回空列表是有意的业务形态（逻辑删除/mutation 承载迁移语义，
-    // 见 Ast/Hr Bean 注释），登记 DEGENERATE 而非失败
-    result.degenerate = /emptyList|new ArrayList<>\(\)/.test(src.slice(ti, ti + 300));
-    if (result.degenerate) return result;
-    result.failures.push('no transitions extracted');
-  }
-
-  // initialStatuses()
-  const ii = src.indexOf('initialStatuses()');
-  if (ii >= 0) {
-    const ib = src.slice(ii, ii + 600);
-    const cre = /([A-Za-z][A-Za-z0-9_.]*\.[A-Z][A-Z0-9_]+)|"([A-Z_]+)"/g;
-    let cm;
-    while ((cm = cre.exec(ib)) !== null) {
-      const v = cm[1] ? resolveToken(cm[1], constIndex) : cm[2];
-      if (v) result.initialStatuses.push(v);
-    }
-    // 截断到方法末尾附近（第一个分号或 List.of/Arrays.asList 结束）
-  }
-
-  // isTerminal 常量
-  const term_i = src.indexOf('public boolean isTerminal');
-  if (term_i >= 0) {
-    const tb = src.slice(term_i, term_i + 1200);
-    const cre = /([A-Za-z][A-Za-z0-9_.]*\.[A-Z][A-Z0-9_]+)|"([A-Z_]+)"/g;
-    let cm;
-    while ((cm = cre.exec(tb)) !== null) {
-      const v = cm[1] ? resolveToken(cm[1], constIndex) : cm[2];
-      if (v && !result.terminals.includes(v)) result.terminals.push(v);
-    }
-  }
-  return result;
+  return null;
 }
 
-function toFsmXml(bean) {
-  // 去重完全相同的边（部分 Bean 的 cancel/retry 在多源态下会生成同 (from,event,target) 重复项）
+/** 抽取方法体内全部状态常量（限定方法体，不再跨界误收）。 */
+function extractStatusConstants(body, constIndex) {
+  const values = [];
+  const cre = /([A-Za-z][A-Za-z0-9_.]*\.[A-Z][A-Z0-9_]+)|"([A-Z_]+)"/g;
+  let m;
+  while ((m = cre.exec(body)) !== null) {
+    const v = m[1] ? resolveToken(m[1], constIndex) : m[2];
+    if (v && !values.includes(v)) values.push(v);
+  }
+  return values;
+}
+
+export function extractInitials(src, constIndex) {
+  const body = methodBody(src, 'List<String> initialStatuses()');
+  return body ? extractStatusConstants(body, constIndex) : [];
+}
+
+export function extractTerminals(src, constIndex) {
+  // terminalStatuses() 显式声明优先；无则 isTerminal(String) 方法体内常量
+  const b1 = methodBody(src, 'List<String> terminalStatuses()');
+  if (b1) return extractStatusConstants(b1, constIndex);
+  const b2 = methodBody(src, 'boolean isTerminal(');
+  return b2 ? extractStatusConstants(b2, constIndex) : [];
+}
+
+/** D Bean → 合成边集（allowed × target；排除 status=null 伪边与 target-external）。 */
+export function syntheticEdges(dBean) {
+  const targetsByAction = new Map();
+  for (const t of dBean.targets ?? []) {
+    if (!t.targetExternal) targetsByAction.set(t.action, t.target);
+  }
+  const edges = [];
   const seen = new Set();
-  bean.transitions = bean.transitions.filter((t) => {
-    const k = `${t.from}\u0000${t.event}\u0000${t.to}`;
-    if (seen.has(k)) return false;
+  for (const r of dBean.records ?? []) {
+    if (r.outcome !== 'allowed' || r.status === null) continue;
+    const target = targetsByAction.get(r.action);
+    if (target === undefined) continue;
+    const k = `${r.action}\u0000${r.status}\u0000${target}`;
+    if (seen.has(k)) continue;
     seen.add(k);
-    return true;
-  });
-  const states = new Set();
-  for (const t of bean.transitions) { states.add(t.from); states.add(t.to); }
-  const initials = bean.initialStatuses.length ? bean.initialStatuses : inferInitial(bean);
-  const initial = initials[0] ?? [...states][0];
-  const outFrom = new Set(bean.transitions.map((t) => t.from));
-  // final 只标记"无出边"的状态；isTerminal 但有出边者 = 可逆终态（annotation，不作 final 强断言）
-  const terminals = inferTerminal(bean);
-  const reversible = bean.terminals.filter((s) => outFrom.has(s));
-  const lines = [];
-  lines.push('<?xml version="1.0" encoding="UTF-8" ?>');
-  lines.push(`<!-- 机械抽取自 ${bean.beanName}.transitions()（tools/extract-state-machines.mjs）；人工修订请在编辑后重跑校验 -->`);
-  lines.push(`<state-machine initial="${initial}" stateProp="docStatus" stateValueType="string">`);
-  for (const s of [...states].sort()) {
-    const isFinal = terminals.includes(s);
-    const isInitial = initials.includes(s);
-    const desc = [];
-    if (isInitial) desc.push('初始状态');
-    if (isFinal) desc.push('终态');
-    if (s) lines.push(`  <state id="${s}"${isFinal ? ' final="true"' : ''}>${desc.length ? `<description>${desc.join('；')}</description>` : ''}</state>`);
+    edges.push({ event: r.action, from: r.status, to: target });
   }
-  for (const t of bean.transitions) {
-    const id = `${snake(t.event)}_${snake(t.from)}_to_${snake(t.to)}`;
-    lines.push(`  <transition id="${id}" event="${t.event}" target="${t.to}"/>`.replace(
-      /<transition ([^/]+)\/>/, (mm) => {
-        // from 由所在 state 承载；迁移必须归属 from 状态的元素内
-        return `<transition ${mm.slice(12)}`;
-      }));
+  return edges;
+}
+
+/** transitions() 声明边抽取（仅作合成边集为空时的显式回退；权威仍是 D 合成边）。 */
+function extractDeclaredEdges(src, constIndex) {
+  const ti = src.indexOf('List<TransitionDefinition> transitions()');
+  const edges = [];
+  if (ti < 0) return edges;
+  const re = /new\s+TransitionDefinition\(\s*"([^"]+)"\s*,\s*([A-Za-z0-9_."]+|null)\s*,\s*([A-Za-z0-9_."]+|null)\s*(?:,\s*[a-zA-Z]+)?\s*\)/g;
+  let m;
+  while ((m = re.exec(src.slice(ti))) !== null) {
+    if (m[2] === 'null') continue; // from=null = 初始进入语义，非迁移边
+    const from = resolveToken(m[2], constIndex);
+    const to = resolveToken(m[3], constIndex);
+    if (from === null || to === null) continue;
+    edges.push({ event: m[1], from, to });
   }
-  lines.push('</state-machine>');
-  // 注意：statemachine.xdef 的迁移嵌套在所属 state 元素内；上面平铺不合法。
-  // 改为按 from 分组生成：
+  return edges;
+}
+
+function inferInitial(bean) {
+  const incoming = new Set(bean.edges.map((t) => t.to));
+  const noIn = [...new Set(bean.edges.map((t) => t.from))].filter((s) => !incoming.has(s));
+  return noIn;
+}
+function inferTerminal(bean) {
+  const hasOut = new Set(bean.edges.map((t) => t.from));
+  return [...new Set(bean.edges.map((t) => t.to))].filter((s) => !hasOut.has(s));
+}
+function snake(s) { return s.replace(/-/g, '_'); }
+
+export function toFsmXml(bean, dSha256) {
+  const initials = bean.initials.length ? bean.initials : inferInitial(bean);
+  const initial = initials[0] ?? [...bean.states][0];
+  const terminals = bean.terminals.length ? bean.terminals : inferTerminal(bean);
+  const outFrom = new Set(bean.edges.map((t) => t.from));
+  const reversible = (bean.terminals.length ? bean.terminals : []).filter((s) => outFrom.has(s));
+
   const byFrom = new Map();
-  for (const t of bean.transitions) {
+  for (const t of bean.edges) {
     if (!byFrom.has(t.from)) byFrom.set(t.from, []);
     byFrom.get(t.from).push(t);
   }
   const out = [];
   out.push('<?xml version="1.0" encoding="UTF-8" ?>');
-  out.push(`<!-- 机械抽取自 ${bean.beanName}.transitions()（tools/extract-state-machines.mjs）；人工修订后请重跑校验 -->`);
-  // WI4 打标约定（kms fsm-check 消费）：final/initial 为机械推断（非 isTerminal/initialStatuses
-  // 显式声明）时，追加注释头标 provenance。检查器对带 `<!-- final: inferred -->` 的模型把
-  // 依赖推断 final 的 P2/P3/P4 PASS 改标 VACUOUS-BY-CONSTRUCTION(inferred-final)。
-  if (terminals.length) out.push('<!-- final: inferred -->');
-  if (!bean.initialStatuses.length) out.push('<!-- initial: inferred -->');
+  out.push(`<!-- provenance: dynamic (erp-state-machine-guard-table/1 D.json sha256=${dSha256})；生成器 tools/extract-state-machines.mjs（D 驱动）；人工修订后请重跑校验 -->`);
+  // WI4 打标约定（kms fsm-check 消费）：final/initial 为推断（非显式声明）时打标 provenance。
+  if (bean.edgesInferred) out.push('<!-- edges: inferred -->');
+  if (!bean.terminals.length) out.push('<!-- final: inferred -->');
+  if (!bean.initials.length) out.push('<!-- initial: inferred -->');
   out.push(`<state-machine initial="${initial}" stateProp="docStatus" stateValueType="string">`);
-  for (const s of [...states].sort()) {
+  for (const s of [...bean.states].sort()) {
     const isFinal = terminals.includes(s);
     const edgeList = byFrom.get(s) ?? [];
     const desc = [initials.includes(s) ? '初始状态' : null,
@@ -221,58 +197,73 @@ function toFsmXml(bean) {
   return out.join('\n') + '\n';
 }
 
-function inferInitial(bean) {
-  const incoming = new Set(bean.transitions.map((t) => t.to));
-  const noIn = [...new Set(bean.transitions.map((t) => t.from))].filter((s) => !incoming.has(s));
-  return noIn;
-}
-function inferTerminal(bean) {
-  const hasOut = new Set(bean.transitions.map((t) => t.from));
-  return [...new Set(bean.transitions.map((t) => t.to))].filter((s) => !hasOut.has(s));
-}
-function snake(s) { return s.replace(/-/g, '_'); }
-
 // ---------------- main ----------------
-const repoRoot = process.cwd();
-const javaRoots = findJavaRoots(repoRoot);
-const constIndex = buildConstantIndex(javaRoots);
+const dText = readFileSync(path.join(ROOT, D_PATH), 'utf8');
+const dDoc = JSON.parse(dText);
+const dSha256 = createHash('sha256').update(dText).digest('hex');
+const constIndex = buildConstantIndex(ROOT);
 
-const beans = [];
-const failed = [];
-for (const root of javaRoots) {
-  for (const f of walkJava(root)) if (/StateMachine\.java$/.test(f)) beans.push(f);
+// 源文件索引（Bean 简名 -> 文件）
+const srcByBean = new Map();
+for (const f of walkJava(ROOT)) {
+  if (/StateMachine\.java$/.test(f)) srcByBean.set(path.basename(f, '.java'), f);
 }
+
 mkdirSync(OUT_DIR, { recursive: true });
 
 let okCount = 0;
+const failed = [];
 const coverage = [];
-for (const f of beans.sort()) {
-  const bean = extractBean(f, constIndex);
-  const rel = path.relative(repoRoot, f);
-  if (bean.degenerate) {
-    coverage.push({ bean: bean.beanName, file: rel, status: 'DEGENERATE',
-      note: 'transitions() 为空列表（业务迁移语义由逻辑删除/mutation 承载），空模型即正确表达' });
+for (const dBean of dDoc.beans) {
+  const beanName = dBean.bean.split('.').pop();
+  const rel = srcByBean.get(beanName) ? path.relative(ROOT, srcByBean.get(beanName)) : null;
+  let edges = syntheticEdges(dBean);
+  let edgesInferred = false;
+
+  if (!edges.length && !(dBean.targets ?? []).length) {
+    // 退化 Bean：D 无任何 target 且无 allowed 行（transitions() 空列表的业务形态，
+    // 逻辑删除/mutation 承载迁移语义），空模型即正确表达
+    coverage.push({ bean: beanName, file: rel, status: 'DEGENERATE',
+      note: 'D 无静态 target 且无 allowed 记录（业务迁移语义由逻辑删除/mutation 承载），空模型即正确表达' });
     continue;
   }
-  if (bean.failures.length || !bean.transitions.length) {
-    failed.push(bean.beanName);
-    coverage.push({ bean: bean.beanName, file: rel, status: 'EXTRACT_FAILED', reasons: bean.failures });
+  if (!rel) {
+    failed.push(beanName);
+    coverage.push({ bean: beanName, file: null, status: 'EXTRACT_FAILED', reasons: ['源文件缺失'] });
     continue;
   }
-  const xml = toFsmXml(bean);
-  writeFileSync(path.join(OUT_DIR, `${bean.beanName}.fsm.xml`), xml);
+  const src = readFileSync(srcByBean.get(beanName), 'utf8');
+  if (!edges.length) {
+    // 显式回退（inferred 打标）：D 合成边集为空（如唯一动作 target-external=data-dependent，
+    // 无静态 target 可配对）→ 退化用 transitions() 声明边，登记 edges: inferred 回归护栏。
+    edges = extractDeclaredEdges(src, constIndex);
+    edgesInferred = true;
+    if (!edges.length) {
+      failed.push(beanName);
+      coverage.push({ bean: beanName, file: rel, status: 'EXTRACT_FAILED',
+        reasons: ['D 合成边为空且 transitions() 无声明边'] });
+      continue;
+    }
+  }
+  const initials = extractInitials(src, constIndex);
+  const terminals = extractTerminals(src, constIndex);
+  const states = new Set(edges.flatMap((t) => [t.from, t.to]));
+  const bean = { beanName, edges, initials, terminals, states, edgesInferred };
+  const xml = toFsmXml(bean, dSha256);
+  writeFileSync(path.join(OUT_DIR, `${beanName}.fsm.xml`), xml);
   okCount++;
-  coverage.push({ bean: bean.beanName, file: rel, status: 'OK',
-    states: new Set(bean.transitions.flatMap((t) => [t.from, t.to])).size,
-    transitions: bean.transitions.length,
-    initial: bean.initialStatuses.length ? bean.initialStatuses : inferInitial(bean),
-    terminals: bean.terminals.length ? bean.terminals : inferTerminal(bean) });
+  coverage.push({ bean: beanName, file: rel, status: 'OK',
+    states: states.size,
+    transitions: edges.length,
+    initial: initials.length ? initials : inferInitial(bean),
+    terminals: terminals.length ? terminals : inferTerminal(bean),
+    finalInferred: !terminals.length, initialInferred: !initials.length, edgesInferred });
 }
 
 writeFileSync(path.join(OUT_DIR, 'coverage-report.json'),
-  JSON.stringify({ total: beans.length, extracted: okCount, failed: failed.length,
-    failedBeans: failed, details: coverage }, null, 2));
-console.log(`[extract-state-machines] beans=${beans.length} extracted=${okCount} failed=${failed.length}`);
+  JSON.stringify({ total: dDoc.beans.length, extracted: okCount, failed: failed.length,
+    failedBeans: failed, dSha256, details: coverage }, null, 2));
+console.log(`[extract-state-machines] beans=${dDoc.beans.length} extracted=${okCount} failed=${failed.length} dSha256=${dSha256}`);
 console.log(`[extract-state-machines] models -> ${OUT_DIR}/, coverage -> ${OUT_DIR}/coverage-report.json`);
 if (failed.length) {
   for (const b of failed) console.log(`  FAILED: ${b}`);

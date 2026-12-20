@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" ?>
-<!-- 机械抽取自 ErpMfgJobCardStateMachine.transitions()（tools/extract-state-machines.mjs）；人工修订后请重跑校验 -->
-<!-- final: inferred -->
+<!-- provenance: dynamic (erp-state-machine-guard-table/1 D.json sha256=53377e49cce23c6c116bc5c27f62f41e69ec1f2149645442ea22b250b5f742c4)；生成器 tools/extract-state-machines.mjs（D 驱动）；人工修订后请重跑校验 -->
 <state-machine initial="OPEN" stateProp="docStatus" stateValueType="string">
   <state id="CANCELLED" final="true">
     <description>终态</description>
@@ -9,24 +8,21 @@
     <description>终态</description>
   </state>
   <state id="ON_HOLD">
-    <description>可逆终态（isTerminal=true 但存在出边）</description>
-    <transition id="submitJob_ON_HOLD_to_SUBMITTED" event="submitJob" target="SUBMITTED"/>
-    <transition id="resumeJob_ON_HOLD_to_WORK_IN_PROGRESS" event="resumeJob" target="WORK_IN_PROGRESS"/>
     <transition id="cancelJob_ON_HOLD_to_CANCELLED" event="cancelJob" target="CANCELLED"/>
+    <transition id="resumeJob_ON_HOLD_to_WORK_IN_PROGRESS" event="resumeJob" target="WORK_IN_PROGRESS"/>
+    <transition id="submitJob_ON_HOLD_to_SUBMITTED" event="submitJob" target="SUBMITTED"/>
   </state>
   <state id="OPEN">
-    <description>初始状态；可逆终态（isTerminal=true 但存在出边）</description>
-    <transition id="startJob_OPEN_to_WORK_IN_PROGRESS" event="startJob" target="WORK_IN_PROGRESS"/>
+    <description>初始状态</description>
     <transition id="cancelJob_OPEN_to_CANCELLED" event="cancelJob" target="CANCELLED"/>
+    <transition id="startJob_OPEN_to_WORK_IN_PROGRESS" event="startJob" target="WORK_IN_PROGRESS"/>
   </state>
   <state id="SUBMITTED">
-    <description>可逆终态（isTerminal=true 但存在出边）</description>
     <transition id="completeJob_SUBMITTED_to_COMPLETED" event="completeJob" target="COMPLETED"/>
   </state>
   <state id="WORK_IN_PROGRESS">
-    <description>可逆终态（isTerminal=true 但存在出边）</description>
-    <transition id="submitJob_WORK_IN_PROGRESS_to_SUBMITTED" event="submitJob" target="SUBMITTED"/>
-    <transition id="holdJob_WORK_IN_PROGRESS_to_ON_HOLD" event="holdJob" target="ON_HOLD"/>
     <transition id="cancelJob_WORK_IN_PROGRESS_to_CANCELLED" event="cancelJob" target="CANCELLED"/>
+    <transition id="holdJob_WORK_IN_PROGRESS_to_ON_HOLD" event="holdJob" target="ON_HOLD"/>
+    <transition id="submitJob_WORK_IN_PROGRESS_to_SUBMITTED" event="submitJob" target="SUBMITTED"/>
   </state>
 </state-machine>

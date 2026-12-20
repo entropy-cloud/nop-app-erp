@@ -1,11 +1,9 @@
 <?xml version="1.0" encoding="UTF-8" ?>
-<!-- 机械抽取自 ErpQaRecallStateMachine.transitions()（tools/extract-state-machines.mjs）；人工修订后请重跑校验 -->
-<!-- final: inferred -->
+<!-- provenance: dynamic (erp-state-machine-guard-table/1 D.json sha256=53377e49cce23c6c116bc5c27f62f41e69ec1f2149645442ea22b250b5f742c4)；生成器 tools/extract-state-machines.mjs（D 驱动）；人工修订后请重跑校验 -->
 <state-machine initial="OPEN" stateProp="docStatus" stateValueType="string">
   <state id="APPROVED">
-    <description>可逆终态（isTerminal=true 但存在出边）</description>
-    <transition id="locateTargets_APPROVED_to_IN_PROGRESS" event="locateTargets" target="IN_PROGRESS"/>
     <transition id="cancel_APPROVED_to_CANCELLED" event="cancel" target="CANCELLED"/>
+    <transition id="locateTargets_APPROVED_to_IN_PROGRESS" event="locateTargets" target="IN_PROGRESS"/>
   </state>
   <state id="CANCELLED" final="true">
     <description>终态</description>
@@ -14,14 +12,12 @@
     <description>终态</description>
   </state>
   <state id="IN_PROGRESS">
-    <description>可逆终态（isTerminal=true 但存在出边）</description>
-    <transition id="close_IN_PROGRESS_to_CLOSED" event="close" target="CLOSED"/>
     <transition id="cancel_IN_PROGRESS_to_CANCELLED" event="cancel" target="CANCELLED"/>
+    <transition id="close_IN_PROGRESS_to_CLOSED" event="close" target="CLOSED"/>
   </state>
   <state id="OPEN">
-    <description>初始状态；可逆终态（isTerminal=true 但存在出边）</description>
+    <description>初始状态</description>
     <transition id="approve_OPEN_to_APPROVED" event="approve" target="APPROVED"/>
-    <transition id="reject_OPEN_to_CANCELLED" event="reject" target="CANCELLED"/>
     <transition id="cancel_OPEN_to_CANCELLED" event="cancel" target="CANCELLED"/>
   </state>
 </state-machine>

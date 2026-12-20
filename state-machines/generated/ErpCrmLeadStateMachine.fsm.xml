@@ -1,27 +1,27 @@
 <?xml version="1.0" encoding="UTF-8" ?>
-<!-- 机械抽取自 ErpCrmLeadStateMachine.transitions()（tools/extract-state-machines.mjs）；人工修订后请重跑校验 -->
-<!-- final: inferred -->
+<!-- provenance: dynamic (erp-state-machine-guard-table/1 D.json sha256=53377e49cce23c6c116bc5c27f62f41e69ec1f2149645442ea22b250b5f742c4)；生成器 tools/extract-state-machines.mjs（D 驱动）；人工修订后请重跑校验 -->
 <state-machine initial="NEW" stateProp="docStatus" stateValueType="string">
   <state id="CANCELLED" final="true">
-    <description>终态</description>
+    <description>终态；可逆终态（isTerminal=true 但存在出边）</description>
+    <transition id="convert_CANCELLED_to_CONVERTED" event="convert" target="CONVERTED"/>
   </state>
   <state id="CONVERTED" final="true">
     <description>终态</description>
   </state>
   <state id="LOST" final="true">
-    <description>终态</description>
+    <description>终态；可逆终态（isTerminal=true 但存在出边）</description>
+    <transition id="convert_LOST_to_CONVERTED" event="convert" target="CONVERTED"/>
   </state>
   <state id="NEW">
-    <description>初始状态；可逆终态（isTerminal=true 但存在出边）</description>
-    <transition id="qualify_NEW_to_QUALIFIED" event="qualify" target="QUALIFIED"/>
-    <transition id="lose_NEW_to_LOST" event="lose" target="LOST"/>
+    <description>初始状态</description>
     <transition id="cancel_NEW_to_CANCELLED" event="cancel" target="CANCELLED"/>
     <transition id="convert_NEW_to_CONVERTED" event="convert" target="CONVERTED"/>
+    <transition id="lose_NEW_to_LOST" event="lose" target="LOST"/>
+    <transition id="qualify_NEW_to_QUALIFIED" event="qualify" target="QUALIFIED"/>
   </state>
   <state id="QUALIFIED">
-    <description>可逆终态（isTerminal=true 但存在出边）</description>
-    <transition id="lose_QUALIFIED_to_LOST" event="lose" target="LOST"/>
     <transition id="cancel_QUALIFIED_to_CANCELLED" event="cancel" target="CANCELLED"/>
     <transition id="convert_QUALIFIED_to_CONVERTED" event="convert" target="CONVERTED"/>
+    <transition id="lose_QUALIFIED_to_LOST" event="lose" target="LOST"/>
   </state>
 </state-machine>

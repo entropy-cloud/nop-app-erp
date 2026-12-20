@@ -107,7 +107,7 @@ CI 接线：`package.json` → `check:state-machine-proofs` / `check:state-machi
 
 ## 6 D 动态守卫表（Bean 层动态穷举，JUnit harness）
 
-> **定位**：对 105 个实体级 StateMachine Bean（契约见 `entity-state-machine-bean.md`）的 `assertCan*(String)` 守卫做**真实调用**的动态穷举，产出机器可读关系 D。与 §5 的声明式模型层（fsm.xml）互补：矩阵测试是人工表、本表是反射枚举，二者并存为独立第二路径；fsm.xml 与 D 的双向对账归后续工作项，不在本节口径内。
+> **定位**：对 105 个实体级 StateMachine Bean（契约见 `entity-state-machine-bean.md`）的 `assertCan*(String)` 守卫做**真实调用**的动态穷举，产出机器可读关系 D。与 §5 的声明式模型层（fsm.xml）互补：矩阵测试是人工表、本表是反射枚举，二者并存为独立第二路径；fsm.xml 与 D 的双向对账与 D 驱动模型重生成见 §6.9/§6.10（WI13 起）。
 
 ### 6.1 产出与 schema
 
@@ -181,7 +181,25 @@ node tools/aggregate-guard-tables.mjs    # 合并 → _tmp 下 guard-table D.jso
 
 | 项 | 值 | 登记时刻 |
 |---|---|---|
-| erp HEAD | `a6c8adfefa52107eccda8aa1f84509ccc620e073` | 2026-12-20 |
-| D.json sha256 | `53377e49cce23c6c116bc5c27f62f41e69ec1f2149645442ea22b250b5f742c4` | 2026-12-20 |
-| 统计行 | Bean=105 / 方法=370 / 记录=2136 / 错误码=90 / target-external=10 | 2026-12-20 |
-| 分段 sha256 | 18 段逐段值由聚合器输出（`node tools/aggregate-guard-tables.mjs`，部分再生失败逐段定位）；本登记表不复制 18 行，以聚合器当次输出为准 | 2026-12-20 |
+| erp HEAD | `07cb590b1999bd959478cc78ea6f9bf3a3664348` | 2026-12-21 |
+| D.json sha256 | `53377e49cce23c6c116bc5c27f62f41e69ec1f2149645442ea22b250b5f742c4` | 2026-12-21 |
+| 统计行 | Bean=105 / 方法=370 / 记录=2136 / 错误码=90 / target-external=10 | 2026-12-21 |
+| 分段 sha256 | 18 段逐段值由聚合器输出（`node tools/aggregate-guard-tables.mjs`，部分再生失败逐段定位）；本登记表不复制 18 行，以聚合器当次输出为准 | 2026-12-21 |
+
+WI13 再生差异归因：HEAD 自 WI12 登记（`a6c8adfe…`）前移至 `07cb590b…` 后全量重跑 18 模块 `TestErpStateMachineGuardTable` + 聚合器，D.json sha256 与 WI12 登记值**逐字节一致**——守卫表面无源码回归，指纹差异仅源于登记 HEAD 前移。
+
+### 6.9 WI13 双向对账清单（T ↔ D）登记
+
+工具：`tools/reconcile-guard-model.mjs`（JSON 报告落 `_tmp` 目录 guard-table 子目录的 `reconcile-report.json`，可再生不入库；测试：`node --test tools/tests/reconcile-guard-model.test.mjs`）。对账基准 = `transitions()` 声明边（T）；权威 = D 合成边（allowed × target，排除 status=null 伪边 81 条——归 initialStatuses 印证面）。实测（D sha256 `53377e49…`，HEAD `07cb590b…`）：
+
+- **① 声明-动态矛盾 = 1 条**：`ErpFinAccountingPeriodStateMachine` close 声明 `CLOSING→CLOSED`（事务内第二段），但 D(`CLOSING`, `close`)=denied（守卫 `assertCanClose` 仅守 OPEN 入口，expectedPeriodStatus=OPEN）。归因：**非运行时守卫缺陷**——声明边编码的是事务内两段写，守卫语义是动作入口级；登记为 Fix 候选（候选方向：transitions() 元数据与入口守卫语义对齐的口径声明），不在 WI13 修。
+- **② 动态-声明缺口 = 37 条**：D 合成边 (a,f) ∉ T 声明。典型样例：文档 Bean 的 `approve ACTIVE→ACTIVE`（10×pur/sal/ast 文档族）、`cancel ACTIVE→CANCELLED`（同族）、`ErpCrmLeadStateMachine convert LOST/CANCELLED→CONVERTED` 等；逐条清单见 reconcile-report.json。属声明矩阵落后于守卫实现的真实缺口，登记为后续 Fix 候选（不修）。
+- **③ target 对比差异 = 29 action 条**：T.to vs D.targets 双向差异。T-only 主因 = **引擎驱动边**（无 assertCan 守卫，如 aps `schedule`/`markUnschedulable`/`shortageHold`、ast `disposeScrap`/`disposeSell`、qa `postNcr`/`reverseNcr`）与**别名动作**（`postVoucher` vs `post`、`voidSalary` vs `void`、`releaseLine` vs `release`、`submitForNegotiation` vs `submit`）；D-only 主因 = 守卫允许但矩阵未声明的 target（如 `cancel→CANCELLED` 文档族）。`target-external` 10 条单列（data-dependent×6 / no-target-method×3 / multi-branch×1），不参与对比。
+
+### 6.10 模型重生成（D 驱动，WI13 起）
+
+- **生成器**：`tools/extract-state-machines.mjs` 输入改为 D.json + 源码显式声明抽取；**边集权威 = D 合成边**（allowed × target，排除 status=null 伪边与 target-external）；`initial` = `initialStatuses()` 方法体边界解析；`final` = `terminalStatuses()`/`isTerminal` 显式声明。旧 1200/600 字符窗口缺陷（isTerminal 后常量溢出误收、initialStatuses 截断）随之废弃。
+- **退化护栏（inferred 打标保留）**：仅缺显式来源时退化——`<!-- final: inferred -->`（无 terminalStatuses/isTerminal，退化 inferTerminal）、`<!-- initial: inferred -->`、`<!-- edges: inferred -->`（D 合成边为空且动作 target-external，退化 transitions() 声明边；当前仅 `ErpCtRebateAgreementStateMachine`，其唯一动作 activate=target-external data-dependent）。
+- **provenance 头注**：`<!-- provenance: dynamic (erp-state-machine-guard-table/1 D.json sha256=<…>) -->`。
+- **差分为零判据（生成器正确性）**：`node tools/tests/regen-diff-zero.mjs`（regen-test）——D 合成边 ↔ 模型边集逐 Bean 零差分 + provenance/final 断言；回退 Bean 改断言声明边一致 + edges: inferred 头注。矩阵测试为独立第二路径**永久保留**（义务是矩阵完备性，非对账通道，不设退役条件）。
+- **2026-12-21 再生 diff 面**（旧 vs 新 103 模型）：final 变化 44 模型（+43/−4 态）、边变化 38 模型（+38/−29 边，总边 472→481）；coverage-report.json 新增 `dSha256` 字段。`npm run check:state-machine-proofs` 实跑新面：models=107，failed=64（44×P3 终态封闭 + 18×P1 可达性 + 1×P2 无死锁 + 1×P4 无困局）+ 6 行 VACUOUS（4×inferred-final + 2×no-final-state）——期望面版本切换登记在 kms `failset-baseline.json`（WI4 基线 6 条 → WI13 基线 64 条），非门面回归，归因见各 FAIL 明细（终态封闭 = 守卫允许重开类动作使 APPROVED 等带出边；可达性 = 引擎声明边退出模型后引擎写入态不可达）。
