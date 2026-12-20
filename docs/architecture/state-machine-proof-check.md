@@ -78,12 +78,24 @@ CI 接线：`package.json` → `check:state-machine-proofs` / `check:state-machi
 
 ### 5.3 不能用单一状态机表达的流程与替代 DSL
 
-| 流程类别 | 实例（本仓） | 为什么状态机不够 | 替代 DSL |
+| 流程类别 | 实例（本仓） | 为什么状态机不够 | 替代 DSL（平台已有，见 §5.4 选型） |
 |---|---|---|---|
 | 运行时参数化分支 | EDI retry、工单 checkAvailability、质检 recordResult | 目标态由**运行时数据**（检查结果/外部响应）决定，非源状态决定 | ① 声明式：补 `when` 守卫细分（若分支条件可写成字段比较）② 规则引擎：`nop-rule` 决策表（条件→目标态映射）③ 保留 Java Bean（当前形态），登记为证明外 |
-| 跨域编排链 | 发货→出库移动→SALES_OUTPUT 凭证；过账流水线；促销重算 | 多实体多状态机的**事务性编排**，单实体状态机无法表达跨域顺序与补偿 | 平台已有：`docs/architecture/cross-domain-flow-orchestration.md`（编排层）+ `document-engine.md`（单据引擎）；Processor 层保留（同 extension-strategy 分层裁决） |
-| 聚合类守卫 | 信用额度检查（多实体聚合+多策略） | 守卫依赖跨实体聚合计算 | 保留 Processor/`CreditLimitChecker`；守卫声明式部分用 `when` 白名单调用 |
+| 跨域编排链 | 发货→出库移动→SALES_OUTPUT 凭证；过账流水线；促销重算 | 多实体多状态机的**事务性编排**，单实体状态机无法表达跨域顺序与补偿 | **nop-task**（`/nop/schema/task/task.xdef`，步骤 DAG + retry/allowFailure/persistVars 中断恢复 + choose/if 分支）——见 §5.4 |
+| 聚合类守卫 | 信用额度检查（多实体聚合+多策略） | 守卫依赖跨实体聚合计算，本质是**计算规则**而非流程 | `nop-rule` 决策表（条件→动作映射）或 XLang 计算表达式；聚合查询本身留在 dao 层 |
+| 人工审批执行 | 审批轴的状态语义已由 fsm 表达；分配/会签/通知/代理是执行机制 | 状态机描述"状态语义"，不描述"人/组织/分配/超时升级" | **nop-wf**（`/nop/schema/wf/wf.xdef`：start/end/step/transition + splitType 并行 + joinStepNames 汇聚 + assignment 组织分配 + on-signal/listener） |
 | 纯 mutation 语义 | Ast/Hr 退化 Bean、HR 入离职 | 无状态迁移语义（逻辑删除/mutation 承载） | 空模型登记 DEGENERATE，不需要替代 DSL |
+
+### 5.4 四层 DSL 分工（本节为选型裁定）
+
+| 层 | DSL | 承载内容 | 可证明性（现状与路径） |
+|---|---|---|---|
+| 业务状态语义 | `.fsm.xml`（state-machine.xdef） | 单据状态、迁移、守卫、动作名 | **已落地**：fsm-check 穷举完备检查（本工具） |
+| 跨域业务编排 | **nop-task**（task.xdef） | 跨实体动作链的步骤 DAG：顺序/并行（graphMode）/条件分支（choose/if）/flags、retry（指数退避）、allowFailure（补偿点）、persistVars+saveState（中断恢复）、timeout/throttle | 可静态校验（与 fsm-check 同思路）：DAG 无环、步骤引用存在、retry/timeout 覆盖、allowFailure 与补偿对齐、persist 变量完整性——**可做 task-check 工具，模式照搬本工具** |
+| 人工审批执行 | **nop-wf**（wf.xdef） | 审批步骤的人/组织分配（assignment/actorType/deptId）、会签（joinStepNames）、并行拆分（splitType）、信号与事件（on-signal/listener）、超时重试 | 可静态校验：步骤可达性、transition 完备性、孤立步骤——**可做 wf-check，模式照搬** |
+| 计算规则 | **nop-rule** 决策表 / XLang 表达式 | 聚合类守卫的条件→动作映射（信用额度、价格策略） | 决策表可做完备性检查（条件覆盖/冲突检测），后续可纳入同框架 |
+
+分工总结：**fsm 管"状态语义"，nop-task 管"自动编排"，nop-wf 管"人工协同"，nop-rule 管"计算规则"**——四者互补而非互相替代；状态机守卫中的跨域副作用一律以白名单对象调用穿透到编排层，保持各层可独立证明。
 
 ### 5.4 与 Java Bean 层审计的合并结论
 
