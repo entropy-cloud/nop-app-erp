@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8" ?>
-<biz x:schema="/nop/schema/biz/xbiz.xdef" xmlns:x="/nop/schema/xdsl.xdef" xmlns:c="c" x:extends="_ErpSalDelivery.xbiz">
+<biz x:schema="/nop/schema/biz/xbiz.xdef" xmlns:x="/nop/schema/xdsl.xdef" xmlns:c="c" xmlns:feat="feat" feat:featId="SAL-SHIPMENT-003" x:extends="_ErpSalDelivery.xbiz">
 
     <actions>
-        <mutation name="submitForApproval">
+        <mutation name="submitForApproval" feat:featId="SAL-SHIPMENT-003,SAL-STATE-006">
             <auth permissions="ErpSalDelivery:mutation"/>
             <arg name="id" type="String" mandatory="true"/>
             <arg name="svcCtx" kind="ServiceContext"/>
@@ -13,7 +13,7 @@
                 return inject('app.erp.sal.service.processor.ErpSalDeliverySubmitForApprovalProcessor').submitForApproval(id, svcCtx);
             ]]></c:script></source>
         </mutation>
-        <mutation name="approve">
+        <mutation name="approve" feat:featId="SAL-SHIPMENT-003,SAL-STATE-006">
             <auth permissions="ErpSalDelivery:approve"/>
             <arg name="id" type="String" mandatory="true"/>
             <arg name="svcCtx" kind="ServiceContext"/>
@@ -24,7 +24,7 @@
                 return inject('app.erp.sal.service.processor.ErpSalDeliveryApproveProcessor').approve(id, svcCtx);
             ]]></c:script></source>
         </mutation>
-        <mutation name="reject">
+        <mutation name="reject" feat:featId="SAL-SHIPMENT-003,SAL-STATE-006">
             <auth permissions="ErpSalDelivery:approve"/>
             <arg name="id" type="String" mandatory="true"/>
             <arg name="svcCtx" kind="ServiceContext"/>
@@ -35,7 +35,7 @@
                 return inject('app.erp.sal.service.processor.ErpSalDeliveryRejectProcessor').reject(id, svcCtx);
             ]]></c:script></source>
         </mutation>
-        <mutation name="reverseApprove">
+        <mutation name="reverseApprove" feat:featId="SAL-SHIPMENT-003,SAL-STATE-006">
             <auth permissions="ErpSalDelivery:reverseApprove"/>
             <arg name="id" type="String" mandatory="true"/>
             <arg name="svcCtx" kind="ServiceContext"/>
@@ -46,7 +46,7 @@
                 return inject('app.erp.sal.service.processor.ErpSalDeliveryReverseApproveProcessor').reverseApprove(id, svcCtx);
             ]]></c:script></source>
         </mutation>
-            <mutation name="withdrawApproval">
+            <mutation name="withdrawApproval" feat:featId="SAL-SHIPMENT-003,SAL-STATE-006">
                 <auth permissions="ErpSalDelivery:reverseApprove"/>
             <arg name="id" type="String" mandatory="true"/>
             <arg name="svcCtx" kind="ServiceContext"/>

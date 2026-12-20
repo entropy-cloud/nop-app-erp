@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8" ?>
-<biz x:schema="/nop/schema/biz/xbiz.xdef" xmlns:x="/nop/schema/xdsl.xdef" x:extends="_ErpSalContract.xbiz">
+<biz x:schema="/nop/schema/biz/xbiz.xdef" xmlns:x="/nop/schema/xdsl.xdef" xmlns:feat="feat" x:extends="_ErpSalContract.xbiz">
 
     <actions>
-        <mutation name="submitForApproval">
+        <mutation name="submitForApproval" feat:featId="SAL-STATE-006">
             <auth permissions="ErpSalContract:mutation"/>
             <arg name="id" type="String" mandatory="true"/>
             <arg name="svcCtx" kind="ServiceContext"/>
@@ -32,7 +32,7 @@
                 return entity;
             ]]></source>
         </mutation>
-        <mutation name="approve">
+        <mutation name="approve" feat:featId="SAL-STATE-006">
             <auth permissions="ErpSalContract:approve"/>
             <arg name="id" type="String" mandatory="true"/>
             <arg name="svcCtx" kind="ServiceContext"/>
@@ -67,7 +67,7 @@
                 return entity;
             ]]></source>
         </mutation>
-        <mutation name="reject">
+        <mutation name="reject" feat:featId="SAL-STATE-006">
             <auth permissions="ErpSalContract:approve"/>
             <arg name="id" type="String" mandatory="true"/>
             <arg name="svcCtx" kind="ServiceContext"/>
@@ -99,7 +99,7 @@
                 return entity;
             ]]></source>
         </mutation>
-        <mutation name="reverseApprove">
+        <mutation name="reverseApprove" feat:featId="SAL-STATE-006">
             <auth permissions="ErpSalContract:reverseApprove"/>
             <arg name="id" type="String" mandatory="true"/>
             <arg name="svcCtx" kind="ServiceContext"/>
@@ -131,7 +131,7 @@
                 return entity;
             ]]></source>
         </mutation>
-        <mutation name="withdrawApproval">
+        <mutation name="withdrawApproval" feat:featId="SAL-STATE-006">
             <auth permissions="ErpSalContract:reverseApprove"/>
             <arg name="id" type="String" mandatory="true"/>
             <arg name="svcCtx" kind="ServiceContext"/>

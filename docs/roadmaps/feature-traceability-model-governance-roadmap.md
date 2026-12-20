@@ -23,9 +23,9 @@
 
 ### WI-F2 实现标记
 
-- [ ] 选定实现标记位：xbiz action / xmeta 字段 / ORM entity 的扩展属性 `featId="SAL-ORDER-001"`（复用 Nop ext-prop 机制，不侵入 schema 主干）
-- [ ] 在 3 个试点模块（sal/inv/fin）的 xbiz 标注 featId，验证 codegen 无损
-- [ ] 制定标注规范写入 `docs/guides/feature-annotation.md`
+- [x] 选定实现标记位：xbiz action / xmeta 字段 / ORM entity 的扩展属性 `featId="SAL-ORDER-001"`（复用 Nop ext-prop 机制，不侵入 schema 主干）（执行裁定 2026-12-20：锚定 xbiz 节点，名字空间形式 `feat:featId`；ORM entity / xmeta 字段两备选被否，见 `docs/plans/2026-12-20-2-wi-f2-implementation-markers.md` Phase 1）
+- [x] 在 3 个试点模块（sal/inv/fin）的 xbiz 标注 featId，验证 codegen 无损（sal/inv/fin 手维护 xbiz 73 个标注；`_` 生成文件零触碰、构建零漂移）
+- [x] 制定标注规范写入 `docs/guides/feature-annotation.md`
 
 **Decision**: 用 Nop 现成的可扩展元数据机制（ext props）而非新建注解文件——标注与被标注物同文件同生命周期，避免平行登记漂移。
 

@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8" ?>
-<biz x:schema="/nop/schema/biz/xbiz.xdef" xmlns:x="/nop/schema/xdsl.xdef" xmlns:c="c" x:extends="_ErpSalReceipt.xbiz">
+<biz x:schema="/nop/schema/biz/xbiz.xdef" xmlns:x="/nop/schema/xdsl.xdef" xmlns:c="c" xmlns:feat="feat" x:extends="_ErpSalReceipt.xbiz">
 
     <actions>
-        <mutation name="submitForApproval">
+        <mutation name="submitForApproval" feat:featId="SAL-STATE-006">
             <auth permissions="ErpSalReceipt:mutation"/>
             <arg name="id" type="String" mandatory="true"/>
             <arg name="svcCtx" kind="ServiceContext"/>
@@ -21,7 +21,7 @@
                 return entity;
             ]]></c:script></source>
         </mutation>
-        <mutation name="approve">
+        <mutation name="approve" feat:featId="SAL-STATE-006">
             <auth permissions="ErpSalReceipt:approve"/>
             <arg name="id" type="String" mandatory="true"/>
             <arg name="svcCtx" kind="ServiceContext"/>
@@ -32,7 +32,7 @@
                 return inject('app.erp.sal.service.processor.ErpSalReceiptApproveProcessor').approve(id, svcCtx);
             ]]></c:script></source>
         </mutation>
-        <mutation name="reject">
+        <mutation name="reject" feat:featId="SAL-STATE-006">
             <auth permissions="ErpSalReceipt:approve"/>
             <arg name="id" type="String" mandatory="true"/>
             <arg name="svcCtx" kind="ServiceContext"/>
@@ -43,7 +43,7 @@
                 return inject('app.erp.sal.service.processor.ErpSalReceiptRejectProcessor').reject(id, svcCtx);
             ]]></c:script></source>
         </mutation>
-        <mutation name="reverseApprove">
+        <mutation name="reverseApprove" feat:featId="SAL-STATE-006">
             <auth permissions="ErpSalReceipt:reverseApprove"/>
             <arg name="id" type="String" mandatory="true"/>
             <arg name="svcCtx" kind="ServiceContext"/>
@@ -54,7 +54,7 @@
                 return inject('app.erp.sal.service.processor.ErpSalReceiptReverseApproveProcessor').reverseApprove(id, svcCtx);
             ]]></c:script></source>
         </mutation>
-            <mutation name="withdrawApproval">
+            <mutation name="withdrawApproval" feat:featId="SAL-STATE-006">
                 <auth permissions="ErpSalReceipt:reverseApprove"/>
             <arg name="id" type="String" mandatory="true"/>
             <arg name="svcCtx" kind="ServiceContext"/>

@@ -22,9 +22,12 @@
     "test:flux": "bash scripts/run-flux-test.sh",
     "check:state-machine-proofs": "node tools/check-state-machine-proofs.mjs state-machines state-machines/generated",
     "check:state-machine-proofs:self-test": "node tools/check-state-machine-proofs.mjs --self-test",
+    "check:proof-kernel-sync": "node tools/check-proof-kernel-sync.mjs",
     "extract:state-machines": "node tools/extract-state-machines.mjs",
     "check:feature-registry": "node tools/check-feature-registry.mjs",
-    "check:feature-registry:self-test": "node tools/check-feature-registry.mjs --self-test"
+    "check:feature-registry:self-test": "node tools/check-feature-registry.mjs --self-test",
+    "check:feat-annotations": "node tools/check-feat-annotations.mjs",
+    "check:feat-annotations:self-test": "node tools/check-feat-annotations.mjs --self-test"
   },
   "devDependencies": {
     "js-yaml": "^5.4.3",
