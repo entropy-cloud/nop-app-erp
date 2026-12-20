@@ -36,7 +36,9 @@
     "gen:flow-report": "node tools/gen-flow-report.mjs",
     "check:flow-report": "node tools/check-state-machine-proofs.mjs state-machines state-machines/generated --report state-machines/generated/proof-report.json || true && node tools/gen-flow-report.mjs --check",
     "check:flow-report:self-test": "node tools/gen-flow-report.mjs --self-test",
-    "check:traceability": "npm run check:feature-registry && npm run check:feat-annotations && npm run check:test-index && npm run check:feature-coverage && npm run check:proof-kernel-sync && npm run check:state-machine-proofs:self-test && npm run check:flow-report"
+    "check:ai-annotations": "node tools/check-ai-annotations.mjs",
+    "check:ai-annotations:self-test": "node tools/check-ai-annotations.mjs --self-test",
+    "check:traceability": "npm run check:feature-registry && npm run check:feat-annotations && npm run check:test-index && npm run check:feature-coverage && npm run check:proof-kernel-sync && npm run check:state-machine-proofs:self-test && npm run check:flow-report && npm run check:ai-annotations:self-test"
   },
   "devDependencies": {
     "js-yaml": "^5.4.3",

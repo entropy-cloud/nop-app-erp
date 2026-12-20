@@ -86,10 +86,10 @@
 
 ### WI-F8 AI 注解与工具分析的有机结合（跨项目设计原则）
 
-- [ ] 设计规范 `docs/architecture/ai-annotation-protocol.md`：AI 产出的一切业务注解（业务理由/风险/推导结论）必须以**带 ID 的结构化注记**挂载（锚定特性 ID / 实体名 / 状态 id），工具校验注记的引用完整性；AI 负责"语义内容正确性"（人审），工具负责"结构正确性"（机器审）
-- [ ] KMS 侧：注记摄取通道（AI 注解 → KMS knowledge-query 检索面），注解必须回链模型/代码具体位置（对齐 WI-F5 的回链原则）
-- [ ] nop 平台内置模型知识（xdef 域语义、codegen 规则、框架约定）同样表达为"工具可分析 + AI 注解"：xdef 注释即 AI 可读文档（已实证：state-machine.xdef 注释完善后 AI 生成正确率显著提升），xdef 域的 AI 注解规范化登记
-- [ ] 运行中的既有实证：fsm-check 的白名单/守卫子集 = 工具侧；AI 生成 .fsm.xml 的过程 = AI 侧——两者通过 xdef 校验闭环（本 roadmap 前置工作的直接延续）
+- [x] 设计规范 `docs/architecture/ai-annotation-protocol.md`：AI 产出的一切业务注解（业务理由/风险/推导结论）必须以**带 ID 的结构化注记**挂载（锚定特性 ID / 实体名 / 状态 id），工具校验注记的引用完整性；AI 负责"语义内容正确性"（人审），工具负责"结构正确性"（机器审）
+- [x] KMS 侧：注记摄取通道（AI 注解 → KMS knowledge-query 检索面），注解必须回链模型/代码具体位置（对齐 WI-F5 的回链原则）——KMS 侧已落地：kms 仓 commit 3dc9860（M-K5：注记摄取通道 tools/ingest-annotations.mjs + knowledge-query 检索面）
+- [x] nop 平台内置模型知识（xdef 域语义、codegen 规则、框架约定）同样表达为"工具可分析 + AI 注解"：xdef 注释即 AI 可读文档（已实证：state-machine.xdef 注释完善后 AI 生成正确率显著提升），xdef 域的 AI 注解规范化登记
+- [x] 运行中的既有实证：fsm-check 的白名单/守卫子集 = 工具侧；AI 生成 .fsm.xml 的过程 = AI 侧——两者通过 xdef 校验闭环（本 roadmap 前置工作的直接延续）
 
 **Decision（核心思想表述）**：AI 与工具的分工边界 = **语义正确性归人审 AI，结构正确性归机器**。让 AI 的输出天然落进"工具可校验的形状"（DSL 模型 + 带 ID 注记），使 AI 的产出率提升不牺牲体系可验证性；工具的能力边界（新的全局检查器）按本 roadmap WI-F4/WI-F6 的框架持续扩展。
 

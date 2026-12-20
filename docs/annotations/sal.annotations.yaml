@@ -1,0 +1,32 @@
+# AI 业务注解登记面（机器可读 SSOT，人工编辑须过校验器：node tools/check-ai-annotations.mjs）
+# 规范：docs/architecture/ai-annotation-protocol.md
+annotations:
+  - id: ANN-SAL-001
+    kind: rationale
+    anchors:
+      featureId: SAL-STATE-006
+      stateId: APPROVED
+    content: 审批通过 APPROVED 是可逆终态——仅 reverseApprove 事件可离开（回 REJECTED），保障审批后的更正路径不需要绕开状态机；与全仓 48 列 approveStatus 复用同一审批轴模式。
+    source:
+      file: state-machines/sal-approval.fsm.xml
+      anchor: reverseApprove_REJECTED
+    provenance:
+      aiModel: glm-5.3-flash
+      session: f8-exec-20261220-1
+      date: '2026-12-20'
+    review:
+      status: pending
+  - id: ANN-SAL-002
+    kind: risk
+    anchors:
+      stateId: SUBMITTED
+    content: 审批通过转移携带 SoD 守卫 ctx.approver != entity.createdBy——守卫为白名单内谓词表达式，语义越界会被 proof 检查 FAIL；绕过 SoD 的新增转移必须同步该守卫面，否则审批人可自审。
+    source:
+      file: state-machines/sal-approval.fsm.xml
+      anchor: ctx.approver != entity.createdBy
+    provenance:
+      aiModel: glm-5.3-flash
+      session: f8-exec-20261220-1
+      date: '2026-12-20'
+    review:
+      status: pending

@@ -1,0 +1,18 @@
+# AI 业务注解登记面（机器可读 SSOT，人工编辑须过校验器：node tools/check-ai-annotations.mjs）
+# 规范：docs/architecture/ai-annotation-protocol.md
+annotations:
+  - id: ANN-INV-001
+    kind: rationale
+    anchors:
+      featureId: INV-MOVE-001
+      stateId: CONFIRMED
+    content: 移库单确认守卫 ctx.allowNegativeStock || ctx.availableQty >= entity.totalQty——出库类确认要求可用量充足，配置开关 erp-inv.allow-negative-stock 是显式例外通道（跳过守卫而非静默负库存）；CONFIRMED 后已占预留，execute 才写不可变流水。
+    source:
+      file: state-machines/inv-move.fsm.xml
+      anchor: confirm_CONFIRMED
+    provenance:
+      aiModel: glm-5.3-flash
+      session: f8-exec-20261220-1
+      date: '2026-12-20'
+    review:
+      status: pending

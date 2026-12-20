@@ -1,0 +1,19 @@
+# AI 业务注解登记面（机器可读 SSOT，人工编辑须过校验器：node tools/check-ai-annotations.mjs）
+# 规范：docs/architecture/ai-annotation-protocol.md
+annotations:
+  - id: ANN-FIN-001
+    kind: derived
+    anchors:
+      featureId: FIN-POSTING-002
+      entity: ErpFinVoucher
+      stateId: POSTED
+    content: 凭证过账轴 DRAFT -> POSTED 单向且 POSTED final——过账单调性由三重守卫承载（借贷平衡 debitTotal == creditTotal、会计期间未关闭 periodStatus 不为 CLOSED/CLOSED_FINAL、科目有效）；冲销 = 新建反向凭证，不改原单，故原单永远可追溯。
+    source:
+      file: state-machines/fin-voucher.fsm.xml
+      anchor: post_POSTED
+    provenance:
+      aiModel: glm-5.3-flash
+      session: f8-exec-20261220-1
+      date: '2026-12-20'
+    review:
+      status: pending

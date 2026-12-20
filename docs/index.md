@@ -38,6 +38,7 @@
 | 执行 ai-check 修复批 / M2.x 族批（每 finding 强制流程、证伪、保护区路由、seed 联动、checker 门控、索引回填、族回填范式） | `docs/architecture/finding-remediation-method.md` | `docs/context/ai-autonomy-policy.md` §保护区域、`docs/architecture/seed-data.md` §快照重录义务、`docs/audits/compliance-baseline.md` §BASELINE |
 | 了解与竞品的对标和超越点 | `docs/architecture/competitive-comparison.md` | `docs/design/erp-design-audit-checklist.md` |
 | 了解持久化模型或字典真相 | `docs/context/source-of-truth-and-precedence.md` | `module-<domain>/model/app-erp-<domain>.orm.xml` |
+| 撰写或校验 AI 业务注解（ANN id / 三类锚点 / 回链 / 人审状态） | `docs/architecture/ai-annotation-protocol.md` | `docs/references/xdef-annotations.yaml`、`docs/context/feature-module-prefixes.md`、kms `knowledge-query` 检索面 |
 | 了解 Nop 实现决策顺序 | `../nop-entropy/docs-for-ai/00-start-here/ai-defaults.md` | `../nop-entropy/docs-for-ai/02-core-guides/model-first-development.md`、`../nop-entropy/docs-for-ai/02-core-guides/service-layer.md` |
 | 决定更改应使用模型、Delta、钩子还是 Java | `../nop-entropy/docs-for-ai/INDEX.md` | `../nop-entropy/docs-for-ai/03-runbooks/` |
 | 从 ORM 模型生成多模块项目 | `module-<domain>/model/app-erp-<domain>.orm.xml` | `../nop-entropy/docs-for-ai/03-runbooks/`（代码生成 runbooks） |

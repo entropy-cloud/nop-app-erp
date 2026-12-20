@@ -1,0 +1,70 @@
+# xdef 域 AI 注解规范化登记表（机器可读 SSOT，校验器：node tools/check-ai-annotations.mjs）
+# 规范：docs/architecture/ai-annotation-protocol.md §6
+# xdefPath 为 nop-entropy 仓相对指针（_meta.xdefRoot 探测 ../nop-entropy 等 checkout），不复制 xdef 全文。
+# 登记纪律：append-only；新增 registered 域 = 人工确认"注释密度 + AI 生成实证 + 工具消费"三要素后录入；
+# 未确认域一律 unregistered，不虚构注释密度（commentBlocks: null = 未评估）。
+_meta:
+  regenerate: 从 ../nop-entropy/nop-kernel/nop-xdefs/src/main/resources/_vfs/nop/schema/ 实测枚举；登记表只承载指针与三要素判定，不承载 xdef 内容
+  enumeratedAt: '2026-12-20'
+  xdefRootCandidates: ['../nop-entropy', '../nop-entropy-wt/nop-entropy-master']
+registered:
+  - domain: biz/state-machine.xdef
+    xdefPath: nop-kernel/nop-xdefs/src/main/resources/_vfs/nop/schema/biz/state-machine.xdef
+    aiReadability:
+      commentBlocks: 16
+      lines: 128
+      coveredAspects:
+        - 节点语义（@initial/@stateProp/@id/@stateValue 属性文档）
+        - 设计约束（状态 id 全机唯一、不支持并行/历史状态）
+        - XPL 域选用规则（xpl-predicate / xpl / xpl-fn 编译路径与混用反模式）
+        - 事件命名约定（always / * / 动态拼接）
+      proven: true   # 注释完善后 AI 生成 .fsm.xml 正确率显著提升（roadmap WI-F8 实证记录）
+    toolConsumers:
+      - tools/check-state-machine-proofs.mjs   # loadXdsl 对 XDEF_TEXT 装载 + 守卫白名单检查
+      - tools/extract-state-machines.mjs       # 机械抽取目标形状
+      - tools/gen-flow-report.mjs              # XDEF_TEXT 提取复用（WI-F7）
+    erpInstances:
+      - state-machines/*.fsm.xml（4 手写轴模型，AI 依据本 xdef 注释撰写）
+      - state-machines/generated/*.fsm.xml（103 机械抽取）
+unregistered:
+  - { domain: action-auth.xdef, comment: null }
+  - { domain: data-auth.xdef, comment: null }
+  - { domain: orm/, comment: 目录域，注释密度未评估 }
+  - { domain: db/, comment: 目录域，注释密度未评估 }
+  - { domain: wf/, comment: 目录域，注释密度未评估 }
+  - { domain: db-migration/, comment: 目录域，注释密度未评估 }
+  - { domain: excel/, comment: 目录域，注释密度未评估 }
+  - { domain: schema/, comment: 目录域，注释密度未评估 }
+  - { domain: xui/, comment: 目录域，注释密度未评估 }
+  - { domain: xmeta.xdef, comment: 消费深（xmeta 链），三要素未确认 }
+  - { domain: xbiz.xdef, comment: 消费深（WI-F2 xbiz 标注），三要素未确认 }
+  - { domain: api.xdef, comment: null }
+  - { domain: beans.xdef, comment: null }
+  - { domain: conf.xdef, comment: null }
+  - { domain: convert.xdef, comment: null }
+  - { domain: register-model.xdef, comment: null }
+  - { domain: registry.xdef, comment: null }
+  - { domain: rule.xdef, comment: null }
+  - { domain: table-validator.xdef, comment: null }
+  - { domain: validator.xdef, comment: null }
+  - { domain: gateway.xdef, comment: null }
+  - { domain: message.xdef, comment: null }
+  - { domain: site.xdef, comment: null }
+  - { domain: stream/, comment: null }
+  - { domain: task/, comment: null }
+  - { domain: lang/, comment: null }
+  - { domain: query/, comment: null }
+  - { domain: record/, comment: null }
+  - { domain: credential/, comment: null }
+  - { domain: designer/, comment: null }
+  - { domain: errors.xdef, comment: null }
+  - { domain: xdef.xdef, comment: null }
+  - { domain: xdsl.xdef, comment: null }
+  - { domain: xjson.xdef, comment: null }
+  - { domain: xlib.xdef, comment: null }
+  - { domain: xmeta-ext.xdef, comment: null }
+  - { domain: xml.xdef, comment: null }
+  - { domain: xpl.xdef, comment: null }
+  - { domain: xt.xdef, comment: null }
+  - { domain: ai/, comment: null }
+  - { domain: office/, comment: null }
