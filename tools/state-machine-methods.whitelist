@@ -1,0 +1,25 @@
+# state-machine-methods.whitelist — 状态机表达式方法白名单（kms WI4 计划 Phase 2 统一口径）。
+# 一行一个方法名；空行与 # 注释忽略。
+# 消费方：erp tools/check-state-machine-proofs.mjs（默认加载）与 kms tools/fsm-check.mjs（--methods）。
+# 两侧白名单必须一致（failset-equality 对账的前提之一）；变更需两侧同步。
+log
+send
+notify
+audit
+submit
+recordError
+isBlacklisted
+fraudScore
+approveReopen
+calcLimit
+assignReviewer
+start
+startDelinquency
+escalate
+resumeCycle
+pauseCycle
+holdAllTx
+writeOff
+dispatch
+revoke
+reportRecovery

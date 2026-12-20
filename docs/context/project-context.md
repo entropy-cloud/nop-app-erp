@@ -50,6 +50,9 @@
 | XML well-formed 校验 | `xmllint --noout module-<domain>/model/app-erp-<domain>.orm.xml` |
 | 合规性检查 | `bash docs/audits/nop-compliance-checker.sh` |
 | flux 页面结构验证（E2E 前置门禁） | `npm run validate:flux`（导出 + flux-compiler 编译校验，exit 0 = 全量页面结构合法） |
+| 状态机证明校验（全量 107 模型） | `npm run check:state-machine-proofs`（WI4 基线：failed=6，exit 1 为预期） |
+| 状态机证明校验自检 | `npm run check:state-machine-proofs:self-test` |
+| 证明内核 vendor 同步校验 | `KMS_TOOLS_DIR=<kms checkout>/tools npm run check:proof-kernel-sync`（默认 `../nop-app-kms/tools`，WI4 落地期间指向 kms worktree） |
 
 ## 当前使用的可选层
 

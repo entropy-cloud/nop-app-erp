@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <!-- 机械抽取自 ErpCrmEventStateMachine.transitions()（tools/extract-state-machines.mjs）；人工修订后请重跑校验 -->
+<!-- final: inferred -->
 <state-machine initial="PLANNED" stateProp="docStatus" stateValueType="string">
   <state id="CANCELLED" final="true">
     <description>终态</description>

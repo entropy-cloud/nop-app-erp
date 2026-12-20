@@ -194,6 +194,11 @@ function toFsmXml(bean) {
   const out = [];
   out.push('<?xml version="1.0" encoding="UTF-8" ?>');
   out.push(`<!-- 机械抽取自 ${bean.beanName}.transitions()（tools/extract-state-machines.mjs）；人工修订后请重跑校验 -->`);
+  // WI4 打标约定（kms fsm-check 消费）：final/initial 为机械推断（非 isTerminal/initialStatuses
+  // 显式声明）时，追加注释头标 provenance。检查器对带 `<!-- final: inferred -->` 的模型把
+  // 依赖推断 final 的 P2/P3/P4 PASS 改标 VACUOUS-BY-CONSTRUCTION(inferred-final)。
+  if (terminals.length) out.push('<!-- final: inferred -->');
+  if (!bean.initialStatuses.length) out.push('<!-- initial: inferred -->');
   out.push(`<state-machine initial="${initial}" stateProp="docStatus" stateValueType="string">`);
   for (const s of [...states].sort()) {
     const isFinal = terminals.includes(s);

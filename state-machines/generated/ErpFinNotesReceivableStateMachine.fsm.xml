@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <!-- 机械抽取自 ErpFinNotesReceivableStateMachine.transitions()（tools/extract-state-machines.mjs）；人工修订后请重跑校验 -->
+<!-- final: inferred -->
 <state-machine initial="RECEIVED" stateProp="docStatus" stateValueType="string">
   <state id="COLLECTION_PENDING">
     <transition id="honor_COLLECTION_PENDING_to_HONORED" event="honor" target="HONORED"/>

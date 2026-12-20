@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <!-- 机械抽取自 ErpCsTicketStateMachine.transitions()（tools/extract-state-machines.mjs）；人工修订后请重跑校验 -->
+<!-- final: inferred -->
 <state-machine initial="NEW" stateProp="docStatus" stateValueType="string">
   <state id="ASSIGNED">
     <description>可逆终态（isTerminal=true 但存在出边）</description>

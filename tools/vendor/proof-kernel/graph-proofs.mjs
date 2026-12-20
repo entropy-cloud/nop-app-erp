@@ -1,0 +1,193 @@
+// vendored from attractor-guided-engineering-template/tools（通用原语，roadmap §2 分类）
+/**
+ * graph-proofs.mjs — 通用有限状态图穷举完备性检查（与具体 DSL 无关的可复用核心）。
+ *
+ * 语义：对有限状态空间，以下穷举检查与 TLC 对相同性质的 model checking 等价（完备判定）。
+ * 输入（由各 DSL 检查器从自己的模型装配）：
+ *   { id, states: Set<string>, initial: string, finals: Set<string>,
+ *     edges: [{from, event, target}], hasGuard?: (edge)=>boolean }
+ *
+ * 返回每性质显式判定对象数组（check-report-v1 判定面，fsm-proof-toolchain §8）：
+ *   { id, verdict, reason?, approx, polarity, witness? }（可经 fsm-lib/report.mjs normalizeCheck 收纳）
+ *   verdict 四态: PASS | FAIL | NOT-APPLICABLE(reason) | VACUOUS-BY-CONSTRUCTION(reason)
+ * 判定归类（WI4 计划与设计权威 §8 逐条对应）：
+ *   P0 迁移 id 全局唯一：零迁移 → NOT-APPLICABLE(no-transitions)；违例 FAIL(safety)
+ *   P1 可达性：零迁移 → VACUOUS-BY-CONSTRUCTION(no-transitions, approx=under)；
+ *      不可达 → FAIL(reach, witness=不可达清单)；approx=exact（封闭世界：图经 §6 归一化）
+ *   P2 无死锁：非终态无出边 → FAIL(safety, message=死锁清单)；否则 PASS
+ *   P3 终态封闭：无终态 → NOT-APPLICABLE(no-final-state)；终态漏出 → FAIL(safety, message=漏出清单)
+ *   P4 可终结：无终态 → VACUOUS-BY-CONSTRUCTION(no-final-state, approx=under)；
+ *      困局 → FAIL(reach, witness=trapped 清单)
+ *   P5 确定性：零迁移 → NOT-APPLICABLE(no-transitions)；无同 (state,event) 多边组 →
+ *      NOT-APPLICABLE(no-shadow-candidates)；遮蔽 → FAIL(safety, message=遮蔽组清单)
+ * 结构校验：initial 存在、edge.target ∈ states（违例 FAIL(safety)）。
+ * 真实 FAIL 不被四态化吞掉（基线判定不消失）；依赖推断终态的改标由检查器层（fsm-check）完成。
+ */
+
+const GRAPH_ASSUMPTIONS = ['图经 fsm-proof-toolchain §6 归一化（全部声明迁移进入图，嵌套迁移不遗漏）'];
+
+function judgment(checks, id, verdict, extra = {}) {
+  const approx = 'approx' in extra ? extra.approx : 'exact';
+  checks.push({
+    id,
+    verdict,
+    approx,
+    polarity: extra.polarity ?? 'safety',
+    ...(extra.reason !== undefined ? { reason: extra.reason } : {}),
+    ...(extra.witness !== undefined ? { witness: extra.witness } : {}),
+    ...(extra.message !== undefined ? { message: extra.message } : {}),
+    assumptions: extra.assumptions ?? GRAPH_ASSUMPTIONS,
+  });
+}
+
+export function exhaustiveGraphChecks({ id = 'graph', states, initial, finals, edges, hasGuard = null }) {
+  void id;
+  const checks = [];
+  const stateIds = states instanceof Set ? states : new Set(states);
+  const finalSet = finals instanceof Set ? finals : new Set(finals);
+
+  if (!stateIds.has(initial)) {
+    judgment(checks, 'C0 initial 指向已声明状态', 'FAIL', { message: `initial=${initial}` });
+  } else {
+    judgment(checks, 'C0 initial 指向已声明状态', 'PASS');
+  }
+  const badTarget = edges.filter((e) => e.target && !stateIds.has(e.target));
+  if (badTarget.length) {
+    judgment(checks, 'C0b 迁移目标指向已声明状态', 'FAIL', {
+      message: badTarget.map((e) => `${e.from}->${e.target}`).join(','),
+    });
+  } else {
+    judgment(checks, 'C0b 迁移目标指向已声明状态', 'PASS');
+  }
+
+  // P0 迁移 id 全局唯一
+  if (!edges.length) {
+    judgment(checks, 'P0 迁移 id 全局唯一', 'NOT-APPLICABLE', { reason: 'no-transitions', approx: undefined });
+  } else {
+    const ids = edges.map((e) => e.id).filter(Boolean);
+    if (ids.length && new Set(ids).size !== ids.length) {
+      judgment(checks, 'P0 迁移 id 全局唯一', 'FAIL', { message: '存在重复迁移 id' });
+    } else {
+      judgment(checks, 'P0 迁移 id 全局唯一', 'PASS');
+    }
+  }
+
+  // P1 可达性（BFS）
+  if (!edges.length) {
+    judgment(checks, 'P1 可达性', 'VACUOUS-BY-CONSTRUCTION', {
+      reason: 'no-transitions',
+      approx: 'under',
+    });
+  } else {
+    const reach = new Set([initial]);
+    const queue = [initial];
+    while (queue.length) {
+      const cur = queue.shift();
+      for (const e of edges) {
+        if (e.from === cur && stateIds.has(e.target) && !reach.has(e.target)) {
+          reach.add(e.target);
+          queue.push(e.target);
+        }
+      }
+    }
+    const unreachable = [...stateIds].filter((s) => !reach.has(s));
+    if (unreachable.length) {
+      judgment(checks, 'P1 可达性', 'FAIL', {
+        polarity: 'reach',
+        witness: `unreachable: [${unreachable.join(',')}]`,
+        message: 'candidate-counterexample：过近似下伪报可能（守卫按域内任意值处理）',
+      });
+    } else {
+      judgment(checks, 'P1 可达性', 'PASS', { polarity: 'reach' });
+    }
+  }
+
+  // P2 无死锁
+  const deadlocked = [...stateIds].filter(
+    (s) => !finalSet.has(s) && !edges.some((e) => e.from === s));
+  if (deadlocked.length) {
+    judgment(checks, 'P2 无死锁', 'FAIL', { message: `deadlocked: [${deadlocked.join(',')}]` });
+  } else {
+    judgment(checks, 'P2 无死锁', 'PASS');
+  }
+
+  // P3 终态封闭
+  if (!finalSet.size) {
+    judgment(checks, 'P3 终态封闭', 'NOT-APPLICABLE', { reason: 'no-final-state', approx: undefined });
+  } else {
+    const leaking = [...finalSet].filter((s) => edges.some((e) => e.from === s));
+    if (leaking.length) {
+      judgment(checks, 'P3 终态封闭', 'FAIL', { message: `leaking: [${leaking.join(',')}]` });
+    } else {
+      judgment(checks, 'P3 终态封闭', 'PASS');
+    }
+  }
+
+  // P4 无困局（可终结）
+  if (!finalSet.size) {
+    judgment(checks, 'P4 无困局（可终结）', 'VACUOUS-BY-CONSTRUCTION', {
+      reason: 'no-final-state',
+      approx: 'under',
+    });
+  } else {
+    const canFinal = new Set(finalSet);
+    let changed = true;
+    while (changed) {
+      changed = false;
+      for (const e of edges) {
+        if (canFinal.has(e.target) && stateIds.has(e.from) && !canFinal.has(e.from)) {
+          canFinal.add(e.from);
+          changed = true;
+        }
+      }
+    }
+    const trapped = [...stateIds].filter((s) => !canFinal.has(s));
+    if (trapped.length) {
+      judgment(checks, 'P4 无困局（可终结）', 'FAIL', {
+        polarity: 'reach',
+        witness: trapped.join(','),
+        message: 'candidate-counterexample：困局状态不可达任何终态',
+      });
+    } else {
+      judgment(checks, 'P4 无困局（可终结）', 'PASS', { polarity: 'reach' });
+    }
+  }
+
+  // P5 确定性（守卫遮蔽）
+  if (!edges.length) {
+    judgment(checks, 'P5 确定性（守卫遮蔽）', 'NOT-APPLICABLE', { reason: 'no-transitions', approx: undefined });
+  } else {
+    const byKey = new Map();
+    for (const e of edges) {
+      const k = `${e.from}::${e.event}`;
+      if (!byKey.has(k)) byKey.set(k, []);
+      byKey.get(k).push(e);
+    }
+    const shadowed = [];
+    let multiGroups = 0;
+    for (const [k, list] of byKey) {
+      if (list.length > 1) {
+        multiGroups++;
+        if (!hasGuard || list.filter((e) => hasGuard(e)).length === 0) shadowed.push(k);
+      }
+    }
+    if (!multiGroups) {
+      judgment(checks, 'P5 确定性（守卫遮蔽）', 'NOT-APPLICABLE', {
+        reason: 'no-shadow-candidates',
+        approx: undefined,
+      });
+    } else if (shadowed.length) {
+      judgment(checks, 'P5 确定性（守卫遮蔽）', 'FAIL', { message: shadowed.join(',') });
+    } else {
+      judgment(checks, 'P5 确定性（守卫遮蔽）', 'PASS');
+    }
+  }
+
+  return checks;
+}
+
+/** 汇总 judgments → {passed, failed, checks}（供检查器输出统一格式；仅 PASS/FAIL 计数） */
+export function summarize(checks, totalChecks) {
+  const failed = checks.filter((c) => c.verdict === 'FAIL').length;
+  return { passed: totalChecks - failed, failed, checks };
+}
