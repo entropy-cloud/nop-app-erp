@@ -1,0 +1,3 @@
+# 机器可读 SSOT，人工编辑须过校验器：node tools/check-feature-registry.mjs
+module: mnt
+features: []  # 待 WI-F4 排期盘点

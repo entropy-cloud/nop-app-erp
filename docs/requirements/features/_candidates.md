@@ -1,0 +1,1498 @@
+# 特性候选清单（生成物，禁止手编辑）
+
+> 生成：`node tools/extract-features.mjs`（WI-F1 Phase 2）。人工确认结果写入 `<mod>.features.yaml`（status: accepted/proposed）；拒绝条目在下方逐条标注，不允许静默丢弃。
+
+## APS
+
+- `APS-APS-001` APS
+  - source: docs/requirements/features/_candidates.md:5
+- `APS-APS_CONSTRAINT-002` APS 约束排产深化设计 Constraint-Based Planning
+  - source: docs/design/aps/constraint-based-planning.md:1
+- `APS-APS-003` APS 排产算法
+  - source: docs/design/aps/scheduling.md:1
+- `APS-APS_SEED-004` APS 域种子数据 Seed Data
+  - source: docs/design/aps/seed-data.md:1
+- `APS-APS-005` APS 域状态机
+  - source: docs/design/aps/state-machine.md:1
+- `APS-APS-006` APS/排产域页面设计要点
+  - source: docs/design/aps/ui-patterns.md:1
+- `APS-APS-007` APS 高级排产 域用例
+  - source: docs/design/aps/use-cases.md:1
+- `APS-UC_APS-008` UC-APS-01 工序工单创建 从主工单
+  - source: docs/design/aps/use-cases.md:3
+- `APS-UC_APS-009` UC-APS-02 前向排产
+  - source: docs/design/aps/use-cases.md:15
+- `APS-UC_APS-010` UC-APS-03 后向排产
+  - source: docs/design/aps/use-cases.md:27
+- `APS-UC_APS-011` UC-APS-04 插单/急单插入
+  - source: docs/design/aps/use-cases.md:39
+- `APS-UC_APS-012` UC-APS-05 ATP/CTP 交期承诺
+  - source: docs/design/aps/use-cases.md:51
+- `APS-UC_APS-013` UC-APS-06 替代工艺路线
+  - source: docs/design/aps/use-cases.md:63
+- `APS-UC_APS-014` UC-APS-07 自动派工
+  - source: docs/design/aps/use-cases.md:75
+- `APS-APS-015` 高级排程词汇 aps
+  - source: docs/design/domain-glossary.md:186
+- `APS-C08_MRP-016` C08 MRP 计划 → APS 排程 → 工单释放
+  - source: docs/design/integration-testing.md:322
+- `APS-C21_APS-017` C21 APS 排程发布与产能负荷
+  - source: docs/design/integration-testing.md:338
+- `APS-UC_MAIN-018` UC-MAIN-09 排程冲突检测
+  - source: docs/design/maintenance/use-cases.md:151
+- `APS-APS-019` APS 排程来源建卡
+  - source: docs/design/manufacturing/state-machine.md:207
+
+## AST
+
+- `AST-DOC-001` 固定资产域 - 折旧与财务打通
+  - source: docs/design/assets/depreciation-and-posting.md:1
+- `AST-DOC-002` 一、折旧凭证生成机制
+  - source: docs/design/assets/depreciation-and-posting.md:9
+- `AST-DOC-003` 1.1 折旧业务类型注册
+  - source: docs/design/assets/depreciation-and-posting.md:11
+- `AST-DOC-004` 1.2 折旧执行流程
+  - source: docs/design/assets/depreciation-and-posting.md:23
+- `AST-DOC-005` 1.3 折旧金额计算规则
+  - source: docs/design/assets/depreciation-and-posting.md:61
+- `AST-DOC-006` 五、期末批量折旧
+  - source: docs/design/assets/depreciation-and-posting.md:210
+- `AST-DOC-007` 折旧调度规则
+  - source: docs/design/assets/depreciation-and-posting.md:224
+- `AST-DOC-008` 5.2 批量折旧流程
+  - source: docs/design/assets/depreciation-and-posting.md:232
+- `AST-DOC-009` 5.3 批量折旧优化
+  - source: docs/design/assets/depreciation-and-posting.md:253
+- `AST-DOC-010` 8.1 折旧追溯链
+  - source: docs/design/assets/depreciation-and-posting.md:308
+- `AST-UC_AST-011` 固定资产域 - 资产盘点 UC-AST-09
+  - source: docs/design/assets/inventory.md:1
+- `AST-UC_AST-012` 固定资产域 - 资产维修管理与费用归集 UC-AST-10
+  - source: docs/design/assets/maintenance.md:1
+- `AST-DOC-013` 三、折旧计划重算规则 资本化路径
+  - source: docs/design/assets/maintenance.md:57
+- `AST-DOC-014` 固定资产域状态机
+  - source: docs/design/assets/state-machine.md:1
+- `AST-HAPPY_PATH-015` 场景 A 设备购置与折旧 happy path
+  - source: docs/design/assets/state-machine.md:118
+- `AST-DOC-016` 场景 D 折旧漏提补提
+  - source: docs/design/assets/state-machine.md:136
+- `AST-DOC-017` 折旧计划条目状态 简单
+  - source: docs/design/assets/state-machine.md:392
+- `AST-DOC-018` 固定资产域页面设计要点
+  - source: docs/design/assets/ui-patterns.md:1
+- `AST-DOC-019` 资产卡片详情
+  - source: docs/design/assets/ui-patterns.md:30
+- `AST-UC_AST-020` UC-AST-02 期末直线法折旧
+  - source: docs/design/assets/use-cases.md:31
+- `AST-UC_AST-021` UC-AST-07 折旧漏提补提
+  - source: docs/design/assets/use-cases.md:116
+- `AST-UC_AST-022` UC-AST-08 期末批量折旧容错
+  - source: docs/design/assets/use-cases.md:131
+- `AST-DOC-023` 1.1 设备与资产卡片映射
+  - source: docs/design/maintenance/equipment-integration.md:11
+
+## B2B
+
+- `B2B-B2B-001` B2B
+  - source: docs/requirements/features/_candidates.md:95
+- `B2B-B2B_EDI-002` B2B/EDI 域 — ASN 入站处理设计
+  - source: docs/design/b2b/asn-processing.md:1
+- `B2B-B2B_EDI-003` B2B/EDI 域 — EDI 格式支持设计
+  - source: docs/design/b2b/edi-formats.md:1
+- `B2B-B2B-004` B2B 合作伙伴上线设计
+  - source: docs/design/b2b/partner-onboarding.md:1
+- `B2B-B2B_SEED-005` B2B 域种子数据 Seed Data
+  - source: docs/design/b2b/seed-data.md:1
+- `B2B-B2B_EDI-006` B2B/EDI 域状态机
+  - source: docs/design/b2b/state-machine.md:1
+- `B2B-B2B-007` B2B集成域页面设计要点
+  - source: docs/design/b2b/ui-patterns.md:1
+- `B2B-B2B_EDI-008` B2B/EDI 用例
+  - source: docs/design/b2b/use-cases.md:1
+- `B2B-UC_B2B-009` UC-B2B-001 EDI 格式配置
+  - source: docs/design/b2b/use-cases.md:3
+- `B2B-UC_B2B-010` UC-B2B-002 EDI 出站发送
+  - source: docs/design/b2b/use-cases.md:35
+- `B2B-UC_B2B-011` UC-B2B-003 ASN 入站接收
+  - source: docs/design/b2b/use-cases.md:69
+- `B2B-UC_B2B-012` UC-B2B-004 代码映射管理
+  - source: docs/design/b2b/use-cases.md:105
+- `B2B-UC_B2B-013` UC-B2B-005 Webhook 集成
+  - source: docs/design/b2b/use-cases.md:132
+- `B2B-UC_B2B-014` UC-B2B-006 错误处理与重试
+  - source: docs/design/b2b/use-cases.md:166
+- `B2B-UC_B2B-015` UC-B2B-007 合作伙伴上线
+  - source: docs/design/b2b/use-cases.md:220
+- `B2B-UC_B2B-016` UC-B2B-008 托管文件传输 MFT 配置
+  - source: docs/design/b2b/use-cases.md:234
+- `B2B-B2B_B2B-017` B2B 集成词汇 b2b
+  - source: docs/design/domain-glossary.md:229
+- `B2B-C19_B2B-018` C19 B2B ASN 自动收货与物流到岸成本
+  - source: docs/design/integration-testing.md:519
+
+## CRM
+
+- `CRM-CRM-001` CRM
+  - source: docs/requirements/features/_candidates.md:134
+- `CRM-CRM_CPQ-002` CRM 域 - CPQ 配置-定价-报价 Configure-Price-Quote
+  - source: docs/design/crm/cpq.md:1
+- `CRM-CRM_LEAD-003` CRM 域 - 线索评分 Lead Scoring
+  - source: docs/design/crm/lead-scoring.md:1
+- `CRM-CRM_LEAD-004` CRM 域 - 线索漏斗分析 Lead Waterfall / Funnel Analytics
+  - source: docs/design/crm/lead-waterfall.md:1
+- `CRM-CRM-005` CRM 域 - 营销活动管理
+  - source: docs/design/crm/marketing.md:1
+- `CRM-CRM-006` 五、与 CRM 线索跟踪的集成
+  - source: docs/design/crm/marketing.md:210
+- `CRM-CRM_SALES-007` CRM 域 - 销售预测 Sales Forecast
+  - source: docs/design/crm/sales-forecast.md:1
+- `CRM-CRM_SALES-008` CRM 域 - 销售序列/流程管理 Sales Sequence / Cadence
+  - source: docs/design/crm/sales-sequence.md:1
+- `CRM-CRM_SEED-009` CRM 域种子数据 Seed Data
+  - source: docs/design/crm/seed-data.md:1
+- `CRM-CRM-010` CRM 域状态机
+  - source: docs/design/crm/state-machine.md:1
+- `CRM-CRM_TERRITORY-011` CRM 域 - 销售区域管理 Territory Management
+  - source: docs/design/crm/territory.md:1
+- `CRM-CRM-012` CRM 域页面设计要点
+  - source: docs/design/crm/ui-patterns.md:1
+- `CRM-CRM_CRM-013` CRM 域用例规格 CRM Use Cases
+  - source: docs/design/crm/use-cases.md:1
+- `CRM-UC_CRM-014` UC-CRM-01 线索创建与验证
+  - source: docs/design/crm/use-cases.md:15
+- `CRM-UC_CRM-015` UC-CRM-02 线索 → 商机转化
+  - source: docs/design/crm/use-cases.md:33
+- `CRM-UC_CRM-016` UC-CRM-03 商机 → 报价单转化
+  - source: docs/design/crm/use-cases.md:54
+- `CRM-UC_CRM-017` UC-CRM-04 丢单原因记录
+  - source: docs/design/crm/use-cases.md:74
+- `CRM-UC_CRM-018` UC-CRM-05 活动/事件记录
+  - source: docs/design/crm/use-cases.md:92
+- `CRM-UC_CRM-019` UC-CRM-06 漏斗阶段推进
+  - source: docs/design/crm/use-cases.md:113
+- `CRM-UC_CRM-020` UC-CRM-07 UTM 营销活动归因
+  - source: docs/design/crm/use-cases.md:132
+- `CRM-UC_CRM-021` UC-CRM-08 事件提醒 Job
+  - source: docs/design/crm/use-cases.md:154
+- `CRM-UC_CRM-022` UC-CRM-09 线索自动评分
+  - source: docs/design/crm/use-cases.md:175
+- `CRM-UC_CRM-023` UC-CRM-10 销售预测生成
+  - source: docs/design/crm/use-cases.md:208
+- `CRM-UC_CRM-024` UC-CRM-11 线索区域自动分配
+  - source: docs/design/crm/use-cases.md:239
+- `CRM-UC_CRM-025` UC-CRM-12 销售配额管理
+  - source: docs/design/crm/use-cases.md:269
+- `CRM-UC_CRM-026` UC-CRM-13 CPQ 配置-定价-报价
+  - source: docs/design/crm/use-cases.md:300
+- `CRM-UC_CRM-027` UC-CRM-14 销售序列自动分配与推进
+  - source: docs/design/crm/use-cases.md:332
+- `CRM-UC_CRM-028` UC-CRM-15 线索漏斗分析
+  - source: docs/design/crm/use-cases.md:366
+- `CRM-CRM_CRM-029` CRM 词汇 crm
+  - source: docs/design/domain-glossary.md:145
+- `CRM-C15_CRM-030` C15 CRM 线索转化与销售预测
+  - source: docs/design/integration-testing.md:454
+- `CRM-CRM_VS-031` CRM 销售预测 vs 运营需求预测的关系
+  - source: docs/design/manufacturing/mrp.md:100
+- `CRM-CALENDAR_CRM-032` 4.2 落地范式 A 原生 calendar CRM 活动日历
+  - source: docs/design/non-standard-views-patterns.md:170
+
+## CS
+
+- `CS-CS-001` CS
+  - source: docs/requirements/features/_candidates.md:201
+- `CS-OPERATIONORDER-002` 适用对象 工序工单 OperationOrder
+  - source: docs/design/aps/state-machine.md:7
+- `CS-DOC-003` 工序工单
+  - source: docs/design/aps/ui-patterns.md:91
+- `CS-ERPAPSOPERATIONORDER-004` ErpApsOperationOrder 模板 工序工单，22 字段大表单
+  - source: docs/design/aps/ui-patterns.md:262
+- `CS-ERPASTMAINTENANCE_STATUS-005` 一、状态机 维修工单头  ErpAstMaintenance.status
+  - source: docs/design/assets/maintenance.md:7
+- `CS-CANNED_RESPONSE-006` 客服工单域 — 预设应答模板 Canned Response
+  - source: docs/design/customer-service/canned-response.md:1
+- `CS-CSAT-007` 客服工单域 — 客户满意度调查 CSAT
+  - source: docs/design/customer-service/csat.md:1
+- `CS-ENTITLEMENT-008` 客服工单域 — 客户服务权益 Entitlement
+  - source: docs/design/customer-service/entitlement.md:1
+- `CS-DOC-009` 2.1 工单创建时的权益匹配
+  - source: docs/design/customer-service/entitlement.md:58
+- `CS-DECISION-010` 8.1 工单建单权益集成钩子点 Decision
+  - source: docs/design/customer-service/entitlement.md:223
+- `CS-CS_SEED-011` CS 域种子数据 Seed Data
+  - source: docs/design/customer-service/seed-data.md:1
+- `CS-SLA-012` 客服工单域 - SLA 策略与计时管理
+  - source: docs/design/customer-service/sla.md:1
+- `CS-DOC-013` 售后服务/客服工单域状态机
+  - source: docs/design/customer-service/state-machine.md:1
+- `CS-TICKET-014` 适用对象 客服工单 Ticket
+  - source: docs/design/customer-service/state-machine.md:7
+- `CS-DOC-015` 场景 C 工单取消 重复提交
+  - source: docs/design/customer-service/state-machine.md:137
+- `CS-TIME_TRACKING-016` 客服工单域 — 工单计时 Time Tracking
+  - source: docs/design/customer-service/time-tracking.md:1
+- `CS-ERPCSTIMEENTRY-017` 1.1 ErpCsTimeEntry 工单计时条目
+  - source: docs/design/customer-service/time-tracking.md:11
+- `CS-DOC-018` 四、工单总计时聚合
+  - source: docs/design/customer-service/time-tracking.md:144
+- `CS-DOC-019` 客服工单域页面设计要点
+  - source: docs/design/customer-service/ui-patterns.md:1
+- `CS-DOC-020` 工单看板
+  - source: docs/design/customer-service/ui-patterns.md:117
+- `CS-DOC-021` 知识库嵌入工单创建
+  - source: docs/design/customer-service/ui-patterns.md:242
+- `CS-ERPCSSERVICECATALOGITEM_F12-022` ErpCsServiceCatalogItem 域专用约束 F12 工单详情目录树 successor
+  - source: docs/design/customer-service/ui-patterns.md:321
+- `CS-DOC-023` 售后服务/客服工单域 — 典型用例
+  - source: docs/design/customer-service/use-cases.md:1
+- `CS-UC_CS-024` UC-CS-01 客户创建工单 Ticket Creation
+  - source: docs/design/customer-service/use-cases.md:3
+- `CS-UC_CS-025` UC-CS-02 工单分派与接受 Ticket Assignment
+  - source: docs/design/customer-service/use-cases.md:23
+- `CS-UC_CS-026` UC-CS-03 工单解决与客户确认 In-Progress Resolution
+  - source: docs/design/customer-service/use-cases.md:42
+- `CS-UC_CS-027` UC-CS-04 SLA 超时与升级 SLA Breach & Escalation
+  - source: docs/design/customer-service/use-cases.md:63
+- `CS-UC_CS-028` UC-CS-05 知识库搜索与建议 Knowledge Base Suggestion
+  - source: docs/design/customer-service/use-cases.md:84
+- `CS-UC_CS-029` UC-CS-06 工单升级为质量事件 Escalation to Quality NCR
+  - source: docs/design/customer-service/use-cases.md:107
+- `CS-UC_CS-030` UC-CS-07 预设应答使用 Canned Response Usage
+  - source: docs/design/customer-service/use-cases.md:128
+- `CS-UC_CS-031` UC-CS-08 满意度调查发送与评分 CSAT Survey
+  - source: docs/design/customer-service/use-cases.md:149
+- `CS-UC_CS-032` UC-CS-09 服务权益校验 Entitlement Check
+  - source: docs/design/customer-service/use-cases.md:169
+- `CS-UC_CS-033` UC-CS-11 工单计时录入 Time Tracking
+  - source: docs/design/customer-service/use-cases.md:207
+- `CS-CS_ERPCSQUALITYDASHBOARD-034` CS 域 ErpCsQualityDashboard，客服绩效看板
+  - source: docs/design/dashboards.md:378
+- `CS-CUSTOMER_SERVICE-035` 客户服务词汇 customer-service
+  - source: docs/design/domain-glossary.md:160
+- `CS-C07-036` C07 制造工单全生命周期与完工过账
+  - source: docs/design/integration-testing.md:307
+- `CS-C10-037` C10 维护工单与备件消耗过账
+  - source: docs/design/integration-testing.md:370
+- `CS-DOC-038` 工单物料预留设计
+  - source: docs/design/manufacturing/material-reservation.md:1
+- `CS-DOC-039` 工单预留状态维度
+  - source: docs/design/manufacturing/material-reservation.md:66
+- `CS-DOC-040` 工单审核触发预留
+  - source: docs/design/manufacturing/material-reservation.md:74
+- `CS-WORKORDER-041` 适用对象一 工单 WorkOrder
+  - source: docs/design/manufacturing/state-machine.md:7
+- `CS-DOC-042` 质检对工单状态的约束声明
+  - source: docs/design/manufacturing/state-machine.md:155
+- `CS-SUBCONTRACTORDER-043` 适用对象三 委外加工单 SubcontractOrder
+  - source: docs/design/manufacturing/state-machine.md:236
+- `CS-DOC-044` 与自制工单的区别
+  - source: docs/design/manufacturing/subcontracting.md:39
+- `CS-DOC-045` 工单详情 进度仪表板
+  - source: docs/design/manufacturing/ui-patterns.md:96
+- `CS-UC_MFG-046` UC-MFG-01 工单正常生产全流程
+  - source: docs/design/manufacturing/use-cases.md:18
+- `CS-UC_MFG-047` UC-MFG-05 工单审核触发物料预留
+  - source: docs/design/manufacturing/use-cases.md:90
+- `CS-UC_MFG-048` UC-MFG-07 工单完工入库与成本结转
+  - source: docs/design/manufacturing/use-cases.md:125
+- `CS-UC_MFG-049` UC-MFG-08 工单取消/完工释放预留
+  - source: docs/design/manufacturing/use-cases.md:144
+- `CS-UC_MFG-050` UC-MFG-09 完工质检不合格→返工工单
+  - source: docs/design/manufacturing/use-cases.md:160
+- `CS-UC_MFG-051` UC-MFG-10 BOM 变更不影响已开工工单 快照原则
+  - source: docs/design/manufacturing/use-cases.md:176
+- `CS-MANUFACTURING-052` 8.4 进度仪表板 manufacturing 工单进度
+  - source: docs/design/page-structure-patterns.md:563
+
+## CT
+
+- `CT-DOC-001` 合同审批工作流设计
+  - source: docs/design/contract/approval-workflow.md:1
+- `CT-DOC-002` 合同仓库与全文检索设计
+  - source: docs/design/contract/contract-repository.md:1
+- `CT-DOC-003` 合同文档存储
+  - source: docs/design/contract/contract-repository.md:42
+- `CT-ERPCTDOCUMENT-004` ErpCtDocument 合同文档
+  - source: docs/design/contract/contract-repository.md:44
+- `CT-DOC-005` 合同全生命周期管理域状态机
+  - source: docs/design/contract/state-machine.md:1
+- `CT-CONTRACT-006` 适用对象一 合同 Contract
+  - source: docs/design/contract/state-machine.md:7
+- `CT-DOC-007` 场景 A 采购合同起草 → 签署 → 执行 → 到期
+  - source: docs/design/contract/state-machine.md:143
+- `CT-AMENDMENT-008` 场景 B 合同变更 Amendment + 开票计划
+  - source: docs/design/contract/state-machine.md:154
+- `CT-DOC-009` 场景 C 合同提前终止 + 善后结算
+  - source: docs/design/contract/state-machine.md:164
+- `CT-CONTRACTVERSION-010` 适用对象二 合同版本 ContractVersion
+  - source: docs/design/contract/state-machine.md:181
+- `CT-DOC-011` 合同管理域页面设计要点
+  - source: docs/design/contract/ui-patterns.md:1
+- `CT-TAB-012` 合同详情页结构 多Tab布局
+  - source: docs/design/contract/ui-patterns.md:57
+- `CT-DOC-013` 合同详情/编辑
+  - source: docs/design/contract/ui-patterns.md:108
+- `CT-DOC-014` 合同模板管理
+  - source: docs/design/contract/ui-patterns.md:207
+- `CT-DOC-015` 正向合同管理流程导航
+  - source: docs/design/contract/ui-patterns.md:218
+- `CT-ERPCTCONTRACTVERSION-016` ErpCtContractVersion 模板 合同版本
+  - source: docs/design/contract/ui-patterns.md:304
+- `CT-DOC-017` 合同全生命周期管理域 — 典型用例
+  - source: docs/design/contract/use-cases.md:1
+- `CT-UC_CT-018` UC-CT-01 合同创建与签署 Contract Creation & Signing
+  - source: docs/design/contract/use-cases.md:3
+- `CT-UC_CT-019` UC-CT-02 合同变更与版本管理 Contract Amendment
+  - source: docs/design/contract/use-cases.md:25
+- `CT-UC_CT-020` UC-CT-05 合同到期提醒与续期 Expiry Reminder & Renewal
+  - source: docs/design/contract/use-cases.md:89
+- `CT-UC_CT-021` UC-CT-06 合同提前终止 Contract Termination
+  - source: docs/design/contract/use-cases.md:111
+- `CT-UC_CT-022` UC-CT-07 合同审批工作流
+  - source: docs/design/contract/use-cases.md:134
+- `CT-UC_CT-023` UC-CT-10 合同仓库与全文检索
+  - source: docs/design/contract/use-cases.md:170
+- `CT-DOC-024` 合同批量折扣与返利设计
+  - source: docs/design/contract/volume-discount.md:1
+- `CT-ERPCSCONTRACT-025` 1.3 ErpCsContract 支持合同，轻量级
+  - source: docs/design/customer-service/entitlement.md:38
+- `CT-CONTRACT-026` 合同词汇 contract
+  - source: docs/design/domain-glossary.md:196
+- `CT-CONTRACT-027` 9.7.5 面B 合同面 contract
+  - source: docs/design/field-formatting-patterns.md:494
+- `CT-ERPHREMPLOYMENTCONTRACT-028` 合同 ErpHrEmploymentContract
+  - source: docs/design/human-resource/state-machine.md:279
+- `CT-ERPHREMPLOYMENTCONTRACT-029` ErpHrEmploymentContract 模板 劳动合同
+  - source: docs/design/human-resource/ui-patterns.md:475
+- `CT-UC_HR-030` UC-HR-07 合同到期提醒
+  - source: docs/design/human-resource/use-cases.md:75
+- `CT-C18-031` C18 合同生命周期与返利计提结算
+  - source: docs/design/integration-testing.md:504
+- `CT-DIFF_CONTRACT-032` 8.10 版本 diff 对比 contract 合同版本对比
+  - source: docs/design/page-structure-patterns.md:682
+- `CT-SALES_CONTRACT-033` 销售合同 Sales Contract
+  - source: docs/design/sales/contract.md:1
+
+## DRP
+
+- `DRP-DRP-001` DRP
+  - source: docs/requirements/features/_candidates.md:377
+- `DRP-DRP-002` 分销需求计划词汇 drp
+  - source: docs/design/domain-glossary.md:207
+- `DRP-DRP_CROSS-003` DRP 越库 Cross-Dock 设计
+  - source: docs/design/drp/cross-dock.md:1
+- `DRP-DRP-004` 方式 1 DRP 计划行标记越库
+  - source: docs/design/drp/cross-dock.md:35
+- `DRP-DRP-005` DRP 安全库存优化设计
+  - source: docs/design/drp/safety-stock-optimization.md:1
+- `DRP-DRP-006` 与 DRP 集成
+  - source: docs/design/drp/safety-stock-optimization.md:141
+- `DRP-DRP_SEED-007` DRP 域种子数据 Seed Data
+  - source: docs/design/drp/seed-data.md:1
+- `DRP-DRP-008` DRP 分销需求计划 域状态机
+  - source: docs/design/drp/state-machine.md:1
+- `DRP-DRP_DRPPLAN-009` 适用对象一 DRP 计划头 DrpPlan
+  - source: docs/design/drp/state-machine.md:7
+- `DRP-DRP-010` 场景 A 月度 DRP 计划 完整流程
+  - source: docs/design/drp/state-machine.md:101
+- `DRP-DRP_DRPLINE-011` 适用对象二 DRP 明细行 DrpLine
+  - source: docs/design/drp/state-machine.md:124
+- `DRP-DOC-012` 分销需求计划域页面设计要点
+  - source: docs/design/drp/ui-patterns.md:1
+- `DRP-DRP-013` DRP计划详情页结构
+  - source: docs/design/drp/ui-patterns.md:55
+- `DRP-DRP-014` 正向DRP流程导航
+  - source: docs/design/drp/ui-patterns.md:204
+- `DRP-ERPDRPPLAN_DRP-015` ErpDrpPlan 模板 DRP 计划头
+  - source: docs/design/drp/ui-patterns.md:261
+- `DRP-ERPDRPLINE_DRP-016` ErpDrpLine 模板 DRP 明细行
+  - source: docs/design/drp/ui-patterns.md:316
+- `DRP-DRP-017` DRP 分销需求计划 域用例
+  - source: docs/design/drp/use-cases.md:1
+- `DRP-UC_DRP-018` UC-DRP-01 DRP 计划创建
+  - source: docs/design/drp/use-cases.md:3
+- `DRP-UC_DRP-019` UC-DRP-02 净需求计算 DRP 运行
+  - source: docs/design/drp/use-cases.md:15
+- `DRP-UC_DRP-020` UC-DRP-03 补货建议审批
+  - source: docs/design/drp/use-cases.md:27
+- `DRP-UC_DRP-021` UC-DRP-04 自动生成补货单
+  - source: docs/design/drp/use-cases.md:39
+- `DRP-UC_DRP-022` UC-DRP-05 安全库存调整
+  - source: docs/design/drp/use-cases.md:51
+- `DRP-UC_DRP-023` UC-DRP-06 安全库存优化
+  - source: docs/design/drp/use-cases.md:63
+- `DRP-UC_DRP-024` UC-DRP-07 越库 Cross-Dock
+  - source: docs/design/drp/use-cases.md:75
+- `DRP-UC_DRP-025` UC-DRP-08 提前期跟踪与动态安全库存
+  - source: docs/design/drp/use-cases.md:87
+- `DRP-C20A_DRP-026` C20a DRP 净需求与补货释放
+  - source: docs/design/integration-testing.md:537
+- `DRP-C20B_DRP-027` C20b DRP 仿真与正式计划提升
+  - source: docs/design/integration-testing.md:553
+- `DRP-MRP_DRP-028` MRP/DRP 仿真引擎 Simulation Engine
+  - source: docs/design/manufacturing/simulation-engine.md:1
+- `DRP-DRP-029` DRP 对应物 同构包装
+  - source: docs/design/manufacturing/simulation-engine.md:192
+- `DRP-CRM_CS-030` 第二批扩展域角色基线 CRM/CS/HR/APS/Logistics/B2B/Contract/DRP
+  - source: docs/design/roles-and-permissions.md:186
+
+## FIN
+
+- `FIN-EPIC-001` Epic E 财务与合规
+  - source: docs/requirements/2026-09-22-erp-user-stories.md:85
+- `FIN-DOC-002` 核心业务域 进销存+财务，5 个
+  - source: docs/requirements/product-scope.md:11
+- `FIN-DOC-003` 七、与财务域的交互协议
+  - source: docs/design/assets/depreciation-and-posting.md:287
+- `FIN-ERPB2BPARTNERCREDENTIAL-004` ErpB2bPartnerCredential 伙伴凭证
+  - source: docs/design/b2b/partner-onboarding.md:51
+- `FIN-FINANCE_ERPFINVOUCHER-005` 16. finance 凭证子表变体 ErpFinVoucher ↔ ErpFinVoucherLine
+  - source: docs/design/child-table-editor-patterns.md:451
+- `FIN-DOC-006` 16.8 凭证子表变体反模式自检
+  - source: docs/design/child-table-editor-patterns.md:565
+- `FIN-DOC-007` 16.9 凭证子表变体可推广性
+  - source: docs/design/child-table-editor-patterns.md:577
+- `FIN-DOC-008` 财务集成
+  - source: docs/design/contract/volume-discount.md:202
+- `FIN-DOC-009` 5.2 财务计费
+  - source: docs/design/customer-service/time-tracking.md:181
+- `FIN-FINANCE_DASHBOARD-010` 4. 财务看板 Finance Dashboard
+  - source: docs/design/dashboards.md:105
+- `FIN-ERPFINDASHBOARD-011` 财务域 ErpFinDashboard
+  - source: docs/design/dashboards.md:286
+- `FIN-DOC-012` 3.3 财务域协作规则
+  - source: docs/design/domain-design-guidelines.md:135
+- `FIN-DOC-013` 14.5 多账套维度 财务与存货估值相关
+  - source: docs/design/domain-design-guidelines.md:503
+- `FIN-DOC-014` 财务词汇
+  - source: docs/design/domain-glossary.md:67
+- `FIN-DOC-015` 1.1 凭证三件套
+  - source: docs/design/erp-design-audit-checklist.md:11
+- `FIN-DOC-016` 1.3 凭证模板引擎
+  - source: docs/design/erp-design-audit-checklist.md:22
+- `FIN-DOC-017` 七、应收应付核销
+  - source: docs/design/erp-design-audit-checklist.md:106
+- `FIN-DOC-018` 六、应收应付核销
+  - source: docs/design/erp-design-audit-checklist.md:213
+- `FIN-DOC-019` 应收应付核销机制
+  - source: docs/design/finance/ar-ap-reconciliation.md:1
+- `FIN-DOC-020` 应收核销流程 收款核销应收
+  - source: docs/design/finance/ar-ap-reconciliation.md:59
+- `FIN-DOC-021` 应付核销流程 付款核销应付
+  - source: docs/design/finance/ar-ap-reconciliation.md:89
+- `FIN-DOC-022` 应收余额计算
+  - source: docs/design/finance/ar-ap-reconciliation.md:161
+- `FIN-DOC-023` 应付余额计算
+  - source: docs/design/finance/ar-ap-reconciliation.md:173
+- `FIN-BAD_DEBT-024` 坏账准备与应收核销 Bad Debt & Allowance for Doubtful Accounts
+  - source: docs/design/finance/bad-debt.md:1
+- `FIN-NRV-025` 应收 NRV 呈现
+  - source: docs/design/finance/bad-debt.md:176
+- `FIN-DOC-026` 状态含义 应收辅助账扩展
+  - source: docs/design/finance/bad-debt.md:228
+- `FIN-DOC-027` 成本核算与凭证
+  - source: docs/design/finance/costing-methods.md:497
+- `FIN-DOC-028` 存货估值凭证
+  - source: docs/design/finance/costing-methods.md:499
+- `FIN-DOC-029` 成本结转凭证
+  - source: docs/design/finance/costing-methods.md:520
+- `FIN-DOC-030` 凭证生成时机
+  - source: docs/design/finance/multiple-accounting-schemas.md:62
+- `FIN-P1_CK-031` 期末结账写路径的账套维度 实现注记，P1-CK-fin4-002
+  - source: docs/design/finance/multiple-accounting-schemas.md:108
+- `FIN-DOC-032` 期末结账流程
+  - source: docs/design/finance/period-close.md:1
+- `FIN-DOC-033` 期末结账流程总览
+  - source: docs/design/finance/period-close.md:13
+- `FIN-DOC-034` 结账前置检查
+  - source: docs/design/finance/period-close.md:25
+- `FIN-DOC-035` 期末结账步骤
+  - source: docs/design/finance/period-close.md:60
+- `FIN-DOC-036` 反结账流程
+  - source: docs/design/finance/period-close.md:174
+- `FIN-DOC-037` 反结账步骤
+  - source: docs/design/finance/period-close.md:182
+- `FIN-DOC-038` 反结账约束
+  - source: docs/design/finance/period-close.md:227
+- `FIN-RC_R1-039` 反结账审计轨迹 实现注记，RC-R1.44 / P1-RC-006
+  - source: docs/design/finance/period-close.md:234
+- `FIN-DOCUMENTED_SIMPLIFICATION-040` 反结账审批 documented simplification — kill-switch successor
+  - source: docs/design/finance/period-close.md:334
+- `FIN-CLOSED_FINAL-041` CLOSED FINAL 凭证锁定
+  - source: docs/design/finance/period-close.md:340
+- `FIN-F12_TIER-042` 期末结账向导 F12 Tier C
+  - source: docs/design/finance/period-close.md:413
+- `FIN-DOC-043` 期末结账前置检查覆盖矩阵
+  - source: docs/design/finance/posting-log.md:125
+- `FIN-DOC-044` 核心业务类型 进销存+财务
+  - source: docs/design/finance/posting.md:87
+- `FIN-DOC-045` 凭证模板机制
+  - source: docs/design/finance/posting.md:151
+- `FIN-IERPFINFACTSVALIDATOR-046` 凭证写库前校验扩展点 IErpFinFactsValidator
+  - source: docs/design/finance/posting.md:212
+- `FIN-DOC-047` 方向一 业务单据作废 → 凭证冲销 业务侧驱动
+  - source: docs/design/finance/posting.md:318
+- `FIN-DOC-048` 方向二 凭证红冲 → 业务单据回退 冲销反写闭环
+  - source: docs/design/finance/posting.md:326
+- `FIN-PROVIDER-049` 承付凭证 Provider
+  - source: docs/design/finance/posting.md:538
+- `FIN-A3-050` 跨法人内部交易凭证 A3
+  - source: docs/design/finance/posting.md:555
+- `FIN-COMMITMENT_PROVIDER-051` 凭证生成路径 与 COMMITMENT 同型，不走 Provider 路由
+  - source: docs/design/finance/posting.md:559
+- `FIN-M1_A1-052` 种子数据范围 M1.2a1 批次 31 表 + 凭证扩展
+  - source: docs/design/finance/seed-data.md:7
+- `FIN-DOC-053` 凭证族扩展 既有 3 文件，16 行 → 32 行
+  - source: docs/design/finance/seed-data.md:52
+- `FIN-DOC-054` 财务域状态机
+  - source: docs/design/finance/state-machine.md:1
+- `FIN-DOC-055` 对象一 会计凭证状态机
+  - source: docs/design/finance/state-machine.md:18
+- `FIN-DOC-056` 场景 C 期间结账后才发现错误
+  - source: docs/design/finance/state-machine.md:138
+- `FIN-DOC-057` 场景 A 正常月末结账
+  - source: docs/design/finance/state-machine.md:246
+- `FIN-DOC-058` 场景 B 结账失败
+  - source: docs/design/finance/state-machine.md:253
+- `FIN-DOC-059` 场景 C 反结账调整
+  - source: docs/design/finance/state-machine.md:259
+- `FIN-DOC-060` 对象三 应收票据状态机
+  - source: docs/design/finance/state-machine.md:272
+- `FIN-DOC-061` 对象四 应付票据状态机
+  - source: docs/design/finance/state-machine.md:326
+- `FIN-ERPFINNOTESRECEIVABLE_ERP-062` ErpFinNotesReceivable 应收票据，表  erp fin notes receivable
+  - source: docs/design/finance/treasury.md:38
+- `FIN-ERPFINNOTESPAYABLE_ERP-063` ErpFinNotesPayable 应付票据，表  erp fin notes payable
+  - source: docs/design/finance/treasury.md:77
+- `FIN-DOC-064` 财务域页面设计要点
+  - source: docs/design/finance/ui-patterns.md:1
+- `FIN-DOC-065` 会计凭证录入
+  - source: docs/design/finance/ui-patterns.md:31
+- `FIN-DOC-066` 凭证查询与详情
+  - source: docs/design/finance/ui-patterns.md:71
+- `FIN-DOC-067` 凭证模板配置
+  - source: docs/design/finance/ui-patterns.md:96
+- `FIN-DOC-068` 总账/明细账查询
+  - source: docs/design/finance/ui-patterns.md:148
+- `FIN-FINANCE_USE-069` 财务域用例规格 Finance Use Cases
+  - source: docs/design/finance/use-cases.md:1
+- `FIN-UC_FIN-070` UC-FIN-06 期末结账前置门禁
+  - source: docs/design/finance/use-cases.md:110
+- `FIN-UC_FIN-071` UC-FIN-07 反结账
+  - source: docs/design/finance/use-cases.md:129
+- `FIN-UC_FIN-072` UC-FIN-16 财务三大报表
+  - source: docs/design/finance/use-cases.md:318
+- `FIN-UC_FIN-073` UC-FIN-17 财务看板
+  - source: docs/design/finance/use-cases.md:350
+- `FIN-DOC-074` 4.1 凭证生成机制
+  - source: docs/design/flow-overview.md:323
+- `FIN-DOC-075` 4.6 收件箱/联查/凭证模板 E 族
+  - source: docs/design/flux-complex-pages.md:326
+- `FIN-C13-076` C13 期末结账全链与反结账
+  - source: docs/design/integration-testing.md:421
+- `FIN-DOC-077` 与财务域协作 存货估值过账
+  - source: docs/design/inventory/cross-domain.md:35
+- `FIN-IDEMPIERE-078` 财务处理 参考 iDempiere 多公司内部交易
+  - source: docs/design/inventory/cross-domain.md:133
+- `FIN-DOC-079` 调出公司凭证
+  - source: docs/design/inventory/cross-domain.md:135
+- `FIN-DOC-080` 调入公司凭证
+  - source: docs/design/inventory/cross-domain.md:142
+- `FIN-DOC-081` 追溯链与凭证
+  - source: docs/design/inventory/trace-chain.md:236
+- `FIN-UC_INV-082` UC-INV-10 移动单触发存货估值凭证
+  - source: docs/design/inventory/use-cases.md:171
+- `FIN-DOC-083` 2.3 备件消耗凭证
+  - source: docs/design/maintenance/equipment-integration.md:79
+- `FIN-ERPMDSUBJECT_PICKER-084` ErpMdSubject 域专用约束 凭证录入科目 picker
+  - source: docs/design/master-data/ui-patterns.md:209
+- `FIN-DOC-085` 时间线/凭证列表
+  - source: docs/design/page-structure-patterns.md:214
+- `FIN-DEFERRED_TIER-086` Deferred Tier C / 敏感字段脱敏 / 跨域凭证 / 仪表板性能优化 / F16 territory
+  - source: docs/design/page-structure-patterns.md:362
+- `FIN-FINANCE-087` 落地范式 finance 期末结账向导
+  - source: docs/design/page-structure-patterns.md:392
+- `FIN-FINANCE-088` 8.1 实时聚合 / 实时校验 finance 凭证录入
+  - source: docs/design/page-structure-patterns.md:508
+- `FIN-FINANCE-089` 8.2 表达式引擎预览 finance 凭证模板
+  - source: docs/design/page-structure-patterns.md:525
+- `FIN-TOOLBAR-090` 8.6 快捷模板 toolbar 凭证录入
+  - source: docs/design/page-structure-patterns.md:594
+- `FIN-DOC-091` 6.1 与财务域协作
+  - source: docs/design/projects/cost-collection.md:286
+- `FIN-DOC-092` 八、凭证注册与预算检查
+  - source: docs/design/projects/cost-collection.md:332
+- `FIN-DOC-093` 与财务域协作
+  - source: docs/design/purchase/returns.md:150
+  - source: docs/design/sales/returns.md:188
+- `FIN-DOC-094` 暂估应付冲减
+  - source: docs/design/purchase/returns.md:162
+- `FIN-DOC-095` 凭证分录示例
+  - source: docs/design/purchase/returns.md:273
+  - source: docs/design/sales/returns.md:262
+- `FIN-DOC-096` 场景1 未开票退货 冲减暂估应付
+  - source: docs/design/purchase/returns.md:275
+- `FIN-NCR-097` NCR 财务影响规则
+  - source: docs/design/quality/state-machine.md:152
+- `FIN-FINANCE_ERPFINVOUCHER-098` 2.7 finance  ErpFinVoucher 凭证，可编辑
+  - source: docs/design/query-filter-patterns.md:127
+- `FIN-FINANCE_ERPFINARAPITEM-099` 2.8 finance  ErpFinArApItem 应收付明细，可编辑
+  - source: docs/design/query-filter-patterns.md:139
+- `FIN-DOC-100` 应收冲减
+  - source: docs/design/sales/returns.md:207
+- `FIN-DOC-101` 场景1 未开票退货 冲减暂估应收
+  - source: docs/design/sales/returns.md:264
+- `FIN-UC_SAL-102` UC-SAL-05 未开票退货冲减暂估应收
+  - source: docs/design/sales/use-cases.md:132
+- `FIN-VOUCHER_BACK-103` 跨域凭证回链与双向导航范式 Voucher Back-Link Patterns
+  - source: docs/design/voucher-back-link-patterns.md:1
+- `FIN-PHASE_ROW-104` 3.1 业务→凭证 Phase 1  row-action drawer + 手写 page.yaml + service
+  - source: docs/design/voucher-back-link-patterns.md:39
+- `FIN-PHASE_VOUCHERID-105` 3.2 凭证→业务 Phase 2  voucherId 反查 + 静态路由映射
+  - source: docs/design/voucher-back-link-patterns.md:85
+- `FIN-DOC-106` 5. 红冲凭证可视化规则
+  - source: docs/design/voucher-back-link-patterns.md:173
+
+## HR
+
+- `HR-HR-001` HR
+  - source: docs/requirements/features/_candidates.md:657
+- `HR-HR-002` 5.3 与 HR 考勤集成 可选
+  - source: docs/design/customer-service/time-tracking.md:191
+- `HR-HUMAN_RESOURCE-003` 人力资源词汇 human-resource
+  - source: docs/design/domain-glossary.md:172
+- `HR-HR-004` 9.7.4 面A 薪酬面 hr
+  - source: docs/design/field-formatting-patterns.md:462
+- `HR-EXPENSE_CLAIM-005` 费用报销 / 员工借款 / 备用金 Expense Claim & Employee Advance
+  - source: docs/design/finance/expense-claim.md:1
+- `HR-ERPFINEMPLOYEEADVANCE_ERP-006` ErpFinEmployeeAdvance 员工借款/预支，表  erp fin employee advance
+  - source: docs/design/finance/expense-claim.md:81
+- `HR-DOC-007` 人力资源业务类型
+  - source: docs/design/finance/posting.md:141
+- `HR-DOC-008` 对象六 员工借款单状态机 双轴
+  - source: docs/design/finance/state-machine.md:445
+- `HR-ERPHREMPLOYEEASSESSMENT-009` ErpHrEmployeeAssessment 员工评估
+  - source: docs/design/human-resource/competency-management.md:70
+- `HR-EMPLOYEE_SURVEY-010` 员工调研设计 Employee Survey
+  - source: docs/design/human-resource/employee-survey.md:1
+- `HR-PAYROLL_SIMULATION-011` 薪酬模拟 Payroll Simulation
+  - source: docs/design/human-resource/payroll-simulation.md:1
+- `HR-ERPHRSALARYSIMULATION-012` 一、薪酬模拟实体 ErpHrSalarySimulation
+  - source: docs/design/human-resource/payroll-simulation.md:15
+- `HR-PAYROLL-013` 薪酬核算 Payroll
+  - source: docs/design/human-resource/payroll.md:1
+- `HR-DOC-014` 一、薪酬结构
+  - source: docs/design/human-resource/payroll.md:39
+- `HR-ERPHRSALARYITEM-015` 1.1 薪酬项目定义 ErpHrSalaryItem
+  - source: docs/design/human-resource/payroll.md:41
+- `HR-DOC-016` 4.6 员工专项附加扣除数据源
+  - source: docs/design/human-resource/payroll.md:264
+- `HR-DOC-017` 五、薪酬核算流程
+  - source: docs/design/human-resource/payroll.md:279
+- `HR-DOC-018` 5.1 薪酬周期
+  - source: docs/design/human-resource/payroll.md:281
+- `HR-DOC-019` 六、薪酬审批工作流
+  - source: docs/design/human-resource/payroll.md:375
+- `HR-SEED_DATA-020` 人力资源域种子数据 Seed Data
+  - source: docs/design/human-resource/seed-data.md:1
+- `HR-DOC-021` 人力资源管理域状态机
+  - source: docs/design/human-resource/state-machine.md:1
+- `HR-EMPLOYMENTSTATUS-022` 适用对象二 员工雇佣状态 EmploymentStatus
+  - source: docs/design/human-resource/state-machine.md:128
+- `HR-DOC-023` 场景 D 员工主动离职
+  - source: docs/design/human-resource/state-machine.md:166
+- `HR-ERPHRSALARY_APPROVESTATUS-024` 适用对象四 薪酬审批 ErpHrSalary.approveStatus
+  - source: docs/design/human-resource/state-machine.md:217
+- `HR-UI-025` 人力资源管理域 - UI 模式指南
+  - source: docs/design/human-resource/ui-patterns.md:1
+- `HR-DOC-026` 一、员工列表页
+  - source: docs/design/human-resource/ui-patterns.md:18
+- `HR-DOC-027` 二、员工详情页
+  - source: docs/design/human-resource/ui-patterns.md:66
+- `HR-DOC-028` 七、薪酬审批页
+  - source: docs/design/human-resource/ui-patterns.md:269
+- `HR-DOC-029` 7.1 薪酬汇总表
+  - source: docs/design/human-resource/ui-patterns.md:271
+- `HR-ERPHRSALARY-030` ErpHrSalary 模板 薪酬记录，最大 33 字段实体
+  - source: docs/design/human-resource/ui-patterns.md:437
+- `HR-DOC-031` 人力资源管理域用例
+  - source: docs/design/human-resource/use-cases.md:1
+- `HR-UC_HR-032` UC-HR-01 员工入职
+  - source: docs/design/human-resource/use-cases.md:3
+- `HR-UC_HR-033` UC-HR-02 休假申请流程
+  - source: docs/design/human-resource/use-cases.md:15
+- `HR-UC_HR-034` UC-HR-03 工时表提交
+  - source: docs/design/human-resource/use-cases.md:27
+- `HR-UC_HR-035` UC-HR-04 薪酬核算
+  - source: docs/design/human-resource/use-cases.md:39
+- `HR-UC_HR-036` UC-HR-05 招聘录用
+  - source: docs/design/human-resource/use-cases.md:51
+- `HR-UC_HR-037` UC-HR-06 考勤跟踪
+  - source: docs/design/human-resource/use-cases.md:63
+- `HR-UC_HR-038` UC-HR-08 部门调动
+  - source: docs/design/human-resource/use-cases.md:87
+- `HR-UC_HR-039` UC-HR-09 排班管理
+  - source: docs/design/human-resource/use-cases.md:101
+- `HR-UC_HR-040` UC-HR-10 薪酬模拟
+  - source: docs/design/human-resource/use-cases.md:113
+- `HR-UC_HR-041` UC-HR-11 员工调研
+  - source: docs/design/human-resource/use-cases.md:125
+- `HR-UC_HR-042` UC-HR-12 胜任力管理与评估
+  - source: docs/design/human-resource/use-cases.md:137
+- `HR-C17_HR-043` C17 HR 薪酬发放闭环
+  - source: docs/design/integration-testing.md:486
+- `HR-CUSTOM_TABLE-044` 4.3 落地范式 B custom 矩阵 table HR 团队休假日历
+  - source: docs/design/non-standard-views-patterns.md:189
+- `HR-HR-045` 8.9 汇总审批页 hr 薪酬核算审批
+  - source: docs/design/page-structure-patterns.md:657
+- `HR-ERPMDEMPLOYEE-046` 6.3 ErpMdEmployee 员工选择器
+  - source: docs/design/picker-patterns.md:181
+- `HR-ERPPRJTIMESHEET-047` ErpPrjTimesheet 模板 员工/工时/日期
+  - source: docs/design/projects/ui-patterns.md:181
+
+## INV
+
+- `INV-EPIC-001` Epic D 库存与仓储
+  - source: docs/requirements/2026-09-22-erp-user-stories.md:74
+- `INV-AI-002` 3.5 平台 AI 消费能力边界 2026-08-26 活仓核对
+  - source: docs/design/ai-native-interface.md:53
+- `INV-ERPASTINVENTORY_STATUS-003` 一、状态机 盘点单头  ErpAstInventory.status
+  - source: docs/design/assets/inventory.md:7
+- `INV-M1-004` 种子数据范围 M1.2c 批次 17 表
+  - source: docs/design/assets/seed-data.md:7
+- `INV-UC_AST-005` UC-AST-09 资产盘点
+  - source: docs/design/assets/use-cases.md:147
+- `INV-PHASE-006` 五、Phase 4 仓库准备
+  - source: docs/design/b2b/asn-processing.md:282
+- `INV-ERPASTCIP-007` 15.1 ErpAstCip 不适用范式 实时仓库核实证据
+  - source: docs/design/child-table-editor-patterns.md:428
+- `INV-INVENTORY_DASHBOARD-008` 3. 库存看板 Inventory Dashboard
+  - source: docs/design/dashboards.md:86
+- `INV-ERPINVDASHBOARD-009` 库存域 ErpInvDashboard
+  - source: docs/design/dashboards.md:272
+- `INV-DOC-010` 3.2 库存域协作规则
+  - source: docs/design/domain-design-guidelines.md:126
+- `INV-DOC-011` 十一、负库存容错机制
+  - source: docs/design/domain-design-guidelines.md:369
+- `INV-DOC-012` 仓库批次策略字段
+  - source: docs/design/domain-design-guidelines.md:731
+- `INV-DOC-013` 库存词汇
+  - source: docs/design/domain-glossary.md:31
+- `INV-DOC-014` 越库暂存库位
+  - source: docs/design/drp/cross-dock.md:66
+- `INV-DOC-015` 库位模型
+  - source: docs/design/drp/cross-dock.md:68
+- `INV-DOC-016` 库存处理
+  - source: docs/design/drp/cross-dock.md:78
+- `INV-DOC-017` 提前期变异性跟踪与动态安全库存设计
+  - source: docs/design/drp/lead-time-tracking.md:1
+- `INV-DOC-018` 动态安全库存调整
+  - source: docs/design/drp/lead-time-tracking.md:121
+- `INV-DOC-019` 与现有安全库存优化集成
+  - source: docs/design/drp/lead-time-tracking.md:146
+- `INV-DOC-020` 统计安全库存公式
+  - source: docs/design/drp/safety-stock-optimization.md:15
+- `INV-ERPINVDRPSAFETYSTOCKCALC-021` ErpInvDrpSafetyStockCalc 安全库存计算配置与结果
+  - source: docs/design/drp/safety-stock-optimization.md:50
+- `INV-DOC-022` 仓库补货参数
+  - source: docs/design/drp/ui-patterns.md:180
+- `INV-ERPINVDRPSAFETYSTOCKCALC-023` ErpInvDrpSafetyStockCalc 模板 安全库存计算
+  - source: docs/design/drp/ui-patterns.md:283
+- `INV-DOC-024` 二、库存三层模型
+  - source: docs/design/erp-design-audit-checklist.md:29
+  - source: docs/design/erp-design-audit-checklist.md:185
+- `INV-DOC-025` 2.2 库存追溯链
+  - source: docs/design/erp-design-audit-checklist.md:36
+- `INV-DOC-026` 批次成本法
+  - source: docs/design/finance/costing-methods.md:284
+  - source: docs/design/finance/period-close.md:141
+- `INV-DOC-027` 批次成本
+  - source: docs/design/finance/costing-methods.md:286
+- `INV-DOC-028` 批次出库逻辑
+  - source: docs/design/finance/costing-methods.md:311
+- `INV-DOC-029` 2.4 库存管理流程
+  - source: docs/design/flow-overview.md:184
+- `INV-MI-030` MI.8 手写页批次新增术语
+  - source: docs/design/i18n-glossary.md:92
+- `INV-DOC-031` 2. 当前基线盘点 机制实证素材
+  - source: docs/design/integration-testing.md:28
+- `INV-C05-032` C05 库存到岸成本分摊过账
+  - source: docs/design/integration-testing.md:274
+- `INV-C06_COGS-033` C06 库存成本流转与 COGS 核算 含质检门控
+  - source: docs/design/integration-testing.md:289
+- `INV-INVENTORY_AUDIT-034` 库存审计快照与周期盘点设计 Inventory Audit Snapshot & Cycle Counting
+  - source: docs/design/inventory/audit-snapshot-cycle-count.md:1
+- `INV-CYCLE_COUNTING-035` 2. 周期盘点 Cycle Counting
+  - source: docs/design/inventory/audit-snapshot-cycle-count.md:33
+- `INV-STOCK_COUNT-036` 5. 盘点 Stock Count
+  - source: docs/design/inventory/barcode-integration.md:80
+- `INV-DOC-037` 库存域跨域协作
+  - source: docs/design/inventory/cross-domain.md:1
+- `INV-DOC-038` 在途库存规则
+  - source: docs/design/inventory/cross-domain.md:81
+- `INV-DOC-039` 负库存会计处理
+  - source: docs/design/inventory/cross-domain.md:93
+- `INV-M1-040` 种子数据范围 M1.1b 批次 16 表
+  - source: docs/design/inventory/seed-data.md:6
+- `INV-DOC-041` 库存域状态机
+  - source: docs/design/inventory/state-machine.md:1
+- `INV-DOC-042` 盘点单状态机 独立
+  - source: docs/design/inventory/state-machine.md:158
+- `INV-DOC-043` 库存追溯链设计
+  - source: docs/design/inventory/trace-chain.md:1
+- `INV-DOC-044` 追溯链与批次
+  - source: docs/design/inventory/trace-chain.md:188
+- `INV-DOC-045` 批次追溯
+  - source: docs/design/inventory/trace-chain.md:190
+  - source: docs/design/purchase/returns.md:132
+  - source: docs/design/sales/returns.md:167
+- `INV-DOC-046` 批次效期追溯
+  - source: docs/design/inventory/trace-chain.md:218
+- `INV-DOC-047` 库存域页面设计要点
+  - source: docs/design/inventory/ui-patterns.md:1
+- `INV-DOC-048` 库存移动单
+  - source: docs/design/inventory/ui-patterns.md:31
+- `INV-DOC-049` 库存流水
+  - source: docs/design/inventory/ui-patterns.md:56
+- `INV-DOC-050` 库存余额
+  - source: docs/design/inventory/ui-patterns.md:80
+- `INV-DOC-051` 库存调拨
+  - source: docs/design/inventory/ui-patterns.md:103
+- `INV-DOC-052` 库存盘点
+  - source: docs/design/inventory/ui-patterns.md:116
+- `INV-DOC-053` 批次/序列号台账
+  - source: docs/design/inventory/ui-patterns.md:144
+- `INV-INVENTORY_USE-054` 库存域用例规格 Inventory Use Cases
+  - source: docs/design/inventory/use-cases.md:1
+- `INV-UC_INV-055` UC-INV-06 批次追溯与效期拦截
+  - source: docs/design/inventory/use-cases.md:106
+- `INV-UC_INV-056` UC-INV-07 盘点差异生成移动单
+  - source: docs/design/inventory/use-cases.md:122
+- `INV-UC_INV-057` UC-INV-09 负库存放行
+  - source: docs/design/inventory/use-cases.md:155
+- `INV-UC_INV-058` UC-INV-11 库存看板
+  - source: docs/design/inventory/use-cases.md:193
+- `INV-DOC-059` 7.2 与库存域协作
+  - source: docs/design/maintenance/equipment-integration.md:295
+- `INV-M1-060` 种子数据范围 M1.2b 批次 7 表
+  - source: docs/design/maintenance/seed-data.md:7
+- `INV-ERPMFGBATCHGENEALOGY-061` ErpMfgBatchGenealogy 批次追溯记录
+  - source: docs/design/manufacturing/batch-genealogy.md:36
+- `INV-DOC-062` 场景 1 成品批次召回
+  - source: docs/design/manufacturing/batch-genealogy.md:85
+- `INV-DOC-063` 库存预留量更新
+  - source: docs/design/manufacturing/material-reservation.md:115
+- `INV-M1_A2-064` 种子数据范围 M1.2a2 批次 26 表
+  - source: docs/design/manufacturing/seed-data.md:7
+- `INV-CURRENT_BASELINE-065` 核心约束 Current Baseline 经仓库核实
+  - source: docs/design/manufacturing/simulation-engine.md:138
+- `INV-M1-066` 种子数据范围 M1.1a 批次 4 表
+  - source: docs/design/master-data/seed-data.md:6
+- `INV-ERPMDWAREHOUSE-067` ErpMdWarehouse 模板 仓库
+  - source: docs/design/master-data/ui-patterns.md:294
+- `INV-M1-068` 种子数据范围 M1.2c 批次 2 表
+  - source: docs/design/notify/seed-data.md:7
+- `INV-TIER_TIER-069` 覆盖范围 本仓库共 16 页面 Tier A/B 8 + Tier D 5 + Tier B 完整 drawer 3
+  - source: docs/design/page-structure-patterns.md:329
+- `INV-M1-070` 种子数据范围 M1.2b 批次 11 表
+  - source: docs/design/projects/seed-data.md:7
+- `INV-DOC-071` 与库存域协作
+  - source: docs/design/purchase/returns.md:99
+  - source: docs/design/sales/returns.md:120
+- `INV-DOC-072` 批次处理异常
+  - source: docs/design/purchase/returns.md:346
+  - source: docs/design/sales/returns.md:431
+- `INV-DOC-073` 仓库/库位规则
+  - source: docs/design/purchase/returns.md:373
+  - source: docs/design/sales/returns.md:454
+- `INV-M1-074` 种子数据范围 M1.1c 批次 12 表
+  - source: docs/design/purchase/seed-data.md:6
+- `INV-RECALL-075` 批次召回事件 Recall
+  - source: docs/design/quality/recall.md:1
+- `INV-M1-076` 种子数据范围 M1.2b 批次 10 表
+  - source: docs/design/quality/seed-data.md:7
+- `INV-INVENTORY_ERPINVSTOCKLEDGER-077` 2.1 inventory  ErpInvStockLedger 库存流水，只读
+  - source: docs/design/query-filter-patterns.md:60
+- `INV-INVENTORY_ERPINVSTOCKBALANCE-078` 2.2 inventory  ErpInvStockBalance 库存余额，只读
+  - source: docs/design/query-filter-patterns.md:72
+- `INV-INVENTORY_ERPINVBATCH-079` 2.3 inventory  ErpInvBatch 批次台账，只读
+  - source: docs/design/query-filter-patterns.md:84
+- `INV-M1-080` 种子数据范围 M1.1a 批次 8 表
+  - source: docs/design/sales/seed-data.md:6
+- `INV-UC_SAL-081` UC-SAL-08 赠品行扣库存 + 价税分离
+  - source: docs/design/sales/use-cases.md:180
+- `INV-UC_SAL-082` UC-SAL-10 并发出库扣同一批次
+  - source: docs/design/sales/use-cases.md:216
+
+## LOG
+
+- `LOG-LOGISTICS-001` 物流词汇 logistics
+  - source: docs/design/domain-glossary.md:218
+- `LOG-DOC-002` 制造与物流业务类型
+  - source: docs/design/finance/posting.md:123
+- `LOG-DOC-003` 物流域 — 承运商网关集成设计
+  - source: docs/design/logistics/carrier-integration.md:1
+- `LOG-IERPLOGCARRIERGATEWAYCLIENT-004` 1.1 第一层 IErpLogCarrierGatewayClient 承运商网关客户端
+  - source: docs/design/logistics/carrier-integration.md:13
+- `LOG-IERPLOGCARRIERGATEWAYCLIENTFACTORY-005` 1.2 第二层 IErpLogCarrierGatewayClientFactory 承运商客户端工厂
+  - source: docs/design/logistics/carrier-integration.md:40
+- `LOG-DOC-006` 二、承运商接入流程
+  - source: docs/design/logistics/carrier-integration.md:97
+- `LOG-DOC-007` 2.1 新增承运商步骤
+  - source: docs/design/logistics/carrier-integration.md:99
+- `LOG-DOC-008` 2.3 承运商凭证安全
+  - source: docs/design/logistics/carrier-integration.md:127
+- `LOG-WEBHOOK_ERP-009` 五、追踪更新 Webhook 承运商 → ERP 状态回调
+  - source: docs/design/logistics/carrier-integration.md:294
+- `LOG-DOC-010` 6.4 承运商不参与比价
+  - source: docs/design/logistics/carrier-integration.md:419
+- `LOG-DOC-011` 物流/运输域状态机
+  - source: docs/design/logistics/state-machine.md:1
+- `LOG-SHIPMENT-012` 适用对象 发运单 Shipment
+  - source: docs/design/logistics/state-machine.md:7
+- `LOG-DOC-013` 场景 B 承运商网关异常
+  - source: docs/design/logistics/state-machine.md:145
+- `LOG-DOC-014` 物流/运输域页面设计要点
+  - source: docs/design/logistics/ui-patterns.md:1
+- `LOG-DOC-015` 发运单列表
+  - source: docs/design/logistics/ui-patterns.md:131
+- `LOG-DOC-016` 发运单详情 追踪时间线地图
+  - source: docs/design/logistics/ui-patterns.md:147
+- `LOG-DOC-017` 承运商管理
+  - source: docs/design/logistics/ui-patterns.md:203
+- `LOG-DOC-018` 承运商配置 凭证管理
+  - source: docs/design/logistics/ui-patterns.md:236
+- `LOG-DOC-019` 正向物流流程导航
+  - source: docs/design/logistics/ui-patterns.md:347
+- `LOG-ERPLOGCARRIER-020` ErpLogCarrier 模板 承运商
+  - source: docs/design/logistics/ui-patterns.md:415
+- `LOG-ERPLOGCARRIERCONFIG-021` ErpLogCarrierConfig 模板 承运商配置，含敏感字段
+  - source: docs/design/logistics/ui-patterns.md:436
+- `LOG-DOC-022` 物流/运输域用例
+  - source: docs/design/logistics/use-cases.md:1
+- `LOG-UC_LOG-023` UC-LOG-01 发运单创建
+  - source: docs/design/logistics/use-cases.md:5
+- `LOG-UC_LOG-024` UC-LOG-02 承运商派发
+  - source: docs/design/logistics/use-cases.md:17
+- `LOG-UC_LOG-025` UC-LOG-05 承运商集成
+  - source: docs/design/logistics/use-cases.md:53
+
+## MD
+
+- `MD-EPIC_MASTER-001` Epic A 主数据与组织 Master Data
+  - source: docs/requirements/2026-09-22-erp-user-stories.md:43
+- `MD-DOC-002` 2.2 物料齐套检查
+  - source: docs/design/aps/auto-dispatch.md:107
+- `MD-DOC-003` 4.2 物料代码映射
+  - source: docs/design/b2b/asn-processing.md:247
+- `MD-PICKER_ONEVENT-004` 16.3 科目 picker onEvent.setValue 8 字段快照 P0 物料快照扩展
+  - source: docs/design/child-table-editor-patterns.md:471
+- `MD-MASTER_DATA-005` 主数据看板 Master Data Dashboard
+  - source: docs/design/dashboards.md:222
+- `MD-ERPMDDASHBOARD-006` 主数据域 ErpMdDashboard
+  - source: docs/design/dashboards.md:366
+- `MD-DOC-007` 3.1 主数据引用分级规则
+  - source: docs/design/domain-design-guidelines.md:114
+- `MD-DOC-008` 组织与主数据词汇
+  - source: docs/design/domain-glossary.md:16
+- `MD-DOC-009` 按物料分类推荐
+  - source: docs/design/drp/safety-stock-optimization.md:133
+- `MD-DOC-010` 四、主数据设计
+  - source: docs/design/erp-design-audit-checklist.md:62
+  - source: docs/design/erp-design-audit-checklist.md:201
+- `MD-SKU-011` 4.1 物料与SKU
+  - source: docs/design/erp-design-audit-checklist.md:64
+- `MD-ERPMDCOSTCENTER_ERP-012` ErpMdCostCenter 成本/利润中心主数据,表  erp md cost center ,归属 master-data
+  - source: docs/design/finance/cost-center.md:15
+- `MD-DOC-013` 与主数据域协作
+  - source: docs/design/inventory/cross-domain.md:61
+- `MD-DOC-014` 物料预留模型
+  - source: docs/design/manufacturing/material-reservation.md:39
+- `MD-MRP-015` MRP 物料需求计划
+  - source: docs/design/manufacturing/mrp.md:1
+- `MD-DECISION-016` 物料级列缺失的处理 Decision B 记录
+  - source: docs/design/manufacturing/simulation-engine.md:68
+- `MD-DOC-017` 2. 物料层跨境字段扩展
+  - source: docs/design/master-data/cross-border-trade.md:26
+- `MD-DOCS_ARCHITECTURE-018` docs/architecture/tax-framework.md  —— 物料层跨境税快查段 Phase 3 增量
+  - source: docs/design/master-data/cross-border-trade.md:128
+- `MD-SKU-019` 物料与 SKU 分离
+  - source: docs/design/master-data/sku-multi-unit.md:30
+- `MD-MATERIAL-020` 物料 Material
+  - source: docs/design/master-data/sku-multi-unit.md:32
+- `MD-SKU-021` 物料与 SKU 关系
+  - source: docs/design/master-data/sku-multi-unit.md:40
+- `MD-DOC-022` 主数据域页面设计要点
+  - source: docs/design/master-data/ui-patterns.md:1
+- `MD-SKU-023` 物料/SKU 编辑
+  - source: docs/design/master-data/ui-patterns.md:31
+- `MD-DOC-024` 物料分类管理
+  - source: docs/design/master-data/ui-patterns.md:67
+- `MD-F7-025` 主数据专用交互模式 F7 §3
+  - source: docs/design/master-data/ui-patterns.md:215
+- `MD-FORM_P3-026` 主数据实体 form 布局分组 P3 B 类
+  - source: docs/design/master-data/ui-patterns.md:273
+- `MD-ERPMDMATERIALSKU_SKU-027` ErpMdMaterialSku 模板 物料 SKU，含多档价格
+  - source: docs/design/master-data/ui-patterns.md:314
+- `MD-ERPMDMATERIALCATEGORY_FORM-028` ErpMdMaterialCategory 模板 物料分类树，仅 form 分组
+  - source: docs/design/master-data/ui-patterns.md:351
+- `MD-PARTY_UNIFIED-029` 主数据统一 Party 身份查询 Unified Party Identity
+  - source: docs/design/master-data/unified-party-identity.md:1
+- `MD-MASTER_DATA-030` 主数据域用例规格 Master Data Use Cases
+  - source: docs/design/master-data/use-cases.md:1
+- `MD-UC_MD-031` UC-MD-07 主数据看板
+  - source: docs/design/master-data/use-cases.md:106
+- `MD-ERPMDMATERIAL-032` 6.1 ErpMdMaterial 物料选择器
+  - source: docs/design/picker-patterns.md:143
+- `MD-VISIBLEON_VISIBLE-033` 非状态 visibleOn 与主数据专用交互范式 Visible-On Patterns
+  - source: docs/design/visible-on-patterns.md:1
+- `MD-ASYNC_VALIDATOR-034` 5. 主数据编码唯一性前置校验范式 async validator on blur
+  - source: docs/design/visible-on-patterns.md:96
+- `MD-COUNTREFERENCES_DIALOG-035` 6. 主数据删除引用预览范式 countReferences + dialog
+  - source: docs/design/visible-on-patterns.md:187
+- `MD-SWITCH-036` 7. 主数据启用/停用 Switch 控件范式
+  - source: docs/design/visible-on-patterns.md:312
+
+## MFG
+
+- `MFG-DOC-001` 2.4 前置工序约束
+  - source: docs/design/aps/scheduling.md:114
+- `MFG-STAGE_PRODUCTION-002` Stage 4  PRODUCTION 生产中
+  - source: docs/design/b2b/partner-onboarding.md:178
+- `MFG-DOC-003` 生产监控
+  - source: docs/design/b2b/partner-onboarding.md:205
+- `MFG-MANUFACTURING_DASHBOARD-004` 7. 制造看板 Manufacturing Dashboard
+  - source: docs/design/dashboards.md:163
+- `MFG-ERPMFGDASHBOARD-005` 制造域 ErpMfgDashboard
+  - source: docs/design/dashboards.md:326
+- `MFG-DOC-006` 实现注记 生产差异计算
+  - source: docs/design/finance/costing-methods.md:96
+- `MFG-DOC-007` 2.3 生产流程
+  - source: docs/design/flow-overview.md:159
+- `MFG-DOC-008` 2.6 生产异常处理流程
+  - source: docs/design/flow-overview.md:237
+- `MFG-DOCSTATUS-009` 3.3 制造域状态映射 docStatus
+  - source: docs/design/flow-overview.md:292
+- `MFG-DOC-010` 7.3 与制造域协作
+  - source: docs/design/maintenance/equipment-integration.md:307
+- `MFG-BATCH_GENEALOGY-011` 生产批次追溯 Batch Genealogy / Traceability
+  - source: docs/design/manufacturing/batch-genealogy.md:1
+- `MFG-DOC-012` 场景 3 生产过程合规
+  - source: docs/design/manufacturing/batch-genealogy.md:100
+- `MFG-BOM-013` BOM 与工艺路线
+  - source: docs/design/manufacturing/bom-and-routing.md:1
+- `MFG-BOM-014` BOM 模型
+  - source: docs/design/manufacturing/bom-and-routing.md:7
+- `MFG-BOM_BOM-015` BOM 头 Bom
+  - source: docs/design/manufacturing/bom-and-routing.md:9
+- `MFG-BOM_BOMITEM-016` BOM 子件行 BomItem
+  - source: docs/design/manufacturing/bom-and-routing.md:24
+- `MFG-BOM_BOMOPERATION-017` BOM 工艺行 BomOperation
+  - source: docs/design/manufacturing/bom-and-routing.md:35
+- `MFG-BOM_BOMBYPRODUCT-018` BOM 联副产品 BomByproduct
+  - source: docs/design/manufacturing/bom-and-routing.md:48
+- `MFG-BOM-019` 多级 BOM 展开
+  - source: docs/design/manufacturing/bom-and-routing.md:62
+- `MFG-DOC-020` 外协工序
+  - source: docs/design/manufacturing/bom-and-routing.md:113
+- `MFG-BOM_EBOM-021` 单 BOM 模型与三视图 EBOM/MBOM/PBOM
+  - source: docs/design/manufacturing/bom-and-routing.md:128
+- `MFG-BOM-022` BOM 版本快照规则
+  - source: docs/design/manufacturing/bom-and-routing.md:156
+- `MFG-BOM_RC-023` §BOM 版本快照规则 实现注记 RC-R1.49，plan 2026-08-16-0904-1
+  - source: docs/design/manufacturing/bom-and-routing.md:166
+- `MFG-DOC-024` 齐套状态与生产
+  - source: docs/design/manufacturing/material-reservation.md:177
+- `MFG-DOC-025` 制造域状态机
+  - source: docs/design/manufacturing/state-machine.md:1
+- `MFG-HAPPY_PATH-026` 场景 A 正常生产 happy path
+  - source: docs/design/manufacturing/state-machine.md:125
+- `MFG-DOC-027` 制造域页面设计要点
+  - source: docs/design/manufacturing/ui-patterns.md:1
+- `MFG-BOM-028` BOM 编辑
+  - source: docs/design/manufacturing/ui-patterns.md:30
+- `MFG-BOM-029` BOM 树形浏览
+  - source: docs/design/manufacturing/ui-patterns.md:70
+- `MFG-MANUFACTURING_USE-030` 制造域用例规格 Manufacturing Use Cases
+  - source: docs/design/manufacturing/use-cases.md:1
+- `MFG-UC_MFG-031` UC-MFG-02 多级 BOM 展开 phantom 虚拟件
+  - source: docs/design/manufacturing/use-cases.md:43
+- `MFG-UC_MFG-032` UC-MFG-11 制造看板
+  - source: docs/design/manufacturing/use-cases.md:195
+- `MFG-UC_MFG-033` UC-MFG-12 生产成本差异分析
+  - source: docs/design/manufacturing/use-cases.md:216
+- `MFG-UC_MFG-034` UC-MFG-13 生产批次追溯
+  - source: docs/design/manufacturing/use-cases.md:238
+- `MFG-VARIANCE_ANALYSIS-035` 生产成本差异分析 Variance Analysis
+  - source: docs/design/manufacturing/variance-analysis.md:1
+- `MFG-BOM_MANUFACTURING-036` 8.8 BOM 树 manufacturing
+  - source: docs/design/page-structure-patterns.md:624
+- `MFG-ERPMFGBOM_BOM-037` 8.1 ErpMfgBom 多级 BOM 展开
+  - source: docs/design/tree-entity-patterns.md:164
+
+## MNT
+
+- `MNT-DOC-001` 设备维护域 - 设备与业务集成
+  - source: docs/design/maintenance/equipment-integration.md:1
+- `MNT-DOC-002` 设备维护域状态机
+  - source: docs/design/maintenance/state-machine.md:1
+- `MNT-DOC-003` 设备维护域页面设计要点
+  - source: docs/design/maintenance/ui-patterns.md:1
+
+## NOTIFY
+
+- `NOTIFY-DOC-001` 5.1 预收货通知
+  - source: docs/design/b2b/asn-processing.md:284
+- `NOTIFY-ERPB2BASN-002` 适用对象二 ErpB2bAsn 提前发货通知
+  - source: docs/design/b2b/state-machine.md:189
+- `NOTIFY-ERPB2BASN_ASN-003` ErpB2bAsn 模板 ASN 高级发货通知
+  - source: docs/design/b2b/ui-patterns.md:314
+- `NOTIFY-C16_CS-004` C16 CS 工单 SLA 与通知派发
+  - source: docs/design/integration-testing.md:470
+- `NOTIFY-DOC-005` 通知收件箱前端范式 用户面通知中心
+  - source: docs/design/notify/inbox-patterns.md:1
+- `NOTIFY-NOTIFY_USE-006` 通知派发子系统用例 Notify Use Cases
+  - source: docs/design/notify/use-cases.md:1
+- `NOTIFY-UC_SYS-007` UC-SYS-01 通知模板生命周期与查找
+  - source: docs/design/notify/use-cases.md:28
+- `NOTIFY-UC_SYS-008` UC-SYS-02 通知实例端到端派发链
+  - source: docs/design/notify/use-cases.md:48
+
+## PRJ
+
+- `PRJ-EPIC-001` Epic G 设备、资产、项目 运营扩展
+  - source: docs/requirements/2026-09-22-erp-user-stories.md:109
+- `PRJ-DOC-002` 3.2 单件加工时间差异
+  - source: docs/design/aps/alternative-routing.md:122
+- `PRJ-DOC-003` 5.1 项目工时归集
+  - source: docs/design/customer-service/time-tracking.md:171
+- `PRJ-PROJECTS_DASHBOARD-004` 6. 项目看板 Projects Dashboard
+  - source: docs/design/dashboards.md:144
+- `PRJ-ERPPRJDASHBOARD-005` 项目域 ErpPrjDashboard
+  - source: docs/design/dashboards.md:311
+- `PRJ-DOC-006` 参考对标项目
+  - source: docs/design/erp-design-audit-checklist.md:149
+- `PRJ-DOC-007` 项目侧
+  - source: docs/design/flux-complex-pages.md:447
+- `PRJ-DOC-008` 2.1 社保项目
+  - source: docs/design/human-resource/payroll.md:100
+- `PRJ-TIMESHEET-009` 适用对象三 工时表 Timesheet
+  - source: docs/design/human-resource/state-machine.md:183
+- `PRJ-DOC-010` 场景 F 工时表提交审批
+  - source: docs/design/human-resource/state-machine.md:208
+- `PRJ-DOC-011` 五、工时表录入
+  - source: docs/design/human-resource/ui-patterns.md:187
+- `PRJ-DOC-012` 5.1 周工时网格
+  - source: docs/design/human-resource/ui-patterns.md:189
+- `PRJ-ERPHRTIMESHEETLINE-013` ErpHrTimesheetLine 模板 工时行
+  - source: docs/design/human-resource/ui-patterns.md:510
+- `PRJ-C11_CIP-014` C11 项目成本归集 → CIP → 资产资本化 → 维护设备
+  - source: docs/design/integration-testing.md:388
+- `PRJ-C12-015` C12 项目工时过账与结算损益
+  - source: docs/design/integration-testing.md:404
+- `PRJ-DECISION-016` Decision 1 写入时机 —— 完工时一次性写入
+  - source: docs/design/manufacturing/batch-genealogy.md:117
+- `PRJ-DECISION_ERPINVBATCH-017` Decision 2 产出批次获取 —— 完工时自动创建  ErpInvBatch
+  - source: docs/design/manufacturing/batch-genealogy.md:125
+- `PRJ-DOC-018` 5.2 项目默认约定
+  - source: docs/design/picker-patterns.md:119
+- `PRJ-DOC-019` 项目管理域 - 成本归集
+  - source: docs/design/projects/cost-collection.md:1
+- `PRJ-DOC-020` 一、项目辅助核算模型
+  - source: docs/design/projects/cost-collection.md:11
+- `PRJ-DOC-021` 1.2 科目与项目的关系
+  - source: docs/design/projects/cost-collection.md:25
+- `PRJ-DOC-022` 1.3 项目成本分类
+  - source: docs/design/projects/cost-collection.md:33
+- `PRJ-DOC-023` 二、工时成本计算
+  - source: docs/design/projects/cost-collection.md:44
+- `PRJ-DOC-024` 2.1 工时记录内容
+  - source: docs/design/projects/cost-collection.md:46
+- `PRJ-DOC-025` 2.3 工时提交流程
+  - source: docs/design/projects/cost-collection.md:63
+- `PRJ-DOC-026` 2.4 工时成本凭证示例
+  - source: docs/design/projects/cost-collection.md:90
+- `PRJ-DOC-027` 三、项目预算控制
+  - source: docs/design/projects/cost-collection.md:118
+- `PRJ-DOC-028` 四、项目成本归集流程
+  - source: docs/design/projects/cost-collection.md:172
+- `PRJ-DOC-029` 4.3 项目关闭时的成本结转
+  - source: docs/design/projects/cost-collection.md:230
+- `PRJ-DOC-030` 4.4 项目成本资本化与费用化
+  - source: docs/design/projects/cost-collection.md:246
+- `PRJ-DOC-031` 五、项目成本报表
+  - source: docs/design/projects/cost-collection.md:261
+- `PRJ-PROJECT_PROFITABILITY-032` 项目盈利分析 Project Profitability
+  - source: docs/design/projects/profitability.md:1
+- `PRJ-ERPPRJPROJECTPNL_ERP-033` ErpPrjProjectPnl 项目损益汇总,表  erp prj project pnl
+  - source: docs/design/projects/profitability.md:19
+- `PRJ-ERPPRJPROJECTSETTLEMENT_ERP-034` ErpPrjProjectSettlement 项目结算单,表  erp prj project settlement
+  - source: docs/design/projects/profitability.md:43
+- `PRJ-DOC-035` 项目管理域状态机
+  - source: docs/design/projects/state-machine.md:1
+- `PRJ-PROJECT-036` 适用对象一 项目 Project
+  - source: docs/design/projects/state-machine.md:7
+- `PRJ-HAPPY_PATH-037` 场景 A 研发项目 happy path
+  - source: docs/design/projects/state-machine.md:92
+- `PRJ-DOC-038` 场景 B 项目暂停与恢复
+  - source: docs/design/projects/state-machine.md:99
+- `PRJ-DOC-039` 场景 C 项目取消
+  - source: docs/design/projects/state-machine.md:105
+- `PRJ-ERPPRJBILLING-040` ErpPrjBilling 项目开票
+  - source: docs/design/projects/state-machine.md:153
+- `PRJ-ERPPRJTIMESHEET-041` 适用对象四 工时记录 ErpPrjTimesheet
+  - source: docs/design/projects/state-machine.md:174
+- `PRJ-ERPPRJPROJECTSETTLEMENT_DOCSTATUS-042` 适用对象五 项目结算单 ErpPrjProjectSettlement，docStatus + approveStatus 双轴
+  - source: docs/design/projects/state-machine.md:243
+- `PRJ-TASK_DEPENDENCY-043` 项目任务依赖与状态迁移 Task Dependency & State Machine
+  - source: docs/design/projects/task-dag.md:1
+- `PRJ-DOC-044` 3. 跨项目依赖校验
+  - source: docs/design/projects/task-dag.md:81
+- `PRJ-DOC-045` 项目管理域页面设计要点
+  - source: docs/design/projects/ui-patterns.md:1
+- `PRJ-DOC-046` 项目详情 仪表板
+  - source: docs/design/projects/ui-patterns.md:28
+- `PRJ-DOC-047` 工时录入
+  - source: docs/design/projects/ui-patterns.md:87
+- `PRJ-PROJECTS_USE-048` 项目域用例规格 Projects Use Cases
+  - source: docs/design/projects/use-cases.md:1
+- `PRJ-UC_PRJ-049` UC-PRJ-01 项目立项
+  - source: docs/design/projects/use-cases.md:15
+- `PRJ-UC_PRJ-050` UC-PRJ-02 工时提交触发人工成本凭证
+  - source: docs/design/projects/use-cases.md:30
+- `PRJ-UC_PRJ-051` UC-PRJ-04 项目预算 STRICT 超支拦截
+  - source: docs/design/projects/use-cases.md:65
+- `PRJ-UC_PRJ-052` UC-PRJ-06 项目损益汇总
+  - source: docs/design/projects/use-cases.md:96
+- `PRJ-UC_PRJ-053` UC-PRJ-08 项目结算转固
+  - source: docs/design/projects/use-cases.md:131
+- `PRJ-UC_PRJ-054` UC-PRJ-09 项目暂停/关闭约束
+  - source: docs/design/projects/use-cases.md:147
+- `PRJ-UC_PRJ-055` UC-PRJ-10 项目看板
+  - source: docs/design/projects/use-cases.md:167
+
+## PUR
+
+- `PUR-EPIC_P2P-001` Epic B 采购到付款 P2P
+  - source: docs/requirements/2026-09-22-erp-user-stories.md:52
+- `PUR-PHASE-002` 四、Phase 3 采购订单匹配
+  - source: docs/design/b2b/asn-processing.md:206
+- `PUR-PHASE-003` 六、Phase 5 集成采购入库
+  - source: docs/design/b2b/asn-processing.md:334
+- `PUR-ASN-004` 6.1 ASN → 采购入库单
+  - source: docs/design/b2b/asn-processing.md:336
+- `PUR-ASN-005` 6.4 ASN 状态与采购入库关系
+  - source: docs/design/b2b/asn-processing.md:392
+- `PUR-PURCHASE_DASHBOARD-006` 2. 采购看板 Purchase Dashboard
+  - source: docs/design/dashboards.md:67
+- `PUR-ERPPURDASHBOARD-007` 采购域 ErpPurDashboard
+  - source: docs/design/dashboards.md:259
+- `PUR-DOC-008` 供应商可靠性评分
+  - source: docs/design/drp/lead-time-tracking.md:159
+- `PUR-PURCHASE_MASTER-009` 9.7.7 面D 供应商价格面 purchase + master-data
+  - source: docs/design/field-formatting-patterns.md:539
+- `PUR-SALES-010` sales 接入点 镜像采购 3 接入点
+  - source: docs/design/finance/budget.md:359
+- `PUR-Q4-011` 成本卷算取值豁免边界 采购保密 Q4 裁决交叉引用
+  - source: docs/design/finance/costing-methods.md:78
+- `PUR-DOC-012` 2.1 采购到付款流程
+  - source: docs/design/flow-overview.md:113
+- `PUR-C01_P2P-013` C01 P2P 采购到付款黄金路径
+  - source: docs/design/integration-testing.md:211
+- `PUR-C02-014` C02 采购退货与退款闭环
+  - source: docs/design/integration-testing.md:226
+- `PUR-DOC-015` 与采购域协作
+  - source: docs/design/inventory/cross-domain.md:7
+- `PUR-DOC-016` 采购入库 写库存
+  - source: docs/design/inventory/cross-domain.md:9
+- `PUR-DOC-017` 采购退货 反向出库
+  - source: docs/design/inventory/cross-domain.md:16
+- `PUR-HAPPY_PATH-018` 场景 A 采购入库 happy path
+  - source: docs/design/inventory/state-machine.md:133
+  - source: docs/design/purchase/state-machine.md:156
+- `PUR-UC_INV-019` UC-INV-01 采购入库移动单全链
+  - source: docs/design/inventory/use-cases.md:15
+- `PUR-DECISION_P2-020` Decision C 仿真对比第 4 维「总采购额差」 P2-CK-mfg2-006 登记
+  - source: docs/design/manufacturing/simulation-engine.md:325
+- `PUR-ODOO_PORTAL-021` 供应商协同流程 参考 Odoo Portal 模式
+  - source: docs/design/manufacturing/subcontracting.md:30
+- `PUR-ODOO_PORTAL-022` 供应商协同 参考 Odoo Portal 模式
+  - source: docs/design/manufacturing/subcontracting.md:142
+- `PUR-ERPMDPARTNER-023` 6.2 ErpMdPartner 往来单位选择器 — 客户/供应商通用
+  - source: docs/design/picker-patterns.md:161
+- `PUR-PORTAL_SUPPLIER-024` 供应商门户 portal-supplier
+  - source: docs/design/portal/identity-and-access.md:57
+- `PUR-DOC-025` 6.2 与采购域协作
+  - source: docs/design/projects/cost-collection.md:304
+- `PUR-DOC-026` 采购寻源链 请购→询价→报价
+  - source: docs/design/purchase/requisition.md:1
+- `PUR-ERPPURQUOTATION-027` 供应商报价 ErpPurQuotation
+  - source: docs/design/purchase/requisition.md:57
+- `PUR-RC_R1-028` 实现注记 请购→转订单多供应商拆分 RC-R1.10
+  - source: docs/design/purchase/requisition.md:95
+- `PUR-DOC-029` 采购退货详细流程
+  - source: docs/design/purchase/returns.md:1
+- `PUR-DOC-030` 采购单据状态机
+  - source: docs/design/purchase/state-machine.md:1
+- `PUR-DOC-031` 付款状态机 采购发票，派生状态
+  - source: docs/design/purchase/state-machine.md:210
+- `PUR-AVL_SUPPLIER-032` 供应商评分卡 / AVL 准入 Supplier Evaluation
+  - source: docs/design/purchase/supplier-evaluation.md:1
+- `PUR-ERPMDSUPPLIERAPPROVAL_ERP-033` ErpMdSupplierApproval 供应商准入资格，表  erp md supplier approval
+  - source: docs/design/purchase/supplier-evaluation.md:41
+- `PUR-DOC-034` 采购域页面设计要点
+  - source: docs/design/purchase/ui-patterns.md:1
+- `PUR-DOC-035` 采购订单
+  - source: docs/design/purchase/ui-patterns.md:103
+- `PUR-DOC-036` 采购入库
+  - source: docs/design/purchase/ui-patterns.md:125
+- `PUR-DOC-037` 采购发票
+  - source: docs/design/purchase/ui-patterns.md:148
+- `PUR-DOC-038` 采购退货
+  - source: docs/design/purchase/ui-patterns.md:208
+- `PUR-DOC-039` 正向采购流程导航
+  - source: docs/design/purchase/ui-patterns.md:229
+- `PUR-PURCHASE_USE-040` 采购域用例规格 Purchase Use Cases
+  - source: docs/design/purchase/use-cases.md:1
+- `PUR-UC_PUR-041` UC-PUR-01 标准采购全流程 主路径
+  - source: docs/design/purchase/use-cases.md:19
+  - source: docs/design/use-case-authoring-guide.md:33
+- `PUR-UC_PUR-042` UC-PUR-04 采购退货
+  - source: docs/design/purchase/use-cases.md:104
+- `PUR-PURCHASE_ERPPURORDER-043` 2.5 purchase  ErpPurOrder 采购订单，可编辑
+  - source: docs/design/query-filter-patterns.md:103
+- `PUR-DOC-044` 与采购退货的区别
+  - source: docs/design/sales/returns.md:469
+
+## QA
+
+- `QA-EPIC-001` Epic F 制造与质量
+  - source: docs/requirements/2026-09-22-erp-user-stories.md:98
+- `QA-DOC-002` 第一批扩展 资产/项目/制造/质量/维护，5 个
+  - source: docs/requirements/product-scope.md:23
+- `QA-QUALITY_DASHBOARD-003` 9. 质量看板 Quality Dashboard
+  - source: docs/design/dashboards.md:203
+- `QA-ERPQADASHBOARD-004` 质量域 ErpQaDashboard
+  - source: docs/design/dashboards.md:352
+- `QA-DOC-005` 资产/项目/制造/质量/维护词汇
+  - source: docs/design/domain-glossary.md:116
+- `QA-DOC-006` 质量与异常业务类型
+  - source: docs/design/finance/posting.md:133
+- `QA-DOC-007` 质量管控
+  - source: docs/design/manufacturing/subcontracting.md:160
+- `QA-DOC-008` 来料检验
+  - source: docs/design/manufacturing/subcontracting.md:162
+- `QA-DOC-009` 质量管理域 - 质检与业务集成
+  - source: docs/design/quality/inspection-integration.md:1
+- `QA-DOC-010` 5.3 检验读数判定
+  - source: docs/design/quality/inspection-integration.md:208
+- `QA-DOC-011` 六、质量指标与报表
+  - source: docs/design/quality/inspection-integration.md:236
+- `QA-DOC-012` 6.1 关键质量指标
+  - source: docs/design/quality/inspection-integration.md:238
+- `QA-DOC-013` 6.2 质量报表
+  - source: docs/design/quality/inspection-integration.md:248
+- `QA-DOC-014` 九、抽样检验规则
+  - source: docs/design/quality/inspection-integration.md:306
+- `QA-DOC-015` 质量管理域状态机
+  - source: docs/design/quality/state-machine.md:1
+- `QA-DOC-016` 场景 A 来料检验合格
+  - source: docs/design/quality/state-machine.md:90
+- `QA-DOC-017` 场景 B 来料检验不合格退货
+  - source: docs/design/quality/state-machine.md:96
+- `QA-DOC-018` 场景 D 完工检验返工
+  - source: docs/design/quality/state-machine.md:108
+- `QA-DOC-019` 质量管理域页面设计要点
+  - source: docs/design/quality/ui-patterns.md:1
+- `QA-QUALITY_USE-020` 质量域用例规格 Quality Use Cases
+  - source: docs/design/quality/use-cases.md:1
+- `QA-UC_QA-021` UC-QA-04 完工检验不合格→返工
+  - source: docs/design/quality/use-cases.md:67
+- `QA-UC_QA-022` UC-QA-12 质量看板
+  - source: docs/design/quality/use-cases.md:207
+- `QA-DOC-023` 质量域协作
+  - source: docs/design/sales/returns.md:366
+
+## SAL
+
+- `SAL-EPIC_O2C-001` Epic C 销售到收款 O2C
+  - source: docs/requirements/2026-09-22-erp-user-stories.md:63
+- `SAL-EDI_UBL-002` 场景 A 出站销售发票 EDI UBL Invoice
+  - source: docs/design/b2b/state-machine.md:140
+- `SAL-DOC-003` 2. 引导式销售向导
+  - source: docs/design/crm/cpq.md:143
+- `SAL-ERPCRMTERRITORY-004` ErpCrmTerritory 销售区域节点
+  - source: docs/design/crm/territory.md:24
+- `SAL-ERPCRMQUOTA-005` ErpCrmQuota 销售配额
+  - source: docs/design/crm/territory.md:84
+- `SAL-SALES_DASHBOARD-006` 1. 销售看板 Sales Dashboard
+  - source: docs/design/dashboards.md:48
+- `SAL-ERPSALDASHBOARD-007` 销售域 ErpSalDashboard
+  - source: docs/design/dashboards.md:246
+- `SAL-DOC-008` 采购与销售词汇
+  - source: docs/design/domain-glossary.md:49
+- `SAL-DOC-009` 2.2 销售到收款流程
+  - source: docs/design/flow-overview.md:136
+- `SAL-C03_O2C-010` C03 O2C 销售到收款黄金路径 EDI 订单发起
+  - source: docs/design/integration-testing.md:241
+- `SAL-C04-011` C04 销售退货与客服联动
+  - source: docs/design/integration-testing.md:257
+- `SAL-SHIPPING-012` 4. 发货 Shipping
+  - source: docs/design/inventory/barcode-integration.md:70
+- `SAL-DOC-013` 与销售域协作
+  - source: docs/design/inventory/cross-domain.md:21
+- `SAL-DOC-014` 销售出库 扣减库存
+  - source: docs/design/inventory/cross-domain.md:23
+- `SAL-DOC-015` 销售退货 反向入库
+  - source: docs/design/inventory/cross-domain.md:30
+- `SAL-DOC-016` 场景 B 销售出库 可用量不足异常
+  - source: docs/design/inventory/state-machine.md:139
+- `SAL-DOC-017` 采购→销售链路
+  - source: docs/design/inventory/trace-chain.md:97
+- `SAL-UC_INV-018` UC-INV-02 销售出库可用量不足拒绝
+  - source: docs/design/inventory/use-cases.md:37
+- `SAL-DOC-019` 6.3 与销售域协作
+  - source: docs/design/projects/cost-collection.md:312
+- `SAL-DOC-020` 与销售退货的区别
+  - source: docs/design/purchase/returns.md:388
+- `SAL-SALES_ERPSALORDER-021` 2.6 sales  ErpSalOrder 销售订单，可编辑
+  - source: docs/design/query-filter-patterns.md:115
+- `SAL-DOC-022` 与销售订单的关系
+  - source: docs/design/sales/contract.md:51
+- `SAL-SALES_QUOTATION-023` 销售报价单 Sales Quotation
+  - source: docs/design/sales/quotation.md:1
+- `SAL-DOC-024` 销售退货详细流程
+  - source: docs/design/sales/returns.md:1
+- `SAL-DOC-025` 销售单据状态机
+  - source: docs/design/sales/state-machine.md:1
+- `SAL-HAPPY_PATH-026` 场景 A 销售出库 happy path
+  - source: docs/design/sales/state-machine.md:121
+- `SAL-DOC-027` 场景 B 出库可用量不足 异常，销售独有
+  - source: docs/design/sales/state-machine.md:131
+- `SAL-DOC-028` 场景 C 销售退货退款
+  - source: docs/design/sales/state-machine.md:137
+- `SAL-DOC-029` 收款状态机 销售发票，派生状态
+  - source: docs/design/sales/state-machine.md:172
+- `SAL-DOC-030` 销售域页面设计要点
+  - source: docs/design/sales/ui-patterns.md:1
+- `SAL-DOC-031` 销售订单
+  - source: docs/design/sales/ui-patterns.md:28
+- `SAL-DOC-032` 销售出库
+  - source: docs/design/sales/ui-patterns.md:43
+- `SAL-DOC-033` 销售发票
+  - source: docs/design/sales/ui-patterns.md:60
+- `SAL-DOC-034` 销售退货
+  - source: docs/design/sales/ui-patterns.md:85
+- `SAL-SALES_USE-035` 销售域用例规格 Sales Use Cases
+  - source: docs/design/sales/use-cases.md:1
+- `SAL-UC_SAL-036` UC-SAL-01 标准销售全流程 主路径
+  - source: docs/design/sales/use-cases.md:20
+- `SAL-UC_SAL-037` UC-SAL-02 出库可用量不足审核回滚 销售独有
+  - source: docs/design/sales/use-cases.md:56
+- `SAL-UC_SAL-038` UC-SAL-04 销售退货退款 已开票
+  - source: docs/design/sales/use-cases.md:99
+- `SAL-UC_SAL-039` UC-SAL-11 销售价格管理 ✅
+  - source: docs/design/sales/use-cases.md:231
+- `SAL-UC_SAL-040` UC-SAL-12 销售看板
+  - source: docs/design/sales/use-cases.md:265

@@ -1,0 +1,53 @@
+# 机器可读 SSOT，人工编辑须过校验器：node tools/check-feature-registry.mjs
+module: sal
+features:
+  - id: SAL-QUOTATION-001
+    title: 销售报价单
+    status: proposed
+    owner-doc: docs/design/sales/quotation.md
+    acceptance: 报价单全生命周期可管理并转销售订单
+  - id: SAL-ORDER-002
+    title: 销售订单
+    status: proposed
+    owner-doc: docs/design/sales/ui-patterns.md
+    acceptance: 销售订单 CRUD 与审批-发货-开票链路可用
+  - id: SAL-SHIPMENT-003
+    title: 销售出库
+    status: proposed
+    owner-doc: docs/design/sales/ui-patterns.md
+    acceptance: 出库扣减可用量，可用量不足走审核回滚路径
+  - id: SAL-INVOICE-004
+    title: 销售发票
+    status: proposed
+    owner-doc: docs/design/sales/ui-patterns.md
+    acceptance: 发票派生状态与收款核销联动正确
+  - id: SAL-RETURN-005
+    title: 销售退货
+    status: proposed
+    owner-doc: docs/design/sales/returns.md
+    acceptance: 已开票退货退款流程走通并反向入库
+  - id: SAL-STATE-006
+    title: 销售单据状态机
+    status: proposed
+    owner-doc: docs/design/sales/state-machine.md
+    acceptance: 状态机全场景（happy path / 可用量不足 / 退货退款）覆盖
+  - id: SAL-USECASE-007
+    title: 销售域用例规格
+    status: proposed
+    owner-doc: docs/design/sales/use-cases.md
+    acceptance: UC-SAL 用例逐条可执行验收
+  - id: SAL-DASHBOARD-008
+    title: 销售看板
+    status: proposed
+    owner-doc: docs/design/dashboards.md
+    acceptance: 销售看板聚合 API 与页面数据一致
+  - id: SAL-PRICE-009
+    title: 销售价格管理
+    status: proposed
+    owner-doc: docs/design/sales/use-cases.md
+    acceptance: 价格策略生效于订单取价
+  - id: SAL-WIZARD-010
+    title: 引导式销售向导
+    status: proposed
+    owner-doc: docs/design/crm/cpq.md
+    acceptance: CPQ 向导选品-报价-下单链路可用

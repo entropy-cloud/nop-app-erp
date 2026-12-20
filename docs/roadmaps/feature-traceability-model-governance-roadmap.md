@@ -12,11 +12,12 @@
 
 ### WI-F1 特性编号体系与登记表
 
-- [ ] 定义模块前缀表：sal/pur/inv/fin/ast/mfg/ct/crm/hr/qa/b2b/drp/log/cs/notify/md/common（与 18 域 DAG 对齐，写入 `docs/context/`）
-- [ ] 定义特性 ID 格式：`<MOD>-<FEATURE>-<NNN>`（如 `SAL-ORDER-001`），只加不改、废弃保留并标 `deprecated`
-- [ ] 建立每模块特性登记表 `docs/requirements/features/<mod>.features.yaml`（机器可读 SSOT：id/title/status/owner-doc/acceptance）
-- [ ] 存量特性盘点脚本 `tools/extract-features.mjs`：从 docs/requirements、docs/design 的章节标题抽取候选特性清单，人工确认后写入登记表
-- [ ] 登记表校验器 `tools/check-feature-registry.mjs`：ID 格式合法、无重复、owner-doc 链接存在、status 枚举合法；--self-test
+- [x] 定义模块前缀表：sal/pur/inv/fin/ast/mfg/ct/crm/hr/qa/b2b/drp/log/cs/notify/md/common（与 18 域 DAG 对齐，写入 `docs/context/`）
+  - **勘误（2026-12-20，WI-F1 执行收口）**：前缀全集裁定为 **20 个 = 19 域前缀 + `common`**——上列字面 18 token 缺 projects / maintenance / aps 三个 DAG 域，按"与 18 域 DAG 对齐"补 `prj` / `mnt`（§2.0 简称列权威，非 mtn）/ `aps`；notify 特性前缀取 `notify`，与 §2.0 二级简称 `sys` 为**有意分歧**（实体/表前缀 `ErpSys*`/`erp_sys_` 不受影响）。权威表：`docs/context/feature-module-prefixes.md`；裁定过程见 `docs/plans/2026-12-20-1-wi-f1-feature-registry.md` Phase 1。
+- [x] 定义特性 ID 格式：`<MOD>-<FEATURE>-<NNN>`（如 `SAL-ORDER-001`），只加不改、废弃保留并标 `deprecated`
+- [x] 建立每模块特性登记表 `docs/requirements/features/<mod>.features.yaml`（机器可读 SSOT：id/title/status/owner-doc/acceptance）
+- [x] 存量特性盘点脚本 `tools/extract-features.mjs`：从 docs/requirements、docs/design 的章节标题抽取候选特性清单，人工确认后写入登记表
+- [x] 登记表校验器 `tools/check-feature-registry.mjs`：ID 格式合法、无重复、owner-doc 链接存在、status 枚举合法；--self-test
 
 **Decision**: SSOT 用 YAML 登记表而非 markdown 表格——工具可 diff、可校验、可生成一切投影；markdown 表格无法防静默漂移。ID 含模块前缀但不编码层级（层级会变），语义靠 title 与链接承载。
 
