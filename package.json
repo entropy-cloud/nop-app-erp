@@ -30,7 +30,9 @@
     "check:feat-annotations:self-test": "node tools/check-feat-annotations.mjs --self-test",
     "gen:test-index": "node tools/gen-test-index.mjs",
     "check:test-index": "node tools/gen-test-index.mjs --check",
-    "check:test-index:self-test": "node tools/gen-test-index.mjs --self-test"
+    "check:test-index:self-test": "node tools/gen-test-index.mjs --self-test",
+    "check:feature-coverage": "node tools/check-feature-coverage.mjs",
+    "check:feature-coverage:self-test": "node tools/check-feature-coverage.mjs --self-test"
   },
   "devDependencies": {
     "js-yaml": "^5.4.3",

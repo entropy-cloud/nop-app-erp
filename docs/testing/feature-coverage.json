@@ -1,0 +1,347 @@
+{
+  "_generated": "DO NOT EDIT — 生成物，手编辑将被 --check 拒绝。再生成：node tools/check-feature-coverage.mjs（spec 见 docs/guides/feature-coverage.md）",
+  "modules": {
+    "fin": {
+      "features": [
+        {
+          "id": "FIN-BADDEBT-004",
+          "status": "proposed",
+          "impl": [
+            "module-finance/erp-fin-service/src/main/resources/_vfs/erp/fin/model/ErpFinBadDebt/ErpFinBadDebt.xbiz"
+          ],
+          "tests": [
+            "TC-FIN-0004",
+            "TC-FIN-0005",
+            "TC-FIN-0006"
+          ],
+          "coverage": "full"
+        },
+        {
+          "id": "FIN-CLOSE-005",
+          "status": "proposed",
+          "impl": [
+            "module-finance/erp-fin-service/src/main/resources/_vfs/erp/fin/model/ErpFinAccountingPeriod/ErpFinAccountingPeriod.xbiz"
+          ],
+          "tests": [
+            "TC-FIN-0012",
+            "TC-FIN-0019",
+            "TC-FIN-0020",
+            "TC-FIN-0023"
+          ],
+          "coverage": "full"
+        },
+        {
+          "id": "FIN-COST-006",
+          "status": "proposed",
+          "impl": [
+            "module-finance/erp-fin-service/src/main/resources/_vfs/erp/fin/model/ErpFinGlBalance/ErpFinGlBalance.xbiz"
+          ],
+          "tests": [],
+          "coverage": "impl-only"
+        },
+        {
+          "id": "FIN-DASHBOARD-008",
+          "status": "proposed",
+          "impl": [],
+          "tests": [
+            "TC-FIN-0016",
+            "TC-FIN-0017"
+          ],
+          "coverage": "test-only"
+        },
+        {
+          "id": "FIN-POSTING-002",
+          "status": "proposed",
+          "impl": [],
+          "tests": [
+            "TC-FIN-0008",
+            "TC-FIN-0024"
+          ],
+          "coverage": "test-only"
+        },
+        {
+          "id": "FIN-RECON-003",
+          "status": "proposed",
+          "impl": [
+            "module-finance/erp-fin-service/src/main/resources/_vfs/erp/fin/model/ErpFinReconciliation/ErpFinReconciliation.xbiz"
+          ],
+          "tests": [
+            "TC-FIN-0002",
+            "TC-FIN-0003",
+            "TC-FIN-0007",
+            "TC-FIN-0013",
+            "TC-FIN-0014",
+            "TC-FIN-0015",
+            "TC-FIN-0021",
+            "TC-FIN-0022"
+          ],
+          "coverage": "full"
+        },
+        {
+          "id": "FIN-TREASURY-007",
+          "status": "proposed",
+          "impl": [
+            "module-finance/erp-fin-service/src/main/resources/_vfs/erp/fin/model/ErpFinNotesReceivable/ErpFinNotesReceivable.xbiz"
+          ],
+          "tests": [
+            "TC-FIN-0009",
+            "TC-FIN-0010",
+            "TC-FIN-0011"
+          ],
+          "coverage": "full"
+        },
+        {
+          "id": "FIN-VOUCHER-001",
+          "status": "proposed",
+          "impl": [
+            "module-finance/erp-fin-service/src/main/resources/_vfs/erp/fin/model/ErpFinVoucher/ErpFinVoucher.xbiz"
+          ],
+          "tests": [
+            "TC-FIN-0001",
+            "TC-FIN-0014",
+            "TC-FIN-0015",
+            "TC-FIN-0018"
+          ],
+          "coverage": "full"
+        }
+      ],
+      "orphanImplIds": [],
+      "orphanTestIds": [],
+      "specCount": 24
+    },
+    "inv": {
+      "features": [
+        {
+          "id": "INV-AUDIT-007",
+          "status": "proposed",
+          "impl": [],
+          "tests": [],
+          "coverage": "none"
+        },
+        {
+          "id": "INV-BALANCE-003",
+          "status": "proposed",
+          "impl": [
+            "module-inventory/erp-inv-service/src/main/resources/_vfs/erp/inv/model/ErpInvStockBalance/ErpInvStockBalance.xbiz"
+          ],
+          "tests": [
+            "TC-INV-0003",
+            "TC-INV-0004",
+            "TC-INV-0005"
+          ],
+          "coverage": "full"
+        },
+        {
+          "id": "INV-COUNT-005",
+          "status": "proposed",
+          "impl": [
+            "module-inventory/erp-inv-service/src/main/resources/_vfs/erp/inv/model/ErpInvStockTake/ErpInvStockTake.xbiz"
+          ],
+          "tests": [
+            "TC-INV-0009"
+          ],
+          "coverage": "full"
+        },
+        {
+          "id": "INV-DASHBOARD-008",
+          "status": "proposed",
+          "impl": [],
+          "tests": [
+            "TC-INV-0006",
+            "TC-INV-0007",
+            "TC-INV-0008"
+          ],
+          "coverage": "test-only"
+        },
+        {
+          "id": "INV-LEDGER-002",
+          "status": "proposed",
+          "impl": [
+            "module-inventory/erp-inv-service/src/main/resources/_vfs/erp/inv/model/ErpInvStockLedger/ErpInvStockLedger.xbiz"
+          ],
+          "tests": [
+            "TC-INV-0003",
+            "TC-INV-0004",
+            "TC-INV-0005"
+          ],
+          "coverage": "full"
+        },
+        {
+          "id": "INV-MOVE-001",
+          "status": "proposed",
+          "impl": [
+            "module-inventory/erp-inv-service/src/main/resources/_vfs/erp/inv/model/ErpInvStockMove/ErpInvStockMove.xbiz"
+          ],
+          "tests": [
+            "TC-INV-0001",
+            "TC-INV-0002",
+            "TC-INV-0003",
+            "TC-INV-0004",
+            "TC-INV-0005",
+            "TC-INV-0010"
+          ],
+          "coverage": "full"
+        },
+        {
+          "id": "INV-TRACE-006",
+          "status": "proposed",
+          "impl": [],
+          "tests": [
+            "TC-INV-0011",
+            "TC-INV-0012"
+          ],
+          "coverage": "test-only"
+        },
+        {
+          "id": "INV-TRANSFER-004",
+          "status": "proposed",
+          "impl": [
+            "module-inventory/erp-inv-service/src/main/resources/_vfs/erp/inv/model/ErpInvTransferOrder/ErpInvTransferOrder.xbiz"
+          ],
+          "tests": [],
+          "coverage": "impl-only"
+        }
+      ],
+      "orphanImplIds": [],
+      "orphanTestIds": [],
+      "specCount": 12
+    },
+    "sal": {
+      "features": [
+        {
+          "id": "SAL-DASHBOARD-008",
+          "status": "proposed",
+          "impl": [],
+          "tests": [
+            "TC-SAL-0005",
+            "TC-SAL-0006"
+          ],
+          "coverage": "test-only"
+        },
+        {
+          "id": "SAL-INVOICE-004",
+          "status": "proposed",
+          "impl": [
+            "module-sales/erp-sal-service/src/main/resources/_vfs/erp/sal/model/ErpSalInvoice/ErpSalInvoice.xbiz"
+          ],
+          "tests": [
+            "TC-SAL-0008",
+            "TC-SAL-0009"
+          ],
+          "coverage": "full"
+        },
+        {
+          "id": "SAL-ORDER-002",
+          "status": "proposed",
+          "impl": [
+            "module-sales/erp-sal-service/src/main/resources/_vfs/erp/sal/model/ErpSalOrder/ErpSalOrder.xbiz"
+          ],
+          "tests": [
+            "TC-SAL-0003",
+            "TC-SAL-0004",
+            "TC-SAL-0008"
+          ],
+          "coverage": "full"
+        },
+        {
+          "id": "SAL-PRICE-009",
+          "status": "proposed",
+          "impl": [
+            "module-sales/erp-sal-service/src/main/resources/_vfs/erp/sal/model/ErpSalPriceList/ErpSalPriceList.xbiz",
+            "module-sales/erp-sal-service/src/main/resources/_vfs/erp/sal/model/ErpSalPricingRule/ErpSalPricingRule.xbiz"
+          ],
+          "tests": [],
+          "coverage": "impl-only"
+        },
+        {
+          "id": "SAL-QUOTATION-001",
+          "status": "proposed",
+          "impl": [
+            "module-sales/erp-sal-service/src/main/resources/_vfs/erp/sal/model/ErpSalQuotation/ErpSalQuotation.xbiz"
+          ],
+          "tests": [
+            "TC-SAL-0003",
+            "TC-SAL-0004"
+          ],
+          "coverage": "full"
+        },
+        {
+          "id": "SAL-RETURN-005",
+          "status": "proposed",
+          "impl": [
+            "module-sales/erp-sal-service/src/main/resources/_vfs/erp/sal/model/ErpSalReturn/ErpSalReturn.xbiz"
+          ],
+          "tests": [
+            "TC-SAL-0001",
+            "TC-SAL-0002"
+          ],
+          "coverage": "full"
+        },
+        {
+          "id": "SAL-SHIPMENT-003",
+          "status": "proposed",
+          "impl": [
+            "module-sales/erp-sal-service/src/main/resources/_vfs/erp/sal/model/ErpSalDelivery/ErpSalDelivery.xbiz"
+          ],
+          "tests": [
+            "TC-SAL-0008"
+          ],
+          "coverage": "full"
+        },
+        {
+          "id": "SAL-STATE-006",
+          "status": "proposed",
+          "impl": [
+            "module-sales/erp-sal-service/src/main/resources/_vfs/erp/sal/model/ErpSalContract/ErpSalContract.xbiz",
+            "module-sales/erp-sal-service/src/main/resources/_vfs/erp/sal/model/ErpSalDelivery/ErpSalDelivery.xbiz",
+            "module-sales/erp-sal-service/src/main/resources/_vfs/erp/sal/model/ErpSalInvoice/ErpSalInvoice.xbiz",
+            "module-sales/erp-sal-service/src/main/resources/_vfs/erp/sal/model/ErpSalOrder/ErpSalOrder.xbiz",
+            "module-sales/erp-sal-service/src/main/resources/_vfs/erp/sal/model/ErpSalQuotation/ErpSalQuotation.xbiz",
+            "module-sales/erp-sal-service/src/main/resources/_vfs/erp/sal/model/ErpSalReceipt/ErpSalReceipt.xbiz",
+            "module-sales/erp-sal-service/src/main/resources/_vfs/erp/sal/model/ErpSalReturn/ErpSalReturn.xbiz"
+          ],
+          "tests": [
+            "TC-SAL-0007"
+          ],
+          "coverage": "full"
+        },
+        {
+          "id": "SAL-USECASE-007",
+          "status": "proposed",
+          "impl": [],
+          "tests": [],
+          "coverage": "none"
+        },
+        {
+          "id": "SAL-WIZARD-010",
+          "status": "proposed",
+          "impl": [],
+          "tests": [],
+          "coverage": "none"
+        }
+      ],
+      "orphanImplIds": [],
+      "orphanTestIds": [],
+      "specCount": 9
+    }
+  },
+  "gaps": [
+    "INV-AUDIT-007",
+    "SAL-USECASE-007",
+    "SAL-WIZARD-010"
+  ],
+  "summary": {
+    "modules": 3,
+    "features": 26,
+    "coverage": {
+      "full": 15,
+      "impl-only": 3,
+      "test-only": 5,
+      "none": 3
+    },
+    "orphanImpl": 0,
+    "orphanTest": 0,
+    "fluxSpecs": 45,
+    "unitTests": 0
+  }
+}

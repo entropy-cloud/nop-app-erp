@@ -12,3 +12,7 @@ Use this directory for exploratory, manual, and issue-focused testing notes that
 Recommended filename:
 
 - `docs/testing/2026/05-21.md`
+
+生成物：
+
+- 特性覆盖对账矩阵（生成物，勿手编辑）：`docs/testing/feature-coverage.json`（再生成：`node tools/check-feature-coverage.mjs`，spec 见 `docs/guides/feature-coverage.md`）

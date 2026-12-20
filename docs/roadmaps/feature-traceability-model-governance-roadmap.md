@@ -38,12 +38,12 @@
 
 ### WI-F4 覆盖统计工具（三向对账）
 
-- [ ] `tools/check-feature-coverage.mjs`：特性登记表 ↔ 实现 featId 标注 ↔ 测试标注 三向对账
+- [x] `tools/check-feature-coverage.mjs`：特性登记表 ↔ 实现 featId 标注 ↔ 测试标注 三向对账
   - 无实现、无测试的特性（缺口清单）
   - 引用了不存在特性的实现/测试（孤儿 ID）
   - 覆盖率统计输出（模块 × 特性 × 测试数矩阵），生成 `docs/testing/feature-coverage.json`（生成物）
-- [ ] 接线 `check:feature-coverage` + `--self-test`（故障注入：孤儿 ID / 缺测试 / ID 格式错）
-- [ ] 验收：试点 3 模块全量对账报告产出，缺口清单交给业务排期
+- [x] 接线 `check:feature-coverage` + `--self-test`（故障注入：孤儿 ID / 缺测试 / ID 格式错）
+- [x] 验收：试点 3 模块全量对账报告产出，缺口清单交给业务排期
 
 ### WI-F5 ORM 作为数据模型 SSOT 的 KMS 分析完备性
 

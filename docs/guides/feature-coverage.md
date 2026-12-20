@@ -1,0 +1,90 @@
+# 特性覆盖对账规范（feature-coverage.json / check-feature-coverage.mjs）
+
+> 工具：`node tools/check-feature-coverage.mjs`（缺省 / `--check` / `--self-test`）
+> 计划：`docs/plans/2026-12-20-4-wi-f4-feature-coverage.md`（roadmap WI-F4）
+> 前序：`docs/guides/feature-annotation.md`（实现侧锚点）· `docs/guides/test-annotation.md`（测试侧标注与索引）· `docs/requirements/features/README.md`（登记表 schema）
+
+本指南定义三向对账（登记表 ↔ 实现 featId 标注 ↔ 测试标注）的输入面、覆盖义务语义、退出码语义与生成物 schema。工具只做集合运算层对账，不复刻前序校验器（登记表 schema/owner-doc 校验属 `check-feature-registry.mjs`，xbiz 标注语法校验属 `check-feat-annotations.mjs`，TC 格式校验属 `gen-test-index.mjs`）。
+
+## 1 三侧输入面
+
+| 侧 | 来源 | 说明 |
+| --- | --- | --- |
+| 登记表侧 | `docs/requirements/features/*.features.yaml`（19 表全解析，取 `id` / `status` 两字段） | 受限平面 schema，行级解析；schema 越界按不可解析输入报错（复用 `check-feature-registry.mjs` 的解析器） |
+| 实现侧 | 手维护 xbiz 的 `feat:featId` csv 标注，扫描面与 `check-feat-annotations.mjs` 一致：`module-{sales,inventory,finance}/erp-{sal,inv,fin}-service/src/main/resources/_vfs/erp/{mod}/model/*/*.xbiz` | 仅 `src/main/resources`（`target/` 镜像天然不在扫描面）；`_` 前缀生成文件跳过；锚点文件相对路径随 id 记录 |
+| 测试侧 | **直接消费生成物 `docs/testing/test-index.json`**（`unitTests[].tc` + `fluxSpecs[].tc/feat` → id→TC 集合映射） | **不在本工具内重复扫描测试源**——重复扫描即双写，漂移风险正是 roadmap §0 禁止项；新鲜度由既有 `npm run check:test-index` 门禁保证（verify 面引用） |
+
+`test-index.json` 缺失或不可解析 JSON → 本工具报错非零退出（依赖生成物先行：先跑 `node tools/gen-test-index.mjs` 再跑本工具）。
+
+测试侧 TC 归属模块由 id / TC 的 `<MOD>` 前缀段（如 `SAL-…` / `TC-SAL-…`）小写化决定；模块键 = 前缀表模块名（`docs/context/feature-module-prefixes.md`）。
+
+## 2 覆盖义务语义（status 枚举处理）
+
+- `proposed` 与 `accepted` 登记行均要求**实现证据（xbiz 锚点）+ 测试证据（test-index 中 TC）**。proposed 是 M1 试点既定状态（WI-F1 裁定标注不回写 status）；若 proposed 豁免，则 26 行试点全免、工具空转，违背 roadmap 初衷。
+- `deprecated` 行**豁免**三向对账（append-only 保留，不产生缺口，不进入 features 矩阵）。
+- stub 登记表（0 行）= 零特性零缺口，**不豁免扫描**（工具照常解析与对账，未来扩面零工具改动）。
+- 边界警示：proposed 行被人工否决时应置 `deprecated` 走豁免通道，不得长期滞留 proposed 制造虚假缺口。
+
+正例（对账输出四级分类）：
+
+```text
+coverage: full      → impl ∩ tests 均非空（如 SAL-ORDER-002）
+coverage: impl-only → 有实现锚点、无测试（如 SAL-PRICE-009，处置：补测试标注）
+coverage: test-only → 有测试、无 xbiz 锚点（合法类见 §5，如 SAL-DASHBOARD-008）
+coverage: none      → 双缺（进入 gaps 缺口清单，如 SAL-USECASE-007）
+```
+
+反例（结构性违规，非缺口）：
+
+```text
+实现引用 id 不在登记表 → 孤儿 impl id（exit 1）
+测试 feat 引用 id 不在登记表 → 孤儿 test id（exit 1）
+id 格式坏（小写 / 段数错，不符 <MOD>-<FEATURE>-<NNN>）→ 格式违规（exit 1）
+test-index.json 缺失 / 不可解析 → 输入面报错（exit 1）
+```
+
+孤儿与缺口的区别：孤儿是**已引用但未登记**（引用完整性违规）；缺口是**已登记但缺证据**（交付缺口，属交付物而非门禁）。
+
+## 3 退出码语义
+
+- `exit 1`：结构性违规——孤儿 id（实现侧 / 测试侧）、id 格式坏、输入不可解析（登记表 schema 越界 / test-index.json 缺失或坏 JSON）。
+- `exit 0`：**纯覆盖缺口 report-only**——缺实现 / 缺测试 / 双缺只进报告与生成物 `gaps` 区。缺口清单是移交业务排期的交付物而非 CI 门禁：若缺口致非零，则试点永远红、工具不可接线。
+- `exit 2`：操作性失败（未知参数、文件系统不可读等）。
+- 三模式共用上述语义：缺省 = 校验 + 生成/覆写 `docs/testing/feature-coverage.json` + stdout 人读报告（缺口清单在前）；`--check` = 重算 + 与磁盘 diff，不一致非零退出（手编辑检测）；`--self-test` = 9 类故障注入（内嵌 fixture，不落盘）。
+
+## 4 产出物 schema（docs/testing/feature-coverage.json）
+
+生成物，确定性输出（模块 / id / TC 全排序、无时间戳）支撑 `--check` 精确 diff；带 DO NOT EDIT 机器头，禁止手编辑（对齐 `test-index.json` 先例）。JSON 为机器 SSOT；人读缺口走工具 stdout + 计划附录，**不另产生成 md**。
+
+```jsonc
+{
+  "_generated": "DO NOT EDIT — 生成物，手编辑将被 --check 拒绝。再生成：node tools/check-feature-coverage.mjs（spec 见 docs/guides/feature-coverage.md）",
+  "modules": {
+    "<mod>": {
+      "features": [ { "id": "<MOD>-<FEATURE>-<NNN>", "status": "proposed|accepted", "impl": ["<xbiz 相对路径>", "..."], "tests": ["TC-<MOD>-<NNNN>"], "coverage": "full|impl-only|test-only|none" } ],
+      "orphanImplIds": [],
+      "orphanTestIds": [],
+      "specCount": 0            // 模块测试矩阵：fluxSpecs + unitTests 中归属本模块的 TC 数
+    }
+  },
+  "gaps": ["<coverage: none 的 id，全模块排序>"],
+  "summary": { "modules": 3, "features": 26, "coverage": { "full": 15, "impl-only": 3, "test-only": 5, "none": 3 }, "orphanImpl": 0, "orphanTest": 0, "fluxSpecs": 45, "unitTests": 0 }
+}
+```
+
+## 5 反向缺口盲区（边界声明）
+
+工具只检测"已引用但未登记"的孤儿 id。"已实现/已测试但**未登记**"的面（如 ErpFinExpenseClaim / ErpFinEmployeeAdvance 的审批 action、WI-F3 裁定不标注的 fin budget/credit-facility、inv-landed-cost、sal-date-range-validation 等 spec）**机制上不可见——无引用即无孤儿**。它们进入对账的唯一通道是**先登记**（WI-F1 append-only，登记是人工动作）；盲区清单随缺口交付一并移交业务排期，**不虚构 id**（`feature-annotation.md` §6 明文）。
+
+## 6 用法
+
+```bash
+node tools/check-feature-coverage.mjs              # 校验 + 生成/覆写 feature-coverage.json + 人读报告
+node tools/check-feature-coverage.mjs --check      # 重算 diff 磁盘（手编辑检测）
+node tools/check-feature-coverage.mjs --self-test  # 9 类故障注入自检（不落盘）
+npm run check:feature-coverage                     # = 缺省模式
+npm run check:feature-coverage:self-test           # = --self-test
+npm run check:test-index                           # 测试侧输入新鲜度门禁（先于本工具）
+```
+
+`--self-test` 9 类：(1) 实现侧孤儿 id；(2) 测试侧孤儿 feat id；(3) 实现 id 格式坏；(4) 测试 feat id 格式坏；(5) 登记特性双缺（none 入 gaps）；(6) deprecated 行豁免；(7) `--check` 检出产出物手编辑 diff；(8) 矩阵计数断言；(9) 测试侧输入面坏（test-index.json 缺失 / 不可解析 → 报错非零）。任一断言失败打印 `[self-test] FAIL` 并非零退出。
