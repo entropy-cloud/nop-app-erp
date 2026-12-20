@@ -13,5 +13,6 @@ A roadmap is a milestone index and a work-item status surface — the planning l
 | Roadmap | Scope |
 | --- | --- |
 | `onboarding-roadmap.md` | first-session orientation work items |
+| `feature-traceability-model-governance-roadmap.md` | 特性编号/测试追溯/模型治理/交叉一致性分析/AI 注解协议 |
 
 When adding a roadmap, create `docs/plans/<slug>/` in the same change and add the row here.
