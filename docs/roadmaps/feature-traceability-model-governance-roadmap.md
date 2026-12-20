@@ -66,7 +66,7 @@
   - CRUD 页面字段与实体必填/只读约束矛盾检测
 - [x] 不限于以上：框架按"两侧字段清单 + 映射规则"可插拔新分析器，每个分析器一个 check 编号（`MC-<NN>`）
 - [x] --self-test 故障注入（c400edd，18 unit tests + self-test 在案）
-- [ ] 产出报告进 KMS knowledge-query 检索面（延后：GAP-model-package-retrieval，验收风险已在 kms review 记录；重开事件 = kms 侧检索面接线切片落地）
+- [x] 产出报告进 KMS knowledge-query 检索面（kms 7efb98d：model-package-v1 manifests 补齐 erp-orm/erp-model，walked=3 indexed=3 验收在案；原延后裁定 GAP-model-package-retrieval 及其 -orm 残余均已 resolved，见 kms gap-registry）
   - **代理 tick（2026-12-20 WI-F7 收口）**：KMS 侧已落地：kms 仓 commit c400edd（M-K3/M-K4：ingest-model.mjs xmeta/view/xbiz 同构摄取 368 triples + check-model-consistency.mjs MC-01..05 可插拔分析器 + union-across-redeclared-entities ORM 解析，2912 findings）；第四 checkbox 拆分为 ticked/unticked 两行保语义诚实（2026-12-20 WI-F7 收口拆分，原行文本见 git 历史）
 
 **Decision**: 这是一族**交叉一致性判定**而非单一工具——共同骨架是"把异构工件规范化为同构字段清单"，新增检查 = 声明一对源与映射规则。覆盖范围刻意不设上限（框架开放）。
