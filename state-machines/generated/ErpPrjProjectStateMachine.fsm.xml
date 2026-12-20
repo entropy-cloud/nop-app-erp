@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- 机械抽取自 ErpPrjProjectStateMachine.transitions()（tools/extract-state-machines.mjs）；人工修订后请重跑校验 -->
+<state-machine initial="DRAFT" stateProp="docStatus" stateValueType="string">
+  <state id="CANCELLED" final="true">
+    <description>终态</description>
+  </state>
+  <state id="COMPLETED" final="true">
+    <description>终态</description>
+  </state>
+  <state id="DRAFT">
+    <description>初始状态；可逆终态（isTerminal=true 但存在出边）</description>
+    <transition id="start_DRAFT_to_OPEN" event="start" target="OPEN"/>
+    <transition id="cancel_DRAFT_to_CANCELLED" event="cancel" target="CANCELLED"/>
+  </state>
+  <state id="ON_HOLD">
+    <description>可逆终态（isTerminal=true 但存在出边）</description>
+    <transition id="resume_ON_HOLD_to_OPEN" event="resume" target="OPEN"/>
+    <transition id="cancel_ON_HOLD_to_CANCELLED" event="cancel" target="CANCELLED"/>
+  </state>
+  <state id="OPEN">
+    <description>可逆终态（isTerminal=true 但存在出边）</description>
+    <transition id="hold_OPEN_to_ON_HOLD" event="hold" target="ON_HOLD"/>
+    <transition id="close_OPEN_to_COMPLETED" event="close" target="COMPLETED"/>
+    <transition id="cancel_OPEN_to_CANCELLED" event="cancel" target="CANCELLED"/>
+  </state>
+</state-machine>

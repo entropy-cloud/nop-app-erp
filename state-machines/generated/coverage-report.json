@@ -1,0 +1,1888 @@
+{
+  "total": 105,
+  "extracted": 103,
+  "failed": 0,
+  "failedBeans": [],
+  "details": [
+    {
+      "bean": "ErpApsOperationOrderStateMachine",
+      "file": "module-aps/erp-aps-service/src/main/java/app/erp/aps/service/statemachine/ErpApsOperationOrderStateMachine.java",
+      "status": "OK",
+      "states": 8,
+      "transitions": 13,
+      "initial": [
+        "DRAFT",
+        "currentStatus",
+        "expectedStatus"
+      ],
+      "terminals": [
+        "FINISHED",
+        "CANCELLED",
+        "DRAFT",
+        "PLANNED",
+        "UNSCHEDULABLE"
+      ]
+    },
+    {
+      "bean": "ErpAstAssetCapitalizationApprovalStateMachine",
+      "file": "module-assets/erp-ast-service/src/main/java/app/erp/ast/service/statemachine/ErpAstAssetCapitalizationApprovalStateMachine.java",
+      "status": "OK",
+      "states": 4,
+      "transitions": 6,
+      "initial": [
+        "UNSUBMITTED",
+        "UNSUBMITTED"
+      ],
+      "terminals": [
+        "APPROVED",
+        "UNSUBMITTED",
+        "SUBMITTED",
+        "REJECTED"
+      ]
+    },
+    {
+      "bean": "ErpAstAssetCapitalizationDocumentStateMachine",
+      "file": "module-assets/erp-ast-service/src/main/java/app/erp/ast/service/statemachine/ErpAstAssetCapitalizationDocumentStateMachine.java",
+      "status": "OK",
+      "states": 3,
+      "transitions": 2,
+      "initial": [
+        "DRAFT"
+      ],
+      "terminals": [
+        "CANCELLED",
+        "DRAFT",
+        "ACTIVE"
+      ]
+    },
+    {
+      "bean": "ErpAstAssetStateMachine",
+      "file": "module-assets/erp-ast-service/src/main/java/app/erp/ast/service/statemachine/ErpAstAssetStateMachine.java",
+      "status": "OK",
+      "states": 5,
+      "transitions": 11,
+      "initial": [
+        "DRAFT",
+        "DRAFT",
+        "currentStatus"
+      ],
+      "terminals": [
+        "SCRAPPED",
+        "SOLD",
+        "DRAFT",
+        "IN_SERVICE",
+        "IDLE"
+      ]
+    },
+    {
+      "bean": "ErpAstDepreciationScheduleStateMachine",
+      "file": "module-assets/erp-ast-service/src/main/java/app/erp/ast/service/statemachine/ErpAstDepreciationScheduleStateMachine.java",
+      "status": "OK",
+      "states": 4,
+      "transitions": 4,
+      "initial": [
+        "PENDING",
+        "PENDING"
+      ],
+      "terminals": [
+        "EXECUTED",
+        "REVERSED",
+        "PENDING",
+        "CANCELLED"
+      ]
+    },
+    {
+      "bean": "ErpAstDisposalApprovalStateMachine",
+      "file": "module-assets/erp-ast-service/src/main/java/app/erp/ast/service/statemachine/ErpAstDisposalApprovalStateMachine.java",
+      "status": "OK",
+      "states": 4,
+      "transitions": 6,
+      "initial": [
+        "UNSUBMITTED",
+        "UNSUBMITTED"
+      ],
+      "terminals": [
+        "APPROVED",
+        "UNSUBMITTED",
+        "SUBMITTED",
+        "REJECTED"
+      ]
+    },
+    {
+      "bean": "ErpAstDisposalDocumentStateMachine",
+      "file": "module-assets/erp-ast-service/src/main/java/app/erp/ast/service/statemachine/ErpAstDisposalDocumentStateMachine.java",
+      "status": "OK",
+      "states": 2,
+      "transitions": 1,
+      "initial": [
+        "DRAFT"
+      ],
+      "terminals": [
+        "ACTIVE",
+        "CANCELLED",
+        "DRAFT"
+      ]
+    },
+    {
+      "bean": "ErpAstInventoryStateMachine",
+      "file": "module-assets/erp-ast-service/src/main/java/app/erp/ast/service/statemachine/ErpAstInventoryStateMachine.java",
+      "status": "OK",
+      "states": 5,
+      "transitions": 6,
+      "initial": [
+        "DRAFT"
+      ],
+      "terminals": [
+        "POSTED",
+        "CANCELLED",
+        "DRAFT",
+        "COUNTING",
+        "RECONCILING"
+      ]
+    },
+    {
+      "bean": "ErpAstMaintenanceStateMachine",
+      "file": "module-assets/erp-ast-service/src/main/java/app/erp/ast/service/statemachine/ErpAstMaintenanceStateMachine.java",
+      "status": "OK",
+      "states": 6,
+      "transitions": 7,
+      "initial": [
+        "DRAFT"
+      ],
+      "terminals": [
+        "POSTED",
+        "CANCELLED",
+        "DRAFT",
+        "SUBMITTED",
+        "IN_PROGRESS",
+        "COMPLETED"
+      ]
+    },
+    {
+      "bean": "ErpAstMergeApprovalStateMachine",
+      "file": "module-assets/erp-ast-service/src/main/java/app/erp/ast/service/statemachine/ErpAstMergeApprovalStateMachine.java",
+      "status": "OK",
+      "states": 4,
+      "transitions": 6,
+      "initial": [
+        "UNSUBMITTED",
+        "UNSUBMITTED"
+      ],
+      "terminals": [
+        "APPROVED",
+        "UNSUBMITTED",
+        "SUBMITTED",
+        "REJECTED"
+      ]
+    },
+    {
+      "bean": "ErpAstMergeDocumentStateMachine",
+      "file": "module-assets/erp-ast-service/src/main/java/app/erp/ast/service/statemachine/ErpAstMergeDocumentStateMachine.java",
+      "status": "OK",
+      "states": 2,
+      "transitions": 1,
+      "initial": [
+        "DRAFT"
+      ],
+      "terminals": [
+        "ACTIVE",
+        "CANCELLED",
+        "DRAFT"
+      ]
+    },
+    {
+      "bean": "ErpAstMovementApprovalStateMachine",
+      "file": "module-assets/erp-ast-service/src/main/java/app/erp/ast/service/statemachine/ErpAstMovementApprovalStateMachine.java",
+      "status": "OK",
+      "states": 4,
+      "transitions": 6,
+      "initial": [
+        "UNSUBMITTED",
+        "UNSUBMITTED"
+      ],
+      "terminals": [
+        "APPROVED",
+        "UNSUBMITTED",
+        "SUBMITTED",
+        "REJECTED"
+      ]
+    },
+    {
+      "bean": "ErpAstMovementDocumentStateMachine",
+      "file": "module-assets/erp-ast-service/src/main/java/app/erp/ast/service/statemachine/ErpAstMovementDocumentStateMachine.java",
+      "status": "DEGENERATE",
+      "note": "transitions() 为空列表（业务迁移语义由逻辑删除/mutation 承载），空模型即正确表达"
+    },
+    {
+      "bean": "ErpAstSplitApprovalStateMachine",
+      "file": "module-assets/erp-ast-service/src/main/java/app/erp/ast/service/statemachine/ErpAstSplitApprovalStateMachine.java",
+      "status": "OK",
+      "states": 4,
+      "transitions": 6,
+      "initial": [
+        "UNSUBMITTED",
+        "UNSUBMITTED"
+      ],
+      "terminals": [
+        "APPROVED",
+        "UNSUBMITTED",
+        "SUBMITTED",
+        "REJECTED"
+      ]
+    },
+    {
+      "bean": "ErpAstSplitDocumentStateMachine",
+      "file": "module-assets/erp-ast-service/src/main/java/app/erp/ast/service/statemachine/ErpAstSplitDocumentStateMachine.java",
+      "status": "OK",
+      "states": 2,
+      "transitions": 1,
+      "initial": [
+        "DRAFT"
+      ],
+      "terminals": [
+        "ACTIVE",
+        "CANCELLED",
+        "DRAFT"
+      ]
+    },
+    {
+      "bean": "ErpAstValueAdjustmentApprovalStateMachine",
+      "file": "module-assets/erp-ast-service/src/main/java/app/erp/ast/service/statemachine/ErpAstValueAdjustmentApprovalStateMachine.java",
+      "status": "OK",
+      "states": 4,
+      "transitions": 6,
+      "initial": [
+        "UNSUBMITTED",
+        "UNSUBMITTED"
+      ],
+      "terminals": [
+        "APPROVED",
+        "UNSUBMITTED",
+        "SUBMITTED",
+        "REJECTED"
+      ]
+    },
+    {
+      "bean": "ErpAstValueAdjustmentDocumentStateMachine",
+      "file": "module-assets/erp-ast-service/src/main/java/app/erp/ast/service/statemachine/ErpAstValueAdjustmentDocumentStateMachine.java",
+      "status": "OK",
+      "states": 3,
+      "transitions": 2,
+      "initial": [
+        "DRAFT"
+      ],
+      "terminals": [
+        "ACTIVE",
+        "CANCELLED",
+        "DRAFT"
+      ]
+    },
+    {
+      "bean": "ErpB2bAsnStateMachine",
+      "file": "module-b2b/erp-b2b-service/src/main/java/app/erp/b2b/service/statemachine/ErpB2bAsnStateMachine.java",
+      "status": "OK",
+      "states": 3,
+      "transitions": 2,
+      "initial": [
+        "RECEIVED",
+        "currentState",
+        "expectedState"
+      ],
+      "terminals": [
+        "RECEIVED_TO_STOCK",
+        "RECEIVED",
+        "MATCHED",
+        "currentState"
+      ]
+    },
+    {
+      "bean": "ErpB2bEdiDocStateMachine",
+      "file": "module-b2b/erp-b2b-service/src/main/java/app/erp/b2b/service/statemachine/ErpB2bEdiDocStateMachine.java",
+      "status": "OK",
+      "states": 7,
+      "transitions": 11,
+      "initial": [
+        "TO_SEND",
+        "RECEIVED",
+        "currentState",
+        "expectedState"
+      ],
+      "terminals": [
+        "CANCELLED",
+        "ACKNOWLEDGED",
+        "ARCHIVED",
+        "TO_SEND",
+        "SENT",
+        "ERROR",
+        "RECEIVED"
+      ]
+    },
+    {
+      "bean": "ErpB2bPartnerProfileStateMachine",
+      "file": "module-b2b/erp-b2b-service/src/main/java/app/erp/b2b/service/statemachine/ErpB2bPartnerProfileStateMachine.java",
+      "status": "OK",
+      "states": 6,
+      "transitions": 12,
+      "initial": [
+        "REGISTERED",
+        "currentState",
+        "expectedState"
+      ],
+      "terminals": [
+        "TERMINATED",
+        "REGISTERED",
+        "TESTING",
+        "CERTIFIED",
+        "PRODUCTION",
+        "SUSPENDED"
+      ]
+    },
+    {
+      "bean": "ErpCtContractStateMachine",
+      "file": "module-contract/erp-ct-service/src/main/java/app/erp/ct/service/statemachine/ErpCtContractStateMachine.java",
+      "status": "OK",
+      "states": 6,
+      "transitions": 9,
+      "initial": [
+        "DRAFT",
+        "currentStatus",
+        "expectedStatus"
+      ],
+      "terminals": [
+        "EXPIRED",
+        "TERMINATED",
+        "DRAFT",
+        "NEGOTIATION",
+        "ACTIVE",
+        "SUSPENDED"
+      ]
+    },
+    {
+      "bean": "ErpCtContractVersionStateMachine",
+      "file": "module-contract/erp-ct-service/src/main/java/app/erp/ct/service/statemachine/ErpCtContractVersionStateMachine.java",
+      "status": "OK",
+      "states": 3,
+      "transitions": 2,
+      "initial": [
+        "DRAFT",
+        "currentStatus",
+        "expectedStatus"
+      ],
+      "terminals": [
+        "SIGNED",
+        "DRAFT",
+        "FINALIZED",
+        "currentStatus",
+        "expectedStatus"
+      ]
+    },
+    {
+      "bean": "ErpCtRebateAgreementStateMachine",
+      "file": "module-contract/erp-ct-service/src/main/java/app/erp/ct/service/statemachine/ErpCtRebateAgreementStateMachine.java",
+      "status": "OK",
+      "states": 2,
+      "transitions": 1,
+      "initial": [
+        "DRAFT"
+      ],
+      "terminals": [
+        "DRAFT",
+        "ACTIVE"
+      ]
+    },
+    {
+      "bean": "ErpCtRebateSettlementStateMachine",
+      "file": "module-contract/erp-ct-service/src/main/java/app/erp/ct/service/statemachine/ErpCtRebateSettlementStateMachine.java",
+      "status": "OK",
+      "states": 2,
+      "transitions": 1,
+      "initial": [
+        "DRAFT",
+        "currentStatus",
+        "expectedStatus"
+      ],
+      "terminals": [
+        "POSTED",
+        "DRAFT"
+      ]
+    },
+    {
+      "bean": "ErpCrmEventStateMachine",
+      "file": "module-crm/erp-crm-service/src/main/java/app/erp/crm/service/statemachine/ErpCrmEventStateMachine.java",
+      "status": "OK",
+      "states": 3,
+      "transitions": 2,
+      "initial": [
+        "PLANNED",
+        "currentStatus",
+        "expectedStatus"
+      ],
+      "terminals": [
+        "COMPLETED",
+        "CANCELLED",
+        "PLANNED"
+      ]
+    },
+    {
+      "bean": "ErpCrmLeadStateMachine",
+      "file": "module-crm/erp-crm-service/src/main/java/app/erp/crm/service/statemachine/ErpCrmLeadStateMachine.java",
+      "status": "OK",
+      "states": 5,
+      "transitions": 7,
+      "initial": [
+        "NEW",
+        "currentStatus",
+        "expectedStatus"
+      ],
+      "terminals": [
+        "CONVERTED",
+        "LOST",
+        "CANCELLED",
+        "NEW",
+        "QUALIFIED"
+      ]
+    },
+    {
+      "bean": "ErpCsTicketStateMachine",
+      "file": "module-cs/erp-cs-service/src/main/java/app/erp/cs/service/statemachine/ErpCsTicketStateMachine.java",
+      "status": "OK",
+      "states": 6,
+      "transitions": 9,
+      "initial": [
+        "NEW",
+        "currentStatus",
+        "expectedStatus"
+      ],
+      "terminals": [
+        "CLOSED",
+        "CANCELLED",
+        "NEW",
+        "ASSIGNED",
+        "IN_PROGRESS",
+        "RESOLVED"
+      ]
+    },
+    {
+      "bean": "ErpDrpLineStateMachine",
+      "file": "module-drp/erp-drp-service/src/main/java/app/erp/drp/service/statemachine/ErpDrpLineStateMachine.java",
+      "status": "OK",
+      "states": 4,
+      "transitions": 4,
+      "initial": [
+        "SUGGESTED",
+        "currentStatus",
+        "expectedStatus"
+      ],
+      "terminals": [
+        "ORDERED",
+        "CANCELLED",
+        "SUGGESTED",
+        "APPROVED"
+      ]
+    },
+    {
+      "bean": "ErpDrpPlanStateMachine",
+      "file": "module-drp/erp-drp-service/src/main/java/app/erp/drp/service/statemachine/ErpDrpPlanStateMachine.java",
+      "status": "OK",
+      "states": 4,
+      "transitions": 5,
+      "initial": [
+        "DRAFT",
+        "currentStatus",
+        "expectedStatus"
+      ],
+      "terminals": [
+        "EXECUTED",
+        "DRAFT",
+        "COMPUTED",
+        "APPROVED"
+      ]
+    },
+    {
+      "bean": "ErpFinAccountingPeriodStateMachine",
+      "file": "module-finance/erp-fin-service/src/main/java/app/erp/fin/service/statemachine/ErpFinAccountingPeriodStateMachine.java",
+      "status": "OK",
+      "states": 5,
+      "transitions": 5,
+      "initial": [
+        "NEVER_OPENED",
+        "currentPeriodStatus",
+        "expectedPeriodStatus"
+      ],
+      "terminals": [
+        "CLOSED_FINAL",
+        "NEVER_OPENED",
+        "OPEN",
+        "CLOSING",
+        "CLOSED"
+      ]
+    },
+    {
+      "bean": "ErpFinBadDebtApprovalStateMachine",
+      "file": "module-finance/erp-fin-service/src/main/java/app/erp/fin/service/statemachine/ErpFinBadDebtApprovalStateMachine.java",
+      "status": "OK",
+      "states": 4,
+      "transitions": 6,
+      "initial": [
+        "UNSUBMITTED",
+        "UNSUBMITTED"
+      ],
+      "terminals": [
+        "APPROVED",
+        "REJECTED",
+        "UNSUBMITTED",
+        "SUBMITTED"
+      ]
+    },
+    {
+      "bean": "ErpFinBudgetScenarioApprovalStateMachine",
+      "file": "module-finance/erp-fin-service/src/main/java/app/erp/fin/service/statemachine/ErpFinBudgetScenarioApprovalStateMachine.java",
+      "status": "OK",
+      "states": 4,
+      "transitions": 4,
+      "initial": [
+        "UNSUBMITTED",
+        "currentDocStatus",
+        "expectedDocStatus"
+      ],
+      "terminals": [
+        "APPROVED",
+        "UNSUBMITTED",
+        "SUBMITTED",
+        "REJECTED"
+      ]
+    },
+    {
+      "bean": "ErpFinBudgetScenarioDocumentStateMachine",
+      "file": "module-finance/erp-fin-service/src/main/java/app/erp/fin/service/statemachine/ErpFinBudgetScenarioDocumentStateMachine.java",
+      "status": "OK",
+      "states": 6,
+      "transitions": 7,
+      "initial": [
+        "DRAFT",
+        "currentDocStatus",
+        "expectedDocStatus"
+      ],
+      "terminals": [
+        "CANCELLED",
+        "CLOSED",
+        "DRAFT",
+        "SUBMITTED",
+        "REJECTED",
+        "APPROVED"
+      ]
+    },
+    {
+      "bean": "ErpFinEmployeeAdvanceApprovalStateMachine",
+      "file": "module-finance/erp-fin-service/src/main/java/app/erp/fin/service/statemachine/ErpFinEmployeeAdvanceApprovalStateMachine.java",
+      "status": "OK",
+      "states": 4,
+      "transitions": 6,
+      "initial": [
+        "UNSUBMITTED",
+        "UNSUBMITTED"
+      ],
+      "terminals": [
+        "APPROVED",
+        "REJECTED",
+        "UNSUBMITTED",
+        "SUBMITTED"
+      ]
+    },
+    {
+      "bean": "ErpFinEmployeeAdvanceDocumentStateMachine",
+      "file": "module-finance/erp-fin-service/src/main/java/app/erp/fin/service/statemachine/ErpFinEmployeeAdvanceDocumentStateMachine.java",
+      "status": "OK",
+      "states": 2,
+      "transitions": 1,
+      "initial": [
+        "DRAFT"
+      ],
+      "terminals": [
+        "CANCELLED",
+        "DRAFT"
+      ]
+    },
+    {
+      "bean": "ErpFinExpenseClaimApprovalStateMachine",
+      "file": "module-finance/erp-fin-service/src/main/java/app/erp/fin/service/statemachine/ErpFinExpenseClaimApprovalStateMachine.java",
+      "status": "OK",
+      "states": 4,
+      "transitions": 6,
+      "initial": [
+        "UNSUBMITTED",
+        "UNSUBMITTED"
+      ],
+      "terminals": [
+        "APPROVED",
+        "REJECTED",
+        "UNSUBMITTED",
+        "SUBMITTED"
+      ]
+    },
+    {
+      "bean": "ErpFinExpenseClaimDocumentStateMachine",
+      "file": "module-finance/erp-fin-service/src/main/java/app/erp/fin/service/statemachine/ErpFinExpenseClaimDocumentStateMachine.java",
+      "status": "OK",
+      "states": 2,
+      "transitions": 1,
+      "initial": [
+        "DRAFT"
+      ],
+      "terminals": [
+        "CANCELLED",
+        "DRAFT"
+      ]
+    },
+    {
+      "bean": "ErpFinNotesPayableStateMachine",
+      "file": "module-finance/erp-fin-service/src/main/java/app/erp/fin/service/statemachine/ErpFinNotesPayableStateMachine.java",
+      "status": "OK",
+      "states": 4,
+      "transitions": 4,
+      "initial": [
+        "ISSUED",
+        "currentStatus",
+        "expectedStatus"
+      ],
+      "terminals": [
+        "HONORED",
+        "DISHONORED",
+        "WRITE_OFF",
+        "ISSUED"
+      ]
+    },
+    {
+      "bean": "ErpFinNotesReceivableStateMachine",
+      "file": "module-finance/erp-fin-service/src/main/java/app/erp/fin/service/statemachine/ErpFinNotesReceivableStateMachine.java",
+      "status": "OK",
+      "states": 7,
+      "transitions": 7,
+      "initial": [
+        "RECEIVED",
+        "currentStatus",
+        "expectedStatus"
+      ],
+      "terminals": [
+        "HONORED",
+        "DISHONORED",
+        "WRITE_OFF",
+        "RECEIVED",
+        "DISCOUNTED"
+      ]
+    },
+    {
+      "bean": "ErpFinReconciliationDocumentStateMachine",
+      "file": "module-finance/erp-fin-service/src/main/java/app/erp/fin/service/statemachine/ErpFinReconciliationDocumentStateMachine.java",
+      "status": "OK",
+      "states": 3,
+      "transitions": 2,
+      "initial": [
+        "DRAFT",
+        "docStatus",
+        "expectedStatus"
+      ],
+      "terminals": [
+        "REVERSED",
+        "DRAFT",
+        "POSTED",
+        "docStatus",
+        "expectedStatus"
+      ]
+    },
+    {
+      "bean": "ErpFinVoucherDocumentStateMachine",
+      "file": "module-finance/erp-fin-service/src/main/java/app/erp/fin/service/statemachine/ErpFinVoucherDocumentStateMachine.java",
+      "status": "OK",
+      "states": 2,
+      "transitions": 1,
+      "initial": [
+        "DRAFT"
+      ],
+      "terminals": [
+        "POSTED",
+        "DRAFT"
+      ]
+    },
+    {
+      "bean": "ErpHrEmployeeStateMachine",
+      "file": "module-hr/erp-hr-service/src/main/java/app/erp/hr/service/statemachine/ErpHrEmployeeStateMachine.java",
+      "status": "DEGENERATE",
+      "note": "transitions() 为空列表（业务迁移语义由逻辑删除/mutation 承载），空模型即正确表达"
+    },
+    {
+      "bean": "ErpHrEmploymentContractStateMachine",
+      "file": "module-hr/erp-hr-service/src/main/java/app/erp/hr/service/statemachine/ErpHrEmploymentContractStateMachine.java",
+      "status": "OK",
+      "states": 3,
+      "transitions": 4,
+      "initial": [
+        "ACTIVE",
+        "currentStatus",
+        "expectedStatus"
+      ],
+      "terminals": [
+        "EXPIRED",
+        "TERMINATED",
+        "ACTIVE"
+      ]
+    },
+    {
+      "bean": "ErpHrLeaveRequestStateMachine",
+      "file": "module-hr/erp-hr-service/src/main/java/app/erp/hr/service/statemachine/ErpHrLeaveRequestStateMachine.java",
+      "status": "OK",
+      "states": 5,
+      "transitions": 4,
+      "initial": [
+        "DRAFT",
+        "currentStatus",
+        "expectedStatus"
+      ],
+      "terminals": [
+        "APPROVED",
+        "REJECTED",
+        "CANCELLED",
+        "DRAFT",
+        "SUBMITTED"
+      ]
+    },
+    {
+      "bean": "ErpHrSalaryApprovalStateMachine",
+      "file": "module-hr/erp-hr-service/src/main/java/app/erp/hr/service/statemachine/ErpHrSalaryApprovalStateMachine.java",
+      "status": "OK",
+      "states": 4,
+      "transitions": 6,
+      "initial": [
+        "UNSUBMITTED",
+        "UNSUBMITTED"
+      ],
+      "terminals": [
+        "APPROVED",
+        "UNSUBMITTED",
+        "SUBMITTED",
+        "REJECTED"
+      ]
+    },
+    {
+      "bean": "ErpHrSalaryPaymentStateMachine",
+      "file": "module-hr/erp-hr-service/src/main/java/app/erp/hr/service/statemachine/ErpHrSalaryPaymentStateMachine.java",
+      "status": "OK",
+      "states": 3,
+      "transitions": 2,
+      "initial": [
+        "PENDING",
+        "currentStatus",
+        "expectedStatus"
+      ],
+      "terminals": [
+        "PAID",
+        "VOID",
+        "PENDING"
+      ]
+    },
+    {
+      "bean": "ErpHrTimesheetStateMachine",
+      "file": "module-hr/erp-hr-service/src/main/java/app/erp/hr/service/statemachine/ErpHrTimesheetStateMachine.java",
+      "status": "OK",
+      "states": 4,
+      "transitions": 4,
+      "initial": [
+        "DRAFT",
+        "currentStatus",
+        "expectedStatus"
+      ],
+      "terminals": [
+        "APPROVED",
+        "REJECTED",
+        "DRAFT",
+        "SUBMITTED"
+      ]
+    },
+    {
+      "bean": "ErpInvCostAdjustStateMachine",
+      "file": "module-inventory/erp-inv-service/src/main/java/app/erp/inv/service/statemachine/ErpInvCostAdjustStateMachine.java",
+      "status": "OK",
+      "states": 3,
+      "transitions": 3,
+      "initial": [
+        "DRAFT",
+        "currentStatus",
+        "expectedStatus",
+        "action"
+      ],
+      "terminals": [
+        "DONE",
+        "CANCELLED",
+        "DRAFT",
+        "CONFIRMED"
+      ]
+    },
+    {
+      "bean": "ErpInvLandedCostStateMachine",
+      "file": "module-inventory/erp-inv-service/src/main/java/app/erp/inv/service/statemachine/ErpInvLandedCostStateMachine.java",
+      "status": "OK",
+      "states": 3,
+      "transitions": 2,
+      "initial": [
+        "DRAFT",
+        "currentStatus",
+        "expectedStatus",
+        "action"
+      ],
+      "terminals": [
+        "DONE",
+        "CANCELLED",
+        "DRAFT"
+      ]
+    },
+    {
+      "bean": "ErpInvOwnershipTransferStateMachine",
+      "file": "module-inventory/erp-inv-service/src/main/java/app/erp/inv/service/statemachine/ErpInvOwnershipTransferStateMachine.java",
+      "status": "OK",
+      "states": 4,
+      "transitions": 4,
+      "initial": [
+        "DRAFT",
+        "currentStatus",
+        "expectedStatus",
+        "action"
+      ],
+      "terminals": [
+        "DONE",
+        "CANCELLED",
+        "DRAFT",
+        "CONFIRMED"
+      ]
+    },
+    {
+      "bean": "ErpInvStockMoveStateMachine",
+      "file": "module-inventory/erp-inv-service/src/main/java/app/erp/inv/service/statemachine/ErpInvStockMoveStateMachine.java",
+      "status": "OK",
+      "states": 4,
+      "transitions": 4,
+      "initial": [
+        "DRAFT",
+        "currentStatus",
+        "expectedStatus",
+        "action"
+      ],
+      "terminals": [
+        "DONE",
+        "CANCELLED",
+        "DRAFT",
+        "CONFIRMED"
+      ]
+    },
+    {
+      "bean": "ErpInvStockTakeStateMachine",
+      "file": "module-inventory/erp-inv-service/src/main/java/app/erp/inv/service/statemachine/ErpInvStockTakeStateMachine.java",
+      "status": "OK",
+      "states": 4,
+      "transitions": 4,
+      "initial": [
+        "DRAFT",
+        "currentStatus",
+        "expectedStatus",
+        "action"
+      ],
+      "terminals": [
+        "DONE",
+        "CANCELLED",
+        "DRAFT",
+        "CONFIRMED"
+      ]
+    },
+    {
+      "bean": "ErpInvTransferOrderStateMachine",
+      "file": "module-inventory/erp-inv-service/src/main/java/app/erp/inv/service/statemachine/ErpInvTransferOrderStateMachine.java",
+      "status": "OK",
+      "states": 2,
+      "transitions": 1,
+      "initial": [
+        "DRAFT",
+        "currentStatus",
+        "expectedStatus",
+        "action"
+      ],
+      "terminals": [
+        "CONFIRMED",
+        "DRAFT",
+        "currentStatus",
+        "expectedStatus",
+        "action"
+      ]
+    },
+    {
+      "bean": "ErpLogShipmentStateMachine",
+      "file": "module-logistics/erp-log-service/src/main/java/app/erp/log/service/statemachine/ErpLogShipmentStateMachine.java",
+      "status": "OK",
+      "states": 6,
+      "transitions": 10,
+      "initial": [
+        "DRAFT",
+        "currentStatus",
+        "expectedStatus"
+      ],
+      "terminals": [
+        "DELIVERED",
+        "CANCELLED",
+        "DRAFT",
+        "ADVISED",
+        "DISPATCHED",
+        "IN_TRANSIT"
+      ]
+    },
+    {
+      "bean": "ErpMntRequestStateMachine",
+      "file": "module-maintenance/erp-mnt-service/src/main/java/app/erp/mnt/service/statemachine/ErpMntRequestStateMachine.java",
+      "status": "OK",
+      "states": 6,
+      "transitions": 7,
+      "initial": [
+        "OPEN",
+        "currentStatus",
+        "expectedStatus"
+      ],
+      "terminals": [
+        "COMPLETED",
+        "REJECTED",
+        "CANCELLED",
+        "OPEN",
+        "ACCEPTED",
+        "IN_PROGRESS"
+      ]
+    },
+    {
+      "bean": "ErpMntSparePartUsageApprovalStateMachine",
+      "file": "module-maintenance/erp-mnt-service/src/main/java/app/erp/mnt/service/statemachine/ErpMntSparePartUsageApprovalStateMachine.java",
+      "status": "OK",
+      "states": 2,
+      "transitions": 1,
+      "initial": [
+        "UNSUBMITTED",
+        "currentStatus",
+        "expectedStatus"
+      ],
+      "terminals": [
+        "APPROVED",
+        "REJECTED",
+        "UNSUBMITTED"
+      ]
+    },
+    {
+      "bean": "ErpMntSparePartUsageDocumentStateMachine",
+      "file": "module-maintenance/erp-mnt-service/src/main/java/app/erp/mnt/service/statemachine/ErpMntSparePartUsageDocumentStateMachine.java",
+      "status": "OK",
+      "states": 3,
+      "transitions": 2,
+      "initial": [
+        "DRAFT",
+        "currentStatus",
+        "expectedStatus"
+      ],
+      "terminals": [
+        "CANCELLED",
+        "DRAFT",
+        "ACTIVE",
+        "currentStatus",
+        "expectedStatus"
+      ]
+    },
+    {
+      "bean": "ErpMntVisitStateMachine",
+      "file": "module-maintenance/erp-mnt-service/src/main/java/app/erp/mnt/service/statemachine/ErpMntVisitStateMachine.java",
+      "status": "OK",
+      "states": 5,
+      "transitions": 6,
+      "initial": [
+        "DRAFT",
+        "currentStatus",
+        "expectedStatus"
+      ],
+      "terminals": [
+        "COMPLETED",
+        "CANCELLED",
+        "DRAFT",
+        "SCHEDULED",
+        "IN_PROGRESS"
+      ]
+    },
+    {
+      "bean": "ErpMfgForecastStateMachine",
+      "file": "module-manufacturing/erp-mfg-service/src/main/java/app/erp/mfg/service/statemachine/ErpMfgForecastStateMachine.java",
+      "status": "OK",
+      "states": 3,
+      "transitions": 3,
+      "initial": [
+        "DRAFT",
+        "currentStatus",
+        "expectedStatus"
+      ],
+      "terminals": [
+        "CANCELLED",
+        "DRAFT",
+        "APPROVED"
+      ]
+    },
+    {
+      "bean": "ErpMfgJobCardStateMachine",
+      "file": "module-manufacturing/erp-mfg-service/src/main/java/app/erp/mfg/service/statemachine/ErpMfgJobCardStateMachine.java",
+      "status": "OK",
+      "states": 6,
+      "transitions": 9,
+      "initial": [
+        "OPEN",
+        "currentStatus",
+        "expectedStatus"
+      ],
+      "terminals": [
+        "COMPLETED",
+        "CANCELLED",
+        "OPEN",
+        "WORK_IN_PROGRESS",
+        "SUBMITTED",
+        "ON_HOLD"
+      ]
+    },
+    {
+      "bean": "ErpMfgMaterialIssueStateMachine",
+      "file": "module-manufacturing/erp-mfg-service/src/main/java/app/erp/mfg/service/statemachine/ErpMfgMaterialIssueStateMachine.java",
+      "status": "OK",
+      "states": 3,
+      "transitions": 2,
+      "initial": [
+        "DRAFT",
+        "currentStatus",
+        "expectedStatus"
+      ],
+      "terminals": [
+        "DONE",
+        "CANCELLED",
+        "DRAFT"
+      ]
+    },
+    {
+      "bean": "ErpMfgMrpPlanStateMachine",
+      "file": "module-manufacturing/erp-mfg-service/src/main/java/app/erp/mfg/service/statemachine/ErpMfgMrpPlanStateMachine.java",
+      "status": "OK",
+      "states": 4,
+      "transitions": 3,
+      "initial": [
+        "DRAFT",
+        "currentStatus",
+        "expectedStatus"
+      ],
+      "terminals": [
+        "FIRMED",
+        "DRAFT",
+        "RUNNING",
+        "COMPLETED"
+      ]
+    },
+    {
+      "bean": "ErpMfgSubcontractOrderApprovalStateMachine",
+      "file": "module-manufacturing/erp-mfg-service/src/main/java/app/erp/mfg/service/statemachine/ErpMfgSubcontractOrderApprovalStateMachine.java",
+      "status": "OK",
+      "states": 4,
+      "transitions": 6,
+      "initial": [
+        "UNSUBMITTED",
+        "UNSUBMITTED"
+      ],
+      "terminals": [
+        "APPROVED",
+        "UNSUBMITTED",
+        "SUBMITTED",
+        "REJECTED"
+      ]
+    },
+    {
+      "bean": "ErpMfgSubcontractOrderDocumentStateMachine",
+      "file": "module-manufacturing/erp-mfg-service/src/main/java/app/erp/mfg/service/statemachine/ErpMfgSubcontractOrderDocumentStateMachine.java",
+      "status": "OK",
+      "states": 8,
+      "transitions": 11,
+      "initial": [
+        "DRAFT",
+        "currentStatus",
+        "expectedStatus"
+      ],
+      "terminals": [
+        "COMPLETED",
+        "CANCELLED",
+        "DRAFT",
+        "SUBMITTED",
+        "REJECTED",
+        "APPROVED"
+      ]
+    },
+    {
+      "bean": "ErpMfgWorkOrderApprovalStateMachine",
+      "file": "module-manufacturing/erp-mfg-service/src/main/java/app/erp/mfg/service/statemachine/ErpMfgWorkOrderApprovalStateMachine.java",
+      "status": "OK",
+      "states": 4,
+      "transitions": 6,
+      "initial": [
+        "UNSUBMITTED",
+        "UNSUBMITTED"
+      ],
+      "terminals": [
+        "APPROVED",
+        "UNSUBMITTED",
+        "SUBMITTED",
+        "REJECTED"
+      ]
+    },
+    {
+      "bean": "ErpMfgWorkOrderDocumentStateMachine",
+      "file": "module-manufacturing/erp-mfg-service/src/main/java/app/erp/mfg/service/statemachine/ErpMfgWorkOrderDocumentStateMachine.java",
+      "status": "OK",
+      "states": 10,
+      "transitions": 14,
+      "initial": [
+        "DRAFT",
+        "currentStatus",
+        "expectedStatus"
+      ],
+      "terminals": [
+        "COMPLETED",
+        "CLOSED",
+        "CANCELLED",
+        "DRAFT",
+        "SUBMITTED",
+        "NOT_STARTED",
+        "STOCK_RESERVED",
+        "STOCK_PARTIAL"
+      ]
+    },
+    {
+      "bean": "ErpMdSupplierApprovalStateMachine",
+      "file": "module-master-data/erp-md-service/src/main/java/app/erp/md/service/statemachine/ErpMdSupplierApprovalStateMachine.java",
+      "status": "OK",
+      "states": 5,
+      "transitions": 9,
+      "initial": [
+        "APPLIED",
+        "APPLIED",
+        "currentStatus",
+        "expectedStatus"
+      ],
+      "terminals": [
+        "APPLIED",
+        "REJECTED",
+        "APPROVED",
+        "PROBATION",
+        "SUSPENDED"
+      ]
+    },
+    {
+      "bean": "ErpPrjProjectSettlementApprovalStateMachine",
+      "file": "module-projects/erp-prj-service/src/main/java/app/erp/prj/service/statemachine/ErpPrjProjectSettlementApprovalStateMachine.java",
+      "status": "OK",
+      "states": 4,
+      "transitions": 3,
+      "initial": [
+        "UNSUBMITTED",
+        "currentStatus",
+        "expectedStatus",
+        "action"
+      ],
+      "terminals": [
+        "APPROVED",
+        "UNSUBMITTED",
+        "SUBMITTED",
+        "REJECTED"
+      ]
+    },
+    {
+      "bean": "ErpPrjProjectSettlementDocumentStateMachine",
+      "file": "module-projects/erp-prj-service/src/main/java/app/erp/prj/service/statemachine/ErpPrjProjectSettlementDocumentStateMachine.java",
+      "status": "OK",
+      "states": 3,
+      "transitions": 3,
+      "initial": [
+        "DRAFT",
+        "currentStatus",
+        "expectedStatus",
+        "action"
+      ],
+      "terminals": [
+        "CANCELLED",
+        "DRAFT",
+        "APPROVED"
+      ]
+    },
+    {
+      "bean": "ErpPrjProjectStateMachine",
+      "file": "module-projects/erp-prj-service/src/main/java/app/erp/prj/service/statemachine/ErpPrjProjectStateMachine.java",
+      "status": "OK",
+      "states": 5,
+      "transitions": 7,
+      "initial": [
+        "DRAFT",
+        "currentStatus",
+        "expectedStatus",
+        "action"
+      ],
+      "terminals": [
+        "COMPLETED",
+        "CANCELLED",
+        "DRAFT",
+        "OPEN",
+        "ON_HOLD"
+      ]
+    },
+    {
+      "bean": "ErpPrjTaskStateMachine",
+      "file": "module-projects/erp-prj-service/src/main/java/app/erp/prj/service/statemachine/ErpPrjTaskStateMachine.java",
+      "status": "OK",
+      "states": 4,
+      "transitions": 4,
+      "initial": [
+        "TODO",
+        "currentStatus",
+        "targetStatus",
+        "action"
+      ],
+      "terminals": [
+        "DONE",
+        "TODO",
+        "IN_PROGRESS",
+        "BLOCKED"
+      ]
+    },
+    {
+      "bean": "ErpPrjTimesheetStateMachine",
+      "file": "module-projects/erp-prj-service/src/main/java/app/erp/prj/service/statemachine/ErpPrjTimesheetStateMachine.java",
+      "status": "OK",
+      "states": 3,
+      "transitions": 5,
+      "initial": [
+        "UNSUBMITTED",
+        "UNSUBMITTED"
+      ],
+      "terminals": [
+        "APPROVED",
+        "UNSUBMITTED",
+        "SUBMITTED"
+      ]
+    },
+    {
+      "bean": "ErpPurInvoiceApprovalStateMachine",
+      "file": "module-purchase/erp-pur-service/src/main/java/app/erp/pur/service/statemachine/ErpPurInvoiceApprovalStateMachine.java",
+      "status": "OK",
+      "states": 4,
+      "transitions": 6,
+      "initial": [
+        "UNSUBMITTED",
+        "UNSUBMITTED",
+        "currentStatus"
+      ],
+      "terminals": [
+        "APPROVED",
+        "UNSUBMITTED",
+        "SUBMITTED",
+        "REJECTED"
+      ]
+    },
+    {
+      "bean": "ErpPurInvoiceDocumentStateMachine",
+      "file": "module-purchase/erp-pur-service/src/main/java/app/erp/pur/service/statemachine/ErpPurInvoiceDocumentStateMachine.java",
+      "status": "OK",
+      "states": 2,
+      "transitions": 1,
+      "initial": [
+        "DRAFT",
+        "currentDocStatus",
+        "expectedDocStatus",
+        "action"
+      ],
+      "terminals": [
+        "CANCELLED",
+        "DRAFT",
+        "currentDocStatus",
+        "expectedDocStatus",
+        "action"
+      ]
+    },
+    {
+      "bean": "ErpPurOrderApprovalStateMachine",
+      "file": "module-purchase/erp-pur-service/src/main/java/app/erp/pur/service/statemachine/ErpPurOrderApprovalStateMachine.java",
+      "status": "OK",
+      "states": 4,
+      "transitions": 6,
+      "initial": [
+        "UNSUBMITTED",
+        "UNSUBMITTED"
+      ],
+      "terminals": [
+        "APPROVED",
+        "UNSUBMITTED",
+        "SUBMITTED",
+        "REJECTED"
+      ]
+    },
+    {
+      "bean": "ErpPurOrderDocumentStateMachine",
+      "file": "module-purchase/erp-pur-service/src/main/java/app/erp/pur/service/statemachine/ErpPurOrderDocumentStateMachine.java",
+      "status": "OK",
+      "states": 2,
+      "transitions": 1,
+      "initial": [
+        "DRAFT",
+        "currentDocStatus",
+        "expectedDocStatus",
+        "action"
+      ],
+      "terminals": [
+        "CANCELLED",
+        "DRAFT",
+        "currentDocStatus",
+        "expectedDocStatus",
+        "action"
+      ]
+    },
+    {
+      "bean": "ErpPurPaymentApprovalStateMachine",
+      "file": "module-purchase/erp-pur-service/src/main/java/app/erp/pur/service/statemachine/ErpPurPaymentApprovalStateMachine.java",
+      "status": "OK",
+      "states": 4,
+      "transitions": 6,
+      "initial": [
+        "UNSUBMITTED",
+        "UNSUBMITTED",
+        "currentStatus"
+      ],
+      "terminals": [
+        "APPROVED",
+        "UNSUBMITTED",
+        "SUBMITTED",
+        "REJECTED"
+      ]
+    },
+    {
+      "bean": "ErpPurPaymentDocumentStateMachine",
+      "file": "module-purchase/erp-pur-service/src/main/java/app/erp/pur/service/statemachine/ErpPurPaymentDocumentStateMachine.java",
+      "status": "OK",
+      "states": 2,
+      "transitions": 1,
+      "initial": [
+        "DRAFT",
+        "currentDocStatus",
+        "expectedDocStatus",
+        "action"
+      ],
+      "terminals": [
+        "CANCELLED",
+        "DRAFT",
+        "currentDocStatus",
+        "expectedDocStatus",
+        "action"
+      ]
+    },
+    {
+      "bean": "ErpPurQuotationApprovalStateMachine",
+      "file": "module-purchase/erp-pur-service/src/main/java/app/erp/pur/service/statemachine/ErpPurQuotationApprovalStateMachine.java",
+      "status": "OK",
+      "states": 4,
+      "transitions": 6,
+      "initial": [
+        "UNSUBMITTED",
+        "UNSUBMITTED",
+        "currentStatus"
+      ],
+      "terminals": [
+        "APPROVED",
+        "UNSUBMITTED",
+        "SUBMITTED",
+        "REJECTED"
+      ]
+    },
+    {
+      "bean": "ErpPurQuotationDocumentStateMachine",
+      "file": "module-purchase/erp-pur-service/src/main/java/app/erp/pur/service/statemachine/ErpPurQuotationDocumentStateMachine.java",
+      "status": "OK",
+      "states": 2,
+      "transitions": 1,
+      "initial": [
+        "DRAFT",
+        "currentDocStatus",
+        "expectedDocStatus",
+        "action"
+      ],
+      "terminals": [
+        "CANCELLED",
+        "DRAFT",
+        "currentDocStatus",
+        "expectedDocStatus",
+        "action"
+      ]
+    },
+    {
+      "bean": "ErpPurReceiveApprovalStateMachine",
+      "file": "module-purchase/erp-pur-service/src/main/java/app/erp/pur/service/statemachine/ErpPurReceiveApprovalStateMachine.java",
+      "status": "OK",
+      "states": 4,
+      "transitions": 6,
+      "initial": [
+        "UNSUBMITTED",
+        "UNSUBMITTED"
+      ],
+      "terminals": [
+        "APPROVED",
+        "UNSUBMITTED",
+        "SUBMITTED",
+        "REJECTED"
+      ]
+    },
+    {
+      "bean": "ErpPurReceiveDocumentStateMachine",
+      "file": "module-purchase/erp-pur-service/src/main/java/app/erp/pur/service/statemachine/ErpPurReceiveDocumentStateMachine.java",
+      "status": "OK",
+      "states": 2,
+      "transitions": 1,
+      "initial": [
+        "DRAFT",
+        "currentDocStatus",
+        "expectedDocStatus",
+        "action"
+      ],
+      "terminals": [
+        "CANCELLED",
+        "DRAFT",
+        "currentDocStatus",
+        "expectedDocStatus",
+        "action"
+      ]
+    },
+    {
+      "bean": "ErpPurRequisitionApprovalStateMachine",
+      "file": "module-purchase/erp-pur-service/src/main/java/app/erp/pur/service/statemachine/ErpPurRequisitionApprovalStateMachine.java",
+      "status": "OK",
+      "states": 4,
+      "transitions": 6,
+      "initial": [
+        "UNSUBMITTED",
+        "UNSUBMITTED",
+        "currentStatus"
+      ],
+      "terminals": [
+        "APPROVED",
+        "UNSUBMITTED",
+        "SUBMITTED",
+        "REJECTED"
+      ]
+    },
+    {
+      "bean": "ErpPurRequisitionDocumentStateMachine",
+      "file": "module-purchase/erp-pur-service/src/main/java/app/erp/pur/service/statemachine/ErpPurRequisitionDocumentStateMachine.java",
+      "status": "OK",
+      "states": 2,
+      "transitions": 1,
+      "initial": [
+        "DRAFT",
+        "currentDocStatus",
+        "expectedDocStatus",
+        "action"
+      ],
+      "terminals": [
+        "CANCELLED",
+        "DRAFT",
+        "currentDocStatus",
+        "expectedDocStatus",
+        "action"
+      ]
+    },
+    {
+      "bean": "ErpPurReturnApprovalStateMachine",
+      "file": "module-purchase/erp-pur-service/src/main/java/app/erp/pur/service/statemachine/ErpPurReturnApprovalStateMachine.java",
+      "status": "OK",
+      "states": 4,
+      "transitions": 6,
+      "initial": [
+        "UNSUBMITTED",
+        "UNSUBMITTED",
+        "currentStatus"
+      ],
+      "terminals": [
+        "APPROVED",
+        "UNSUBMITTED",
+        "SUBMITTED",
+        "REJECTED"
+      ]
+    },
+    {
+      "bean": "ErpPurReturnDocumentStateMachine",
+      "file": "module-purchase/erp-pur-service/src/main/java/app/erp/pur/service/statemachine/ErpPurReturnDocumentStateMachine.java",
+      "status": "OK",
+      "states": 2,
+      "transitions": 1,
+      "initial": [
+        "DRAFT",
+        "currentDocStatus",
+        "expectedDocStatus",
+        "action"
+      ],
+      "terminals": [
+        "CANCELLED",
+        "DRAFT",
+        "currentDocStatus",
+        "expectedDocStatus",
+        "action"
+      ]
+    },
+    {
+      "bean": "ErpPurRfqApprovalStateMachine",
+      "file": "module-purchase/erp-pur-service/src/main/java/app/erp/pur/service/statemachine/ErpPurRfqApprovalStateMachine.java",
+      "status": "OK",
+      "states": 4,
+      "transitions": 6,
+      "initial": [
+        "UNSUBMITTED",
+        "UNSUBMITTED",
+        "currentStatus"
+      ],
+      "terminals": [
+        "APPROVED",
+        "UNSUBMITTED",
+        "SUBMITTED",
+        "REJECTED"
+      ]
+    },
+    {
+      "bean": "ErpPurRfqDocumentStateMachine",
+      "file": "module-purchase/erp-pur-service/src/main/java/app/erp/pur/service/statemachine/ErpPurRfqDocumentStateMachine.java",
+      "status": "OK",
+      "states": 2,
+      "transitions": 1,
+      "initial": [
+        "DRAFT",
+        "currentDocStatus",
+        "expectedDocStatus",
+        "action"
+      ],
+      "terminals": [
+        "CANCELLED",
+        "DRAFT",
+        "currentDocStatus",
+        "expectedDocStatus",
+        "action"
+      ]
+    },
+    {
+      "bean": "ErpQaInspectionApprovalStateMachine",
+      "file": "module-quality/erp-qa-service/src/main/java/app/erp/qa/service/statemachine/ErpQaInspectionApprovalStateMachine.java",
+      "status": "OK",
+      "states": 2,
+      "transitions": 1,
+      "initial": [
+        "UNSUBMITTED",
+        "UNSUBMITTED"
+      ],
+      "terminals": [
+        "APPROVED",
+        "UNSUBMITTED"
+      ]
+    },
+    {
+      "bean": "ErpQaInspectionResultStateMachine",
+      "file": "module-quality/erp-qa-service/src/main/java/app/erp/qa/service/statemachine/ErpQaInspectionResultStateMachine.java",
+      "status": "OK",
+      "states": 4,
+      "transitions": 5,
+      "initial": [
+        "PENDING",
+        "PENDING"
+      ],
+      "terminals": [
+        "ACCEPTED",
+        "CONDITIONAL",
+        "REJECTED",
+        "PENDING"
+      ]
+    },
+    {
+      "bean": "ErpQaNonConformanceStateMachine",
+      "file": "module-quality/erp-qa-service/src/main/java/app/erp/qa/service/statemachine/ErpQaNonConformanceStateMachine.java",
+      "status": "OK",
+      "states": 5,
+      "transitions": 7,
+      "initial": [
+        "OPEN",
+        "currentStatus",
+        "expectedStatus",
+        "action"
+      ],
+      "terminals": [
+        "RESOLVED",
+        "ESCALATED_TO_RECALL",
+        "CANCELLED",
+        "OPEN",
+        "IN_REVIEW"
+      ]
+    },
+    {
+      "bean": "ErpQaRecallApprovalStateMachine",
+      "file": "module-quality/erp-qa-service/src/main/java/app/erp/qa/service/statemachine/ErpQaRecallApprovalStateMachine.java",
+      "status": "OK",
+      "states": 4,
+      "transitions": 6,
+      "initial": [
+        "UNSUBMITTED",
+        "UNSUBMITTED"
+      ],
+      "terminals": [
+        "APPROVED",
+        "UNSUBMITTED",
+        "SUBMITTED",
+        "REJECTED"
+      ]
+    },
+    {
+      "bean": "ErpQaRecallStateMachine",
+      "file": "module-quality/erp-qa-service/src/main/java/app/erp/qa/service/statemachine/ErpQaRecallStateMachine.java",
+      "status": "OK",
+      "states": 5,
+      "transitions": 7,
+      "initial": [
+        "OPEN",
+        "currentStatus",
+        "expectedStatus",
+        "action"
+      ],
+      "terminals": [
+        "CLOSED",
+        "CANCELLED",
+        "OPEN",
+        "APPROVED",
+        "IN_PROGRESS"
+      ]
+    },
+    {
+      "bean": "ErpSalDeliveryApprovalStateMachine",
+      "file": "module-sales/erp-sal-service/src/main/java/app/erp/sal/service/statemachine/ErpSalDeliveryApprovalStateMachine.java",
+      "status": "OK",
+      "states": 4,
+      "transitions": 6,
+      "initial": [
+        "UNSUBMITTED",
+        "UNSUBMITTED",
+        "currentStatus"
+      ],
+      "terminals": [
+        "APPROVED",
+        "UNSUBMITTED",
+        "SUBMITTED",
+        "REJECTED"
+      ]
+    },
+    {
+      "bean": "ErpSalDeliveryDocumentStateMachine",
+      "file": "module-sales/erp-sal-service/src/main/java/app/erp/sal/service/statemachine/ErpSalDeliveryDocumentStateMachine.java",
+      "status": "OK",
+      "states": 2,
+      "transitions": 1,
+      "initial": [
+        "DRAFT",
+        "currentDocStatus",
+        "expectedDocStatus",
+        "action"
+      ],
+      "terminals": [
+        "CANCELLED",
+        "DRAFT",
+        "currentDocStatus",
+        "expectedDocStatus",
+        "action"
+      ]
+    },
+    {
+      "bean": "ErpSalInvoiceApprovalStateMachine",
+      "file": "module-sales/erp-sal-service/src/main/java/app/erp/sal/service/statemachine/ErpSalInvoiceApprovalStateMachine.java",
+      "status": "OK",
+      "states": 4,
+      "transitions": 6,
+      "initial": [
+        "UNSUBMITTED",
+        "UNSUBMITTED",
+        "currentStatus"
+      ],
+      "terminals": [
+        "APPROVED",
+        "UNSUBMITTED",
+        "SUBMITTED",
+        "REJECTED"
+      ]
+    },
+    {
+      "bean": "ErpSalInvoiceDocumentStateMachine",
+      "file": "module-sales/erp-sal-service/src/main/java/app/erp/sal/service/statemachine/ErpSalInvoiceDocumentStateMachine.java",
+      "status": "OK",
+      "states": 2,
+      "transitions": 1,
+      "initial": [
+        "DRAFT",
+        "currentDocStatus",
+        "expectedDocStatus",
+        "action"
+      ],
+      "terminals": [
+        "CANCELLED",
+        "DRAFT",
+        "currentDocStatus",
+        "expectedDocStatus",
+        "action"
+      ]
+    },
+    {
+      "bean": "ErpSalOrderApprovalStateMachine",
+      "file": "module-sales/erp-sal-service/src/main/java/app/erp/sal/service/statemachine/ErpSalOrderApprovalStateMachine.java",
+      "status": "OK",
+      "states": 4,
+      "transitions": 6,
+      "initial": [
+        "UNSUBMITTED",
+        "UNSUBMITTED"
+      ],
+      "terminals": [
+        "APPROVED",
+        "UNSUBMITTED",
+        "SUBMITTED",
+        "REJECTED"
+      ]
+    },
+    {
+      "bean": "ErpSalOrderDocumentStateMachine",
+      "file": "module-sales/erp-sal-service/src/main/java/app/erp/sal/service/statemachine/ErpSalOrderDocumentStateMachine.java",
+      "status": "OK",
+      "states": 2,
+      "transitions": 1,
+      "initial": [
+        "DRAFT",
+        "currentDocStatus",
+        "expectedDocStatus",
+        "action"
+      ],
+      "terminals": [
+        "CANCELLED",
+        "DRAFT",
+        "currentDocStatus",
+        "expectedDocStatus",
+        "action"
+      ]
+    },
+    {
+      "bean": "ErpSalQuotationApprovalStateMachine",
+      "file": "module-sales/erp-sal-service/src/main/java/app/erp/sal/service/statemachine/ErpSalQuotationApprovalStateMachine.java",
+      "status": "OK",
+      "states": 4,
+      "transitions": 6,
+      "initial": [
+        "UNSUBMITTED",
+        "UNSUBMITTED"
+      ],
+      "terminals": [
+        "APPROVED",
+        "UNSUBMITTED",
+        "SUBMITTED",
+        "REJECTED"
+      ]
+    },
+    {
+      "bean": "ErpSalQuotationDocumentStateMachine",
+      "file": "module-sales/erp-sal-service/src/main/java/app/erp/sal/service/statemachine/ErpSalQuotationDocumentStateMachine.java",
+      "status": "OK",
+      "states": 2,
+      "transitions": 1,
+      "initial": [
+        "DRAFT",
+        "currentDocStatus",
+        "expectedDocStatus",
+        "action"
+      ],
+      "terminals": [
+        "CANCELLED",
+        "DRAFT",
+        "currentDocStatus",
+        "expectedDocStatus",
+        "action"
+      ]
+    },
+    {
+      "bean": "ErpSalReceiptApprovalStateMachine",
+      "file": "module-sales/erp-sal-service/src/main/java/app/erp/sal/service/statemachine/ErpSalReceiptApprovalStateMachine.java",
+      "status": "OK",
+      "states": 4,
+      "transitions": 6,
+      "initial": [
+        "UNSUBMITTED",
+        "UNSUBMITTED",
+        "currentStatus"
+      ],
+      "terminals": [
+        "APPROVED",
+        "UNSUBMITTED",
+        "SUBMITTED",
+        "REJECTED"
+      ]
+    },
+    {
+      "bean": "ErpSalReceiptDocumentStateMachine",
+      "file": "module-sales/erp-sal-service/src/main/java/app/erp/sal/service/statemachine/ErpSalReceiptDocumentStateMachine.java",
+      "status": "OK",
+      "states": 2,
+      "transitions": 1,
+      "initial": [
+        "DRAFT",
+        "currentDocStatus",
+        "expectedDocStatus",
+        "action"
+      ],
+      "terminals": [
+        "CANCELLED",
+        "DRAFT",
+        "currentDocStatus",
+        "expectedDocStatus",
+        "action"
+      ]
+    },
+    {
+      "bean": "ErpSalReturnApprovalStateMachine",
+      "file": "module-sales/erp-sal-service/src/main/java/app/erp/sal/service/statemachine/ErpSalReturnApprovalStateMachine.java",
+      "status": "OK",
+      "states": 4,
+      "transitions": 6,
+      "initial": [
+        "UNSUBMITTED",
+        "UNSUBMITTED",
+        "currentStatus"
+      ],
+      "terminals": [
+        "APPROVED",
+        "UNSUBMITTED",
+        "SUBMITTED",
+        "REJECTED"
+      ]
+    },
+    {
+      "bean": "ErpSalReturnDocumentStateMachine",
+      "file": "module-sales/erp-sal-service/src/main/java/app/erp/sal/service/statemachine/ErpSalReturnDocumentStateMachine.java",
+      "status": "OK",
+      "states": 2,
+      "transitions": 1,
+      "initial": [
+        "DRAFT",
+        "currentDocStatus",
+        "expectedDocStatus",
+        "action"
+      ],
+      "terminals": [
+        "CANCELLED",
+        "DRAFT",
+        "currentDocStatus",
+        "expectedDocStatus",
+        "action"
+      ]
+    }
+  ]
+}

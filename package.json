@@ -20,8 +20,9 @@
     "check:build-output-hygiene:self-test": "node tools/check-build-output-hygiene.mjs --self-test",
     "check:e2e-structure": "node tools/check-e2e-page-structure.mjs",
     "test:flux": "bash scripts/run-flux-test.sh",
-    "check:state-machine-proofs": "node tools/check-state-machine-proofs.mjs",
-    "check:state-machine-proofs:self-test": "node tools/check-state-machine-proofs.mjs --self-test"
+    "check:state-machine-proofs": "node tools/check-state-machine-proofs.mjs state-machines state-machines/generated",
+    "check:state-machine-proofs:self-test": "node tools/check-state-machine-proofs.mjs --self-test",
+    "extract:state-machines": "node tools/extract-state-machines.mjs"
   },
   "devDependencies": {
     "js-yaml": "^5.4.3",

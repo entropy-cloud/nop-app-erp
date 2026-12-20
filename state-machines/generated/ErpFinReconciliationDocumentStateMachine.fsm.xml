@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- 机械抽取自 ErpFinReconciliationDocumentStateMachine.transitions()（tools/extract-state-machines.mjs）；人工修订后请重跑校验 -->
+<state-machine initial="DRAFT" stateProp="docStatus" stateValueType="string">
+  <state id="DRAFT">
+    <description>初始状态；可逆终态（isTerminal=true 但存在出边）</description>
+    <transition id="post_DRAFT_to_POSTED" event="post" target="POSTED"/>
+  </state>
+  <state id="POSTED">
+    <description>可逆终态（isTerminal=true 但存在出边）</description>
+    <transition id="reverse_POSTED_to_REVERSED" event="reverse" target="REVERSED"/>
+  </state>
+  <state id="REVERSED" final="true">
+    <description>终态</description>
+  </state>
+</state-machine>

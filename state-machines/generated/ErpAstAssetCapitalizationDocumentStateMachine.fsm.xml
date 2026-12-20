@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- 机械抽取自 ErpAstAssetCapitalizationDocumentStateMachine.transitions()（tools/extract-state-machines.mjs）；人工修订后请重跑校验 -->
+<state-machine initial="DRAFT" stateProp="docStatus" stateValueType="string">
+  <state id="ACTIVE">
+    <description>可逆终态（isTerminal=true 但存在出边）</description>
+    <transition id="reverseApprove_ACTIVE_to_CANCELLED" event="reverseApprove" target="CANCELLED"/>
+  </state>
+  <state id="CANCELLED" final="true">
+    <description>终态</description>
+  </state>
+  <state id="DRAFT">
+    <description>初始状态；可逆终态（isTerminal=true 但存在出边）</description>
+    <transition id="approve_DRAFT_to_ACTIVE" event="approve" target="ACTIVE"/>
+  </state>
+</state-machine>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- 机械抽取自 ErpMntVisitStateMachine.transitions()（tools/extract-state-machines.mjs）；人工修订后请重跑校验 -->
+<state-machine initial="DRAFT" stateProp="docStatus" stateValueType="string">
+  <state id="CANCELLED" final="true">
+    <description>终态</description>
+  </state>
+  <state id="COMPLETED" final="true">
+    <description>终态</description>
+  </state>
+  <state id="DRAFT">
+    <description>初始状态；可逆终态（isTerminal=true 但存在出边）</description>
+    <transition id="schedule_DRAFT_to_SCHEDULED" event="schedule" target="SCHEDULED"/>
+    <transition id="cancel_DRAFT_to_CANCELLED" event="cancel" target="CANCELLED"/>
+  </state>
+  <state id="IN_PROGRESS">
+    <description>可逆终态（isTerminal=true 但存在出边）</description>
+    <transition id="complete_IN_PROGRESS_to_COMPLETED" event="complete" target="COMPLETED"/>
+    <transition id="cancel_IN_PROGRESS_to_CANCELLED" event="cancel" target="CANCELLED"/>
+  </state>
+  <state id="SCHEDULED">
+    <description>可逆终态（isTerminal=true 但存在出边）</description>
+    <transition id="start_SCHEDULED_to_IN_PROGRESS" event="start" target="IN_PROGRESS"/>
+    <transition id="cancel_SCHEDULED_to_CANCELLED" event="cancel" target="CANCELLED"/>
+  </state>
+</state-machine>

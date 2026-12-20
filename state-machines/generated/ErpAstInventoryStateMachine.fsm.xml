@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- 机械抽取自 ErpAstInventoryStateMachine.transitions()（tools/extract-state-machines.mjs）；人工修订后请重跑校验 -->
+<state-machine initial="DRAFT" stateProp="docStatus" stateValueType="string">
+  <state id="CANCELLED" final="true">
+    <description>终态</description>
+  </state>
+  <state id="COUNTING">
+    <description>可逆终态（isTerminal=true 但存在出边）</description>
+    <transition id="reconcile_COUNTING_to_RECONCILING" event="reconcile" target="RECONCILING"/>
+    <transition id="cancel_COUNTING_to_CANCELLED" event="cancel" target="CANCELLED"/>
+  </state>
+  <state id="DRAFT">
+    <description>初始状态；可逆终态（isTerminal=true 但存在出边）</description>
+    <transition id="submitForCount_DRAFT_to_COUNTING" event="submitForCount" target="COUNTING"/>
+    <transition id="cancel_DRAFT_to_CANCELLED" event="cancel" target="CANCELLED"/>
+  </state>
+  <state id="POSTED">
+    <description>可逆终态（isTerminal=true 但存在出边）</description>
+    <transition id="reverse_POSTED_to_RECONCILING" event="reverse" target="RECONCILING"/>
+  </state>
+  <state id="RECONCILING">
+    <description>可逆终态（isTerminal=true 但存在出边）</description>
+    <transition id="post_RECONCILING_to_POSTED" event="post" target="POSTED"/>
+  </state>
+</state-machine>

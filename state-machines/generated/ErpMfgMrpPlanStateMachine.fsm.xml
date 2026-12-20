@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- 机械抽取自 ErpMfgMrpPlanStateMachine.transitions()（tools/extract-state-machines.mjs）；人工修订后请重跑校验 -->
+<state-machine initial="DRAFT" stateProp="docStatus" stateValueType="string">
+  <state id="COMPLETED">
+    <description>可逆终态（isTerminal=true 但存在出边）</description>
+    <transition id="firm_COMPLETED_to_FIRMED" event="firm" target="FIRMED"/>
+  </state>
+  <state id="DRAFT">
+    <description>初始状态；可逆终态（isTerminal=true 但存在出边）</description>
+    <transition id="run_DRAFT_to_RUNNING" event="run" target="RUNNING"/>
+  </state>
+  <state id="FIRMED" final="true">
+    <description>终态</description>
+  </state>
+  <state id="RUNNING">
+    <description>可逆终态（isTerminal=true 但存在出边）</description>
+    <transition id="complete_RUNNING_to_COMPLETED" event="complete" target="COMPLETED"/>
+  </state>
+</state-machine>

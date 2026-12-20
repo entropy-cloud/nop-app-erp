@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- 机械抽取自 ErpB2bPartnerProfileStateMachine.transitions()（tools/extract-state-machines.mjs）；人工修订后请重跑校验 -->
+<state-machine initial="REGISTERED" stateProp="docStatus" stateValueType="string">
+  <state id="CERTIFIED">
+    <description>可逆终态（isTerminal=true 但存在出边）</description>
+    <transition id="activate_CERTIFIED_to_PRODUCTION" event="activate" target="PRODUCTION"/>
+    <transition id="suspend_CERTIFIED_to_SUSPENDED" event="suspend" target="SUSPENDED"/>
+    <transition id="deactivate_CERTIFIED_to_TERMINATED" event="deactivate" target="TERMINATED"/>
+  </state>
+  <state id="PRODUCTION">
+    <description>可逆终态（isTerminal=true 但存在出边）</description>
+    <transition id="suspend_PRODUCTION_to_SUSPENDED" event="suspend" target="SUSPENDED"/>
+    <transition id="deactivate_PRODUCTION_to_TERMINATED" event="deactivate" target="TERMINATED"/>
+  </state>
+  <state id="REGISTERED">
+    <description>初始状态；可逆终态（isTerminal=true 但存在出边）</description>
+    <transition id="promoteToTesting_REGISTERED_to_TESTING" event="promoteToTesting" target="TESTING"/>
+    <transition id="suspend_REGISTERED_to_SUSPENDED" event="suspend" target="SUSPENDED"/>
+    <transition id="deactivate_REGISTERED_to_TERMINATED" event="deactivate" target="TERMINATED"/>
+  </state>
+  <state id="SUSPENDED">
+    <description>可逆终态（isTerminal=true 但存在出边）</description>
+    <transition id="deactivate_SUSPENDED_to_TERMINATED" event="deactivate" target="TERMINATED"/>
+  </state>
+  <state id="TERMINATED" final="true">
+    <description>终态</description>
+  </state>
+  <state id="TESTING">
+    <description>可逆终态（isTerminal=true 但存在出边）</description>
+    <transition id="promoteToCertified_TESTING_to_CERTIFIED" event="promoteToCertified" target="CERTIFIED"/>
+    <transition id="suspend_TESTING_to_SUSPENDED" event="suspend" target="SUSPENDED"/>
+    <transition id="deactivate_TESTING_to_TERMINATED" event="deactivate" target="TERMINATED"/>
+  </state>
+</state-machine>

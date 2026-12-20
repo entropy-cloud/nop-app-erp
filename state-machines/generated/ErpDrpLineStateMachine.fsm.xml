@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- 机械抽取自 ErpDrpLineStateMachine.transitions()（tools/extract-state-machines.mjs）；人工修订后请重跑校验 -->
+<state-machine initial="SUGGESTED" stateProp="docStatus" stateValueType="string">
+  <state id="APPROVED">
+    <description>可逆终态（isTerminal=true 但存在出边）</description>
+    <transition id="releaseLine_APPROVED_to_ORDERED" event="releaseLine" target="ORDERED"/>
+    <transition id="cancel_APPROVED_to_CANCELLED" event="cancel" target="CANCELLED"/>
+  </state>
+  <state id="CANCELLED" final="true">
+    <description>终态</description>
+  </state>
+  <state id="ORDERED" final="true">
+    <description>终态</description>
+  </state>
+  <state id="SUGGESTED">
+    <description>初始状态；可逆终态（isTerminal=true 但存在出边）</description>
+    <transition id="approveLine_SUGGESTED_to_APPROVED" event="approveLine" target="APPROVED"/>
+    <transition id="cancel_SUGGESTED_to_CANCELLED" event="cancel" target="CANCELLED"/>
+  </state>
+</state-machine>

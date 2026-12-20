@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- 机械抽取自 ErpFinAccountingPeriodStateMachine.transitions()（tools/extract-state-machines.mjs）；人工修订后请重跑校验 -->
+<state-machine initial="NEVER_OPENED" stateProp="docStatus" stateValueType="string">
+  <state id="CLOSED">
+    <description>可逆终态（isTerminal=true 但存在出边）</description>
+    <transition id="finalize_CLOSED_to_CLOSED_FINAL" event="finalize" target="CLOSED_FINAL"/>
+  </state>
+  <state id="CLOSED_FINAL">
+    <description>可逆终态（isTerminal=true 但存在出边）</description>
+    <transition id="reverseClose_CLOSED_FINAL_to_OPEN" event="reverseClose" target="OPEN"/>
+  </state>
+  <state id="CLOSING">
+    <description>可逆终态（isTerminal=true 但存在出边）</description>
+    <transition id="close_CLOSING_to_CLOSED" event="close" target="CLOSED"/>
+  </state>
+  <state id="NEVER_OPENED">
+    <description>初始状态；可逆终态（isTerminal=true 但存在出边）</description>
+    <transition id="openPeriod_NEVER_OPENED_to_OPEN" event="openPeriod" target="OPEN"/>
+  </state>
+  <state id="OPEN">
+    <description>可逆终态（isTerminal=true 但存在出边）</description>
+    <transition id="close_OPEN_to_CLOSING" event="close" target="CLOSING"/>
+  </state>
+</state-machine>

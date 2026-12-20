@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- 机械抽取自 ErpHrEmploymentContractStateMachine.transitions()（tools/extract-state-machines.mjs）；人工修订后请重跑校验 -->
+<state-machine initial="ACTIVE" stateProp="docStatus" stateValueType="string">
+  <state id="ACTIVE">
+    <description>初始状态；可逆终态（isTerminal=true 但存在出边）</description>
+    <transition id="renew_ACTIVE_to_ACTIVE" event="renew" target="ACTIVE"/>
+    <transition id="expire_ACTIVE_to_EXPIRED" event="expire" target="EXPIRED"/>
+    <transition id="terminate_ACTIVE_to_TERMINATED" event="terminate" target="TERMINATED"/>
+  </state>
+  <state id="EXPIRED">
+    <description>可逆终态（isTerminal=true 但存在出边）</description>
+    <transition id="renew_EXPIRED_to_ACTIVE" event="renew" target="ACTIVE"/>
+  </state>
+  <state id="TERMINATED" final="true">
+    <description>终态</description>
+  </state>
+</state-machine>

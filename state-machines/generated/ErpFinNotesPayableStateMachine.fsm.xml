@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- 机械抽取自 ErpFinNotesPayableStateMachine.transitions()（tools/extract-state-machines.mjs）；人工修订后请重跑校验 -->
+<state-machine initial="ISSUED" stateProp="docStatus" stateValueType="string">
+  <state id="DISHONORED" final="true">
+    <description>终态</description>
+  </state>
+  <state id="HONORED" final="true">
+    <description>终态</description>
+  </state>
+  <state id="ISSUED">
+    <description>初始状态；可逆终态（isTerminal=true 但存在出边）</description>
+    <transition id="issue_ISSUED_to_ISSUED" event="issue" target="ISSUED"/>
+    <transition id="honor_ISSUED_to_HONORED" event="honor" target="HONORED"/>
+    <transition id="dishonor_ISSUED_to_DISHONORED" event="dishonor" target="DISHONORED"/>
+    <transition id="writeOff_ISSUED_to_WRITE_OFF" event="writeOff" target="WRITE_OFF"/>
+  </state>
+  <state id="WRITE_OFF" final="true">
+    <description>终态</description>
+  </state>
+</state-machine>

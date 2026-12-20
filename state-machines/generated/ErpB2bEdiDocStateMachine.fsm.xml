@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- 机械抽取自 ErpB2bEdiDocStateMachine.transitions()（tools/extract-state-machines.mjs）；人工修订后请重跑校验 -->
+<state-machine initial="TO_SEND" stateProp="docStatus" stateValueType="string">
+  <state id="ACKNOWLEDGED" final="true">
+    <description>终态</description>
+  </state>
+  <state id="ARCHIVED" final="true">
+    <description>终态</description>
+  </state>
+  <state id="CANCELLED" final="true">
+    <description>终态</description>
+  </state>
+  <state id="ERROR">
+    <description>可逆终态（isTerminal=true 但存在出边）</description>
+    <transition id="retry_ERROR_to_TO_SEND" event="retry" target="TO_SEND"/>
+    <transition id="retry_ERROR_to_RECEIVED" event="retry" target="RECEIVED"/>
+    <transition id="cancel_ERROR_to_CANCELLED" event="cancel" target="CANCELLED"/>
+  </state>
+  <state id="RECEIVED">
+    <description>初始状态；可逆终态（isTerminal=true 但存在出边）</description>
+    <transition id="markError_RECEIVED_to_ERROR" event="markError" target="ERROR"/>
+    <transition id="archive_RECEIVED_to_ARCHIVED" event="archive" target="ARCHIVED"/>
+  </state>
+  <state id="SENT">
+    <description>可逆终态（isTerminal=true 但存在出边）</description>
+    <transition id="markAcknowledged_SENT_to_ACKNOWLEDGED" event="markAcknowledged" target="ACKNOWLEDGED"/>
+    <transition id="markError_SENT_to_ERROR" event="markError" target="ERROR"/>
+    <transition id="cancel_SENT_to_CANCELLED" event="cancel" target="CANCELLED"/>
+  </state>
+  <state id="TO_SEND">
+    <description>初始状态；可逆终态（isTerminal=true 但存在出边）</description>
+    <transition id="markSent_TO_SEND_to_SENT" event="markSent" target="SENT"/>
+    <transition id="markError_TO_SEND_to_ERROR" event="markError" target="ERROR"/>
+    <transition id="cancel_TO_SEND_to_CANCELLED" event="cancel" target="CANCELLED"/>
+  </state>
+</state-machine>

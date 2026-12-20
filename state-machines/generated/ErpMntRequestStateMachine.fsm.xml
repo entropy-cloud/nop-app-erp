@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- 机械抽取自 ErpMntRequestStateMachine.transitions()（tools/extract-state-machines.mjs）；人工修订后请重跑校验 -->
+<state-machine initial="OPEN" stateProp="docStatus" stateValueType="string">
+  <state id="ACCEPTED">
+    <description>可逆终态（isTerminal=true 但存在出边）</description>
+    <transition id="startRepair_ACCEPTED_to_IN_PROGRESS" event="startRepair" target="IN_PROGRESS"/>
+    <transition id="rejectRequest_ACCEPTED_to_REJECTED" event="rejectRequest" target="REJECTED"/>
+    <transition id="cancel_ACCEPTED_to_CANCELLED" event="cancel" target="CANCELLED"/>
+  </state>
+  <state id="CANCELLED" final="true">
+    <description>终态</description>
+  </state>
+  <state id="COMPLETED" final="true">
+    <description>终态</description>
+  </state>
+  <state id="IN_PROGRESS">
+    <description>可逆终态（isTerminal=true 但存在出边）</description>
+    <transition id="complete_IN_PROGRESS_to_COMPLETED" event="complete" target="COMPLETED"/>
+  </state>
+  <state id="OPEN">
+    <description>初始状态；可逆终态（isTerminal=true 但存在出边）</description>
+    <transition id="accept_OPEN_to_ACCEPTED" event="accept" target="ACCEPTED"/>
+    <transition id="rejectRequest_OPEN_to_REJECTED" event="rejectRequest" target="REJECTED"/>
+    <transition id="cancel_OPEN_to_CANCELLED" event="cancel" target="CANCELLED"/>
+  </state>
+  <state id="REJECTED" final="true">
+    <description>终态</description>
+  </state>
+</state-machine>

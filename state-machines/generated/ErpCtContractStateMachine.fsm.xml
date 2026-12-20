@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- 机械抽取自 ErpCtContractStateMachine.transitions()（tools/extract-state-machines.mjs）；人工修订后请重跑校验 -->
+<state-machine initial="DRAFT" stateProp="docStatus" stateValueType="string">
+  <state id="ACTIVE">
+    <description>可逆终态（isTerminal=true 但存在出边）</description>
+    <transition id="suspend_ACTIVE_to_SUSPENDED" event="suspend" target="SUSPENDED"/>
+    <transition id="terminate_ACTIVE_to_TERMINATED" event="terminate" target="TERMINATED"/>
+    <transition id="expire_ACTIVE_to_EXPIRED" event="expire" target="EXPIRED"/>
+    <transition id="amend_ACTIVE_to_DRAFT" event="amend" target="DRAFT"/>
+  </state>
+  <state id="DRAFT">
+    <description>初始状态；可逆终态（isTerminal=true 但存在出边）</description>
+    <transition id="submit_DRAFT_to_NEGOTIATION" event="submit" target="NEGOTIATION"/>
+    <transition id="rejectAmend_DRAFT_to_ACTIVE" event="rejectAmend" target="ACTIVE"/>
+  </state>
+  <state id="EXPIRED" final="true">
+    <description>终态</description>
+  </state>
+  <state id="NEGOTIATION">
+    <description>可逆终态（isTerminal=true 但存在出边）</description>
+    <transition id="activate_NEGOTIATION_to_ACTIVE" event="activate" target="ACTIVE"/>
+    <transition id="terminate_NEGOTIATION_to_TERMINATED" event="terminate" target="TERMINATED"/>
+  </state>
+  <state id="SUSPENDED">
+    <description>可逆终态（isTerminal=true 但存在出边）</description>
+    <transition id="resume_SUSPENDED_to_ACTIVE" event="resume" target="ACTIVE"/>
+  </state>
+  <state id="TERMINATED" final="true">
+    <description>终态</description>
+  </state>
+</state-machine>

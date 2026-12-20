@@ -1143,24 +1143,25 @@ function selfTest() {
 // ---------------- CLI ----------------
 const args = process.argv.slice(2);
 if (args.includes('--self-test')) { selfTest(); process.exit(process.exitCode ?? 0); }
-const modelsDir = args.find((a) => !a.startsWith('--')) ?? 'state-machines';
+const modelDirs = args.filter((a) => !a.startsWith('--'));
+if (!modelDirs.length) modelDirs.push('state-machines');
 const { readdir, readFile } = await import('fs/promises');
 import path from 'path';
-let files;
-try {
-  files = (await readdir(modelsDir)).filter((f) => f.endsWith('.fsm.xml')).sort();
-} catch (e) {
-  console.error(`[check-state-machine-proofs] cannot read models dir "${modelsDir}": ${e.message}`);
-  process.exit(2);
+let files = [];
+for (const dir of modelDirs) {
+  try {
+    const found = (await readdir(dir)).filter((f) => f.endsWith('.fsm.xml')).sort();
+    if (!found.length) console.error(`[check-state-machine-proofs] no *.fsm.xml under "${dir}" (skipped)`);
+    files.push(...found.map((f) => path.join(dir, f)));
+  } catch (e) {
+    console.error(`[check-state-machine-proofs] cannot read "${dir}": ${e.message}`);
+    process.exit(2);
+  }
 }
-if (!files.length) {
-  console.error(`[check-state-machine-proofs] no *.fsm.xml under "${modelsDir}"`);
-  process.exit(2);
-}
+
 let failed = 0;
 for (const f of files) {
-  const p = path.join(modelsDir, f);
-  const xml = await readFile(p, 'utf8');
+  const xml = await readFile(f, 'utf8');
   let data;
   try {
     const r = loadXdsl(XDEF_TEXT, xml);

@@ -48,3 +48,45 @@ CI 接线：`package.json` → `check:state-machine-proofs` / `check:state-machi
 - 新业务流：在 `state-machines/` 新增 `<domain>-<flow>.fsm.xml`；id/target 使用 var-name（Java 标识符减 `$`，全局唯一）；守卫表达式仅用声明 vars + 白名单方法；业务理由写进 `<description>`。
 - 守卫能力边界：仅 XLang 简单表达式子集（字段比较/集合判断/白名单纯函数）。跨域副作用一律声明为白名单对象调用（契约化），复杂编排保留在 Processor 层（见 `docs/analysis/2026-08-06-1000-erp-state-machine-extension-strategy.md` 分层裁决）。
 - 时间迁移（`after`）与孤儿事件 lint 需要 fsm 运行时配套，未纳入本工具（登记为后续项）。
+
+
+## 5 全量覆盖结果（105 个实体级 Bean，机械抽取 + 证明校验）
+
+抽取工具：`tools/extract-state-machines.mjs`（解析每个 Bean 的 `transitions()` 元数据 + 常量接口，
+机械生成 `state-machines/generated/*.fsm.xml`；`--out` 可覆盖输出目录）。
+
+### 5.1 覆盖总账
+
+| 结果 | 数量 | 说明 |
+|---|---|---|
+| 抽取并生成模型 | **103** | 经 `check-state-machine-proofs.mjs` 全量校验：**921 项检查通过** |
+| 退化 Bean（登记） | **2** | `transitions()` 有意返回空列表（迁移语义由逻辑删除/mutation 承载，Ast/Hr 先例）——空模型即正确表达 |
+| 抽取失败 | **0** | 三种变体已支持：4 参数 metadata-only 尾参、`from=null` 初始进入语义、常量接口解析 |
+
+### 5.2 已登记的业务语义发现（6 项，需业务确认而非工具缺陷）
+
+以下发现是机械抽取暴露的**真实业务语义问题**，按"不能表达→记录+替代方案"约定登记：
+
+| 模型 | 发现 | 业务含义 | 建议处置 |
+|---|---|---|---|
+| `ErpAstInventoryStateMachine` | P4：POSTED/RECONCILING 无终态出路 | 实质终态未被 `isTerminal` 声明（审计已知的"死状态"类别复现） | 业务确认后补 `terminalStatuses` 声明 |
+| `ErpAstMaintenanceStateMachine` | P4：COMPLETED/IN_PROGRESS/POSTED 同上 | 同上 | 同上 |
+| `ErpQaNonConformanceStateMachine` | P4：RESOLVED 同上 | 同上 | 同上 |
+| `ErpB2bEdiDocStateMachine` | P5：ERROR::retry 多条边 | 同源同事件多目标 = 运行时参数化分支 | 见 §5.3 替代 DSL |
+| `ErpMfgWorkOrderDocumentStateMachine` | P5：NOT_STARTED::checkAvailability 同上 | 同上 | 同上 |
+| `ErpQaInspectionResultStateMachine` | P5：PENDING::recordResult 同上 | 同上 | 同上 |
+
+### 5.3 不能用单一状态机表达的流程与替代 DSL
+
+| 流程类别 | 实例（本仓） | 为什么状态机不够 | 替代 DSL |
+|---|---|---|---|
+| 运行时参数化分支 | EDI retry、工单 checkAvailability、质检 recordResult | 目标态由**运行时数据**（检查结果/外部响应）决定，非源状态决定 | ① 声明式：补 `when` 守卫细分（若分支条件可写成字段比较）② 规则引擎：`nop-rule` 决策表（条件→目标态映射）③ 保留 Java Bean（当前形态），登记为证明外 |
+| 跨域编排链 | 发货→出库移动→SALES_OUTPUT 凭证；过账流水线；促销重算 | 多实体多状态机的**事务性编排**，单实体状态机无法表达跨域顺序与补偿 | 平台已有：`docs/architecture/cross-domain-flow-orchestration.md`（编排层）+ `document-engine.md`（单据引擎）；Processor 层保留（同 extension-strategy 分层裁决） |
+| 聚合类守卫 | 信用额度检查（多实体聚合+多策略） | 守卫依赖跨实体聚合计算 | 保留 Processor/`CreditLimitChecker`；守卫声明式部分用 `when` 白名单调用 |
+| 纯 mutation 语义 | Ast/Hr 退化 Bean、HR 入离职 | 无状态迁移语义（逻辑删除/mutation 承载） | 空模型登记 DEGENERATE，不需要替代 DSL |
+
+### 5.4 与 Java Bean 层审计的合并结论
+
+- Java Bean 矩阵审计（`state-machine-coverage-check.py`）：105 Bean 结构合规，0 findings。
+- 声明模型层（本工具）：103 模型 921 项检查通过；6 项业务语义发现已登记（§5.2），3 个流程类别已给出替代 DSL 方案（§5.3）。
+- **合并结论**：核心业务逻辑的**状态迁移语义**已 100% 覆盖（103 建模 + 2 退化登记）；不可表达部分（编排/聚合/参数化分支）均有明确边界与替代方案。整体 ERP 状态机设计的合理性在该证据集上成立；§5.2 的 6 项需业务确认后闭环。

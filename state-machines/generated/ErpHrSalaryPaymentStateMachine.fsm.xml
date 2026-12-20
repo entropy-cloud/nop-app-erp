@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- 机械抽取自 ErpHrSalaryPaymentStateMachine.transitions()（tools/extract-state-machines.mjs）；人工修订后请重跑校验 -->
+<state-machine initial="PENDING" stateProp="docStatus" stateValueType="string">
+  <state id="PAID" final="true">
+    <description>终态</description>
+  </state>
+  <state id="PENDING">
+    <description>初始状态；可逆终态（isTerminal=true 但存在出边）</description>
+    <transition id="markPaid_PENDING_to_PAID" event="markPaid" target="PAID"/>
+    <transition id="voidSalary_PENDING_to_VOID" event="voidSalary" target="VOID"/>
+  </state>
+  <state id="VOID" final="true">
+    <description>终态</description>
+  </state>
+</state-machine>

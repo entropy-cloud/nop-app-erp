@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- 机械抽取自 ErpCsTicketStateMachine.transitions()（tools/extract-state-machines.mjs）；人工修订后请重跑校验 -->
+<state-machine initial="NEW" stateProp="docStatus" stateValueType="string">
+  <state id="ASSIGNED">
+    <description>可逆终态（isTerminal=true 但存在出边）</description>
+    <transition id="start_ASSIGNED_to_IN_PROGRESS" event="start" target="IN_PROGRESS"/>
+    <transition id="cancel_ASSIGNED_to_CANCELLED" event="cancel" target="CANCELLED"/>
+  </state>
+  <state id="CANCELLED" final="true">
+    <description>终态</description>
+  </state>
+  <state id="CLOSED" final="true">
+    <description>终态</description>
+  </state>
+  <state id="IN_PROGRESS">
+    <description>可逆终态（isTerminal=true 但存在出边）</description>
+    <transition id="resolve_IN_PROGRESS_to_RESOLVED" event="resolve" target="RESOLVED"/>
+    <transition id="cancel_IN_PROGRESS_to_CANCELLED" event="cancel" target="CANCELLED"/>
+  </state>
+  <state id="NEW">
+    <description>初始状态；可逆终态（isTerminal=true 但存在出边）</description>
+    <transition id="assign_NEW_to_ASSIGNED" event="assign" target="ASSIGNED"/>
+    <transition id="cancel_NEW_to_CANCELLED" event="cancel" target="CANCELLED"/>
+  </state>
+  <state id="RESOLVED">
+    <description>可逆终态（isTerminal=true 但存在出边）</description>
+    <transition id="close_RESOLVED_to_CLOSED" event="close" target="CLOSED"/>
+    <transition id="reopen_RESOLVED_to_IN_PROGRESS" event="reopen" target="IN_PROGRESS"/>
+    <transition id="cancel_RESOLVED_to_CANCELLED" event="cancel" target="CANCELLED"/>
+  </state>
+</state-machine>

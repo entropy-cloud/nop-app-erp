@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- 机械抽取自 ErpFinBudgetScenarioApprovalStateMachine.transitions()（tools/extract-state-machines.mjs）；人工修订后请重跑校验 -->
+<state-machine initial="UNSUBMITTED" stateProp="docStatus" stateValueType="string">
+  <state id="APPROVED" final="true">
+    <description>终态</description>
+  </state>
+  <state id="REJECTED">
+    <description>可逆终态（isTerminal=true 但存在出边）</description>
+    <transition id="submit_REJECTED_to_SUBMITTED" event="submit" target="SUBMITTED"/>
+  </state>
+  <state id="SUBMITTED">
+    <description>可逆终态（isTerminal=true 但存在出边）</description>
+    <transition id="approve_SUBMITTED_to_APPROVED" event="approve" target="APPROVED"/>
+    <transition id="reject_SUBMITTED_to_REJECTED" event="reject" target="REJECTED"/>
+  </state>
+  <state id="UNSUBMITTED">
+    <description>初始状态；可逆终态（isTerminal=true 但存在出边）</description>
+    <transition id="submit_UNSUBMITTED_to_SUBMITTED" event="submit" target="SUBMITTED"/>
+  </state>
+</state-machine>
