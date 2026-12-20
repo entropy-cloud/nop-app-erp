@@ -1,3 +1,6 @@
+// feat: [FIN-DASHBOARD-008]
+// tc: TC-FIN-0016
+
 import { test, expect, loginAndNavigate } from '../../flux/runtime';
 
 test.describe('Finance dashboard smoke', () => {

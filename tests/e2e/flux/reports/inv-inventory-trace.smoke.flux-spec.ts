@@ -1,3 +1,6 @@
+// feat: [INV-TRACE-006]
+// tc: TC-INV-0011
+
 import { runReportSmoke } from './_helper';
 
 runReportSmoke('inv-inventory-trace', '/inventory-trace-report');

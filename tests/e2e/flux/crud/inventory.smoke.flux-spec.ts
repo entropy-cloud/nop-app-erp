@@ -1,3 +1,6 @@
+// feat: [INV-MOVE-001, INV-LEDGER-002, INV-BALANCE-003]
+// tc: TC-INV-0003
+
 import { runCrudListSmoke } from '../../flux/crud-helper';
 
 runCrudListSmoke({

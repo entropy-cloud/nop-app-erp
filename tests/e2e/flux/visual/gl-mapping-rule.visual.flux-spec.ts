@@ -1,3 +1,6 @@
+// feat: [FIN-POSTING-002]
+// tc: TC-FIN-0024
+
 import type { Page } from '../pw-page';
 // DOM assertions for A1 ErpFinGlMappingRule operator UI (plan 2026-07-21-0827-1 Phase 3).
 //

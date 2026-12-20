@@ -1,3 +1,6 @@
+// feat: [FIN-CLOSE-005]
+// tc: TC-FIN-0019
+
 import { runReportSmoke } from './_helper';
 
 runReportSmoke('fin-period-close', '/period-close-report');

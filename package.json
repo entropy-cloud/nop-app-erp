@@ -27,7 +27,10 @@
     "check:feature-registry": "node tools/check-feature-registry.mjs",
     "check:feature-registry:self-test": "node tools/check-feature-registry.mjs --self-test",
     "check:feat-annotations": "node tools/check-feat-annotations.mjs",
-    "check:feat-annotations:self-test": "node tools/check-feat-annotations.mjs --self-test"
+    "check:feat-annotations:self-test": "node tools/check-feat-annotations.mjs --self-test",
+    "gen:test-index": "node tools/gen-test-index.mjs",
+    "check:test-index": "node tools/gen-test-index.mjs --check",
+    "check:test-index:self-test": "node tools/gen-test-index.mjs --self-test"
   },
   "devDependencies": {
     "js-yaml": "^5.4.3",

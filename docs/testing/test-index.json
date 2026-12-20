@@ -1,0 +1,333 @@
+{
+  "_generated": "DO NOT EDIT — 生成物，手编辑将被 --check 拒绝。再生成：node tools/gen-test-index.mjs（spec 见 docs/guides/test-annotation.md）",
+  "unitTests": [],
+  "fluxSpecs": [
+    {
+      "file": "tests/e2e/flux/business-actions/fin-ap-document.value.flux-spec.ts",
+      "tc": "TC-FIN-0002",
+      "feat": [
+        "FIN-RECON-003"
+      ]
+    },
+    {
+      "file": "tests/e2e/flux/business-actions/fin-auto-recon.action.flux-spec.ts",
+      "tc": "TC-FIN-0003",
+      "feat": [
+        "FIN-RECON-003"
+      ]
+    },
+    {
+      "file": "tests/e2e/flux/business-actions/fin-bad-debt-provision-reverse.action.flux-spec.ts",
+      "tc": "TC-FIN-0005",
+      "feat": [
+        "FIN-BADDEBT-004"
+      ]
+    },
+    {
+      "file": "tests/e2e/flux/business-actions/fin-bad-debt-reverse-approve.action.flux-spec.ts",
+      "tc": "TC-FIN-0006",
+      "feat": [
+        "FIN-BADDEBT-004"
+      ]
+    },
+    {
+      "file": "tests/e2e/flux/business-actions/fin-bad-debt.action.flux-spec.ts",
+      "tc": "TC-FIN-0004",
+      "feat": [
+        "FIN-BADDEBT-004"
+      ]
+    },
+    {
+      "file": "tests/e2e/flux/business-actions/fin-bank-recon.action.flux-spec.ts",
+      "tc": "TC-FIN-0007",
+      "feat": [
+        "FIN-RECON-003"
+      ]
+    },
+    {
+      "file": "tests/e2e/flux/business-actions/fin-gl-mapping-routing.action.flux-spec.ts",
+      "tc": "TC-FIN-0008",
+      "feat": [
+        "FIN-POSTING-002"
+      ]
+    },
+    {
+      "file": "tests/e2e/flux/business-actions/fin-notes-receivable-fx-discount.action.flux-spec.ts",
+      "tc": "TC-FIN-0010",
+      "feat": [
+        "FIN-TREASURY-007"
+      ]
+    },
+    {
+      "file": "tests/e2e/flux/business-actions/fin-notes-receivable-fx-lifecycle.action.flux-spec.ts",
+      "tc": "TC-FIN-0011",
+      "feat": [
+        "FIN-TREASURY-007"
+      ]
+    },
+    {
+      "file": "tests/e2e/flux/business-actions/fin-notes-receivable.action.flux-spec.ts",
+      "tc": "TC-FIN-0009",
+      "feat": [
+        "FIN-TREASURY-007"
+      ]
+    },
+    {
+      "file": "tests/e2e/flux/business-actions/fin-period-close-wizard.action.flux-spec.ts",
+      "tc": "TC-FIN-0012",
+      "feat": [
+        "FIN-CLOSE-005"
+      ]
+    },
+    {
+      "file": "tests/e2e/flux/business-actions/fin-reconciliation.action.flux-spec.ts",
+      "tc": "TC-FIN-0013",
+      "feat": [
+        "FIN-RECON-003"
+      ]
+    },
+    {
+      "file": "tests/e2e/flux/business-actions/finance-voucher-post.action.flux-spec.ts",
+      "tc": "TC-FIN-0001",
+      "feat": [
+        "FIN-VOUCHER-001"
+      ]
+    },
+    {
+      "file": "tests/e2e/flux/business-actions/inventory-stock-move-reverse.action.flux-spec.ts",
+      "tc": "TC-INV-0002",
+      "feat": [
+        "INV-MOVE-001"
+      ]
+    },
+    {
+      "file": "tests/e2e/flux/business-actions/inventory-stock-move.action.flux-spec.ts",
+      "tc": "TC-INV-0001",
+      "feat": [
+        "INV-MOVE-001"
+      ]
+    },
+    {
+      "file": "tests/e2e/flux/business-actions/sal-return-exchange.action.flux-spec.ts",
+      "tc": "TC-SAL-0002",
+      "feat": [
+        "SAL-RETURN-005"
+      ]
+    },
+    {
+      "file": "tests/e2e/flux/business-actions/sal-return.action.flux-spec.ts",
+      "tc": "TC-SAL-0001",
+      "feat": [
+        "SAL-RETURN-005"
+      ]
+    },
+    {
+      "file": "tests/e2e/flux/crud/finance.list-value.flux-spec.ts",
+      "tc": "TC-FIN-0015",
+      "feat": [
+        "FIN-RECON-003",
+        "FIN-VOUCHER-001"
+      ]
+    },
+    {
+      "file": "tests/e2e/flux/crud/finance.smoke.flux-spec.ts",
+      "tc": "TC-FIN-0014",
+      "feat": [
+        "FIN-RECON-003",
+        "FIN-VOUCHER-001"
+      ]
+    },
+    {
+      "file": "tests/e2e/flux/crud/inventory.list-value.flux-spec.ts",
+      "tc": "TC-INV-0004",
+      "feat": [
+        "INV-BALANCE-003",
+        "INV-LEDGER-002",
+        "INV-MOVE-001"
+      ]
+    },
+    {
+      "file": "tests/e2e/flux/crud/inventory.smoke.flux-spec.ts",
+      "tc": "TC-INV-0003",
+      "feat": [
+        "INV-BALANCE-003",
+        "INV-LEDGER-002",
+        "INV-MOVE-001"
+      ]
+    },
+    {
+      "file": "tests/e2e/flux/crud/inventory.write.flux-spec.ts",
+      "tc": "TC-INV-0005",
+      "feat": [
+        "INV-BALANCE-003",
+        "INV-LEDGER-002",
+        "INV-MOVE-001"
+      ]
+    },
+    {
+      "file": "tests/e2e/flux/crud/sales.list-value.flux-spec.ts",
+      "tc": "TC-SAL-0004",
+      "feat": [
+        "SAL-ORDER-002",
+        "SAL-QUOTATION-001"
+      ]
+    },
+    {
+      "file": "tests/e2e/flux/crud/sales.smoke.flux-spec.ts",
+      "tc": "TC-SAL-0003",
+      "feat": [
+        "SAL-ORDER-002",
+        "SAL-QUOTATION-001"
+      ]
+    },
+    {
+      "file": "tests/e2e/flux/dashboards/finance.smoke.flux-spec.ts",
+      "tc": "TC-FIN-0016",
+      "feat": [
+        "FIN-DASHBOARD-008"
+      ]
+    },
+    {
+      "file": "tests/e2e/flux/dashboards/finance.value.flux-spec.ts",
+      "tc": "TC-FIN-0017",
+      "feat": [
+        "FIN-DASHBOARD-008"
+      ]
+    },
+    {
+      "file": "tests/e2e/flux/dashboards/inv-snapshot.value.flux-spec.ts",
+      "tc": "TC-INV-0008",
+      "feat": [
+        "INV-DASHBOARD-008"
+      ]
+    },
+    {
+      "file": "tests/e2e/flux/dashboards/inventory.smoke.flux-spec.ts",
+      "tc": "TC-INV-0006",
+      "feat": [
+        "INV-DASHBOARD-008"
+      ]
+    },
+    {
+      "file": "tests/e2e/flux/dashboards/inventory.value.flux-spec.ts",
+      "tc": "TC-INV-0007",
+      "feat": [
+        "INV-DASHBOARD-008"
+      ]
+    },
+    {
+      "file": "tests/e2e/flux/dashboards/sales.smoke.flux-spec.ts",
+      "tc": "TC-SAL-0005",
+      "feat": [
+        "SAL-DASHBOARD-008"
+      ]
+    },
+    {
+      "file": "tests/e2e/flux/dashboards/sales.value.flux-spec.ts",
+      "tc": "TC-SAL-0006",
+      "feat": [
+        "SAL-DASHBOARD-008"
+      ]
+    },
+    {
+      "file": "tests/e2e/flux/mobile/pda-stock-take.mobile.flux-spec.ts",
+      "tc": "TC-INV-0009",
+      "feat": [
+        "INV-COUNT-005"
+      ]
+    },
+    {
+      "file": "tests/e2e/flux/negative/e1-1-finance.smoke.flux-spec.ts",
+      "tc": "TC-FIN-0018",
+      "feat": [
+        "FIN-VOUCHER-001"
+      ]
+    },
+    {
+      "file": "tests/e2e/flux/negative/e1-1-inventory.smoke.flux-spec.ts",
+      "tc": "TC-INV-0010",
+      "feat": [
+        "INV-MOVE-001"
+      ]
+    },
+    {
+      "file": "tests/e2e/flux/negative/e1-2-sales.smoke.flux-spec.ts",
+      "tc": "TC-SAL-0007",
+      "feat": [
+        "SAL-STATE-006"
+      ]
+    },
+    {
+      "file": "tests/e2e/flux/orchestration/o2c-chain.flux-spec.ts",
+      "tc": "TC-SAL-0008",
+      "feat": [
+        "SAL-INVOICE-004",
+        "SAL-ORDER-002",
+        "SAL-SHIPMENT-003"
+      ]
+    },
+    {
+      "file": "tests/e2e/flux/orchestration/o2c-reverse.flux-spec.ts",
+      "tc": "TC-SAL-0009",
+      "feat": [
+        "SAL-INVOICE-004"
+      ]
+    },
+    {
+      "file": "tests/e2e/flux/reports/fin-ar-ap-aging.smoke.flux-spec.ts",
+      "tc": "TC-FIN-0021",
+      "feat": [
+        "FIN-RECON-003"
+      ]
+    },
+    {
+      "file": "tests/e2e/flux/reports/fin-ar-ap-aging.value.flux-spec.ts",
+      "tc": "TC-FIN-0022",
+      "feat": [
+        "FIN-RECON-003"
+      ]
+    },
+    {
+      "file": "tests/e2e/flux/reports/fin-period-close.smoke.flux-spec.ts",
+      "tc": "TC-FIN-0019",
+      "feat": [
+        "FIN-CLOSE-005"
+      ]
+    },
+    {
+      "file": "tests/e2e/flux/reports/fin-period-close.value.flux-spec.ts",
+      "tc": "TC-FIN-0020",
+      "feat": [
+        "FIN-CLOSE-005"
+      ]
+    },
+    {
+      "file": "tests/e2e/flux/reports/inv-inventory-trace.smoke.flux-spec.ts",
+      "tc": "TC-INV-0011",
+      "feat": [
+        "INV-TRACE-006"
+      ]
+    },
+    {
+      "file": "tests/e2e/flux/reports/inv-inventory-trace.value.flux-spec.ts",
+      "tc": "TC-INV-0012",
+      "feat": [
+        "INV-TRACE-006"
+      ]
+    },
+    {
+      "file": "tests/e2e/flux/visual/fin-period-close-wizard.visual.flux-spec.ts",
+      "tc": "TC-FIN-0023",
+      "feat": [
+        "FIN-CLOSE-005"
+      ]
+    },
+    {
+      "file": "tests/e2e/flux/visual/gl-mapping-rule.visual.flux-spec.ts",
+      "tc": "TC-FIN-0024",
+      "feat": [
+        "FIN-POSTING-002"
+      ]
+    }
+  ]
+}

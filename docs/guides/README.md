@@ -11,6 +11,7 @@
 - 审计执行：`docs/audits/00-audit-execution-guide.md`
 - 日志编写：`docs/logs/00-log-writing-guide.md`
 - 特性实现标注（xbiz featId）：`docs/guides/feature-annotation.md`
+- 测试用例编号与标注（TC id / test-index.json）：`docs/guides/test-annotation.md`
 - 测试记录：`docs/testing/00-testing-note-guide.md`
 - Bug 记录：`docs/bugs/00-bug-fix-note-writing-guide.md`
 - 回顾编写：`docs/retrospectives/00-retrospective-writing-guide.md`

@@ -1,3 +1,6 @@
+// feat: [SAL-DASHBOARD-008]
+// tc: TC-SAL-0005
+
 import { runDashboardSmoke } from './_helper';
 
 runDashboardSmoke('sales', '/sal-dashboard-main', ["销售额","订单","收款"]);

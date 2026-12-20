@@ -1,3 +1,6 @@
+// feat: [INV-TRACE-006]
+// tc: TC-INV-0012
+
 import { assertReportRenderedWithValue } from './_helper';
 
 assertReportRenderedWithValue({

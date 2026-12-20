@@ -1,3 +1,6 @@
+// feat: [FIN-CLOSE-005]
+// tc: TC-FIN-0023
+
 import type { Page } from '../pw-page';
 // DOM 结构断言 for 期末结账向导（flux-native wizard rewrite）。
 // plan 2026-08-03-1232-3-flux-f16-complex-pages-rewrite.md §Phase 1.

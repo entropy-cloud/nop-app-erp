@@ -1,3 +1,6 @@
+// feat: [FIN-RECON-003]
+// tc: TC-FIN-0021
+
 import { runReportSmoke } from './_helper';
 
 runReportSmoke('fin-ar-ap-aging', '/ar-ap-aging');

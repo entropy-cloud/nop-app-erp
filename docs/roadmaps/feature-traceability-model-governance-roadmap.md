@@ -31,8 +31,8 @@
 
 ### WI-F3 测试用例编号与标注
 
-- [ ] 测试用例 ID 格式：`TC-<MOD>-<NNNN>`；单元测试以类名/方法名约定承载（`OrderSubmitTest_TC_SAL_ORDER_101`），E2E flux 用例在文件头 YAML 头标注 `feat: [SAL-ORDER-001]` + `tc: TC-SAL-0001`
-- [ ] **标注即登记**：不建手工测试登记表，工具从标注提取生成索引（`docs/testing/test-index.json` 为生成物，禁止手编辑）
+- [x] 测试用例 ID 格式：`TC-<MOD>-<NNNN>`；单元测试以类名/方法名约定承载（`OrderSubmitTest_TC_SAL_ORDER_101`），E2E flux 用例在文件头 YAML 头标注 `feat: [SAL-ORDER-001]` + `tc: TC-SAL-0001`
+- [x] **标注即登记**：不建手工测试登记表，工具从标注提取生成索引（`docs/testing/test-index.json` 为生成物，禁止手编辑）
 
 **Decision**: 单一来源在代码标注里——任何"登记表与代码双写"的结构必然漂移；生成索引可随时重算，无漂移风险。
 
