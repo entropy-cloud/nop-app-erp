@@ -104,3 +104,84 @@ CI 接线：`package.json` → `check:state-machine-proofs` / `check:state-machi
 - Java Bean 矩阵审计（`state-machine-coverage-check.py`）：105 Bean 结构合规，0 findings。
 - 声明模型层（本工具）：103 模型 921 项检查通过；6 项业务语义发现已登记（§5.2），3 个流程类别已给出替代 DSL 方案（§5.3）。
 - **合并结论**：核心业务逻辑的**状态迁移语义**已 100% 覆盖（103 建模 + 2 退化登记）；不可表达部分（编排/聚合/参数化分支）均有明确边界与替代方案。整体 ERP 状态机设计的合理性在该证据集上成立；§5.2 的 6 项需业务确认后闭环。
+
+## 6 D 动态守卫表（Bean 层动态穷举，JUnit harness）
+
+> **定位**：对 105 个实体级 StateMachine Bean（契约见 `entity-state-machine-bean.md`）的 `assertCan*(String)` 守卫做**真实调用**的动态穷举，产出机器可读关系 D。与 §5 的声明式模型层（fsm.xml）互补：矩阵测试是人工表、本表是反射枚举，二者并存为独立第二路径；fsm.xml 与 D 的双向对账归后续工作项，不在本节口径内。
+
+### 6.1 产出与 schema
+
+- 每模块分段：`<module>/target/guard-table/d-<domain>.json`（Maven 可再生产物，不入库）；聚合产物：仓库 `_tmp` 目录下 `guard-table` 子目录的合并文件 `D.json`（18 段合并）。。
+- Schema（`erp-state-machine-guard-table/1`）：
+
+```json
+{
+  "schema": "erp-state-machine-guard-table/1",
+  "module": "pur",
+  "beans": [
+    {
+      "bean": "app.erp.pur.service.statemachine.ErpPurOrderApprovalStateMachine",
+      "axis": "approveStatus",
+      "statusDomainSource": "app.erp.pur.dao.constants.ErpPurDocStatus",
+      "statusDomainPrefix": "APPROVE_STATUS_",
+      "statusDomain": ["UNSUBMITTED", "SUBMITTED", "APPROVED", "REJECTED", null],
+      "records": [
+        {"status": "SUBMITTED", "action": "submit", "outcome": "denied",
+         "errorCode": "erp.err.pur.illegal-status-transition", "errorCodeParams": {"action": "submit"}}
+      ],
+      "targets": [
+        {"action": "submit", "target": "SUBMITTED"},
+        {"action": "retry", "targetExternal": true, "reason": "data-dependent"}
+      ]
+    }
+  ]
+}
+```
+
+### 6.2 状态域口径（per-domain 常量接口登记表）
+
+- **状态域 = 每 Bean 编译期引用的常量接口登记表**：dao 层 `Erp<Domain>DocStatus` 优先；无 dao DocStatus 的域取 service 层 `Erp<Domain>Constants`（即 Bean 编译期常量口径）。声明在各模块 `TestErpStateMachineGuardTable` 薄声明类中。
+- **同接口多轴前缀过滤**：同一接口可能混装多条轴的常量（如 `ErpFinDocStatus` 含 `APPROVE_STATUS_*` 与 `DOC_STATUS_*`）；每 Bean 按**其使用的轴前缀**过滤（声明中显式给出前缀，如 `APPROVE_STATUS_`），防止跨轴状态污染状态域。
+- **null 行实测记录原则**：harness 对全域 ∪ {null} 逐一真实调用并如实记录 outcome（约 34 个审批轴 Bean 有 `normalize(null)→初始态` 语义，其余 null=拒绝）；**不统一断言 null 行为**，D 按实测记录。
+
+### 6.3 outcome 与错误码类型化
+
+- outcome ∈ {`allowed`, `denied`}；`denied` 必带 `errorCode`（来自真实抛出的 `NopException.getErrorCode()`）与 `errorCodeParams`。
+- **机械断言**：`denied` 记录的 `errorCode` 必须落在该域 `Erp<Domain>Errors` 常量集（接口全部 `ErrorCode` 字段的码值）内；harness 对每条 denied 记录强制校验。
+
+### 6.4 target 配对规则
+
+- 机械配对：`assertCan<Action>` 的动作名与 `<base>TargetStatus` 无参 String 方法**大小写不敏感**配对——先取 base 与动作名精确相等者；否则取「base 以动作名为前缀」或「动作名以 base 为前缀」的唯一候选。
+- 候选唯一 → `target` = 真实调用返回值；候选多个 → `target-external`，reason=`multi-branch`；无候选 → 显式登记 `data-dependent`（目标态依赖运行时数据：retry/checkAvailability/recordResult 等）或 `no-target-method`。
+- **`target-external` 必带 reason**，防止静态可判目标被误标。
+
+### 6.5 自洽断言
+
+- (a) 聚合器断言：全仓 Bean 数=105、`assertCan*` 方法数=370（main 口径；另有 2 个测试探针不计）。
+- (b) harness 断言：每 Bean 的 records 精确覆盖其全部 public `assertCan*` × (状态域 ∪ {null})。
+- "outcome 来自真实调用"为设计性质（harness 实现即真调用），不另设断言。
+
+### 6.6 再生命令与指纹登记表
+
+**指纹登记口径**：聚合器每次运行输出统计行 + 全量 D.json sha256 + 18 段逐段 sha256；下表登记最近一次全量再生的指纹。统计行偏差（Bean≠105 / 方法≠370）时聚合器 exit 1，须如实归因后再生。
+
+```bash
+mvn test -pl <module>/erp-<domain>-service -Dtest=TestErpStateMachineGuardTable   # 单模块分段
+# 18 模块顺序执行后：
+node tools/aggregate-guard-tables.mjs    # 合并 → _tmp 下 guard-table D.json + 统计行 + 分段 sha256
+```
+
+### 6.7 D 的精确性口径（双向）
+
+- **D 相对 Bean 守卫表 exact**：断言 (b) 机械保证记录集 = 全部 public `assertCan*` × 全域（含 null）的真实调用结果。
+- **D 相对系统方向不定**：Processor 可在 Bean 守卫之外追加动态业务守卫，D 不枚举系统级实际可达性（仅登记 Bean 契约面）。
+- 与 fsm.xml 声明模型的差异属模型↔实现双向对账对象，由后续工作项消化，不在本表口径内。
+
+### 6.8 指纹登记表
+
+| 项 | 值 | 登记时刻 |
+|---|---|---|
+| erp HEAD | `a6c8adfefa52107eccda8aa1f84509ccc620e073` | 2026-12-20 |
+| D.json sha256 | `53377e49cce23c6c116bc5c27f62f41e69ec1f2149645442ea22b250b5f742c4` | 2026-12-20 |
+| 统计行 | Bean=105 / 方法=370 / 记录=2136 / 错误码=90 / target-external=10 | 2026-12-20 |
+| 分段 sha256 | 18 段逐段值由聚合器输出（`node tools/aggregate-guard-tables.mjs`，部分再生失败逐段定位）；本登记表不复制 18 行，以聚合器当次输出为准 | 2026-12-20 |
