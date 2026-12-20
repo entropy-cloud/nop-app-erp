@@ -5,7 +5,7 @@
       "features": [
         {
           "id": "FIN-BADDEBT-004",
-          "status": "proposed",
+          "status": "accepted",
           "impl": [
             "module-finance/erp-fin-service/src/main/resources/_vfs/erp/fin/model/ErpFinBadDebt/ErpFinBadDebt.xbiz"
           ],
@@ -18,7 +18,7 @@
         },
         {
           "id": "FIN-CLOSE-005",
-          "status": "proposed",
+          "status": "accepted",
           "impl": [
             "module-finance/erp-fin-service/src/main/resources/_vfs/erp/fin/model/ErpFinAccountingPeriod/ErpFinAccountingPeriod.xbiz"
           ],
@@ -32,7 +32,7 @@
         },
         {
           "id": "FIN-COST-006",
-          "status": "proposed",
+          "status": "accepted",
           "impl": [
             "module-finance/erp-fin-service/src/main/resources/_vfs/erp/fin/model/ErpFinGlBalance/ErpFinGlBalance.xbiz"
           ],
@@ -41,7 +41,7 @@
         },
         {
           "id": "FIN-DASHBOARD-008",
-          "status": "proposed",
+          "status": "accepted",
           "impl": [],
           "tests": [
             "TC-FIN-0016",
@@ -51,7 +51,7 @@
         },
         {
           "id": "FIN-POSTING-002",
-          "status": "proposed",
+          "status": "accepted",
           "impl": [],
           "tests": [
             "TC-FIN-0008",
@@ -61,7 +61,7 @@
         },
         {
           "id": "FIN-RECON-003",
-          "status": "proposed",
+          "status": "accepted",
           "impl": [
             "module-finance/erp-fin-service/src/main/resources/_vfs/erp/fin/model/ErpFinReconciliation/ErpFinReconciliation.xbiz"
           ],
@@ -79,7 +79,7 @@
         },
         {
           "id": "FIN-TREASURY-007",
-          "status": "proposed",
+          "status": "accepted",
           "impl": [
             "module-finance/erp-fin-service/src/main/resources/_vfs/erp/fin/model/ErpFinNotesReceivable/ErpFinNotesReceivable.xbiz"
           ],
@@ -92,7 +92,7 @@
         },
         {
           "id": "FIN-VOUCHER-001",
-          "status": "proposed",
+          "status": "accepted",
           "impl": [
             "module-finance/erp-fin-service/src/main/resources/_vfs/erp/fin/model/ErpFinVoucher/ErpFinVoucher.xbiz"
           ],
@@ -113,14 +113,14 @@
       "features": [
         {
           "id": "INV-AUDIT-007",
-          "status": "proposed",
+          "status": "accepted",
           "impl": [],
           "tests": [],
           "coverage": "none"
         },
         {
           "id": "INV-BALANCE-003",
-          "status": "proposed",
+          "status": "accepted",
           "impl": [
             "module-inventory/erp-inv-service/src/main/resources/_vfs/erp/inv/model/ErpInvStockBalance/ErpInvStockBalance.xbiz"
           ],
@@ -133,7 +133,7 @@
         },
         {
           "id": "INV-COUNT-005",
-          "status": "proposed",
+          "status": "accepted",
           "impl": [
             "module-inventory/erp-inv-service/src/main/resources/_vfs/erp/inv/model/ErpInvStockTake/ErpInvStockTake.xbiz"
           ],
@@ -144,7 +144,7 @@
         },
         {
           "id": "INV-DASHBOARD-008",
-          "status": "proposed",
+          "status": "accepted",
           "impl": [],
           "tests": [
             "TC-INV-0006",
@@ -155,7 +155,7 @@
         },
         {
           "id": "INV-LEDGER-002",
-          "status": "proposed",
+          "status": "accepted",
           "impl": [
             "module-inventory/erp-inv-service/src/main/resources/_vfs/erp/inv/model/ErpInvStockLedger/ErpInvStockLedger.xbiz"
           ],
@@ -168,7 +168,7 @@
         },
         {
           "id": "INV-MOVE-001",
-          "status": "proposed",
+          "status": "accepted",
           "impl": [
             "module-inventory/erp-inv-service/src/main/resources/_vfs/erp/inv/model/ErpInvStockMove/ErpInvStockMove.xbiz"
           ],
@@ -184,7 +184,7 @@
         },
         {
           "id": "INV-TRACE-006",
-          "status": "proposed",
+          "status": "accepted",
           "impl": [],
           "tests": [
             "TC-INV-0011",
@@ -194,7 +194,7 @@
         },
         {
           "id": "INV-TRANSFER-004",
-          "status": "proposed",
+          "status": "accepted",
           "impl": [
             "module-inventory/erp-inv-service/src/main/resources/_vfs/erp/inv/model/ErpInvTransferOrder/ErpInvTransferOrder.xbiz"
           ],
@@ -210,7 +210,7 @@
       "features": [
         {
           "id": "SAL-DASHBOARD-008",
-          "status": "proposed",
+          "status": "accepted",
           "impl": [],
           "tests": [
             "TC-SAL-0005",
@@ -220,7 +220,7 @@
         },
         {
           "id": "SAL-INVOICE-004",
-          "status": "proposed",
+          "status": "accepted",
           "impl": [
             "module-sales/erp-sal-service/src/main/resources/_vfs/erp/sal/model/ErpSalInvoice/ErpSalInvoice.xbiz"
           ],
@@ -232,7 +232,7 @@
         },
         {
           "id": "SAL-ORDER-002",
-          "status": "proposed",
+          "status": "accepted",
           "impl": [
             "module-sales/erp-sal-service/src/main/resources/_vfs/erp/sal/model/ErpSalOrder/ErpSalOrder.xbiz"
           ],
@@ -245,7 +245,7 @@
         },
         {
           "id": "SAL-PRICE-009",
-          "status": "proposed",
+          "status": "accepted",
           "impl": [
             "module-sales/erp-sal-service/src/main/resources/_vfs/erp/sal/model/ErpSalPriceList/ErpSalPriceList.xbiz",
             "module-sales/erp-sal-service/src/main/resources/_vfs/erp/sal/model/ErpSalPricingRule/ErpSalPricingRule.xbiz"
@@ -255,7 +255,7 @@
         },
         {
           "id": "SAL-QUOTATION-001",
-          "status": "proposed",
+          "status": "accepted",
           "impl": [
             "module-sales/erp-sal-service/src/main/resources/_vfs/erp/sal/model/ErpSalQuotation/ErpSalQuotation.xbiz"
           ],
@@ -267,7 +267,7 @@
         },
         {
           "id": "SAL-RETURN-005",
-          "status": "proposed",
+          "status": "accepted",
           "impl": [
             "module-sales/erp-sal-service/src/main/resources/_vfs/erp/sal/model/ErpSalReturn/ErpSalReturn.xbiz"
           ],
@@ -279,7 +279,7 @@
         },
         {
           "id": "SAL-SHIPMENT-003",
-          "status": "proposed",
+          "status": "accepted",
           "impl": [
             "module-sales/erp-sal-service/src/main/resources/_vfs/erp/sal/model/ErpSalDelivery/ErpSalDelivery.xbiz"
           ],
@@ -290,7 +290,7 @@
         },
         {
           "id": "SAL-STATE-006",
-          "status": "proposed",
+          "status": "accepted",
           "impl": [
             "module-sales/erp-sal-service/src/main/resources/_vfs/erp/sal/model/ErpSalContract/ErpSalContract.xbiz",
             "module-sales/erp-sal-service/src/main/resources/_vfs/erp/sal/model/ErpSalDelivery/ErpSalDelivery.xbiz",

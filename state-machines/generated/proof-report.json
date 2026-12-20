@@ -276,8 +276,8 @@
     {
       "file": "state-machines/generated/ErpApsOperationOrderStateMachine.fsm.xml",
       "bean": "ErpApsOperationOrderStateMachine",
-      "states": 8,
-      "transitions": 13,
+      "states": 7,
+      "transitions": 9,
       "checks": [
         {
           "id": "C0s stateValueType 已声明",
@@ -312,26 +312,26 @@
         {
           "id": "P1 可达性",
           "label": "P1 可达性",
-          "status": "PASS",
-          "detail": ""
+          "status": "FAIL",
+          "detail": "unreachable: [FINISHED,HOLD,IN_PROGRESS,ON_HOLD,PLANNED]"
         },
         {
           "id": "P2 无死锁",
           "label": "P2 无死锁",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P3 终态封闭",
           "label": "P3 终态封闭",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P4 无困局（可终结）",
           "label": "P4 无困局（可终结）",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P5 确定性（守卫遮蔽）",
@@ -392,14 +392,14 @@
         {
           "id": "P3 终态封闭",
           "label": "P3 终态封闭",
-          "status": "NOT-APPLICABLE",
-          "detail": "no-final-state"
+          "status": "FAIL",
+          "detail": "leaking: [APPROVED]"
         },
         {
           "id": "P4 无困局（可终结）",
           "label": "P4 无困局（可终结）",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "no-final-state"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P5 确定性（守卫遮蔽）",
@@ -413,7 +413,7 @@
       "file": "state-machines/generated/ErpAstAssetCapitalizationDocumentStateMachine.fsm.xml",
       "bean": "ErpAstAssetCapitalizationDocumentStateMachine",
       "states": 3,
-      "transitions": 2,
+      "transitions": 4,
       "checks": [
         {
           "id": "C0s stateValueType 已声明",
@@ -454,20 +454,20 @@
         {
           "id": "P2 无死锁",
           "label": "P2 无死锁",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P3 终态封闭",
           "label": "P3 终态封闭",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P4 无困局（可终结）",
           "label": "P4 无困局（可终结）",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P5 确定性（守卫遮蔽）",
@@ -480,8 +480,8 @@
     {
       "file": "state-machines/generated/ErpAstAssetStateMachine.fsm.xml",
       "bean": "ErpAstAssetStateMachine",
-      "states": 5,
-      "transitions": 11,
+      "states": 4,
+      "transitions": 6,
       "checks": [
         {
           "id": "C0s stateValueType 已声明",
@@ -528,14 +528,14 @@
         {
           "id": "P3 终态封闭",
           "label": "P3 终态封闭",
-          "status": "NOT-APPLICABLE",
-          "detail": "no-final-state"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P4 无困局（可终结）",
           "label": "P4 无困局（可终结）",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "no-final-state"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P5 确定性（守卫遮蔽）",
@@ -590,20 +590,20 @@
         {
           "id": "P2 无死锁",
           "label": "P2 无死锁",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P3 终态封闭",
           "label": "P3 终态封闭",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "FAIL",
+          "detail": "leaking: [EXECUTED]"
         },
         {
           "id": "P4 无困局（可终结）",
           "label": "P4 无困局（可终结）",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P5 确定性（守卫遮蔽）",
@@ -664,14 +664,14 @@
         {
           "id": "P3 终态封闭",
           "label": "P3 终态封闭",
-          "status": "NOT-APPLICABLE",
-          "detail": "no-final-state"
+          "status": "FAIL",
+          "detail": "leaking: [APPROVED]"
         },
         {
           "id": "P4 无困局（可终结）",
           "label": "P4 无困局（可终结）",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "no-final-state"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P5 确定性（守卫遮蔽）",
@@ -685,7 +685,7 @@
       "file": "state-machines/generated/ErpAstDisposalDocumentStateMachine.fsm.xml",
       "bean": "ErpAstDisposalDocumentStateMachine",
       "states": 2,
-      "transitions": 1,
+      "transitions": 2,
       "checks": [
         {
           "id": "C0s stateValueType 已声明",
@@ -726,20 +726,20 @@
         {
           "id": "P2 无死锁",
           "label": "P2 无死锁",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P3 终态封闭",
           "label": "P3 终态封闭",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "FAIL",
+          "detail": "leaking: [ACTIVE]"
         },
         {
           "id": "P4 无困局（可终结）",
           "label": "P4 无困局（可终结）",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P5 确定性（守卫遮蔽）",
@@ -753,74 +753,6 @@
       "file": "state-machines/generated/ErpAstInventoryStateMachine.fsm.xml",
       "bean": "ErpAstInventoryStateMachine",
       "states": 5,
-      "transitions": 6,
-      "checks": [
-        {
-          "id": "C0s stateValueType 已声明",
-          "label": "C0s stateValueType 已声明",
-          "status": "PASS",
-          "detail": "string"
-        },
-        {
-          "id": "S 表达式解析+语义（AST 级）",
-          "label": "S 表达式解析+语义（AST 级）",
-          "status": "NOT-APPLICABLE",
-          "detail": ""
-        },
-        {
-          "id": "C0 initial 指向已声明状态",
-          "label": "C0 initial 指向已声明状态",
-          "status": "PASS",
-          "detail": ""
-        },
-        {
-          "id": "C0b 迁移目标指向已声明状态",
-          "label": "C0b 迁移目标指向已声明状态",
-          "status": "PASS",
-          "detail": ""
-        },
-        {
-          "id": "P0 迁移 id 全局唯一",
-          "label": "P0 迁移 id 全局唯一",
-          "status": "PASS",
-          "detail": ""
-        },
-        {
-          "id": "P1 可达性",
-          "label": "P1 可达性",
-          "status": "PASS",
-          "detail": ""
-        },
-        {
-          "id": "P2 无死锁",
-          "label": "P2 无死锁",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
-        },
-        {
-          "id": "P3 终态封闭",
-          "label": "P3 终态封闭",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
-        },
-        {
-          "id": "P4 无困局（可终结）",
-          "label": "P4 无困局（可终结）",
-          "status": "FAIL",
-          "detail": "POSTED,RECONCILING"
-        },
-        {
-          "id": "P5 确定性（守卫遮蔽）",
-          "label": "P5 确定性（守卫遮蔽）",
-          "status": "NOT-APPLICABLE",
-          "detail": "no-shadow-candidates"
-        }
-      ]
-    },
-    {
-      "file": "state-machines/generated/ErpAstMaintenanceStateMachine.fsm.xml",
-      "bean": "ErpAstMaintenanceStateMachine",
-      "states": 6,
       "transitions": 7,
       "checks": [
         {
@@ -862,20 +794,88 @@
         {
           "id": "P2 无死锁",
           "label": "P2 无死锁",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P3 终态封闭",
           "label": "P3 终态封闭",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "FAIL",
+          "detail": "leaking: [POSTED]"
         },
         {
           "id": "P4 无困局（可终结）",
           "label": "P4 无困局（可终结）",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P5 确定性（守卫遮蔽）",
+          "label": "P5 确定性（守卫遮蔽）",
+          "status": "NOT-APPLICABLE",
+          "detail": "no-shadow-candidates"
+        }
+      ]
+    },
+    {
+      "file": "state-machines/generated/ErpAstMaintenanceStateMachine.fsm.xml",
+      "bean": "ErpAstMaintenanceStateMachine",
+      "states": 6,
+      "transitions": 8,
+      "checks": [
+        {
+          "id": "C0s stateValueType 已声明",
+          "label": "C0s stateValueType 已声明",
+          "status": "PASS",
+          "detail": "string"
+        },
+        {
+          "id": "S 表达式解析+语义（AST 级）",
+          "label": "S 表达式解析+语义（AST 级）",
+          "status": "NOT-APPLICABLE",
+          "detail": ""
+        },
+        {
+          "id": "C0 initial 指向已声明状态",
+          "label": "C0 initial 指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "C0b 迁移目标指向已声明状态",
+          "label": "C0b 迁移目标指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P0 迁移 id 全局唯一",
+          "label": "P0 迁移 id 全局唯一",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P1 可达性",
+          "label": "P1 可达性",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P2 无死锁",
+          "label": "P2 无死锁",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P3 终态封闭",
+          "label": "P3 终态封闭",
           "status": "FAIL",
-          "detail": "COMPLETED,IN_PROGRESS,POSTED"
+          "detail": "leaking: [POSTED]"
+        },
+        {
+          "id": "P4 无困局（可终结）",
+          "label": "P4 无困局（可终结）",
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P5 确定性（守卫遮蔽）",
@@ -936,14 +936,14 @@
         {
           "id": "P3 终态封闭",
           "label": "P3 终态封闭",
-          "status": "NOT-APPLICABLE",
-          "detail": "no-final-state"
+          "status": "FAIL",
+          "detail": "leaking: [APPROVED]"
         },
         {
           "id": "P4 无困局（可终结）",
           "label": "P4 无困局（可终结）",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "no-final-state"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P5 确定性（守卫遮蔽）",
@@ -957,7 +957,7 @@
       "file": "state-machines/generated/ErpAstMergeDocumentStateMachine.fsm.xml",
       "bean": "ErpAstMergeDocumentStateMachine",
       "states": 2,
-      "transitions": 1,
+      "transitions": 2,
       "checks": [
         {
           "id": "C0s stateValueType 已声明",
@@ -998,20 +998,20 @@
         {
           "id": "P2 无死锁",
           "label": "P2 无死锁",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P3 终态封闭",
           "label": "P3 终态封闭",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "FAIL",
+          "detail": "leaking: [ACTIVE]"
         },
         {
           "id": "P4 无困局（可终结）",
           "label": "P4 无困局（可终结）",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P5 确定性（守卫遮蔽）",
@@ -1072,14 +1072,14 @@
         {
           "id": "P3 终态封闭",
           "label": "P3 终态封闭",
-          "status": "NOT-APPLICABLE",
-          "detail": "no-final-state"
+          "status": "FAIL",
+          "detail": "leaking: [APPROVED]"
         },
         {
           "id": "P4 无困局（可终结）",
           "label": "P4 无困局（可终结）",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "no-final-state"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P5 确定性（守卫遮蔽）",
@@ -1140,14 +1140,14 @@
         {
           "id": "P3 终态封闭",
           "label": "P3 终态封闭",
-          "status": "NOT-APPLICABLE",
-          "detail": "no-final-state"
+          "status": "FAIL",
+          "detail": "leaking: [APPROVED]"
         },
         {
           "id": "P4 无困局（可终结）",
           "label": "P4 无困局（可终结）",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "no-final-state"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P5 确定性（守卫遮蔽）",
@@ -1161,7 +1161,7 @@
       "file": "state-machines/generated/ErpAstSplitDocumentStateMachine.fsm.xml",
       "bean": "ErpAstSplitDocumentStateMachine",
       "states": 2,
-      "transitions": 1,
+      "transitions": 2,
       "checks": [
         {
           "id": "C0s stateValueType 已声明",
@@ -1202,20 +1202,20 @@
         {
           "id": "P2 无死锁",
           "label": "P2 无死锁",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P3 终态封闭",
           "label": "P3 终态封闭",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "FAIL",
+          "detail": "leaking: [ACTIVE]"
         },
         {
           "id": "P4 无困局（可终结）",
           "label": "P4 无困局（可终结）",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P5 确定性（守卫遮蔽）",
@@ -1276,14 +1276,14 @@
         {
           "id": "P3 终态封闭",
           "label": "P3 终态封闭",
-          "status": "NOT-APPLICABLE",
-          "detail": "no-final-state"
+          "status": "FAIL",
+          "detail": "leaking: [APPROVED]"
         },
         {
           "id": "P4 无困局（可终结）",
           "label": "P4 无困局（可终结）",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "no-final-state"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P5 确定性（守卫遮蔽）",
@@ -1297,7 +1297,7 @@
       "file": "state-machines/generated/ErpAstValueAdjustmentDocumentStateMachine.fsm.xml",
       "bean": "ErpAstValueAdjustmentDocumentStateMachine",
       "states": 3,
-      "transitions": 2,
+      "transitions": 3,
       "checks": [
         {
           "id": "C0s stateValueType 已声明",
@@ -1338,20 +1338,20 @@
         {
           "id": "P2 无死锁",
           "label": "P2 无死锁",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P3 终态封闭",
           "label": "P3 终态封闭",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "FAIL",
+          "detail": "leaking: [ACTIVE]"
         },
         {
           "id": "P4 无困局（可终结）",
           "label": "P4 无困局（可终结）",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P5 确定性（守卫遮蔽）",
@@ -1406,20 +1406,20 @@
         {
           "id": "P2 无死锁",
           "label": "P2 无死锁",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P3 终态封闭",
           "label": "P3 终态封闭",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P4 无困局（可终结）",
           "label": "P4 无困局（可终结）",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P5 确定性（守卫遮蔽）",
@@ -1433,7 +1433,7 @@
       "file": "state-machines/generated/ErpB2bEdiDocStateMachine.fsm.xml",
       "bean": "ErpB2bEdiDocStateMachine",
       "states": 7,
-      "transitions": 11,
+      "transitions": 9,
       "checks": [
         {
           "id": "C0s stateValueType 已声明",
@@ -1468,32 +1468,32 @@
         {
           "id": "P1 可达性",
           "label": "P1 可达性",
-          "status": "PASS",
-          "detail": ""
+          "status": "FAIL",
+          "detail": "unreachable: [ARCHIVED,RECEIVED]"
         },
         {
           "id": "P2 无死锁",
           "label": "P2 无死锁",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P3 终态封闭",
           "label": "P3 终态封闭",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P4 无困局（可终结）",
           "label": "P4 无困局（可终结）",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P5 确定性（守卫遮蔽）",
           "label": "P5 确定性（守卫遮蔽）",
-          "status": "FAIL",
-          "detail": "ERROR::retry"
+          "status": "NOT-APPLICABLE",
+          "detail": "no-shadow-candidates"
         }
       ]
     },
@@ -1542,20 +1542,20 @@
         {
           "id": "P2 无死锁",
           "label": "P2 无死锁",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P3 终态封闭",
           "label": "P3 终态封闭",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P4 无困局（可终结）",
           "label": "P4 无困局（可终结）",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P5 确定性（守卫遮蔽）",
@@ -1610,20 +1610,20 @@
         {
           "id": "P2 无死锁",
           "label": "P2 无死锁",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P3 终态封闭",
           "label": "P3 终态封闭",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P4 无困局（可终结）",
           "label": "P4 无困局（可终结）",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P5 确定性（守卫遮蔽）",
@@ -1637,7 +1637,7 @@
       "file": "state-machines/generated/ErpCrmLeadStateMachine.fsm.xml",
       "bean": "ErpCrmLeadStateMachine",
       "states": 5,
-      "transitions": 7,
+      "transitions": 9,
       "checks": [
         {
           "id": "C0s stateValueType 已声明",
@@ -1678,20 +1678,20 @@
         {
           "id": "P2 无死锁",
           "label": "P2 无死锁",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P3 终态封闭",
           "label": "P3 终态封闭",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "FAIL",
+          "detail": "leaking: [CANCELLED,LOST]"
         },
         {
           "id": "P4 无困局（可终结）",
           "label": "P4 无困局（可终结）",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P5 确定性（守卫遮蔽）",
@@ -1746,20 +1746,20 @@
         {
           "id": "P2 无死锁",
           "label": "P2 无死锁",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P3 终态封闭",
           "label": "P3 终态封闭",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P4 无困局（可终结）",
           "label": "P4 无困局（可终结）",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P5 确定性（守卫遮蔽）",
@@ -1814,20 +1814,20 @@
         {
           "id": "P2 无死锁",
           "label": "P2 无死锁",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P3 终态封闭",
           "label": "P3 终态封闭",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P4 无困局（可终结）",
           "label": "P4 无困局（可终结）",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P5 确定性（守卫遮蔽）",
@@ -1882,20 +1882,20 @@
         {
           "id": "P2 无死锁",
           "label": "P2 无死锁",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P3 终态封闭",
           "label": "P3 终态封闭",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P4 无困局（可终结）",
           "label": "P4 无困局（可终结）",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P5 确定性（守卫遮蔽）",
@@ -2018,20 +2018,20 @@
         {
           "id": "P2 无死锁",
           "label": "P2 无死锁",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P3 终态封闭",
           "label": "P3 终态封闭",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P4 无困局（可终结）",
           "label": "P4 无困局（可终结）",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P5 确定性（守卫遮蔽）",
@@ -2086,20 +2086,20 @@
         {
           "id": "P2 无死锁",
           "label": "P2 无死锁",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P3 终态封闭",
           "label": "P3 终态封闭",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P4 无困局（可终结）",
           "label": "P4 无困局（可终结）",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P5 确定性（守卫遮蔽）",
@@ -2154,20 +2154,20 @@
         {
           "id": "P2 无死锁",
           "label": "P2 无死锁",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P3 终态封闭",
           "label": "P3 终态封闭",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P4 无困局（可终结）",
           "label": "P4 无困局（可终结）",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P5 确定性（守卫遮蔽）",
@@ -2180,8 +2180,8 @@
     {
       "file": "state-machines/generated/ErpFinAccountingPeriodStateMachine.fsm.xml",
       "bean": "ErpFinAccountingPeriodStateMachine",
-      "states": 5,
-      "transitions": 5,
+      "states": 4,
+      "transitions": 4,
       "checks": [
         {
           "id": "C0s stateValueType 已声明",
@@ -2228,14 +2228,14 @@
         {
           "id": "P3 终态封闭",
           "label": "P3 终态封闭",
-          "status": "NOT-APPLICABLE",
-          "detail": "no-final-state"
+          "status": "FAIL",
+          "detail": "leaking: [CLOSED_FINAL]"
         },
         {
           "id": "P4 无困局（可终结）",
           "label": "P4 无困局（可终结）",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "no-final-state"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P5 确定性（守卫遮蔽）",
@@ -2290,20 +2290,20 @@
         {
           "id": "P2 无死锁",
           "label": "P2 无死锁",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P3 终态封闭",
           "label": "P3 终态封闭",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "FAIL",
+          "detail": "leaking: [APPROVED]"
         },
         {
           "id": "P4 无困局（可终结）",
           "label": "P4 无困局（可终结）",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P5 确定性（守卫遮蔽）",
@@ -2358,20 +2358,20 @@
         {
           "id": "P2 无死锁",
           "label": "P2 无死锁",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P3 终态封闭",
           "label": "P3 终态封闭",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P4 无困局（可终结）",
           "label": "P4 无困局（可终结）",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P5 确定性（守卫遮蔽）",
@@ -2385,7 +2385,7 @@
       "file": "state-machines/generated/ErpFinBudgetScenarioDocumentStateMachine.fsm.xml",
       "bean": "ErpFinBudgetScenarioDocumentStateMachine",
       "states": 6,
-      "transitions": 7,
+      "transitions": 6,
       "checks": [
         {
           "id": "C0s stateValueType 已声明",
@@ -2426,20 +2426,20 @@
         {
           "id": "P2 无死锁",
           "label": "P2 无死锁",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P3 终态封闭",
           "label": "P3 终态封闭",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P4 无困局（可终结）",
           "label": "P4 无困局（可终结）",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P5 确定性（守卫遮蔽）",
@@ -2500,14 +2500,14 @@
         {
           "id": "P3 终态封闭",
           "label": "P3 终态封闭",
-          "status": "NOT-APPLICABLE",
-          "detail": "no-final-state"
+          "status": "FAIL",
+          "detail": "leaking: [APPROVED,REJECTED]"
         },
         {
           "id": "P4 无困局（可终结）",
           "label": "P4 无困局（可终结）",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "no-final-state"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P5 确定性（守卫遮蔽）",
@@ -2562,20 +2562,20 @@
         {
           "id": "P2 无死锁",
           "label": "P2 无死锁",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P3 终态封闭",
           "label": "P3 终态封闭",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P4 无困局（可终结）",
           "label": "P4 无困局（可终结）",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P5 确定性（守卫遮蔽）",
@@ -2636,14 +2636,14 @@
         {
           "id": "P3 终态封闭",
           "label": "P3 终态封闭",
-          "status": "NOT-APPLICABLE",
-          "detail": "no-final-state"
+          "status": "FAIL",
+          "detail": "leaking: [APPROVED,REJECTED]"
         },
         {
           "id": "P4 无困局（可终结）",
           "label": "P4 无困局（可终结）",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "no-final-state"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P5 确定性（守卫遮蔽）",
@@ -2698,20 +2698,20 @@
         {
           "id": "P2 无死锁",
           "label": "P2 无死锁",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P3 终态封闭",
           "label": "P3 终态封闭",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P4 无困局（可终结）",
           "label": "P4 无困局（可终结）",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P5 确定性（守卫遮蔽）",
@@ -2766,20 +2766,20 @@
         {
           "id": "P2 无死锁",
           "label": "P2 无死锁",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P3 终态封闭",
           "label": "P3 终态封闭",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P4 无困局（可终结）",
           "label": "P4 无困局（可终结）",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P5 确定性（守卫遮蔽）",
@@ -2793,7 +2793,7 @@
       "file": "state-machines/generated/ErpFinNotesReceivableStateMachine.fsm.xml",
       "bean": "ErpFinNotesReceivableStateMachine",
       "states": 7,
-      "transitions": 7,
+      "transitions": 11,
       "checks": [
         {
           "id": "C0s stateValueType 已声明",
@@ -2834,20 +2834,20 @@
         {
           "id": "P2 无死锁",
           "label": "P2 无死锁",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P3 终态封闭",
           "label": "P3 终态封闭",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P4 无困局（可终结）",
           "label": "P4 无困局（可终结）",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P5 确定性（守卫遮蔽）",
@@ -2902,20 +2902,20 @@
         {
           "id": "P2 无死锁",
           "label": "P2 无死锁",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P3 终态封闭",
           "label": "P3 终态封闭",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P4 无困局（可终结）",
           "label": "P4 无困局（可终结）",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P5 确定性（守卫遮蔽）",
@@ -2970,20 +2970,20 @@
         {
           "id": "P2 无死锁",
           "label": "P2 无死锁",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P3 终态封闭",
           "label": "P3 终态封闭",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P4 无困局（可终结）",
           "label": "P4 无困局（可终结）",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P5 确定性（守卫遮蔽）",
@@ -3038,20 +3038,20 @@
         {
           "id": "P2 无死锁",
           "label": "P2 无死锁",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P3 终态封闭",
           "label": "P3 终态封闭",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "FAIL",
+          "detail": "leaking: [EXPIRED]"
         },
         {
           "id": "P4 无困局（可终结）",
           "label": "P4 无困局（可终结）",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P5 确定性（守卫遮蔽）",
@@ -3106,20 +3106,20 @@
         {
           "id": "P2 无死锁",
           "label": "P2 无死锁",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P3 终态封闭",
           "label": "P3 终态封闭",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "FAIL",
+          "detail": "leaking: [APPROVED]"
         },
         {
           "id": "P4 无困局（可终结）",
           "label": "P4 无困局（可终结）",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P5 确定性（守卫遮蔽）",
@@ -3180,14 +3180,14 @@
         {
           "id": "P3 终态封闭",
           "label": "P3 终态封闭",
-          "status": "NOT-APPLICABLE",
-          "detail": "no-final-state"
+          "status": "FAIL",
+          "detail": "leaking: [APPROVED]"
         },
         {
           "id": "P4 无困局（可终结）",
           "label": "P4 无困局（可终结）",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "no-final-state"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P5 确定性（守卫遮蔽）",
@@ -3242,20 +3242,20 @@
         {
           "id": "P2 无死锁",
           "label": "P2 无死锁",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P3 终态封闭",
           "label": "P3 终态封闭",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P4 无困局（可终结）",
           "label": "P4 无困局（可终结）",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P5 确定性（守卫遮蔽）",
@@ -3310,20 +3310,20 @@
         {
           "id": "P2 无死锁",
           "label": "P2 无死锁",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P3 终态封闭",
           "label": "P3 终态封闭",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "FAIL",
+          "detail": "leaking: [REJECTED]"
         },
         {
           "id": "P4 无困局（可终结）",
           "label": "P4 无困局（可终结）",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P5 确定性（守卫遮蔽）",
@@ -3384,14 +3384,14 @@
         {
           "id": "P3 终态封闭",
           "label": "P3 终态封闭",
-          "status": "NOT-APPLICABLE",
-          "detail": "no-final-state"
+          "status": "FAIL",
+          "detail": "leaking: [DONE]"
         },
         {
           "id": "P4 无困局（可终结）",
           "label": "P4 无困局（可终结）",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "no-final-state"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P5 确定性（守卫遮蔽）",
@@ -3446,20 +3446,20 @@
         {
           "id": "P2 无死锁",
           "label": "P2 无死锁",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P3 终态封闭",
           "label": "P3 终态封闭",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "FAIL",
+          "detail": "leaking: [DONE]"
         },
         {
           "id": "P4 无困局（可终结）",
           "label": "P4 无困局（可终结）",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P5 确定性（守卫遮蔽）",
@@ -3514,20 +3514,20 @@
         {
           "id": "P2 无死锁",
           "label": "P2 无死锁",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P3 终态封闭",
           "label": "P3 终态封闭",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P4 无困局（可终结）",
           "label": "P4 无困局（可终结）",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P5 确定性（守卫遮蔽）",
@@ -3582,20 +3582,20 @@
         {
           "id": "P2 无死锁",
           "label": "P2 无死锁",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P3 终态封闭",
           "label": "P3 终态封闭",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P4 无困局（可终结）",
           "label": "P4 无困局（可终结）",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P5 确定性（守卫遮蔽）",
@@ -3650,20 +3650,20 @@
         {
           "id": "P2 无死锁",
           "label": "P2 无死锁",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P3 终态封闭",
           "label": "P3 终态封闭",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P4 无困局（可终结）",
           "label": "P4 无困局（可终结）",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P5 确定性（守卫遮蔽）",
@@ -3718,20 +3718,20 @@
         {
           "id": "P2 无死锁",
           "label": "P2 无死锁",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P3 终态封闭",
           "label": "P3 终态封闭",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P4 无困局（可终结）",
           "label": "P4 无困局（可终结）",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P5 确定性（守卫遮蔽）",
@@ -3786,20 +3786,20 @@
         {
           "id": "P2 无死锁",
           "label": "P2 无死锁",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P3 终态封闭",
           "label": "P3 终态封闭",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P4 无困局（可终结）",
           "label": "P4 无困局（可终结）",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P5 确定性（守卫遮蔽）",
@@ -3854,8 +3854,8 @@
         {
           "id": "P2 无死锁",
           "label": "P2 无死锁",
-          "status": "PASS",
-          "detail": ""
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
         },
         {
           "id": "P3 终态封闭",
@@ -3922,20 +3922,20 @@
         {
           "id": "P2 无死锁",
           "label": "P2 无死锁",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P3 终态封闭",
           "label": "P3 终态封闭",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P4 无困局（可终结）",
           "label": "P4 无困局（可终结）",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P5 确定性（守卫遮蔽）",
@@ -3990,20 +3990,20 @@
         {
           "id": "P2 无死锁",
           "label": "P2 无死锁",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P3 终态封闭",
           "label": "P3 终态封闭",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P4 无困局（可终结）",
           "label": "P4 无困局（可终结）",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P5 确定性（守卫遮蔽）",
@@ -4058,20 +4058,20 @@
         {
           "id": "P2 无死锁",
           "label": "P2 无死锁",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P3 终态封闭",
           "label": "P3 终态封闭",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "FAIL",
+          "detail": "leaking: [DONE]"
         },
         {
           "id": "P4 无困局（可终结）",
           "label": "P4 无困局（可终结）",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P5 确定性（守卫遮蔽）",
@@ -4126,20 +4126,20 @@
         {
           "id": "P2 无死锁",
           "label": "P2 无死锁",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P3 终态封闭",
           "label": "P3 终态封闭",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P4 无困局（可终结）",
           "label": "P4 无困局（可终结）",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P5 确定性（守卫遮蔽）",
@@ -4200,14 +4200,14 @@
         {
           "id": "P3 终态封闭",
           "label": "P3 终态封闭",
-          "status": "NOT-APPLICABLE",
-          "detail": "no-final-state"
+          "status": "FAIL",
+          "detail": "leaking: [APPROVED]"
         },
         {
           "id": "P4 无困局（可终结）",
           "label": "P4 无困局（可终结）",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "no-final-state"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P5 确定性（守卫遮蔽）",
@@ -4262,20 +4262,20 @@
         {
           "id": "P2 无死锁",
           "label": "P2 无死锁",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P3 终态封闭",
           "label": "P3 终态封闭",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "FAIL",
+          "detail": "leaking: [COMPLETED]"
         },
         {
           "id": "P4 无困局（可终结）",
           "label": "P4 无困局（可终结）",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P5 确定性（守卫遮蔽）",
@@ -4336,14 +4336,14 @@
         {
           "id": "P3 终态封闭",
           "label": "P3 终态封闭",
-          "status": "NOT-APPLICABLE",
-          "detail": "no-final-state"
+          "status": "FAIL",
+          "detail": "leaking: [APPROVED]"
         },
         {
           "id": "P4 无困局（可终结）",
           "label": "P4 无困局（可终结）",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "no-final-state"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P5 确定性（守卫遮蔽）",
@@ -4357,7 +4357,7 @@
       "file": "state-machines/generated/ErpMfgWorkOrderDocumentStateMachine.fsm.xml",
       "bean": "ErpMfgWorkOrderDocumentStateMachine",
       "states": 10,
-      "transitions": 14,
+      "transitions": 12,
       "checks": [
         {
           "id": "C0s stateValueType 已声明",
@@ -4392,32 +4392,32 @@
         {
           "id": "P1 可达性",
           "label": "P1 可达性",
-          "status": "PASS",
-          "detail": ""
+          "status": "FAIL",
+          "detail": "unreachable: [CLOSED,COMPLETED,IN_PROCESS,STOCK_PARTIAL,STOCK_RESERVED,STOPPED]"
         },
         {
           "id": "P2 无死锁",
           "label": "P2 无死锁",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P3 终态封闭",
           "label": "P3 终态封闭",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P4 无困局（可终结）",
           "label": "P4 无困局（可终结）",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P5 确定性（守卫遮蔽）",
           "label": "P5 确定性（守卫遮蔽）",
-          "status": "FAIL",
-          "detail": "NOT_STARTED::checkAvailability"
+          "status": "NOT-APPLICABLE",
+          "detail": "no-shadow-candidates"
         }
       ]
     },
@@ -4466,20 +4466,20 @@
         {
           "id": "P2 无死锁",
           "label": "P2 无死锁",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P3 终态封闭",
           "label": "P3 终态封闭",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P4 无困局（可终结）",
           "label": "P4 无困局（可终结）",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P5 确定性（守卫遮蔽）",
@@ -4534,20 +4534,20 @@
         {
           "id": "P2 无死锁",
           "label": "P2 无死锁",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P3 终态封闭",
           "label": "P3 终态封闭",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P4 无困局（可终结）",
           "label": "P4 无困局（可终结）",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P5 确定性（守卫遮蔽）",
@@ -4602,20 +4602,20 @@
         {
           "id": "P2 无死锁",
           "label": "P2 无死锁",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P3 终态封闭",
           "label": "P3 终态封闭",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P4 无困局（可终结）",
           "label": "P4 无困局（可终结）",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P5 确定性（守卫遮蔽）",
@@ -4670,20 +4670,20 @@
         {
           "id": "P2 无死锁",
           "label": "P2 无死锁",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P3 终态封闭",
           "label": "P3 终态封闭",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P4 无困局（可终结）",
           "label": "P4 无困局（可终结）",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P5 确定性（守卫遮蔽）",
@@ -4738,20 +4738,20 @@
         {
           "id": "P2 无死锁",
           "label": "P2 无死锁",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "FAIL",
+          "detail": "deadlocked: [REJECTED]"
         },
         {
           "id": "P3 终态封闭",
           "label": "P3 终态封闭",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P4 无困局（可终结）",
           "label": "P4 无困局（可终结）",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "FAIL",
+          "detail": "REJECTED"
         },
         {
           "id": "P5 确定性（守卫遮蔽）",
@@ -4806,20 +4806,20 @@
         {
           "id": "P2 无死锁",
           "label": "P2 无死锁",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P3 终态封闭",
           "label": "P3 终态封闭",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P4 无困局（可终结）",
           "label": "P4 无困局（可终结）",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P5 确定性（守卫遮蔽）",
@@ -4874,20 +4874,20 @@
         {
           "id": "P2 无死锁",
           "label": "P2 无死锁",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P3 终态封闭",
           "label": "P3 终态封闭",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P4 无困局（可终结）",
           "label": "P4 无困局（可终结）",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P5 确定性（守卫遮蔽）",
@@ -4942,20 +4942,20 @@
         {
           "id": "P2 无死锁",
           "label": "P2 无死锁",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P3 终态封闭",
           "label": "P3 终态封闭",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P4 无困局（可终结）",
           "label": "P4 无困局（可终结）",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P5 确定性（守卫遮蔽）",
@@ -4968,8 +4968,8 @@
     {
       "file": "state-machines/generated/ErpPrjTimesheetStateMachine.fsm.xml",
       "bean": "ErpPrjTimesheetStateMachine",
-      "states": 3,
-      "transitions": 5,
+      "states": 4,
+      "transitions": 7,
       "checks": [
         {
           "id": "C0s stateValueType 已声明",
@@ -5004,8 +5004,8 @@
         {
           "id": "P1 可达性",
           "label": "P1 可达性",
-          "status": "PASS",
-          "detail": ""
+          "status": "FAIL",
+          "detail": "unreachable: [REJECTED]"
         },
         {
           "id": "P2 无死锁",
@@ -5016,14 +5016,14 @@
         {
           "id": "P3 终态封闭",
           "label": "P3 终态封闭",
-          "status": "NOT-APPLICABLE",
-          "detail": "no-final-state"
+          "status": "FAIL",
+          "detail": "leaking: [APPROVED]"
         },
         {
           "id": "P4 无困局（可终结）",
           "label": "P4 无困局（可终结）",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "no-final-state"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P5 确定性（守卫遮蔽）",
@@ -5084,14 +5084,14 @@
         {
           "id": "P3 终态封闭",
           "label": "P3 终态封闭",
-          "status": "NOT-APPLICABLE",
-          "detail": "no-final-state"
+          "status": "FAIL",
+          "detail": "leaking: [APPROVED]"
         },
         {
           "id": "P4 无困局（可终结）",
           "label": "P4 无困局（可终结）",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "no-final-state"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P5 确定性（守卫遮蔽）",
@@ -5104,8 +5104,8 @@
     {
       "file": "state-machines/generated/ErpPurInvoiceDocumentStateMachine.fsm.xml",
       "bean": "ErpPurInvoiceDocumentStateMachine",
-      "states": 2,
-      "transitions": 1,
+      "states": 3,
+      "transitions": 2,
       "checks": [
         {
           "id": "C0s stateValueType 已声明",
@@ -5140,26 +5140,26 @@
         {
           "id": "P1 可达性",
           "label": "P1 可达性",
-          "status": "PASS",
-          "detail": ""
+          "status": "FAIL",
+          "detail": "unreachable: [ACTIVE]"
         },
         {
           "id": "P2 无死锁",
           "label": "P2 无死锁",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P3 终态封闭",
           "label": "P3 终态封闭",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P4 无困局（可终结）",
           "label": "P4 无困局（可终结）",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P5 确定性（守卫遮蔽）",
@@ -5220,14 +5220,14 @@
         {
           "id": "P3 终态封闭",
           "label": "P3 终态封闭",
-          "status": "NOT-APPLICABLE",
-          "detail": "no-final-state"
+          "status": "FAIL",
+          "detail": "leaking: [APPROVED]"
         },
         {
           "id": "P4 无困局（可终结）",
           "label": "P4 无困局（可终结）",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "no-final-state"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P5 确定性（守卫遮蔽）",
@@ -5240,8 +5240,8 @@
     {
       "file": "state-machines/generated/ErpPurOrderDocumentStateMachine.fsm.xml",
       "bean": "ErpPurOrderDocumentStateMachine",
-      "states": 2,
-      "transitions": 1,
+      "states": 3,
+      "transitions": 2,
       "checks": [
         {
           "id": "C0s stateValueType 已声明",
@@ -5276,26 +5276,26 @@
         {
           "id": "P1 可达性",
           "label": "P1 可达性",
-          "status": "PASS",
-          "detail": ""
+          "status": "FAIL",
+          "detail": "unreachable: [ACTIVE]"
         },
         {
           "id": "P2 无死锁",
           "label": "P2 无死锁",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P3 终态封闭",
           "label": "P3 终态封闭",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P4 无困局（可终结）",
           "label": "P4 无困局（可终结）",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P5 确定性（守卫遮蔽）",
@@ -5356,14 +5356,14 @@
         {
           "id": "P3 终态封闭",
           "label": "P3 终态封闭",
-          "status": "NOT-APPLICABLE",
-          "detail": "no-final-state"
+          "status": "FAIL",
+          "detail": "leaking: [APPROVED]"
         },
         {
           "id": "P4 无困局（可终结）",
           "label": "P4 无困局（可终结）",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "no-final-state"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P5 确定性（守卫遮蔽）",
@@ -5376,8 +5376,8 @@
     {
       "file": "state-machines/generated/ErpPurPaymentDocumentStateMachine.fsm.xml",
       "bean": "ErpPurPaymentDocumentStateMachine",
-      "states": 2,
-      "transitions": 1,
+      "states": 3,
+      "transitions": 2,
       "checks": [
         {
           "id": "C0s stateValueType 已声明",
@@ -5412,26 +5412,26 @@
         {
           "id": "P1 可达性",
           "label": "P1 可达性",
-          "status": "PASS",
-          "detail": ""
+          "status": "FAIL",
+          "detail": "unreachable: [ACTIVE]"
         },
         {
           "id": "P2 无死锁",
           "label": "P2 无死锁",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P3 终态封闭",
           "label": "P3 终态封闭",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P4 无困局（可终结）",
           "label": "P4 无困局（可终结）",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P5 确定性（守卫遮蔽）",
@@ -5492,14 +5492,14 @@
         {
           "id": "P3 终态封闭",
           "label": "P3 终态封闭",
-          "status": "NOT-APPLICABLE",
-          "detail": "no-final-state"
+          "status": "FAIL",
+          "detail": "leaking: [APPROVED]"
         },
         {
           "id": "P4 无困局（可终结）",
           "label": "P4 无困局（可终结）",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "no-final-state"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P5 确定性（守卫遮蔽）",
@@ -5512,8 +5512,8 @@
     {
       "file": "state-machines/generated/ErpPurQuotationDocumentStateMachine.fsm.xml",
       "bean": "ErpPurQuotationDocumentStateMachine",
-      "states": 2,
-      "transitions": 1,
+      "states": 3,
+      "transitions": 2,
       "checks": [
         {
           "id": "C0s stateValueType 已声明",
@@ -5548,26 +5548,26 @@
         {
           "id": "P1 可达性",
           "label": "P1 可达性",
-          "status": "PASS",
-          "detail": ""
+          "status": "FAIL",
+          "detail": "unreachable: [ACTIVE]"
         },
         {
           "id": "P2 无死锁",
           "label": "P2 无死锁",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P3 终态封闭",
           "label": "P3 终态封闭",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P4 无困局（可终结）",
           "label": "P4 无困局（可终结）",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P5 确定性（守卫遮蔽）",
@@ -5628,14 +5628,14 @@
         {
           "id": "P3 终态封闭",
           "label": "P3 终态封闭",
-          "status": "NOT-APPLICABLE",
-          "detail": "no-final-state"
+          "status": "FAIL",
+          "detail": "leaking: [APPROVED]"
         },
         {
           "id": "P4 无困局（可终结）",
           "label": "P4 无困局（可终结）",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "no-final-state"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P5 确定性（守卫遮蔽）",
@@ -5648,8 +5648,8 @@
     {
       "file": "state-machines/generated/ErpPurReceiveDocumentStateMachine.fsm.xml",
       "bean": "ErpPurReceiveDocumentStateMachine",
-      "states": 2,
-      "transitions": 1,
+      "states": 3,
+      "transitions": 2,
       "checks": [
         {
           "id": "C0s stateValueType 已声明",
@@ -5684,26 +5684,26 @@
         {
           "id": "P1 可达性",
           "label": "P1 可达性",
-          "status": "PASS",
-          "detail": ""
+          "status": "FAIL",
+          "detail": "unreachable: [ACTIVE]"
         },
         {
           "id": "P2 无死锁",
           "label": "P2 无死锁",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P3 终态封闭",
           "label": "P3 终态封闭",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P4 无困局（可终结）",
           "label": "P4 无困局（可终结）",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P5 确定性（守卫遮蔽）",
@@ -5764,14 +5764,14 @@
         {
           "id": "P3 终态封闭",
           "label": "P3 终态封闭",
-          "status": "NOT-APPLICABLE",
-          "detail": "no-final-state"
+          "status": "FAIL",
+          "detail": "leaking: [APPROVED]"
         },
         {
           "id": "P4 无困局（可终结）",
           "label": "P4 无困局（可终结）",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "no-final-state"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P5 确定性（守卫遮蔽）",
@@ -5784,8 +5784,8 @@
     {
       "file": "state-machines/generated/ErpPurRequisitionDocumentStateMachine.fsm.xml",
       "bean": "ErpPurRequisitionDocumentStateMachine",
-      "states": 2,
-      "transitions": 1,
+      "states": 3,
+      "transitions": 2,
       "checks": [
         {
           "id": "C0s stateValueType 已声明",
@@ -5820,26 +5820,26 @@
         {
           "id": "P1 可达性",
           "label": "P1 可达性",
-          "status": "PASS",
-          "detail": ""
+          "status": "FAIL",
+          "detail": "unreachable: [ACTIVE]"
         },
         {
           "id": "P2 无死锁",
           "label": "P2 无死锁",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P3 终态封闭",
           "label": "P3 终态封闭",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P4 无困局（可终结）",
           "label": "P4 无困局（可终结）",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P5 确定性（守卫遮蔽）",
@@ -5900,14 +5900,14 @@
         {
           "id": "P3 终态封闭",
           "label": "P3 终态封闭",
-          "status": "NOT-APPLICABLE",
-          "detail": "no-final-state"
+          "status": "FAIL",
+          "detail": "leaking: [APPROVED]"
         },
         {
           "id": "P4 无困局（可终结）",
           "label": "P4 无困局（可终结）",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "no-final-state"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P5 确定性（守卫遮蔽）",
@@ -5920,8 +5920,8 @@
     {
       "file": "state-machines/generated/ErpPurReturnDocumentStateMachine.fsm.xml",
       "bean": "ErpPurReturnDocumentStateMachine",
-      "states": 2,
-      "transitions": 1,
+      "states": 3,
+      "transitions": 2,
       "checks": [
         {
           "id": "C0s stateValueType 已声明",
@@ -5956,26 +5956,26 @@
         {
           "id": "P1 可达性",
           "label": "P1 可达性",
-          "status": "PASS",
-          "detail": ""
+          "status": "FAIL",
+          "detail": "unreachable: [ACTIVE]"
         },
         {
           "id": "P2 无死锁",
           "label": "P2 无死锁",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P3 终态封闭",
           "label": "P3 终态封闭",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P4 无困局（可终结）",
           "label": "P4 无困局（可终结）",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P5 确定性（守卫遮蔽）",
@@ -6036,14 +6036,14 @@
         {
           "id": "P3 终态封闭",
           "label": "P3 终态封闭",
-          "status": "NOT-APPLICABLE",
-          "detail": "no-final-state"
+          "status": "FAIL",
+          "detail": "leaking: [APPROVED]"
         },
         {
           "id": "P4 无困局（可终结）",
           "label": "P4 无困局（可终结）",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "no-final-state"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P5 确定性（守卫遮蔽）",
@@ -6056,8 +6056,8 @@
     {
       "file": "state-machines/generated/ErpPurRfqDocumentStateMachine.fsm.xml",
       "bean": "ErpPurRfqDocumentStateMachine",
-      "states": 2,
-      "transitions": 1,
+      "states": 3,
+      "transitions": 2,
       "checks": [
         {
           "id": "C0s stateValueType 已声明",
@@ -6092,26 +6092,26 @@
         {
           "id": "P1 可达性",
           "label": "P1 可达性",
-          "status": "PASS",
-          "detail": ""
+          "status": "FAIL",
+          "detail": "unreachable: [ACTIVE]"
         },
         {
           "id": "P2 无死锁",
           "label": "P2 无死锁",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P3 终态封闭",
           "label": "P3 终态封闭",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P4 无困局（可终结）",
           "label": "P4 无困局（可终结）",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P5 确定性（守卫遮蔽）",
@@ -6166,20 +6166,20 @@
         {
           "id": "P2 无死锁",
           "label": "P2 无死锁",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P3 终态封闭",
           "label": "P3 终态封闭",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P4 无困局（可终结）",
           "label": "P4 无困局（可终结）",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P5 确定性（守卫遮蔽）",
@@ -6192,7 +6192,75 @@
     {
       "file": "state-machines/generated/ErpQaInspectionResultStateMachine.fsm.xml",
       "bean": "ErpQaInspectionResultStateMachine",
-      "states": 4,
+      "states": 3,
+      "transitions": 2,
+      "checks": [
+        {
+          "id": "C0s stateValueType 已声明",
+          "label": "C0s stateValueType 已声明",
+          "status": "PASS",
+          "detail": "string"
+        },
+        {
+          "id": "S 表达式解析+语义（AST 级）",
+          "label": "S 表达式解析+语义（AST 级）",
+          "status": "NOT-APPLICABLE",
+          "detail": ""
+        },
+        {
+          "id": "C0 initial 指向已声明状态",
+          "label": "C0 initial 指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "C0b 迁移目标指向已声明状态",
+          "label": "C0b 迁移目标指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P0 迁移 id 全局唯一",
+          "label": "P0 迁移 id 全局唯一",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P1 可达性",
+          "label": "P1 可达性",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P2 无死锁",
+          "label": "P2 无死锁",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P3 终态封闭",
+          "label": "P3 终态封闭",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P4 无困局（可终结）",
+          "label": "P4 无困局（可终结）",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P5 确定性（守卫遮蔽）",
+          "label": "P5 确定性（守卫遮蔽）",
+          "status": "NOT-APPLICABLE",
+          "detail": "no-shadow-candidates"
+        }
+      ]
+    },
+    {
+      "file": "state-machines/generated/ErpQaNonConformanceStateMachine.fsm.xml",
+      "bean": "ErpQaNonConformanceStateMachine",
+      "states": 5,
       "transitions": 5,
       "checks": [
         {
@@ -6234,88 +6302,20 @@
         {
           "id": "P2 无死锁",
           "label": "P2 无死锁",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P3 终态封闭",
           "label": "P3 终态封闭",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P4 无困局（可终结）",
           "label": "P4 无困局（可终结）",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
-        },
-        {
-          "id": "P5 确定性（守卫遮蔽）",
-          "label": "P5 确定性（守卫遮蔽）",
-          "status": "FAIL",
-          "detail": "PENDING::recordResult"
-        }
-      ]
-    },
-    {
-      "file": "state-machines/generated/ErpQaNonConformanceStateMachine.fsm.xml",
-      "bean": "ErpQaNonConformanceStateMachine",
-      "states": 5,
-      "transitions": 7,
-      "checks": [
-        {
-          "id": "C0s stateValueType 已声明",
-          "label": "C0s stateValueType 已声明",
-          "status": "PASS",
-          "detail": "string"
-        },
-        {
-          "id": "S 表达式解析+语义（AST 级）",
-          "label": "S 表达式解析+语义（AST 级）",
-          "status": "NOT-APPLICABLE",
-          "detail": ""
-        },
-        {
-          "id": "C0 initial 指向已声明状态",
-          "label": "C0 initial 指向已声明状态",
           "status": "PASS",
           "detail": ""
-        },
-        {
-          "id": "C0b 迁移目标指向已声明状态",
-          "label": "C0b 迁移目标指向已声明状态",
-          "status": "PASS",
-          "detail": ""
-        },
-        {
-          "id": "P0 迁移 id 全局唯一",
-          "label": "P0 迁移 id 全局唯一",
-          "status": "PASS",
-          "detail": ""
-        },
-        {
-          "id": "P1 可达性",
-          "label": "P1 可达性",
-          "status": "PASS",
-          "detail": ""
-        },
-        {
-          "id": "P2 无死锁",
-          "label": "P2 无死锁",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
-        },
-        {
-          "id": "P3 终态封闭",
-          "label": "P3 终态封闭",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
-        },
-        {
-          "id": "P4 无困局（可终结）",
-          "label": "P4 无困局（可终结）",
-          "status": "FAIL",
-          "detail": "RESOLVED"
         },
         {
           "id": "P5 确定性（守卫遮蔽）",
@@ -6376,14 +6376,14 @@
         {
           "id": "P3 终态封闭",
           "label": "P3 终态封闭",
-          "status": "NOT-APPLICABLE",
-          "detail": "no-final-state"
+          "status": "FAIL",
+          "detail": "leaking: [APPROVED]"
         },
         {
           "id": "P4 无困局（可终结）",
           "label": "P4 无困局（可终结）",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "no-final-state"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P5 确定性（守卫遮蔽）",
@@ -6397,7 +6397,7 @@
       "file": "state-machines/generated/ErpQaRecallStateMachine.fsm.xml",
       "bean": "ErpQaRecallStateMachine",
       "states": 5,
-      "transitions": 7,
+      "transitions": 6,
       "checks": [
         {
           "id": "C0s stateValueType 已声明",
@@ -6438,20 +6438,20 @@
         {
           "id": "P2 无死锁",
           "label": "P2 无死锁",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P3 终态封闭",
           "label": "P3 终态封闭",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P4 无困局（可终结）",
           "label": "P4 无困局（可终结）",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P5 确定性（守卫遮蔽）",
@@ -6512,14 +6512,14 @@
         {
           "id": "P3 终态封闭",
           "label": "P3 终态封闭",
-          "status": "NOT-APPLICABLE",
-          "detail": "no-final-state"
+          "status": "FAIL",
+          "detail": "leaking: [APPROVED]"
         },
         {
           "id": "P4 无困局（可终结）",
           "label": "P4 无困局（可终结）",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "no-final-state"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P5 确定性（守卫遮蔽）",
@@ -6532,8 +6532,8 @@
     {
       "file": "state-machines/generated/ErpSalDeliveryDocumentStateMachine.fsm.xml",
       "bean": "ErpSalDeliveryDocumentStateMachine",
-      "states": 2,
-      "transitions": 1,
+      "states": 3,
+      "transitions": 2,
       "checks": [
         {
           "id": "C0s stateValueType 已声明",
@@ -6568,26 +6568,26 @@
         {
           "id": "P1 可达性",
           "label": "P1 可达性",
-          "status": "PASS",
-          "detail": ""
+          "status": "FAIL",
+          "detail": "unreachable: [ACTIVE]"
         },
         {
           "id": "P2 无死锁",
           "label": "P2 无死锁",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P3 终态封闭",
           "label": "P3 终态封闭",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P4 无困局（可终结）",
           "label": "P4 无困局（可终结）",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P5 确定性（守卫遮蔽）",
@@ -6648,14 +6648,14 @@
         {
           "id": "P3 终态封闭",
           "label": "P3 终态封闭",
-          "status": "NOT-APPLICABLE",
-          "detail": "no-final-state"
+          "status": "FAIL",
+          "detail": "leaking: [APPROVED]"
         },
         {
           "id": "P4 无困局（可终结）",
           "label": "P4 无困局（可终结）",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "no-final-state"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P5 确定性（守卫遮蔽）",
@@ -6668,8 +6668,8 @@
     {
       "file": "state-machines/generated/ErpSalInvoiceDocumentStateMachine.fsm.xml",
       "bean": "ErpSalInvoiceDocumentStateMachine",
-      "states": 2,
-      "transitions": 1,
+      "states": 3,
+      "transitions": 2,
       "checks": [
         {
           "id": "C0s stateValueType 已声明",
@@ -6704,26 +6704,26 @@
         {
           "id": "P1 可达性",
           "label": "P1 可达性",
-          "status": "PASS",
-          "detail": ""
+          "status": "FAIL",
+          "detail": "unreachable: [ACTIVE]"
         },
         {
           "id": "P2 无死锁",
           "label": "P2 无死锁",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P3 终态封闭",
           "label": "P3 终态封闭",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P4 无困局（可终结）",
           "label": "P4 无困局（可终结）",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P5 确定性（守卫遮蔽）",
@@ -6784,14 +6784,14 @@
         {
           "id": "P3 终态封闭",
           "label": "P3 终态封闭",
-          "status": "NOT-APPLICABLE",
-          "detail": "no-final-state"
+          "status": "FAIL",
+          "detail": "leaking: [APPROVED]"
         },
         {
           "id": "P4 无困局（可终结）",
           "label": "P4 无困局（可终结）",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "no-final-state"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P5 确定性（守卫遮蔽）",
@@ -6804,8 +6804,8 @@
     {
       "file": "state-machines/generated/ErpSalOrderDocumentStateMachine.fsm.xml",
       "bean": "ErpSalOrderDocumentStateMachine",
-      "states": 2,
-      "transitions": 1,
+      "states": 3,
+      "transitions": 2,
       "checks": [
         {
           "id": "C0s stateValueType 已声明",
@@ -6840,26 +6840,26 @@
         {
           "id": "P1 可达性",
           "label": "P1 可达性",
-          "status": "PASS",
-          "detail": ""
+          "status": "FAIL",
+          "detail": "unreachable: [ACTIVE]"
         },
         {
           "id": "P2 无死锁",
           "label": "P2 无死锁",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P3 终态封闭",
           "label": "P3 终态封闭",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P4 无困局（可终结）",
           "label": "P4 无困局（可终结）",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P5 确定性（守卫遮蔽）",
@@ -6920,14 +6920,14 @@
         {
           "id": "P3 终态封闭",
           "label": "P3 终态封闭",
-          "status": "NOT-APPLICABLE",
-          "detail": "no-final-state"
+          "status": "FAIL",
+          "detail": "leaking: [APPROVED]"
         },
         {
           "id": "P4 无困局（可终结）",
           "label": "P4 无困局（可终结）",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "no-final-state"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P5 确定性（守卫遮蔽）",
@@ -6940,8 +6940,8 @@
     {
       "file": "state-machines/generated/ErpSalQuotationDocumentStateMachine.fsm.xml",
       "bean": "ErpSalQuotationDocumentStateMachine",
-      "states": 2,
-      "transitions": 1,
+      "states": 3,
+      "transitions": 2,
       "checks": [
         {
           "id": "C0s stateValueType 已声明",
@@ -6976,26 +6976,26 @@
         {
           "id": "P1 可达性",
           "label": "P1 可达性",
-          "status": "PASS",
-          "detail": ""
+          "status": "FAIL",
+          "detail": "unreachable: [ACTIVE]"
         },
         {
           "id": "P2 无死锁",
           "label": "P2 无死锁",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P3 终态封闭",
           "label": "P3 终态封闭",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P4 无困局（可终结）",
           "label": "P4 无困局（可终结）",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P5 确定性（守卫遮蔽）",
@@ -7056,14 +7056,14 @@
         {
           "id": "P3 终态封闭",
           "label": "P3 终态封闭",
-          "status": "NOT-APPLICABLE",
-          "detail": "no-final-state"
+          "status": "FAIL",
+          "detail": "leaking: [APPROVED]"
         },
         {
           "id": "P4 无困局（可终结）",
           "label": "P4 无困局（可终结）",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "no-final-state"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P5 确定性（守卫遮蔽）",
@@ -7076,8 +7076,8 @@
     {
       "file": "state-machines/generated/ErpSalReceiptDocumentStateMachine.fsm.xml",
       "bean": "ErpSalReceiptDocumentStateMachine",
-      "states": 2,
-      "transitions": 1,
+      "states": 3,
+      "transitions": 2,
       "checks": [
         {
           "id": "C0s stateValueType 已声明",
@@ -7112,26 +7112,26 @@
         {
           "id": "P1 可达性",
           "label": "P1 可达性",
-          "status": "PASS",
-          "detail": ""
+          "status": "FAIL",
+          "detail": "unreachable: [ACTIVE]"
         },
         {
           "id": "P2 无死锁",
           "label": "P2 无死锁",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P3 终态封闭",
           "label": "P3 终态封闭",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P4 无困局（可终结）",
           "label": "P4 无困局（可终结）",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P5 确定性（守卫遮蔽）",
@@ -7192,14 +7192,14 @@
         {
           "id": "P3 终态封闭",
           "label": "P3 终态封闭",
-          "status": "NOT-APPLICABLE",
-          "detail": "no-final-state"
+          "status": "FAIL",
+          "detail": "leaking: [APPROVED]"
         },
         {
           "id": "P4 无困局（可终结）",
           "label": "P4 无困局（可终结）",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "no-final-state"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P5 确定性（守卫遮蔽）",
@@ -7212,8 +7212,8 @@
     {
       "file": "state-machines/generated/ErpSalReturnDocumentStateMachine.fsm.xml",
       "bean": "ErpSalReturnDocumentStateMachine",
-      "states": 2,
-      "transitions": 1,
+      "states": 3,
+      "transitions": 2,
       "checks": [
         {
           "id": "C0s stateValueType 已声明",
@@ -7248,26 +7248,26 @@
         {
           "id": "P1 可达性",
           "label": "P1 可达性",
-          "status": "PASS",
-          "detail": ""
+          "status": "FAIL",
+          "detail": "unreachable: [ACTIVE]"
         },
         {
           "id": "P2 无死锁",
           "label": "P2 无死锁",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P3 终态封闭",
           "label": "P3 终态封闭",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P4 无困局（可终结）",
           "label": "P4 无困局（可终结）",
-          "status": "VACUOUS-BY-CONSTRUCTION",
-          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P5 确定性（守卫遮蔽）",
@@ -7280,10 +7280,10 @@
   ],
   "summary": {
     "total": 107,
-    "pass": 579,
-    "fail": 6,
-    "na": 240,
-    "vacuous": 245,
+    "pass": 787,
+    "fail": 64,
+    "na": 213,
+    "vacuous": 6,
     "loadFailures": 0
   }
 }

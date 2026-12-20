@@ -50,6 +50,7 @@ public class TestMaskAuditRecorder {
     private MaskAuditRecorder recorder;
     private IUserContext prevCtx;
     private Object prevProviderState;
+    private io.nop.api.core.trace.TraceScope traceScope;
 
     @BeforeAll
     static void initJsonProvider() {
@@ -72,14 +73,23 @@ public class TestMaskAuditRecorder {
             AppConfig.getConfigProvider().assignConfigValue(CONFIG, prevProviderState);
         }
         IUserContext.set(prevCtx);
+        closeTraceScope();
         io.nop.api.core.context.BaseContextProvider.contextHolder().remove();
         MaskAuditRecorder.setInstance(null);
     }
 
-    /** 生产同形路径设置请求 traceId（ContextHttpServerFilter 同款 setTraceId 语义） */
+    /** 生产同形路径建立请求 trace 作用域（observability WI3 后 traceId 为门面只读视图，
+     * 写入口迁移为 W3C 传播协议；测试以 attachTraceId 局部作用域等价建立请求 traceId） */
     private void setRequestTraceId(String traceId) {
-        IContext ctx = ContextProvider.getOrCreateContext();
-        ctx.setTraceId(traceId);
+        closeTraceScope();
+        traceScope = io.nop.api.core.trace.TraceFacadeProvider.instance().attachTraceId(traceId);
+    }
+
+    private void closeTraceScope() {
+        if (traceScope != null) {
+            traceScope.close();
+            traceScope = null;
+        }
     }
 
     private void enableAuditFlag(boolean enabled) {

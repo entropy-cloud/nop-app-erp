@@ -1,34 +1,35 @@
 # 机器可读 SSOT，人工编辑须过校验器：node tools/check-feature-registry.mjs
+# 状态裁决 2026-12-21：双独立子 agent（adj-a/adj-b）共识 accepted，证据见各 row（owner-doc/xbiz 锚点/test-index）；全 26 条无 REJECT。
 module: sal
 features:
   - id: SAL-QUOTATION-001
     title: 销售报价单
-    status: proposed
+    status: accepted
     owner-doc: docs/design/sales/quotation.md
     acceptance: 报价单全生命周期可管理并转销售订单
   - id: SAL-ORDER-002
     title: 销售订单
-    status: proposed
+    status: accepted
     owner-doc: docs/design/sales/ui-patterns.md
     acceptance: 销售订单 CRUD 与审批-发货-开票链路可用
   - id: SAL-SHIPMENT-003
     title: 销售出库
-    status: proposed
+    status: accepted
     owner-doc: docs/design/sales/ui-patterns.md
     acceptance: 出库扣减可用量，可用量不足走审核回滚路径
   - id: SAL-INVOICE-004
     title: 销售发票
-    status: proposed
+    status: accepted
     owner-doc: docs/design/sales/ui-patterns.md
     acceptance: 发票派生状态与收款核销联动正确
   - id: SAL-RETURN-005
     title: 销售退货
-    status: proposed
+    status: accepted
     owner-doc: docs/design/sales/returns.md
     acceptance: 已开票退货退款流程走通并反向入库
   - id: SAL-STATE-006
     title: 销售单据状态机
-    status: proposed
+    status: accepted
     owner-doc: docs/design/sales/state-machine.md
     acceptance: 状态机全场景（happy path / 可用量不足 / 退货退款）覆盖
   - id: SAL-USECASE-007
@@ -36,14 +37,15 @@ features:
     status: proposed
     owner-doc: docs/design/sales/use-cases.md
     acceptance: UC-SAL 用例逐条可执行验收
+    adjudication: 裁决 A=ACCEPT/B=HOLD 未达共识——登记语义问题（用例规格文档注册为特性）留待人工/business 确认（adjA/adjB 2026-12-21）
   - id: SAL-DASHBOARD-008
     title: 销售看板
-    status: proposed
+    status: accepted
     owner-doc: docs/design/dashboards.md
     acceptance: 销售看板聚合 API 与页面数据一致
   - id: SAL-PRICE-009
     title: 销售价格管理
-    status: proposed
+    status: accepted
     owner-doc: docs/design/sales/use-cases.md
     acceptance: 价格策略生效于订单取价
   - id: SAL-WIZARD-010
@@ -51,3 +53,4 @@ features:
     status: proposed
     owner-doc: docs/design/crm/cpq.md
     acceptance: CPQ 向导选品-报价-下单链路可用
+    adjudication: A/B 双 HOLD 共识——功能真实但跨域归属待裁（owner-doc 为 crm/cpq.md，sal 侧零锚点；候选迁移 crm 登记表或明确 sal 边界）（adjA/adjB 2026-12-21）

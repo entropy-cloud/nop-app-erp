@@ -1,43 +1,44 @@
 # 机器可读 SSOT，人工编辑须过校验器：node tools/check-feature-registry.mjs
+# 状态裁决 2026-12-21：双独立子 agent（adj-a/adj-b）共识 accepted，证据见各 row（owner-doc/xbiz 锚点/test-index）；全 26 条无 REJECT。
 module: inv
 features:
   - id: INV-MOVE-001
     title: 库存移动单
-    status: proposed
+    status: accepted
     owner-doc: docs/design/inventory/ui-patterns.md
     acceptance: 移动单过账生成库存流水并更新余额
   - id: INV-LEDGER-002
     title: 库存流水
-    status: proposed
+    status: accepted
     owner-doc: docs/design/inventory/ui-patterns.md
     acceptance: 所有库存变动均可追溯至流水记录
   - id: INV-BALANCE-003
     title: 库存余额
-    status: proposed
+    status: accepted
     owner-doc: docs/design/inventory/ui-patterns.md
     acceptance: 余额与流水对账一致
   - id: INV-TRANSFER-004
     title: 库存调拨
-    status: proposed
+    status: accepted
     owner-doc: docs/design/inventory/ui-patterns.md
     acceptance: 调拨在途与收发两方余额正确
   - id: INV-COUNT-005
     title: 库存盘点
-    status: proposed
+    status: accepted
     owner-doc: docs/design/inventory/ui-patterns.md
     acceptance: 盘点差异生成移动单（UC-INV-07）
   - id: INV-TRACE-006
     title: 库存追溯链设计
-    status: proposed
+    status: accepted
     owner-doc: docs/design/inventory/trace-chain.md
     acceptance: 批次/序列号/效期全链路可追溯（UC-INV-06）
   - id: INV-AUDIT-007
     title: 库存审计快照与周期盘点
-    status: proposed
+    status: accepted
     owner-doc: docs/design/inventory/audit-snapshot-cycle-count.md
     acceptance: 快照与周期盘点闭环可用
   - id: INV-DASHBOARD-008
     title: 库存看板
-    status: proposed
+    status: accepted
     owner-doc: docs/design/dashboards.md
     acceptance: 库存看板聚合 API 与页面数据一致

@@ -1,7 +1,7 @@
 # Bug：nop-ib check 链被 app-erp-common-service 既有测试失败卡红（IContext.setTraceId API 漂移，未修复）
 
 **日期**：2026-12-20
-**状态**：**未修复**（上游 API 漂移，不在 feature-traceability 任何计划交付面内）
+**状态**：✅ 已修复（2026-12-21，双轨）——(a) erp 测试侧：TestMaskAuditRecorder 改用 `TraceFacadeProvider.instance().attachTraceId()` 局部作用域（生产同形：WI3 后 traceId 为门面只读视图），14/14 绿；(b) 上游侧（nop-entropy 保护区域，双独立子 agent 批准，commit 681773a20c）：NopWfDefinition.xbiz 两条 transition 补显式 id（xdef b0e332a278 收紧为必填的漏网模型），nop-wf-service install 后 nop-ib 全链 exit=0（run=360 failed=0 errors=0）。WI-F2 reopening 触发器已闭合。
 **发现于**：WI-F2 xbiz 标注的 codegen 无损证明（nop-ib `ib-run check` 委托 surefire）
 
 ## 现象
