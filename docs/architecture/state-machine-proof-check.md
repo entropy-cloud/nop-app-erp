@@ -4,7 +4,7 @@
 > **关系**：`state-machine-matrix.md` 审计 Java Bean 实现；本文工具审计声明式模型（模型→实现一致性的实现侧锚点为各 Bean 的 `transitions()` 元数据）。
 > **运行方式**：`node tools/check-state-machine-proofs.mjs`（模型目录 `state-machines/`，零依赖，离线运行）。
 
-## 1 检查内容（全部为有限状态空间上的完备判定）
+## 1 检查内容（有限状态图结构性质，三层判定口径）
 
 | 类别 | 检查项 | 说明 |
 |---|---|---|
@@ -22,7 +22,7 @@
 | P4 | 无困局 | 每个状态可达某个终态（业务流程可终结） |
 | P5 | 确定性 | 同状态同事件的多条迁移不得全部无守卫（遮蔽检查） |
 
-**证明能力边界**：对有限状态空间，上述穷举检查与 TLC 对相同性质的 model checking **等价**（完备判定）——因此本工具**不需要 SMT 求解器或定理证明器**。TLC（全状态空间时序性质）与 Lean（语义元性质的归纳证明）是可选的进阶验证通道，见 `ai-dev` 相关分析（nop-entropy `ai-dev/analysis/2026-12/2026-12-20b`）。
+**证明能力边界**（公开声明口径，权威：nop-app-kms `docs/design/fsm-proof-toolchain.md` §6；来源：kms roadmap WI10 声明修订同步）：control 层五图性质，对图精确；extended 层在变量均为有限域时与显式状态判定一致；其余 unprovable——因此本工具**不需要 SMT 求解器或定理证明器**。TLC（全状态空间时序性质）与 Lean（语义元性质的归纳证明）是可选的进阶验证通道，见 `ai-dev` 相关分析（nop-entropy `ai-dev/analysis/2026-12/2026-12-20b`）。
 
 ## 2 已建模业务流（首批 4 个）
 

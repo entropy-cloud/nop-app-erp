@@ -2,7 +2,8 @@
 /**
  * graph-proofs.mjs — 通用有限状态图穷举完备性检查（与具体 DSL 无关的可复用核心）。
  *
- * 语义：对有限状态空间，以下穷举检查与 TLC 对相同性质的 model checking 等价（完备判定）。
+ * 语义（公开声明口径，权威：docs/design/fsm-proof-toolchain.md §6）：
+ *   control 层五图性质，对图精确；extended 层在变量均为有限域时与显式状态判定一致；其余 unprovable。
  * 输入（由各 DSL 检查器从自己的模型装配）：
  *   { id, states: Set<string>, initial: string, finals: Set<string>,
  *     edges: [{from, event, target}], hasGuard?: (edge)=>boolean }
@@ -13,7 +14,9 @@
  * 判定归类（WI4 计划与设计权威 §8 逐条对应）：
  *   P0 迁移 id 全局唯一：零迁移 → NOT-APPLICABLE(no-transitions)；违例 FAIL(safety)
  *   P1 可达性：零迁移 → VACUOUS-BY-CONSTRUCTION(no-transitions, approx=under)；
- *      不可达 → FAIL(reach, witness=不可达清单)；approx=exact（封闭世界：图经 §6 归一化）
+ *      图含守卫边 → may-reachable，PASS/FAIL 均 approx=over（§6 witness/approx 一致化：
+ *      witness 声明"守卫按域内任意值处理"即 over，不标 exact）；
+ *      无守卫边 → exact（封闭世界：图经 §6 归一化），不可达 → FAIL(reach, witness=不可达清单)
  *   P2 无死锁：非终态无出边 → FAIL(safety, message=死锁清单)；否则 PASS
  *   P3 终态封闭：无终态 → NOT-APPLICABLE(no-final-state)；终态漏出 → FAIL(safety, message=漏出清单)
  *   P4 可终结：无终态 → VACUOUS-BY-CONSTRUCTION(no-final-state, approx=under)；
@@ -91,14 +94,18 @@ export function exhaustiveGraphChecks({ id = 'graph', states, initial, finals, e
       }
     }
     const unreachable = [...stateIds].filter((s) => !reach.has(s));
+    const guarded = !!hasGuard && edges.some((e) => hasGuard(e));
     if (unreachable.length) {
       judgment(checks, 'P1 可达性', 'FAIL', {
         polarity: 'reach',
+        approx: guarded ? 'over' : 'exact',
         witness: `unreachable: [${unreachable.join(',')}]`,
-        message: 'candidate-counterexample：过近似下伪报可能（守卫按域内任意值处理）',
+        message: guarded
+          ? 'candidate-counterexample：may-reachable，守卫按域内任意值处理（approx=over 一致化）'
+          : 'candidate-counterexample：图无守卫边，判定精确',
       });
     } else {
-      judgment(checks, 'P1 可达性', 'PASS', { polarity: 'reach' });
+      judgment(checks, 'P1 可达性', 'PASS', { polarity: 'reach', approx: guarded ? 'over' : 'exact' });
     }
   }
 
