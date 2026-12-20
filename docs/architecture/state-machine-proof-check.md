@@ -43,6 +43,8 @@ node tools/check-state-machine-proofs.mjs <dir>            # 指定模型目录
 
 CI 接线：`package.json` → `check:state-machine-proofs` / `check:state-machine-proofs:self-test`。
 
+**同族工具链**：task.xdef（业务编排）与 wf.xdef（人工审批执行）的同模式校验器落在 `~/app/nop-app-kms/tools/`（task-check.mjs / wf-check.mjs，含 --self-test，已用 nop-entropy 官方样例验证 ALL PASS）。通用原语（宽松 XML 解析/表达式 AST 解析器/穷举图证明核心 graph-proofs.mjs）沉淀在 `~/app/attractor-guided-engineering-template/tools/`。本仓的编排/审批 DSL 文件落地后，接入对应校验器即可。
+
 ## 4 扩展约定
 
 - 新业务流：在 `state-machines/` 新增 `<domain>-<flow>.fsm.xml`；id/target 使用 var-name（Java 标识符减 `$`，全局唯一）；守卫表达式仅用声明 vars + 白名单方法；业务理由写进 `<description>`。
