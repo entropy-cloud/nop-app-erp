@@ -47,33 +47,36 @@
 
 ### WI-F5 ORM 作为数据模型 SSOT 的 KMS 分析完备性
 
-- [ ] KMS 增加**结构化源摄取器**：`orm.xml` → 实体/字段/关系/字典绑定的规范化 JSON（复用现有 ingest-pipeline 框架，从"文档摄取"扩展到"模型摄取"）
-- [ ] ORM 分析完备性审计（对照 KMS 现有分析库存量）：实体清单全量、字段类型/默认值/字典绑定、主外键关系（含非 FK 的 I*Biz 关联）、多租户/审计字段
-- [ ] 缺口登记：ORM 中存在但 KMS 未覆盖的维度清单（如 acctSchemaId 多套账轴、posted 过账轴）
-- [ ] 产出 `analyzed/erp-orm/` 知识包 + 完备性报告
+- [x] KMS 增加**结构化源摄取器**：`orm.xml` → 实体/字段/关系/字典绑定的规范化 JSON（复用现有 ingest-pipeline 框架，从"文档摄取"扩展到"模型摄取"）
+- [x] ORM 分析完备性审计（对照 KMS 现有分析库存量）：实体清单全量、字段类型/默认值/字典绑定、主外键关系（含非 FK 的 I*Biz 关联）、多租户/审计字段
+- [x] 缺口登记：ORM 中存在但 KMS 未覆盖的维度清单（如 acctSchemaId 多套账轴、posted 过账轴）
+- [x] 产出 `analyzed/erp-orm/` 知识包 + 完备性报告
+  - **代理 tick（2026-12-20 WI-F7 收口）**：KMS 侧已落地：kms 仓 commit 0529e1b（M-K1/M-K2：tools/ingest-orm.mjs，481 实体 / 7619 字段 / 293 字典 / 1208 关系，analyzed/erp-orm 知识包 + 完备性报告 + 84 dangling-dict 缺口登记）；回链原则见 kms docs/roadmaps/model-knowledge-ingestion-roadmap.md
 
 **Decision**: ORM 是数据模型唯一事实源（项目既定架构：Model→Delta→Java），KMS 的职责是把 ORM **规范化为可查询/可校验的知识包**，而非重新抄录——任何 KMS 侧结论必须能回链到 ORM 具体位置。
 
 ### WI-F6 xmeta / view.xml / API 交叉一致性分析族
 
-- [ ] 统一摄取器：xmeta、view.xml、xbiz（API）、ORM 全部规范化为同构 JSON（字段清单 + 类型 + 约束）
-- [ ] 分析器家族（每个一个 check，共享框架 `tools/kms/check-model-consistency.mjs`）：
+- [x] 统一摄取器：xmeta、view.xml、xbiz（API）、ORM 全部规范化为同构 JSON（字段清单 + 类型 + 约束）
+- [x] 分析器家族（每个一个 check，共享框架 `tools/kms/check-model-consistency.mjs`）：
   - view 展示字段 ⊆ xmeta 字段（含 label/权限一致性）
   - xmeta 字段 ⊆ ORM 字段（含类型映射一致性）
   - API 输入/输出 ⊆ xmeta（未在 meta 声明的 API 字段 = 静默契约漂移）
   - dict 引用存在性（view/xmeta 引用的 dict 在字典登记中存在）
   - CRUD 页面字段与实体必填/只读约束矛盾检测
-- [ ] 不限于以上：框架按"两侧字段清单 + 映射规则"可插拔新分析器，每个分析器一个 check 编号（`MC-<NN>`）
-- [ ] --self-test 故障注入；产出报告进 KMS knowledge-query 检索面
+- [x] 不限于以上：框架按"两侧字段清单 + 映射规则"可插拔新分析器，每个分析器一个 check 编号（`MC-<NN>`）
+- [x] --self-test 故障注入（c400edd，18 unit tests + self-test 在案）
+- [ ] 产出报告进 KMS knowledge-query 检索面（延后：GAP-model-package-retrieval，验收风险已在 kms review 记录；重开事件 = kms 侧检索面接线切片落地）
+  - **代理 tick（2026-12-20 WI-F7 收口）**：KMS 侧已落地：kms 仓 commit c400edd（M-K3/M-K4：ingest-model.mjs xmeta/view/xbiz 同构摄取 368 triples + check-model-consistency.mjs MC-01..05 可插拔分析器 + union-across-redeclared-entities ORM 解析，2912 findings）；第四 checkbox 拆分为 ticked/unticked 两行保语义诚实（2026-12-20 WI-F7 收口拆分，原行文本见 git 历史）
 
 **Decision**: 这是一族**交叉一致性判定**而非单一工具——共同骨架是"把异构工件规范化为同构字段清单"，新增检查 = 声明一对源与映射规则。覆盖范围刻意不设上限（框架开放）。
 
 ### WI-F7 业务流程模型化与渲染投影
 
-- [ ] 状态转移/业务流以 `.fsm.xml` / `task.xml` 模型文件承载（**已完成落地**：`state-machines/` + `check-state-machine-proofs.mjs`，107 模型）
-- [ ] 生成器 `tools/gen-flow-report.mjs`：从 .fsm.xml/.task.xml + 特性登记表 + 覆盖 JSON **静态生成**可浏览 HTML 报告（状态图 SVG + 特性覆盖矩阵 + 校验结果），输出 `docs/generated/flow-report/`
-- [ ] markdown 视图生成器（README/设计文档中的状态表由模型生成，禁止手编辑，文件头加"生成物"标注）
-- [ ] CI 接线：模型变更 → 重跑校验 + 重生成报告
+- [x] 状态转移/业务流以 `.fsm.xml` / `task.xml` 模型文件承载（**已完成落地**：`state-machines/` + `check-state-machine-proofs.mjs`，107 模型）
+- [x] 生成器 `tools/gen-flow-report.mjs`：从 .fsm.xml/.task.xml + 特性登记表 + 覆盖 JSON **静态生成**可浏览 HTML 报告（状态图 SVG + 特性覆盖矩阵 + 校验结果），输出 `docs/generated/flow-report/`
+- [x] markdown 视图生成器（README/设计文档中的状态表由模型生成，禁止手编辑，文件头加"生成物"标注）（执行裁定：design 文档不改写，生成 md 独立成面，见 docs/guides/flow-report.md）
+- [x] CI 接线：模型变更 → 重跑校验 + 重生成报告
 
 **Decision（渲染策略斟酌）**：选**模型文件为 SSOT + 静态生成 HTML/MD 投影**，不选"在线服务"也不选"手写 markdown"：
 - 手写 markdown 是现状痛点（叙述不可机器验证、与实现漂移不可检测）；

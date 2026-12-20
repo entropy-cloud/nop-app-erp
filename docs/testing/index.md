@@ -16,3 +16,4 @@ Recommended filename:
 生成物：
 
 - 特性覆盖对账矩阵（生成物，勿手编辑）：`docs/testing/feature-coverage.json`（再生成：`node tools/check-feature-coverage.mjs`，spec 见 `docs/guides/feature-coverage.md`）
+- 业务流程渲染投影（生成物，勿手编辑）：`docs/generated/flow-report/`（HTML/SVG + md 视图）+ `state-machines/README.md`（再生成：`npm run gen:flow-report`，spec 见 `docs/guides/flow-report.md`）

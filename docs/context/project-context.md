@@ -53,6 +53,8 @@
 | 状态机证明校验（全量 107 模型） | `npm run check:state-machine-proofs`（WI4 基线：failed=6，exit 1 为预期） |
 | 状态机证明校验自检 | `npm run check:state-machine-proofs:self-test` |
 | 证明内核 vendor 同步校验 | `KMS_TOOLS_DIR=<kms checkout>/tools npm run check:proof-kernel-sync`（默认 `../nop-app-kms/tools`，WI4 落地期间指向 kms worktree） |
+| 业务流程渲染投影再生成 + 漂移门禁 | `npm run check:flow-report`（proof `--report` FAIL=6 基线链内吞码；`gen-flow-report --check` 逐字节漂移检测，WI-F7） |
+| 特性追溯全链聚合校验 | `KMS_TOOLS_DIR=<kms checkout>/tools npm run check:traceability`（registry → annotations → test-index → coverage → proof-kernel-sync → proofs self-test → flow-report，任何一段非零即失败，WI-F7；kms WI4 合入 kms main 前 kernel-sync 段指向 kms worktree，同 proof-kernel-sync 行注记） |
 
 ## 当前使用的可选层
 

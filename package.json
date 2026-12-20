@@ -32,7 +32,11 @@
     "check:test-index": "node tools/gen-test-index.mjs --check",
     "check:test-index:self-test": "node tools/gen-test-index.mjs --self-test",
     "check:feature-coverage": "node tools/check-feature-coverage.mjs",
-    "check:feature-coverage:self-test": "node tools/check-feature-coverage.mjs --self-test"
+    "check:feature-coverage:self-test": "node tools/check-feature-coverage.mjs --self-test",
+    "gen:flow-report": "node tools/gen-flow-report.mjs",
+    "check:flow-report": "node tools/check-state-machine-proofs.mjs state-machines state-machines/generated --report state-machines/generated/proof-report.json || true && node tools/gen-flow-report.mjs --check",
+    "check:flow-report:self-test": "node tools/gen-flow-report.mjs --self-test",
+    "check:traceability": "npm run check:feature-registry && npm run check:feat-annotations && npm run check:test-index && npm run check:feature-coverage && npm run check:proof-kernel-sync && npm run check:state-machine-proofs:self-test && npm run check:flow-report"
   },
   "devDependencies": {
     "js-yaml": "^5.4.3",

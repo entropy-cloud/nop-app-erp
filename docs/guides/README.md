@@ -13,6 +13,7 @@
 - 特性实现标注（xbiz featId）：`docs/guides/feature-annotation.md`
 - 测试用例编号与标注（TC id / test-index.json）：`docs/guides/test-annotation.md`
 - 特性覆盖对账（feature-coverage.json / 三向对账）：`docs/guides/feature-coverage.md`
+- 业务流程渲染投影（flow-report HTML/MD / gen-flow-report.mjs）：`docs/guides/flow-report.md`
 - 测试记录：`docs/testing/00-testing-note-guide.md`
 - Bug 记录：`docs/bugs/00-bug-fix-note-writing-guide.md`
 - 回顾编写：`docs/retrospectives/00-retrospective-writing-guide.md`

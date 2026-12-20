@@ -251,9 +251,23 @@ function selfTest() {
 // ---------------- CLI ----------------
 const args = process.argv.slice(2);
 if (args.includes('--self-test')) { selfTest(); process.exit(process.exitCode ?? 0); }
-const modelDirs = args.filter((a) => !a.startsWith('--'));
+// --report <path>：追加写出机器可读 JSON（additive，WI-F7 Phase 2）；value 必须显式消费并从
+// 位置参数集合排除（否则路径会被误当 models-dir）。未知 flag 的静默忽略行为保持不变。
+let reportPath = null;
+const modelDirs = [];
+for (let i = 0; i < args.length; i++) {
+  if (args[i] === '--report') {
+    if (i + 1 >= args.length) {
+      console.error('[check-state-machine-proofs] --report requires a path argument');
+      process.exit(2);
+    }
+    reportPath = args[++i];
+    continue;
+  }
+  if (!args[i].startsWith('--')) modelDirs.push(args[i]);
+}
 if (!modelDirs.length) modelDirs.push('state-machines');
-const { readdir, readFile } = await import('fs/promises');
+const { readdir, readFile, writeFile } = await import('fs/promises');
 import path from 'path';
 import { fileURLToPath } from 'url';
 
@@ -289,6 +303,8 @@ for (const dir of modelDirs) {
 let failed = 0;
 let loadFailures = 0;
 const modelReports = [];
+const reportModels = [];
+const reportSummary = { total: 0, pass: 0, fail: 0, na: 0, vacuous: 0, loadFailures: 0 };
 for (const f of files) {
   const xml = await readFile(f, 'utf8');
   let data;
@@ -311,7 +327,43 @@ for (const f of files) {
   const report = buildReport({ domain: 'check-state-machine-proofs', models: [{ model: f, checks }] });
   modelReports.push({ report, stats });
   failed += report.summary.fail;
+  reportModels.push({
+    file: f,
+    bean: path.basename(f).replace(/\.fsm\.xml$/, ''),
+    states: stats.states,
+    transitions: stats.transitions,
+    checks: checks.map((c) => ({
+      id: c.id,
+      label: c.id,
+      status: c.verdict,
+      detail: c.witness ?? c.message ?? c.reason ?? '',
+    })),
+  });
+  reportSummary.total++;
+  for (const c of checks) {
+    if (c.verdict === 'PASS') reportSummary.pass++;
+    else if (c.verdict === 'FAIL') reportSummary.fail++;
+    else if (c.verdict === 'NOT-APPLICABLE') reportSummary.na++;
+    else reportSummary.vacuous++;
+  }
   void structural;
+}
+if (reportPath !== null) {
+  // 机器可读投影面（check-report-v1 四态透传，确定性排序、无时间戳）。
+  // 注意：写 --report 不改变缺省 stdout 与退出码语义；proof FAIL 基线下退出码仍为 1。
+  reportSummary.loadFailures = loadFailures;
+  const reportJson = {
+    _generated: 'DO NOT EDIT — 生成物（tools/check-state-machine-proofs.mjs --report），手编辑将被重跑覆盖。再生成：npm run check:flow-report',
+    models: reportModels,
+    summary: reportSummary,
+  };
+  try {
+    await writeFile(reportPath, JSON.stringify(reportJson, null, 2) + '\n', 'utf8');
+    console.error(`[check-state-machine-proofs] report written: ${reportPath}`);
+  } catch (e) {
+    console.error(`[check-state-machine-proofs] cannot write report "${reportPath}": ${e.message}`);
+    process.exit(2);
+  }
 }
 for (const { report, stats } of modelReports) {
   console.log(renderReport(report, {

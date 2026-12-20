@@ -1,0 +1,7289 @@
+{
+  "_generated": "DO NOT EDIT — 生成物（tools/check-state-machine-proofs.mjs --report），手编辑将被重跑覆盖。再生成：npm run check:flow-report",
+  "models": [
+    {
+      "file": "state-machines/ct-contract.fsm.xml",
+      "bean": "ct-contract",
+      "states": 6,
+      "transitions": 8,
+      "checks": [
+        {
+          "id": "C0s stateValueType 已声明",
+          "label": "C0s stateValueType 已声明",
+          "status": "PASS",
+          "detail": "string"
+        },
+        {
+          "id": "S 表达式解析+语义（AST 级）",
+          "label": "S 表达式解析+语义（AST 级）",
+          "status": "NOT-APPLICABLE",
+          "detail": ""
+        },
+        {
+          "id": "C0 initial 指向已声明状态",
+          "label": "C0 initial 指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "C0b 迁移目标指向已声明状态",
+          "label": "C0b 迁移目标指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P0 迁移 id 全局唯一",
+          "label": "P0 迁移 id 全局唯一",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P1 可达性",
+          "label": "P1 可达性",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P2 无死锁",
+          "label": "P2 无死锁",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P3 终态封闭",
+          "label": "P3 终态封闭",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P4 无困局（可终结）",
+          "label": "P4 无困局（可终结）",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P5 确定性（守卫遮蔽）",
+          "label": "P5 确定性（守卫遮蔽）",
+          "status": "NOT-APPLICABLE",
+          "detail": "no-shadow-candidates"
+        }
+      ]
+    },
+    {
+      "file": "state-machines/fin-voucher.fsm.xml",
+      "bean": "fin-voucher",
+      "states": 2,
+      "transitions": 1,
+      "checks": [
+        {
+          "id": "C0s stateValueType 已声明",
+          "label": "C0s stateValueType 已声明",
+          "status": "PASS",
+          "detail": "string"
+        },
+        {
+          "id": "S 表达式解析+语义（AST 级）",
+          "label": "S 表达式解析+语义（AST 级）",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "C0 initial 指向已声明状态",
+          "label": "C0 initial 指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "C0b 迁移目标指向已声明状态",
+          "label": "C0b 迁移目标指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P0 迁移 id 全局唯一",
+          "label": "P0 迁移 id 全局唯一",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P1 可达性",
+          "label": "P1 可达性",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P2 无死锁",
+          "label": "P2 无死锁",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P3 终态封闭",
+          "label": "P3 终态封闭",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P4 无困局（可终结）",
+          "label": "P4 无困局（可终结）",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P5 确定性（守卫遮蔽）",
+          "label": "P5 确定性（守卫遮蔽）",
+          "status": "NOT-APPLICABLE",
+          "detail": "no-shadow-candidates"
+        }
+      ]
+    },
+    {
+      "file": "state-machines/inv-move.fsm.xml",
+      "bean": "inv-move",
+      "states": 4,
+      "transitions": 3,
+      "checks": [
+        {
+          "id": "C0s stateValueType 已声明",
+          "label": "C0s stateValueType 已声明",
+          "status": "PASS",
+          "detail": "string"
+        },
+        {
+          "id": "S 表达式解析+语义（AST 级）",
+          "label": "S 表达式解析+语义（AST 级）",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "C0 initial 指向已声明状态",
+          "label": "C0 initial 指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "C0b 迁移目标指向已声明状态",
+          "label": "C0b 迁移目标指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P0 迁移 id 全局唯一",
+          "label": "P0 迁移 id 全局唯一",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P1 可达性",
+          "label": "P1 可达性",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P2 无死锁",
+          "label": "P2 无死锁",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P3 终态封闭",
+          "label": "P3 终态封闭",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P4 无困局（可终结）",
+          "label": "P4 无困局（可终结）",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P5 确定性（守卫遮蔽）",
+          "label": "P5 确定性（守卫遮蔽）",
+          "status": "NOT-APPLICABLE",
+          "detail": "no-shadow-candidates"
+        }
+      ]
+    },
+    {
+      "file": "state-machines/sal-approval.fsm.xml",
+      "bean": "sal-approval",
+      "states": 4,
+      "transitions": 6,
+      "checks": [
+        {
+          "id": "C0s stateValueType 已声明",
+          "label": "C0s stateValueType 已声明",
+          "status": "PASS",
+          "detail": "string"
+        },
+        {
+          "id": "S 表达式解析+语义（AST 级）",
+          "label": "S 表达式解析+语义（AST 级）",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "C0 initial 指向已声明状态",
+          "label": "C0 initial 指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "C0b 迁移目标指向已声明状态",
+          "label": "C0b 迁移目标指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P0 迁移 id 全局唯一",
+          "label": "P0 迁移 id 全局唯一",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P1 可达性",
+          "label": "P1 可达性",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P2 无死锁",
+          "label": "P2 无死锁",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P3 终态封闭",
+          "label": "P3 终态封闭",
+          "status": "NOT-APPLICABLE",
+          "detail": "no-final-state"
+        },
+        {
+          "id": "P4 无困局（可终结）",
+          "label": "P4 无困局（可终结）",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "no-final-state"
+        },
+        {
+          "id": "P5 确定性（守卫遮蔽）",
+          "label": "P5 确定性（守卫遮蔽）",
+          "status": "NOT-APPLICABLE",
+          "detail": "no-shadow-candidates"
+        }
+      ]
+    },
+    {
+      "file": "state-machines/generated/ErpApsOperationOrderStateMachine.fsm.xml",
+      "bean": "ErpApsOperationOrderStateMachine",
+      "states": 8,
+      "transitions": 13,
+      "checks": [
+        {
+          "id": "C0s stateValueType 已声明",
+          "label": "C0s stateValueType 已声明",
+          "status": "PASS",
+          "detail": "string"
+        },
+        {
+          "id": "S 表达式解析+语义（AST 级）",
+          "label": "S 表达式解析+语义（AST 级）",
+          "status": "NOT-APPLICABLE",
+          "detail": ""
+        },
+        {
+          "id": "C0 initial 指向已声明状态",
+          "label": "C0 initial 指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "C0b 迁移目标指向已声明状态",
+          "label": "C0b 迁移目标指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P0 迁移 id 全局唯一",
+          "label": "P0 迁移 id 全局唯一",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P1 可达性",
+          "label": "P1 可达性",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P2 无死锁",
+          "label": "P2 无死锁",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P3 终态封闭",
+          "label": "P3 终态封闭",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P4 无困局（可终结）",
+          "label": "P4 无困局（可终结）",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P5 确定性（守卫遮蔽）",
+          "label": "P5 确定性（守卫遮蔽）",
+          "status": "NOT-APPLICABLE",
+          "detail": "no-shadow-candidates"
+        }
+      ]
+    },
+    {
+      "file": "state-machines/generated/ErpAstAssetCapitalizationApprovalStateMachine.fsm.xml",
+      "bean": "ErpAstAssetCapitalizationApprovalStateMachine",
+      "states": 4,
+      "transitions": 6,
+      "checks": [
+        {
+          "id": "C0s stateValueType 已声明",
+          "label": "C0s stateValueType 已声明",
+          "status": "PASS",
+          "detail": "string"
+        },
+        {
+          "id": "S 表达式解析+语义（AST 级）",
+          "label": "S 表达式解析+语义（AST 级）",
+          "status": "NOT-APPLICABLE",
+          "detail": ""
+        },
+        {
+          "id": "C0 initial 指向已声明状态",
+          "label": "C0 initial 指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "C0b 迁移目标指向已声明状态",
+          "label": "C0b 迁移目标指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P0 迁移 id 全局唯一",
+          "label": "P0 迁移 id 全局唯一",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P1 可达性",
+          "label": "P1 可达性",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P2 无死锁",
+          "label": "P2 无死锁",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P3 终态封闭",
+          "label": "P3 终态封闭",
+          "status": "NOT-APPLICABLE",
+          "detail": "no-final-state"
+        },
+        {
+          "id": "P4 无困局（可终结）",
+          "label": "P4 无困局（可终结）",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "no-final-state"
+        },
+        {
+          "id": "P5 确定性（守卫遮蔽）",
+          "label": "P5 确定性（守卫遮蔽）",
+          "status": "NOT-APPLICABLE",
+          "detail": "no-shadow-candidates"
+        }
+      ]
+    },
+    {
+      "file": "state-machines/generated/ErpAstAssetCapitalizationDocumentStateMachine.fsm.xml",
+      "bean": "ErpAstAssetCapitalizationDocumentStateMachine",
+      "states": 3,
+      "transitions": 2,
+      "checks": [
+        {
+          "id": "C0s stateValueType 已声明",
+          "label": "C0s stateValueType 已声明",
+          "status": "PASS",
+          "detail": "string"
+        },
+        {
+          "id": "S 表达式解析+语义（AST 级）",
+          "label": "S 表达式解析+语义（AST 级）",
+          "status": "NOT-APPLICABLE",
+          "detail": ""
+        },
+        {
+          "id": "C0 initial 指向已声明状态",
+          "label": "C0 initial 指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "C0b 迁移目标指向已声明状态",
+          "label": "C0b 迁移目标指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P0 迁移 id 全局唯一",
+          "label": "P0 迁移 id 全局唯一",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P1 可达性",
+          "label": "P1 可达性",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P2 无死锁",
+          "label": "P2 无死锁",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P3 终态封闭",
+          "label": "P3 终态封闭",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P4 无困局（可终结）",
+          "label": "P4 无困局（可终结）",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P5 确定性（守卫遮蔽）",
+          "label": "P5 确定性（守卫遮蔽）",
+          "status": "NOT-APPLICABLE",
+          "detail": "no-shadow-candidates"
+        }
+      ]
+    },
+    {
+      "file": "state-machines/generated/ErpAstAssetStateMachine.fsm.xml",
+      "bean": "ErpAstAssetStateMachine",
+      "states": 5,
+      "transitions": 11,
+      "checks": [
+        {
+          "id": "C0s stateValueType 已声明",
+          "label": "C0s stateValueType 已声明",
+          "status": "PASS",
+          "detail": "string"
+        },
+        {
+          "id": "S 表达式解析+语义（AST 级）",
+          "label": "S 表达式解析+语义（AST 级）",
+          "status": "NOT-APPLICABLE",
+          "detail": ""
+        },
+        {
+          "id": "C0 initial 指向已声明状态",
+          "label": "C0 initial 指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "C0b 迁移目标指向已声明状态",
+          "label": "C0b 迁移目标指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P0 迁移 id 全局唯一",
+          "label": "P0 迁移 id 全局唯一",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P1 可达性",
+          "label": "P1 可达性",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P2 无死锁",
+          "label": "P2 无死锁",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P3 终态封闭",
+          "label": "P3 终态封闭",
+          "status": "NOT-APPLICABLE",
+          "detail": "no-final-state"
+        },
+        {
+          "id": "P4 无困局（可终结）",
+          "label": "P4 无困局（可终结）",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "no-final-state"
+        },
+        {
+          "id": "P5 确定性（守卫遮蔽）",
+          "label": "P5 确定性（守卫遮蔽）",
+          "status": "NOT-APPLICABLE",
+          "detail": "no-shadow-candidates"
+        }
+      ]
+    },
+    {
+      "file": "state-machines/generated/ErpAstDepreciationScheduleStateMachine.fsm.xml",
+      "bean": "ErpAstDepreciationScheduleStateMachine",
+      "states": 4,
+      "transitions": 4,
+      "checks": [
+        {
+          "id": "C0s stateValueType 已声明",
+          "label": "C0s stateValueType 已声明",
+          "status": "PASS",
+          "detail": "string"
+        },
+        {
+          "id": "S 表达式解析+语义（AST 级）",
+          "label": "S 表达式解析+语义（AST 级）",
+          "status": "NOT-APPLICABLE",
+          "detail": ""
+        },
+        {
+          "id": "C0 initial 指向已声明状态",
+          "label": "C0 initial 指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "C0b 迁移目标指向已声明状态",
+          "label": "C0b 迁移目标指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P0 迁移 id 全局唯一",
+          "label": "P0 迁移 id 全局唯一",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P1 可达性",
+          "label": "P1 可达性",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P2 无死锁",
+          "label": "P2 无死锁",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P3 终态封闭",
+          "label": "P3 终态封闭",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P4 无困局（可终结）",
+          "label": "P4 无困局（可终结）",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P5 确定性（守卫遮蔽）",
+          "label": "P5 确定性（守卫遮蔽）",
+          "status": "NOT-APPLICABLE",
+          "detail": "no-shadow-candidates"
+        }
+      ]
+    },
+    {
+      "file": "state-machines/generated/ErpAstDisposalApprovalStateMachine.fsm.xml",
+      "bean": "ErpAstDisposalApprovalStateMachine",
+      "states": 4,
+      "transitions": 6,
+      "checks": [
+        {
+          "id": "C0s stateValueType 已声明",
+          "label": "C0s stateValueType 已声明",
+          "status": "PASS",
+          "detail": "string"
+        },
+        {
+          "id": "S 表达式解析+语义（AST 级）",
+          "label": "S 表达式解析+语义（AST 级）",
+          "status": "NOT-APPLICABLE",
+          "detail": ""
+        },
+        {
+          "id": "C0 initial 指向已声明状态",
+          "label": "C0 initial 指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "C0b 迁移目标指向已声明状态",
+          "label": "C0b 迁移目标指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P0 迁移 id 全局唯一",
+          "label": "P0 迁移 id 全局唯一",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P1 可达性",
+          "label": "P1 可达性",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P2 无死锁",
+          "label": "P2 无死锁",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P3 终态封闭",
+          "label": "P3 终态封闭",
+          "status": "NOT-APPLICABLE",
+          "detail": "no-final-state"
+        },
+        {
+          "id": "P4 无困局（可终结）",
+          "label": "P4 无困局（可终结）",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "no-final-state"
+        },
+        {
+          "id": "P5 确定性（守卫遮蔽）",
+          "label": "P5 确定性（守卫遮蔽）",
+          "status": "NOT-APPLICABLE",
+          "detail": "no-shadow-candidates"
+        }
+      ]
+    },
+    {
+      "file": "state-machines/generated/ErpAstDisposalDocumentStateMachine.fsm.xml",
+      "bean": "ErpAstDisposalDocumentStateMachine",
+      "states": 2,
+      "transitions": 1,
+      "checks": [
+        {
+          "id": "C0s stateValueType 已声明",
+          "label": "C0s stateValueType 已声明",
+          "status": "PASS",
+          "detail": "string"
+        },
+        {
+          "id": "S 表达式解析+语义（AST 级）",
+          "label": "S 表达式解析+语义（AST 级）",
+          "status": "NOT-APPLICABLE",
+          "detail": ""
+        },
+        {
+          "id": "C0 initial 指向已声明状态",
+          "label": "C0 initial 指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "C0b 迁移目标指向已声明状态",
+          "label": "C0b 迁移目标指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P0 迁移 id 全局唯一",
+          "label": "P0 迁移 id 全局唯一",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P1 可达性",
+          "label": "P1 可达性",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P2 无死锁",
+          "label": "P2 无死锁",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P3 终态封闭",
+          "label": "P3 终态封闭",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P4 无困局（可终结）",
+          "label": "P4 无困局（可终结）",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P5 确定性（守卫遮蔽）",
+          "label": "P5 确定性（守卫遮蔽）",
+          "status": "NOT-APPLICABLE",
+          "detail": "no-shadow-candidates"
+        }
+      ]
+    },
+    {
+      "file": "state-machines/generated/ErpAstInventoryStateMachine.fsm.xml",
+      "bean": "ErpAstInventoryStateMachine",
+      "states": 5,
+      "transitions": 6,
+      "checks": [
+        {
+          "id": "C0s stateValueType 已声明",
+          "label": "C0s stateValueType 已声明",
+          "status": "PASS",
+          "detail": "string"
+        },
+        {
+          "id": "S 表达式解析+语义（AST 级）",
+          "label": "S 表达式解析+语义（AST 级）",
+          "status": "NOT-APPLICABLE",
+          "detail": ""
+        },
+        {
+          "id": "C0 initial 指向已声明状态",
+          "label": "C0 initial 指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "C0b 迁移目标指向已声明状态",
+          "label": "C0b 迁移目标指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P0 迁移 id 全局唯一",
+          "label": "P0 迁移 id 全局唯一",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P1 可达性",
+          "label": "P1 可达性",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P2 无死锁",
+          "label": "P2 无死锁",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P3 终态封闭",
+          "label": "P3 终态封闭",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P4 无困局（可终结）",
+          "label": "P4 无困局（可终结）",
+          "status": "FAIL",
+          "detail": "POSTED,RECONCILING"
+        },
+        {
+          "id": "P5 确定性（守卫遮蔽）",
+          "label": "P5 确定性（守卫遮蔽）",
+          "status": "NOT-APPLICABLE",
+          "detail": "no-shadow-candidates"
+        }
+      ]
+    },
+    {
+      "file": "state-machines/generated/ErpAstMaintenanceStateMachine.fsm.xml",
+      "bean": "ErpAstMaintenanceStateMachine",
+      "states": 6,
+      "transitions": 7,
+      "checks": [
+        {
+          "id": "C0s stateValueType 已声明",
+          "label": "C0s stateValueType 已声明",
+          "status": "PASS",
+          "detail": "string"
+        },
+        {
+          "id": "S 表达式解析+语义（AST 级）",
+          "label": "S 表达式解析+语义（AST 级）",
+          "status": "NOT-APPLICABLE",
+          "detail": ""
+        },
+        {
+          "id": "C0 initial 指向已声明状态",
+          "label": "C0 initial 指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "C0b 迁移目标指向已声明状态",
+          "label": "C0b 迁移目标指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P0 迁移 id 全局唯一",
+          "label": "P0 迁移 id 全局唯一",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P1 可达性",
+          "label": "P1 可达性",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P2 无死锁",
+          "label": "P2 无死锁",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P3 终态封闭",
+          "label": "P3 终态封闭",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P4 无困局（可终结）",
+          "label": "P4 无困局（可终结）",
+          "status": "FAIL",
+          "detail": "COMPLETED,IN_PROGRESS,POSTED"
+        },
+        {
+          "id": "P5 确定性（守卫遮蔽）",
+          "label": "P5 确定性（守卫遮蔽）",
+          "status": "NOT-APPLICABLE",
+          "detail": "no-shadow-candidates"
+        }
+      ]
+    },
+    {
+      "file": "state-machines/generated/ErpAstMergeApprovalStateMachine.fsm.xml",
+      "bean": "ErpAstMergeApprovalStateMachine",
+      "states": 4,
+      "transitions": 6,
+      "checks": [
+        {
+          "id": "C0s stateValueType 已声明",
+          "label": "C0s stateValueType 已声明",
+          "status": "PASS",
+          "detail": "string"
+        },
+        {
+          "id": "S 表达式解析+语义（AST 级）",
+          "label": "S 表达式解析+语义（AST 级）",
+          "status": "NOT-APPLICABLE",
+          "detail": ""
+        },
+        {
+          "id": "C0 initial 指向已声明状态",
+          "label": "C0 initial 指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "C0b 迁移目标指向已声明状态",
+          "label": "C0b 迁移目标指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P0 迁移 id 全局唯一",
+          "label": "P0 迁移 id 全局唯一",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P1 可达性",
+          "label": "P1 可达性",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P2 无死锁",
+          "label": "P2 无死锁",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P3 终态封闭",
+          "label": "P3 终态封闭",
+          "status": "NOT-APPLICABLE",
+          "detail": "no-final-state"
+        },
+        {
+          "id": "P4 无困局（可终结）",
+          "label": "P4 无困局（可终结）",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "no-final-state"
+        },
+        {
+          "id": "P5 确定性（守卫遮蔽）",
+          "label": "P5 确定性（守卫遮蔽）",
+          "status": "NOT-APPLICABLE",
+          "detail": "no-shadow-candidates"
+        }
+      ]
+    },
+    {
+      "file": "state-machines/generated/ErpAstMergeDocumentStateMachine.fsm.xml",
+      "bean": "ErpAstMergeDocumentStateMachine",
+      "states": 2,
+      "transitions": 1,
+      "checks": [
+        {
+          "id": "C0s stateValueType 已声明",
+          "label": "C0s stateValueType 已声明",
+          "status": "PASS",
+          "detail": "string"
+        },
+        {
+          "id": "S 表达式解析+语义（AST 级）",
+          "label": "S 表达式解析+语义（AST 级）",
+          "status": "NOT-APPLICABLE",
+          "detail": ""
+        },
+        {
+          "id": "C0 initial 指向已声明状态",
+          "label": "C0 initial 指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "C0b 迁移目标指向已声明状态",
+          "label": "C0b 迁移目标指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P0 迁移 id 全局唯一",
+          "label": "P0 迁移 id 全局唯一",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P1 可达性",
+          "label": "P1 可达性",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P2 无死锁",
+          "label": "P2 无死锁",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P3 终态封闭",
+          "label": "P3 终态封闭",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P4 无困局（可终结）",
+          "label": "P4 无困局（可终结）",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P5 确定性（守卫遮蔽）",
+          "label": "P5 确定性（守卫遮蔽）",
+          "status": "NOT-APPLICABLE",
+          "detail": "no-shadow-candidates"
+        }
+      ]
+    },
+    {
+      "file": "state-machines/generated/ErpAstMovementApprovalStateMachine.fsm.xml",
+      "bean": "ErpAstMovementApprovalStateMachine",
+      "states": 4,
+      "transitions": 6,
+      "checks": [
+        {
+          "id": "C0s stateValueType 已声明",
+          "label": "C0s stateValueType 已声明",
+          "status": "PASS",
+          "detail": "string"
+        },
+        {
+          "id": "S 表达式解析+语义（AST 级）",
+          "label": "S 表达式解析+语义（AST 级）",
+          "status": "NOT-APPLICABLE",
+          "detail": ""
+        },
+        {
+          "id": "C0 initial 指向已声明状态",
+          "label": "C0 initial 指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "C0b 迁移目标指向已声明状态",
+          "label": "C0b 迁移目标指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P0 迁移 id 全局唯一",
+          "label": "P0 迁移 id 全局唯一",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P1 可达性",
+          "label": "P1 可达性",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P2 无死锁",
+          "label": "P2 无死锁",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P3 终态封闭",
+          "label": "P3 终态封闭",
+          "status": "NOT-APPLICABLE",
+          "detail": "no-final-state"
+        },
+        {
+          "id": "P4 无困局（可终结）",
+          "label": "P4 无困局（可终结）",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "no-final-state"
+        },
+        {
+          "id": "P5 确定性（守卫遮蔽）",
+          "label": "P5 确定性（守卫遮蔽）",
+          "status": "NOT-APPLICABLE",
+          "detail": "no-shadow-candidates"
+        }
+      ]
+    },
+    {
+      "file": "state-machines/generated/ErpAstSplitApprovalStateMachine.fsm.xml",
+      "bean": "ErpAstSplitApprovalStateMachine",
+      "states": 4,
+      "transitions": 6,
+      "checks": [
+        {
+          "id": "C0s stateValueType 已声明",
+          "label": "C0s stateValueType 已声明",
+          "status": "PASS",
+          "detail": "string"
+        },
+        {
+          "id": "S 表达式解析+语义（AST 级）",
+          "label": "S 表达式解析+语义（AST 级）",
+          "status": "NOT-APPLICABLE",
+          "detail": ""
+        },
+        {
+          "id": "C0 initial 指向已声明状态",
+          "label": "C0 initial 指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "C0b 迁移目标指向已声明状态",
+          "label": "C0b 迁移目标指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P0 迁移 id 全局唯一",
+          "label": "P0 迁移 id 全局唯一",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P1 可达性",
+          "label": "P1 可达性",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P2 无死锁",
+          "label": "P2 无死锁",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P3 终态封闭",
+          "label": "P3 终态封闭",
+          "status": "NOT-APPLICABLE",
+          "detail": "no-final-state"
+        },
+        {
+          "id": "P4 无困局（可终结）",
+          "label": "P4 无困局（可终结）",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "no-final-state"
+        },
+        {
+          "id": "P5 确定性（守卫遮蔽）",
+          "label": "P5 确定性（守卫遮蔽）",
+          "status": "NOT-APPLICABLE",
+          "detail": "no-shadow-candidates"
+        }
+      ]
+    },
+    {
+      "file": "state-machines/generated/ErpAstSplitDocumentStateMachine.fsm.xml",
+      "bean": "ErpAstSplitDocumentStateMachine",
+      "states": 2,
+      "transitions": 1,
+      "checks": [
+        {
+          "id": "C0s stateValueType 已声明",
+          "label": "C0s stateValueType 已声明",
+          "status": "PASS",
+          "detail": "string"
+        },
+        {
+          "id": "S 表达式解析+语义（AST 级）",
+          "label": "S 表达式解析+语义（AST 级）",
+          "status": "NOT-APPLICABLE",
+          "detail": ""
+        },
+        {
+          "id": "C0 initial 指向已声明状态",
+          "label": "C0 initial 指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "C0b 迁移目标指向已声明状态",
+          "label": "C0b 迁移目标指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P0 迁移 id 全局唯一",
+          "label": "P0 迁移 id 全局唯一",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P1 可达性",
+          "label": "P1 可达性",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P2 无死锁",
+          "label": "P2 无死锁",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P3 终态封闭",
+          "label": "P3 终态封闭",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P4 无困局（可终结）",
+          "label": "P4 无困局（可终结）",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P5 确定性（守卫遮蔽）",
+          "label": "P5 确定性（守卫遮蔽）",
+          "status": "NOT-APPLICABLE",
+          "detail": "no-shadow-candidates"
+        }
+      ]
+    },
+    {
+      "file": "state-machines/generated/ErpAstValueAdjustmentApprovalStateMachine.fsm.xml",
+      "bean": "ErpAstValueAdjustmentApprovalStateMachine",
+      "states": 4,
+      "transitions": 6,
+      "checks": [
+        {
+          "id": "C0s stateValueType 已声明",
+          "label": "C0s stateValueType 已声明",
+          "status": "PASS",
+          "detail": "string"
+        },
+        {
+          "id": "S 表达式解析+语义（AST 级）",
+          "label": "S 表达式解析+语义（AST 级）",
+          "status": "NOT-APPLICABLE",
+          "detail": ""
+        },
+        {
+          "id": "C0 initial 指向已声明状态",
+          "label": "C0 initial 指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "C0b 迁移目标指向已声明状态",
+          "label": "C0b 迁移目标指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P0 迁移 id 全局唯一",
+          "label": "P0 迁移 id 全局唯一",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P1 可达性",
+          "label": "P1 可达性",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P2 无死锁",
+          "label": "P2 无死锁",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P3 终态封闭",
+          "label": "P3 终态封闭",
+          "status": "NOT-APPLICABLE",
+          "detail": "no-final-state"
+        },
+        {
+          "id": "P4 无困局（可终结）",
+          "label": "P4 无困局（可终结）",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "no-final-state"
+        },
+        {
+          "id": "P5 确定性（守卫遮蔽）",
+          "label": "P5 确定性（守卫遮蔽）",
+          "status": "NOT-APPLICABLE",
+          "detail": "no-shadow-candidates"
+        }
+      ]
+    },
+    {
+      "file": "state-machines/generated/ErpAstValueAdjustmentDocumentStateMachine.fsm.xml",
+      "bean": "ErpAstValueAdjustmentDocumentStateMachine",
+      "states": 3,
+      "transitions": 2,
+      "checks": [
+        {
+          "id": "C0s stateValueType 已声明",
+          "label": "C0s stateValueType 已声明",
+          "status": "PASS",
+          "detail": "string"
+        },
+        {
+          "id": "S 表达式解析+语义（AST 级）",
+          "label": "S 表达式解析+语义（AST 级）",
+          "status": "NOT-APPLICABLE",
+          "detail": ""
+        },
+        {
+          "id": "C0 initial 指向已声明状态",
+          "label": "C0 initial 指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "C0b 迁移目标指向已声明状态",
+          "label": "C0b 迁移目标指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P0 迁移 id 全局唯一",
+          "label": "P0 迁移 id 全局唯一",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P1 可达性",
+          "label": "P1 可达性",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P2 无死锁",
+          "label": "P2 无死锁",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P3 终态封闭",
+          "label": "P3 终态封闭",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P4 无困局（可终结）",
+          "label": "P4 无困局（可终结）",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P5 确定性（守卫遮蔽）",
+          "label": "P5 确定性（守卫遮蔽）",
+          "status": "NOT-APPLICABLE",
+          "detail": "no-shadow-candidates"
+        }
+      ]
+    },
+    {
+      "file": "state-machines/generated/ErpB2bAsnStateMachine.fsm.xml",
+      "bean": "ErpB2bAsnStateMachine",
+      "states": 3,
+      "transitions": 2,
+      "checks": [
+        {
+          "id": "C0s stateValueType 已声明",
+          "label": "C0s stateValueType 已声明",
+          "status": "PASS",
+          "detail": "string"
+        },
+        {
+          "id": "S 表达式解析+语义（AST 级）",
+          "label": "S 表达式解析+语义（AST 级）",
+          "status": "NOT-APPLICABLE",
+          "detail": ""
+        },
+        {
+          "id": "C0 initial 指向已声明状态",
+          "label": "C0 initial 指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "C0b 迁移目标指向已声明状态",
+          "label": "C0b 迁移目标指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P0 迁移 id 全局唯一",
+          "label": "P0 迁移 id 全局唯一",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P1 可达性",
+          "label": "P1 可达性",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P2 无死锁",
+          "label": "P2 无死锁",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P3 终态封闭",
+          "label": "P3 终态封闭",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P4 无困局（可终结）",
+          "label": "P4 无困局（可终结）",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P5 确定性（守卫遮蔽）",
+          "label": "P5 确定性（守卫遮蔽）",
+          "status": "NOT-APPLICABLE",
+          "detail": "no-shadow-candidates"
+        }
+      ]
+    },
+    {
+      "file": "state-machines/generated/ErpB2bEdiDocStateMachine.fsm.xml",
+      "bean": "ErpB2bEdiDocStateMachine",
+      "states": 7,
+      "transitions": 11,
+      "checks": [
+        {
+          "id": "C0s stateValueType 已声明",
+          "label": "C0s stateValueType 已声明",
+          "status": "PASS",
+          "detail": "string"
+        },
+        {
+          "id": "S 表达式解析+语义（AST 级）",
+          "label": "S 表达式解析+语义（AST 级）",
+          "status": "NOT-APPLICABLE",
+          "detail": ""
+        },
+        {
+          "id": "C0 initial 指向已声明状态",
+          "label": "C0 initial 指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "C0b 迁移目标指向已声明状态",
+          "label": "C0b 迁移目标指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P0 迁移 id 全局唯一",
+          "label": "P0 迁移 id 全局唯一",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P1 可达性",
+          "label": "P1 可达性",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P2 无死锁",
+          "label": "P2 无死锁",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P3 终态封闭",
+          "label": "P3 终态封闭",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P4 无困局（可终结）",
+          "label": "P4 无困局（可终结）",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P5 确定性（守卫遮蔽）",
+          "label": "P5 确定性（守卫遮蔽）",
+          "status": "FAIL",
+          "detail": "ERROR::retry"
+        }
+      ]
+    },
+    {
+      "file": "state-machines/generated/ErpB2bPartnerProfileStateMachine.fsm.xml",
+      "bean": "ErpB2bPartnerProfileStateMachine",
+      "states": 6,
+      "transitions": 12,
+      "checks": [
+        {
+          "id": "C0s stateValueType 已声明",
+          "label": "C0s stateValueType 已声明",
+          "status": "PASS",
+          "detail": "string"
+        },
+        {
+          "id": "S 表达式解析+语义（AST 级）",
+          "label": "S 表达式解析+语义（AST 级）",
+          "status": "NOT-APPLICABLE",
+          "detail": ""
+        },
+        {
+          "id": "C0 initial 指向已声明状态",
+          "label": "C0 initial 指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "C0b 迁移目标指向已声明状态",
+          "label": "C0b 迁移目标指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P0 迁移 id 全局唯一",
+          "label": "P0 迁移 id 全局唯一",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P1 可达性",
+          "label": "P1 可达性",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P2 无死锁",
+          "label": "P2 无死锁",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P3 终态封闭",
+          "label": "P3 终态封闭",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P4 无困局（可终结）",
+          "label": "P4 无困局（可终结）",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P5 确定性（守卫遮蔽）",
+          "label": "P5 确定性（守卫遮蔽）",
+          "status": "NOT-APPLICABLE",
+          "detail": "no-shadow-candidates"
+        }
+      ]
+    },
+    {
+      "file": "state-machines/generated/ErpCrmEventStateMachine.fsm.xml",
+      "bean": "ErpCrmEventStateMachine",
+      "states": 3,
+      "transitions": 2,
+      "checks": [
+        {
+          "id": "C0s stateValueType 已声明",
+          "label": "C0s stateValueType 已声明",
+          "status": "PASS",
+          "detail": "string"
+        },
+        {
+          "id": "S 表达式解析+语义（AST 级）",
+          "label": "S 表达式解析+语义（AST 级）",
+          "status": "NOT-APPLICABLE",
+          "detail": ""
+        },
+        {
+          "id": "C0 initial 指向已声明状态",
+          "label": "C0 initial 指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "C0b 迁移目标指向已声明状态",
+          "label": "C0b 迁移目标指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P0 迁移 id 全局唯一",
+          "label": "P0 迁移 id 全局唯一",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P1 可达性",
+          "label": "P1 可达性",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P2 无死锁",
+          "label": "P2 无死锁",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P3 终态封闭",
+          "label": "P3 终态封闭",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P4 无困局（可终结）",
+          "label": "P4 无困局（可终结）",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P5 确定性（守卫遮蔽）",
+          "label": "P5 确定性（守卫遮蔽）",
+          "status": "NOT-APPLICABLE",
+          "detail": "no-shadow-candidates"
+        }
+      ]
+    },
+    {
+      "file": "state-machines/generated/ErpCrmLeadStateMachine.fsm.xml",
+      "bean": "ErpCrmLeadStateMachine",
+      "states": 5,
+      "transitions": 7,
+      "checks": [
+        {
+          "id": "C0s stateValueType 已声明",
+          "label": "C0s stateValueType 已声明",
+          "status": "PASS",
+          "detail": "string"
+        },
+        {
+          "id": "S 表达式解析+语义（AST 级）",
+          "label": "S 表达式解析+语义（AST 级）",
+          "status": "NOT-APPLICABLE",
+          "detail": ""
+        },
+        {
+          "id": "C0 initial 指向已声明状态",
+          "label": "C0 initial 指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "C0b 迁移目标指向已声明状态",
+          "label": "C0b 迁移目标指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P0 迁移 id 全局唯一",
+          "label": "P0 迁移 id 全局唯一",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P1 可达性",
+          "label": "P1 可达性",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P2 无死锁",
+          "label": "P2 无死锁",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P3 终态封闭",
+          "label": "P3 终态封闭",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P4 无困局（可终结）",
+          "label": "P4 无困局（可终结）",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P5 确定性（守卫遮蔽）",
+          "label": "P5 确定性（守卫遮蔽）",
+          "status": "NOT-APPLICABLE",
+          "detail": "no-shadow-candidates"
+        }
+      ]
+    },
+    {
+      "file": "state-machines/generated/ErpCsTicketStateMachine.fsm.xml",
+      "bean": "ErpCsTicketStateMachine",
+      "states": 6,
+      "transitions": 9,
+      "checks": [
+        {
+          "id": "C0s stateValueType 已声明",
+          "label": "C0s stateValueType 已声明",
+          "status": "PASS",
+          "detail": "string"
+        },
+        {
+          "id": "S 表达式解析+语义（AST 级）",
+          "label": "S 表达式解析+语义（AST 级）",
+          "status": "NOT-APPLICABLE",
+          "detail": ""
+        },
+        {
+          "id": "C0 initial 指向已声明状态",
+          "label": "C0 initial 指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "C0b 迁移目标指向已声明状态",
+          "label": "C0b 迁移目标指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P0 迁移 id 全局唯一",
+          "label": "P0 迁移 id 全局唯一",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P1 可达性",
+          "label": "P1 可达性",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P2 无死锁",
+          "label": "P2 无死锁",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P3 终态封闭",
+          "label": "P3 终态封闭",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P4 无困局（可终结）",
+          "label": "P4 无困局（可终结）",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P5 确定性（守卫遮蔽）",
+          "label": "P5 确定性（守卫遮蔽）",
+          "status": "NOT-APPLICABLE",
+          "detail": "no-shadow-candidates"
+        }
+      ]
+    },
+    {
+      "file": "state-machines/generated/ErpCtContractStateMachine.fsm.xml",
+      "bean": "ErpCtContractStateMachine",
+      "states": 6,
+      "transitions": 9,
+      "checks": [
+        {
+          "id": "C0s stateValueType 已声明",
+          "label": "C0s stateValueType 已声明",
+          "status": "PASS",
+          "detail": "string"
+        },
+        {
+          "id": "S 表达式解析+语义（AST 级）",
+          "label": "S 表达式解析+语义（AST 级）",
+          "status": "NOT-APPLICABLE",
+          "detail": ""
+        },
+        {
+          "id": "C0 initial 指向已声明状态",
+          "label": "C0 initial 指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "C0b 迁移目标指向已声明状态",
+          "label": "C0b 迁移目标指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P0 迁移 id 全局唯一",
+          "label": "P0 迁移 id 全局唯一",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P1 可达性",
+          "label": "P1 可达性",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P2 无死锁",
+          "label": "P2 无死锁",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P3 终态封闭",
+          "label": "P3 终态封闭",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P4 无困局（可终结）",
+          "label": "P4 无困局（可终结）",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P5 确定性（守卫遮蔽）",
+          "label": "P5 确定性（守卫遮蔽）",
+          "status": "NOT-APPLICABLE",
+          "detail": "no-shadow-candidates"
+        }
+      ]
+    },
+    {
+      "file": "state-machines/generated/ErpCtContractVersionStateMachine.fsm.xml",
+      "bean": "ErpCtContractVersionStateMachine",
+      "states": 3,
+      "transitions": 2,
+      "checks": [
+        {
+          "id": "C0s stateValueType 已声明",
+          "label": "C0s stateValueType 已声明",
+          "status": "PASS",
+          "detail": "string"
+        },
+        {
+          "id": "S 表达式解析+语义（AST 级）",
+          "label": "S 表达式解析+语义（AST 级）",
+          "status": "NOT-APPLICABLE",
+          "detail": ""
+        },
+        {
+          "id": "C0 initial 指向已声明状态",
+          "label": "C0 initial 指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "C0b 迁移目标指向已声明状态",
+          "label": "C0b 迁移目标指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P0 迁移 id 全局唯一",
+          "label": "P0 迁移 id 全局唯一",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P1 可达性",
+          "label": "P1 可达性",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P2 无死锁",
+          "label": "P2 无死锁",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P3 终态封闭",
+          "label": "P3 终态封闭",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P4 无困局（可终结）",
+          "label": "P4 无困局（可终结）",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P5 确定性（守卫遮蔽）",
+          "label": "P5 确定性（守卫遮蔽）",
+          "status": "NOT-APPLICABLE",
+          "detail": "no-shadow-candidates"
+        }
+      ]
+    },
+    {
+      "file": "state-machines/generated/ErpCtRebateAgreementStateMachine.fsm.xml",
+      "bean": "ErpCtRebateAgreementStateMachine",
+      "states": 2,
+      "transitions": 1,
+      "checks": [
+        {
+          "id": "C0s stateValueType 已声明",
+          "label": "C0s stateValueType 已声明",
+          "status": "PASS",
+          "detail": "string"
+        },
+        {
+          "id": "S 表达式解析+语义（AST 级）",
+          "label": "S 表达式解析+语义（AST 级）",
+          "status": "NOT-APPLICABLE",
+          "detail": ""
+        },
+        {
+          "id": "C0 initial 指向已声明状态",
+          "label": "C0 initial 指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "C0b 迁移目标指向已声明状态",
+          "label": "C0b 迁移目标指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P0 迁移 id 全局唯一",
+          "label": "P0 迁移 id 全局唯一",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P1 可达性",
+          "label": "P1 可达性",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P2 无死锁",
+          "label": "P2 无死锁",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P3 终态封闭",
+          "label": "P3 终态封闭",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P4 无困局（可终结）",
+          "label": "P4 无困局（可终结）",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P5 确定性（守卫遮蔽）",
+          "label": "P5 确定性（守卫遮蔽）",
+          "status": "NOT-APPLICABLE",
+          "detail": "no-shadow-candidates"
+        }
+      ]
+    },
+    {
+      "file": "state-machines/generated/ErpCtRebateSettlementStateMachine.fsm.xml",
+      "bean": "ErpCtRebateSettlementStateMachine",
+      "states": 2,
+      "transitions": 1,
+      "checks": [
+        {
+          "id": "C0s stateValueType 已声明",
+          "label": "C0s stateValueType 已声明",
+          "status": "PASS",
+          "detail": "string"
+        },
+        {
+          "id": "S 表达式解析+语义（AST 级）",
+          "label": "S 表达式解析+语义（AST 级）",
+          "status": "NOT-APPLICABLE",
+          "detail": ""
+        },
+        {
+          "id": "C0 initial 指向已声明状态",
+          "label": "C0 initial 指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "C0b 迁移目标指向已声明状态",
+          "label": "C0b 迁移目标指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P0 迁移 id 全局唯一",
+          "label": "P0 迁移 id 全局唯一",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P1 可达性",
+          "label": "P1 可达性",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P2 无死锁",
+          "label": "P2 无死锁",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P3 终态封闭",
+          "label": "P3 终态封闭",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P4 无困局（可终结）",
+          "label": "P4 无困局（可终结）",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P5 确定性（守卫遮蔽）",
+          "label": "P5 确定性（守卫遮蔽）",
+          "status": "NOT-APPLICABLE",
+          "detail": "no-shadow-candidates"
+        }
+      ]
+    },
+    {
+      "file": "state-machines/generated/ErpDrpLineStateMachine.fsm.xml",
+      "bean": "ErpDrpLineStateMachine",
+      "states": 4,
+      "transitions": 4,
+      "checks": [
+        {
+          "id": "C0s stateValueType 已声明",
+          "label": "C0s stateValueType 已声明",
+          "status": "PASS",
+          "detail": "string"
+        },
+        {
+          "id": "S 表达式解析+语义（AST 级）",
+          "label": "S 表达式解析+语义（AST 级）",
+          "status": "NOT-APPLICABLE",
+          "detail": ""
+        },
+        {
+          "id": "C0 initial 指向已声明状态",
+          "label": "C0 initial 指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "C0b 迁移目标指向已声明状态",
+          "label": "C0b 迁移目标指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P0 迁移 id 全局唯一",
+          "label": "P0 迁移 id 全局唯一",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P1 可达性",
+          "label": "P1 可达性",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P2 无死锁",
+          "label": "P2 无死锁",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P3 终态封闭",
+          "label": "P3 终态封闭",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P4 无困局（可终结）",
+          "label": "P4 无困局（可终结）",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P5 确定性（守卫遮蔽）",
+          "label": "P5 确定性（守卫遮蔽）",
+          "status": "NOT-APPLICABLE",
+          "detail": "no-shadow-candidates"
+        }
+      ]
+    },
+    {
+      "file": "state-machines/generated/ErpDrpPlanStateMachine.fsm.xml",
+      "bean": "ErpDrpPlanStateMachine",
+      "states": 4,
+      "transitions": 5,
+      "checks": [
+        {
+          "id": "C0s stateValueType 已声明",
+          "label": "C0s stateValueType 已声明",
+          "status": "PASS",
+          "detail": "string"
+        },
+        {
+          "id": "S 表达式解析+语义（AST 级）",
+          "label": "S 表达式解析+语义（AST 级）",
+          "status": "NOT-APPLICABLE",
+          "detail": ""
+        },
+        {
+          "id": "C0 initial 指向已声明状态",
+          "label": "C0 initial 指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "C0b 迁移目标指向已声明状态",
+          "label": "C0b 迁移目标指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P0 迁移 id 全局唯一",
+          "label": "P0 迁移 id 全局唯一",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P1 可达性",
+          "label": "P1 可达性",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P2 无死锁",
+          "label": "P2 无死锁",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P3 终态封闭",
+          "label": "P3 终态封闭",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P4 无困局（可终结）",
+          "label": "P4 无困局（可终结）",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P5 确定性（守卫遮蔽）",
+          "label": "P5 确定性（守卫遮蔽）",
+          "status": "NOT-APPLICABLE",
+          "detail": "no-shadow-candidates"
+        }
+      ]
+    },
+    {
+      "file": "state-machines/generated/ErpFinAccountingPeriodStateMachine.fsm.xml",
+      "bean": "ErpFinAccountingPeriodStateMachine",
+      "states": 5,
+      "transitions": 5,
+      "checks": [
+        {
+          "id": "C0s stateValueType 已声明",
+          "label": "C0s stateValueType 已声明",
+          "status": "PASS",
+          "detail": "string"
+        },
+        {
+          "id": "S 表达式解析+语义（AST 级）",
+          "label": "S 表达式解析+语义（AST 级）",
+          "status": "NOT-APPLICABLE",
+          "detail": ""
+        },
+        {
+          "id": "C0 initial 指向已声明状态",
+          "label": "C0 initial 指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "C0b 迁移目标指向已声明状态",
+          "label": "C0b 迁移目标指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P0 迁移 id 全局唯一",
+          "label": "P0 迁移 id 全局唯一",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P1 可达性",
+          "label": "P1 可达性",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P2 无死锁",
+          "label": "P2 无死锁",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P3 终态封闭",
+          "label": "P3 终态封闭",
+          "status": "NOT-APPLICABLE",
+          "detail": "no-final-state"
+        },
+        {
+          "id": "P4 无困局（可终结）",
+          "label": "P4 无困局（可终结）",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "no-final-state"
+        },
+        {
+          "id": "P5 确定性（守卫遮蔽）",
+          "label": "P5 确定性（守卫遮蔽）",
+          "status": "NOT-APPLICABLE",
+          "detail": "no-shadow-candidates"
+        }
+      ]
+    },
+    {
+      "file": "state-machines/generated/ErpFinBadDebtApprovalStateMachine.fsm.xml",
+      "bean": "ErpFinBadDebtApprovalStateMachine",
+      "states": 4,
+      "transitions": 6,
+      "checks": [
+        {
+          "id": "C0s stateValueType 已声明",
+          "label": "C0s stateValueType 已声明",
+          "status": "PASS",
+          "detail": "string"
+        },
+        {
+          "id": "S 表达式解析+语义（AST 级）",
+          "label": "S 表达式解析+语义（AST 级）",
+          "status": "NOT-APPLICABLE",
+          "detail": ""
+        },
+        {
+          "id": "C0 initial 指向已声明状态",
+          "label": "C0 initial 指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "C0b 迁移目标指向已声明状态",
+          "label": "C0b 迁移目标指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P0 迁移 id 全局唯一",
+          "label": "P0 迁移 id 全局唯一",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P1 可达性",
+          "label": "P1 可达性",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P2 无死锁",
+          "label": "P2 无死锁",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P3 终态封闭",
+          "label": "P3 终态封闭",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P4 无困局（可终结）",
+          "label": "P4 无困局（可终结）",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P5 确定性（守卫遮蔽）",
+          "label": "P5 确定性（守卫遮蔽）",
+          "status": "NOT-APPLICABLE",
+          "detail": "no-shadow-candidates"
+        }
+      ]
+    },
+    {
+      "file": "state-machines/generated/ErpFinBudgetScenarioApprovalStateMachine.fsm.xml",
+      "bean": "ErpFinBudgetScenarioApprovalStateMachine",
+      "states": 4,
+      "transitions": 4,
+      "checks": [
+        {
+          "id": "C0s stateValueType 已声明",
+          "label": "C0s stateValueType 已声明",
+          "status": "PASS",
+          "detail": "string"
+        },
+        {
+          "id": "S 表达式解析+语义（AST 级）",
+          "label": "S 表达式解析+语义（AST 级）",
+          "status": "NOT-APPLICABLE",
+          "detail": ""
+        },
+        {
+          "id": "C0 initial 指向已声明状态",
+          "label": "C0 initial 指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "C0b 迁移目标指向已声明状态",
+          "label": "C0b 迁移目标指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P0 迁移 id 全局唯一",
+          "label": "P0 迁移 id 全局唯一",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P1 可达性",
+          "label": "P1 可达性",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P2 无死锁",
+          "label": "P2 无死锁",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P3 终态封闭",
+          "label": "P3 终态封闭",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P4 无困局（可终结）",
+          "label": "P4 无困局（可终结）",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P5 确定性（守卫遮蔽）",
+          "label": "P5 确定性（守卫遮蔽）",
+          "status": "NOT-APPLICABLE",
+          "detail": "no-shadow-candidates"
+        }
+      ]
+    },
+    {
+      "file": "state-machines/generated/ErpFinBudgetScenarioDocumentStateMachine.fsm.xml",
+      "bean": "ErpFinBudgetScenarioDocumentStateMachine",
+      "states": 6,
+      "transitions": 7,
+      "checks": [
+        {
+          "id": "C0s stateValueType 已声明",
+          "label": "C0s stateValueType 已声明",
+          "status": "PASS",
+          "detail": "string"
+        },
+        {
+          "id": "S 表达式解析+语义（AST 级）",
+          "label": "S 表达式解析+语义（AST 级）",
+          "status": "NOT-APPLICABLE",
+          "detail": ""
+        },
+        {
+          "id": "C0 initial 指向已声明状态",
+          "label": "C0 initial 指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "C0b 迁移目标指向已声明状态",
+          "label": "C0b 迁移目标指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P0 迁移 id 全局唯一",
+          "label": "P0 迁移 id 全局唯一",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P1 可达性",
+          "label": "P1 可达性",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P2 无死锁",
+          "label": "P2 无死锁",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P3 终态封闭",
+          "label": "P3 终态封闭",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P4 无困局（可终结）",
+          "label": "P4 无困局（可终结）",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P5 确定性（守卫遮蔽）",
+          "label": "P5 确定性（守卫遮蔽）",
+          "status": "NOT-APPLICABLE",
+          "detail": "no-shadow-candidates"
+        }
+      ]
+    },
+    {
+      "file": "state-machines/generated/ErpFinEmployeeAdvanceApprovalStateMachine.fsm.xml",
+      "bean": "ErpFinEmployeeAdvanceApprovalStateMachine",
+      "states": 4,
+      "transitions": 6,
+      "checks": [
+        {
+          "id": "C0s stateValueType 已声明",
+          "label": "C0s stateValueType 已声明",
+          "status": "PASS",
+          "detail": "string"
+        },
+        {
+          "id": "S 表达式解析+语义（AST 级）",
+          "label": "S 表达式解析+语义（AST 级）",
+          "status": "NOT-APPLICABLE",
+          "detail": ""
+        },
+        {
+          "id": "C0 initial 指向已声明状态",
+          "label": "C0 initial 指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "C0b 迁移目标指向已声明状态",
+          "label": "C0b 迁移目标指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P0 迁移 id 全局唯一",
+          "label": "P0 迁移 id 全局唯一",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P1 可达性",
+          "label": "P1 可达性",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P2 无死锁",
+          "label": "P2 无死锁",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P3 终态封闭",
+          "label": "P3 终态封闭",
+          "status": "NOT-APPLICABLE",
+          "detail": "no-final-state"
+        },
+        {
+          "id": "P4 无困局（可终结）",
+          "label": "P4 无困局（可终结）",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "no-final-state"
+        },
+        {
+          "id": "P5 确定性（守卫遮蔽）",
+          "label": "P5 确定性（守卫遮蔽）",
+          "status": "NOT-APPLICABLE",
+          "detail": "no-shadow-candidates"
+        }
+      ]
+    },
+    {
+      "file": "state-machines/generated/ErpFinEmployeeAdvanceDocumentStateMachine.fsm.xml",
+      "bean": "ErpFinEmployeeAdvanceDocumentStateMachine",
+      "states": 2,
+      "transitions": 1,
+      "checks": [
+        {
+          "id": "C0s stateValueType 已声明",
+          "label": "C0s stateValueType 已声明",
+          "status": "PASS",
+          "detail": "string"
+        },
+        {
+          "id": "S 表达式解析+语义（AST 级）",
+          "label": "S 表达式解析+语义（AST 级）",
+          "status": "NOT-APPLICABLE",
+          "detail": ""
+        },
+        {
+          "id": "C0 initial 指向已声明状态",
+          "label": "C0 initial 指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "C0b 迁移目标指向已声明状态",
+          "label": "C0b 迁移目标指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P0 迁移 id 全局唯一",
+          "label": "P0 迁移 id 全局唯一",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P1 可达性",
+          "label": "P1 可达性",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P2 无死锁",
+          "label": "P2 无死锁",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P3 终态封闭",
+          "label": "P3 终态封闭",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P4 无困局（可终结）",
+          "label": "P4 无困局（可终结）",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P5 确定性（守卫遮蔽）",
+          "label": "P5 确定性（守卫遮蔽）",
+          "status": "NOT-APPLICABLE",
+          "detail": "no-shadow-candidates"
+        }
+      ]
+    },
+    {
+      "file": "state-machines/generated/ErpFinExpenseClaimApprovalStateMachine.fsm.xml",
+      "bean": "ErpFinExpenseClaimApprovalStateMachine",
+      "states": 4,
+      "transitions": 6,
+      "checks": [
+        {
+          "id": "C0s stateValueType 已声明",
+          "label": "C0s stateValueType 已声明",
+          "status": "PASS",
+          "detail": "string"
+        },
+        {
+          "id": "S 表达式解析+语义（AST 级）",
+          "label": "S 表达式解析+语义（AST 级）",
+          "status": "NOT-APPLICABLE",
+          "detail": ""
+        },
+        {
+          "id": "C0 initial 指向已声明状态",
+          "label": "C0 initial 指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "C0b 迁移目标指向已声明状态",
+          "label": "C0b 迁移目标指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P0 迁移 id 全局唯一",
+          "label": "P0 迁移 id 全局唯一",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P1 可达性",
+          "label": "P1 可达性",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P2 无死锁",
+          "label": "P2 无死锁",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P3 终态封闭",
+          "label": "P3 终态封闭",
+          "status": "NOT-APPLICABLE",
+          "detail": "no-final-state"
+        },
+        {
+          "id": "P4 无困局（可终结）",
+          "label": "P4 无困局（可终结）",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "no-final-state"
+        },
+        {
+          "id": "P5 确定性（守卫遮蔽）",
+          "label": "P5 确定性（守卫遮蔽）",
+          "status": "NOT-APPLICABLE",
+          "detail": "no-shadow-candidates"
+        }
+      ]
+    },
+    {
+      "file": "state-machines/generated/ErpFinExpenseClaimDocumentStateMachine.fsm.xml",
+      "bean": "ErpFinExpenseClaimDocumentStateMachine",
+      "states": 2,
+      "transitions": 1,
+      "checks": [
+        {
+          "id": "C0s stateValueType 已声明",
+          "label": "C0s stateValueType 已声明",
+          "status": "PASS",
+          "detail": "string"
+        },
+        {
+          "id": "S 表达式解析+语义（AST 级）",
+          "label": "S 表达式解析+语义（AST 级）",
+          "status": "NOT-APPLICABLE",
+          "detail": ""
+        },
+        {
+          "id": "C0 initial 指向已声明状态",
+          "label": "C0 initial 指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "C0b 迁移目标指向已声明状态",
+          "label": "C0b 迁移目标指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P0 迁移 id 全局唯一",
+          "label": "P0 迁移 id 全局唯一",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P1 可达性",
+          "label": "P1 可达性",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P2 无死锁",
+          "label": "P2 无死锁",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P3 终态封闭",
+          "label": "P3 终态封闭",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P4 无困局（可终结）",
+          "label": "P4 无困局（可终结）",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P5 确定性（守卫遮蔽）",
+          "label": "P5 确定性（守卫遮蔽）",
+          "status": "NOT-APPLICABLE",
+          "detail": "no-shadow-candidates"
+        }
+      ]
+    },
+    {
+      "file": "state-machines/generated/ErpFinNotesPayableStateMachine.fsm.xml",
+      "bean": "ErpFinNotesPayableStateMachine",
+      "states": 4,
+      "transitions": 4,
+      "checks": [
+        {
+          "id": "C0s stateValueType 已声明",
+          "label": "C0s stateValueType 已声明",
+          "status": "PASS",
+          "detail": "string"
+        },
+        {
+          "id": "S 表达式解析+语义（AST 级）",
+          "label": "S 表达式解析+语义（AST 级）",
+          "status": "NOT-APPLICABLE",
+          "detail": ""
+        },
+        {
+          "id": "C0 initial 指向已声明状态",
+          "label": "C0 initial 指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "C0b 迁移目标指向已声明状态",
+          "label": "C0b 迁移目标指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P0 迁移 id 全局唯一",
+          "label": "P0 迁移 id 全局唯一",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P1 可达性",
+          "label": "P1 可达性",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P2 无死锁",
+          "label": "P2 无死锁",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P3 终态封闭",
+          "label": "P3 终态封闭",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P4 无困局（可终结）",
+          "label": "P4 无困局（可终结）",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P5 确定性（守卫遮蔽）",
+          "label": "P5 确定性（守卫遮蔽）",
+          "status": "NOT-APPLICABLE",
+          "detail": "no-shadow-candidates"
+        }
+      ]
+    },
+    {
+      "file": "state-machines/generated/ErpFinNotesReceivableStateMachine.fsm.xml",
+      "bean": "ErpFinNotesReceivableStateMachine",
+      "states": 7,
+      "transitions": 7,
+      "checks": [
+        {
+          "id": "C0s stateValueType 已声明",
+          "label": "C0s stateValueType 已声明",
+          "status": "PASS",
+          "detail": "string"
+        },
+        {
+          "id": "S 表达式解析+语义（AST 级）",
+          "label": "S 表达式解析+语义（AST 级）",
+          "status": "NOT-APPLICABLE",
+          "detail": ""
+        },
+        {
+          "id": "C0 initial 指向已声明状态",
+          "label": "C0 initial 指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "C0b 迁移目标指向已声明状态",
+          "label": "C0b 迁移目标指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P0 迁移 id 全局唯一",
+          "label": "P0 迁移 id 全局唯一",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P1 可达性",
+          "label": "P1 可达性",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P2 无死锁",
+          "label": "P2 无死锁",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P3 终态封闭",
+          "label": "P3 终态封闭",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P4 无困局（可终结）",
+          "label": "P4 无困局（可终结）",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P5 确定性（守卫遮蔽）",
+          "label": "P5 确定性（守卫遮蔽）",
+          "status": "NOT-APPLICABLE",
+          "detail": "no-shadow-candidates"
+        }
+      ]
+    },
+    {
+      "file": "state-machines/generated/ErpFinReconciliationDocumentStateMachine.fsm.xml",
+      "bean": "ErpFinReconciliationDocumentStateMachine",
+      "states": 3,
+      "transitions": 2,
+      "checks": [
+        {
+          "id": "C0s stateValueType 已声明",
+          "label": "C0s stateValueType 已声明",
+          "status": "PASS",
+          "detail": "string"
+        },
+        {
+          "id": "S 表达式解析+语义（AST 级）",
+          "label": "S 表达式解析+语义（AST 级）",
+          "status": "NOT-APPLICABLE",
+          "detail": ""
+        },
+        {
+          "id": "C0 initial 指向已声明状态",
+          "label": "C0 initial 指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "C0b 迁移目标指向已声明状态",
+          "label": "C0b 迁移目标指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P0 迁移 id 全局唯一",
+          "label": "P0 迁移 id 全局唯一",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P1 可达性",
+          "label": "P1 可达性",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P2 无死锁",
+          "label": "P2 无死锁",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P3 终态封闭",
+          "label": "P3 终态封闭",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P4 无困局（可终结）",
+          "label": "P4 无困局（可终结）",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P5 确定性（守卫遮蔽）",
+          "label": "P5 确定性（守卫遮蔽）",
+          "status": "NOT-APPLICABLE",
+          "detail": "no-shadow-candidates"
+        }
+      ]
+    },
+    {
+      "file": "state-machines/generated/ErpFinVoucherDocumentStateMachine.fsm.xml",
+      "bean": "ErpFinVoucherDocumentStateMachine",
+      "states": 2,
+      "transitions": 1,
+      "checks": [
+        {
+          "id": "C0s stateValueType 已声明",
+          "label": "C0s stateValueType 已声明",
+          "status": "PASS",
+          "detail": "string"
+        },
+        {
+          "id": "S 表达式解析+语义（AST 级）",
+          "label": "S 表达式解析+语义（AST 级）",
+          "status": "NOT-APPLICABLE",
+          "detail": ""
+        },
+        {
+          "id": "C0 initial 指向已声明状态",
+          "label": "C0 initial 指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "C0b 迁移目标指向已声明状态",
+          "label": "C0b 迁移目标指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P0 迁移 id 全局唯一",
+          "label": "P0 迁移 id 全局唯一",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P1 可达性",
+          "label": "P1 可达性",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P2 无死锁",
+          "label": "P2 无死锁",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P3 终态封闭",
+          "label": "P3 终态封闭",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P4 无困局（可终结）",
+          "label": "P4 无困局（可终结）",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P5 确定性（守卫遮蔽）",
+          "label": "P5 确定性（守卫遮蔽）",
+          "status": "NOT-APPLICABLE",
+          "detail": "no-shadow-candidates"
+        }
+      ]
+    },
+    {
+      "file": "state-machines/generated/ErpHrEmploymentContractStateMachine.fsm.xml",
+      "bean": "ErpHrEmploymentContractStateMachine",
+      "states": 3,
+      "transitions": 4,
+      "checks": [
+        {
+          "id": "C0s stateValueType 已声明",
+          "label": "C0s stateValueType 已声明",
+          "status": "PASS",
+          "detail": "string"
+        },
+        {
+          "id": "S 表达式解析+语义（AST 级）",
+          "label": "S 表达式解析+语义（AST 级）",
+          "status": "NOT-APPLICABLE",
+          "detail": ""
+        },
+        {
+          "id": "C0 initial 指向已声明状态",
+          "label": "C0 initial 指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "C0b 迁移目标指向已声明状态",
+          "label": "C0b 迁移目标指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P0 迁移 id 全局唯一",
+          "label": "P0 迁移 id 全局唯一",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P1 可达性",
+          "label": "P1 可达性",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P2 无死锁",
+          "label": "P2 无死锁",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P3 终态封闭",
+          "label": "P3 终态封闭",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P4 无困局（可终结）",
+          "label": "P4 无困局（可终结）",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P5 确定性（守卫遮蔽）",
+          "label": "P5 确定性（守卫遮蔽）",
+          "status": "NOT-APPLICABLE",
+          "detail": "no-shadow-candidates"
+        }
+      ]
+    },
+    {
+      "file": "state-machines/generated/ErpHrLeaveRequestStateMachine.fsm.xml",
+      "bean": "ErpHrLeaveRequestStateMachine",
+      "states": 5,
+      "transitions": 4,
+      "checks": [
+        {
+          "id": "C0s stateValueType 已声明",
+          "label": "C0s stateValueType 已声明",
+          "status": "PASS",
+          "detail": "string"
+        },
+        {
+          "id": "S 表达式解析+语义（AST 级）",
+          "label": "S 表达式解析+语义（AST 级）",
+          "status": "NOT-APPLICABLE",
+          "detail": ""
+        },
+        {
+          "id": "C0 initial 指向已声明状态",
+          "label": "C0 initial 指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "C0b 迁移目标指向已声明状态",
+          "label": "C0b 迁移目标指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P0 迁移 id 全局唯一",
+          "label": "P0 迁移 id 全局唯一",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P1 可达性",
+          "label": "P1 可达性",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P2 无死锁",
+          "label": "P2 无死锁",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P3 终态封闭",
+          "label": "P3 终态封闭",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P4 无困局（可终结）",
+          "label": "P4 无困局（可终结）",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P5 确定性（守卫遮蔽）",
+          "label": "P5 确定性（守卫遮蔽）",
+          "status": "NOT-APPLICABLE",
+          "detail": "no-shadow-candidates"
+        }
+      ]
+    },
+    {
+      "file": "state-machines/generated/ErpHrSalaryApprovalStateMachine.fsm.xml",
+      "bean": "ErpHrSalaryApprovalStateMachine",
+      "states": 4,
+      "transitions": 6,
+      "checks": [
+        {
+          "id": "C0s stateValueType 已声明",
+          "label": "C0s stateValueType 已声明",
+          "status": "PASS",
+          "detail": "string"
+        },
+        {
+          "id": "S 表达式解析+语义（AST 级）",
+          "label": "S 表达式解析+语义（AST 级）",
+          "status": "NOT-APPLICABLE",
+          "detail": ""
+        },
+        {
+          "id": "C0 initial 指向已声明状态",
+          "label": "C0 initial 指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "C0b 迁移目标指向已声明状态",
+          "label": "C0b 迁移目标指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P0 迁移 id 全局唯一",
+          "label": "P0 迁移 id 全局唯一",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P1 可达性",
+          "label": "P1 可达性",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P2 无死锁",
+          "label": "P2 无死锁",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P3 终态封闭",
+          "label": "P3 终态封闭",
+          "status": "NOT-APPLICABLE",
+          "detail": "no-final-state"
+        },
+        {
+          "id": "P4 无困局（可终结）",
+          "label": "P4 无困局（可终结）",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "no-final-state"
+        },
+        {
+          "id": "P5 确定性（守卫遮蔽）",
+          "label": "P5 确定性（守卫遮蔽）",
+          "status": "NOT-APPLICABLE",
+          "detail": "no-shadow-candidates"
+        }
+      ]
+    },
+    {
+      "file": "state-machines/generated/ErpHrSalaryPaymentStateMachine.fsm.xml",
+      "bean": "ErpHrSalaryPaymentStateMachine",
+      "states": 3,
+      "transitions": 2,
+      "checks": [
+        {
+          "id": "C0s stateValueType 已声明",
+          "label": "C0s stateValueType 已声明",
+          "status": "PASS",
+          "detail": "string"
+        },
+        {
+          "id": "S 表达式解析+语义（AST 级）",
+          "label": "S 表达式解析+语义（AST 级）",
+          "status": "NOT-APPLICABLE",
+          "detail": ""
+        },
+        {
+          "id": "C0 initial 指向已声明状态",
+          "label": "C0 initial 指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "C0b 迁移目标指向已声明状态",
+          "label": "C0b 迁移目标指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P0 迁移 id 全局唯一",
+          "label": "P0 迁移 id 全局唯一",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P1 可达性",
+          "label": "P1 可达性",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P2 无死锁",
+          "label": "P2 无死锁",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P3 终态封闭",
+          "label": "P3 终态封闭",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P4 无困局（可终结）",
+          "label": "P4 无困局（可终结）",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P5 确定性（守卫遮蔽）",
+          "label": "P5 确定性（守卫遮蔽）",
+          "status": "NOT-APPLICABLE",
+          "detail": "no-shadow-candidates"
+        }
+      ]
+    },
+    {
+      "file": "state-machines/generated/ErpHrTimesheetStateMachine.fsm.xml",
+      "bean": "ErpHrTimesheetStateMachine",
+      "states": 4,
+      "transitions": 4,
+      "checks": [
+        {
+          "id": "C0s stateValueType 已声明",
+          "label": "C0s stateValueType 已声明",
+          "status": "PASS",
+          "detail": "string"
+        },
+        {
+          "id": "S 表达式解析+语义（AST 级）",
+          "label": "S 表达式解析+语义（AST 级）",
+          "status": "NOT-APPLICABLE",
+          "detail": ""
+        },
+        {
+          "id": "C0 initial 指向已声明状态",
+          "label": "C0 initial 指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "C0b 迁移目标指向已声明状态",
+          "label": "C0b 迁移目标指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P0 迁移 id 全局唯一",
+          "label": "P0 迁移 id 全局唯一",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P1 可达性",
+          "label": "P1 可达性",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P2 无死锁",
+          "label": "P2 无死锁",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P3 终态封闭",
+          "label": "P3 终态封闭",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P4 无困局（可终结）",
+          "label": "P4 无困局（可终结）",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P5 确定性（守卫遮蔽）",
+          "label": "P5 确定性（守卫遮蔽）",
+          "status": "NOT-APPLICABLE",
+          "detail": "no-shadow-candidates"
+        }
+      ]
+    },
+    {
+      "file": "state-machines/generated/ErpInvCostAdjustStateMachine.fsm.xml",
+      "bean": "ErpInvCostAdjustStateMachine",
+      "states": 3,
+      "transitions": 3,
+      "checks": [
+        {
+          "id": "C0s stateValueType 已声明",
+          "label": "C0s stateValueType 已声明",
+          "status": "PASS",
+          "detail": "string"
+        },
+        {
+          "id": "S 表达式解析+语义（AST 级）",
+          "label": "S 表达式解析+语义（AST 级）",
+          "status": "NOT-APPLICABLE",
+          "detail": ""
+        },
+        {
+          "id": "C0 initial 指向已声明状态",
+          "label": "C0 initial 指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "C0b 迁移目标指向已声明状态",
+          "label": "C0b 迁移目标指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P0 迁移 id 全局唯一",
+          "label": "P0 迁移 id 全局唯一",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P1 可达性",
+          "label": "P1 可达性",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P2 无死锁",
+          "label": "P2 无死锁",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P3 终态封闭",
+          "label": "P3 终态封闭",
+          "status": "NOT-APPLICABLE",
+          "detail": "no-final-state"
+        },
+        {
+          "id": "P4 无困局（可终结）",
+          "label": "P4 无困局（可终结）",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "no-final-state"
+        },
+        {
+          "id": "P5 确定性（守卫遮蔽）",
+          "label": "P5 确定性（守卫遮蔽）",
+          "status": "NOT-APPLICABLE",
+          "detail": "no-shadow-candidates"
+        }
+      ]
+    },
+    {
+      "file": "state-machines/generated/ErpInvLandedCostStateMachine.fsm.xml",
+      "bean": "ErpInvLandedCostStateMachine",
+      "states": 3,
+      "transitions": 2,
+      "checks": [
+        {
+          "id": "C0s stateValueType 已声明",
+          "label": "C0s stateValueType 已声明",
+          "status": "PASS",
+          "detail": "string"
+        },
+        {
+          "id": "S 表达式解析+语义（AST 级）",
+          "label": "S 表达式解析+语义（AST 级）",
+          "status": "NOT-APPLICABLE",
+          "detail": ""
+        },
+        {
+          "id": "C0 initial 指向已声明状态",
+          "label": "C0 initial 指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "C0b 迁移目标指向已声明状态",
+          "label": "C0b 迁移目标指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P0 迁移 id 全局唯一",
+          "label": "P0 迁移 id 全局唯一",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P1 可达性",
+          "label": "P1 可达性",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P2 无死锁",
+          "label": "P2 无死锁",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P3 终态封闭",
+          "label": "P3 终态封闭",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P4 无困局（可终结）",
+          "label": "P4 无困局（可终结）",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P5 确定性（守卫遮蔽）",
+          "label": "P5 确定性（守卫遮蔽）",
+          "status": "NOT-APPLICABLE",
+          "detail": "no-shadow-candidates"
+        }
+      ]
+    },
+    {
+      "file": "state-machines/generated/ErpInvOwnershipTransferStateMachine.fsm.xml",
+      "bean": "ErpInvOwnershipTransferStateMachine",
+      "states": 4,
+      "transitions": 4,
+      "checks": [
+        {
+          "id": "C0s stateValueType 已声明",
+          "label": "C0s stateValueType 已声明",
+          "status": "PASS",
+          "detail": "string"
+        },
+        {
+          "id": "S 表达式解析+语义（AST 级）",
+          "label": "S 表达式解析+语义（AST 级）",
+          "status": "NOT-APPLICABLE",
+          "detail": ""
+        },
+        {
+          "id": "C0 initial 指向已声明状态",
+          "label": "C0 initial 指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "C0b 迁移目标指向已声明状态",
+          "label": "C0b 迁移目标指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P0 迁移 id 全局唯一",
+          "label": "P0 迁移 id 全局唯一",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P1 可达性",
+          "label": "P1 可达性",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P2 无死锁",
+          "label": "P2 无死锁",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P3 终态封闭",
+          "label": "P3 终态封闭",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P4 无困局（可终结）",
+          "label": "P4 无困局（可终结）",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P5 确定性（守卫遮蔽）",
+          "label": "P5 确定性（守卫遮蔽）",
+          "status": "NOT-APPLICABLE",
+          "detail": "no-shadow-candidates"
+        }
+      ]
+    },
+    {
+      "file": "state-machines/generated/ErpInvStockMoveStateMachine.fsm.xml",
+      "bean": "ErpInvStockMoveStateMachine",
+      "states": 4,
+      "transitions": 4,
+      "checks": [
+        {
+          "id": "C0s stateValueType 已声明",
+          "label": "C0s stateValueType 已声明",
+          "status": "PASS",
+          "detail": "string"
+        },
+        {
+          "id": "S 表达式解析+语义（AST 级）",
+          "label": "S 表达式解析+语义（AST 级）",
+          "status": "NOT-APPLICABLE",
+          "detail": ""
+        },
+        {
+          "id": "C0 initial 指向已声明状态",
+          "label": "C0 initial 指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "C0b 迁移目标指向已声明状态",
+          "label": "C0b 迁移目标指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P0 迁移 id 全局唯一",
+          "label": "P0 迁移 id 全局唯一",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P1 可达性",
+          "label": "P1 可达性",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P2 无死锁",
+          "label": "P2 无死锁",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P3 终态封闭",
+          "label": "P3 终态封闭",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P4 无困局（可终结）",
+          "label": "P4 无困局（可终结）",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P5 确定性（守卫遮蔽）",
+          "label": "P5 确定性（守卫遮蔽）",
+          "status": "NOT-APPLICABLE",
+          "detail": "no-shadow-candidates"
+        }
+      ]
+    },
+    {
+      "file": "state-machines/generated/ErpInvStockTakeStateMachine.fsm.xml",
+      "bean": "ErpInvStockTakeStateMachine",
+      "states": 4,
+      "transitions": 4,
+      "checks": [
+        {
+          "id": "C0s stateValueType 已声明",
+          "label": "C0s stateValueType 已声明",
+          "status": "PASS",
+          "detail": "string"
+        },
+        {
+          "id": "S 表达式解析+语义（AST 级）",
+          "label": "S 表达式解析+语义（AST 级）",
+          "status": "NOT-APPLICABLE",
+          "detail": ""
+        },
+        {
+          "id": "C0 initial 指向已声明状态",
+          "label": "C0 initial 指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "C0b 迁移目标指向已声明状态",
+          "label": "C0b 迁移目标指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P0 迁移 id 全局唯一",
+          "label": "P0 迁移 id 全局唯一",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P1 可达性",
+          "label": "P1 可达性",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P2 无死锁",
+          "label": "P2 无死锁",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P3 终态封闭",
+          "label": "P3 终态封闭",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P4 无困局（可终结）",
+          "label": "P4 无困局（可终结）",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P5 确定性（守卫遮蔽）",
+          "label": "P5 确定性（守卫遮蔽）",
+          "status": "NOT-APPLICABLE",
+          "detail": "no-shadow-candidates"
+        }
+      ]
+    },
+    {
+      "file": "state-machines/generated/ErpInvTransferOrderStateMachine.fsm.xml",
+      "bean": "ErpInvTransferOrderStateMachine",
+      "states": 2,
+      "transitions": 1,
+      "checks": [
+        {
+          "id": "C0s stateValueType 已声明",
+          "label": "C0s stateValueType 已声明",
+          "status": "PASS",
+          "detail": "string"
+        },
+        {
+          "id": "S 表达式解析+语义（AST 级）",
+          "label": "S 表达式解析+语义（AST 级）",
+          "status": "NOT-APPLICABLE",
+          "detail": ""
+        },
+        {
+          "id": "C0 initial 指向已声明状态",
+          "label": "C0 initial 指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "C0b 迁移目标指向已声明状态",
+          "label": "C0b 迁移目标指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P0 迁移 id 全局唯一",
+          "label": "P0 迁移 id 全局唯一",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P1 可达性",
+          "label": "P1 可达性",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P2 无死锁",
+          "label": "P2 无死锁",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P3 终态封闭",
+          "label": "P3 终态封闭",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P4 无困局（可终结）",
+          "label": "P4 无困局（可终结）",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P5 确定性（守卫遮蔽）",
+          "label": "P5 确定性（守卫遮蔽）",
+          "status": "NOT-APPLICABLE",
+          "detail": "no-shadow-candidates"
+        }
+      ]
+    },
+    {
+      "file": "state-machines/generated/ErpLogShipmentStateMachine.fsm.xml",
+      "bean": "ErpLogShipmentStateMachine",
+      "states": 6,
+      "transitions": 10,
+      "checks": [
+        {
+          "id": "C0s stateValueType 已声明",
+          "label": "C0s stateValueType 已声明",
+          "status": "PASS",
+          "detail": "string"
+        },
+        {
+          "id": "S 表达式解析+语义（AST 级）",
+          "label": "S 表达式解析+语义（AST 级）",
+          "status": "NOT-APPLICABLE",
+          "detail": ""
+        },
+        {
+          "id": "C0 initial 指向已声明状态",
+          "label": "C0 initial 指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "C0b 迁移目标指向已声明状态",
+          "label": "C0b 迁移目标指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P0 迁移 id 全局唯一",
+          "label": "P0 迁移 id 全局唯一",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P1 可达性",
+          "label": "P1 可达性",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P2 无死锁",
+          "label": "P2 无死锁",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P3 终态封闭",
+          "label": "P3 终态封闭",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P4 无困局（可终结）",
+          "label": "P4 无困局（可终结）",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P5 确定性（守卫遮蔽）",
+          "label": "P5 确定性（守卫遮蔽）",
+          "status": "NOT-APPLICABLE",
+          "detail": "no-shadow-candidates"
+        }
+      ]
+    },
+    {
+      "file": "state-machines/generated/ErpMdSupplierApprovalStateMachine.fsm.xml",
+      "bean": "ErpMdSupplierApprovalStateMachine",
+      "states": 5,
+      "transitions": 9,
+      "checks": [
+        {
+          "id": "C0s stateValueType 已声明",
+          "label": "C0s stateValueType 已声明",
+          "status": "PASS",
+          "detail": "string"
+        },
+        {
+          "id": "S 表达式解析+语义（AST 级）",
+          "label": "S 表达式解析+语义（AST 级）",
+          "status": "NOT-APPLICABLE",
+          "detail": ""
+        },
+        {
+          "id": "C0 initial 指向已声明状态",
+          "label": "C0 initial 指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "C0b 迁移目标指向已声明状态",
+          "label": "C0b 迁移目标指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P0 迁移 id 全局唯一",
+          "label": "P0 迁移 id 全局唯一",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P1 可达性",
+          "label": "P1 可达性",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P2 无死锁",
+          "label": "P2 无死锁",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P3 终态封闭",
+          "label": "P3 终态封闭",
+          "status": "NOT-APPLICABLE",
+          "detail": "no-final-state"
+        },
+        {
+          "id": "P4 无困局（可终结）",
+          "label": "P4 无困局（可终结）",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "no-final-state"
+        },
+        {
+          "id": "P5 确定性（守卫遮蔽）",
+          "label": "P5 确定性（守卫遮蔽）",
+          "status": "NOT-APPLICABLE",
+          "detail": "no-shadow-candidates"
+        }
+      ]
+    },
+    {
+      "file": "state-machines/generated/ErpMfgForecastStateMachine.fsm.xml",
+      "bean": "ErpMfgForecastStateMachine",
+      "states": 3,
+      "transitions": 3,
+      "checks": [
+        {
+          "id": "C0s stateValueType 已声明",
+          "label": "C0s stateValueType 已声明",
+          "status": "PASS",
+          "detail": "string"
+        },
+        {
+          "id": "S 表达式解析+语义（AST 级）",
+          "label": "S 表达式解析+语义（AST 级）",
+          "status": "NOT-APPLICABLE",
+          "detail": ""
+        },
+        {
+          "id": "C0 initial 指向已声明状态",
+          "label": "C0 initial 指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "C0b 迁移目标指向已声明状态",
+          "label": "C0b 迁移目标指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P0 迁移 id 全局唯一",
+          "label": "P0 迁移 id 全局唯一",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P1 可达性",
+          "label": "P1 可达性",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P2 无死锁",
+          "label": "P2 无死锁",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P3 终态封闭",
+          "label": "P3 终态封闭",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P4 无困局（可终结）",
+          "label": "P4 无困局（可终结）",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P5 确定性（守卫遮蔽）",
+          "label": "P5 确定性（守卫遮蔽）",
+          "status": "NOT-APPLICABLE",
+          "detail": "no-shadow-candidates"
+        }
+      ]
+    },
+    {
+      "file": "state-machines/generated/ErpMfgJobCardStateMachine.fsm.xml",
+      "bean": "ErpMfgJobCardStateMachine",
+      "states": 6,
+      "transitions": 9,
+      "checks": [
+        {
+          "id": "C0s stateValueType 已声明",
+          "label": "C0s stateValueType 已声明",
+          "status": "PASS",
+          "detail": "string"
+        },
+        {
+          "id": "S 表达式解析+语义（AST 级）",
+          "label": "S 表达式解析+语义（AST 级）",
+          "status": "NOT-APPLICABLE",
+          "detail": ""
+        },
+        {
+          "id": "C0 initial 指向已声明状态",
+          "label": "C0 initial 指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "C0b 迁移目标指向已声明状态",
+          "label": "C0b 迁移目标指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P0 迁移 id 全局唯一",
+          "label": "P0 迁移 id 全局唯一",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P1 可达性",
+          "label": "P1 可达性",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P2 无死锁",
+          "label": "P2 无死锁",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P3 终态封闭",
+          "label": "P3 终态封闭",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P4 无困局（可终结）",
+          "label": "P4 无困局（可终结）",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P5 确定性（守卫遮蔽）",
+          "label": "P5 确定性（守卫遮蔽）",
+          "status": "NOT-APPLICABLE",
+          "detail": "no-shadow-candidates"
+        }
+      ]
+    },
+    {
+      "file": "state-machines/generated/ErpMfgMaterialIssueStateMachine.fsm.xml",
+      "bean": "ErpMfgMaterialIssueStateMachine",
+      "states": 3,
+      "transitions": 2,
+      "checks": [
+        {
+          "id": "C0s stateValueType 已声明",
+          "label": "C0s stateValueType 已声明",
+          "status": "PASS",
+          "detail": "string"
+        },
+        {
+          "id": "S 表达式解析+语义（AST 级）",
+          "label": "S 表达式解析+语义（AST 级）",
+          "status": "NOT-APPLICABLE",
+          "detail": ""
+        },
+        {
+          "id": "C0 initial 指向已声明状态",
+          "label": "C0 initial 指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "C0b 迁移目标指向已声明状态",
+          "label": "C0b 迁移目标指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P0 迁移 id 全局唯一",
+          "label": "P0 迁移 id 全局唯一",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P1 可达性",
+          "label": "P1 可达性",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P2 无死锁",
+          "label": "P2 无死锁",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P3 终态封闭",
+          "label": "P3 终态封闭",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P4 无困局（可终结）",
+          "label": "P4 无困局（可终结）",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P5 确定性（守卫遮蔽）",
+          "label": "P5 确定性（守卫遮蔽）",
+          "status": "NOT-APPLICABLE",
+          "detail": "no-shadow-candidates"
+        }
+      ]
+    },
+    {
+      "file": "state-machines/generated/ErpMfgMrpPlanStateMachine.fsm.xml",
+      "bean": "ErpMfgMrpPlanStateMachine",
+      "states": 4,
+      "transitions": 3,
+      "checks": [
+        {
+          "id": "C0s stateValueType 已声明",
+          "label": "C0s stateValueType 已声明",
+          "status": "PASS",
+          "detail": "string"
+        },
+        {
+          "id": "S 表达式解析+语义（AST 级）",
+          "label": "S 表达式解析+语义（AST 级）",
+          "status": "NOT-APPLICABLE",
+          "detail": ""
+        },
+        {
+          "id": "C0 initial 指向已声明状态",
+          "label": "C0 initial 指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "C0b 迁移目标指向已声明状态",
+          "label": "C0b 迁移目标指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P0 迁移 id 全局唯一",
+          "label": "P0 迁移 id 全局唯一",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P1 可达性",
+          "label": "P1 可达性",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P2 无死锁",
+          "label": "P2 无死锁",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P3 终态封闭",
+          "label": "P3 终态封闭",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P4 无困局（可终结）",
+          "label": "P4 无困局（可终结）",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P5 确定性（守卫遮蔽）",
+          "label": "P5 确定性（守卫遮蔽）",
+          "status": "NOT-APPLICABLE",
+          "detail": "no-shadow-candidates"
+        }
+      ]
+    },
+    {
+      "file": "state-machines/generated/ErpMfgSubcontractOrderApprovalStateMachine.fsm.xml",
+      "bean": "ErpMfgSubcontractOrderApprovalStateMachine",
+      "states": 4,
+      "transitions": 6,
+      "checks": [
+        {
+          "id": "C0s stateValueType 已声明",
+          "label": "C0s stateValueType 已声明",
+          "status": "PASS",
+          "detail": "string"
+        },
+        {
+          "id": "S 表达式解析+语义（AST 级）",
+          "label": "S 表达式解析+语义（AST 级）",
+          "status": "NOT-APPLICABLE",
+          "detail": ""
+        },
+        {
+          "id": "C0 initial 指向已声明状态",
+          "label": "C0 initial 指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "C0b 迁移目标指向已声明状态",
+          "label": "C0b 迁移目标指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P0 迁移 id 全局唯一",
+          "label": "P0 迁移 id 全局唯一",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P1 可达性",
+          "label": "P1 可达性",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P2 无死锁",
+          "label": "P2 无死锁",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P3 终态封闭",
+          "label": "P3 终态封闭",
+          "status": "NOT-APPLICABLE",
+          "detail": "no-final-state"
+        },
+        {
+          "id": "P4 无困局（可终结）",
+          "label": "P4 无困局（可终结）",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "no-final-state"
+        },
+        {
+          "id": "P5 确定性（守卫遮蔽）",
+          "label": "P5 确定性（守卫遮蔽）",
+          "status": "NOT-APPLICABLE",
+          "detail": "no-shadow-candidates"
+        }
+      ]
+    },
+    {
+      "file": "state-machines/generated/ErpMfgSubcontractOrderDocumentStateMachine.fsm.xml",
+      "bean": "ErpMfgSubcontractOrderDocumentStateMachine",
+      "states": 8,
+      "transitions": 11,
+      "checks": [
+        {
+          "id": "C0s stateValueType 已声明",
+          "label": "C0s stateValueType 已声明",
+          "status": "PASS",
+          "detail": "string"
+        },
+        {
+          "id": "S 表达式解析+语义（AST 级）",
+          "label": "S 表达式解析+语义（AST 级）",
+          "status": "NOT-APPLICABLE",
+          "detail": ""
+        },
+        {
+          "id": "C0 initial 指向已声明状态",
+          "label": "C0 initial 指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "C0b 迁移目标指向已声明状态",
+          "label": "C0b 迁移目标指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P0 迁移 id 全局唯一",
+          "label": "P0 迁移 id 全局唯一",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P1 可达性",
+          "label": "P1 可达性",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P2 无死锁",
+          "label": "P2 无死锁",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P3 终态封闭",
+          "label": "P3 终态封闭",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P4 无困局（可终结）",
+          "label": "P4 无困局（可终结）",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P5 确定性（守卫遮蔽）",
+          "label": "P5 确定性（守卫遮蔽）",
+          "status": "NOT-APPLICABLE",
+          "detail": "no-shadow-candidates"
+        }
+      ]
+    },
+    {
+      "file": "state-machines/generated/ErpMfgWorkOrderApprovalStateMachine.fsm.xml",
+      "bean": "ErpMfgWorkOrderApprovalStateMachine",
+      "states": 4,
+      "transitions": 6,
+      "checks": [
+        {
+          "id": "C0s stateValueType 已声明",
+          "label": "C0s stateValueType 已声明",
+          "status": "PASS",
+          "detail": "string"
+        },
+        {
+          "id": "S 表达式解析+语义（AST 级）",
+          "label": "S 表达式解析+语义（AST 级）",
+          "status": "NOT-APPLICABLE",
+          "detail": ""
+        },
+        {
+          "id": "C0 initial 指向已声明状态",
+          "label": "C0 initial 指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "C0b 迁移目标指向已声明状态",
+          "label": "C0b 迁移目标指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P0 迁移 id 全局唯一",
+          "label": "P0 迁移 id 全局唯一",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P1 可达性",
+          "label": "P1 可达性",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P2 无死锁",
+          "label": "P2 无死锁",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P3 终态封闭",
+          "label": "P3 终态封闭",
+          "status": "NOT-APPLICABLE",
+          "detail": "no-final-state"
+        },
+        {
+          "id": "P4 无困局（可终结）",
+          "label": "P4 无困局（可终结）",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "no-final-state"
+        },
+        {
+          "id": "P5 确定性（守卫遮蔽）",
+          "label": "P5 确定性（守卫遮蔽）",
+          "status": "NOT-APPLICABLE",
+          "detail": "no-shadow-candidates"
+        }
+      ]
+    },
+    {
+      "file": "state-machines/generated/ErpMfgWorkOrderDocumentStateMachine.fsm.xml",
+      "bean": "ErpMfgWorkOrderDocumentStateMachine",
+      "states": 10,
+      "transitions": 14,
+      "checks": [
+        {
+          "id": "C0s stateValueType 已声明",
+          "label": "C0s stateValueType 已声明",
+          "status": "PASS",
+          "detail": "string"
+        },
+        {
+          "id": "S 表达式解析+语义（AST 级）",
+          "label": "S 表达式解析+语义（AST 级）",
+          "status": "NOT-APPLICABLE",
+          "detail": ""
+        },
+        {
+          "id": "C0 initial 指向已声明状态",
+          "label": "C0 initial 指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "C0b 迁移目标指向已声明状态",
+          "label": "C0b 迁移目标指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P0 迁移 id 全局唯一",
+          "label": "P0 迁移 id 全局唯一",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P1 可达性",
+          "label": "P1 可达性",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P2 无死锁",
+          "label": "P2 无死锁",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P3 终态封闭",
+          "label": "P3 终态封闭",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P4 无困局（可终结）",
+          "label": "P4 无困局（可终结）",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P5 确定性（守卫遮蔽）",
+          "label": "P5 确定性（守卫遮蔽）",
+          "status": "FAIL",
+          "detail": "NOT_STARTED::checkAvailability"
+        }
+      ]
+    },
+    {
+      "file": "state-machines/generated/ErpMntRequestStateMachine.fsm.xml",
+      "bean": "ErpMntRequestStateMachine",
+      "states": 6,
+      "transitions": 7,
+      "checks": [
+        {
+          "id": "C0s stateValueType 已声明",
+          "label": "C0s stateValueType 已声明",
+          "status": "PASS",
+          "detail": "string"
+        },
+        {
+          "id": "S 表达式解析+语义（AST 级）",
+          "label": "S 表达式解析+语义（AST 级）",
+          "status": "NOT-APPLICABLE",
+          "detail": ""
+        },
+        {
+          "id": "C0 initial 指向已声明状态",
+          "label": "C0 initial 指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "C0b 迁移目标指向已声明状态",
+          "label": "C0b 迁移目标指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P0 迁移 id 全局唯一",
+          "label": "P0 迁移 id 全局唯一",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P1 可达性",
+          "label": "P1 可达性",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P2 无死锁",
+          "label": "P2 无死锁",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P3 终态封闭",
+          "label": "P3 终态封闭",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P4 无困局（可终结）",
+          "label": "P4 无困局（可终结）",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P5 确定性（守卫遮蔽）",
+          "label": "P5 确定性（守卫遮蔽）",
+          "status": "NOT-APPLICABLE",
+          "detail": "no-shadow-candidates"
+        }
+      ]
+    },
+    {
+      "file": "state-machines/generated/ErpMntSparePartUsageApprovalStateMachine.fsm.xml",
+      "bean": "ErpMntSparePartUsageApprovalStateMachine",
+      "states": 2,
+      "transitions": 1,
+      "checks": [
+        {
+          "id": "C0s stateValueType 已声明",
+          "label": "C0s stateValueType 已声明",
+          "status": "PASS",
+          "detail": "string"
+        },
+        {
+          "id": "S 表达式解析+语义（AST 级）",
+          "label": "S 表达式解析+语义（AST 级）",
+          "status": "NOT-APPLICABLE",
+          "detail": ""
+        },
+        {
+          "id": "C0 initial 指向已声明状态",
+          "label": "C0 initial 指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "C0b 迁移目标指向已声明状态",
+          "label": "C0b 迁移目标指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P0 迁移 id 全局唯一",
+          "label": "P0 迁移 id 全局唯一",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P1 可达性",
+          "label": "P1 可达性",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P2 无死锁",
+          "label": "P2 无死锁",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P3 终态封闭",
+          "label": "P3 终态封闭",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P4 无困局（可终结）",
+          "label": "P4 无困局（可终结）",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P5 确定性（守卫遮蔽）",
+          "label": "P5 确定性（守卫遮蔽）",
+          "status": "NOT-APPLICABLE",
+          "detail": "no-shadow-candidates"
+        }
+      ]
+    },
+    {
+      "file": "state-machines/generated/ErpMntSparePartUsageDocumentStateMachine.fsm.xml",
+      "bean": "ErpMntSparePartUsageDocumentStateMachine",
+      "states": 3,
+      "transitions": 2,
+      "checks": [
+        {
+          "id": "C0s stateValueType 已声明",
+          "label": "C0s stateValueType 已声明",
+          "status": "PASS",
+          "detail": "string"
+        },
+        {
+          "id": "S 表达式解析+语义（AST 级）",
+          "label": "S 表达式解析+语义（AST 级）",
+          "status": "NOT-APPLICABLE",
+          "detail": ""
+        },
+        {
+          "id": "C0 initial 指向已声明状态",
+          "label": "C0 initial 指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "C0b 迁移目标指向已声明状态",
+          "label": "C0b 迁移目标指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P0 迁移 id 全局唯一",
+          "label": "P0 迁移 id 全局唯一",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P1 可达性",
+          "label": "P1 可达性",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P2 无死锁",
+          "label": "P2 无死锁",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P3 终态封闭",
+          "label": "P3 终态封闭",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P4 无困局（可终结）",
+          "label": "P4 无困局（可终结）",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P5 确定性（守卫遮蔽）",
+          "label": "P5 确定性（守卫遮蔽）",
+          "status": "NOT-APPLICABLE",
+          "detail": "no-shadow-candidates"
+        }
+      ]
+    },
+    {
+      "file": "state-machines/generated/ErpMntVisitStateMachine.fsm.xml",
+      "bean": "ErpMntVisitStateMachine",
+      "states": 5,
+      "transitions": 6,
+      "checks": [
+        {
+          "id": "C0s stateValueType 已声明",
+          "label": "C0s stateValueType 已声明",
+          "status": "PASS",
+          "detail": "string"
+        },
+        {
+          "id": "S 表达式解析+语义（AST 级）",
+          "label": "S 表达式解析+语义（AST 级）",
+          "status": "NOT-APPLICABLE",
+          "detail": ""
+        },
+        {
+          "id": "C0 initial 指向已声明状态",
+          "label": "C0 initial 指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "C0b 迁移目标指向已声明状态",
+          "label": "C0b 迁移目标指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P0 迁移 id 全局唯一",
+          "label": "P0 迁移 id 全局唯一",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P1 可达性",
+          "label": "P1 可达性",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P2 无死锁",
+          "label": "P2 无死锁",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P3 终态封闭",
+          "label": "P3 终态封闭",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P4 无困局（可终结）",
+          "label": "P4 无困局（可终结）",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P5 确定性（守卫遮蔽）",
+          "label": "P5 确定性（守卫遮蔽）",
+          "status": "NOT-APPLICABLE",
+          "detail": "no-shadow-candidates"
+        }
+      ]
+    },
+    {
+      "file": "state-machines/generated/ErpPrjProjectSettlementApprovalStateMachine.fsm.xml",
+      "bean": "ErpPrjProjectSettlementApprovalStateMachine",
+      "states": 4,
+      "transitions": 3,
+      "checks": [
+        {
+          "id": "C0s stateValueType 已声明",
+          "label": "C0s stateValueType 已声明",
+          "status": "PASS",
+          "detail": "string"
+        },
+        {
+          "id": "S 表达式解析+语义（AST 级）",
+          "label": "S 表达式解析+语义（AST 级）",
+          "status": "NOT-APPLICABLE",
+          "detail": ""
+        },
+        {
+          "id": "C0 initial 指向已声明状态",
+          "label": "C0 initial 指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "C0b 迁移目标指向已声明状态",
+          "label": "C0b 迁移目标指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P0 迁移 id 全局唯一",
+          "label": "P0 迁移 id 全局唯一",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P1 可达性",
+          "label": "P1 可达性",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P2 无死锁",
+          "label": "P2 无死锁",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P3 终态封闭",
+          "label": "P3 终态封闭",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P4 无困局（可终结）",
+          "label": "P4 无困局（可终结）",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P5 确定性（守卫遮蔽）",
+          "label": "P5 确定性（守卫遮蔽）",
+          "status": "NOT-APPLICABLE",
+          "detail": "no-shadow-candidates"
+        }
+      ]
+    },
+    {
+      "file": "state-machines/generated/ErpPrjProjectSettlementDocumentStateMachine.fsm.xml",
+      "bean": "ErpPrjProjectSettlementDocumentStateMachine",
+      "states": 3,
+      "transitions": 3,
+      "checks": [
+        {
+          "id": "C0s stateValueType 已声明",
+          "label": "C0s stateValueType 已声明",
+          "status": "PASS",
+          "detail": "string"
+        },
+        {
+          "id": "S 表达式解析+语义（AST 级）",
+          "label": "S 表达式解析+语义（AST 级）",
+          "status": "NOT-APPLICABLE",
+          "detail": ""
+        },
+        {
+          "id": "C0 initial 指向已声明状态",
+          "label": "C0 initial 指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "C0b 迁移目标指向已声明状态",
+          "label": "C0b 迁移目标指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P0 迁移 id 全局唯一",
+          "label": "P0 迁移 id 全局唯一",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P1 可达性",
+          "label": "P1 可达性",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P2 无死锁",
+          "label": "P2 无死锁",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P3 终态封闭",
+          "label": "P3 终态封闭",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P4 无困局（可终结）",
+          "label": "P4 无困局（可终结）",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P5 确定性（守卫遮蔽）",
+          "label": "P5 确定性（守卫遮蔽）",
+          "status": "NOT-APPLICABLE",
+          "detail": "no-shadow-candidates"
+        }
+      ]
+    },
+    {
+      "file": "state-machines/generated/ErpPrjProjectStateMachine.fsm.xml",
+      "bean": "ErpPrjProjectStateMachine",
+      "states": 5,
+      "transitions": 7,
+      "checks": [
+        {
+          "id": "C0s stateValueType 已声明",
+          "label": "C0s stateValueType 已声明",
+          "status": "PASS",
+          "detail": "string"
+        },
+        {
+          "id": "S 表达式解析+语义（AST 级）",
+          "label": "S 表达式解析+语义（AST 级）",
+          "status": "NOT-APPLICABLE",
+          "detail": ""
+        },
+        {
+          "id": "C0 initial 指向已声明状态",
+          "label": "C0 initial 指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "C0b 迁移目标指向已声明状态",
+          "label": "C0b 迁移目标指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P0 迁移 id 全局唯一",
+          "label": "P0 迁移 id 全局唯一",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P1 可达性",
+          "label": "P1 可达性",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P2 无死锁",
+          "label": "P2 无死锁",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P3 终态封闭",
+          "label": "P3 终态封闭",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P4 无困局（可终结）",
+          "label": "P4 无困局（可终结）",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P5 确定性（守卫遮蔽）",
+          "label": "P5 确定性（守卫遮蔽）",
+          "status": "NOT-APPLICABLE",
+          "detail": "no-shadow-candidates"
+        }
+      ]
+    },
+    {
+      "file": "state-machines/generated/ErpPrjTaskStateMachine.fsm.xml",
+      "bean": "ErpPrjTaskStateMachine",
+      "states": 4,
+      "transitions": 4,
+      "checks": [
+        {
+          "id": "C0s stateValueType 已声明",
+          "label": "C0s stateValueType 已声明",
+          "status": "PASS",
+          "detail": "string"
+        },
+        {
+          "id": "S 表达式解析+语义（AST 级）",
+          "label": "S 表达式解析+语义（AST 级）",
+          "status": "NOT-APPLICABLE",
+          "detail": ""
+        },
+        {
+          "id": "C0 initial 指向已声明状态",
+          "label": "C0 initial 指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "C0b 迁移目标指向已声明状态",
+          "label": "C0b 迁移目标指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P0 迁移 id 全局唯一",
+          "label": "P0 迁移 id 全局唯一",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P1 可达性",
+          "label": "P1 可达性",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P2 无死锁",
+          "label": "P2 无死锁",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P3 终态封闭",
+          "label": "P3 终态封闭",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P4 无困局（可终结）",
+          "label": "P4 无困局（可终结）",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P5 确定性（守卫遮蔽）",
+          "label": "P5 确定性（守卫遮蔽）",
+          "status": "NOT-APPLICABLE",
+          "detail": "no-shadow-candidates"
+        }
+      ]
+    },
+    {
+      "file": "state-machines/generated/ErpPrjTimesheetStateMachine.fsm.xml",
+      "bean": "ErpPrjTimesheetStateMachine",
+      "states": 3,
+      "transitions": 5,
+      "checks": [
+        {
+          "id": "C0s stateValueType 已声明",
+          "label": "C0s stateValueType 已声明",
+          "status": "PASS",
+          "detail": "string"
+        },
+        {
+          "id": "S 表达式解析+语义（AST 级）",
+          "label": "S 表达式解析+语义（AST 级）",
+          "status": "NOT-APPLICABLE",
+          "detail": ""
+        },
+        {
+          "id": "C0 initial 指向已声明状态",
+          "label": "C0 initial 指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "C0b 迁移目标指向已声明状态",
+          "label": "C0b 迁移目标指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P0 迁移 id 全局唯一",
+          "label": "P0 迁移 id 全局唯一",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P1 可达性",
+          "label": "P1 可达性",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P2 无死锁",
+          "label": "P2 无死锁",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P3 终态封闭",
+          "label": "P3 终态封闭",
+          "status": "NOT-APPLICABLE",
+          "detail": "no-final-state"
+        },
+        {
+          "id": "P4 无困局（可终结）",
+          "label": "P4 无困局（可终结）",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "no-final-state"
+        },
+        {
+          "id": "P5 确定性（守卫遮蔽）",
+          "label": "P5 确定性（守卫遮蔽）",
+          "status": "NOT-APPLICABLE",
+          "detail": "no-shadow-candidates"
+        }
+      ]
+    },
+    {
+      "file": "state-machines/generated/ErpPurInvoiceApprovalStateMachine.fsm.xml",
+      "bean": "ErpPurInvoiceApprovalStateMachine",
+      "states": 4,
+      "transitions": 6,
+      "checks": [
+        {
+          "id": "C0s stateValueType 已声明",
+          "label": "C0s stateValueType 已声明",
+          "status": "PASS",
+          "detail": "string"
+        },
+        {
+          "id": "S 表达式解析+语义（AST 级）",
+          "label": "S 表达式解析+语义（AST 级）",
+          "status": "NOT-APPLICABLE",
+          "detail": ""
+        },
+        {
+          "id": "C0 initial 指向已声明状态",
+          "label": "C0 initial 指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "C0b 迁移目标指向已声明状态",
+          "label": "C0b 迁移目标指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P0 迁移 id 全局唯一",
+          "label": "P0 迁移 id 全局唯一",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P1 可达性",
+          "label": "P1 可达性",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P2 无死锁",
+          "label": "P2 无死锁",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P3 终态封闭",
+          "label": "P3 终态封闭",
+          "status": "NOT-APPLICABLE",
+          "detail": "no-final-state"
+        },
+        {
+          "id": "P4 无困局（可终结）",
+          "label": "P4 无困局（可终结）",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "no-final-state"
+        },
+        {
+          "id": "P5 确定性（守卫遮蔽）",
+          "label": "P5 确定性（守卫遮蔽）",
+          "status": "NOT-APPLICABLE",
+          "detail": "no-shadow-candidates"
+        }
+      ]
+    },
+    {
+      "file": "state-machines/generated/ErpPurInvoiceDocumentStateMachine.fsm.xml",
+      "bean": "ErpPurInvoiceDocumentStateMachine",
+      "states": 2,
+      "transitions": 1,
+      "checks": [
+        {
+          "id": "C0s stateValueType 已声明",
+          "label": "C0s stateValueType 已声明",
+          "status": "PASS",
+          "detail": "string"
+        },
+        {
+          "id": "S 表达式解析+语义（AST 级）",
+          "label": "S 表达式解析+语义（AST 级）",
+          "status": "NOT-APPLICABLE",
+          "detail": ""
+        },
+        {
+          "id": "C0 initial 指向已声明状态",
+          "label": "C0 initial 指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "C0b 迁移目标指向已声明状态",
+          "label": "C0b 迁移目标指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P0 迁移 id 全局唯一",
+          "label": "P0 迁移 id 全局唯一",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P1 可达性",
+          "label": "P1 可达性",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P2 无死锁",
+          "label": "P2 无死锁",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P3 终态封闭",
+          "label": "P3 终态封闭",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P4 无困局（可终结）",
+          "label": "P4 无困局（可终结）",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P5 确定性（守卫遮蔽）",
+          "label": "P5 确定性（守卫遮蔽）",
+          "status": "NOT-APPLICABLE",
+          "detail": "no-shadow-candidates"
+        }
+      ]
+    },
+    {
+      "file": "state-machines/generated/ErpPurOrderApprovalStateMachine.fsm.xml",
+      "bean": "ErpPurOrderApprovalStateMachine",
+      "states": 4,
+      "transitions": 6,
+      "checks": [
+        {
+          "id": "C0s stateValueType 已声明",
+          "label": "C0s stateValueType 已声明",
+          "status": "PASS",
+          "detail": "string"
+        },
+        {
+          "id": "S 表达式解析+语义（AST 级）",
+          "label": "S 表达式解析+语义（AST 级）",
+          "status": "NOT-APPLICABLE",
+          "detail": ""
+        },
+        {
+          "id": "C0 initial 指向已声明状态",
+          "label": "C0 initial 指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "C0b 迁移目标指向已声明状态",
+          "label": "C0b 迁移目标指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P0 迁移 id 全局唯一",
+          "label": "P0 迁移 id 全局唯一",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P1 可达性",
+          "label": "P1 可达性",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P2 无死锁",
+          "label": "P2 无死锁",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P3 终态封闭",
+          "label": "P3 终态封闭",
+          "status": "NOT-APPLICABLE",
+          "detail": "no-final-state"
+        },
+        {
+          "id": "P4 无困局（可终结）",
+          "label": "P4 无困局（可终结）",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "no-final-state"
+        },
+        {
+          "id": "P5 确定性（守卫遮蔽）",
+          "label": "P5 确定性（守卫遮蔽）",
+          "status": "NOT-APPLICABLE",
+          "detail": "no-shadow-candidates"
+        }
+      ]
+    },
+    {
+      "file": "state-machines/generated/ErpPurOrderDocumentStateMachine.fsm.xml",
+      "bean": "ErpPurOrderDocumentStateMachine",
+      "states": 2,
+      "transitions": 1,
+      "checks": [
+        {
+          "id": "C0s stateValueType 已声明",
+          "label": "C0s stateValueType 已声明",
+          "status": "PASS",
+          "detail": "string"
+        },
+        {
+          "id": "S 表达式解析+语义（AST 级）",
+          "label": "S 表达式解析+语义（AST 级）",
+          "status": "NOT-APPLICABLE",
+          "detail": ""
+        },
+        {
+          "id": "C0 initial 指向已声明状态",
+          "label": "C0 initial 指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "C0b 迁移目标指向已声明状态",
+          "label": "C0b 迁移目标指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P0 迁移 id 全局唯一",
+          "label": "P0 迁移 id 全局唯一",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P1 可达性",
+          "label": "P1 可达性",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P2 无死锁",
+          "label": "P2 无死锁",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P3 终态封闭",
+          "label": "P3 终态封闭",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P4 无困局（可终结）",
+          "label": "P4 无困局（可终结）",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P5 确定性（守卫遮蔽）",
+          "label": "P5 确定性（守卫遮蔽）",
+          "status": "NOT-APPLICABLE",
+          "detail": "no-shadow-candidates"
+        }
+      ]
+    },
+    {
+      "file": "state-machines/generated/ErpPurPaymentApprovalStateMachine.fsm.xml",
+      "bean": "ErpPurPaymentApprovalStateMachine",
+      "states": 4,
+      "transitions": 6,
+      "checks": [
+        {
+          "id": "C0s stateValueType 已声明",
+          "label": "C0s stateValueType 已声明",
+          "status": "PASS",
+          "detail": "string"
+        },
+        {
+          "id": "S 表达式解析+语义（AST 级）",
+          "label": "S 表达式解析+语义（AST 级）",
+          "status": "NOT-APPLICABLE",
+          "detail": ""
+        },
+        {
+          "id": "C0 initial 指向已声明状态",
+          "label": "C0 initial 指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "C0b 迁移目标指向已声明状态",
+          "label": "C0b 迁移目标指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P0 迁移 id 全局唯一",
+          "label": "P0 迁移 id 全局唯一",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P1 可达性",
+          "label": "P1 可达性",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P2 无死锁",
+          "label": "P2 无死锁",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P3 终态封闭",
+          "label": "P3 终态封闭",
+          "status": "NOT-APPLICABLE",
+          "detail": "no-final-state"
+        },
+        {
+          "id": "P4 无困局（可终结）",
+          "label": "P4 无困局（可终结）",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "no-final-state"
+        },
+        {
+          "id": "P5 确定性（守卫遮蔽）",
+          "label": "P5 确定性（守卫遮蔽）",
+          "status": "NOT-APPLICABLE",
+          "detail": "no-shadow-candidates"
+        }
+      ]
+    },
+    {
+      "file": "state-machines/generated/ErpPurPaymentDocumentStateMachine.fsm.xml",
+      "bean": "ErpPurPaymentDocumentStateMachine",
+      "states": 2,
+      "transitions": 1,
+      "checks": [
+        {
+          "id": "C0s stateValueType 已声明",
+          "label": "C0s stateValueType 已声明",
+          "status": "PASS",
+          "detail": "string"
+        },
+        {
+          "id": "S 表达式解析+语义（AST 级）",
+          "label": "S 表达式解析+语义（AST 级）",
+          "status": "NOT-APPLICABLE",
+          "detail": ""
+        },
+        {
+          "id": "C0 initial 指向已声明状态",
+          "label": "C0 initial 指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "C0b 迁移目标指向已声明状态",
+          "label": "C0b 迁移目标指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P0 迁移 id 全局唯一",
+          "label": "P0 迁移 id 全局唯一",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P1 可达性",
+          "label": "P1 可达性",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P2 无死锁",
+          "label": "P2 无死锁",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P3 终态封闭",
+          "label": "P3 终态封闭",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P4 无困局（可终结）",
+          "label": "P4 无困局（可终结）",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P5 确定性（守卫遮蔽）",
+          "label": "P5 确定性（守卫遮蔽）",
+          "status": "NOT-APPLICABLE",
+          "detail": "no-shadow-candidates"
+        }
+      ]
+    },
+    {
+      "file": "state-machines/generated/ErpPurQuotationApprovalStateMachine.fsm.xml",
+      "bean": "ErpPurQuotationApprovalStateMachine",
+      "states": 4,
+      "transitions": 6,
+      "checks": [
+        {
+          "id": "C0s stateValueType 已声明",
+          "label": "C0s stateValueType 已声明",
+          "status": "PASS",
+          "detail": "string"
+        },
+        {
+          "id": "S 表达式解析+语义（AST 级）",
+          "label": "S 表达式解析+语义（AST 级）",
+          "status": "NOT-APPLICABLE",
+          "detail": ""
+        },
+        {
+          "id": "C0 initial 指向已声明状态",
+          "label": "C0 initial 指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "C0b 迁移目标指向已声明状态",
+          "label": "C0b 迁移目标指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P0 迁移 id 全局唯一",
+          "label": "P0 迁移 id 全局唯一",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P1 可达性",
+          "label": "P1 可达性",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P2 无死锁",
+          "label": "P2 无死锁",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P3 终态封闭",
+          "label": "P3 终态封闭",
+          "status": "NOT-APPLICABLE",
+          "detail": "no-final-state"
+        },
+        {
+          "id": "P4 无困局（可终结）",
+          "label": "P4 无困局（可终结）",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "no-final-state"
+        },
+        {
+          "id": "P5 确定性（守卫遮蔽）",
+          "label": "P5 确定性（守卫遮蔽）",
+          "status": "NOT-APPLICABLE",
+          "detail": "no-shadow-candidates"
+        }
+      ]
+    },
+    {
+      "file": "state-machines/generated/ErpPurQuotationDocumentStateMachine.fsm.xml",
+      "bean": "ErpPurQuotationDocumentStateMachine",
+      "states": 2,
+      "transitions": 1,
+      "checks": [
+        {
+          "id": "C0s stateValueType 已声明",
+          "label": "C0s stateValueType 已声明",
+          "status": "PASS",
+          "detail": "string"
+        },
+        {
+          "id": "S 表达式解析+语义（AST 级）",
+          "label": "S 表达式解析+语义（AST 级）",
+          "status": "NOT-APPLICABLE",
+          "detail": ""
+        },
+        {
+          "id": "C0 initial 指向已声明状态",
+          "label": "C0 initial 指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "C0b 迁移目标指向已声明状态",
+          "label": "C0b 迁移目标指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P0 迁移 id 全局唯一",
+          "label": "P0 迁移 id 全局唯一",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P1 可达性",
+          "label": "P1 可达性",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P2 无死锁",
+          "label": "P2 无死锁",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P3 终态封闭",
+          "label": "P3 终态封闭",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P4 无困局（可终结）",
+          "label": "P4 无困局（可终结）",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P5 确定性（守卫遮蔽）",
+          "label": "P5 确定性（守卫遮蔽）",
+          "status": "NOT-APPLICABLE",
+          "detail": "no-shadow-candidates"
+        }
+      ]
+    },
+    {
+      "file": "state-machines/generated/ErpPurReceiveApprovalStateMachine.fsm.xml",
+      "bean": "ErpPurReceiveApprovalStateMachine",
+      "states": 4,
+      "transitions": 6,
+      "checks": [
+        {
+          "id": "C0s stateValueType 已声明",
+          "label": "C0s stateValueType 已声明",
+          "status": "PASS",
+          "detail": "string"
+        },
+        {
+          "id": "S 表达式解析+语义（AST 级）",
+          "label": "S 表达式解析+语义（AST 级）",
+          "status": "NOT-APPLICABLE",
+          "detail": ""
+        },
+        {
+          "id": "C0 initial 指向已声明状态",
+          "label": "C0 initial 指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "C0b 迁移目标指向已声明状态",
+          "label": "C0b 迁移目标指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P0 迁移 id 全局唯一",
+          "label": "P0 迁移 id 全局唯一",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P1 可达性",
+          "label": "P1 可达性",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P2 无死锁",
+          "label": "P2 无死锁",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P3 终态封闭",
+          "label": "P3 终态封闭",
+          "status": "NOT-APPLICABLE",
+          "detail": "no-final-state"
+        },
+        {
+          "id": "P4 无困局（可终结）",
+          "label": "P4 无困局（可终结）",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "no-final-state"
+        },
+        {
+          "id": "P5 确定性（守卫遮蔽）",
+          "label": "P5 确定性（守卫遮蔽）",
+          "status": "NOT-APPLICABLE",
+          "detail": "no-shadow-candidates"
+        }
+      ]
+    },
+    {
+      "file": "state-machines/generated/ErpPurReceiveDocumentStateMachine.fsm.xml",
+      "bean": "ErpPurReceiveDocumentStateMachine",
+      "states": 2,
+      "transitions": 1,
+      "checks": [
+        {
+          "id": "C0s stateValueType 已声明",
+          "label": "C0s stateValueType 已声明",
+          "status": "PASS",
+          "detail": "string"
+        },
+        {
+          "id": "S 表达式解析+语义（AST 级）",
+          "label": "S 表达式解析+语义（AST 级）",
+          "status": "NOT-APPLICABLE",
+          "detail": ""
+        },
+        {
+          "id": "C0 initial 指向已声明状态",
+          "label": "C0 initial 指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "C0b 迁移目标指向已声明状态",
+          "label": "C0b 迁移目标指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P0 迁移 id 全局唯一",
+          "label": "P0 迁移 id 全局唯一",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P1 可达性",
+          "label": "P1 可达性",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P2 无死锁",
+          "label": "P2 无死锁",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P3 终态封闭",
+          "label": "P3 终态封闭",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P4 无困局（可终结）",
+          "label": "P4 无困局（可终结）",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P5 确定性（守卫遮蔽）",
+          "label": "P5 确定性（守卫遮蔽）",
+          "status": "NOT-APPLICABLE",
+          "detail": "no-shadow-candidates"
+        }
+      ]
+    },
+    {
+      "file": "state-machines/generated/ErpPurRequisitionApprovalStateMachine.fsm.xml",
+      "bean": "ErpPurRequisitionApprovalStateMachine",
+      "states": 4,
+      "transitions": 6,
+      "checks": [
+        {
+          "id": "C0s stateValueType 已声明",
+          "label": "C0s stateValueType 已声明",
+          "status": "PASS",
+          "detail": "string"
+        },
+        {
+          "id": "S 表达式解析+语义（AST 级）",
+          "label": "S 表达式解析+语义（AST 级）",
+          "status": "NOT-APPLICABLE",
+          "detail": ""
+        },
+        {
+          "id": "C0 initial 指向已声明状态",
+          "label": "C0 initial 指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "C0b 迁移目标指向已声明状态",
+          "label": "C0b 迁移目标指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P0 迁移 id 全局唯一",
+          "label": "P0 迁移 id 全局唯一",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P1 可达性",
+          "label": "P1 可达性",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P2 无死锁",
+          "label": "P2 无死锁",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P3 终态封闭",
+          "label": "P3 终态封闭",
+          "status": "NOT-APPLICABLE",
+          "detail": "no-final-state"
+        },
+        {
+          "id": "P4 无困局（可终结）",
+          "label": "P4 无困局（可终结）",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "no-final-state"
+        },
+        {
+          "id": "P5 确定性（守卫遮蔽）",
+          "label": "P5 确定性（守卫遮蔽）",
+          "status": "NOT-APPLICABLE",
+          "detail": "no-shadow-candidates"
+        }
+      ]
+    },
+    {
+      "file": "state-machines/generated/ErpPurRequisitionDocumentStateMachine.fsm.xml",
+      "bean": "ErpPurRequisitionDocumentStateMachine",
+      "states": 2,
+      "transitions": 1,
+      "checks": [
+        {
+          "id": "C0s stateValueType 已声明",
+          "label": "C0s stateValueType 已声明",
+          "status": "PASS",
+          "detail": "string"
+        },
+        {
+          "id": "S 表达式解析+语义（AST 级）",
+          "label": "S 表达式解析+语义（AST 级）",
+          "status": "NOT-APPLICABLE",
+          "detail": ""
+        },
+        {
+          "id": "C0 initial 指向已声明状态",
+          "label": "C0 initial 指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "C0b 迁移目标指向已声明状态",
+          "label": "C0b 迁移目标指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P0 迁移 id 全局唯一",
+          "label": "P0 迁移 id 全局唯一",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P1 可达性",
+          "label": "P1 可达性",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P2 无死锁",
+          "label": "P2 无死锁",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P3 终态封闭",
+          "label": "P3 终态封闭",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P4 无困局（可终结）",
+          "label": "P4 无困局（可终结）",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P5 确定性（守卫遮蔽）",
+          "label": "P5 确定性（守卫遮蔽）",
+          "status": "NOT-APPLICABLE",
+          "detail": "no-shadow-candidates"
+        }
+      ]
+    },
+    {
+      "file": "state-machines/generated/ErpPurReturnApprovalStateMachine.fsm.xml",
+      "bean": "ErpPurReturnApprovalStateMachine",
+      "states": 4,
+      "transitions": 6,
+      "checks": [
+        {
+          "id": "C0s stateValueType 已声明",
+          "label": "C0s stateValueType 已声明",
+          "status": "PASS",
+          "detail": "string"
+        },
+        {
+          "id": "S 表达式解析+语义（AST 级）",
+          "label": "S 表达式解析+语义（AST 级）",
+          "status": "NOT-APPLICABLE",
+          "detail": ""
+        },
+        {
+          "id": "C0 initial 指向已声明状态",
+          "label": "C0 initial 指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "C0b 迁移目标指向已声明状态",
+          "label": "C0b 迁移目标指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P0 迁移 id 全局唯一",
+          "label": "P0 迁移 id 全局唯一",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P1 可达性",
+          "label": "P1 可达性",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P2 无死锁",
+          "label": "P2 无死锁",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P3 终态封闭",
+          "label": "P3 终态封闭",
+          "status": "NOT-APPLICABLE",
+          "detail": "no-final-state"
+        },
+        {
+          "id": "P4 无困局（可终结）",
+          "label": "P4 无困局（可终结）",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "no-final-state"
+        },
+        {
+          "id": "P5 确定性（守卫遮蔽）",
+          "label": "P5 确定性（守卫遮蔽）",
+          "status": "NOT-APPLICABLE",
+          "detail": "no-shadow-candidates"
+        }
+      ]
+    },
+    {
+      "file": "state-machines/generated/ErpPurReturnDocumentStateMachine.fsm.xml",
+      "bean": "ErpPurReturnDocumentStateMachine",
+      "states": 2,
+      "transitions": 1,
+      "checks": [
+        {
+          "id": "C0s stateValueType 已声明",
+          "label": "C0s stateValueType 已声明",
+          "status": "PASS",
+          "detail": "string"
+        },
+        {
+          "id": "S 表达式解析+语义（AST 级）",
+          "label": "S 表达式解析+语义（AST 级）",
+          "status": "NOT-APPLICABLE",
+          "detail": ""
+        },
+        {
+          "id": "C0 initial 指向已声明状态",
+          "label": "C0 initial 指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "C0b 迁移目标指向已声明状态",
+          "label": "C0b 迁移目标指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P0 迁移 id 全局唯一",
+          "label": "P0 迁移 id 全局唯一",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P1 可达性",
+          "label": "P1 可达性",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P2 无死锁",
+          "label": "P2 无死锁",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P3 终态封闭",
+          "label": "P3 终态封闭",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P4 无困局（可终结）",
+          "label": "P4 无困局（可终结）",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P5 确定性（守卫遮蔽）",
+          "label": "P5 确定性（守卫遮蔽）",
+          "status": "NOT-APPLICABLE",
+          "detail": "no-shadow-candidates"
+        }
+      ]
+    },
+    {
+      "file": "state-machines/generated/ErpPurRfqApprovalStateMachine.fsm.xml",
+      "bean": "ErpPurRfqApprovalStateMachine",
+      "states": 4,
+      "transitions": 6,
+      "checks": [
+        {
+          "id": "C0s stateValueType 已声明",
+          "label": "C0s stateValueType 已声明",
+          "status": "PASS",
+          "detail": "string"
+        },
+        {
+          "id": "S 表达式解析+语义（AST 级）",
+          "label": "S 表达式解析+语义（AST 级）",
+          "status": "NOT-APPLICABLE",
+          "detail": ""
+        },
+        {
+          "id": "C0 initial 指向已声明状态",
+          "label": "C0 initial 指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "C0b 迁移目标指向已声明状态",
+          "label": "C0b 迁移目标指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P0 迁移 id 全局唯一",
+          "label": "P0 迁移 id 全局唯一",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P1 可达性",
+          "label": "P1 可达性",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P2 无死锁",
+          "label": "P2 无死锁",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P3 终态封闭",
+          "label": "P3 终态封闭",
+          "status": "NOT-APPLICABLE",
+          "detail": "no-final-state"
+        },
+        {
+          "id": "P4 无困局（可终结）",
+          "label": "P4 无困局（可终结）",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "no-final-state"
+        },
+        {
+          "id": "P5 确定性（守卫遮蔽）",
+          "label": "P5 确定性（守卫遮蔽）",
+          "status": "NOT-APPLICABLE",
+          "detail": "no-shadow-candidates"
+        }
+      ]
+    },
+    {
+      "file": "state-machines/generated/ErpPurRfqDocumentStateMachine.fsm.xml",
+      "bean": "ErpPurRfqDocumentStateMachine",
+      "states": 2,
+      "transitions": 1,
+      "checks": [
+        {
+          "id": "C0s stateValueType 已声明",
+          "label": "C0s stateValueType 已声明",
+          "status": "PASS",
+          "detail": "string"
+        },
+        {
+          "id": "S 表达式解析+语义（AST 级）",
+          "label": "S 表达式解析+语义（AST 级）",
+          "status": "NOT-APPLICABLE",
+          "detail": ""
+        },
+        {
+          "id": "C0 initial 指向已声明状态",
+          "label": "C0 initial 指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "C0b 迁移目标指向已声明状态",
+          "label": "C0b 迁移目标指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P0 迁移 id 全局唯一",
+          "label": "P0 迁移 id 全局唯一",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P1 可达性",
+          "label": "P1 可达性",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P2 无死锁",
+          "label": "P2 无死锁",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P3 终态封闭",
+          "label": "P3 终态封闭",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P4 无困局（可终结）",
+          "label": "P4 无困局（可终结）",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P5 确定性（守卫遮蔽）",
+          "label": "P5 确定性（守卫遮蔽）",
+          "status": "NOT-APPLICABLE",
+          "detail": "no-shadow-candidates"
+        }
+      ]
+    },
+    {
+      "file": "state-machines/generated/ErpQaInspectionApprovalStateMachine.fsm.xml",
+      "bean": "ErpQaInspectionApprovalStateMachine",
+      "states": 2,
+      "transitions": 1,
+      "checks": [
+        {
+          "id": "C0s stateValueType 已声明",
+          "label": "C0s stateValueType 已声明",
+          "status": "PASS",
+          "detail": "string"
+        },
+        {
+          "id": "S 表达式解析+语义（AST 级）",
+          "label": "S 表达式解析+语义（AST 级）",
+          "status": "NOT-APPLICABLE",
+          "detail": ""
+        },
+        {
+          "id": "C0 initial 指向已声明状态",
+          "label": "C0 initial 指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "C0b 迁移目标指向已声明状态",
+          "label": "C0b 迁移目标指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P0 迁移 id 全局唯一",
+          "label": "P0 迁移 id 全局唯一",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P1 可达性",
+          "label": "P1 可达性",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P2 无死锁",
+          "label": "P2 无死锁",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P3 终态封闭",
+          "label": "P3 终态封闭",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P4 无困局（可终结）",
+          "label": "P4 无困局（可终结）",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P5 确定性（守卫遮蔽）",
+          "label": "P5 确定性（守卫遮蔽）",
+          "status": "NOT-APPLICABLE",
+          "detail": "no-shadow-candidates"
+        }
+      ]
+    },
+    {
+      "file": "state-machines/generated/ErpQaInspectionResultStateMachine.fsm.xml",
+      "bean": "ErpQaInspectionResultStateMachine",
+      "states": 4,
+      "transitions": 5,
+      "checks": [
+        {
+          "id": "C0s stateValueType 已声明",
+          "label": "C0s stateValueType 已声明",
+          "status": "PASS",
+          "detail": "string"
+        },
+        {
+          "id": "S 表达式解析+语义（AST 级）",
+          "label": "S 表达式解析+语义（AST 级）",
+          "status": "NOT-APPLICABLE",
+          "detail": ""
+        },
+        {
+          "id": "C0 initial 指向已声明状态",
+          "label": "C0 initial 指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "C0b 迁移目标指向已声明状态",
+          "label": "C0b 迁移目标指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P0 迁移 id 全局唯一",
+          "label": "P0 迁移 id 全局唯一",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P1 可达性",
+          "label": "P1 可达性",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P2 无死锁",
+          "label": "P2 无死锁",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P3 终态封闭",
+          "label": "P3 终态封闭",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P4 无困局（可终结）",
+          "label": "P4 无困局（可终结）",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P5 确定性（守卫遮蔽）",
+          "label": "P5 确定性（守卫遮蔽）",
+          "status": "FAIL",
+          "detail": "PENDING::recordResult"
+        }
+      ]
+    },
+    {
+      "file": "state-machines/generated/ErpQaNonConformanceStateMachine.fsm.xml",
+      "bean": "ErpQaNonConformanceStateMachine",
+      "states": 5,
+      "transitions": 7,
+      "checks": [
+        {
+          "id": "C0s stateValueType 已声明",
+          "label": "C0s stateValueType 已声明",
+          "status": "PASS",
+          "detail": "string"
+        },
+        {
+          "id": "S 表达式解析+语义（AST 级）",
+          "label": "S 表达式解析+语义（AST 级）",
+          "status": "NOT-APPLICABLE",
+          "detail": ""
+        },
+        {
+          "id": "C0 initial 指向已声明状态",
+          "label": "C0 initial 指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "C0b 迁移目标指向已声明状态",
+          "label": "C0b 迁移目标指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P0 迁移 id 全局唯一",
+          "label": "P0 迁移 id 全局唯一",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P1 可达性",
+          "label": "P1 可达性",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P2 无死锁",
+          "label": "P2 无死锁",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P3 终态封闭",
+          "label": "P3 终态封闭",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P4 无困局（可终结）",
+          "label": "P4 无困局（可终结）",
+          "status": "FAIL",
+          "detail": "RESOLVED"
+        },
+        {
+          "id": "P5 确定性（守卫遮蔽）",
+          "label": "P5 确定性（守卫遮蔽）",
+          "status": "NOT-APPLICABLE",
+          "detail": "no-shadow-candidates"
+        }
+      ]
+    },
+    {
+      "file": "state-machines/generated/ErpQaRecallApprovalStateMachine.fsm.xml",
+      "bean": "ErpQaRecallApprovalStateMachine",
+      "states": 4,
+      "transitions": 6,
+      "checks": [
+        {
+          "id": "C0s stateValueType 已声明",
+          "label": "C0s stateValueType 已声明",
+          "status": "PASS",
+          "detail": "string"
+        },
+        {
+          "id": "S 表达式解析+语义（AST 级）",
+          "label": "S 表达式解析+语义（AST 级）",
+          "status": "NOT-APPLICABLE",
+          "detail": ""
+        },
+        {
+          "id": "C0 initial 指向已声明状态",
+          "label": "C0 initial 指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "C0b 迁移目标指向已声明状态",
+          "label": "C0b 迁移目标指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P0 迁移 id 全局唯一",
+          "label": "P0 迁移 id 全局唯一",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P1 可达性",
+          "label": "P1 可达性",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P2 无死锁",
+          "label": "P2 无死锁",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P3 终态封闭",
+          "label": "P3 终态封闭",
+          "status": "NOT-APPLICABLE",
+          "detail": "no-final-state"
+        },
+        {
+          "id": "P4 无困局（可终结）",
+          "label": "P4 无困局（可终结）",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "no-final-state"
+        },
+        {
+          "id": "P5 确定性（守卫遮蔽）",
+          "label": "P5 确定性（守卫遮蔽）",
+          "status": "NOT-APPLICABLE",
+          "detail": "no-shadow-candidates"
+        }
+      ]
+    },
+    {
+      "file": "state-machines/generated/ErpQaRecallStateMachine.fsm.xml",
+      "bean": "ErpQaRecallStateMachine",
+      "states": 5,
+      "transitions": 7,
+      "checks": [
+        {
+          "id": "C0s stateValueType 已声明",
+          "label": "C0s stateValueType 已声明",
+          "status": "PASS",
+          "detail": "string"
+        },
+        {
+          "id": "S 表达式解析+语义（AST 级）",
+          "label": "S 表达式解析+语义（AST 级）",
+          "status": "NOT-APPLICABLE",
+          "detail": ""
+        },
+        {
+          "id": "C0 initial 指向已声明状态",
+          "label": "C0 initial 指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "C0b 迁移目标指向已声明状态",
+          "label": "C0b 迁移目标指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P0 迁移 id 全局唯一",
+          "label": "P0 迁移 id 全局唯一",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P1 可达性",
+          "label": "P1 可达性",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P2 无死锁",
+          "label": "P2 无死锁",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P3 终态封闭",
+          "label": "P3 终态封闭",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P4 无困局（可终结）",
+          "label": "P4 无困局（可终结）",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P5 确定性（守卫遮蔽）",
+          "label": "P5 确定性（守卫遮蔽）",
+          "status": "NOT-APPLICABLE",
+          "detail": "no-shadow-candidates"
+        }
+      ]
+    },
+    {
+      "file": "state-machines/generated/ErpSalDeliveryApprovalStateMachine.fsm.xml",
+      "bean": "ErpSalDeliveryApprovalStateMachine",
+      "states": 4,
+      "transitions": 6,
+      "checks": [
+        {
+          "id": "C0s stateValueType 已声明",
+          "label": "C0s stateValueType 已声明",
+          "status": "PASS",
+          "detail": "string"
+        },
+        {
+          "id": "S 表达式解析+语义（AST 级）",
+          "label": "S 表达式解析+语义（AST 级）",
+          "status": "NOT-APPLICABLE",
+          "detail": ""
+        },
+        {
+          "id": "C0 initial 指向已声明状态",
+          "label": "C0 initial 指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "C0b 迁移目标指向已声明状态",
+          "label": "C0b 迁移目标指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P0 迁移 id 全局唯一",
+          "label": "P0 迁移 id 全局唯一",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P1 可达性",
+          "label": "P1 可达性",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P2 无死锁",
+          "label": "P2 无死锁",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P3 终态封闭",
+          "label": "P3 终态封闭",
+          "status": "NOT-APPLICABLE",
+          "detail": "no-final-state"
+        },
+        {
+          "id": "P4 无困局（可终结）",
+          "label": "P4 无困局（可终结）",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "no-final-state"
+        },
+        {
+          "id": "P5 确定性（守卫遮蔽）",
+          "label": "P5 确定性（守卫遮蔽）",
+          "status": "NOT-APPLICABLE",
+          "detail": "no-shadow-candidates"
+        }
+      ]
+    },
+    {
+      "file": "state-machines/generated/ErpSalDeliveryDocumentStateMachine.fsm.xml",
+      "bean": "ErpSalDeliveryDocumentStateMachine",
+      "states": 2,
+      "transitions": 1,
+      "checks": [
+        {
+          "id": "C0s stateValueType 已声明",
+          "label": "C0s stateValueType 已声明",
+          "status": "PASS",
+          "detail": "string"
+        },
+        {
+          "id": "S 表达式解析+语义（AST 级）",
+          "label": "S 表达式解析+语义（AST 级）",
+          "status": "NOT-APPLICABLE",
+          "detail": ""
+        },
+        {
+          "id": "C0 initial 指向已声明状态",
+          "label": "C0 initial 指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "C0b 迁移目标指向已声明状态",
+          "label": "C0b 迁移目标指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P0 迁移 id 全局唯一",
+          "label": "P0 迁移 id 全局唯一",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P1 可达性",
+          "label": "P1 可达性",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P2 无死锁",
+          "label": "P2 无死锁",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P3 终态封闭",
+          "label": "P3 终态封闭",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P4 无困局（可终结）",
+          "label": "P4 无困局（可终结）",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P5 确定性（守卫遮蔽）",
+          "label": "P5 确定性（守卫遮蔽）",
+          "status": "NOT-APPLICABLE",
+          "detail": "no-shadow-candidates"
+        }
+      ]
+    },
+    {
+      "file": "state-machines/generated/ErpSalInvoiceApprovalStateMachine.fsm.xml",
+      "bean": "ErpSalInvoiceApprovalStateMachine",
+      "states": 4,
+      "transitions": 6,
+      "checks": [
+        {
+          "id": "C0s stateValueType 已声明",
+          "label": "C0s stateValueType 已声明",
+          "status": "PASS",
+          "detail": "string"
+        },
+        {
+          "id": "S 表达式解析+语义（AST 级）",
+          "label": "S 表达式解析+语义（AST 级）",
+          "status": "NOT-APPLICABLE",
+          "detail": ""
+        },
+        {
+          "id": "C0 initial 指向已声明状态",
+          "label": "C0 initial 指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "C0b 迁移目标指向已声明状态",
+          "label": "C0b 迁移目标指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P0 迁移 id 全局唯一",
+          "label": "P0 迁移 id 全局唯一",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P1 可达性",
+          "label": "P1 可达性",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P2 无死锁",
+          "label": "P2 无死锁",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P3 终态封闭",
+          "label": "P3 终态封闭",
+          "status": "NOT-APPLICABLE",
+          "detail": "no-final-state"
+        },
+        {
+          "id": "P4 无困局（可终结）",
+          "label": "P4 无困局（可终结）",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "no-final-state"
+        },
+        {
+          "id": "P5 确定性（守卫遮蔽）",
+          "label": "P5 确定性（守卫遮蔽）",
+          "status": "NOT-APPLICABLE",
+          "detail": "no-shadow-candidates"
+        }
+      ]
+    },
+    {
+      "file": "state-machines/generated/ErpSalInvoiceDocumentStateMachine.fsm.xml",
+      "bean": "ErpSalInvoiceDocumentStateMachine",
+      "states": 2,
+      "transitions": 1,
+      "checks": [
+        {
+          "id": "C0s stateValueType 已声明",
+          "label": "C0s stateValueType 已声明",
+          "status": "PASS",
+          "detail": "string"
+        },
+        {
+          "id": "S 表达式解析+语义（AST 级）",
+          "label": "S 表达式解析+语义（AST 级）",
+          "status": "NOT-APPLICABLE",
+          "detail": ""
+        },
+        {
+          "id": "C0 initial 指向已声明状态",
+          "label": "C0 initial 指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "C0b 迁移目标指向已声明状态",
+          "label": "C0b 迁移目标指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P0 迁移 id 全局唯一",
+          "label": "P0 迁移 id 全局唯一",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P1 可达性",
+          "label": "P1 可达性",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P2 无死锁",
+          "label": "P2 无死锁",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P3 终态封闭",
+          "label": "P3 终态封闭",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P4 无困局（可终结）",
+          "label": "P4 无困局（可终结）",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P5 确定性（守卫遮蔽）",
+          "label": "P5 确定性（守卫遮蔽）",
+          "status": "NOT-APPLICABLE",
+          "detail": "no-shadow-candidates"
+        }
+      ]
+    },
+    {
+      "file": "state-machines/generated/ErpSalOrderApprovalStateMachine.fsm.xml",
+      "bean": "ErpSalOrderApprovalStateMachine",
+      "states": 4,
+      "transitions": 6,
+      "checks": [
+        {
+          "id": "C0s stateValueType 已声明",
+          "label": "C0s stateValueType 已声明",
+          "status": "PASS",
+          "detail": "string"
+        },
+        {
+          "id": "S 表达式解析+语义（AST 级）",
+          "label": "S 表达式解析+语义（AST 级）",
+          "status": "NOT-APPLICABLE",
+          "detail": ""
+        },
+        {
+          "id": "C0 initial 指向已声明状态",
+          "label": "C0 initial 指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "C0b 迁移目标指向已声明状态",
+          "label": "C0b 迁移目标指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P0 迁移 id 全局唯一",
+          "label": "P0 迁移 id 全局唯一",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P1 可达性",
+          "label": "P1 可达性",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P2 无死锁",
+          "label": "P2 无死锁",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P3 终态封闭",
+          "label": "P3 终态封闭",
+          "status": "NOT-APPLICABLE",
+          "detail": "no-final-state"
+        },
+        {
+          "id": "P4 无困局（可终结）",
+          "label": "P4 无困局（可终结）",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "no-final-state"
+        },
+        {
+          "id": "P5 确定性（守卫遮蔽）",
+          "label": "P5 确定性（守卫遮蔽）",
+          "status": "NOT-APPLICABLE",
+          "detail": "no-shadow-candidates"
+        }
+      ]
+    },
+    {
+      "file": "state-machines/generated/ErpSalOrderDocumentStateMachine.fsm.xml",
+      "bean": "ErpSalOrderDocumentStateMachine",
+      "states": 2,
+      "transitions": 1,
+      "checks": [
+        {
+          "id": "C0s stateValueType 已声明",
+          "label": "C0s stateValueType 已声明",
+          "status": "PASS",
+          "detail": "string"
+        },
+        {
+          "id": "S 表达式解析+语义（AST 级）",
+          "label": "S 表达式解析+语义（AST 级）",
+          "status": "NOT-APPLICABLE",
+          "detail": ""
+        },
+        {
+          "id": "C0 initial 指向已声明状态",
+          "label": "C0 initial 指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "C0b 迁移目标指向已声明状态",
+          "label": "C0b 迁移目标指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P0 迁移 id 全局唯一",
+          "label": "P0 迁移 id 全局唯一",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P1 可达性",
+          "label": "P1 可达性",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P2 无死锁",
+          "label": "P2 无死锁",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P3 终态封闭",
+          "label": "P3 终态封闭",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P4 无困局（可终结）",
+          "label": "P4 无困局（可终结）",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P5 确定性（守卫遮蔽）",
+          "label": "P5 确定性（守卫遮蔽）",
+          "status": "NOT-APPLICABLE",
+          "detail": "no-shadow-candidates"
+        }
+      ]
+    },
+    {
+      "file": "state-machines/generated/ErpSalQuotationApprovalStateMachine.fsm.xml",
+      "bean": "ErpSalQuotationApprovalStateMachine",
+      "states": 4,
+      "transitions": 6,
+      "checks": [
+        {
+          "id": "C0s stateValueType 已声明",
+          "label": "C0s stateValueType 已声明",
+          "status": "PASS",
+          "detail": "string"
+        },
+        {
+          "id": "S 表达式解析+语义（AST 级）",
+          "label": "S 表达式解析+语义（AST 级）",
+          "status": "NOT-APPLICABLE",
+          "detail": ""
+        },
+        {
+          "id": "C0 initial 指向已声明状态",
+          "label": "C0 initial 指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "C0b 迁移目标指向已声明状态",
+          "label": "C0b 迁移目标指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P0 迁移 id 全局唯一",
+          "label": "P0 迁移 id 全局唯一",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P1 可达性",
+          "label": "P1 可达性",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P2 无死锁",
+          "label": "P2 无死锁",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P3 终态封闭",
+          "label": "P3 终态封闭",
+          "status": "NOT-APPLICABLE",
+          "detail": "no-final-state"
+        },
+        {
+          "id": "P4 无困局（可终结）",
+          "label": "P4 无困局（可终结）",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "no-final-state"
+        },
+        {
+          "id": "P5 确定性（守卫遮蔽）",
+          "label": "P5 确定性（守卫遮蔽）",
+          "status": "NOT-APPLICABLE",
+          "detail": "no-shadow-candidates"
+        }
+      ]
+    },
+    {
+      "file": "state-machines/generated/ErpSalQuotationDocumentStateMachine.fsm.xml",
+      "bean": "ErpSalQuotationDocumentStateMachine",
+      "states": 2,
+      "transitions": 1,
+      "checks": [
+        {
+          "id": "C0s stateValueType 已声明",
+          "label": "C0s stateValueType 已声明",
+          "status": "PASS",
+          "detail": "string"
+        },
+        {
+          "id": "S 表达式解析+语义（AST 级）",
+          "label": "S 表达式解析+语义（AST 级）",
+          "status": "NOT-APPLICABLE",
+          "detail": ""
+        },
+        {
+          "id": "C0 initial 指向已声明状态",
+          "label": "C0 initial 指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "C0b 迁移目标指向已声明状态",
+          "label": "C0b 迁移目标指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P0 迁移 id 全局唯一",
+          "label": "P0 迁移 id 全局唯一",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P1 可达性",
+          "label": "P1 可达性",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P2 无死锁",
+          "label": "P2 无死锁",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P3 终态封闭",
+          "label": "P3 终态封闭",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P4 无困局（可终结）",
+          "label": "P4 无困局（可终结）",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P5 确定性（守卫遮蔽）",
+          "label": "P5 确定性（守卫遮蔽）",
+          "status": "NOT-APPLICABLE",
+          "detail": "no-shadow-candidates"
+        }
+      ]
+    },
+    {
+      "file": "state-machines/generated/ErpSalReceiptApprovalStateMachine.fsm.xml",
+      "bean": "ErpSalReceiptApprovalStateMachine",
+      "states": 4,
+      "transitions": 6,
+      "checks": [
+        {
+          "id": "C0s stateValueType 已声明",
+          "label": "C0s stateValueType 已声明",
+          "status": "PASS",
+          "detail": "string"
+        },
+        {
+          "id": "S 表达式解析+语义（AST 级）",
+          "label": "S 表达式解析+语义（AST 级）",
+          "status": "NOT-APPLICABLE",
+          "detail": ""
+        },
+        {
+          "id": "C0 initial 指向已声明状态",
+          "label": "C0 initial 指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "C0b 迁移目标指向已声明状态",
+          "label": "C0b 迁移目标指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P0 迁移 id 全局唯一",
+          "label": "P0 迁移 id 全局唯一",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P1 可达性",
+          "label": "P1 可达性",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P2 无死锁",
+          "label": "P2 无死锁",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P3 终态封闭",
+          "label": "P3 终态封闭",
+          "status": "NOT-APPLICABLE",
+          "detail": "no-final-state"
+        },
+        {
+          "id": "P4 无困局（可终结）",
+          "label": "P4 无困局（可终结）",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "no-final-state"
+        },
+        {
+          "id": "P5 确定性（守卫遮蔽）",
+          "label": "P5 确定性（守卫遮蔽）",
+          "status": "NOT-APPLICABLE",
+          "detail": "no-shadow-candidates"
+        }
+      ]
+    },
+    {
+      "file": "state-machines/generated/ErpSalReceiptDocumentStateMachine.fsm.xml",
+      "bean": "ErpSalReceiptDocumentStateMachine",
+      "states": 2,
+      "transitions": 1,
+      "checks": [
+        {
+          "id": "C0s stateValueType 已声明",
+          "label": "C0s stateValueType 已声明",
+          "status": "PASS",
+          "detail": "string"
+        },
+        {
+          "id": "S 表达式解析+语义（AST 级）",
+          "label": "S 表达式解析+语义（AST 级）",
+          "status": "NOT-APPLICABLE",
+          "detail": ""
+        },
+        {
+          "id": "C0 initial 指向已声明状态",
+          "label": "C0 initial 指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "C0b 迁移目标指向已声明状态",
+          "label": "C0b 迁移目标指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P0 迁移 id 全局唯一",
+          "label": "P0 迁移 id 全局唯一",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P1 可达性",
+          "label": "P1 可达性",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P2 无死锁",
+          "label": "P2 无死锁",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P3 终态封闭",
+          "label": "P3 终态封闭",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P4 无困局（可终结）",
+          "label": "P4 无困局（可终结）",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P5 确定性（守卫遮蔽）",
+          "label": "P5 确定性（守卫遮蔽）",
+          "status": "NOT-APPLICABLE",
+          "detail": "no-shadow-candidates"
+        }
+      ]
+    },
+    {
+      "file": "state-machines/generated/ErpSalReturnApprovalStateMachine.fsm.xml",
+      "bean": "ErpSalReturnApprovalStateMachine",
+      "states": 4,
+      "transitions": 6,
+      "checks": [
+        {
+          "id": "C0s stateValueType 已声明",
+          "label": "C0s stateValueType 已声明",
+          "status": "PASS",
+          "detail": "string"
+        },
+        {
+          "id": "S 表达式解析+语义（AST 级）",
+          "label": "S 表达式解析+语义（AST 级）",
+          "status": "NOT-APPLICABLE",
+          "detail": ""
+        },
+        {
+          "id": "C0 initial 指向已声明状态",
+          "label": "C0 initial 指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "C0b 迁移目标指向已声明状态",
+          "label": "C0b 迁移目标指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P0 迁移 id 全局唯一",
+          "label": "P0 迁移 id 全局唯一",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P1 可达性",
+          "label": "P1 可达性",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P2 无死锁",
+          "label": "P2 无死锁",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P3 终态封闭",
+          "label": "P3 终态封闭",
+          "status": "NOT-APPLICABLE",
+          "detail": "no-final-state"
+        },
+        {
+          "id": "P4 无困局（可终结）",
+          "label": "P4 无困局（可终结）",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "no-final-state"
+        },
+        {
+          "id": "P5 确定性（守卫遮蔽）",
+          "label": "P5 确定性（守卫遮蔽）",
+          "status": "NOT-APPLICABLE",
+          "detail": "no-shadow-candidates"
+        }
+      ]
+    },
+    {
+      "file": "state-machines/generated/ErpSalReturnDocumentStateMachine.fsm.xml",
+      "bean": "ErpSalReturnDocumentStateMachine",
+      "states": 2,
+      "transitions": 1,
+      "checks": [
+        {
+          "id": "C0s stateValueType 已声明",
+          "label": "C0s stateValueType 已声明",
+          "status": "PASS",
+          "detail": "string"
+        },
+        {
+          "id": "S 表达式解析+语义（AST 级）",
+          "label": "S 表达式解析+语义（AST 级）",
+          "status": "NOT-APPLICABLE",
+          "detail": ""
+        },
+        {
+          "id": "C0 initial 指向已声明状态",
+          "label": "C0 initial 指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "C0b 迁移目标指向已声明状态",
+          "label": "C0b 迁移目标指向已声明状态",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P0 迁移 id 全局唯一",
+          "label": "P0 迁移 id 全局唯一",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P1 可达性",
+          "label": "P1 可达性",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "id": "P2 无死锁",
+          "label": "P2 无死锁",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P3 终态封闭",
+          "label": "P3 终态封闭",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P4 无困局（可终结）",
+          "label": "P4 无困局（可终结）",
+          "status": "VACUOUS-BY-CONSTRUCTION",
+          "detail": "PASS 依赖推断 final（无出边），降为 under 近似；推断依赖已标注"
+        },
+        {
+          "id": "P5 确定性（守卫遮蔽）",
+          "label": "P5 确定性（守卫遮蔽）",
+          "status": "NOT-APPLICABLE",
+          "detail": "no-shadow-candidates"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "total": 107,
+    "pass": 579,
+    "fail": 6,
+    "na": 240,
+    "vacuous": 245,
+    "loadFailures": 0
+  }
+}
