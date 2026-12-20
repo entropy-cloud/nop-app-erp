@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- 合同生命周期：ErpCtContractStateMachine 的 8 条显式边
+     规则来源：module-contract/erp-ct-service/.../statemachine/ErpCtContractStateMachine.java:172-180 -->
+<state-machine initial="DRAFT" stateProp="docStatus" stateValueType="string"
+               x:schema="/nop/schema/biz/state-machine.xdef">
+  <var name="entity" type="ErpCtContract" mandatory="true"/>
+  <state id="DRAFT" displayName="起草">
+    <transition id="submit_NEGOTIATION" event="submit" target="NEGOTIATION">
+      <description>提交谈判</description>
+    </transition>
+  </state>
+  <state id="NEGOTIATION" displayName="谈判中">
+    <transition id="activate_ACTIVE" event="activate" target="ACTIVE">
+      <description>激活生效</description>
+    </transition>
+    <transition id="terminate_NEGOTIATION_TERMINATED" event="terminate" target="TERMINATED">
+      <description>谈判终止</description>
+    </transition>
+    <transition id="expire_EXPIRED" event="expire" target="EXPIRED">
+      <description>到期失效</description>
+    </transition>
+  </state>
+  <state id="ACTIVE" displayName="履行中">
+    <transition id="suspend_SUSPENDED" event="suspend" target="SUSPENDED">
+      <description>中止履行</description>
+    </transition>
+    <transition id="terminate_ACTIVE_TERMINATED" event="terminate" target="TERMINATED">
+      <description>履约终止</description>
+    </transition>
+    <transition id="expire_ACTIVE_EXPIRED" event="expire" target="EXPIRED">
+      <description>到期失效</description>
+    </transition>
+  </state>
+  <state id="SUSPENDED" displayName="已中止">
+    <transition id="resume_ACTIVE" event="resume" target="ACTIVE">
+      <description>恢复履行</description>
+    </transition>
+  </state>
+  <state id="TERMINATED" displayName="已终止" final="true">
+    <description>终态：无出边</description>
+  </state>
+  <state id="EXPIRED" displayName="已到期" final="true">
+    <description>终态：无出边</description>
+  </state>
+</state-machine>

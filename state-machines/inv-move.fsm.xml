@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- 库存移动单轴：DRAFT -> CONFIRMED -> DONE / CANCELLED（状态×资源影响矩阵完备）
+     规则来源：docs/design/inventory/state-machine.md -->
+<state-machine initial="DRAFT" stateProp="docStatus" stateValueType="string"
+               x:schema="/nop/schema/biz/state-machine.xdef">
+  <var name="entity" type="ErpInvMove" mandatory="true"/>
+  <var name="ctx" type="MoveContext" mandatory="true"/>
+  <state id="DRAFT" displayName="草稿">
+    <transition id="confirm_CONFIRMED" event="confirm" target="CONFIRMED">
+      <description>确认：出库类需可用量充足（erp-inv.allow-negative-stock 可跳过）</description>
+      <when>ctx.allowNegativeStock || ctx.availableQty >= entity.totalQty</when>
+    </transition>
+    <transition id="cancel_CANCELLED" event="cancel" target="CANCELLED">
+      <description>作废</description>
+    </transition>
+  </state>
+  <state id="CONFIRMED" displayName="已确认">
+    <description>已占预留；execute 后写不可变流水并更新余额</description>
+    <transition id="execute_DONE" event="execute" target="DONE">
+      <description>执行：写流水 + 更新余额 + 释放预留</description>
+    </transition>
+  </state>
+  <state id="DONE" displayName="已完成" final="true">
+    <description>终态：冲销走新反向移动单（数量取负），不改原单</description>
+  </state>
+  <state id="CANCELLED" displayName="已作废" final="true"/>
+</state-machine>

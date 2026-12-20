@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- 销售审批轴：ErpSalOrderApprovalStateMachine 的模型化（全仓 48 列 approveStatus 复用同一模式） -->
+<state-machine initial="UNSUBMITTED" stateProp="approveStatus" stateValueType="string"
+               x:schema="/nop/schema/biz/state-machine.xdef">
+  <var name="entity" type="ErpSalOrder" mandatory="true"/>
+  <var name="ctx" type="ApprovalContext" mandatory="true"/>
+  <var name="audit" type="AuditService"/>
+  <state id="UNSUBMITTED" displayName="未提交">
+    <transition id="submit_SUBMITTED" event="submit" target="SUBMITTED">
+      <description>提交审批</description>
+      <invoke>audit.submit(entity)</invoke>
+    </transition>
+  </state>
+  <state id="SUBMITTED" displayName="审批中">
+    <transition id="approve_APPROVED" event="approve" target="APPROVED">
+      <description>审批通过；SoD：审核人不是创建人</description>
+      <when>ctx.approver != entity.createdBy</when>
+    </transition>
+    <transition id="reject_REJECTED" event="reject" target="REJECTED">
+      <description>审批驳回</description>
+    </transition>
+    <transition id="withdraw_UNSUBMITTED" event="withdraw" target="UNSUBMITTED">
+      <description>提交人撤回</description>
+    </transition>
+  </state>
+  <state id="APPROVED" displayName="已审批">
+    <description>可逆终态：仅 reverseApprove 可离开</description>
+    <transition id="reverseApprove_REJECTED" event="reverseApprove" target="REJECTED">
+      <description>反审核（§16.4 裁定）</description>
+    </transition>
+  </state>
+  <state id="REJECTED" displayName="已驳回">
+    <transition id="resubmit_SUBMITTED" event="submit" target="SUBMITTED">
+      <description>驳回后重提（合法循环，退出条件 APPROVED）</description>
+    </transition>
+  </state>
+</state-machine>
