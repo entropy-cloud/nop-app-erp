@@ -18,7 +18,7 @@
 - [x] WI-T3 MC-01 label 口径治理（kms mk5c 1d994bb，双 judge 共识 POLICY-ADJUST）：同语言配对修复（跨语言 112 转计数-only 诊断）、substring 1163→info、真实 paraphrase 1360 warn 保留 + 每实体计数器（ErpAstAssetCategory 科目标签族等残余 → 残余评审 backlog 行）。 Owner: `tools/check-model-consistency.mjs`（kms） Deliverable: 口径修复 + 计数器在案
 - [x] WI-T4 unknown-view-field 78 条全量核实：78/78 均带 custom="true"（约定文档 page-structure-patterns.md:243）→ 拆分 custom-view-field@info（36）+ 无标记 unknown-view-field 保持 error（43，当前全为 grid 侧真实信号）。 Owner: `tools/check-model-consistency.mjs`（kms mk5c） Deliverable: 代码拆分 + 计数器
 - [x] WI-T5 MC-05 CRUD 表单矛盾治理（kms mk5c）：审计/系统列（1311 条 insertable=false&&updatable=false）→ audit-*-info@info；crud-insert/update-contradiction 归 0；readonly-mandatory 108 warn 保留（测量推翻 updatable=false 预判，诚实偏差在案）；新增 add-edit-layout-divergence 规则（真发现 1：ErpInvLandedCost）+ x:prototype 解析。 Owner: `tools/check-model-consistency.mjs`（kms） Deliverable: error 归零 + 分歧规则
-- [ ] WI-T6 84 条 dangling ext:dict refs（erp/doc-status、wf/approve-status 等占位/未定义字典）补齐或替换（kms gap-registry 已回链 field 级）。 Owner: `module-*/model/*.orm.xml` Deliverable: danglingDictRefs=0（ORM 保护区，plan-first + 按保护区表）
+- [x] WI-T6 84 条 dangling ext:dict refs → 全部裁定为假阳性（kms mk5d 58c4e46，双独立批准一致 + 独立闭包审计）：字典运行时经合并 VFS `/dict/<name>.dict.yaml` 解析（DictProvider），8 个名称全部存在（wf/approve-status 平台 nop-wf-meta；erp/doc-status 等 7 个仓内 dict.yaml，a5d0320cf）；零 ORM 改动（保护区未触碰）。ingest-orm 1.2.0 字典清单三源并集（orm 293 ∪ app VFS 300 ∪ platform 163），danglingDictRefs 84→0。 Owner: kms `tools/ingest-orm.mjs` Deliverable: danglingDictRefs=0 ✅
 
 ## 关联
 

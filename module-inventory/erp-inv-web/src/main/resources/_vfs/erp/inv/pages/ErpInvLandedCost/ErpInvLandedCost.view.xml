@@ -105,6 +105,8 @@
 =========>amount[金额信息]======
  currencyId[币种] exchangeRate[汇率]
  totalCostAmount[到岸成本合计]
+=========>status[状态信息]======
+ @docStatus[单据状态] @approveStatus[审核状态]
 =========>lines[明细行]======
  lines[明细行](2)
  remark[备注](2)
