@@ -12,6 +12,7 @@
     <description>初始状态</description>
     <transition id="cancel_PENDING_to_CANCELLED" event="cancel" target="CANCELLED"/>
     <transition id="execute_PENDING_to_EXECUTED" event="execute" target="EXECUTED"/>
+    <transition id="dispose_cancel_PENDING_to_CANCELLED" event="dispose-cancel" target="CANCELLED"/>
   </state>
   <state id="REVERSED" final="true">
     <description>终态</description>

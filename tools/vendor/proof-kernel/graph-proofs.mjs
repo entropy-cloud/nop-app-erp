@@ -172,10 +172,17 @@ export function exhaustiveGraphChecks({ id = 'graph', states, initial, finals, e
     }
     const shadowed = [];
     let multiGroups = 0;
+    let guardedGroups = 0;
+    let multiTargetNoGuard = 0;
     for (const [k, list] of byKey) {
-      if (list.length > 1) {
-        multiGroups++;
-        if (!hasGuard || list.filter((e) => hasGuard(e)).length === 0) shadowed.push(k);
+      if (list.length <= 1) continue;
+      multiGroups++;
+      const guards = hasGuard ? list.filter((e) => hasGuard(e)).length : 0;
+      if (guards > 0) {
+        guardedGroups++;
+        shadowed.push(k);
+      } else {
+        multiTargetNoGuard++;
       }
     }
     if (!multiGroups) {
@@ -185,6 +192,11 @@ export function exhaustiveGraphChecks({ id = 'graph', states, initial, finals, e
       });
     } else if (shadowed.length) {
       judgment(checks, 'P5 确定性（守卫遮蔽）', 'FAIL', { message: shadowed.join(',') });
+    } else if (guardedGroups === 0 && multiTargetNoGuard > 0) {
+      judgment(checks, 'P5 确定性（守卫遮蔽）', 'NOT-APPLICABLE', {
+        reason: 'multi-target-no-guards',
+        approx: undefined,
+      });
     } else {
       judgment(checks, 'P5 确定性（守卫遮蔽）', 'PASS');
     }

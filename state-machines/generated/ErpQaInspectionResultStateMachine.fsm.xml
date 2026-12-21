@@ -4,10 +4,16 @@
   <state id="ACCEPTED" final="true">
     <description>终态</description>
   </state>
+  <state id="CONDITIONAL" final="true">
+    <description>终态</description>
+  </state>
   <state id="PENDING">
     <description>初始状态</description>
     <transition id="failInspection_PENDING_to_REJECTED" event="failInspection" target="REJECTED"/>
     <transition id="passInspection_PENDING_to_ACCEPTED" event="passInspection" target="ACCEPTED"/>
+    <transition id="recordResult_PENDING_to_ACCEPTED" event="recordResult" target="ACCEPTED"/>
+    <transition id="recordResult_PENDING_to_CONDITIONAL" event="recordResult" target="CONDITIONAL"/>
+    <transition id="recordResult_PENDING_to_REJECTED" event="recordResult" target="REJECTED"/>
   </state>
   <state id="REJECTED" final="true">
     <description>终态</description>

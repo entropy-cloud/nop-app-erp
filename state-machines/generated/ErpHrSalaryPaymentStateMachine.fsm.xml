@@ -8,6 +8,7 @@
     <description>初始状态</description>
     <transition id="markPaid_PENDING_to_PAID" event="markPaid" target="PAID"/>
     <transition id="void_PENDING_to_VOID" event="void" target="VOID"/>
+    <transition id="voidSalary_PENDING_to_VOID" event="voidSalary" target="VOID"/>
   </state>
   <state id="VOID" final="true">
     <description>终态</description>

@@ -7,8 +7,8 @@
   <state id="DRAFT">
     <description>初始状态</description>
     <transition id="cancel_DRAFT_to_CANCELLED" event="cancel" target="CANCELLED"/>
-    <!-- 由 ErpApsOperationOrderStateMachine.transitions() 声明（无守卫算法写，D 守卫表不含）：仅供可达性分析 -->
-    <transition id="plan_DRAFT_to_PLANNED" event="plan" target="PLANNED"/>
+    <transition id="schedule_DRAFT_to_PLANNED" event="schedule" target="PLANNED"/>
+    <transition id="markUnschedulable_DRAFT_to_UNSCHEDULABLE" event="markUnschedulable" target="UNSCHEDULABLE"/>
   </state>
   <state id="FINISHED" final="true">
     <description>终态</description>
@@ -28,5 +28,9 @@
     <transition id="hold_PLANNED_to_HOLD" event="hold" target="HOLD"/>
     <transition id="revertToDraft_PLANNED_to_DRAFT" event="revertToDraft" target="DRAFT"/>
     <transition id="start_PLANNED_to_IN_PROGRESS" event="start" target="IN_PROGRESS"/>
+    <transition id="shortageHold_PLANNED_to_ON_HOLD" event="shortageHold" target="ON_HOLD"/>
+  </state>
+  <state id="UNSCHEDULABLE">
+    <transition id="schedule_UNSCHEDULABLE_to_PLANNED" event="schedule" target="PLANNED"/>
   </state>
 </state-machine>

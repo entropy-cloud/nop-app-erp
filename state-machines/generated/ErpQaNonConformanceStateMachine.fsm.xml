@@ -18,6 +18,8 @@
     <transition id="submitReview_OPEN_to_IN_REVIEW" event="submitReview" target="IN_REVIEW"/>
   </state>
   <state id="RESOLVED" final="true">
-    <description>终态</description>
+    <description>终态；可逆终态（isTerminal=true 但存在出边）</description>
+    <transition id="postNcr_RESOLVED_to_RESOLVED" event="postNcr" target="RESOLVED"/>
+    <transition id="reverseNcr_RESOLVED_to_RESOLVED" event="reverseNcr" target="RESOLVED"/>
   </state>
 </state-machine>

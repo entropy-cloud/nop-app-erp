@@ -22,6 +22,8 @@
   </state>
   <state id="NOT_STARTED">
     <transition id="cancel_NOT_STARTED_to_CANCELLED" event="cancel" target="CANCELLED"/>
+    <transition id="checkAvailability_NOT_STARTED_to_STOCK_RESERVED" event="checkAvailability" target="STOCK_RESERVED"/>
+    <transition id="checkAvailability_NOT_STARTED_to_STOCK_PARTIAL" event="checkAvailability" target="STOCK_PARTIAL"/>
   </state>
   <state id="STOCK_PARTIAL">
     <transition id="start_STOCK_PARTIAL_to_IN_PROCESS" event="start" target="IN_PROCESS"/>

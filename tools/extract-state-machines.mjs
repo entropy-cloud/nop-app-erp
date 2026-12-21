@@ -17,8 +17,8 @@
 //
 // 失败即登记（不静默跳过）：D 缺该 Bean、源文件缺失、initial/terminal 常量无法解析、空边集且非退化。
 // 用法：node tools/extract-state-machines.mjs [--out state-machines/generated] [--d _tmp/guard-table/D.json] [--include-declared]
-//   --include-declared：把 transitions() 声明边并入 D 合成边（默认关闭，保持既有模型与基线不变；
-//   开启后新增边在 coverage.declaredAdded 计数）。
+//   默认把 transitions() 声明边并入 D 合成边（新增边在 coverage.declaredAdded 计数）；
+//   --no-include-declared 可退回旧的纯 D 口径。
 // 退出码：0 全部成功；1 存在失败项。
 
 import { readdirSync, readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
@@ -31,7 +31,7 @@ const OUT_DIR = outIdx >= 0 ? args[outIdx + 1] : 'state-machines/generated';
 const dIdx = args.indexOf('--d');
 const D_PATH = dIdx >= 0 ? args[dIdx + 1] : '_tmp/guard-table/D.json';
 const ROOT = process.cwd();
-const INCLUDE_DECLARED = args.includes('--include-declared');
+const INCLUDE_DECLARED = !args.includes('--no-include-declared');
 
 function* walkJava(dir) {
   for (const e of readdirSync(dir, { withFileTypes: true })) {

@@ -4,6 +4,7 @@
   <state id="APPROVED">
     <transition id="cancel_APPROVED_to_CANCELLED" event="cancel" target="CANCELLED"/>
     <transition id="carryForward_APPROVED_to_CLOSED" event="carryForward" target="CLOSED"/>
+    <transition id="rollForward_APPROVED_to_DRAFT" event="rollForward" target="DRAFT"/>
   </state>
   <state id="CANCELLED" final="true">
     <description>终态</description>

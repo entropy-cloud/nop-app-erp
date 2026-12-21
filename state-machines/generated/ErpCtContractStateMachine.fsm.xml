@@ -11,6 +11,7 @@
     <description>初始状态</description>
     <transition id="rejectAmend_DRAFT_to_ACTIVE" event="rejectAmend" target="ACTIVE"/>
     <transition id="submitForNegotiation_DRAFT_to_NEGOTIATION" event="submitForNegotiation" target="NEGOTIATION"/>
+    <transition id="submit_DRAFT_to_NEGOTIATION" event="submit" target="NEGOTIATION"/>
   </state>
   <state id="EXPIRED" final="true">
     <description>终态</description>

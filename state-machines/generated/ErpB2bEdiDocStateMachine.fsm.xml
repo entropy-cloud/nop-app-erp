@@ -12,6 +12,8 @@
   </state>
   <state id="ERROR">
     <transition id="cancel_ERROR_to_CANCELLED" event="cancel" target="CANCELLED"/>
+    <transition id="retry_ERROR_to_TO_SEND" event="retry" target="TO_SEND"/>
+    <transition id="retry_ERROR_to_RECEIVED" event="retry" target="RECEIVED"/>
   </state>
   <state id="RECEIVED">
     <description>初始状态</description>

@@ -4,6 +4,7 @@
   <state id="APPROVED">
     <transition id="cancel_APPROVED_to_CANCELLED" event="cancel" target="CANCELLED"/>
     <transition id="release_APPROVED_to_ORDERED" event="release" target="ORDERED"/>
+    <transition id="releaseLine_APPROVED_to_ORDERED" event="releaseLine" target="ORDERED"/>
   </state>
   <state id="CANCELLED" final="true">
     <description>终态</description>

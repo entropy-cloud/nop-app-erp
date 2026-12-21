@@ -4,6 +4,7 @@
   <state id="DRAFT">
     <description>初始状态</description>
     <transition id="post_DRAFT_to_POSTED" event="post" target="POSTED"/>
+    <transition id="postVoucher_DRAFT_to_POSTED" event="postVoucher" target="POSTED"/>
   </state>
   <state id="POSTED" final="true">
     <description>终态</description>

@@ -9,8 +9,8 @@
       "bean": "ErpApsOperationOrderStateMachine",
       "file": "module-aps/erp-aps-service/src/main/java/app/erp/aps/service/statemachine/ErpApsOperationOrderStateMachine.java",
       "status": "OK",
-      "states": 7,
-      "transitions": 9,
+      "states": 8,
+      "transitions": 13,
       "initial": [
         "DRAFT"
       ],
@@ -20,7 +20,8 @@
       ],
       "finalInferred": false,
       "initialInferred": false,
-      "edgesInferred": false
+      "edgesInferred": false,
+      "declaredAdded": 4
     },
     {
       "bean": "ErpAstAssetCapitalizationApprovalStateMachine",
@@ -36,7 +37,8 @@
       ],
       "finalInferred": false,
       "initialInferred": false,
-      "edgesInferred": false
+      "edgesInferred": false,
+      "declaredAdded": 0
     },
     {
       "bean": "ErpAstAssetCapitalizationDocumentStateMachine",
@@ -52,14 +54,15 @@
       ],
       "finalInferred": false,
       "initialInferred": false,
-      "edgesInferred": false
+      "edgesInferred": false,
+      "declaredAdded": 0
     },
     {
       "bean": "ErpAstAssetStateMachine",
       "file": "module-assets/erp-ast-service/src/main/java/app/erp/ast/service/statemachine/ErpAstAssetStateMachine.java",
       "status": "OK",
-      "states": 4,
-      "transitions": 6,
+      "states": 5,
+      "transitions": 13,
       "initial": [
         "DRAFT"
       ],
@@ -69,14 +72,15 @@
       ],
       "finalInferred": false,
       "initialInferred": false,
-      "edgesInferred": false
+      "edgesInferred": false,
+      "declaredAdded": 7
     },
     {
       "bean": "ErpAstDepreciationScheduleStateMachine",
       "file": "module-assets/erp-ast-service/src/main/java/app/erp/ast/service/statemachine/ErpAstDepreciationScheduleStateMachine.java",
       "status": "OK",
       "states": 4,
-      "transitions": 4,
+      "transitions": 5,
       "initial": [
         "PENDING"
       ],
@@ -86,7 +90,8 @@
       ],
       "finalInferred": false,
       "initialInferred": false,
-      "edgesInferred": false
+      "edgesInferred": false,
+      "declaredAdded": 1
     },
     {
       "bean": "ErpAstDisposalApprovalStateMachine",
@@ -102,7 +107,8 @@
       ],
       "finalInferred": false,
       "initialInferred": false,
-      "edgesInferred": false
+      "edgesInferred": false,
+      "declaredAdded": 0
     },
     {
       "bean": "ErpAstDisposalDocumentStateMachine",
@@ -119,7 +125,8 @@
       ],
       "finalInferred": false,
       "initialInferred": false,
-      "edgesInferred": false
+      "edgesInferred": false,
+      "declaredAdded": 0
     },
     {
       "bean": "ErpAstInventoryStateMachine",
@@ -136,7 +143,8 @@
       ],
       "finalInferred": false,
       "initialInferred": false,
-      "edgesInferred": false
+      "edgesInferred": false,
+      "declaredAdded": 0
     },
     {
       "bean": "ErpAstMaintenanceStateMachine",
@@ -153,7 +161,8 @@
       ],
       "finalInferred": false,
       "initialInferred": false,
-      "edgesInferred": false
+      "edgesInferred": false,
+      "declaredAdded": 0
     },
     {
       "bean": "ErpAstMergeApprovalStateMachine",
@@ -169,7 +178,8 @@
       ],
       "finalInferred": false,
       "initialInferred": false,
-      "edgesInferred": false
+      "edgesInferred": false,
+      "declaredAdded": 0
     },
     {
       "bean": "ErpAstMergeDocumentStateMachine",
@@ -186,7 +196,8 @@
       ],
       "finalInferred": false,
       "initialInferred": false,
-      "edgesInferred": false
+      "edgesInferred": false,
+      "declaredAdded": 0
     },
     {
       "bean": "ErpAstMovementApprovalStateMachine",
@@ -202,7 +213,8 @@
       ],
       "finalInferred": false,
       "initialInferred": false,
-      "edgesInferred": false
+      "edgesInferred": false,
+      "declaredAdded": 0
     },
     {
       "bean": "ErpAstMovementDocumentStateMachine",
@@ -224,7 +236,8 @@
       ],
       "finalInferred": false,
       "initialInferred": false,
-      "edgesInferred": false
+      "edgesInferred": false,
+      "declaredAdded": 0
     },
     {
       "bean": "ErpAstSplitDocumentStateMachine",
@@ -241,7 +254,8 @@
       ],
       "finalInferred": false,
       "initialInferred": false,
-      "edgesInferred": false
+      "edgesInferred": false,
+      "declaredAdded": 0
     },
     {
       "bean": "ErpAstValueAdjustmentApprovalStateMachine",
@@ -257,7 +271,8 @@
       ],
       "finalInferred": false,
       "initialInferred": false,
-      "edgesInferred": false
+      "edgesInferred": false,
+      "declaredAdded": 0
     },
     {
       "bean": "ErpAstValueAdjustmentDocumentStateMachine",
@@ -274,7 +289,8 @@
       ],
       "finalInferred": false,
       "initialInferred": false,
-      "edgesInferred": false
+      "edgesInferred": false,
+      "declaredAdded": 0
     },
     {
       "bean": "ErpB2bAsnStateMachine",
@@ -290,14 +306,15 @@
       ],
       "finalInferred": false,
       "initialInferred": false,
-      "edgesInferred": false
+      "edgesInferred": false,
+      "declaredAdded": 0
     },
     {
       "bean": "ErpB2bEdiDocStateMachine",
       "file": "module-b2b/erp-b2b-service/src/main/java/app/erp/b2b/service/statemachine/ErpB2bEdiDocStateMachine.java",
       "status": "OK",
       "states": 7,
-      "transitions": 9,
+      "transitions": 11,
       "initial": [
         "TO_SEND",
         "RECEIVED"
@@ -309,7 +326,8 @@
       ],
       "finalInferred": false,
       "initialInferred": false,
-      "edgesInferred": false
+      "edgesInferred": false,
+      "declaredAdded": 2
     },
     {
       "bean": "ErpB2bPartnerProfileStateMachine",
@@ -325,14 +343,15 @@
       ],
       "finalInferred": false,
       "initialInferred": false,
-      "edgesInferred": false
+      "edgesInferred": false,
+      "declaredAdded": 0
     },
     {
       "bean": "ErpCtContractStateMachine",
       "file": "module-contract/erp-ct-service/src/main/java/app/erp/ct/service/statemachine/ErpCtContractStateMachine.java",
       "status": "OK",
       "states": 6,
-      "transitions": 9,
+      "transitions": 10,
       "initial": [
         "DRAFT"
       ],
@@ -342,7 +361,8 @@
       ],
       "finalInferred": false,
       "initialInferred": false,
-      "edgesInferred": false
+      "edgesInferred": false,
+      "declaredAdded": 1
     },
     {
       "bean": "ErpCtContractVersionStateMachine",
@@ -358,7 +378,8 @@
       ],
       "finalInferred": false,
       "initialInferred": false,
-      "edgesInferred": false
+      "edgesInferred": false,
+      "declaredAdded": 0
     },
     {
       "bean": "ErpCtRebateAgreementStateMachine",
@@ -374,7 +395,8 @@
       ],
       "finalInferred": true,
       "initialInferred": false,
-      "edgesInferred": true
+      "edgesInferred": true,
+      "declaredAdded": 0
     },
     {
       "bean": "ErpCtRebateSettlementStateMachine",
@@ -390,7 +412,8 @@
       ],
       "finalInferred": false,
       "initialInferred": false,
-      "edgesInferred": false
+      "edgesInferred": false,
+      "declaredAdded": 0
     },
     {
       "bean": "ErpCrmEventStateMachine",
@@ -407,7 +430,8 @@
       ],
       "finalInferred": false,
       "initialInferred": false,
-      "edgesInferred": false
+      "edgesInferred": false,
+      "declaredAdded": 0
     },
     {
       "bean": "ErpCrmLeadStateMachine",
@@ -425,7 +449,8 @@
       ],
       "finalInferred": false,
       "initialInferred": false,
-      "edgesInferred": false
+      "edgesInferred": false,
+      "declaredAdded": 0
     },
     {
       "bean": "ErpCsTicketStateMachine",
@@ -442,14 +467,15 @@
       ],
       "finalInferred": false,
       "initialInferred": false,
-      "edgesInferred": false
+      "edgesInferred": false,
+      "declaredAdded": 0
     },
     {
       "bean": "ErpDrpLineStateMachine",
       "file": "module-drp/erp-drp-service/src/main/java/app/erp/drp/service/statemachine/ErpDrpLineStateMachine.java",
       "status": "OK",
       "states": 4,
-      "transitions": 4,
+      "transitions": 5,
       "initial": [
         "SUGGESTED"
       ],
@@ -459,7 +485,8 @@
       ],
       "finalInferred": false,
       "initialInferred": false,
-      "edgesInferred": false
+      "edgesInferred": false,
+      "declaredAdded": 1
     },
     {
       "bean": "ErpDrpPlanStateMachine",
@@ -475,14 +502,15 @@
       ],
       "finalInferred": false,
       "initialInferred": false,
-      "edgesInferred": false
+      "edgesInferred": false,
+      "declaredAdded": 0
     },
     {
       "bean": "ErpFinAccountingPeriodStateMachine",
       "file": "module-finance/erp-fin-service/src/main/java/app/erp/fin/service/statemachine/ErpFinAccountingPeriodStateMachine.java",
       "status": "OK",
-      "states": 4,
-      "transitions": 4,
+      "states": 5,
+      "transitions": 6,
       "initial": [
         "NEVER_OPENED"
       ],
@@ -491,7 +519,8 @@
       ],
       "finalInferred": false,
       "initialInferred": false,
-      "edgesInferred": false
+      "edgesInferred": false,
+      "declaredAdded": 2
     },
     {
       "bean": "ErpFinBadDebtApprovalStateMachine",
@@ -508,7 +537,8 @@
       ],
       "finalInferred": false,
       "initialInferred": false,
-      "edgesInferred": false
+      "edgesInferred": false,
+      "declaredAdded": 0
     },
     {
       "bean": "ErpFinBudgetScenarioApprovalStateMachine",
@@ -524,14 +554,15 @@
       ],
       "finalInferred": false,
       "initialInferred": false,
-      "edgesInferred": false
+      "edgesInferred": false,
+      "declaredAdded": 0
     },
     {
       "bean": "ErpFinBudgetScenarioDocumentStateMachine",
       "file": "module-finance/erp-fin-service/src/main/java/app/erp/fin/service/statemachine/ErpFinBudgetScenarioDocumentStateMachine.java",
       "status": "OK",
       "states": 6,
-      "transitions": 6,
+      "transitions": 7,
       "initial": [
         "DRAFT"
       ],
@@ -541,7 +572,8 @@
       ],
       "finalInferred": false,
       "initialInferred": false,
-      "edgesInferred": false
+      "edgesInferred": false,
+      "declaredAdded": 1
     },
     {
       "bean": "ErpFinEmployeeAdvanceApprovalStateMachine",
@@ -558,7 +590,8 @@
       ],
       "finalInferred": false,
       "initialInferred": false,
-      "edgesInferred": false
+      "edgesInferred": false,
+      "declaredAdded": 0
     },
     {
       "bean": "ErpFinEmployeeAdvanceDocumentStateMachine",
@@ -574,7 +607,8 @@
       ],
       "finalInferred": false,
       "initialInferred": false,
-      "edgesInferred": false
+      "edgesInferred": false,
+      "declaredAdded": 0
     },
     {
       "bean": "ErpFinExpenseClaimApprovalStateMachine",
@@ -591,7 +625,8 @@
       ],
       "finalInferred": false,
       "initialInferred": false,
-      "edgesInferred": false
+      "edgesInferred": false,
+      "declaredAdded": 0
     },
     {
       "bean": "ErpFinExpenseClaimDocumentStateMachine",
@@ -607,7 +642,8 @@
       ],
       "finalInferred": false,
       "initialInferred": false,
-      "edgesInferred": false
+      "edgesInferred": false,
+      "declaredAdded": 0
     },
     {
       "bean": "ErpFinNotesPayableStateMachine",
@@ -625,7 +661,8 @@
       ],
       "finalInferred": false,
       "initialInferred": false,
-      "edgesInferred": false
+      "edgesInferred": false,
+      "declaredAdded": 0
     },
     {
       "bean": "ErpFinNotesReceivableStateMachine",
@@ -643,7 +680,8 @@
       ],
       "finalInferred": false,
       "initialInferred": false,
-      "edgesInferred": false
+      "edgesInferred": false,
+      "declaredAdded": 0
     },
     {
       "bean": "ErpFinReconciliationDocumentStateMachine",
@@ -659,14 +697,15 @@
       ],
       "finalInferred": false,
       "initialInferred": false,
-      "edgesInferred": false
+      "edgesInferred": false,
+      "declaredAdded": 0
     },
     {
       "bean": "ErpFinVoucherDocumentStateMachine",
       "file": "module-finance/erp-fin-service/src/main/java/app/erp/fin/service/statemachine/ErpFinVoucherDocumentStateMachine.java",
       "status": "OK",
       "states": 2,
-      "transitions": 1,
+      "transitions": 2,
       "initial": [
         "DRAFT"
       ],
@@ -675,7 +714,8 @@
       ],
       "finalInferred": false,
       "initialInferred": false,
-      "edgesInferred": false
+      "edgesInferred": false,
+      "declaredAdded": 1
     },
     {
       "bean": "ErpHrEmployeeStateMachine",
@@ -698,7 +738,8 @@
       ],
       "finalInferred": false,
       "initialInferred": false,
-      "edgesInferred": false
+      "edgesInferred": false,
+      "declaredAdded": 0
     },
     {
       "bean": "ErpHrLeaveRequestStateMachine",
@@ -716,7 +757,8 @@
       ],
       "finalInferred": false,
       "initialInferred": false,
-      "edgesInferred": false
+      "edgesInferred": false,
+      "declaredAdded": 0
     },
     {
       "bean": "ErpHrSalaryApprovalStateMachine",
@@ -732,14 +774,15 @@
       ],
       "finalInferred": false,
       "initialInferred": false,
-      "edgesInferred": false
+      "edgesInferred": false,
+      "declaredAdded": 0
     },
     {
       "bean": "ErpHrSalaryPaymentStateMachine",
       "file": "module-hr/erp-hr-service/src/main/java/app/erp/hr/service/statemachine/ErpHrSalaryPaymentStateMachine.java",
       "status": "OK",
       "states": 3,
-      "transitions": 2,
+      "transitions": 3,
       "initial": [
         "PENDING"
       ],
@@ -749,7 +792,8 @@
       ],
       "finalInferred": false,
       "initialInferred": false,
-      "edgesInferred": false
+      "edgesInferred": false,
+      "declaredAdded": 1
     },
     {
       "bean": "ErpHrTimesheetStateMachine",
@@ -766,7 +810,8 @@
       ],
       "finalInferred": false,
       "initialInferred": false,
-      "edgesInferred": false
+      "edgesInferred": false,
+      "declaredAdded": 0
     },
     {
       "bean": "ErpInvCostAdjustStateMachine",
@@ -782,7 +827,8 @@
       ],
       "finalInferred": false,
       "initialInferred": false,
-      "edgesInferred": false
+      "edgesInferred": false,
+      "declaredAdded": 0
     },
     {
       "bean": "ErpInvLandedCostStateMachine",
@@ -799,7 +845,8 @@
       ],
       "finalInferred": false,
       "initialInferred": false,
-      "edgesInferred": false
+      "edgesInferred": false,
+      "declaredAdded": 0
     },
     {
       "bean": "ErpInvOwnershipTransferStateMachine",
@@ -816,7 +863,8 @@
       ],
       "finalInferred": false,
       "initialInferred": false,
-      "edgesInferred": false
+      "edgesInferred": false,
+      "declaredAdded": 0
     },
     {
       "bean": "ErpInvStockMoveStateMachine",
@@ -833,7 +881,8 @@
       ],
       "finalInferred": false,
       "initialInferred": false,
-      "edgesInferred": false
+      "edgesInferred": false,
+      "declaredAdded": 0
     },
     {
       "bean": "ErpInvStockTakeStateMachine",
@@ -850,7 +899,8 @@
       ],
       "finalInferred": false,
       "initialInferred": false,
-      "edgesInferred": false
+      "edgesInferred": false,
+      "declaredAdded": 0
     },
     {
       "bean": "ErpInvTransferOrderStateMachine",
@@ -866,7 +916,8 @@
       ],
       "finalInferred": false,
       "initialInferred": false,
-      "edgesInferred": false
+      "edgesInferred": false,
+      "declaredAdded": 0
     },
     {
       "bean": "ErpLogShipmentStateMachine",
@@ -883,7 +934,8 @@
       ],
       "finalInferred": false,
       "initialInferred": false,
-      "edgesInferred": false
+      "edgesInferred": false,
+      "declaredAdded": 0
     },
     {
       "bean": "ErpMntRequestStateMachine",
@@ -901,7 +953,8 @@
       ],
       "finalInferred": false,
       "initialInferred": false,
-      "edgesInferred": false
+      "edgesInferred": false,
+      "declaredAdded": 0
     },
     {
       "bean": "ErpMntSparePartUsageApprovalStateMachine",
@@ -918,7 +971,8 @@
       ],
       "finalInferred": false,
       "initialInferred": false,
-      "edgesInferred": false
+      "edgesInferred": false,
+      "declaredAdded": 0
     },
     {
       "bean": "ErpMntSparePartUsageDocumentStateMachine",
@@ -934,7 +988,8 @@
       ],
       "finalInferred": false,
       "initialInferred": false,
-      "edgesInferred": false
+      "edgesInferred": false,
+      "declaredAdded": 0
     },
     {
       "bean": "ErpMntVisitStateMachine",
@@ -951,7 +1006,8 @@
       ],
       "finalInferred": false,
       "initialInferred": false,
-      "edgesInferred": false
+      "edgesInferred": false,
+      "declaredAdded": 0
     },
     {
       "bean": "ErpMfgForecastStateMachine",
@@ -967,7 +1023,8 @@
       ],
       "finalInferred": false,
       "initialInferred": false,
-      "edgesInferred": false
+      "edgesInferred": false,
+      "declaredAdded": 0
     },
     {
       "bean": "ErpMfgJobCardStateMachine",
@@ -984,7 +1041,8 @@
       ],
       "finalInferred": false,
       "initialInferred": false,
-      "edgesInferred": false
+      "edgesInferred": false,
+      "declaredAdded": 0
     },
     {
       "bean": "ErpMfgMaterialIssueStateMachine",
@@ -1001,7 +1059,8 @@
       ],
       "finalInferred": false,
       "initialInferred": false,
-      "edgesInferred": false
+      "edgesInferred": false,
+      "declaredAdded": 0
     },
     {
       "bean": "ErpMfgMrpPlanStateMachine",
@@ -1017,7 +1076,8 @@
       ],
       "finalInferred": false,
       "initialInferred": false,
-      "edgesInferred": false
+      "edgesInferred": false,
+      "declaredAdded": 0
     },
     {
       "bean": "ErpMfgSubcontractOrderApprovalStateMachine",
@@ -1033,7 +1093,8 @@
       ],
       "finalInferred": false,
       "initialInferred": false,
-      "edgesInferred": false
+      "edgesInferred": false,
+      "declaredAdded": 0
     },
     {
       "bean": "ErpMfgSubcontractOrderDocumentStateMachine",
@@ -1050,7 +1111,8 @@
       ],
       "finalInferred": false,
       "initialInferred": false,
-      "edgesInferred": false
+      "edgesInferred": false,
+      "declaredAdded": 0
     },
     {
       "bean": "ErpMfgWorkOrderApprovalStateMachine",
@@ -1066,14 +1128,15 @@
       ],
       "finalInferred": false,
       "initialInferred": false,
-      "edgesInferred": false
+      "edgesInferred": false,
+      "declaredAdded": 0
     },
     {
       "bean": "ErpMfgWorkOrderDocumentStateMachine",
       "file": "module-manufacturing/erp-mfg-service/src/main/java/app/erp/mfg/service/statemachine/ErpMfgWorkOrderDocumentStateMachine.java",
       "status": "OK",
       "states": 10,
-      "transitions": 12,
+      "transitions": 14,
       "initial": [
         "DRAFT"
       ],
@@ -1084,7 +1147,8 @@
       ],
       "finalInferred": false,
       "initialInferred": false,
-      "edgesInferred": false
+      "edgesInferred": false,
+      "declaredAdded": 2
     },
     {
       "bean": "ErpMdSupplierApprovalStateMachine",
@@ -1098,7 +1162,8 @@
       "terminals": [],
       "finalInferred": true,
       "initialInferred": false,
-      "edgesInferred": false
+      "edgesInferred": false,
+      "declaredAdded": 0
     },
     {
       "bean": "ErpPrjProjectSettlementApprovalStateMachine",
@@ -1114,7 +1179,8 @@
       ],
       "finalInferred": false,
       "initialInferred": false,
-      "edgesInferred": false
+      "edgesInferred": false,
+      "declaredAdded": 0
     },
     {
       "bean": "ErpPrjProjectSettlementDocumentStateMachine",
@@ -1130,7 +1196,8 @@
       ],
       "finalInferred": false,
       "initialInferred": false,
-      "edgesInferred": false
+      "edgesInferred": false,
+      "declaredAdded": 0
     },
     {
       "bean": "ErpPrjProjectStateMachine",
@@ -1147,7 +1214,8 @@
       ],
       "finalInferred": false,
       "initialInferred": false,
-      "edgesInferred": false
+      "edgesInferred": false,
+      "declaredAdded": 0
     },
     {
       "bean": "ErpPrjTaskStateMachine",
@@ -1163,7 +1231,8 @@
       ],
       "finalInferred": false,
       "initialInferred": false,
-      "edgesInferred": false
+      "edgesInferred": false,
+      "declaredAdded": 0
     },
     {
       "bean": "ErpPrjTimesheetStateMachine",
@@ -1179,7 +1248,8 @@
       ],
       "finalInferred": false,
       "initialInferred": false,
-      "edgesInferred": false
+      "edgesInferred": false,
+      "declaredAdded": 0
     },
     {
       "bean": "ErpPurInvoiceApprovalStateMachine",
@@ -1195,7 +1265,8 @@
       ],
       "finalInferred": false,
       "initialInferred": false,
-      "edgesInferred": false
+      "edgesInferred": false,
+      "declaredAdded": 0
     },
     {
       "bean": "ErpPurInvoiceDocumentStateMachine",
@@ -1211,7 +1282,8 @@
       ],
       "finalInferred": false,
       "initialInferred": false,
-      "edgesInferred": false
+      "edgesInferred": false,
+      "declaredAdded": 0
     },
     {
       "bean": "ErpPurOrderApprovalStateMachine",
@@ -1227,7 +1299,8 @@
       ],
       "finalInferred": false,
       "initialInferred": false,
-      "edgesInferred": false
+      "edgesInferred": false,
+      "declaredAdded": 0
     },
     {
       "bean": "ErpPurOrderDocumentStateMachine",
@@ -1243,7 +1316,8 @@
       ],
       "finalInferred": false,
       "initialInferred": false,
-      "edgesInferred": false
+      "edgesInferred": false,
+      "declaredAdded": 0
     },
     {
       "bean": "ErpPurPaymentApprovalStateMachine",
@@ -1259,7 +1333,8 @@
       ],
       "finalInferred": false,
       "initialInferred": false,
-      "edgesInferred": false
+      "edgesInferred": false,
+      "declaredAdded": 0
     },
     {
       "bean": "ErpPurPaymentDocumentStateMachine",
@@ -1275,7 +1350,8 @@
       ],
       "finalInferred": false,
       "initialInferred": false,
-      "edgesInferred": false
+      "edgesInferred": false,
+      "declaredAdded": 0
     },
     {
       "bean": "ErpPurQuotationApprovalStateMachine",
@@ -1291,7 +1367,8 @@
       ],
       "finalInferred": false,
       "initialInferred": false,
-      "edgesInferred": false
+      "edgesInferred": false,
+      "declaredAdded": 0
     },
     {
       "bean": "ErpPurQuotationDocumentStateMachine",
@@ -1307,7 +1384,8 @@
       ],
       "finalInferred": false,
       "initialInferred": false,
-      "edgesInferred": false
+      "edgesInferred": false,
+      "declaredAdded": 0
     },
     {
       "bean": "ErpPurReceiveApprovalStateMachine",
@@ -1323,7 +1401,8 @@
       ],
       "finalInferred": false,
       "initialInferred": false,
-      "edgesInferred": false
+      "edgesInferred": false,
+      "declaredAdded": 0
     },
     {
       "bean": "ErpPurReceiveDocumentStateMachine",
@@ -1339,7 +1418,8 @@
       ],
       "finalInferred": false,
       "initialInferred": false,
-      "edgesInferred": false
+      "edgesInferred": false,
+      "declaredAdded": 0
     },
     {
       "bean": "ErpPurRequisitionApprovalStateMachine",
@@ -1355,7 +1435,8 @@
       ],
       "finalInferred": false,
       "initialInferred": false,
-      "edgesInferred": false
+      "edgesInferred": false,
+      "declaredAdded": 0
     },
     {
       "bean": "ErpPurRequisitionDocumentStateMachine",
@@ -1371,7 +1452,8 @@
       ],
       "finalInferred": false,
       "initialInferred": false,
-      "edgesInferred": false
+      "edgesInferred": false,
+      "declaredAdded": 0
     },
     {
       "bean": "ErpPurReturnApprovalStateMachine",
@@ -1387,7 +1469,8 @@
       ],
       "finalInferred": false,
       "initialInferred": false,
-      "edgesInferred": false
+      "edgesInferred": false,
+      "declaredAdded": 0
     },
     {
       "bean": "ErpPurReturnDocumentStateMachine",
@@ -1403,7 +1486,8 @@
       ],
       "finalInferred": false,
       "initialInferred": false,
-      "edgesInferred": false
+      "edgesInferred": false,
+      "declaredAdded": 0
     },
     {
       "bean": "ErpPurRfqApprovalStateMachine",
@@ -1419,7 +1503,8 @@
       ],
       "finalInferred": false,
       "initialInferred": false,
-      "edgesInferred": false
+      "edgesInferred": false,
+      "declaredAdded": 0
     },
     {
       "bean": "ErpPurRfqDocumentStateMachine",
@@ -1435,7 +1520,8 @@
       ],
       "finalInferred": false,
       "initialInferred": false,
-      "edgesInferred": false
+      "edgesInferred": false,
+      "declaredAdded": 0
     },
     {
       "bean": "ErpQaInspectionApprovalStateMachine",
@@ -1451,14 +1537,15 @@
       ],
       "finalInferred": false,
       "initialInferred": false,
-      "edgesInferred": false
+      "edgesInferred": false,
+      "declaredAdded": 0
     },
     {
       "bean": "ErpQaInspectionResultStateMachine",
       "file": "module-quality/erp-qa-service/src/main/java/app/erp/qa/service/statemachine/ErpQaInspectionResultStateMachine.java",
       "status": "OK",
-      "states": 3,
-      "transitions": 2,
+      "states": 4,
+      "transitions": 5,
       "initial": [
         "PENDING"
       ],
@@ -1469,14 +1556,15 @@
       ],
       "finalInferred": false,
       "initialInferred": false,
-      "edgesInferred": false
+      "edgesInferred": false,
+      "declaredAdded": 3
     },
     {
       "bean": "ErpQaNonConformanceStateMachine",
       "file": "module-quality/erp-qa-service/src/main/java/app/erp/qa/service/statemachine/ErpQaNonConformanceStateMachine.java",
       "status": "OK",
       "states": 5,
-      "transitions": 5,
+      "transitions": 7,
       "initial": [
         "OPEN"
       ],
@@ -1487,7 +1575,8 @@
       ],
       "finalInferred": false,
       "initialInferred": false,
-      "edgesInferred": false
+      "edgesInferred": false,
+      "declaredAdded": 2
     },
     {
       "bean": "ErpQaRecallApprovalStateMachine",
@@ -1503,14 +1592,15 @@
       ],
       "finalInferred": false,
       "initialInferred": false,
-      "edgesInferred": false
+      "edgesInferred": false,
+      "declaredAdded": 0
     },
     {
       "bean": "ErpQaRecallStateMachine",
       "file": "module-quality/erp-qa-service/src/main/java/app/erp/qa/service/statemachine/ErpQaRecallStateMachine.java",
       "status": "OK",
       "states": 5,
-      "transitions": 6,
+      "transitions": 7,
       "initial": [
         "OPEN"
       ],
@@ -1520,7 +1610,8 @@
       ],
       "finalInferred": false,
       "initialInferred": false,
-      "edgesInferred": false
+      "edgesInferred": false,
+      "declaredAdded": 1
     },
     {
       "bean": "ErpSalDeliveryApprovalStateMachine",
@@ -1536,7 +1627,8 @@
       ],
       "finalInferred": false,
       "initialInferred": false,
-      "edgesInferred": false
+      "edgesInferred": false,
+      "declaredAdded": 0
     },
     {
       "bean": "ErpSalDeliveryDocumentStateMachine",
@@ -1552,7 +1644,8 @@
       ],
       "finalInferred": false,
       "initialInferred": false,
-      "edgesInferred": false
+      "edgesInferred": false,
+      "declaredAdded": 0
     },
     {
       "bean": "ErpSalInvoiceApprovalStateMachine",
@@ -1568,7 +1661,8 @@
       ],
       "finalInferred": false,
       "initialInferred": false,
-      "edgesInferred": false
+      "edgesInferred": false,
+      "declaredAdded": 0
     },
     {
       "bean": "ErpSalInvoiceDocumentStateMachine",
@@ -1584,7 +1678,8 @@
       ],
       "finalInferred": false,
       "initialInferred": false,
-      "edgesInferred": false
+      "edgesInferred": false,
+      "declaredAdded": 0
     },
     {
       "bean": "ErpSalOrderApprovalStateMachine",
@@ -1600,7 +1695,8 @@
       ],
       "finalInferred": false,
       "initialInferred": false,
-      "edgesInferred": false
+      "edgesInferred": false,
+      "declaredAdded": 0
     },
     {
       "bean": "ErpSalOrderDocumentStateMachine",
@@ -1616,7 +1712,8 @@
       ],
       "finalInferred": false,
       "initialInferred": false,
-      "edgesInferred": false
+      "edgesInferred": false,
+      "declaredAdded": 0
     },
     {
       "bean": "ErpSalQuotationApprovalStateMachine",
@@ -1632,7 +1729,8 @@
       ],
       "finalInferred": false,
       "initialInferred": false,
-      "edgesInferred": false
+      "edgesInferred": false,
+      "declaredAdded": 0
     },
     {
       "bean": "ErpSalQuotationDocumentStateMachine",
@@ -1648,7 +1746,8 @@
       ],
       "finalInferred": false,
       "initialInferred": false,
-      "edgesInferred": false
+      "edgesInferred": false,
+      "declaredAdded": 0
     },
     {
       "bean": "ErpSalReceiptApprovalStateMachine",
@@ -1664,7 +1763,8 @@
       ],
       "finalInferred": false,
       "initialInferred": false,
-      "edgesInferred": false
+      "edgesInferred": false,
+      "declaredAdded": 0
     },
     {
       "bean": "ErpSalReceiptDocumentStateMachine",
@@ -1680,7 +1780,8 @@
       ],
       "finalInferred": false,
       "initialInferred": false,
-      "edgesInferred": false
+      "edgesInferred": false,
+      "declaredAdded": 0
     },
     {
       "bean": "ErpSalReturnApprovalStateMachine",
@@ -1696,7 +1797,8 @@
       ],
       "finalInferred": false,
       "initialInferred": false,
-      "edgesInferred": false
+      "edgesInferred": false,
+      "declaredAdded": 0
     },
     {
       "bean": "ErpSalReturnDocumentStateMachine",
@@ -1712,7 +1814,8 @@
       ],
       "finalInferred": false,
       "initialInferred": false,
-      "edgesInferred": false
+      "edgesInferred": false,
+      "declaredAdded": 0
     }
   ]
 }

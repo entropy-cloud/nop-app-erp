@@ -8,13 +8,23 @@
   <state id="IDLE">
     <transition id="resume_IDLE_to_IN_SERVICE" event="resume" target="IN_SERVICE"/>
     <transition id="shortageDispose_IDLE_to_SCRAPPED" event="shortageDispose" target="SCRAPPED"/>
+    <transition id="disposeScrap_IDLE_to_SCRAPPED" event="disposeScrap" target="SCRAPPED"/>
+    <transition id="disposeSell_IDLE_to_SOLD" event="disposeSell" target="SOLD"/>
   </state>
   <state id="IN_SERVICE">
     <transition id="reverseCapitalize_IN_SERVICE_to_DRAFT" event="reverseCapitalize" target="DRAFT"/>
     <transition id="shortageDispose_IN_SERVICE_to_SCRAPPED" event="shortageDispose" target="SCRAPPED"/>
     <transition id="suspend_IN_SERVICE_to_IDLE" event="suspend" target="IDLE"/>
+    <transition id="disposeScrap_IN_SERVICE_to_SCRAPPED" event="disposeScrap" target="SCRAPPED"/>
+    <transition id="disposeSell_IN_SERVICE_to_SOLD" event="disposeSell" target="SOLD"/>
+    <transition id="inventoryShortageDisposal_IN_SERVICE_to_SCRAPPED" event="inventoryShortageDisposal" target="SCRAPPED"/>
   </state>
   <state id="SCRAPPED" final="true">
-    <description>终态</description>
+    <description>终态；可逆终态（isTerminal=true 但存在出边）</description>
+    <transition id="reverseDisposal_SCRAPPED_to_IN_SERVICE" event="reverseDisposal" target="IN_SERVICE"/>
+  </state>
+  <state id="SOLD" final="true">
+    <description>终态；可逆终态（isTerminal=true 但存在出边）</description>
+    <transition id="reverseDisposal_SOLD_to_IN_SERVICE" event="reverseDisposal" target="IN_SERVICE"/>
   </state>
 </state-machine>

@@ -19,5 +19,6 @@
     <description>初始状态</description>
     <transition id="approve_OPEN_to_APPROVED" event="approve" target="APPROVED"/>
     <transition id="cancel_OPEN_to_CANCELLED" event="cancel" target="CANCELLED"/>
+    <transition id="reject_OPEN_to_CANCELLED" event="reject" target="CANCELLED"/>
   </state>
 </state-machine>

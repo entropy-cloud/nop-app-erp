@@ -8,11 +8,15 @@
     <description>终态；可逆终态（isTerminal=true 但存在出边）</description>
     <transition id="reverseClose_CLOSED_FINAL_to_OPEN" event="reverseClose" target="OPEN"/>
   </state>
+  <state id="CLOSING">
+    <transition id="close_CLOSING_to_CLOSED" event="close" target="CLOSED"/>
+  </state>
   <state id="NEVER_OPENED">
     <description>初始状态</description>
     <transition id="openPeriod_NEVER_OPENED_to_OPEN" event="openPeriod" target="OPEN"/>
   </state>
   <state id="OPEN">
     <transition id="close_OPEN_to_CLOSED" event="close" target="CLOSED"/>
+    <transition id="close_OPEN_to_CLOSING" event="close" target="CLOSING"/>
   </state>
 </state-machine>
