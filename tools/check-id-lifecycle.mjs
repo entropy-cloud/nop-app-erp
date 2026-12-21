@@ -34,9 +34,10 @@ const DESIGN_DIR = 'docs/design';
 const US_DOC = 'docs/requirements/2026-09-22-erp-user-stories.md';
 const ROADMAPS_DIR = 'docs/roadmaps';
 const TEST_INDEX = 'docs/testing/test-index.json';
+const DOC_REGISTRY_DOC = 'docs/context/doc-registry.yaml';
 const DOCS_DIR = 'docs';
 
-const EXPECTED_FAMILIES = ['FEAT', 'TC', 'ISSUE', 'RUN', 'ANN', 'UC', 'US', 'WI', 'MC', 'GAP'];
+const EXPECTED_FAMILIES = ['FEAT', 'TC', 'ISSUE', 'RUN', 'ANN', 'UC', 'US', 'WI', 'MC', 'GAP', 'DOC'];
 const ENFORCEMENTS = new Set(['enforced', 'declared', 'external']);
 const REQUIRED_COLUMNS = ['Family', 'Grammar', 'Scope', 'Allocator', 'Registry', 'Lifecycle', 'Tombstone', 'Enforcement', 'Consumers'];
 const ALIAS_KINDS = new Set(['scope-token', 'shape', 'carrier', 'id']);
@@ -303,6 +304,35 @@ export function validateAnnotations(files, cfg, violations) {
   return { active, tombstones };
 }
 
+// DOC 族的输入是文档登记表（docs/context/doc-registry.yaml）：条目即身份，tombstones 区即墓碑。
+// 登记表缺失时按空集处理（WI3 Phase 1 的 declared 态），不报错。
+export function validateDocRegistry(text, cfg, violations) {
+  const active = new Set();
+  const tombstones = [];
+  const name = DOC_REGISTRY_DOC;
+  if (!text) return { active, tombstones, present: false };
+  let reg;
+  try { reg = parseRegistry(text, { kind: 'doc-registry', file: name }); }
+  catch (e) { violations.push(`${name}: 登记表不可解析: ${e.message}`); return { active, tombstones, present: true }; }
+  violations.push(...validateRegistry(reg, { kind: 'doc-registry', file: name, strict: STRICT }).violations);
+  const records = reg.doc.documents;
+  if (Array.isArray(records)) {
+    const seen = new Set();
+    for (const rec of records) {
+      if (!rec || typeof rec.id !== 'string') { violations.push(`${name}: 文档条目缺字符串 id`); continue; }
+      if (!cfg.families.get('DOC').re.test(rec.id)) violations.push(`${name}: DOC id 语法坏: ${rec.id}`);
+      if (seen.has(rec.id)) violations.push(`${name}: DOC id 重复: ${rec.id}`);
+      seen.add(rec.id);
+      active.add(rec.id);
+    }
+  }
+  for (const t of reg.tombstones) {
+    if (!t || typeof t !== 'object') continue;
+    tombstones.push({ family: 'DOC', key: t.key, state: t.state, reason: t.reason, successor: t.successor ?? null, date: t.date, owner: t.owner, source: name });
+  }
+  return { active, tombstones, present: true };
+}
+
 export function validateUseCases(files, cfg, violations) {
   const active = new Set();
   const seen = new Map();
@@ -401,6 +431,7 @@ const REF_SCAN = {
   RUN: /(?<![A-Za-z0-9_-])RUN-[A-Za-z0-9][A-Za-z0-9-]*/g,
   MC: /(?<![A-Za-z0-9_-])MC-[A-Za-z0-9]+/g,
   GAP: /(?<![A-Za-z0-9_-])GAP-[A-Za-z0-9][A-Za-z0-9-]*/g,
+  DOC: /(?<![A-Za-z0-9_-])DOC-[A-Za-z0-9]+/g,
 };
 
 export function scanReferences(files, cfg, violations, reportOnly) {
@@ -608,7 +639,13 @@ export function checkAll(inputs, opts = {}) {
     const ann = validateAnnotations(inputs.annFiles || [], cfg, violations);
     activeByFamily.set('ANN', ann.active);
     counts.ANN = ann.active.size;
-    registryTombstones = new Map([['ANN', ann.tombstones]]);
+    registryTombstones.set('ANN', ann.tombstones);
+  }
+  if (spec.families.has('DOC')) {
+    const doc = validateDocRegistry(inputs.docRegistryText, cfg, violations);
+    activeByFamily.set('DOC', doc.active);
+    counts.DOC = doc.active.size;
+    if (doc.tombstones.length) registryTombstones.set('DOC', doc.tombstones);
   }
   if (spec.families.has('UC')) {
     const active = validateUseCases(inputs.ucFiles || [], cfg, violations);
@@ -732,8 +769,10 @@ async function loadInputs() {
 
   const ledgerPath = path.join(rootDir, LEDGER_DOC);
   const ledgerText = existsSync(ledgerPath) ? await readFile(ledgerPath, 'utf8') : null;
+  const docRegistryPath = path.join(rootDir, DOC_REGISTRY_DOC);
+  const docRegistryText = existsSync(docRegistryPath) ? await readFile(docRegistryPath, 'utf8') : null;
 
-  return { specText, prefixes, docFiles, featureFiles, annFiles, ucFiles, usText, roadmapFiles, planFiles, testIndexText, javaFiles, ledgerText };
+  return { specText, prefixes, docFiles, featureFiles, annFiles, ucFiles, usText, roadmapFiles, planFiles, testIndexText, javaFiles, ledgerText, docRegistryText };
 }
 
 // ---------------- 输出 ----------------
@@ -868,6 +907,7 @@ const FIXTURE_GRAMMARS = {
   WI: '^(?:WI\\d+|WI-[A-Z][A-Z0-9]*)$',
   MC: '^MC-\\d{2}$',
   GAP: '^GAP-[a-z0-9][a-z0-9-]*$',
+  DOC: '^DOC-\\d{4}$',
 };
 
 function fixtureSpecText({ families = EXPECTED_FAMILIES, grammarOverrides = {} } = {}) {
@@ -877,7 +917,7 @@ function fixtureSpecText({ families = EXPECTED_FAMILIES, grammarOverrides = {} }
     return `| ${fam} | \`${esc(grammarOverrides[fam] ?? FIXTURE_GRAMMARS[fam])}\` | scope | alloc | reg | life | tomb | ${enforcement} | cons |`;
   });
   const ledgerRows = EXPECTED_FAMILIES.map((fam) => {
-    const mode = ['FEAT', 'TC', 'ANN', 'UC', 'US', 'WI'].includes(fam) ? 'yes' : fam === 'ISSUE' || fam === 'RUN' ? 'no' : 'never';
+    const mode = ['FEAT', 'TC', 'ANN', 'UC', 'US', 'WI', 'DOC'].includes(fam) ? 'yes' : fam === 'ISSUE' || fam === 'RUN' ? 'no' : 'never';
     return `| ${fam} | ${mode} | ${mode === 'never' ? '—' : fam === 'WI' ? '<roadmap-stem>:<label>' : '<id>'} |`;
   });
   return [
@@ -1031,13 +1071,26 @@ export function selfTest() {
     });
     has(v, '冲突', '附加: 登记表/账本墓碑冲突');
   }
+  // 附加：DOC 族绿色样例与坏语法样例（登记表缺失 = 空集不报错）
+  {
+    const v = [];
+    const missing = validateDocRegistry(null, fixtureCfg(), v);
+    assert(missing.active.size === 0 && v.length === 0, `DOC 登记表缺失应为空集且零违规: ${JSON.stringify(v)}`);
+    const green = 'schema: doc-registry/v1\ndocuments:\n  - id: DOC-0001\n    path: docs/index.md\n    status: active\n    owner: common\n    features: []\ntombstones: []\naliases: []\n';
+    const res = validateDocRegistry(green, fixtureCfg(), v);
+    assert(v.length === 0, `DOC 绿色 fixture 应零违规: ${JSON.stringify(v)}`);
+    assert(res.active.has('DOC-0001'), 'DOC 绿色 fixture 应收集 active id');
+    const bad = [];
+    validateDocRegistry(green.replace('DOC-0001', 'DOC-1'), fixtureCfg(), bad);
+    has(bad, 'DOC id 语法坏', '附加: DOC 坏语法');
+  }
 
   if (fails.length) {
     for (const f of fails) console.error(`[self-test] FAIL: ${f}`);
     console.error(`[check-id-lifecycle] self-test FAIL (${fails.length})`);
     return 1;
   }
-  console.log('[check-id-lifecycle] self-test OK (14 fault classes + 绿色 fixture + 墓碑冲突)');
+  console.log('[check-id-lifecycle] self-test OK (14 fault classes + 绿色 fixture + 墓碑冲突 + DOC 登记表样例)');
   return 0;
 }
 

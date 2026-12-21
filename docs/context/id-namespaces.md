@@ -9,7 +9,7 @@
 
 ## 1. 范围与身份不变量
 
-本文件拥有十族（FEAT / TC / ISSUE / RUN / ANN / UC / US / WI / MC / GAP）的：
+本文件拥有各族（当前 11 族：FEAT / TC / ISSUE / RUN / ANN / UC / US / WI / MC / GAP / DOC）的：
 
 - canonical 语法（锚定正则）与 scope 段；
 - 分配者（谁可以分配新 id）与权威登记表（哪个文件是 SSOT）；
@@ -30,7 +30,7 @@
 
 > 九列必填：`Family` / `Grammar` / `Scope` / `Allocator` / `Registry` / `Lifecycle` / `Tombstone` / `Enforcement` / `Consumers`。
 > `Grammar` 是反引号包裹的锚定正则；Markdown 表格中的 `\|` 表示正则的 `|`，解析器先反转义再编译。
-> 工具要求恰好十行，`Family` 集合与工具内集合完全一致，`Enforcement ∈ {enforced, declared, external}`。
+> 工具要求族表行与工具内集合完全一致（当前 11 行），`Enforcement ∈ {enforced, declared, external}`。
 
 | Family | Grammar | Scope | Allocator | Registry | Lifecycle | Tombstone | Enforcement | Consumers |
 |---|---|---|---|---|---|---|---|---|
@@ -44,6 +44,7 @@
 | WI | `^(?:WI\d+\|WI-[A-Z][A-Z0-9]*)$` | roadmap 文件内序号；无模块段 | roadmap 作者；文件内递增（跨 milestone 不重置） | `docs/roadmaps/*.md` 的工作项行/标题（4 份） | `open → closed（[x]）→ retired`（`retired` 为墓碑终态） | `docs/context/id-ledger.json`（键 `<roadmap-stem>:<label>`） | `enforced` | `plan-status.mjs --roadmap` · `commit-plan.mjs` · `docs/plans/**` frontmatter `work-item:`（report-only） |
 | MC | `^MC-\d{2}$` | external（kms 仓登记；本仓只引用） | kms 模型一致性工具/分析流程 | `nop-app-kms` consistency-report（external） | `open → resolved → retired`（由 kms 定义） | external（kms 登记表） | `external` | kms `check-model-consistency` · `docs/audits/` 引用 |
 | GAP | `^GAP-[a-z0-9][a-z0-9-]*$` | external（kms `gap-registry.json`；本仓只引用） | kms gap 分析 | `nop-app-kms docs/reports/model-knowledge-ingestion/gap-registry.json`（external） | `open → resolved → retired`（由 kms 定义） | external（kms 登记表） | `external` | kms gap 查询 · `docs/analysis/` 引用 |
+| DOC | `^DOC-\d{4}$` | 无模块段（全局） | 文档登记表维护者；`check-doc-registry.mjs --register` 顺序分配 | `docs/context/doc-registry.yaml` | `active → deprecated → superseded → archived`（DAG，见 §4.1 与 `check-doc-registry.mjs` 转移表；`archived` 为条目终态） | 登记表 `tombstones` 区（优先）；`docs/context/id-ledger.json` 为历史 | `enforced` | `check-doc-registry.mjs` · WI17 doc-index · WI18 KMS 导出 · WI16 trace-query |
 
 ## 3. Legacy 别名登记（机器可读）
 
@@ -79,6 +80,8 @@
 | ISSUE | carrier | `GAP-<kebab>`（kms） | `ISSUE-<MOD>-<NNNN>` | absorbed（WI14） |
 | RUN | carrier | `_tmp/flux-runs/<runId>/`（时间戳目录） | `RUN-…` manifest | absorbed（WI12） |
 
+DOC 族无 legacy 别名：文档的前身是路径身份而非旧 ID 形态；路径历史由登记表 `moved-from` 承担（`docs/guides/doc-organization.md`）。
+
 ## 4. 生命周期、墓碑与别名规则
 
 ### 4.1 状态与非终态
@@ -87,6 +90,7 @@
 - `deprecated` 不是墓碑：条目保留、仍可解析、仍可被引用；它只表示"不再推荐使用"。
 - 墓碑 = 条目从登记面移除后的**永久记录**。墓碑 id 不得同时 active。
 - 终态不复活：`retired` 后重新启用 = 新 id（同 roadmap 的新工作项）。
+- DOC 族的条目终态是 `archived`（条目**保留**在登记表，只转状态）；墓碑 `retired` 只用于撤销错误登记（`--retire`），二者不互换。
 
 ### 4.2 墓碑必填字段
 
@@ -115,7 +119,7 @@
 
 - 编号在 scope 内顺序分配，**不复用**已废弃编号；空洞合法。
 - MOD/DOMAIN 段 canonical 大写；比较不区分大小写。
-- 宽度按族固定：FEAT/ANN `NNN` 三位、TC/ISSUE `NNNN` 四位、UC `NN` 两位（三位为 legacy）、US `NN` 两位、MC `NN` 两位；WI 数字段不限宽（文件内递增），RUN 为时间戳段。
+- 宽度按族固定：FEAT/ANN `NNN` 三位、TC/ISSUE/DOC `NNNN` 四位、UC `NN` 两位（三位为 legacy）、US `NN` 两位、MC `NN` 两位；WI 数字段不限宽（文件内递增），RUN 为时间戳段。
 - legacy 宽度只作别名解析，**不重新补零**。
 
 ## 5. 执行与强制
@@ -124,7 +128,7 @@
 
 | 状态 | 含义 | 当前族 |
 |---|---|---|
-| `enforced` | 登记表已存在且本工具校验 | FEAT、TC（标注面）、ANN、UC、US、WI |
+| `enforced` | 登记表已存在且本工具校验 | FEAT、TC（标注面）、ANN、UC、US、WI、DOC |
 | `declared` | 族已登记、登记表由后续 WI 交付；工具只校验已有引用语法，不假装有登记表，也不因"未登记"报红 | ISSUE（WI14）、RUN（WI12） |
 | `external` | 登记表在 kms 仓；本仓只登记引用语法与跨仓全限定形式，不改 kms | MC、GAP |
 
@@ -144,6 +148,7 @@
 | WI | yes | `<roadmap-stem>:<label>` |
 | MC | never（external） | — |
 | GAP | never（external） | — |
+| DOC | yes | `<id>` |
 
 协议：
 
@@ -162,7 +167,7 @@
 | 1 | 结构性违规 | 语法 / 重复 / scope 越界 / enforcement 非法 / 墓碑或别名不变量 / 账本不可解析或丢条目 |
 | 2 | 用法错或操作性失败 | 未知参数、输入缺失、IO/解析异常 |
 
-- **阻塞（C4 红线）**：族表十族缺失或 grammar 不可编译；enforced 族 id 语法坏、重复、MOD 不在前缀表；墓碑与 active 重叠；successor 悬空；别名成环；账本 id 不可解析。
+- **阻塞（C4 红线）**：族表缺族或 grammar 不可编译；enforced 族 id 语法坏、重复、MOD 不在前缀表；墓碑与 active 重叠；successor 悬空；别名成环；账本 id 不可解析。
 - **report-only（不阻塞）**：declared 族的畸形引用与未登记引用计数；`review.status: pending` 人审缺口；`docs/plans/**` frontmatter `work-item:` 的异构形态；外部登记表不可达；legacy carrier 待 crosswalk。
 - 报告先列人读摘要，违规逐条写 `文件:行`。
 
@@ -195,9 +200,10 @@ npm run check:id-lifecycle:self-test
 - **GAP**：引用 token `GAP-model-package-retrieval`、`GAP-model-package-retrieval-orm`、`GAP-dangling-dict-refs`、`GAP-retrieval`（登记表在 kms `gap-registry.json`）。
 - **ISSUE**：无 ISSUE 命名空间。现存 50 份日期命名 bug note（`docs/bugs/YYYY-MM-DD-*.md` + README 索引）、审计 finding id（`P<n>-MA<n>-<NNN>` 形态）、kms `GAP-*` 三套并存，彼此无映射（吸收归 WI14）。
 - **RUN**：无 `RUN-*` 编号。`_tmp/flux-runs/` 下 222 个运行目录 + 日志，runId 形态如 `2026-12-16T10-50-14-017Z-child-table-write`（无规范、无登记；归 WI12）。
+- **DOC**：`docs/context/doc-registry.yaml`（WI3 交付；368 条 `DOC-0001`…`DOC-0368`，计数以 `node tools/check-doc-registry.mjs --json` 为准）。样本 `DOC-0001`（`AGENTS.md`）。定义点 = 登记表 `documents`；校验器 `tools/check-doc-registry.mjs`；规范性文档的覆盖判据见 `docs/guides/doc-organization.md`。
 
 ## 7. 变更控制
 
 - 改 §2 族表、§3 别名表或 §5.2 账本键表 = **规范变更**：同一变更内必须让 `node tools/check-id-lifecycle.mjs` 与 `--self-test` 都绿。
 - 新增 ID 族：先改本文件，再改工具内 `EXPECTED_FAMILIES`（一次变更，不得只改一边）。
-- 十族之外的新 id 面：先登记（族 + grammar + 登记表 + 墓碑面）再使用，不得以自由文本承载唯一事实。
+- 族表之外的新 id 面：先登记（族 + grammar + 登记表 + 墓碑面）再使用，不得以自由文本承载唯一事实。

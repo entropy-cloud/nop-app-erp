@@ -31,7 +31,7 @@ export const ALIAS_FIELDS = ['family', 'from', 'to', 'note'];
 export const KINDS = {
   'feature-registry': { schema: 'feature-registry/v1', payloadKeys: ['module', 'features'], entryList: 'features', entrySortKey: 'id', family: 'FEAT', status: 'adopted' },
   'annotation-registry': { schema: 'annotation-registry/v1', payloadKeys: ['annotations'], entryList: 'annotations', entrySortKey: 'id', family: 'ANN', status: 'adopted' },
-  'doc-registry': { schema: 'doc-registry/v1', payloadKeys: ['documents'], entryList: 'documents', entrySortKey: 'id', family: null, status: 'planned' },
+  'doc-registry': { schema: 'doc-registry/v1', payloadKeys: ['documents'], entryList: 'documents', entrySortKey: 'id', family: 'DOC', status: 'adopted' },
   'test-case-registry': { schema: 'test-case-registry/v1', payloadKeys: ['testCases'], entryList: 'testCases', entrySortKey: 'id', family: 'TC', status: 'planned' },
   'use-case-crosswalk': { schema: 'use-case-crosswalk/v1', payloadKeys: ['crosswalk'], entryList: 'crosswalk', entrySortKey: 'id', family: null, status: 'planned' },
   'issue-registry': { schema: 'issue-registry/v1', payloadKeys: ['issues'], entryList: 'issues', entrySortKey: 'id', family: 'ISSUE', status: 'planned' },

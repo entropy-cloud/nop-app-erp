@@ -42,6 +42,44 @@ Status/bookkeeping surfaces are the files that historically caused merge conflic
 6. **Filename collisions are prevented by naming, not by merges**: dated/numbered names inside timeliness dirs are unique by construction.
 7. **Do not create parallel ledgers** (tasks.yaml-style side files, status JSONs) that duplicate roadmap/plan state. If a machine face is needed, it must be derived, not maintained.
 
+## Doc Registry: Identity, Ownership, Lifecycle
+
+Normative documents have a permanent identity that is independent of their path. `docs/context/doc-registry.yaml` (envelope `doc-registry/v1`, kind owned by `tools/lib/registry.mjs`) is the single source of truth for that identity. The document body never carries a machine block: no id in frontmatter, no footer marker, no ownership table pasted into the prose.
+
+- **Every normative document has a `DOC-<NNNN>` id.** Coverage is exactly the normative roots listed in "The Two Categories" plus `AGENTS.md`, `docs/index.md` and `docs/roadmaps/README.md`. Timeliness documents are **not** registered: their dated/numbered names already are their identity, and they are one-shot records.
+- **Entry fields** (canonical order): `id`, `path`, `status`, `owner`, `features`; optional `moved-from`, `successor`, `note`.
+- **Path is mutable, id is not.** `moved-from` is the only path history and is append-only (oldest → newest). Move a registered document only through `node tools/check-doc-registry.mjs --move <id> <new-path>`; a hand rename loses the identity and is rejected by the checker (old path must be gone, new path must exist).
+- **Status lifecycle is a DAG**: `active → {deprecated, superseded, archived}`, `deprecated → {superseded, archived}`, `superseded → {archived}`, `archived` is terminal. `deprecated` still resolves and can still be referenced. `superseded` requires `successor: DOC-xxxx` (never self, the chain must resolve; the successor is retained when the entry later becomes `archived`). `archived` means the file lives under `docs/archive/` and the entry needs a `note` recording the human approval reference (AGENTS.md rule 14). Entries are never deleted: real retirement is only a status change. Only revoking a wrong registration moves the id into `tombstones` (`--retire`), and `--retire` refuses while the document still exists in a normative root.
+- **Owner** is one of the 20 MOD tokens from `docs/context/feature-module-prefixes.md` (`common` = cross-module). A path under `docs/design/<dir>/` derives its owner from the table below; every other path is `common`.
+- **Features** is the document-side association index: `features ⊇ reverse(owner-doc)` of the feature registries. Extra associations are allowed; an omission is a violation.
+- **Write path**: the registry is written only by `tools/check-doc-registry.mjs` (`--register`, `--move`, `--set-status`, `--retire`); read-only checks run as `npm run check:doc-registry` and `npm run check:doc-registry:self-test`.
+
+### Design Directory → Owner MOD
+
+| Design directory | Owner MOD |
+|---|---|
+| `aps` | `aps` |
+| `assets` | `ast` |
+| `b2b` | `b2b` |
+| `contract` | `ct` |
+| `crm` | `crm` |
+| `customer-service` | `cs` |
+| `drp` | `drp` |
+| `finance` | `fin` |
+| `human-resource` | `hr` |
+| `inventory` | `inv` |
+| `l10n` | `common` |
+| `logistics` | `log` |
+| `maintenance` | `mnt` |
+| `manufacturing` | `mfg` |
+| `master-data` | `md` |
+| `notify` | `notify` |
+| `portal` | `common` |
+| `projects` | `prj` |
+| `purchase` | `pur` |
+| `quality` | `qa` |
+| `sales` | `sal` |
+
 ## Source-Of-Truth Precedence
 
 | Question | Primary source | Notes |

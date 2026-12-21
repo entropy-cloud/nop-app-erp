@@ -46,7 +46,7 @@ canonical 顶层键序：`schema` → payload 键（保持既有顺序：`module
 
 | 字段 | 必填 | 规则 |
 |---|---|---|
-| `family` | 载体可提供时省略 | ID 族（FEAT/TC/ISSUE/RUN/ANN/UC/US/WI/MC/GAP）；单族登记表由 kind 声明、账本按族分区；显式写出时必须与载体族一致 |
+| `family` | 载体可提供时省略 | ID 族（FEAT/TC/ISSUE/RUN/ANN/UC/US/WI/MC/GAP/DOC）；单族登记表由 kind 声明、账本按族分区；显式写出时必须与载体族一致 |
 | `key` | 是 | 被墓碑化的 ID，非空字符串 |
 | `state` | 是 | `retired \| superseded`，**仅此两值** |
 | `reason` | 是 | 非空字符串 |
@@ -89,7 +89,7 @@ canonical 顶层键序：`schema` → payload 键（保持既有顺序：`module
 |---|---|---|---|---|---|---|
 | `docs/requirements/features/<mod>.features.yaml`（19 表） | `feature-registry/v1` | `module`, `features` | `id` | 登记表 `tombstones`；账本为历史记录 | YAML | adopted |
 | `docs/annotations/<mod>.annotations.yaml`（4 表） | `annotation-registry/v1` | `annotations` | `id` | 登记表 `tombstones`；账本为历史记录 | YAML | adopted |
-| 文档登记表（WI3） | `doc-registry/v1` | `documents` | `id` | 登记表 `tombstones` | YAML | planned |
+| `docs/context/doc-registry.yaml` | `doc-registry/v1` | `documents` | `id` | 登记表 `tombstones`；账本为历史记录 | YAML | adopted |
 | TC 登记表（WI6，`docs/testing/test-cases.yaml`） | `test-case-registry/v1` | `testCases` | `id` | 登记表 `tombstones` | YAML | planned |
 | UC/US crosswalk（WI9） | `use-case-crosswalk/v1` | `crosswalk` | `id` | 登记表 `tombstones` | YAML | planned |
 | ISSUE 登记表（WI14，`docs/issues/<mod>.issues.yaml`） | `issue-registry/v1` | `issues` | `id` | 登记表 `tombstones` | YAML | planned |

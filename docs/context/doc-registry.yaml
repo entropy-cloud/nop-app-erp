@@ -1,0 +1,1871 @@
+schema: doc-registry/v1
+documents:
+  - id: DOC-0001
+    path: AGENTS.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0002
+    path: docs/architecture/README.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0003
+    path: docs/architecture/ai-annotation-protocol.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0004
+    path: docs/architecture/api-response-conventions.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0005
+    path: docs/architecture/approval-framework.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0006
+    path: docs/architecture/b2b-integration.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0007
+    path: docs/architecture/business-module-metadata.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0008
+    path: docs/architecture/competitive-comparison.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0009
+    path: docs/architecture/cross-domain-constraints.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0010
+    path: docs/architecture/cross-domain-flow-orchestration.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0011
+    path: docs/architecture/customization-capabilities.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0012
+    path: docs/architecture/data-archival-strategy.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0013
+    path: docs/architecture/data-dependency-matrix.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0014
+    path: docs/architecture/doc-model-design.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0015
+    path: docs/architecture/document-engine.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0016
+    path: docs/architecture/domain-module-split-analysis.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0017
+    path: docs/architecture/entity-state-machine-bean.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0018
+    path: docs/architecture/external-api-integration-pattern.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0019
+    path: docs/architecture/finding-remediation-method.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0020
+    path: docs/architecture/flux-integration-gotchas.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0021
+    path: docs/architecture/flux-page-export-and-validation.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0022
+    path: docs/architecture/i18n-compliance.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0023
+    path: docs/architecture/idempotency-pattern.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0024
+    path: docs/architecture/integration-and-transaction-patterns.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0025
+    path: docs/architecture/integration-pattern.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0026
+    path: docs/architecture/job-scheduling.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0027
+    path: docs/architecture/l10n-strategy.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0028
+    path: docs/architecture/logistics-integration.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0029
+    path: docs/architecture/module-boundaries.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0030
+    path: docs/architecture/multi-company.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0031
+    path: docs/architecture/notification-strategy.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0032
+    path: docs/architecture/posting-exemptions.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0033
+    path: docs/architecture/print-template.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0034
+    path: docs/architecture/processor-extension-pattern.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0035
+    path: docs/architecture/processor-per-mutation-exemption-registry.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0036
+    path: docs/architecture/project-vision.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0037
+    path: docs/architecture/quality-engineering/README.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0038
+    path: docs/architecture/quality-engineering/clock-test-infrastructure.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0039
+    path: docs/architecture/quality-engineering/fault-injection.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0040
+    path: docs/architecture/quality-engineering/mutation-baseline.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0041
+    path: docs/architecture/quality-engineering/mutation-testing.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0042
+    path: docs/architecture/quality-engineering/observability.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0043
+    path: docs/architecture/quality-engineering/performance-baseline.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0044
+    path: docs/architecture/quality-engineering/property-based-testing.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0045
+    path: docs/architecture/quality-engineering/security-baseline.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0046
+    path: docs/architecture/quality-engineering/security-scanning.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0047
+    path: docs/architecture/seed-data.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0048
+    path: docs/architecture/service-layer-orchestration.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0049
+    path: docs/architecture/singlesession-strategy.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0050
+    path: docs/architecture/state-machine-matrix.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0051
+    path: docs/architecture/state-machine-proof-check.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0052
+    path: docs/architecture/system-baseline.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0053
+    path: docs/architecture/tax-framework.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0054
+    path: docs/architecture/testing-strategy.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0055
+    path: docs/architecture/view-and-page-strategy.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0056
+    path: docs/architecture/wf-integration-design.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0057
+    path: docs/context/README.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0058
+    path: docs/context/ai-autonomy-policy.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0059
+    path: docs/context/codebase-map.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0060
+    path: docs/context/conventions.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0061
+    path: docs/context/feature-module-prefixes.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0062
+    path: docs/context/id-namespaces.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0063
+    path: docs/context/project-context.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0064
+    path: docs/context/source-of-truth-and-precedence.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0065
+    path: docs/design/README.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0066
+    path: docs/design/ai-native-interface.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0067
+    path: docs/design/app-overview.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0068
+    path: docs/design/aps/README.md
+    status: active
+    owner: aps
+    features: []
+  - id: DOC-0069
+    path: docs/design/aps/alternative-routing.md
+    status: active
+    owner: aps
+    features: []
+  - id: DOC-0070
+    path: docs/design/aps/auto-dispatch.md
+    status: active
+    owner: aps
+    features: []
+  - id: DOC-0071
+    path: docs/design/aps/constraint-based-planning.md
+    status: active
+    owner: aps
+    features: []
+  - id: DOC-0072
+    path: docs/design/aps/scheduling.md
+    status: active
+    owner: aps
+    features: []
+  - id: DOC-0073
+    path: docs/design/aps/seed-data.md
+    status: active
+    owner: aps
+    features: []
+  - id: DOC-0074
+    path: docs/design/aps/state-machine.md
+    status: active
+    owner: aps
+    features: []
+  - id: DOC-0075
+    path: docs/design/aps/ui-patterns.md
+    status: active
+    owner: aps
+    features: []
+  - id: DOC-0076
+    path: docs/design/aps/use-cases.md
+    status: active
+    owner: aps
+    features: []
+  - id: DOC-0077
+    path: docs/design/assets/README.md
+    status: active
+    owner: ast
+    features: []
+  - id: DOC-0078
+    path: docs/design/assets/audit-trail-and-custom-fieldsets.md
+    status: active
+    owner: ast
+    features: []
+  - id: DOC-0079
+    path: docs/design/assets/cip.md
+    status: active
+    owner: ast
+    features: []
+  - id: DOC-0080
+    path: docs/design/assets/depreciation-and-posting.md
+    status: active
+    owner: ast
+    features: []
+  - id: DOC-0081
+    path: docs/design/assets/inventory.md
+    status: active
+    owner: ast
+    features: []
+  - id: DOC-0082
+    path: docs/design/assets/maintenance.md
+    status: active
+    owner: ast
+    features: []
+  - id: DOC-0083
+    path: docs/design/assets/seed-data.md
+    status: active
+    owner: ast
+    features: []
+  - id: DOC-0084
+    path: docs/design/assets/split-merge.md
+    status: active
+    owner: ast
+    features: []
+  - id: DOC-0085
+    path: docs/design/assets/state-machine.md
+    status: active
+    owner: ast
+    features: []
+  - id: DOC-0086
+    path: docs/design/assets/ui-patterns.md
+    status: active
+    owner: ast
+    features: []
+  - id: DOC-0087
+    path: docs/design/assets/use-cases.md
+    status: active
+    owner: ast
+    features: []
+  - id: DOC-0088
+    path: docs/design/b2b/README.md
+    status: active
+    owner: b2b
+    features: []
+  - id: DOC-0089
+    path: docs/design/b2b/asn-processing.md
+    status: active
+    owner: b2b
+    features: []
+  - id: DOC-0090
+    path: docs/design/b2b/edi-formats.md
+    status: active
+    owner: b2b
+    features: []
+  - id: DOC-0091
+    path: docs/design/b2b/managed-file-transfer.md
+    status: active
+    owner: b2b
+    features: []
+  - id: DOC-0092
+    path: docs/design/b2b/partner-onboarding.md
+    status: active
+    owner: b2b
+    features: []
+  - id: DOC-0093
+    path: docs/design/b2b/seed-data.md
+    status: active
+    owner: b2b
+    features: []
+  - id: DOC-0094
+    path: docs/design/b2b/state-machine.md
+    status: active
+    owner: b2b
+    features: []
+  - id: DOC-0095
+    path: docs/design/b2b/ui-patterns.md
+    status: active
+    owner: b2b
+    features: []
+  - id: DOC-0096
+    path: docs/design/b2b/use-cases.md
+    status: active
+    owner: b2b
+    features: []
+  - id: DOC-0097
+    path: docs/design/batch-operation-patterns.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0098
+    path: docs/design/child-table-editor-patterns.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0099
+    path: docs/design/contract/README.md
+    status: active
+    owner: ct
+    features: []
+  - id: DOC-0100
+    path: docs/design/contract/approval-workflow.md
+    status: active
+    owner: ct
+    features: []
+  - id: DOC-0101
+    path: docs/design/contract/contract-repository.md
+    status: active
+    owner: ct
+    features: []
+  - id: DOC-0102
+    path: docs/design/contract/e-signature.md
+    status: active
+    owner: ct
+    features: []
+  - id: DOC-0103
+    path: docs/design/contract/seed-data.md
+    status: active
+    owner: ct
+    features: []
+  - id: DOC-0104
+    path: docs/design/contract/state-machine.md
+    status: active
+    owner: ct
+    features: []
+  - id: DOC-0105
+    path: docs/design/contract/ui-patterns.md
+    status: active
+    owner: ct
+    features: []
+  - id: DOC-0106
+    path: docs/design/contract/use-cases.md
+    status: active
+    owner: ct
+    features: []
+  - id: DOC-0107
+    path: docs/design/contract/volume-discount.md
+    status: active
+    owner: ct
+    features: []
+  - id: DOC-0108
+    path: docs/design/crm/README.md
+    status: active
+    owner: crm
+    features: []
+  - id: DOC-0109
+    path: docs/design/crm/cpq.md
+    status: active
+    owner: crm
+    features:
+      - CRM-CPQ-001
+      - SAL-WIZARD-010
+  - id: DOC-0110
+    path: docs/design/crm/lead-scoring.md
+    status: active
+    owner: crm
+    features: []
+  - id: DOC-0111
+    path: docs/design/crm/lead-waterfall.md
+    status: active
+    owner: crm
+    features: []
+  - id: DOC-0112
+    path: docs/design/crm/marketing.md
+    status: active
+    owner: crm
+    features: []
+  - id: DOC-0113
+    path: docs/design/crm/sales-forecast.md
+    status: active
+    owner: crm
+    features: []
+  - id: DOC-0114
+    path: docs/design/crm/sales-sequence.md
+    status: active
+    owner: crm
+    features: []
+  - id: DOC-0115
+    path: docs/design/crm/seed-data.md
+    status: active
+    owner: crm
+    features: []
+  - id: DOC-0116
+    path: docs/design/crm/state-machine.md
+    status: active
+    owner: crm
+    features: []
+  - id: DOC-0117
+    path: docs/design/crm/territory.md
+    status: active
+    owner: crm
+    features: []
+  - id: DOC-0118
+    path: docs/design/crm/ui-patterns.md
+    status: active
+    owner: crm
+    features: []
+  - id: DOC-0119
+    path: docs/design/crm/use-cases.md
+    status: active
+    owner: crm
+    features: []
+  - id: DOC-0120
+    path: docs/design/cross-doc-navigation-patterns.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0121
+    path: docs/design/customer-service/README.md
+    status: active
+    owner: cs
+    features: []
+  - id: DOC-0122
+    path: docs/design/customer-service/canned-response.md
+    status: active
+    owner: cs
+    features: []
+  - id: DOC-0123
+    path: docs/design/customer-service/csat.md
+    status: active
+    owner: cs
+    features: []
+  - id: DOC-0124
+    path: docs/design/customer-service/entitlement.md
+    status: active
+    owner: cs
+    features: []
+  - id: DOC-0125
+    path: docs/design/customer-service/seed-data.md
+    status: active
+    owner: cs
+    features: []
+  - id: DOC-0126
+    path: docs/design/customer-service/service-catalog.md
+    status: active
+    owner: cs
+    features: []
+  - id: DOC-0127
+    path: docs/design/customer-service/sla.md
+    status: active
+    owner: cs
+    features: []
+  - id: DOC-0128
+    path: docs/design/customer-service/state-machine.md
+    status: active
+    owner: cs
+    features: []
+  - id: DOC-0129
+    path: docs/design/customer-service/time-tracking.md
+    status: active
+    owner: cs
+    features: []
+  - id: DOC-0130
+    path: docs/design/customer-service/ui-patterns.md
+    status: active
+    owner: cs
+    features: []
+  - id: DOC-0131
+    path: docs/design/customer-service/use-cases.md
+    status: active
+    owner: cs
+    features: []
+  - id: DOC-0132
+    path: docs/design/dashboard-semantic-layer.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0133
+    path: docs/design/dashboards.md
+    status: active
+    owner: common
+    features:
+      - FIN-DASHBOARD-008
+      - INV-DASHBOARD-008
+      - SAL-DASHBOARD-008
+  - id: DOC-0134
+    path: docs/design/date-ranged-validity-pattern.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0135
+    path: docs/design/domain-design-guidelines.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0136
+    path: docs/design/domain-glossary.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0137
+    path: docs/design/drp/README.md
+    status: active
+    owner: drp
+    features: []
+  - id: DOC-0138
+    path: docs/design/drp/cross-dock.md
+    status: active
+    owner: drp
+    features: []
+  - id: DOC-0139
+    path: docs/design/drp/lead-time-tracking.md
+    status: active
+    owner: drp
+    features: []
+  - id: DOC-0140
+    path: docs/design/drp/safety-stock-optimization.md
+    status: active
+    owner: drp
+    features: []
+  - id: DOC-0141
+    path: docs/design/drp/seed-data.md
+    status: active
+    owner: drp
+    features: []
+  - id: DOC-0142
+    path: docs/design/drp/state-machine.md
+    status: active
+    owner: drp
+    features: []
+  - id: DOC-0143
+    path: docs/design/drp/ui-patterns.md
+    status: active
+    owner: drp
+    features: []
+  - id: DOC-0144
+    path: docs/design/drp/use-cases.md
+    status: active
+    owner: drp
+    features: []
+  - id: DOC-0145
+    path: docs/design/erp-design-audit-checklist.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0146
+    path: docs/design/feature-inventory.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0147
+    path: docs/design/field-formatting-patterns.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0148
+    path: docs/design/finance/README.md
+    status: active
+    owner: fin
+    features: []
+  - id: DOC-0149
+    path: docs/design/finance/ar-ap-reconciliation.md
+    status: active
+    owner: fin
+    features:
+      - FIN-RECON-003
+  - id: DOC-0150
+    path: docs/design/finance/bad-debt.md
+    status: active
+    owner: fin
+    features:
+      - FIN-BADDEBT-004
+  - id: DOC-0151
+    path: docs/design/finance/bank-reconciliation.md
+    status: active
+    owner: fin
+    features: []
+  - id: DOC-0152
+    path: docs/design/finance/budget.md
+    status: active
+    owner: fin
+    features: []
+  - id: DOC-0153
+    path: docs/design/finance/cost-center.md
+    status: active
+    owner: fin
+    features: []
+  - id: DOC-0154
+    path: docs/design/finance/costing-methods.md
+    status: active
+    owner: fin
+    features:
+      - FIN-COST-006
+  - id: DOC-0155
+    path: docs/design/finance/document-driven-ap-automation.md
+    status: active
+    owner: fin
+    features: []
+  - id: DOC-0156
+    path: docs/design/finance/expense-claim.md
+    status: active
+    owner: fin
+    features: []
+  - id: DOC-0157
+    path: docs/design/finance/gl-mapping-rules.md
+    status: active
+    owner: fin
+    features: []
+  - id: DOC-0158
+    path: docs/design/finance/intercompany-consolidation.md
+    status: active
+    owner: fin
+    features: []
+  - id: DOC-0159
+    path: docs/design/finance/multiple-accounting-schemas.md
+    status: active
+    owner: fin
+    features: []
+  - id: DOC-0160
+    path: docs/design/finance/opening-balance.md
+    status: active
+    owner: fin
+    features: []
+  - id: DOC-0161
+    path: docs/design/finance/period-close.md
+    status: active
+    owner: fin
+    features:
+      - FIN-CLOSE-005
+  - id: DOC-0162
+    path: docs/design/finance/posting-log.md
+    status: active
+    owner: fin
+    features: []
+  - id: DOC-0163
+    path: docs/design/finance/posting.md
+    status: active
+    owner: fin
+    features:
+      - FIN-POSTING-002
+  - id: DOC-0164
+    path: docs/design/finance/seed-data.md
+    status: active
+    owner: fin
+    features: []
+  - id: DOC-0165
+    path: docs/design/finance/state-machine.md
+    status: active
+    owner: fin
+    features:
+      - FIN-TREASURY-007
+  - id: DOC-0166
+    path: docs/design/finance/treasury.md
+    status: active
+    owner: fin
+    features: []
+  - id: DOC-0167
+    path: docs/design/finance/ui-patterns.md
+    status: active
+    owner: fin
+    features:
+      - FIN-VOUCHER-001
+  - id: DOC-0168
+    path: docs/design/finance/use-cases.md
+    status: active
+    owner: fin
+    features: []
+  - id: DOC-0169
+    path: docs/design/flow-overview.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0170
+    path: docs/design/flux-complex-pages.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0171
+    path: docs/design/human-resource/README.md
+    status: active
+    owner: hr
+    features: []
+  - id: DOC-0172
+    path: docs/design/human-resource/competency-management.md
+    status: active
+    owner: hr
+    features: []
+  - id: DOC-0173
+    path: docs/design/human-resource/employee-survey.md
+    status: active
+    owner: hr
+    features: []
+  - id: DOC-0174
+    path: docs/design/human-resource/payroll-simulation.md
+    status: active
+    owner: hr
+    features: []
+  - id: DOC-0175
+    path: docs/design/human-resource/payroll.md
+    status: active
+    owner: hr
+    features: []
+  - id: DOC-0176
+    path: docs/design/human-resource/recruitment.md
+    status: active
+    owner: hr
+    features: []
+  - id: DOC-0177
+    path: docs/design/human-resource/seed-data.md
+    status: active
+    owner: hr
+    features: []
+  - id: DOC-0178
+    path: docs/design/human-resource/shift-scheduling.md
+    status: active
+    owner: hr
+    features: []
+  - id: DOC-0179
+    path: docs/design/human-resource/state-machine.md
+    status: active
+    owner: hr
+    features: []
+  - id: DOC-0180
+    path: docs/design/human-resource/ui-patterns.md
+    status: active
+    owner: hr
+    features: []
+  - id: DOC-0181
+    path: docs/design/human-resource/use-cases.md
+    status: active
+    owner: hr
+    features: []
+  - id: DOC-0182
+    path: docs/design/i18n-glossary.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0183
+    path: docs/design/integration-testing.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0184
+    path: docs/design/inventory/README.md
+    status: active
+    owner: inv
+    features: []
+  - id: DOC-0185
+    path: docs/design/inventory/audit-snapshot-cycle-count.md
+    status: active
+    owner: inv
+    features:
+      - INV-AUDIT-007
+  - id: DOC-0186
+    path: docs/design/inventory/barcode-integration.md
+    status: active
+    owner: inv
+    features: []
+  - id: DOC-0187
+    path: docs/design/inventory/consignment.md
+    status: active
+    owner: inv
+    features: []
+  - id: DOC-0188
+    path: docs/design/inventory/cross-domain.md
+    status: active
+    owner: inv
+    features: []
+  - id: DOC-0189
+    path: docs/design/inventory/seed-data.md
+    status: active
+    owner: inv
+    features: []
+  - id: DOC-0190
+    path: docs/design/inventory/state-machine.md
+    status: active
+    owner: inv
+    features: []
+  - id: DOC-0191
+    path: docs/design/inventory/trace-chain.md
+    status: active
+    owner: inv
+    features:
+      - INV-TRACE-006
+  - id: DOC-0192
+    path: docs/design/inventory/ui-patterns.md
+    status: active
+    owner: inv
+    features:
+      - INV-BALANCE-003
+      - INV-COUNT-005
+      - INV-LEDGER-002
+      - INV-MOVE-001
+      - INV-TRANSFER-004
+  - id: DOC-0193
+    path: docs/design/inventory/use-cases.md
+    status: active
+    owner: inv
+    features: []
+  - id: DOC-0194
+    path: docs/design/l10n/cn-golden-tax.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0195
+    path: docs/design/logistics/README.md
+    status: active
+    owner: log
+    features: []
+  - id: DOC-0196
+    path: docs/design/logistics/carrier-integration.md
+    status: active
+    owner: log
+    features: []
+  - id: DOC-0197
+    path: docs/design/logistics/delivery-window.md
+    status: active
+    owner: log
+    features: []
+  - id: DOC-0198
+    path: docs/design/logistics/seed-data.md
+    status: active
+    owner: log
+    features: []
+  - id: DOC-0199
+    path: docs/design/logistics/state-machine.md
+    status: active
+    owner: log
+    features: []
+  - id: DOC-0200
+    path: docs/design/logistics/ui-patterns.md
+    status: active
+    owner: log
+    features: []
+  - id: DOC-0201
+    path: docs/design/logistics/use-cases.md
+    status: active
+    owner: log
+    features: []
+  - id: DOC-0202
+    path: docs/design/maintenance/README.md
+    status: active
+    owner: mnt
+    features: []
+  - id: DOC-0203
+    path: docs/design/maintenance/equipment-integration.md
+    status: active
+    owner: mnt
+    features: []
+  - id: DOC-0204
+    path: docs/design/maintenance/seed-data.md
+    status: active
+    owner: mnt
+    features: []
+  - id: DOC-0205
+    path: docs/design/maintenance/state-machine.md
+    status: active
+    owner: mnt
+    features: []
+  - id: DOC-0206
+    path: docs/design/maintenance/ui-patterns.md
+    status: active
+    owner: mnt
+    features: []
+  - id: DOC-0207
+    path: docs/design/maintenance/use-cases.md
+    status: active
+    owner: mnt
+    features: []
+  - id: DOC-0208
+    path: docs/design/manufacturing/README.md
+    status: active
+    owner: mfg
+    features: []
+  - id: DOC-0209
+    path: docs/design/manufacturing/batch-genealogy.md
+    status: active
+    owner: mfg
+    features: []
+  - id: DOC-0210
+    path: docs/design/manufacturing/bom-and-routing.md
+    status: active
+    owner: mfg
+    features: []
+  - id: DOC-0211
+    path: docs/design/manufacturing/crp.md
+    status: active
+    owner: mfg
+    features: []
+  - id: DOC-0212
+    path: docs/design/manufacturing/material-reservation.md
+    status: active
+    owner: mfg
+    features: []
+  - id: DOC-0213
+    path: docs/design/manufacturing/mrp.md
+    status: active
+    owner: mfg
+    features: []
+  - id: DOC-0214
+    path: docs/design/manufacturing/seed-data.md
+    status: active
+    owner: mfg
+    features: []
+  - id: DOC-0215
+    path: docs/design/manufacturing/simulation-engine.md
+    status: active
+    owner: mfg
+    features: []
+  - id: DOC-0216
+    path: docs/design/manufacturing/state-machine.md
+    status: active
+    owner: mfg
+    features: []
+  - id: DOC-0217
+    path: docs/design/manufacturing/subcontracting.md
+    status: active
+    owner: mfg
+    features: []
+  - id: DOC-0218
+    path: docs/design/manufacturing/ui-patterns.md
+    status: active
+    owner: mfg
+    features: []
+  - id: DOC-0219
+    path: docs/design/manufacturing/use-cases.md
+    status: active
+    owner: mfg
+    features: []
+  - id: DOC-0220
+    path: docs/design/manufacturing/variance-analysis.md
+    status: active
+    owner: mfg
+    features: []
+  - id: DOC-0221
+    path: docs/design/master-data/README.md
+    status: active
+    owner: md
+    features: []
+  - id: DOC-0222
+    path: docs/design/master-data/cross-border-trade.md
+    status: active
+    owner: md
+    features: []
+  - id: DOC-0223
+    path: docs/design/master-data/data-migration.md
+    status: active
+    owner: md
+    features: []
+  - id: DOC-0224
+    path: docs/design/master-data/exchange-rate-management.md
+    status: active
+    owner: md
+    features: []
+  - id: DOC-0225
+    path: docs/design/master-data/seed-data.md
+    status: active
+    owner: md
+    features: []
+  - id: DOC-0226
+    path: docs/design/master-data/sku-multi-unit.md
+    status: active
+    owner: md
+    features: []
+  - id: DOC-0227
+    path: docs/design/master-data/ui-patterns.md
+    status: active
+    owner: md
+    features: []
+  - id: DOC-0228
+    path: docs/design/master-data/unified-party-identity.md
+    status: active
+    owner: md
+    features: []
+  - id: DOC-0229
+    path: docs/design/master-data/use-cases.md
+    status: active
+    owner: md
+    features: []
+  - id: DOC-0230
+    path: docs/design/non-standard-views-patterns.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0231
+    path: docs/design/notify/README.md
+    status: active
+    owner: notify
+    features: []
+  - id: DOC-0232
+    path: docs/design/notify/inbox-patterns.md
+    status: active
+    owner: notify
+    features: []
+  - id: DOC-0233
+    path: docs/design/notify/seed-data.md
+    status: active
+    owner: notify
+    features: []
+  - id: DOC-0234
+    path: docs/design/notify/use-cases.md
+    status: active
+    owner: notify
+    features: []
+  - id: DOC-0235
+    path: docs/design/page-structure-patterns.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0236
+    path: docs/design/picker-patterns.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0237
+    path: docs/design/portal/README.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0238
+    path: docs/design/portal/identity-and-access.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0239
+    path: docs/design/processor-delegation-auto-gen.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0240
+    path: docs/design/projects/README.md
+    status: active
+    owner: prj
+    features: []
+  - id: DOC-0241
+    path: docs/design/projects/cost-collection.md
+    status: active
+    owner: prj
+    features: []
+  - id: DOC-0242
+    path: docs/design/projects/profitability.md
+    status: active
+    owner: prj
+    features: []
+  - id: DOC-0243
+    path: docs/design/projects/seed-data.md
+    status: active
+    owner: prj
+    features: []
+  - id: DOC-0244
+    path: docs/design/projects/state-machine.md
+    status: active
+    owner: prj
+    features: []
+  - id: DOC-0245
+    path: docs/design/projects/task-dag.md
+    status: active
+    owner: prj
+    features: []
+  - id: DOC-0246
+    path: docs/design/projects/ui-patterns.md
+    status: active
+    owner: prj
+    features: []
+  - id: DOC-0247
+    path: docs/design/projects/use-cases.md
+    status: active
+    owner: prj
+    features: []
+  - id: DOC-0248
+    path: docs/design/purchase/README.md
+    status: active
+    owner: pur
+    features: []
+  - id: DOC-0249
+    path: docs/design/purchase/requisition.md
+    status: active
+    owner: pur
+    features: []
+  - id: DOC-0250
+    path: docs/design/purchase/returns.md
+    status: active
+    owner: pur
+    features: []
+  - id: DOC-0251
+    path: docs/design/purchase/seed-data.md
+    status: active
+    owner: pur
+    features: []
+  - id: DOC-0252
+    path: docs/design/purchase/state-machine.md
+    status: active
+    owner: pur
+    features: []
+  - id: DOC-0253
+    path: docs/design/purchase/supplier-evaluation.md
+    status: active
+    owner: pur
+    features: []
+  - id: DOC-0254
+    path: docs/design/purchase/three-way-match.md
+    status: active
+    owner: pur
+    features: []
+  - id: DOC-0255
+    path: docs/design/purchase/ui-patterns.md
+    status: active
+    owner: pur
+    features: []
+  - id: DOC-0256
+    path: docs/design/purchase/use-cases.md
+    status: active
+    owner: pur
+    features: []
+  - id: DOC-0257
+    path: docs/design/quality/README.md
+    status: active
+    owner: qa
+    features: []
+  - id: DOC-0258
+    path: docs/design/quality/inspection-integration.md
+    status: active
+    owner: qa
+    features: []
+  - id: DOC-0259
+    path: docs/design/quality/recall.md
+    status: active
+    owner: qa
+    features: []
+  - id: DOC-0260
+    path: docs/design/quality/seed-data.md
+    status: active
+    owner: qa
+    features: []
+  - id: DOC-0261
+    path: docs/design/quality/spc.md
+    status: active
+    owner: qa
+    features: []
+  - id: DOC-0262
+    path: docs/design/quality/state-machine.md
+    status: active
+    owner: qa
+    features: []
+  - id: DOC-0263
+    path: docs/design/quality/ui-patterns.md
+    status: active
+    owner: qa
+    features: []
+  - id: DOC-0264
+    path: docs/design/quality/use-cases.md
+    status: active
+    owner: qa
+    features: []
+  - id: DOC-0265
+    path: docs/design/query-filter-patterns.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0266
+    path: docs/design/roles-and-permissions.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0267
+    path: docs/design/sales/README.md
+    status: active
+    owner: sal
+    features: []
+  - id: DOC-0268
+    path: docs/design/sales/contract.md
+    status: active
+    owner: sal
+    features: []
+  - id: DOC-0269
+    path: docs/design/sales/quotation.md
+    status: active
+    owner: sal
+    features:
+      - SAL-QUOTATION-001
+  - id: DOC-0270
+    path: docs/design/sales/returns.md
+    status: active
+    owner: sal
+    features:
+      - SAL-RETURN-005
+  - id: DOC-0271
+    path: docs/design/sales/seed-data.md
+    status: active
+    owner: sal
+    features: []
+  - id: DOC-0272
+    path: docs/design/sales/state-machine.md
+    status: active
+    owner: sal
+    features:
+      - SAL-STATE-006
+  - id: DOC-0273
+    path: docs/design/sales/ui-patterns.md
+    status: active
+    owner: sal
+    features:
+      - SAL-INVOICE-004
+      - SAL-ORDER-002
+      - SAL-SHIPMENT-003
+  - id: DOC-0274
+    path: docs/design/sales/use-cases.md
+    status: active
+    owner: sal
+    features:
+      - SAL-PRICE-009
+      - SAL-USECASE-007
+  - id: DOC-0275
+    path: docs/design/status-color-map.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0276
+    path: docs/design/tree-entity-patterns.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0277
+    path: docs/design/use-case-authoring-guide.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0278
+    path: docs/design/visible-on-patterns.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0279
+    path: docs/design/voucher-back-link-patterns.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0280
+    path: docs/errors/README.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0281
+    path: docs/guides/README.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0282
+    path: docs/guides/application-development-workflow.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0283
+    path: docs/guides/audit-execution.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0284
+    path: docs/guides/bug-fix-note.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0285
+    path: docs/guides/change-handoff-checklist.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0286
+    path: docs/guides/coding-conventions.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0287
+    path: docs/guides/discussion-writing.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0288
+    path: docs/guides/doc-maintenance-checklist.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0289
+    path: docs/guides/doc-organization.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0290
+    path: docs/guides/feature-annotation.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0291
+    path: docs/guides/feature-coverage.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0292
+    path: docs/guides/flow-report.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0293
+    path: docs/guides/input-processing.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0294
+    path: docs/guides/log-writing.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0295
+    path: docs/guides/parallel-roadmap-execution.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0296
+    path: docs/guides/plan-authoring-and-execution.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0297
+    path: docs/guides/registry-schema.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0298
+    path: docs/guides/requirements-synthesis.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0299
+    path: docs/guides/roadmap-authoring.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0300
+    path: docs/guides/roadmap-goal-execution.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0301
+    path: docs/guides/test-annotation.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0302
+    path: docs/guides/testing-note.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0303
+    path: docs/index.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0304
+    path: docs/process/README.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0305
+    path: docs/process/application-development-workflow.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0306
+    path: docs/references/README.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0307
+    path: docs/references/document-naming-and-timeliness.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0308
+    path: docs/references/implementation-guide.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0309
+    path: docs/references/maintenance-checklist.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0310
+    path: docs/references/playwright-e2e-guide.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0311
+    path: docs/requirements/00-requirement-synthesis-guide.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0312
+    path: docs/requirements/README.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0313
+    path: docs/requirements/features/README.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0314
+    path: docs/requirements/features/_candidates.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0315
+    path: docs/requirements/mvp.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0316
+    path: docs/requirements/product-baseline.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0317
+    path: docs/requirements/product-scope.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0318
+    path: docs/roadmaps/README.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0319
+    path: docs/skills/README.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0320
+    path: docs/skills/age-practice-gap-audit-prompt.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0321
+    path: docs/skills/audit-remediation-roadmap-authoring-prompt.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0322
+    path: docs/skills/behavioral-failure-mode-scan-prompt.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0323
+    path: docs/skills/bug-diagnosis-prompt.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0324
+    path: docs/skills/closure-audit-prompt.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0325
+    path: docs/skills/closure-pending-detection-prompt.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0326
+    path: docs/skills/code-history-deferred-triangulation-audit-prompt.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0327
+    path: docs/skills/code-quality-audit-prompt.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0328
+    path: docs/skills/code-refactor-discovery-prompt.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0329
+    path: docs/skills/code-refactor-prompt.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0330
+    path: docs/skills/common/age-practice-gap-audit-prompt.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0331
+    path: docs/skills/common/bug-diagnosis-prompt.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0332
+    path: docs/skills/common/closure-audit-prompt.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0333
+    path: docs/skills/common/code-quality-audit-prompt.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0334
+    path: docs/skills/common/code-refactor-discovery-prompt.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0335
+    path: docs/skills/common/code-refactor-prompt.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0336
+    path: docs/skills/common/design-doc-audit-prompt.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0337
+    path: docs/skills/common/development-wisdom-gate-prompt.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0338
+    path: docs/skills/common/document-audit-prompt.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0339
+    path: docs/skills/common/index-routing-audit-prompt.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0340
+    path: docs/skills/common/multi-dimensional-audit-prompt.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0341
+    path: docs/skills/common/open-ended-audit-prompt.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0342
+    path: docs/skills/common/plan-audit-prompt.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0343
+    path: docs/skills/common/requirement-gap-retrospective-prompt.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0344
+    path: docs/skills/common/state-machine-business-review-prompt.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0345
+    path: docs/skills/compliance-baseline-drift-adjudication-prompt.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0346
+    path: docs/skills/configuration-audit-prompt.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0347
+    path: docs/skills/cross-module-dependency-audit-prompt.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0348
+    path: docs/skills/design-completeness-scan-prompt.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0349
+    path: docs/skills/design-doc-audit-prompt.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0350
+    path: docs/skills/development-wisdom-gate-prompt.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0351
+    path: docs/skills/document-audit-prompt.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0352
+    path: docs/skills/executions/audit-roadmap-authoring-workflow.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0353
+    path: docs/skills/flux-rendering-conformance-audit-prompt.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0354
+    path: docs/skills/frontend-page-ux-audit-prompt.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0355
+    path: docs/skills/index-routing-audit-prompt.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0356
+    path: docs/skills/java/README.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0357
+    path: docs/skills/java/api-and-transaction-design-review-prompt.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0358
+    path: docs/skills/java/backend-regression-audit-prompt.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0359
+    path: docs/skills/multi-dimensional-audit-prompt.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0360
+    path: docs/skills/nop-fixture-bundle-prompt.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0361
+    path: docs/skills/nop-platform-conformance-audit-prompt.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0362
+    path: docs/skills/open-ended-audit-prompt.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0363
+    path: docs/skills/orm-model-audit-prompt.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0364
+    path: docs/skills/plan-audit-prompt.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0365
+    path: docs/skills/remove-ai-flavor-prompt.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0366
+    path: docs/skills/requirement-compliance-audit-prompt.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0367
+    path: docs/skills/requirement-gap-retrospective-prompt.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0368
+    path: docs/skills/state-machine-business-review-prompt.md
+    status: active
+    owner: common
+    features: []
+tombstones: []
+aliases: []

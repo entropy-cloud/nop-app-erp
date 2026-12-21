@@ -15,7 +15,7 @@ audit-rounds: 0
 
 - [x] WI1 ID 命名空间、生命周期与墓碑规范：登记 FEAT/TC/ISSUE/RUN/ANN/UC/US/WI/MC/GAP 各族的语法、分配者、权威登记表、消费方与废弃规则；条目不得物理删除，只能转 deprecated/retired 并保持可解析 (Owner: `docs/context/feature-module-prefixes.md`; Deliverable: `docs/context/id-namespaces.md` + `tools/check-id-lifecycle.mjs`; deps: 无)
 - [x] WI2 统一登记表信封与共享校验库：全部登记表采用同一信封（schema 版本、确定性排序、墓碑区、legacy alias），校验器共享一个库并带故障注入自检 (Owner: `docs/requirements/features/README.md`; Deliverable: `docs/guides/registry-schema.md` + `tools/lib/registry.mjs`; deps: WI1)
-- [ ] WI3 文档登记表与文档生命周期：为规范性文档建立可变路径、不变编号的身份，登记 status/owner/关联特性；文档正文不塞机器块 (Owner: `docs/guides/doc-organization.md`; Deliverable: `docs/context/doc-registry.yaml` + `tools/check-doc-registry.mjs`; deps: WI1 WI2)
+- [x] WI3 文档登记表与文档生命周期：为规范性文档建立可变路径、不变编号的身份，登记 status/owner/关联特性；文档正文不塞机器块 (Owner: `docs/guides/doc-organization.md`; Deliverable: `docs/context/doc-registry.yaml` + `tools/check-doc-registry.mjs`; deps: WI1 WI2)
 
 ### M2 — 特性面扩面
 
