@@ -25,9 +25,12 @@ audit-rounds: 0
 ### M3 — 测试身份与用例文档
 
 - [x] WI6 TC 登记表与编号分配器：`TC-<MOD>-<NNNN>` 从标注即登记升级为登记后引用，登记 feature/type/automation/owner/issue/status/legacy alias；分配只增不改，现有 45 条迁入 (Owner: `docs/guides/test-annotation.md`; Deliverable: `docs/testing/test-cases.yaml` + `tools/alloc-test-case.mjs` + `tools/check-test-registry.mjs`; deps: WI1 WI2)
-- [ ] WI7 简单测试注解协议：Java 侧 `@Feature` / `@TestCase` / `@CoversIssue`（共享注解放 module-common-test），flux 侧文件头 `feat:` / `tc:` / `issue:`；简单测试只写代码与注解，扫描器校验登记存在性与前缀一致；存量测试分批回溯，最终每条测试有 TC 或登记豁免 (Owner: `docs/guides/test-annotation.md`; Deliverable: `docs/guides/test-metadata.md` + 注解定义 + `tools/check-test-metadata.mjs`; deps: WI6)
+- [ ] WI7 简单测试注记协议与工具：Java 侧 `@Feature` / `@TestCase` / `@CoversIssue`（共享注解放 module-common-test），flux 侧文件头增可选 `issue:`；`gen-test-index` 识别 `@TestCase` 并入 unitTests；扫描器校验注解形状、登记存在性与前缀一致；豁免登记表 schema 与 `docs/guides/test-metadata.md`。存量回溯不在本项（flux 归 WI13，Java 归 WI23–WI25） (Owner: `docs/guides/test-annotation.md`; Deliverable: `docs/guides/test-metadata.md` + 注解定义 + `tools/check-test-metadata.mjs`; deps: WI6)
 - [ ] WI8 复杂业务用例文档模板与首批试点：定义外部视角模板（角色、前置数据、入口、步骤、可观察期望、清理、复测频率、自动化/录屏指针、关联 issue、评审状态），在 fin/sal/pur 选高价值用例试点 (Owner: `docs/design/use-case-authoring-guide.md`; Deliverable: `docs/design/test-case-authoring-guide.md` + `docs/testing/cases/{fin,sal,pur}.test-cases.md`; deps: WI6)
 - [ ] WI9 UC/US 遗产归并与引用完整性：保留既有 UC/US 编号不重排，建立到 FEAT/TC 的 crosswalk，修正未定义引用、错误命名空间与孤儿用例；旧编号只 deprecated 不删除 (Owner: `docs/design/use-case-authoring-guide.md`; Deliverable: `docs/testing/use-case-crosswalk.yaml` + `tools/check-use-case-refs.mjs`; deps: WI6)
+- [ ] WI23 Java 存量测试注解回溯 A（fin/pur/sal/md/notify/common-service/common-test）：每个测试类落 `@TestCase` + `@Feature` 或登记豁免，批末零 uncovered (Owner: `docs/guides/test-metadata.md`; Deliverable: 批次注解 + 登记表条目; deps: WI7)
+- [ ] WI24 Java 存量测试注解回溯 B（mfg/inv/ast/hr/qa/crm/aps）：口径同 WI23 (Owner: `docs/guides/test-metadata.md`; Deliverable: 批次注解 + 登记表条目; deps: WI7)
+- [ ] WI25 Java 存量测试注解回溯 C（app-erp-all/prj/ct/mnt/cs/drp/log/b2b）+ 零缺口收口：口径同 WI23，并以严格模式证明全体测试有 TC 或豁免 (Owner: `docs/guides/test-metadata.md`; Deliverable: 批次注解 + 零缺口证明; deps: WI7)
 
 ### M4 — E2E 证据、录屏与报告
 
@@ -70,7 +73,7 @@ audit-rounds: 0
 - **项目定位**：内部演示 / AI 全自动开发标杆，非生产系统。优化目标是 AI 可读、可验证、可复现、可长期演化；不以“正式项目才需要”为理由保留任何粗糙面。
 
 - **特性**：27 条已登记（24 accepted / 1 proposed / 2 deprecated），分布于 4 个模块；其余 15 份 `<mod>.features.yaml` 为空。`_candidates.md` 有 713 条候选未裁决。全仓 736 个 ORM 实体名、107 个状态机模型。
-- **测试身份**：45 条 TC（全部 E2E），0 条单元测试 TC；295 个 `tests/e2e/flux/**/*.flux-spec.ts` 中 250 个无 `feat`/`tc` 头；`tests/e2e/flux` 外另有 307 个 legacy `.spec.ts`；797 个 `src/test` Java 文件，0 个含 `_TC_` 标记；test-index 仅 45 条 fluxSpecs。
+- **测试身份**：45 条 TC（全部 E2E），0 条单元测试 TC；295 个 `tests/e2e/flux/**/*.flux-spec.ts` 中 250 个无 `feat`/`tc` 头；`tests/e2e/flux` 外另有 307 个 legacy `.spec.ts`；854 个 `src/test` Java 文件（`module-*` 797 + `app-erp-all` 57），0 个含 `_TC_` 标记；test-index 仅 45 条 fluxSpecs。
 - **人读用例**：19 份 `use-cases.md`，199 个 UC 标题、191 个被菜单引用；`UC-{DOMAIN}-{NN}` 规范与 b2b 三位编号、未登记域前缀并存；10 个 UC 无引用，菜单引用含未定义 id 与错命名空间；53 条 US 另用一套临时编号；use-cases 与 e2e-runbook（338 KB）中 0 个 TC 字符串。
 - **证据与录屏**：flux-test 每次运行落 `_tmp/flux-runs/<runId>/results.json` 与 artifacts；本仓脚本只传 `--dir/--spec/--timeout/--retries/--driver-bundle/--base-url`，未启用 reporter、`--video` 或 artifacts 归档。flux-test 的录屏是每 spec 的 JPEG keyframe JSON（每 4 帧、600 帧/32 MB 上限），不是可播放视频；失败 trace 才落 `session.json`；产物按 spec 扁平命名，重试覆盖，分片不可合并。
 - **Issue**：50 个日期命名 bug note + 手写索引；无 BUG/FIX/ISSUE 命名空间、无状态/严重度/owner 字段、无到测试或特性的链接；审计 finding（如 `P1-MA3-056`）与 KMS `GAP-*` 各成一套。
@@ -113,6 +116,9 @@ flowchart TD
   WI20["WI20 trace 接入"]
   WI21["WI21 联合推导"]
   WI22["WI22 协同演化"]
+  WI23["WI23 Java 回溯 A"]
+  WI24["WI24 Java 回溯 B"]
+  WI25["WI25 Java 回溯 C"]
 
   WI1 --> WI2
   WI1 --> WI3
@@ -146,6 +152,9 @@ flowchart TD
   WI19 --> WI22
   WI20 --> WI22
   WI21 --> WI22
+  WI7 --> WI23
+  WI7 --> WI24
+  WI7 --> WI25
 ```
 
 ## Cross-Cutting
