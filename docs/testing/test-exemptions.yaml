@@ -1,0 +1,11 @@
+# 测试注解豁免登记表（WI7）
+# 规范：docs/guides/test-metadata.md §5 · 扫描器：tools/check-test-metadata.mjs
+# 条目以仓库根相对路径 / glob 为键，不引入 EXEMPT-* ID 族：
+#   - pattern:          仓库根相对 glob（如 module-finance/erp-fin-service/**）
+#   - reason:           为什么暂不能注解（可验证的事实，不是「历史遗留」）
+#   - owner:            关闭责任人（前缀 token / 工作项 / executor 名）
+#   - closing-condition: 关闭条件（必须可验证；禁止「历史遗留」式借口，C9）
+#   - expires:          可选 YYYY-MM-DD；过期后不再豁免，文件回到 uncovered（report-only）
+# 豁免是待办，不是基线：命中已注解文件 = 冲突（exit 1）；每文件只能命中一条。
+schema: test-exemption-registry/v1
+exemptions: []

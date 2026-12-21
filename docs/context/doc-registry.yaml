@@ -1975,5 +1975,10 @@ documents:
     status: active
     owner: common
     features: []
+  - id: DOC-0369
+    path: docs/guides/test-metadata.md
+    status: active
+    owner: common
+    features: []
 tombstones: []
 aliases: []

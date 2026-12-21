@@ -1,7 +1,7 @@
 # 测试用例编号与标注规范（TC id / 登记后引用）
 
 > Last Reviewed: 2026-12-21
-> 用途：规定测试用例 ID `TC-<MOD>-<NNNN>` 的身份模型（登记表唯一分配、标注只引用）、两种承载方式（单元测试类名约定、E2E flux 文件头标注）、扫描面、"未标注 = 未登记（合法）"口径、编号分配规则，以及登记表校验器 `tools/check-test-registry.mjs`、分配器 `tools/alloc-test-case.mjs` 与索引生成器 `tools/gen-test-index.mjs` 的用法与边界。
+> 用途：规定测试用例 ID `TC-<MOD>-<NNNN>` 的身份模型（登记表唯一分配、标注只引用）、承载方式（单元测试类名约定 / `@TestCase` 注解、E2E flux 文件头标注）、扫描面、"未标注 = 未登记（合法）"口径、编号分配规则，以及登记表校验器 `tools/check-test-registry.mjs`、分配器 `tools/alloc-test-case.mjs` 与索引生成器 `tools/gen-test-index.mjs` 的用法与边界。注解协议（`@Feature`/`@CoversIssue`、源码提取规则、三态、豁免）见 `docs/guides/test-metadata.md`。
 > 来源：`docs/roadmaps/knowledge-evidence-traceability-roadmap.md` §M3 WI6；计划 `docs/plans/knowledge-evidence-traceability/2026-12-21-2135-1-wi6-test-case-registry.md`。
 > **取代**：本文件旧版（WI-F3）的"标注即登记 / 不建手工测试登记表"裁定。该裁定由 WI6 明确取代；取代的是"标注与登记双写"，不是身份不变量本身。ID 族、生命周期、墓碑与别名的唯一规范面仍是 `docs/context/id-namespaces.md`，登记表信封见 `docs/guides/registry-schema.md`。
 
@@ -15,7 +15,7 @@
 
 ## 2. 身份模型：登记表唯一分配，标注只引用
 
-`docs/testing/test-cases.yaml`（信封 `test-case-registry/v1`）是 TC 身份的**唯一分配面与权威登记表**。spec 文件头 `tc:` / `feat:` 与 Java `_TC_` 类名只是**引用**：它们不得自造 id，必须解析到登记表条目。
+`docs/testing/test-cases.yaml`（信封 `test-case-registry/v1`）是 TC 身份的**唯一分配面与权威登记表**。spec 文件头 `tc:` / `feat:` / `issue:`、Java `@TestCase` / `@Feature` / `@CoversIssue` 注解与 Java `_TC_` 类名只是**引用**：它们不得自造 id，必须解析到登记表条目。
 
 条目字段（字段集合之外禁止额外键；信封保留键除外）：
 
@@ -38,14 +38,18 @@
 - **别名**：id 级别名只承载于登记表信封 `aliases` 区（`from → to`，单向、无环、源不得 active、目标可解析）。条目内不设别名字段。`docs/context/id-ledger.json` 的别名是历史记录：账本别名 ⊆ 登记表别名。
 - **retired 可解析**：`active` / `deprecated` / `retired` 条目一律可解析（账本、历史引用、文档）；只有 **spec 标注**要求条目为 `active`。retired 条目保留在 `testCases` 内，不物理删除，也不进信封 `tombstones`（墓碑区只用于撤销错误登记）。
 
-## 3. 承载方式 A：单元测试类名（仅新测试）
+## 3. 承载方式 A：单元测试（类名约定 legacy + `@TestCase` 注解）
 
-约定：`<Description>Test_TC_<MOD>[_<FreeDesc>]_<NNNN>`（方法名可复用同约定，可选）。
+**新工作**（WI7 起）用注解承载：`@TestCase("TC-<MOD>-<NNNN>")` + `@Feature(...)`（可重复，至少一个）[+ 可选 `@CoversIssue(...)`]，定义在 `module-common-test` 的 `app.erp.common.test.annotation`。协议、源码提取规则与扫描器见 `docs/guides/test-metadata.md`。
+
+**legacy** 类名约定：`<Description>Test_TC_<MOD>[_<FreeDesc>]_<NNNN>`（方法名可复用同约定，可选）。
 
 ```java
-// 正例：canonical TC-SAL-0001（ORDER 为自由描述段，不进索引）
-public class OrderSubmitTest_TC_SAL_ORDER_0001 { ... }
-// 正例：无描述段，canonical TC-FIN-0002
+// 正例（新协议）：canonical TC-SAL-0001
+@TestCase("TC-SAL-0001")
+@Feature("SAL-ORDER-002")
+public class OrderSubmitTest { ... }
+// 正例（legacy 类名，仍合法）：canonical TC-FIN-0002
 public class PeriodCloseTest_TC_FIN_0002 { ... }
 ```
 
@@ -56,19 +60,23 @@ public class OrderTest_TC_SAL_ORDER_101 { ... }   // ✗ 3 位
 public class FooTest_TC_XX_0001 { ... }           // ✗ XX 非法
 ```
 
-**仅新测试采用，零存量改造**：既有 `src/test` Java 文件不重命名、不加标记。校验器只校验**文件名含 `_TC_` 标记**的文件；无标记 = 合法未登记状态，缺口清单如实列出，不构成违规。
+**`_TC_` 政策（WI7 裁定）**：`@TestCase` 是新工作的必需协议；只有 `_TC_` 类名的测试类保持 **legacy 合法**（不报结构违规），但被扫描器计入 `uncovered` 并标注 legacy，由 Java 回溯批次（WI23–WI25）补齐；两者并存时必须一致。无任何标记 = 合法未登记状态，缺口清单如实列出，不构成违规。
+
+> **立场反转（WI7）**：本文件旧版 §3 写「仅新测试采用，零存量改造」。该立场已被 WI7 的 roadmap 拆分推翻：存量回溯现在**在范围内**，flux 归 WI13、Java 归 WI23–WI25；反转理由是「未注解测试」不能作为长期基线（C7/C9），且注解协议落地后回溯是可机械执行的批次工作。`_TC_` 仍作为 legacy 载体被接受，不再扩展。
 
 ## 4. 承载方式 B：E2E flux 文件头标注
 
-TS 无 frontmatter 机制，用**文件头注释块 YAML 语义**承载：文件第 1 行起、首个 `import` 之前的块注释或行注释，逐行两个键：
+TS 无 frontmatter 机制，用**文件头注释块 YAML 语义**承载：文件第 1 行起、首个 `import` 之前的块注释或行注释，逐行两个必填键 + 一个可选键：
 
 - `feat: [<MOD>-<FEATURE>-<NNN>, ...]`——csv 多值、方括号承载；id 语法对齐 `docs/guides/feature-annotation.md`，**各 id 前缀必须 = `tc` 的 MOD**（跨模块用例引用他模块特性的场景不适用于单 TC 归属；引用 id 的登记表存在性由 `check-test-registry.mjs` 校验）。
 - `tc: TC-<MOD>-<NNNN>`——单值；一个文件 = 一个用例编号。
+- `issue: [ISSUE-<MOD>-<NNNN>, ...]`（可选，WI7）——csv 多值；MOD 必须在前缀表内，但**不要求等于 `tc` 的 MOD**（issue 天然跨模块）。ISSUE 登记表交付前只校验语法。
 
 ```ts
 // 正例（某 flux spec 首行起）
 // feat: [SAL-RETURN-005]
 // tc: TC-SAL-0001
+// issue: [ISSUE-SAL-0001]
 
 import { test, expect } from './_helper';
 ```
@@ -91,16 +99,21 @@ import ...
 // ✗ 重复键
 // tc: TC-SAL-0001
 // tc: TC-SAL-0002
+
+// ✗ issue 语法坏（MOD 不在前缀表 / NNNN 非 4 位）
+// issue: [ISSUE-XX-0001]
+// tc: TC-SAL-0001
+// feat: [SAL-RETURN-005]
 ```
 
-标注为纯注释，对测试运行时零语义影响。**非 pilot 模块 spec 不标注**（roadmap §3：M1 仅试点 sal/inv/fin）；未标注 spec 由覆盖报告列出。
+标注为纯注释，对测试运行时零语义影响。未标注 spec 是合法未登记状态，由覆盖报告与 `tools/check-test-metadata.mjs` 列出，并由 WI13 存量回溯逐个补 `feat:`/`tc:`（或登记豁免）。
 
 ## 5. 扫描面
 
 | 源 | 范围 | 规则 |
 | --- | --- | --- |
-| A 单元测试 | 全仓 `module-*/**/src/test/java/**/*.java` 文件名 | 仅含 `_TC_` 标记者入索引/校验；无标记 = 未登记（合法） |
-| B E2E flux | `tests/e2e/flux/**/*.flux-spec.ts` | 文件头注释块 `feat:`/`tc:`；无头 = 未登记（合法）；带头则两键齐备且逐键校验 |
+| A 单元测试 | 全仓 `module-*/**/src/test/java/**/*.java` + `app-erp-all/src/test/java/**/*.java` | `@TestCase`+`@Feature` 注解（WI7）或含 `_TC_` 类名标记者入索引/校验；无载体 = 未登记（合法） |
+| B E2E flux | `tests/e2e/flux/**/*.flux-spec.ts` | 文件头注释块 `feat:`/`tc:`/可选 `issue:`；无头 = 未登记（合法）；带头则 tc/feat 齐备且逐键校验 |
 | C 登记表 | `docs/testing/test-cases.yaml` | 唯一分配面；条目字段、唯一性、别名与生命周期见 §2 |
 
 不入扫描面：根级 helper `.ts`（compat/navigation/pages 等）与各目录 `_helper.ts`（非 `.flux-spec.ts`，glob 天然排除）；`tests/e2e/` 根下 AMIS 遗留 `*.spec.ts`；共享设施冻结副本 `tests/e2e/pages/`。
@@ -108,8 +121,8 @@ import ...
 ## 6. 登记表、投影与索引
 
 - **登记表**：`docs/testing/test-cases.yaml`（手可读 YAML，条目按 id 排序，信封三键 `schema` / `tombstones` / `aliases` 显式写全）。
-- **投影**：`node tools/gen-test-index.mjs` 仍从 §5 的双源标注提取，生成 `docs/testing/test-index.json`（顶层 `{ _generated, unitTests: [{file, className, tc}], fluxSpecs: [{file, tc, feat}] }`）。它是**生成投影**，不是身份来源；确定性输出（按文件路径排序、无时间戳），连续两次生成逐字节一致，支撑 `--check` 精确 diff。`_generated` 头携带 DO NOT EDIT 声明，**禁止手编辑**。
-- **对账**：`check-test-registry.mjs` 交叉校验登记表 ↔ 投影（见 §7）。
+- **投影**：`node tools/gen-test-index.mjs` 仍从 §5 的双源标注提取，生成 `docs/testing/test-index.json`（顶层 `{ _generated, unitTests: [{file, className, tc, feat}], fluxSpecs: [{file, tc, feat, issue}] }`；`className` 为 package 限定名，`issue` 恒为数组）。它是**生成投影**，不是身份来源；确定性输出（按文件路径排序、无时间戳），连续两次生成逐字节一致，支撑 `--check` 精确 diff。`_generated` 头携带 DO NOT EDIT 声明，**禁止手编辑**。
+- **对账**：`check-test-registry.mjs` 交叉校验登记表 ↔ 投影（见 §7）；`check-test-metadata.mjs` 校验注解协议与三态（见 `docs/guides/test-metadata.md`）。
 
 ## 7. 校验器：`tools/check-test-registry.mjs`
 
@@ -158,7 +171,7 @@ npm run alloc-test-case:self-test
 
 ## 10. 边界声明
 
-- 本规范、生成器与登记表工具只做**格式校验与登记一致性**：TC id 格式、MOD ∈ 前缀表、feat id 语法 + 前缀与 tc 模块一致性、重复键、登记表字段与交叉一致性。
-- **不做**覆盖率统计与缺口清单——属 `tools/check-feature-coverage.mjs`（三向对账）范围。
-- **不做** Java/flux 注解协议、存量测试全量回溯、E2E 运行/录屏/报告、ISSUE 登记表与 issue 关联：分别归 WI7、WI10–WI14、WI15。
-- 未标注（无 `_TC_` 标记 / flux 无头）= 合法未登记状态，不是违规；已标注但引用不存在/已退役的 TC 才是违规。
+- 本规范、生成器与登记表工具只做**格式校验与登记一致性**：TC id 格式、MOD ∈ 前缀表、feat id 语法 + 前缀与 tc 模块一致性、issue 语法、重复键、登记表字段与交叉一致性。
+- **不做**覆盖率统计与缺口清单——属 `tools/check-feature-coverage.mjs`（三向对账）与 `tools/check-test-metadata.mjs`（注解三态）范围。
+- **不做**存量测试回溯、E2E 运行/录屏/报告、ISSUE 登记表与 issue 关联：存量回溯归 WI13（flux）/WI23–WI25（Java），运行为 WI10–WI13，issue 为 WI14/WI15。WI7 已交付注解协议与扫描器（`docs/guides/test-metadata.md`）。
+- 未标注（无注解、无 `_TC_` 标记、flux 无头）= 合法未登记状态，不是违规；已标注但引用不存在/已退役的 TC 才是违规。
