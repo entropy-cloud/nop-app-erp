@@ -96,6 +96,18 @@
 
 - 计划和文档可以描述部署意图，但已提交的部署/配置工件是操作源
 
+### ID 身份真相是什么？
+
+主要来源：
+
+- `docs/context/id-namespaces.md`
+
+规则：
+
+- 十族 ID（FEAT/TC/ISSUE/RUN/ANN/UC/US/WI/MC/GAP）的语法、生命周期、墓碑与别名归该规范；MOD 前缀 token 归 `docs/context/feature-module-prefixes.md`。
+- 已分配 ID 永不重命名、重编号、重排或删除；登记表唯一分配，引用方只引用。
+- `docs/context/id-ledger.json` 是 append-only 的 issued-id 账本（由 `tools/check-id-lifecycle.mjs` 写入，非手写）。
+
 ### 此切片应如何执行和关闭？
 
 主要来源：

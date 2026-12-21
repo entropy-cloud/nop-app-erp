@@ -3,6 +3,7 @@
 > Last Reviewed: 2026-12-20
 > 权威源：`docs/architecture/domain-module-split-analysis.md` §2.0（二级简称列）。本表是**特性 ID 前缀分配的唯一真相源**；新增前缀必须先改此表。
 > 特性 ID 格式与登记表 schema 见 `docs/requirements/features/README.md`。
+> ID 族、生命周期、墓碑与别名见 `docs/context/id-namespaces.md`（本表只拥有 MOD token，不复制族表）。
 
 ## 规则
 
