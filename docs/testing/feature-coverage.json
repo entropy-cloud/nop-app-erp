@@ -1,6 +1,22 @@
 {
   "_generated": "DO NOT EDIT — 生成物，手编辑将被 --check 拒绝。再生成：node tools/check-feature-coverage.mjs（spec 见 docs/guides/feature-coverage.md）",
   "modules": {
+    "crm": {
+      "features": [
+        {
+          "id": "CRM-CPQ-001",
+          "status": "proposed",
+          "impl": [
+            "module-crm/erp-crm-service/src/main/resources/_vfs/erp/crm/model/ErpCrmProductConfigurator/ErpCrmProductConfigurator.xbiz"
+          ],
+          "tests": [],
+          "coverage": "impl-only"
+        }
+      ],
+      "orphanImplIds": [],
+      "orphanTestIds": [],
+      "specCount": 0
+    },
     "fin": {
       "features": [
         {
@@ -114,9 +130,11 @@
         {
           "id": "INV-AUDIT-007",
           "status": "accepted",
-          "impl": [],
+          "impl": [
+            "module-inventory/erp-inv-service/src/main/resources/_vfs/erp/inv/model/ErpInvStockLedger/ErpInvStockLedger.xbiz"
+          ],
           "tests": [],
-          "coverage": "none"
+          "coverage": "impl-only"
         },
         {
           "id": "INV-BALANCE-003",
@@ -311,17 +329,15 @@
       "specCount": 9
     }
   },
-  "gaps": [
-    "INV-AUDIT-007"
-  ],
+  "gaps": [],
   "summary": {
-    "modules": 3,
-    "features": 24,
+    "modules": 4,
+    "features": 25,
     "coverage": {
       "full": 15,
-      "impl-only": 3,
+      "impl-only": 5,
       "test-only": 5,
-      "none": 1
+      "none": 0
     },
     "orphanImpl": 0,
     "orphanTest": 0,

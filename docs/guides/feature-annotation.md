@@ -63,11 +63,11 @@
 ## 7. 校验器用法
 
 ```bash
-node tools/check-feat-annotations.mjs                      # 全部试点模块（sal/inv/fin）
+node tools/check-feat-annotations.mjs                      # 全部试点模块（sal/inv/fin/crm）
 node tools/check-feat-annotations.mjs --module=sal         # 单模块过滤
 node tools/check-feat-annotations.mjs --self-test          # 7 类故障注入自检
 npm run check:feat-annotations                             # 同上双入口
 npm run check:feat-annotations:self-test
 ```
 
-校验 5 类违规，任一命中非零退出并列 `文件:行`：(1) XML 不可解析；(2) id 格式/前缀违规；(3) 登记表不存在的孤儿 id；(4) `_` 前缀生成文件被标注；(5) 同节点重复标注（含裸属性形式）。零标注 = 空集通过。扫描范围（模块→目录映射内置）：`module-{sales,inventory,finance}/erp-{sal,inv,fin}-service/src/main/resources/_vfs/erp/{sal,inv,fin}/model/*/*.xbiz`。
+校验 5 类违规，任一命中非零退出并列 `文件:行`：(1) XML 不可解析；(2) id 格式/前缀违规；(3) 登记表不存在的孤儿 id；(4) `_` 前缀生成文件被标注；(5) 同节点重复标注（含裸属性形式）。零标注 = 空集通过。扫描范围（模块→目录映射内置）：`module-{sales,inventory,finance,crm}/erp-{sal,inv,fin,crm}-service/src/main/resources/_vfs/erp/{sal,inv,fin,crm}/model/*/*.xbiz`。

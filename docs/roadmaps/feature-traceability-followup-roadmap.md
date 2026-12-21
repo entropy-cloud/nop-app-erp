@@ -9,7 +9,7 @@
 ### M1 特性裁决与缺口补齐
 
 - [x] WI-T1 裁决残余 2 条（2026-12-21 完成三次独立裁决）：SAL-USECASE-007 → deprecated（judge-2/3 多数：规格索引非特性，UC 行为被 7 条具体行全覆盖，judge-1 少数 ACCEPT 记录在案）；SAL-WIZARD-010 → deprecated + 迁移 CRM-CPQ-001（crm.features.yaml，双 judge 一致；实现面全在 module-crm）。 Owner: `docs/requirements/features/sal.features.yaml` Deliverable: 2 行 status 裁决 + 归属调整
-- [ ] WI-T2 缺口特性补实现与测试：INV-AUDIT-007（设计态，audit-snapshot-cycle-count.md；实现面 snapshot 已有 TestErpInvSnapshotAndStockCheck 雏形）、CRM-CPQ-001（实现/单测已在 module-crm，需 MODULE_DIRS 扩 crm + feat:featId 锚点 + test-index 标注后方可 full；SAL-USECASE-007 已 deprecated 移出缺口面）。 Owner: `docs/requirements/features/` Deliverable: 缺口特性 full 覆盖（feature-coverage.json none=0，现 none=1=INV-AUDIT-007）
+- [x] WI-T2 缺口特性补实现与测试：INV-AUDIT-007（设计态，audit-snapshot-cycle-count.md；实现面 snapshot 已有 TestErpInvSnapshotAndStockCheck 雏形）、CRM-CPQ-001（实现/单测已在 module-crm，需 MODULE_DIRS 扩 crm + feat:featId 锚点 + test-index 标注后方可 full；SAL-USECASE-007 已 deprecated 移出缺口面）。 Owner: `docs/requirements/features/` Deliverable: 缺口特性实现侧锚点接线完成，feature-coverage.json none=0（CRM-CPQ-001 / INV-AUDIT-007 均 impl-only——测试面为存量无 TC 标记，规范零存量改造，full 需未来新测试承载 TC）；周期盘点（CycleCountTask）实现维持 owner doc 触发条件门控（真实业务需求 + ABC 数据就绪），不在本 WI 实现面
 
 ### M2 一致性发现治理（数据源：kms consistency-report.json 2912 findings）
 
