@@ -8,7 +8,7 @@
                 <col id="id" mandatory="true" ui:number="true" sortable="true"/>
                 <col id="code" mandatory="true" sortable="true"/>
                 <col id="name" mandatory="true" sortable="true"/>
-                <col id="orgId" label="业务组织" i18n-en:label="Business Org"/>
+                <col id="orgId" label="所属组织" i18n-en:label="Organization"/>
                 <col id="accountType" mandatory="true" sortable="true"/>
                 <col id="subjectId" label="科目" i18n-en:label="Account"/>
                 <col id="bankName" sortable="true"/>

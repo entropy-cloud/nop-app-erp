@@ -11,8 +11,8 @@
                 <col id="name" mandatory="true" sortable="true"/>
                 <col id="depreciationMethod" sortable="true"/>
                 <col id="usefulLifeMonths" sortable="true"/>
-                <col id="subjectId" label="折旧科目" i18n-en:label="Depreciation Account"/>
-                <col id="depreciationSubjectId" label="折旧费用科目" i18n-en:label="Depreciation Expense Account"/>
+                <col id="subjectId" label="资产科目" i18n-en:label="Asset Account"/>
+                <col id="depreciationSubjectId" label="累计折旧科目" i18n-en:label="Accumulated Depreciation Account"/>
                 <col id="expenseSubjectId" label="费用科目" i18n-en:label="Expense Account"/>
                 <col id="disposalGainLossSubjectId" label="处置损益科目" i18n-en:label="Disposal P&amp;L Account"/>
                 <col id="cipSubjectId" label="在建工程科目" i18n-en:label="CIP Account"/>

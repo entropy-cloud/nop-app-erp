@@ -15,8 +15,8 @@
  lineNo[行号] materialId[物料]
  skuId[SKU] uoMId[计量单位]
  sourceLocationId[源库位] batchNo[批号]
-=========>quantity[拣货数量]======
- quantity[需求数量] pickedQuantity[已拣数量]
+=========>quantity[应拣数量]======
+ quantity[应拣数量] pickedQuantity[已拣数量]
 =========>reference[业务关联]======
  pickingId[拣货单ID]
 =========^audit[审计信息]=========
@@ -31,8 +31,8 @@
  lineNo[行号] materialId[物料]
  skuId[SKU] uoMId[计量单位]
  sourceLocationId[源库位] batchNo[批号]
-=========>quantity[拣货数量]======
- quantity[需求数量] pickedQuantity[已拣数量]
+=========>quantity[应拣数量]======
+ quantity[应拣数量] pickedQuantity[已拣数量]
 =========>reference[业务关联]======
  pickingId[拣货单ID]
  remark[备注](2)

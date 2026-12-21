@@ -14,7 +14,7 @@
                 <col id="budgetGroupCode" label="预算组" i18n-en:label="Budget Group"/>
                 <col id="amountFunctional" label="预算金额(本位币)" i18n-en:label="Budget Amt (Functional)"/>
                 <col id="controlLevel" label="控制级别" i18n-en:label="Control Level"/>
-                <col id="docStatus" label="方案状态" i18n-en:label="Plan Status">
+                <col id="docStatus" label="方案状态" i18n-en:label="Budget Status">
                     <gen-control>
                         <c:script><![CDATA[
                             const valueProp = dispMeta?.id || 'docStatus';

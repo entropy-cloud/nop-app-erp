@@ -8,8 +8,8 @@
             <!-- 预算控制日志：仅保留审计关键字段（只读日志，bounded-merge 丢弃冗余列） -->
             <cols x:override="bounded-merge">
                 <col id="businessDate" label="业务日期" i18n-en:label="Business Date" align="center"></col>
-                <col id="sourceBillType" label="单据类型" i18n-en:label="Doc Type"/>
-                <col id="sourceBillCode" label="单据号" i18n-en:label="Doc No"/>
+                <col id="sourceBillType" label="单据类型" i18n-en:label="Source Bill Type"/>
+                <col id="sourceBillCode" label="单据号" i18n-en:label="Source Bill Code"/>
                 <col id="subjectId" label="科目" i18n-en:label="Account"/>
                 <col id="requestedAmount" label="申请金额" i18n-en:label="Applied Amount" align="right" domain="amount"></col>
                 <col id="availableAmount" label="检查时余量" i18n-en:label="Qty at Check" align="right" domain="amount"></col>

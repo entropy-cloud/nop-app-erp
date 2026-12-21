@@ -30,7 +30,7 @@
  amountSource[源币种金额] amountFunctional[本位币金额]
  exchangeRate[汇率] currencyId[币种]
 =========>posting[过账信息]======
- postedTransferFlag[已转出]
+ postedTransferFlag[已转固]
 =========>reference[业务关联]======
  cipId[在建工程] capitalizationId[资本化单]
 ========^audit[审计信息]=========
@@ -49,7 +49,7 @@
  amountSource[源币种金额] amountFunctional[本位币金额]
  exchangeRate[汇率] currencyId[币种]
 =========>posting[过账信息]======
- postedTransferFlag[已转出]
+ postedTransferFlag[已转固]
 =========>reference[业务关联]======
  cipId[在建工程] capitalizationId[资本化单]
 ========^audit[审计信息]=========

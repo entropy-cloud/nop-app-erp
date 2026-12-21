@@ -8,7 +8,7 @@
             <cols x:override="bounded-merge">
                 <col id="id" mandatory="true" ui:number="true" sortable="true"/>
                 <col id="code" mandatory="true" sortable="true"/>
-                <col id="orgId" label="业务组织" i18n-en:label="Business Org"/>
+                <col id="orgId" label="核算组织" i18n-en:label="Organization"/>
                 <col id="notesType" mandatory="true" sortable="true"/>
                 <col id="notesNo" sortable="true"/>
                 <col id="drawerName" sortable="true"/>

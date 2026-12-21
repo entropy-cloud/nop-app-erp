@@ -16,7 +16,7 @@
  workcenterId[工作中心]
 =========>operation[工序信息]======
  standardTime[标准工时] timeUnit[工时单位]
- rate[费率]
+ rate[效率系数]
 =========>reference[业务关联]======
  bomId[BOM]
 ========^audit[审计信息]=========
@@ -32,7 +32,7 @@
  workcenterId[工作中心]
 =========>operation[工序信息]======
  standardTime[标准工时] timeUnit[工时单位]
- rate[费率]
+ rate[效率系数]
 =========>reference[业务关联]======
  bomId[BOM]
 ========^audit[审计信息]=========

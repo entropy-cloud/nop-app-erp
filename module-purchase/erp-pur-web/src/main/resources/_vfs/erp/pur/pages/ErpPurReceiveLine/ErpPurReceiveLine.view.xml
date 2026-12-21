@@ -147,7 +147,7 @@
  skuId[SKU] uoMId[计量单位]
  warehouseId[入库库位]
 =========>quantity[数量与价格]======
- quantity[数量] rejectedQuantity[不合格数量]
+ quantity[数量] rejectedQuantity[拒收数量]
  unitPrice[单价] amount[金额(不含税)]
  batchNo[批号]
 =========>tax[税务信息]======
@@ -167,7 +167,7 @@
  skuId[SKU] uoMId[计量单位]
  warehouseId[入库库位]
 =========>quantity[数量与价格]======
- quantity[数量] rejectedQuantity[不合格数量]
+ quantity[数量] rejectedQuantity[拒收数量]
  unitPrice[单价] amount[金额(不含税)]
  batchNo[批号]
 =========>tax[税务信息]======

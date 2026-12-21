@@ -14,7 +14,7 @@
 =========>baseInfo[基本信息]======
  lineNo[行号] adjustmentType[调整类型]
  description[描述] dcDirection[借贷方向]
- side[账方]
+ side[调整方]
 =========>amount[金额信息]======
  amount[金额]
 =========>reference[业务关联]======
@@ -30,7 +30,7 @@
 =========>baseInfo[基本信息]======
  lineNo[行号] adjustmentType[调整类型]
  description[描述] dcDirection[借贷方向]
- side[账方]
+ side[调整方]
 =========>amount[金额信息]======
  amount[金额]
 =========>reference[业务关联]======

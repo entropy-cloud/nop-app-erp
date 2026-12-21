@@ -9,7 +9,7 @@
                 <col id="id" mandatory="true" ui:number="true" sortable="true"/>
                 <col id="costRollup" label="滚算单" i18n-en:label="Rolling Calc Order"/>
                 <col id="lineNo" mandatory="true" ui:number="true" sortable="true"/>
-                <col id="materialId" label="产品" i18n-en:label="Product"/>
+                <col id="materialId" label="产品" i18n-en:label="Material"/>
                 <col id="uoMId" label="计量单位" i18n-en:label="UoM"/>
                 <col id="currencyId" label="币种" i18n-en:label="Currency"/>
                 <!-- E4.1：materialCost/laborCost/overheadCost/subcontractCost 已 published=false 隐藏，grid 不引用。
@@ -29,7 +29,7 @@
         <form id="view" size="lg">
             <layout x:override="replace">
 =========>baseInfo[基本信息]======
- lineNo[行号] materialId[物料]
+ lineNo[行号] materialId[产品]
  uoMId[计量单位]
 =========>cost[成本信息]======
  materialBand[材料档位] laborBand[人工档位]
@@ -54,7 +54,7 @@
         <form id="edit" size="lg">
             <layout x:override="replace">
 =========>baseInfo[基本信息]======
- lineNo[行号] materialId[物料]
+ lineNo[行号] materialId[产品]
  uoMId[计量单位]
 =========>cost[成本信息]======
  totalCost[总成本] unitCost[单位成本]
@@ -69,7 +69,7 @@
         <form id="add" x:prototype="edit"/>
         <form id="query" editMode="query" title="查询条件" i18n-en:title="Query Condition">
             <layout>
- lineNo[行号] materialId[物料]
+ lineNo[行号] materialId[产品]
  costRollupId[成本滚算单] currencyId[币种]
  unitCost[单位成本]
             </layout>

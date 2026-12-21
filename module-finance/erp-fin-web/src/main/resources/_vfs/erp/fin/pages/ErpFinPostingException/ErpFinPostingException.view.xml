@@ -15,7 +15,7 @@
                 <col id="errorMessage" sortable="true"/>
                 <col id="failedStage" sortable="true"/>
                 <col id="voucherDate" sortable="true" align="center"></col>
-                <col id="orgId" label="业务组织" i18n-en:label="Business Org"/>
+                <col id="orgId" label="核算组织" i18n-en:label="Organization"/>
                 <col id="acctSchema" label="账套" i18n-en:label="Accounting Set"/>
                 <col id="status" mandatory="true" sortable="true">
                     <gen-control>

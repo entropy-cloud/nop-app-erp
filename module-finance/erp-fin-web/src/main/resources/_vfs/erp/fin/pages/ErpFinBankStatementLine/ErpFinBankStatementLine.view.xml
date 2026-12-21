@@ -7,7 +7,7 @@
         <grid id="list">
             <cols x:override="bounded-merge">
                 <col id="id" mandatory="true" ui:number="true" sortable="true"/>
-                <col id="statement" label="对账单" i18n-en:label="Reconciliation"/>
+                <col id="statement" label="对账单" i18n-en:label="Statement"/>
                 <col id="lineNo" mandatory="true" ui:number="true" sortable="true"/>
                 <col id="transactionDate" mandatory="true" sortable="true" align="center"></col>
                 <col id="description" sortable="true"/>
@@ -33,7 +33,7 @@
  amount[金额] currencyId[币种]
  balanceAfter[交易后余额]
 =========>match[匹配信息]======
- matchStatus[匹配状态] matchedLineId[匹配明细ID]
+ matchStatus[匹配状态] matchedLineId[匹配凭证行ID]
 =========>reference[业务关联]======
  statementId[银行对账单ID]
 =========^audit[审计信息]=========
@@ -52,7 +52,7 @@
  amount[金额] currencyId[币种]
  balanceAfter[交易后余额]
 =========>match[匹配信息]======
- @matchStatus[匹配状态] matchedLineId[匹配明细ID]
+ @matchStatus[匹配状态] matchedLineId[匹配凭证行ID]
 =========>reference[业务关联]======
  statementId[银行对账单ID]
  remark[备注](2)
@@ -68,7 +68,7 @@
  amount[金额] currencyId[币种]
  balanceAfter[交易后余额]
 =========>match[匹配信息]======
- matchStatus[匹配状态] matchedLineId[匹配明细ID]
+ matchStatus[匹配状态] matchedLineId[匹配凭证行ID]
 =========>reference[业务关联]======
  statementId[银行对账单ID]
  remark[备注](2)

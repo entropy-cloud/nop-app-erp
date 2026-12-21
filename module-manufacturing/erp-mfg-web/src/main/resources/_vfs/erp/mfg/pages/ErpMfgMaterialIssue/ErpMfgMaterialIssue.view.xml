@@ -53,7 +53,7 @@
             <layout x:override="replace">
 =========>baseInfo[基本信息]======
  code[领料单号] orgId[业务组织]
- workOrderId[工单] jobCardId[报工单]
+ workOrderId[工单] jobCardId[作业卡]
  warehouseId[发料仓库] businessDate[业务日期]
 =========>amount[金额信息]======
  currencyId[币种] exchangeRate[汇率]
@@ -74,7 +74,7 @@
             <layout x:override="replace">
 =========>baseInfo[基本信息]======
  code[领料单号] orgId[业务组织]
- workOrderId[工单] jobCardId[报工单]
+ workOrderId[工单] jobCardId[作业卡]
  warehouseId[发料仓库] businessDate[业务日期]
 =========>amount[金额信息]======
  currencyId[币种] exchangeRate[汇率]
@@ -95,7 +95,7 @@
             <layout>
 =========>baseInfo[基本信息]======
  code[领料单号] orgId[业务组织]
- workOrderId[工单] jobCardId[报工单]
+ workOrderId[工单] jobCardId[作业卡]
  warehouseId[发料仓库] businessDate[业务日期]
 =========>amount[金额信息]======
  currencyId[币种] exchangeRate[汇率]

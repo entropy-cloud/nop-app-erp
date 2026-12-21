@@ -12,8 +12,8 @@
         <form id="view" size="lg">
             <layout x:override="replace">
 =========>baseInfo[基本信息]======
- lineNo[行号] paymentItemId[付款明细ID]
- invoiceItemId[发票明细ID]
+ lineNo[行号] paymentItemId[付款/收款项]
+ invoiceItemId[被核销发票项]
 =========>amount[核销金额]======
  settledAmountSource[核销金额(源币种)] settledAmountFunctional[核销金额(本位币)]
 =========>reference[业务关联]======
@@ -27,8 +27,8 @@
         <form id="edit" size="lg">
             <layout x:override="replace">
 =========>baseInfo[基本信息]======
- lineNo[行号] paymentItemId[付款明细ID]
- invoiceItemId[发票明细ID]
+ lineNo[行号] paymentItemId[付款/收款项]
+ invoiceItemId[被核销发票项]
 =========>amount[核销金额]======
  settledAmountSource[核销金额(源币种)] settledAmountFunctional[核销金额(本位币)]
 =========>reference[业务关联]======
@@ -40,7 +40,7 @@
         <form id="query" editMode="query" title="查询条件" i18n-en:title="Query Condition">
             <layout>
  lineNo[行号] reconciliationId[核销单ID]
- paymentItemId[付款明细ID] invoiceItemId[发票明细ID]
+ paymentItemId[付款/收款项] invoiceItemId[被核销发票项]
             </layout>
             <cells>
                 <cell id="lineNo" filterOp="eq"/>

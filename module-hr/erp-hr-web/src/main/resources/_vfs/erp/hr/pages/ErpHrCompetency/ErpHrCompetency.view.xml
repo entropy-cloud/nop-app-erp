@@ -12,7 +12,7 @@
                 <col id="category" mandatory="true" sortable="true"/>
                 <col id="competencyGroup" sortable="true"/>
                 <col id="isTechnical" sortable="true"/>
-                <col id="parentId" label="上级" i18n-en:label="Superior"/>
+                <col id="parentId" label="上级胜任力" i18n-en:label="Parent Competency"/>
                 <col id="orgId" label="业务组织" i18n-en:label="Business Org"/>
             </cols>
         </grid>
@@ -34,7 +34,7 @@
 =========>baseInfo[基本信息]======
  code[编码] name[名称]
  category[类别] competencyGroup[胜任力分组]
- isTechnical[是否技术类] parentId[上级]
+ isTechnical[是否技术类] parentId[上级胜任力]
 =========>levels[等级定义]======
  levels[等级定义](2)
 ========^audit[审计信息]=========
@@ -53,7 +53,7 @@
 =========>baseInfo[基本信息]======
  code[编码] name[名称]
  category[类别] competencyGroup[胜任力分组]
- isTechnical[是否技术类] parentId[上级]
+ isTechnical[是否技术类] parentId[上级胜任力]
 =========>levels[等级定义]======
  levels[等级定义](2)
  description[描述](2)

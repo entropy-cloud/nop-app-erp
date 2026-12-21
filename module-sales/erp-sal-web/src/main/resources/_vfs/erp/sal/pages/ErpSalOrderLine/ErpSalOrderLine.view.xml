@@ -152,7 +152,7 @@
  warehouseId[发货仓库]
 =========>quantity[数量与价格]======
  quantity[数量] unitPrice[单价]
- amount[金额(不含税)] deliveredQuantity[已发货数量]
+ amount[金额(不含税)] deliveredQuantity[已出库数量]
  invoicedQuantity[已开票数量]
  discountRate[折扣率(%)] discountAmount[折扣金额]
  pricingSource[价格来源]
@@ -175,7 +175,7 @@
  warehouseId[发货仓库]
 =========>quantity[数量与价格]======
  quantity[数量] unitPrice[单价]
- amount[金额(不含税)] deliveredQuantity[已发货数量]
+ amount[金额(不含税)] deliveredQuantity[已出库数量]
  invoicedQuantity[已开票数量]
  discountRate[折扣率(%)] discountAmount[折扣金额]
  pricingSource[价格来源]

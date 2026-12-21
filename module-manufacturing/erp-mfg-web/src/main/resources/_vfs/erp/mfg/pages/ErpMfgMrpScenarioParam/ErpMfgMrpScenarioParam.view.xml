@@ -6,7 +6,7 @@
         <grid id="list">
             <cols x:override="bounded-merge">
                 <col id="id" mandatory="true" ui:number="true" sortable="true"/>
-                <col id="scenarioId" label="场景" i18n-en:label="Scene" sortable="true"/>
+                <col id="scenarioId" label="场景" i18n-en:label="Scenario" sortable="true"/>
                 <col id="materialId" label="物料(空=全局)" i18n-en:label="Material (blank=global)" sortable="true"/>
                 <col id="paramType" mandatory="true" sortable="true"/>
                 <col id="paramValue" mandatory="true" ui:number="true" sortable="true" align="right"/>

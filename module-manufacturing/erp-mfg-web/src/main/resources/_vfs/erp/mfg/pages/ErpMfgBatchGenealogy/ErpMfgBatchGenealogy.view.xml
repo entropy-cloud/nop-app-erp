@@ -12,7 +12,7 @@
         <form id="view" size="lg">
             <layout x:override="replace">
 =========>baseInfo[基本信息]======
- workOrderId[工单] jobCardId[报工单]
+ workOrderId[工单] jobCardId[作业卡]
  operationId[工序] lineNo[行号]
  lotStatus[批次状态]
 =========>input[投入信息]======
@@ -33,7 +33,7 @@
         <form id="edit" size="lg">
             <layout x:override="replace">
 =========>baseInfo[基本信息]======
- workOrderId[工单] jobCardId[报工单]
+ workOrderId[工单] jobCardId[作业卡]
  operationId[工序] lineNo[行号]
  @lotStatus[批次状态]
 =========>input[投入信息]======
@@ -54,7 +54,7 @@
         <form  id="add" x:prototype="edit">
             <layout>
 =========>baseInfo[基本信息]======
- workOrderId[工单] jobCardId[报工单]
+ workOrderId[工单] jobCardId[作业卡]
  operationId[工序] lineNo[行号]
  lotStatus[批次状态]
 =========>input[投入信息]======
@@ -74,7 +74,7 @@
         </form>
         <form id="query" editMode="query" title="查询条件" i18n-en:title="Query Condition">
             <layout>
- workOrderId[工单] jobCardId[报工单]
+ workOrderId[工单] jobCardId[作业卡]
  lotStatus[批次状态] lineNo[行号]
  productionDate[生产日期]
             </layout>

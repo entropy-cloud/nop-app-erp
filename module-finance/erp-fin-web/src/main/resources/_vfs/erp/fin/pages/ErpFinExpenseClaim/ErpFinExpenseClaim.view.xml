@@ -8,7 +8,7 @@
             <cols x:override="bounded-merge">
                 <col id="id" mandatory="true" ui:number="true" sortable="true"/>
                 <col id="code" mandatory="true" sortable="true"/>
-                <col id="orgId" label="业务组织" i18n-en:label="Business Org"/>
+                <col id="orgId" label="核算组织" i18n-en:label="Organization"/>
                 <col id="claimantId" label="报销人" i18n-en:label="Reimburser"/>
                 <col id="departmentId" label="部门" i18n-en:label="Department"/>
                 <col id="businessDate" mandatory="true" sortable="true" align="center"></col>

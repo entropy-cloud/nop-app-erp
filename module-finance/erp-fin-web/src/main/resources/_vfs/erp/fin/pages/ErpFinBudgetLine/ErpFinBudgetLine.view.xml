@@ -8,7 +8,7 @@
                 <col id="id" mandatory="true" ui:number="true" sortable="true"/>
                 <col id="scenario" label="预算方案" i18n-en:label="Budget Plan"/>
                 <col id="lineNo" mandatory="true" ui:number="true" sortable="true"/>
-                <col id="orgId" label="业务组织" i18n-en:label="Business Org"/>
+                <col id="orgId" label="核算组织" i18n-en:label="Organization"/>
                 <col id="acctSchema" label="账套" i18n-en:label="Accounting Set"/>
                 <col id="period" label="会计期间" i18n-en:label="Accounting Period"/>
                 <col id="subjectCode" mandatory="true" sortable="true"/>
@@ -33,7 +33,7 @@
 =========>baseInfo[基本信息]======
  lineNo[行号] orgId[核算组织]
  acctSchemaId[账套] periodId[会计期间]
- subjectId[科目ID] subjectCode[科目编码]
+ subjectId[预算科目] subjectCode[科目编码]
 =========>auxiliary[辅助核算]======
  costCenterId[成本中心] departmentId[部门]
  projectId[项目] partnerId[往来单位]
@@ -54,7 +54,7 @@
 =========>baseInfo[基本信息]======
  lineNo[行号] orgId[核算组织]
  acctSchemaId[账套] periodId[会计期间]
- subjectId[科目ID] subjectCode[科目编码]
+ subjectId[预算科目] subjectCode[科目编码]
 =========>auxiliary[辅助核算]======
  costCenterId[成本中心] departmentId[部门]
  projectId[项目] partnerId[往来单位]

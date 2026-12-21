@@ -14,7 +14,7 @@
 =========>baseInfo[基本信息]======
  lineNo[行号] expenseType[费用类型]
  projectId[项目] costCenterId[成本中心]
- subjectId[科目ID] subjectCode[科目编码]
+ subjectId[费用科目] subjectCode[科目编码]
 =========>amount[金额信息]======
  amountWithoutTax[金额(不含税)] taxRate[税率(%)]
  taxAmount[税额] amountWithTax[金额(含税)]
@@ -31,7 +31,7 @@
 =========>baseInfo[基本信息]======
  lineNo[行号] expenseType[费用类型]
  projectId[项目] costCenterId[成本中心]
- subjectId[科目ID] subjectCode[科目编码]
+ subjectId[费用科目] subjectCode[科目编码]
 =========>amount[金额信息]======
  amountWithoutTax[金额(不含税)] taxRate[税率(%)]
  taxAmount[税额] amountWithTax[金额(含税)]

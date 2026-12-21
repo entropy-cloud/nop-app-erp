@@ -12,12 +12,12 @@
             <layout x:override="replace">
 =========>baseInfo[基本信息]======
  lineNo[行号] materialId[物料]
- uoMId[计量单位] orderType[订单类型]
+ uoMId[计量单位] orderType[建议类型]
 =========>quantity[数量信息]======
  grossRequirement[毛需求] scheduledReceipt[预计入库]
  onHand[库存] netRequirement[净需求]
  plannedQuantity[计划数量] plannedDate[计划日期]
- isFirmed[已确认] convertedBillCode[转单号]
+ isFirmed[是否已转正式单据] convertedBillCode[转单号]
 =========>reference[业务关联]======
  mrpPlanId[MRP 计划] parentLineId[父级行]
  ========^audit[审计信息]=========
@@ -29,12 +29,12 @@
             <layout x:override="replace">
 =========>baseInfo[基本信息]======
  lineNo[行号] materialId[物料]
- uoMId[计量单位] orderType[订单类型]
+ uoMId[计量单位] orderType[建议类型]
 =========>quantity[数量信息]======
  grossRequirement[毛需求] scheduledReceipt[预计入库]
  onHand[库存] netRequirement[净需求]
  plannedQuantity[计划数量] plannedDate[计划日期]
- isFirmed[已确认] convertedBillCode[转单号]
+ isFirmed[是否已转正式单据] convertedBillCode[转单号]
 =========>reference[业务关联]======
  mrpPlanId[MRP 计划] parentLineId[父级行]
 ========^audit[审计信息]=========
@@ -46,7 +46,7 @@
         <form id="query" editMode="query" title="查询条件" i18n-en:title="Query Condition">
             <layout>
  lineNo[行号] materialId[物料]
- mrpPlanId[MRP 计划] orderType[订单类型]
+ mrpPlanId[MRP 计划] orderType[建议类型]
  plannedDate[计划日期]
             </layout>
             <cells>

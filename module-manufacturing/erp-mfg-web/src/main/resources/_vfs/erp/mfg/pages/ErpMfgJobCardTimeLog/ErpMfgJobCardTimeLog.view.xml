@@ -21,7 +21,7 @@
 =========>cost[成本信息]======
  hourlyRate[小时费率] laborCost[人工成本]
 =========>reference[业务关联]======
- jobCardId[报工单] workOrderId[工单]
+ jobCardId[作业卡] workOrderId[工单]
 ========^audit[审计信息]=========
  remark[备注]
  createdBy[创建人] createTime[创建时间]
@@ -40,7 +40,7 @@
 =========>cost[成本信息]======
  hourlyRate[小时费率] laborCost[人工成本]
 =========>reference[业务关联]======
- jobCardId[报工单] workOrderId[工单]
+ jobCardId[作业卡] workOrderId[工单]
 ========^audit[审计信息]=========
  remark[备注](2)
  createdBy[创建人] createTime[创建时间]
@@ -50,7 +50,7 @@
         <form id="add" x:prototype="edit"/>
         <form id="query" editMode="query" title="查询条件" i18n-en:title="Query Condition">
             <layout>
- jobCardId[报工单] workOrderId[工单]
+ jobCardId[作业卡] workOrderId[工单]
  operatorId[操作员] workDate[工作日期]
  completedQuantity[完工数量]
             </layout>
