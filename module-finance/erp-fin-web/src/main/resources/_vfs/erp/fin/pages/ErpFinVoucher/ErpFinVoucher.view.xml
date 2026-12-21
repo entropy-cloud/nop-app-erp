@@ -155,6 +155,34 @@
  lines[分录行](2)
  remark[备注](2)
             </layout>
+            <cells>
+                <cell id="balanceBadge" custom="true" notSubmit="true">
+                    <gen-control>
+                        <c:script><![CDATA[
+                            return {
+                                type: 'text',
+                                    className: 'mb-0',
+                                    text: '<span class="label label-${' + 'totalDebit == totalCredit ? "success" : "danger' + '}"><i class="fa ${' + 'totalDebit == totalCredit ? "fa-check-circle" : "fa-exclamation-triangle' + '}"></i> ${' + 'totalDebit == totalCredit ? "借贷平衡" : "借贷不平衡（需点击下方刷新合计按钮）"' + '}</span>'
+                            };
+                        ]]></c:script>
+                    </gen-control>
+                </cell>
+                            <cell id="quickTemplate" custom="true" notSubmit="true">
+                    <gen-control>
+                        <c:script><![CDATA[
+                            return {
+                                type: 'button',
+                                label: '快捷模板',
+                                level: 'primary',
+                                icon: 'fa fa-magic',
+                                actionType: 'link',
+                                link: '/ErpFinVoucherTemplate-main',
+                                tooltip: '跳转到凭证模板配置页，使用「预览测试生成凭证」按钮（调用 renderTemplate 表达式引擎）预览分录行'
+                            };
+                        ]]></c:script>
+                    </gen-control>
+                </cell>
+            </cells>
         </form>
         <form id="asideFilter" editMode="query" submitOnChange="true">
             <layout>
