@@ -280,7 +280,7 @@
                 <column name="id" displayName="ID" stdSqlType="BIGINT" primary="true" mandatory="true" code="ID" propId="1" tagSet="seq-default" stdDataType="string" i18n-en:displayName='ID' />
                 <column name="code" displayName="类型编码" domain="projectCode" mandatory="true" code="CODE" propId="2" stdSqlType="VARCHAR" stdDataType="string" i18n-en:displayName='Code' tagSet="var" />
                 <column name="name" displayName="类型名称" stdSqlType="VARCHAR" precision="200" mandatory="true" code="NAME" propId="3" stdDataType="string" i18n-en:displayName='Name' />
-                <column name="defaultSubjectId" displayName="默认科目" stdSqlType="BIGINT" code="DEFAULT_SUBJECT_ID" propId="4" stdDataType="string" i18n-en:displayName='Default Subject' />
+                <column name="defaultSubjectId" displayName="默认科目" stdSqlType="BIGINT" code="DEFAULT_SUBJECT_ID" propId="4" stdDataType="string" i18n-en:displayName='Default Account' />
                 <column name="remark" displayName="备注" domain="remark" code="REMARK" propId="5" stdSqlType="VARCHAR" stdDataType="string" i18n-en:displayName='Remark' />
                             <column name="delVersion" code="DEL_VERSION" displayName="逻辑删除版本" propId="6" domain="delVersion" stdSqlType="BIGINT" stdDataType="long" mandatory="true" defaultValue="0" i18n-en:displayName='Del Flag'  ui:show="R"/>
                 <column name="version" code="VERSION" displayName="数据版本" propId="7" domain="version" stdSqlType="INTEGER" stdDataType="int" mandatory="true" defaultValue="0" i18n-en:displayName='Version' />
@@ -290,7 +290,7 @@
                 <column name="updateTime" code="UPDATE_TIME" displayName="修改时间" propId="11" domain="updateTime" stdSqlType="TIMESTAMP" stdDataType="timestamp" mandatory="true" i18n-en:displayName='Update Time' />
             </columns>
             <relations>
-                <to-one name="defaultSubject" refEntityName="app.erp.md.dao.entity.ErpMdSubject" tagSet="pub" i18n-en:displayName='Default Subject'><join><on leftProp="defaultSubjectId" rightProp="id"/></join></to-one>
+                <to-one name="defaultSubject" refEntityName="app.erp.md.dao.entity.ErpMdSubject" tagSet="pub" i18n-en:displayName='Default Account'><join><on leftProp="defaultSubjectId" rightProp="id"/></join></to-one>
             </relations>
             <unique-keys>
                 <unique-key name="UK_PRJ_PROJECT_TYPE_CODE" columns="code"/>
@@ -311,7 +311,7 @@
                 <column name="code" displayName="类型编码" domain="projectCode" mandatory="true" code="CODE" propId="2" stdSqlType="VARCHAR" stdDataType="string" i18n-en:displayName='Code' tagSet="var" />
                 <column name="name" displayName="类型名称" stdSqlType="VARCHAR" precision="200" mandatory="true" code="NAME" propId="3" stdDataType="string" i18n-en:displayName='Name' />
                 <column name="costRate" displayName="成本费率" domain="costRate" code="COST_RATE" propId="4" stdSqlType="DECIMAL" precision="20" scale="4" stdDataType="decimal" i18n-en:displayName='Cost Rate' />
-                <column name="subjectId" displayName="科目" stdSqlType="BIGINT" code="SUBJECT_ID" propId="5" stdDataType="string" i18n-en:displayName='Subject' />
+                <column name="subjectId" displayName="科目" stdSqlType="BIGINT" code="SUBJECT_ID" propId="5" stdDataType="string" i18n-en:displayName='Account' />
                 <column name="remark" displayName="备注" domain="remark" code="REMARK" propId="6" stdSqlType="VARCHAR" stdDataType="string" i18n-en:displayName='Remark' />
                             <column name="delVersion" code="DEL_VERSION" displayName="逻辑删除版本" propId="7" domain="delVersion" stdSqlType="BIGINT" stdDataType="long" mandatory="true" defaultValue="0" i18n-en:displayName='Del Flag'  ui:show="R"/>
                 <column name="version" code="VERSION" displayName="数据版本" propId="8" domain="version" stdSqlType="INTEGER" stdDataType="int" mandatory="true" defaultValue="0" i18n-en:displayName='Version' />
@@ -321,7 +321,7 @@
                 <column name="updateTime" code="UPDATE_TIME" displayName="修改时间" propId="12" domain="updateTime" stdSqlType="TIMESTAMP" stdDataType="timestamp" mandatory="true" i18n-en:displayName='Update Time' />
             </columns>
             <relations>
-                <to-one name="subject" refEntityName="app.erp.md.dao.entity.ErpMdSubject" tagSet="pub" i18n-en:displayName='Subject'><join><on leftProp="subjectId" rightProp="id"/></join></to-one>
+                <to-one name="subject" refEntityName="app.erp.md.dao.entity.ErpMdSubject" tagSet="pub" i18n-en:displayName='Account'><join><on leftProp="subjectId" rightProp="id"/></join></to-one>
             </relations>
             <unique-keys>
                 <unique-key name="UK_PRJ_ACTIVITY_TYPE_CODE" columns="code"/>
@@ -452,7 +452,7 @@
                 <column name="budgetId" displayName="预算ID" stdSqlType="BIGINT" mandatory="true" code="BUDGET_ID" propId="2" stdDataType="string" i18n-en:displayName='Budget' />
                 <column name="lineNo" displayName="行号" stdSqlType="INTEGER" mandatory="true" code="LINE_NO" propId="3" stdDataType="int" i18n-en:displayName='Line No' />
                 <column name="costCategory" displayName="成本类别(人工/材料/费用/分包)" stdSqlType="VARCHAR" precision="50" mandatory="true" code="COST_CATEGORY" propId="4" stdDataType="string" i18n-en:displayName='Cost Category' />
-                <column name="subjectId" displayName="科目" stdSqlType="BIGINT" code="SUBJECT_ID" propId="5" stdDataType="string" i18n-en:displayName='Subject' />
+                <column name="subjectId" displayName="科目" stdSqlType="BIGINT" code="SUBJECT_ID" propId="5" stdDataType="string" i18n-en:displayName='Account' />
                 <column name="taskId" displayName="任务" stdSqlType="BIGINT" code="TASK_ID" propId="6" stdDataType="string" i18n-en:displayName='Task' />
                 <column name="plannedAmount" displayName="预算金额" domain="amount" mandatory="true" code="PLANNED_AMOUNT" propId="7" stdSqlType="DECIMAL" precision="20" scale="4" i18n-en:displayName='Planned Amount' />
                 <column name="committedAmount" displayName="已承诺金额" domain="amount" defaultValue="0" code="COMMITTED_AMOUNT" propId="8" stdSqlType="DECIMAL" precision="20" scale="4" i18n-en:displayName='Committed Amount' />
@@ -467,7 +467,7 @@
             </columns>
             <relations>
                 <to-one name="budget" refEntityName="app.erp.prj.dao.entity.ErpPrjBudget" tagSet="pub" i18n-en:displayName='Budget'><join><on leftProp="budgetId" rightProp="id"/></join></to-one>
-                <to-one name="subject" refEntityName="app.erp.md.dao.entity.ErpMdSubject" tagSet="pub" i18n-en:displayName='Subject'><join><on leftProp="subjectId" rightProp="id"/></join></to-one>
+                <to-one name="subject" refEntityName="app.erp.md.dao.entity.ErpMdSubject" tagSet="pub" i18n-en:displayName='Account'><join><on leftProp="subjectId" rightProp="id"/></join></to-one>
                 <to-one name="task" refEntityName="app.erp.prj.dao.entity.ErpPrjTask" tagSet="pub">
                     <join><on leftProp="taskId" rightProp="id"/></join>
                 </to-one>
@@ -557,7 +557,7 @@
                 <column name="costCategory" displayName="成本类别(人工/材料/费用/分包)" stdSqlType="VARCHAR" precision="50" mandatory="true" code="COST_CATEGORY" propId="4" stdDataType="string" i18n-en:displayName='Cost Category' />
                 <column name="sourceBillType" displayName="来源单据类型(TIMESHEET/PURCHASE/EXPENSE)" stdSqlType="VARCHAR" precision="50" code="SOURCE_BILL_TYPE" propId="5" stdDataType="string" i18n-en:displayName='Source Bill Type' />
                 <column name="sourceBillCode" displayName="来源单据号" tagSet="var" stdSqlType="VARCHAR" precision="50" code="SOURCE_BILL_CODE" propId="6" stdDataType="string" i18n-en:displayName='Source Bill Code' />
-                <column name="subjectId" displayName="科目" stdSqlType="BIGINT" code="SUBJECT_ID" propId="7" stdDataType="string" i18n-en:displayName='Subject' />
+                <column name="subjectId" displayName="科目" stdSqlType="BIGINT" code="SUBJECT_ID" propId="7" stdDataType="string" i18n-en:displayName='Account' />
                 <column name="taskId" displayName="任务" stdSqlType="BIGINT" code="TASK_ID" propId="8" stdDataType="string" i18n-en:displayName='Task' />
                 <column name="amount" displayName="金额" domain="amount" mandatory="true" code="AMOUNT" propId="9" stdSqlType="DECIMAL" precision="20" scale="4" i18n-en:displayName='Amount' />
                 <column name="remark" displayName="备注" domain="remark" code="REMARK" propId="10" stdSqlType="VARCHAR" stdDataType="string" i18n-en:displayName='Remark' />
@@ -570,7 +570,7 @@
             </columns>
             <relations>
                 <to-one name="costCollection" refEntityName="app.erp.prj.dao.entity.ErpPrjCostCollection" tagSet="pub" i18n-en:displayName='Cost Collection'><join><on leftProp="costCollectionId" rightProp="id"/></join></to-one>
-                <to-one name="subject" refEntityName="app.erp.md.dao.entity.ErpMdSubject" tagSet="pub" i18n-en:displayName='Subject'><join><on leftProp="subjectId" rightProp="id"/></join></to-one>
+                <to-one name="subject" refEntityName="app.erp.md.dao.entity.ErpMdSubject" tagSet="pub" i18n-en:displayName='Account'><join><on leftProp="subjectId" rightProp="id"/></join></to-one>
                 <to-one name="task" refEntityName="app.erp.prj.dao.entity.ErpPrjTask" tagSet="pub">
                     <join><on leftProp="taskId" rightProp="id"/></join>
                 </to-one>
@@ -707,7 +707,7 @@
                 <column name="lineNo" displayName="行号" stdSqlType="INTEGER" mandatory="true" code="LINE_NO" propId="3" stdDataType="int" i18n-en:displayName='Line No' />
                 <column name="costCategory" displayName="成本类别" stdSqlType="VARCHAR" precision="50" code="COST_CATEGORY" propId="4" stdDataType="string" i18n-en:displayName='Cost Category' />
                 <column name="taskId" displayName="任务" stdSqlType="BIGINT" code="TASK_ID" propId="5" stdDataType="string" i18n-en:displayName='Task' />
-                <column name="subjectId" displayName="科目" stdSqlType="BIGINT" code="SUBJECT_ID" propId="6" stdDataType="string" i18n-en:displayName='Subject' />
+                <column name="subjectId" displayName="科目" stdSqlType="BIGINT" code="SUBJECT_ID" propId="6" stdDataType="string" i18n-en:displayName='Account' />
                 <column name="amount" displayName="金额" domain="amount" mandatory="true" code="AMOUNT" propId="7" stdSqlType="DECIMAL" precision="20" scale="4" i18n-en:displayName='Amount' />
                 <column name="remark" displayName="备注" domain="remark" code="REMARK" propId="8" stdSqlType="VARCHAR" stdDataType="string" i18n-en:displayName='Remark' />
                             <column name="delVersion" code="DEL_VERSION" displayName="逻辑删除版本" propId="9" domain="delVersion" stdSqlType="BIGINT" stdDataType="long" mandatory="true" defaultValue="0" i18n-en:displayName='Del Flag'  ui:show="R"/>
@@ -719,7 +719,7 @@
             </columns>
             <relations>
                 <to-one name="billing" refEntityName="app.erp.prj.dao.entity.ErpPrjBilling" tagSet="pub" i18n-en:displayName='Billing'><join><on leftProp="billingId" rightProp="id"/></join></to-one>
-                <to-one name="subject" refEntityName="app.erp.md.dao.entity.ErpMdSubject" tagSet="pub" i18n-en:displayName='Subject'><join><on leftProp="subjectId" rightProp="id"/></join></to-one>
+                <to-one name="subject" refEntityName="app.erp.md.dao.entity.ErpMdSubject" tagSet="pub" i18n-en:displayName='Account'><join><on leftProp="subjectId" rightProp="id"/></join></to-one>
                 <to-one name="task" refEntityName="app.erp.prj.dao.entity.ErpPrjTask" tagSet="pub">
                     <join><on leftProp="taskId" rightProp="id"/></join>
                 </to-one>
@@ -880,7 +880,7 @@
                 <column name="lineType" displayName="行类型(INCOME/COST)" stdSqlType="VARCHAR" precision="50" mandatory="true" code="LINE_TYPE" propId="4" stdDataType="string" i18n-en:displayName='Line Type' />
                 <column name="sourceBillType" displayName="来源单据类型(BILLING/COST_COLLECTION)" stdSqlType="VARCHAR" precision="50" code="SOURCE_BILL_TYPE" propId="5" stdDataType="string" i18n-en:displayName='Source Bill Type' />
                 <column name="sourceBillCode" displayName="来源单据号" tagSet="var" stdSqlType="VARCHAR" precision="50" code="SOURCE_BILL_CODE" propId="6" stdDataType="string" i18n-en:displayName='Source Bill Code' />
-                <column name="subjectId" displayName="科目" stdSqlType="BIGINT" code="SUBJECT_ID" propId="7" stdDataType="string" i18n-en:displayName='Subject' />
+                <column name="subjectId" displayName="科目" stdSqlType="BIGINT" code="SUBJECT_ID" propId="7" stdDataType="string" i18n-en:displayName='Account' />
                 <column name="amount" displayName="金额" domain="amount" mandatory="true" code="AMOUNT" propId="8" stdSqlType="DECIMAL" precision="20" scale="4" i18n-en:displayName='Amount' />
                 <column name="remark" displayName="备注" domain="remark" code="REMARK" propId="9" stdSqlType="VARCHAR" stdDataType="string" i18n-en:displayName='Remark' />
                 <column name="delVersion" code="DEL_VERSION" displayName="逻辑删除版本" propId="10" domain="delVersion" stdSqlType="BIGINT" stdDataType="long" mandatory="true" defaultValue="0" i18n-en:displayName='Del Flag'  ui:show="R"/>
@@ -892,7 +892,7 @@
             </columns>
             <relations>
                 <to-one name="settlement" refEntityName="app.erp.prj.dao.entity.ErpPrjProjectSettlement" tagSet="pub" i18n-en:displayName='Settlement'><join><on leftProp="settlementId" rightProp="id"/></join></to-one>
-                <to-one name="subject" refEntityName="app.erp.md.dao.entity.ErpMdSubject" tagSet="pub" i18n-en:displayName='Subject'><join><on leftProp="subjectId" rightProp="id"/></join></to-one>
+                <to-one name="subject" refEntityName="app.erp.md.dao.entity.ErpMdSubject" tagSet="pub" i18n-en:displayName='Account'><join><on leftProp="subjectId" rightProp="id"/></join></to-one>
             </relations>
             <indexes>
                 <index name="IDX_PRJ_PROJECT_SETTLEMENT_LINE_SETTLEMENT_ID" unique="false">
@@ -963,7 +963,7 @@
                 <column name="code" code="CODE" stdSqlType="VARCHAR" precision="50" stdDataType="string" i18n-en:displayName='Code' tagSet="var" />
                 <column name="name" code="NAME" stdSqlType="VARCHAR" precision="200" stdDataType="string" i18n-en:displayName='Name'  tagSet="disp"/>
                 <column name="parentId" code="PARENT_ID" stdSqlType="BIGINT" stdDataType="string" i18n-en:displayName='Parent' />
-                <column name="subjectClass" code="SUBJECT_CLASS" stdSqlType="INTEGER" stdDataType="int" i18n-en:displayName='Subject Class' />
+                <column name="subjectClass" code="SUBJECT_CLASS" stdSqlType="INTEGER" stdDataType="int" i18n-en:displayName='Account Class' />
                 <column name="direction" code="DIRECTION" stdSqlType="INTEGER" stdDataType="int" i18n-en:displayName='Direction' />
             </columns>
         </entity>

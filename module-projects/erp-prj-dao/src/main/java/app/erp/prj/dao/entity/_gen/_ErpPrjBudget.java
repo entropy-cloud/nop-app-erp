@@ -1057,7 +1057,7 @@ public class _ErpPrjBudget extends DynamicOrmEntity{
         null, null,app.erp.prj.dao.entity.ErpPrjBudgetLine.class);
 
     /**
-     * 。 refPropName: , keyProp: {rel.keyProp}
+     * 。 refPropName: , keyProp: 
      */
     public final IOrmEntitySet<app.erp.prj.dao.entity.ErpPrjBudgetLine> getLines(){
        return _lines;

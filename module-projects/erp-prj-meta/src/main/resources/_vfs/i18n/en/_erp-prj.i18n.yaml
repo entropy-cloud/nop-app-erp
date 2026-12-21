@@ -24,7 +24,7 @@ prop:
       code: Code
       name: Name
       costRate: Cost Rate
-      subjectId: Subject
+      subjectId: Account
       remark: Remark
       delVersion: Del Flag
       version: Version
@@ -32,8 +32,8 @@ prop:
       createTime: Create Time
       updatedBy: Updated By
       updateTime: Update Time
-      subject: Subject
-      subject.name: Subject
+      subject: Account
+      subject.name: Account
     ErpPrjBilling:
       id: ID
       code: Code
@@ -78,7 +78,7 @@ prop:
       lineNo: Line No
       costCategory: Cost Category
       taskId: Task
-      subjectId: Subject
+      subjectId: Account
       amount: Amount
       remark: Remark
       delVersion: Del Flag
@@ -88,8 +88,8 @@ prop:
       updatedBy: Updated By
       updateTime: Update Time
       billing: Billing
-      subject: Subject
-      subject.name: Subject
+      subject: Account
+      subject.name: Account
       task: null
     ErpPrjBudget:
       id: ID
@@ -123,7 +123,7 @@ prop:
       budgetId: Budget
       lineNo: Line No
       costCategory: Cost Category
-      subjectId: Subject
+      subjectId: Account
       taskId: Task
       plannedAmount: Planned Amount
       committedAmount: Committed Amount
@@ -136,8 +136,8 @@ prop:
       updatedBy: Updated By
       updateTime: Update Time
       budget: Budget
-      subject: Subject
-      subject.name: Subject
+      subject: Account
+      subject.name: Account
       task: null
     ErpPrjCostCollection:
       id: ID
@@ -179,7 +179,7 @@ prop:
       costCategory: Cost Category
       sourceBillType: Source Bill Type
       sourceBillCode: Source Bill Code
-      subjectId: Subject
+      subjectId: Account
       taskId: Task
       amount: Amount
       remark: Remark
@@ -190,8 +190,8 @@ prop:
       updatedBy: Updated By
       updateTime: Update Time
       costCollection: Cost Collection
-      subject: Subject
-      subject.name: Subject
+      subject: Account
+      subject.name: Account
       task: null
     ErpPrjMilestone:
       id: ID
@@ -347,7 +347,7 @@ prop:
       lineType: Line Type
       sourceBillType: Source Bill Type
       sourceBillCode: Source Bill Code
-      subjectId: Subject
+      subjectId: Account
       amount: Amount
       remark: Remark
       delVersion: Del Flag
@@ -357,13 +357,13 @@ prop:
       updatedBy: Updated By
       updateTime: Update Time
       settlement: Settlement
-      subject: Subject
-      subject.name: Subject
+      subject: Account
+      subject.name: Account
     ErpPrjProjectType:
       id: ID
       code: Code
       name: Name
-      defaultSubjectId: Default Subject
+      defaultSubjectId: Default Account
       remark: Remark
       delVersion: Del Flag
       version: Version
@@ -371,8 +371,8 @@ prop:
       createTime: Create Time
       updatedBy: Updated By
       updateTime: Update Time
-      defaultSubject: Default Subject
-      defaultSubject.name: Default Subject
+      defaultSubject: Default Account
+      defaultSubject.name: Default Account
     ErpPrjProjectUser:
       id: ID
       projectId: Project

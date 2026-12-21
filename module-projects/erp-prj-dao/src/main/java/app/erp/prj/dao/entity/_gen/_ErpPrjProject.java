@@ -1317,7 +1317,7 @@ public class _ErpPrjProject extends DynamicOrmEntity{
         null, null,app.erp.prj.dao.entity.ErpPrjTask.class);
 
     /**
-     * 。 refPropName: , keyProp: {rel.keyProp}
+     * 。 refPropName: , keyProp: 
      */
     public final IOrmEntitySet<app.erp.prj.dao.entity.ErpPrjTask> getTasks(){
        return _tasks;
@@ -1327,7 +1327,7 @@ public class _ErpPrjProject extends DynamicOrmEntity{
         null, null,app.erp.prj.dao.entity.ErpPrjTimesheet.class);
 
     /**
-     * 。 refPropName: , keyProp: {rel.keyProp}
+     * 。 refPropName: , keyProp: 
      */
     public final IOrmEntitySet<app.erp.prj.dao.entity.ErpPrjTimesheet> getTimesheets(){
        return _timesheets;
@@ -1337,7 +1337,7 @@ public class _ErpPrjProject extends DynamicOrmEntity{
         null, null,app.erp.prj.dao.entity.ErpPrjProjectUser.class);
 
     /**
-     * 。 refPropName: , keyProp: {rel.keyProp}
+     * 。 refPropName: , keyProp: 
      */
     public final IOrmEntitySet<app.erp.prj.dao.entity.ErpPrjProjectUser> getMembers(){
        return _members;
@@ -1347,7 +1347,7 @@ public class _ErpPrjProject extends DynamicOrmEntity{
         null, null,app.erp.prj.dao.entity.ErpPrjBudget.class);
 
     /**
-     * 。 refPropName: , keyProp: {rel.keyProp}
+     * 。 refPropName: , keyProp: 
      */
     public final IOrmEntitySet<app.erp.prj.dao.entity.ErpPrjBudget> getBudgets(){
        return _budgets;
@@ -1357,7 +1357,7 @@ public class _ErpPrjProject extends DynamicOrmEntity{
         null, null,app.erp.prj.dao.entity.ErpPrjMilestone.class);
 
     /**
-     * 。 refPropName: , keyProp: {rel.keyProp}
+     * 。 refPropName: , keyProp: 
      */
     public final IOrmEntitySet<app.erp.prj.dao.entity.ErpPrjMilestone> getMilestones(){
        return _milestones;

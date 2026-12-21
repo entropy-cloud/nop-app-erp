@@ -1501,7 +1501,7 @@ public class _ErpPrjBilling extends DynamicOrmEntity{
         null, null,app.erp.prj.dao.entity.ErpPrjBillingLine.class);
 
     /**
-     * 。 refPropName: , keyProp: {rel.keyProp}
+     * 。 refPropName: , keyProp: 
      */
     public final IOrmEntitySet<app.erp.prj.dao.entity.ErpPrjBillingLine> getLines(){
        return _lines;

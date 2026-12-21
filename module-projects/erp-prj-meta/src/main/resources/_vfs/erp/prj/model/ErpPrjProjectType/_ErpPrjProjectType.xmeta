@@ -33,7 +33,7 @@
               sortable="true" insertable="true" updatable="true">
             <schema type="java.lang.String" precision="200"/>
         </prop>
-        <prop name="defaultSubjectId" displayName="默认科目" propId="4" i18n-en:displayName="Default Subject"
+        <prop name="defaultSubjectId" displayName="默认科目" propId="4" i18n-en:displayName="Default Account"
               queryable="true" sortable="true" insertable="true" updatable="true" ext:relation="defaultSubject">
             <schema type="java.lang.String"/>
         </prop>
@@ -65,12 +65,12 @@
               queryable="true" sortable="true" insertable="false" updatable="false">
             <schema domain="updateTime" type="java.sql.Timestamp"/>
         </prop>
-        <prop name="defaultSubject" i18n-en:displayName="Default Subject" tagSet="pub" ext:kind="to-one" internal="true"
+        <prop name="defaultSubject" i18n-en:displayName="Default Account" tagSet="pub" ext:kind="to-one" internal="true"
               queryable="true" ext:joinLeftProp="defaultSubjectId" ext:joinRightProp="id"
               ext:joinRightDisplayProp="name" biz:moduleId="erp/md" insertable="false" updatable="false" lazy="true">
             <schema bizObjName="ErpMdSubject"/>
         </prop>
-        <prop name="defaultSubject.name" i18n-en:displayName="Default Subject" internal="true" queryable="true"
+        <prop name="defaultSubject.name" i18n-en:displayName="Default Account" internal="true" queryable="true"
               sortable="true" lazy="true">
             <schema type="String"/>
         </prop>

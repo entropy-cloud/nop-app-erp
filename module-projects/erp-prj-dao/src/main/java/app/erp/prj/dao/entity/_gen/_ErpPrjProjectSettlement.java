@@ -1893,7 +1893,7 @@ public class _ErpPrjProjectSettlement extends DynamicOrmEntity{
         null, null,app.erp.prj.dao.entity.ErpPrjProjectSettlementLine.class);
 
     /**
-     * 。 refPropName: , keyProp: {rel.keyProp}
+     * 。 refPropName: , keyProp: 
      */
     public final IOrmEntitySet<app.erp.prj.dao.entity.ErpPrjProjectSettlementLine> getLines(){
        return _lines;

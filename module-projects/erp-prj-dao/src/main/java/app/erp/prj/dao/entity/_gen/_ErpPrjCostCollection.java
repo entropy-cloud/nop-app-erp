@@ -1351,7 +1351,7 @@ public class _ErpPrjCostCollection extends DynamicOrmEntity{
         null, null,app.erp.prj.dao.entity.ErpPrjCostCollectionLine.class);
 
     /**
-     * 。 refPropName: , keyProp: {rel.keyProp}
+     * 。 refPropName: , keyProp: 
      */
     public final IOrmEntitySet<app.erp.prj.dao.entity.ErpPrjCostCollectionLine> getLines(){
        return _lines;

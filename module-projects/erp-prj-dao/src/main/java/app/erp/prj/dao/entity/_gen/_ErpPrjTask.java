@@ -1377,7 +1377,7 @@ public class _ErpPrjTask extends DynamicOrmEntity{
         null, null,app.erp.prj.dao.entity.ErpPrjTask.class);
 
     /**
-     * 。 refPropName: , keyProp: {rel.keyProp}
+     * 。 refPropName: , keyProp: 
      */
     public final IOrmEntitySet<app.erp.prj.dao.entity.ErpPrjTask> getChildTasks(){
        return _childTasks;
@@ -1387,7 +1387,7 @@ public class _ErpPrjTask extends DynamicOrmEntity{
         null, null,app.erp.prj.dao.entity.ErpPrjTimesheet.class);
 
     /**
-     * 。 refPropName: , keyProp: {rel.keyProp}
+     * 。 refPropName: , keyProp: 
      */
     public final IOrmEntitySet<app.erp.prj.dao.entity.ErpPrjTimesheet> getTimesheets(){
        return _timesheets;
