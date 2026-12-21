@@ -350,7 +350,7 @@ create index IDX_LOG_DELIVERY_BOOKING_WINDOW_ID on erp_log_delivery_booking (WIN
                     
       COMMENT ON COLUMN erp_log_carrier_config.API_KEY IS 'API密钥';
                     
-      COMMENT ON COLUMN erp_log_carrier_config.API_SECRET IS 'API密钥';
+      COMMENT ON COLUMN erp_log_carrier_config.API_SECRET IS 'API密钥(Secret)';
                     
       COMMENT ON COLUMN erp_log_carrier_config.CREDENTIALS IS '完整凭证';
                     

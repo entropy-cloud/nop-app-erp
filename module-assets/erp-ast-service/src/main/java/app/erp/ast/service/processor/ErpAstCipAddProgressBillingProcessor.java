@@ -22,13 +22,13 @@ public class ErpAstCipAddProgressBillingProcessor {
     @Inject
     ErpAstCipProcessor facade;
 
-    public ErpAstCipProgressBilling addProgressBilling(String cipId, LocalDate billingDate, String billingMilestone,
+    public ErpAstCipProgressBilling addProgressBilling(String cipId, LocalDate paymentDate, String billingMilestone,
                                                         BigDecimal amountFunctional, String paymentVoucherCode,
                                                         IServiceContext context) {
         ErpAstCip cip = facade.requireCip(cipId, context);
         facade.requireInConstruction(cip);
         facade.validateAmountPositive(amountFunctional, cip);
-        if (billingDate == null) {
+        if (paymentDate == null) {
             throw new NopException(ErpAstErrors.ERR_CIP_AMOUNT_INVALID)
                     .param(ErpAstErrors.ARG_CIP_CODE, cip.getCode())
                     .param(ErpAstErrors.ARG_AMOUNT, null);
@@ -42,7 +42,7 @@ public class ErpAstCipAddProgressBillingProcessor {
         billing.setCipId(cip.getId());
         billing.setOrgId(cip.getOrgId());
         billing.setLineNo(facade.nextProgressBillingLineNo(cip.getId()));
-        billing.setBillingDate(billingDate);
+        billing.setPaymentDate(paymentDate);
         billing.setBillingMilestone(billingMilestone);
         billing.setAmountFunctional(amountFunctional);
         billing.setExchangeRate(exchangeRate);

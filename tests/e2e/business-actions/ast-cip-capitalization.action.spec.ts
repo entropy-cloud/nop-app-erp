@@ -105,7 +105,7 @@ test.describe('assets ErpAstCip capitalization (transfer-to-asset) lifecycle', (
       const billing = await callMutationOk(
         page, 'ErpAstCip', 'addProgressBilling',
         {
-          cipId: cip.id, billingDate: '2026-06-20', billingMilestone: 'M1',
+          cipId: cip.id, paymentDate: '2026-06-20', billingMilestone: 'M1',
           amountFunctional: 400, paymentVoucherCode: 'PV-E2E-CIP',
         },
         'id amountFunctional',

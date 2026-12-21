@@ -69,17 +69,17 @@
         }
 
 
-        private java.time.LocalDate _billingDate;
+        private java.time.LocalDate _paymentDate;
 
     
         @PropMeta(propId=5)
     
-        public java.time.LocalDate getBillingDate(){
-            return _billingDate;
+        public java.time.LocalDate getPaymentDate(){
+            return _paymentDate;
         }
 
-        public void setBillingDate(java.time.LocalDate value){
-            this._billingDate = value;
+        public void setPaymentDate(java.time.LocalDate value){
+            this._paymentDate = value;
         }
 
 

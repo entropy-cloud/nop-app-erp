@@ -10,7 +10,7 @@
                 <col id="cip" label="在建工程编码" i18n-en:label="CIP Code"/>
                 <col id="orgId" label="所属组织" i18n-en:label="Owning Org"/>
                 <col id="lineNo" ui:number="true" sortable="true"/>
-                <col id="billingDate" sortable="true" align="center"></col>
+                <col id="paymentDate" sortable="true" align="center"></col>
                 <col id="billingMilestone" sortable="true"/>
                 <col id="currencyId" label="币种" i18n-en:label="Currency"/>
                 <col id="amountSource" sortable="true"/>
@@ -24,7 +24,7 @@
         <form id="view" size="lg">
             <layout x:override="replace">
 =========>baseInfo[基本信息]======
- lineNo[行号] billingDate[付款日期]
+ lineNo[行号] paymentDate[付款日期]
  billingMilestone[账单里程碑] paymentVoucherCode[付款凭证号]
  paidFlag[已付款]
 =========>amount[金额信息]======
@@ -41,7 +41,7 @@
         <form id="edit" size="lg">
             <layout x:override="replace">
 =========>baseInfo[基本信息]======
- lineNo[行号] billingDate[付款日期]
+ lineNo[行号] paymentDate[付款日期]
  billingMilestone[账单里程碑] paymentVoucherCode[付款凭证号]
  paidFlag[已付款]
 =========>amount[金额信息]======
@@ -59,13 +59,13 @@
         <form id="query" editMode="query" title="查询条件" i18n-en:title="Query Condition">
             <layout>
  lineNo[行号] cipId[在建工程]
- billingDate[付款日期] paidFlag[已付款]
+ paymentDate[付款日期] paidFlag[已付款]
  billingMilestone[账单里程碑]
             </layout>
             <cells>
                 <cell id="lineNo" filterOp="eq"/>
                 <cell id="cipId" filterOp="eq"/>
-                <cell id="billingDate" filterOp="date-between"/>
+                <cell id="paymentDate" filterOp="date-between"/>
                 <cell id="paidFlag" filterOp="eq"/>
                 <cell id="billingMilestone" filterOp="like"/>
             </cells>

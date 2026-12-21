@@ -41,7 +41,7 @@ public interface IErpAstCipBiz extends ICrudBiz<ErpAstCip> {
      */
     @BizMutation
     ErpAstCipProgressBilling addProgressBilling(@Name("cipId") String cipId,
-                                                @Name("billingDate") LocalDate billingDate,
+                                                @Name("paymentDate") LocalDate paymentDate,
                                                 @Name("billingMilestone") String billingMilestone,
                                                 @Name("amountFunctional") BigDecimal amountFunctional,
                                                 @Name("paymentVoucherCode") String paymentVoucherCode,

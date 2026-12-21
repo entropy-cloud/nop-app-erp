@@ -74,7 +74,7 @@ public class ErpAstCipProcessor {
     public List<ErpAstCipProgressBilling> findProgressBillings(String cipId, IServiceContext context) {
         QueryBean q = new QueryBean();
         q.addFilter(eq("cipId", cipId));
-        q.addOrderField("billingDate", false);
+        q.addOrderField("paymentDate", false);
         return progressBillingDao().findAllByQuery(q);
     }
 

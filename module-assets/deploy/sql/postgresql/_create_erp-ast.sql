@@ -598,7 +598,7 @@ CREATE TABLE erp_ast_cip_progress_billing(
   cip_id INT8 NOT NULL ,
   org_id INT8  ,
   line_no INT4  ,
-  billing_date DATE NOT NULL ,
+  payment_date DATE NOT NULL ,
   billing_milestone VARCHAR(200)  ,
   amount_source NUMERIC(20,4) default 0   ,
   exchange_rate NUMERIC(20,8) default 1  NOT NULL ,
@@ -617,7 +617,7 @@ CREATE TABLE erp_ast_cip_progress_billing(
 );
 
 create index IDX_AST_CIP_PROGRESS_BILLING_CIP_ID on erp_ast_cip_progress_billing (cip_id) ;
-create index IDX_AST_CIP_PROGRESS_BILLING_DATE on erp_ast_cip_progress_billing (billing_date) ;
+create index IDX_AST_CIP_PROGRESS_BILLING_PAYMENT_DATE on erp_ast_cip_progress_billing (payment_date) ;
 CREATE TABLE erp_ast_split_line(
   id INT8 NOT NULL ,
   split_id INT8 NOT NULL ,
@@ -1549,7 +1549,7 @@ create index IDX_AST_MAINTENANCE_COST_COST_TYPE on erp_ast_maintenance_cost (cos
                     
       COMMENT ON COLUMN erp_ast_cip_progress_billing.line_no IS '行号';
                     
-      COMMENT ON COLUMN erp_ast_cip_progress_billing.billing_date IS '付款日期';
+      COMMENT ON COLUMN erp_ast_cip_progress_billing.payment_date IS '付款日期';
                     
       COMMENT ON COLUMN erp_ast_cip_progress_billing.billing_milestone IS '里程碑';
                     

@@ -245,7 +245,7 @@ prop:
       cipId: CIP
       orgId: Organization
       lineNo: Line No
-      billingDate: Payment Date
+      paymentDate: Payment Date
       billingMilestone: Billing Milestone
       amountSource: Amt (Source)
       exchangeRate: Exchange Rate

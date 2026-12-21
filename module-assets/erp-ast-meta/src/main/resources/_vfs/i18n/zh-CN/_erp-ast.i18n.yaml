@@ -243,7 +243,6 @@ prop:
     ErpAstCipProgressBilling:
       amountFunctional: 本位币金额
       amountSource: 源币种金额
-      billingDate: 付款日期
       billingMilestone: 里程碑
       cip: null
       cipId: 在建工程
@@ -260,6 +259,7 @@ prop:
       org.name: null
       orgId: 所属组织
       paidFlag: 已付标记
+      paymentDate: 付款日期
       paymentVoucherCode: 付款凭证号
       remark: 备注
       updateTime: 修改时间

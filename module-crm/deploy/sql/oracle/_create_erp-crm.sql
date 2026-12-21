@@ -1456,7 +1456,7 @@ create index IDX_CRM_LEAD_SCORE_LINE_CONFIG_LINE_ID on erp_crm_lead_score_line (
                     
       COMMENT ON COLUMN erp_crm_forecast.COMMIT_OPPORTUNITY_COUNT IS '承诺商机数';
                     
-      COMMENT ON COLUMN erp_crm_forecast.EXPECTED_CLOSED_REVENUE IS '实际已关闭收入';
+      COMMENT ON COLUMN erp_crm_forecast.EXPECTED_CLOSED_REVENUE IS '预期已成交收入';
                     
       COMMENT ON COLUMN erp_crm_forecast.LAST_CALCULATED_AT IS '最近计算时间';
                     

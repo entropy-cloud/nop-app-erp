@@ -37,9 +37,9 @@ public class _ErpAstCipProgressBilling extends DynamicOrmEntity{
     public static final String PROP_NAME_lineNo = "lineNo";
     public static final int PROP_ID_lineNo = 4;
     
-    /* 付款日期: BILLING_DATE DATE */
-    public static final String PROP_NAME_billingDate = "billingDate";
-    public static final int PROP_ID_billingDate = 5;
+    /* 付款日期: PAYMENT_DATE DATE */
+    public static final String PROP_NAME_paymentDate = "paymentDate";
+    public static final int PROP_ID_paymentDate = 5;
     
     /* 里程碑: BILLING_MILESTONE VARCHAR */
     public static final String PROP_NAME_billingMilestone = "billingMilestone";
@@ -130,8 +130,8 @@ public class _ErpAstCipProgressBilling extends DynamicOrmEntity{
           PROP_ID_TO_NAME[PROP_ID_lineNo] = PROP_NAME_lineNo;
           PROP_NAME_TO_ID.put(PROP_NAME_lineNo, PROP_ID_lineNo);
       
-          PROP_ID_TO_NAME[PROP_ID_billingDate] = PROP_NAME_billingDate;
-          PROP_NAME_TO_ID.put(PROP_NAME_billingDate, PROP_ID_billingDate);
+          PROP_ID_TO_NAME[PROP_ID_paymentDate] = PROP_NAME_paymentDate;
+          PROP_NAME_TO_ID.put(PROP_NAME_paymentDate, PROP_ID_paymentDate);
       
           PROP_ID_TO_NAME[PROP_ID_billingMilestone] = PROP_NAME_billingMilestone;
           PROP_NAME_TO_ID.put(PROP_NAME_billingMilestone, PROP_ID_billingMilestone);
@@ -190,8 +190,8 @@ public class _ErpAstCipProgressBilling extends DynamicOrmEntity{
     /* 行号: LINE_NO */
     private java.lang.Integer _lineNo;
     
-    /* 付款日期: BILLING_DATE */
-    private java.time.LocalDate _billingDate;
+    /* 付款日期: PAYMENT_DATE */
+    private java.time.LocalDate _paymentDate;
     
     /* 里程碑: BILLING_MILESTONE */
     private java.lang.String _billingMilestone;
@@ -321,8 +321,8 @@ public class _ErpAstCipProgressBilling extends DynamicOrmEntity{
             case PROP_ID_lineNo:
                return getLineNo();
         
-            case PROP_ID_billingDate:
-               return getBillingDate();
+            case PROP_ID_paymentDate:
+               return getPaymentDate();
         
             case PROP_ID_billingMilestone:
                return getBillingMilestone();
@@ -417,13 +417,13 @@ public class _ErpAstCipProgressBilling extends DynamicOrmEntity{
                break;
             }
         
-            case PROP_ID_billingDate:{
+            case PROP_ID_paymentDate:{
                java.time.LocalDate typedValue = null;
                if(value != null){
                    typedValue = ConvertHelper.toLocalDate(value,
-                       err-> newTypeConversionError(PROP_NAME_billingDate));
+                       err-> newTypeConversionError(PROP_NAME_paymentDate));
                }
-               setBillingDate(typedValue);
+               setPaymentDate(typedValue);
                break;
             }
         
@@ -604,9 +604,9 @@ public class _ErpAstCipProgressBilling extends DynamicOrmEntity{
                break;
             }
         
-            case PROP_ID_billingDate:{
+            case PROP_ID_paymentDate:{
                onInitProp(propId);
-               this._billingDate = (java.time.LocalDate)value;
+               this._paymentDate = (java.time.LocalDate)value;
                
                break;
             }
@@ -792,20 +792,20 @@ public class _ErpAstCipProgressBilling extends DynamicOrmEntity{
     }
     
     /**
-     * 付款日期: BILLING_DATE
+     * 付款日期: PAYMENT_DATE
      */
-    public final java.time.LocalDate getBillingDate(){
-         onPropGet(PROP_ID_billingDate);
-         return _billingDate;
+    public final java.time.LocalDate getPaymentDate(){
+         onPropGet(PROP_ID_paymentDate);
+         return _paymentDate;
     }
 
     /**
-     * 付款日期: BILLING_DATE
+     * 付款日期: PAYMENT_DATE
      */
-    public final void setBillingDate(java.time.LocalDate value){
-        if(onPropSet(PROP_ID_billingDate,value)){
-            this._billingDate = value;
-            internalClearRefs(PROP_ID_billingDate);
+    public final void setPaymentDate(java.time.LocalDate value){
+        if(onPropSet(PROP_ID_paymentDate,value)){
+            this._paymentDate = value;
+            internalClearRefs(PROP_ID_paymentDate);
             
         }
     }

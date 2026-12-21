@@ -31,7 +31,7 @@
                 <col id="lineNo" ui:number="true" sortable="true"/>
 
                 <!--付款日期-->
-                <col id="billingDate" mandatory="true" sortable="true"/>
+                <col id="paymentDate" mandatory="true" sortable="true"/>
 
                 <!--里程碑-->
                 <col id="billingMilestone" sortable="true"/>
@@ -80,7 +80,7 @@
         <form id="view" editMode="view" title="查看-CIP进度付款" i18n-en:title="View CIP Progress Billing">
             <layout>
  cipId[在建工程] orgId[所属组织]
- lineNo[行号] billingDate[付款日期]
+ lineNo[行号] paymentDate[付款日期]
  billingMilestone[里程碑] amountSource[源币种金额]
  exchangeRate[汇率] amountFunctional[本位币金额]
  paymentVoucherCode[付款凭证号] paidFlag[已付标记]
@@ -94,7 +94,7 @@
         <form id="edit" editMode="edit" title="编辑-CIP进度付款" i18n-en:title="Edit CIP Progress Billing">
             <layout>
  cipId[在建工程] orgId[所属组织]
- lineNo[行号] billingDate[付款日期]
+ lineNo[行号] paymentDate[付款日期]
  billingMilestone[里程碑] amountSource[源币种金额]
  exchangeRate[汇率] amountFunctional[本位币金额]
  paymentVoucherCode[付款凭证号] paidFlag[已付标记]

@@ -598,7 +598,7 @@ CREATE TABLE erp_ast_cip_progress_billing(
   CIP_ID BIGINT NOT NULL    COMMENT '在建工程',
   ORG_ID BIGINT NULL    COMMENT '所属组织',
   LINE_NO INTEGER NULL    COMMENT '行号',
-  BILLING_DATE DATE NOT NULL    COMMENT '付款日期',
+  PAYMENT_DATE DATE NOT NULL    COMMENT '付款日期',
   BILLING_MILESTONE VARCHAR(200) NULL    COMMENT '里程碑',
   AMOUNT_SOURCE DECIMAL(20,4) default 0  NULL    COMMENT '源币种金额',
   EXCHANGE_RATE DECIMAL(20,8) default 1  NOT NULL    COMMENT '汇率',
@@ -617,7 +617,7 @@ CREATE TABLE erp_ast_cip_progress_billing(
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
 create index IDX_AST_CIP_PROGRESS_BILLING_CIP_ID on erp_ast_cip_progress_billing (CIP_ID) ;
-create index IDX_AST_CIP_PROGRESS_BILLING_DATE on erp_ast_cip_progress_billing (BILLING_DATE) ;
+create index IDX_AST_CIP_PROGRESS_BILLING_PAYMENT_DATE on erp_ast_cip_progress_billing (PAYMENT_DATE) ;
 CREATE TABLE erp_ast_split_line(
   ID BIGINT NOT NULL    COMMENT 'ID',
   SPLIT_ID BIGINT NOT NULL    COMMENT '拆分单',
