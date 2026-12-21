@@ -1,0 +1,376 @@
+schema: test-case-registry/v1
+testCases:
+  - id: TC-FIN-0001
+    features:
+      - FIN-VOUCHER-001
+    type: e2e
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+  - id: TC-FIN-0002
+    features:
+      - FIN-RECON-003
+    type: e2e
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+  - id: TC-FIN-0003
+    features:
+      - FIN-RECON-003
+    type: e2e
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+  - id: TC-FIN-0004
+    features:
+      - FIN-BADDEBT-004
+    type: e2e
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+  - id: TC-FIN-0005
+    features:
+      - FIN-BADDEBT-004
+    type: e2e
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+  - id: TC-FIN-0006
+    features:
+      - FIN-BADDEBT-004
+    type: e2e
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+  - id: TC-FIN-0007
+    features:
+      - FIN-RECON-003
+    type: e2e
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+  - id: TC-FIN-0008
+    features:
+      - FIN-POSTING-002
+    type: e2e
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+  - id: TC-FIN-0009
+    features:
+      - FIN-TREASURY-007
+    type: e2e
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+  - id: TC-FIN-0010
+    features:
+      - FIN-TREASURY-007
+    type: e2e
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+  - id: TC-FIN-0011
+    features:
+      - FIN-TREASURY-007
+    type: e2e
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+  - id: TC-FIN-0012
+    features:
+      - FIN-CLOSE-005
+    type: e2e
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+  - id: TC-FIN-0013
+    features:
+      - FIN-RECON-003
+    type: e2e
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+  - id: TC-FIN-0014
+    features:
+      - FIN-RECON-003
+      - FIN-VOUCHER-001
+    type: e2e
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+  - id: TC-FIN-0015
+    features:
+      - FIN-RECON-003
+      - FIN-VOUCHER-001
+    type: e2e
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+  - id: TC-FIN-0016
+    features:
+      - FIN-DASHBOARD-008
+    type: e2e
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+  - id: TC-FIN-0017
+    features:
+      - FIN-DASHBOARD-008
+    type: e2e
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+  - id: TC-FIN-0018
+    features:
+      - FIN-VOUCHER-001
+    type: e2e
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+  - id: TC-FIN-0019
+    features:
+      - FIN-CLOSE-005
+    type: e2e
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+  - id: TC-FIN-0020
+    features:
+      - FIN-CLOSE-005
+    type: e2e
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+  - id: TC-FIN-0021
+    features:
+      - FIN-RECON-003
+    type: e2e
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+  - id: TC-FIN-0022
+    features:
+      - FIN-RECON-003
+    type: e2e
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+  - id: TC-FIN-0023
+    features:
+      - FIN-CLOSE-005
+    type: e2e
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+  - id: TC-FIN-0024
+    features:
+      - FIN-POSTING-002
+    type: e2e
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+  - id: TC-INV-0001
+    features:
+      - INV-MOVE-001
+    type: e2e
+    automation: automated
+    owner: inv
+    issue: []
+    status: active
+  - id: TC-INV-0002
+    features:
+      - INV-MOVE-001
+    type: e2e
+    automation: automated
+    owner: inv
+    issue: []
+    status: active
+  - id: TC-INV-0003
+    features:
+      - INV-BALANCE-003
+      - INV-LEDGER-002
+      - INV-MOVE-001
+    type: e2e
+    automation: automated
+    owner: inv
+    issue: []
+    status: active
+  - id: TC-INV-0004
+    features:
+      - INV-BALANCE-003
+      - INV-LEDGER-002
+      - INV-MOVE-001
+    type: e2e
+    automation: automated
+    owner: inv
+    issue: []
+    status: active
+  - id: TC-INV-0005
+    features:
+      - INV-BALANCE-003
+      - INV-LEDGER-002
+      - INV-MOVE-001
+    type: e2e
+    automation: automated
+    owner: inv
+    issue: []
+    status: active
+  - id: TC-INV-0006
+    features:
+      - INV-DASHBOARD-008
+    type: e2e
+    automation: automated
+    owner: inv
+    issue: []
+    status: active
+  - id: TC-INV-0007
+    features:
+      - INV-DASHBOARD-008
+    type: e2e
+    automation: automated
+    owner: inv
+    issue: []
+    status: active
+  - id: TC-INV-0008
+    features:
+      - INV-DASHBOARD-008
+    type: e2e
+    automation: automated
+    owner: inv
+    issue: []
+    status: active
+  - id: TC-INV-0009
+    features:
+      - INV-COUNT-005
+    type: e2e
+    automation: automated
+    owner: inv
+    issue: []
+    status: active
+  - id: TC-INV-0010
+    features:
+      - INV-MOVE-001
+    type: e2e
+    automation: automated
+    owner: inv
+    issue: []
+    status: active
+  - id: TC-INV-0011
+    features:
+      - INV-TRACE-006
+    type: e2e
+    automation: automated
+    owner: inv
+    issue: []
+    status: active
+  - id: TC-INV-0012
+    features:
+      - INV-TRACE-006
+    type: e2e
+    automation: automated
+    owner: inv
+    issue: []
+    status: active
+  - id: TC-SAL-0001
+    features:
+      - SAL-RETURN-005
+    type: e2e
+    automation: automated
+    owner: sal
+    issue: []
+    status: active
+  - id: TC-SAL-0002
+    features:
+      - SAL-RETURN-005
+    type: e2e
+    automation: automated
+    owner: sal
+    issue: []
+    status: active
+  - id: TC-SAL-0003
+    features:
+      - SAL-ORDER-002
+      - SAL-QUOTATION-001
+    type: e2e
+    automation: automated
+    owner: sal
+    issue: []
+    status: active
+  - id: TC-SAL-0004
+    features:
+      - SAL-ORDER-002
+      - SAL-QUOTATION-001
+    type: e2e
+    automation: automated
+    owner: sal
+    issue: []
+    status: active
+  - id: TC-SAL-0005
+    features:
+      - SAL-DASHBOARD-008
+    type: e2e
+    automation: automated
+    owner: sal
+    issue: []
+    status: active
+  - id: TC-SAL-0006
+    features:
+      - SAL-DASHBOARD-008
+    type: e2e
+    automation: automated
+    owner: sal
+    issue: []
+    status: active
+  - id: TC-SAL-0007
+    features:
+      - SAL-STATE-006
+    type: e2e
+    automation: automated
+    owner: sal
+    issue: []
+    status: active
+  - id: TC-SAL-0008
+    features:
+      - SAL-INVOICE-004
+      - SAL-ORDER-002
+      - SAL-SHIPMENT-003
+    type: e2e
+    automation: automated
+    owner: sal
+    issue: []
+    status: active
+  - id: TC-SAL-0009
+    features:
+      - SAL-INVOICE-004
+    type: e2e
+    automation: automated
+    owner: sal
+    issue: []
+    status: active
+tombstones: []
+aliases: []

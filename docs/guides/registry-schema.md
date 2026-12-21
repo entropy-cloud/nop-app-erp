@@ -91,7 +91,7 @@ canonical 顶层键序：`schema` → payload 键（保持既有顺序：`module
 | `docs/requirements/features/_adjudication.yaml` | `feature-adjudication/v1` | `modules` | `candidate` | — | YAML | excluded：决策记录非 ID 登记表；schema 归 `docs/requirements/features/README.md` §5 |
 | `docs/annotations/<mod>.annotations.yaml`（4 表） | `annotation-registry/v1` | `annotations` | `id` | 登记表 `tombstones`；账本为历史记录 | YAML | adopted |
 | `docs/context/doc-registry.yaml` | `doc-registry/v1` | `documents` | `id` | 登记表 `tombstones`；账本为历史记录 | YAML | adopted |
-| TC 登记表（WI6，`docs/testing/test-cases.yaml`） | `test-case-registry/v1` | `testCases` | `id` | 登记表 `tombstones` | YAML | planned |
+| TC 登记表（WI6，`docs/testing/test-cases.yaml`） | `test-case-registry/v1` | `testCases` | `id` | 登记表 `tombstones` | YAML | adopted |
 | UC/US crosswalk（WI9） | `use-case-crosswalk/v1` | `crosswalk` | `id` | 登记表 `tombstones` | YAML | planned |
 | ISSUE 登记表（WI14，`docs/issues/<mod>.issues.yaml`） | `issue-registry/v1` | `issues` | `id` | 登记表 `tombstones` | YAML | planned |
 | `docs/testing/test-index.json` | — | — | — | — | JSON | excluded：生成投影（自有 `_generated` 头，C2 禁止双写） |
@@ -108,7 +108,7 @@ planned 行的 payload 键与路径是 WI2 的预先登记，最终由所属 WI 
 
 1. **新 ID 登记表必须带三键**：`schema: <kind>/v1`、`tombstones: []`、`aliases: []`（无墓碑/别名也显式写空列表，不省略）。
 2. **既有登记表在 WI2 内迁移**：23 份（19 features + 4 annotations）由 `--normalize` 一次性写入三键并按 id 排序；迁移前后用脚本证明语义相等（解析后 `assert.deepStrictEqual`，信封键除外；注释行多重集不变）。
-3. **`--normalize` 是唯一文件写入口**：`appendTombstone` / `appendAlias` 只是内存插入 API，其结果必须由 `--normalize` 持久化。
+3. **`--normalize` 是通用规范化入口**：`appendTombstone` / `appendAlias` 只是内存插入 API，其结果必须由 `--normalize` 持久化。登记表 owner 工具（如 `test-cases.yaml` 的 `alloc-test-case.mjs`、`doc-registry.yaml` 的 `check-doc-registry.mjs` 写命令）经共享库 `parseRegistry` → `sortRegistry` → `serializeRegistry` 写回是合法写路径；它们不得手写 YAML 或绕过共享库的校验。
 4. **`--check` 拒绝**：未知顶层键、重复顶层键、重复条目 id、坏记录 schema、墓碑/别名不变量违规；严格模式下再加未排序与缺三键。
 5. **禁止在归一化中改值**：不重命名、不重编号、不重排 ID、不删除条目、不改任何字段值。
 6. **排除面保持原 schema**：kind 表 `excluded` / `external` 行不得套信封；它们需要 ID 生命周期时走自己的 owner doc。

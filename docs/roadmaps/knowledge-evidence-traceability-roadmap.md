@@ -24,7 +24,7 @@ audit-rounds: 0
 
 ### M3 — 测试身份与用例文档
 
-- [ ] WI6 TC 登记表与编号分配器：`TC-<MOD>-<NNNN>` 从标注即登记升级为登记后引用，登记 feature/type/automation/owner/issue/status/legacy alias；分配只增不改，现有 45 条迁入 (Owner: `docs/guides/test-annotation.md`; Deliverable: `docs/testing/test-cases.yaml` + `tools/alloc-test-case.mjs` + `tools/check-test-registry.mjs`; deps: WI1 WI2)
+- [x] WI6 TC 登记表与编号分配器：`TC-<MOD>-<NNNN>` 从标注即登记升级为登记后引用，登记 feature/type/automation/owner/issue/status/legacy alias；分配只增不改，现有 45 条迁入 (Owner: `docs/guides/test-annotation.md`; Deliverable: `docs/testing/test-cases.yaml` + `tools/alloc-test-case.mjs` + `tools/check-test-registry.mjs`; deps: WI1 WI2)
 - [ ] WI7 简单测试注解协议：Java 侧 `@Feature` / `@TestCase` / `@CoversIssue`（共享注解放 module-common-test），flux 侧文件头 `feat:` / `tc:` / `issue:`；简单测试只写代码与注解，扫描器校验登记存在性与前缀一致；存量测试分批回溯，最终每条测试有 TC 或登记豁免 (Owner: `docs/guides/test-annotation.md`; Deliverable: `docs/guides/test-metadata.md` + 注解定义 + `tools/check-test-metadata.mjs`; deps: WI6)
 - [ ] WI8 复杂业务用例文档模板与首批试点：定义外部视角模板（角色、前置数据、入口、步骤、可观察期望、清理、复测频率、自动化/录屏指针、关联 issue、评审状态），在 fin/sal/pur 选高价值用例试点 (Owner: `docs/design/use-case-authoring-guide.md`; Deliverable: `docs/design/test-case-authoring-guide.md` + `docs/testing/cases/{fin,sal,pur}.test-cases.md`; deps: WI6)
 - [ ] WI9 UC/US 遗产归并与引用完整性：保留既有 UC/US 编号不重排，建立到 FEAT/TC 的 crosswalk，修正未定义引用、错误命名空间与孤儿用例；旧编号只 deprecated 不删除 (Owner: `docs/design/use-case-authoring-guide.md`; Deliverable: `docs/testing/use-case-crosswalk.yaml` + `tools/check-use-case-refs.mjs`; deps: WI6)

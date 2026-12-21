@@ -34,6 +34,7 @@ const DESIGN_DIR = 'docs/design';
 const US_DOC = 'docs/requirements/2026-09-22-erp-user-stories.md';
 const ROADMAPS_DIR = 'docs/roadmaps';
 const TEST_INDEX = 'docs/testing/test-index.json';
+const TEST_CASES = 'docs/testing/test-cases.yaml';
 const DOC_REGISTRY_DOC = 'docs/context/doc-registry.yaml';
 const DOCS_DIR = 'docs';
 
@@ -424,6 +425,35 @@ export function validateTests(testIndexText, javaFiles, cfg, violations) {
   return active;
 }
 
+// TC 族的输入是测试用例登记表（docs/testing/test-cases.yaml）：条目即身份（含 deprecated/retired，全部可解析），
+// 信封 tombstones 区即墓碑（只用于撤销错误登记）。登记表缺失时按空集处理（WI6 前的 declared 态），不报错。
+export function validateTestCaseRegistry(text, cfg, violations) {
+  const active = new Set();
+  const tombstones = [];
+  const name = TEST_CASES;
+  if (!text) return { active, tombstones, present: false };
+  let reg;
+  try { reg = parseRegistry(text, { kind: 'test-case-registry', file: name }); }
+  catch (e) { violations.push(`${name}: 登记表不可解析: ${e.message}`); return { active, tombstones, present: true }; }
+  violations.push(...validateRegistry(reg, { kind: 'test-case-registry', file: name, strict: STRICT }).violations);
+  const records = reg.doc.testCases;
+  if (Array.isArray(records)) {
+    const seen = new Set();
+    for (const rec of records) {
+      if (!rec || typeof rec.id !== 'string') { violations.push(`${name}: 测试用例条目缺字符串 id`); continue; }
+      if (!cfg.families.get('TC').re.test(rec.id)) violations.push(`${name}: TC id 语法坏: ${rec.id}`);
+      if (seen.has(rec.id)) violations.push(`${name}: TC id 重复: ${rec.id}`);
+      seen.add(rec.id);
+      active.add(rec.id);
+    }
+  }
+  for (const t of reg.tombstones) {
+    if (!t || typeof t !== 'object') continue; // 共享库已报记录 schema
+    tombstones.push({ family: 'TC', key: t.key, state: t.state, reason: t.reason, successor: t.successor ?? null, date: t.date, owner: t.owner, source: name });
+  }
+  return { active, tombstones, present: true };
+}
+
 // ---------------- 文档引用扫描（declared / external 族） ----------------
 
 const REF_SCAN = {
@@ -665,8 +695,11 @@ export function checkAll(inputs, opts = {}) {
   }
   if (spec.families.has('TC')) {
     const active = validateTests(inputs.testIndexText || '', inputs.javaFiles || [], cfg, violations);
+    const tcReg = validateTestCaseRegistry(inputs.testCaseRegistryText, cfg, violations);
+    for (const id of tcReg.active) active.add(id);
     activeByFamily.set('TC', active);
     counts.TC = active.size;
+    if (tcReg.tombstones.length) registryTombstones.set('TC', tcReg.tombstones);
   }
 
   const refCounts = scanReferences(inputs.docFiles || [], cfg, violations, reportOnly);
@@ -758,6 +791,8 @@ async function loadInputs() {
   const roadmapFiles = docFiles.filter((f) => new RegExp(`^${ROADMAPS_DIR}/[^/]+\\.md$`).test(f.name) && !/README\.md$/.test(f.name));
   const planFiles = docFiles.filter((f) => f.name.startsWith('docs/plans/'));
   const testIndexText = await readFile(path.join(rootDir, TEST_INDEX), 'utf8');
+  const testCaseRegistryPath = path.join(rootDir, TEST_CASES);
+  const testCaseRegistryText = existsSync(testCaseRegistryPath) ? await readFile(testCaseRegistryPath, 'utf8') : null;
 
   const javaFiles = [];
   const top = await readdir(rootDir, { withFileTypes: true });
@@ -772,7 +807,7 @@ async function loadInputs() {
   const docRegistryPath = path.join(rootDir, DOC_REGISTRY_DOC);
   const docRegistryText = existsSync(docRegistryPath) ? await readFile(docRegistryPath, 'utf8') : null;
 
-  return { specText, prefixes, docFiles, featureFiles, annFiles, ucFiles, usText, roadmapFiles, planFiles, testIndexText, javaFiles, ledgerText, docRegistryText };
+  return { specText, prefixes, docFiles, featureFiles, annFiles, ucFiles, usText, roadmapFiles, planFiles, testIndexText, testCaseRegistryText, javaFiles, ledgerText, docRegistryText };
 }
 
 // ---------------- 输出 ----------------
@@ -852,6 +887,8 @@ async function runRetire(args) {
   const { family, key } = parseKey(target, spec.families, '--retire');
   const successor = successorArg ? parseKey(successorArg, spec.families, '--successor') : null;
   if (successor && successor.family !== family) { console.error('--successor 必须同族'); return 2; }
+  const guard = retireRegistryGuard({ family, key, registryIds: registryTcIds(inputs.testCaseRegistryText) });
+  if (guard) { console.error(`[check-id-lifecycle] 拒绝 --retire: ${guard}`); return 2; }
 
   const parsed = parseLedgerText(inputs.ledgerText);
   if (parsed.errors.length) { parsed.errors.forEach((e) => console.error(e)); return 1; }
@@ -866,6 +903,24 @@ async function runRetire(args) {
   await writeLedger(next);
   console.log(`[check-id-lifecycle] --retire ${family}:${key} → 已写入 ${LEDGER_DOC}`);
   return 0;
+}
+
+// 退役只改登记表 status：对仍在登记表内的 TC 使用 --retire 会造成「墓碑与 active 重叠」，直接拒绝。
+export function retireRegistryGuard({ family, key, registryIds }) {
+  if (family !== 'TC') return null;
+  if (!registryIds || !registryIds.has(key)) return null;
+  return `TC ${key} 仍在 ${TEST_CASES} 登记表内：退役请把条目 status 改为 retired（并停用其 spec 标注），不要用 --retire 写账本墓碑（会造成墓碑与 active 重叠）`;
+}
+
+function registryTcIds(text) {
+  if (!text) return new Set();
+  try {
+    const reg = parseRegistry(text, { kind: 'test-case-registry', file: TEST_CASES });
+    const records = Array.isArray(reg.doc.testCases) ? reg.doc.testCases : [];
+    return new Set(records.filter((e) => e && typeof e.id === 'string').map((e) => e.id));
+  } catch (e) {
+    throw new InputError(`${TEST_CASES}: 不可解析: ${e.message}`);
+  }
 }
 
 async function runAlias(args) {
@@ -910,7 +965,7 @@ const FIXTURE_GRAMMARS = {
   DOC: '^DOC-\\d{4}$',
 };
 
-function fixtureSpecText({ families = EXPECTED_FAMILIES, grammarOverrides = {} } = {}) {
+export function fixtureSpecText({ families = EXPECTED_FAMILIES, grammarOverrides = {} } = {}) {
   const esc = (s) => s.replace(/\|/g, '\\|');
   const famRows = families.map((fam) => {
     const enforcement = fam === 'MC' || fam === 'GAP' ? 'external' : fam === 'ISSUE' || fam === 'RUN' ? 'declared' : 'enforced';
@@ -938,7 +993,7 @@ function fixtureSpecText({ families = EXPECTED_FAMILIES, grammarOverrides = {} }
   ].join('\n');
 }
 
-function fixtureCfg(overrides = {}) {
+export function fixtureCfg(overrides = {}) {
   const spec = parseSpecDoc(fixtureSpecText());
   return {
     prefixes: new Set(['sal', 'fin', 'inv', 'md', 'mnt', 'notify', 'pur', 'ct', 'hr', 'b2b', 'log', 'mfg']),
@@ -1084,13 +1139,50 @@ export function selfTest() {
     validateDocRegistry(green.replace('DOC-0001', 'DOC-1'), fixtureCfg(), bad);
     has(bad, 'DOC id 语法坏', '附加: DOC 坏语法');
   }
+  // 附加：TC 登记表装载并入可解析面（retired 条目可解析；登记表移除后不可解析）
+  {
+    const green = 'schema: test-case-registry/v1\ntestCases:\n  - id: TC-SAL-0001\n    features:\n      - SAL-ORDER-001\n    type: e2e\n    automation: automated\n    owner: sal\n    issue: []\n    status: retired\ntombstones: []\naliases: []\n';
+    const v = [];
+    const tcReg = validateTestCaseRegistry(green, fixtureCfg(), v);
+    assert(v.length === 0, `TC 登记表绿色 fixture 应零违规: ${JSON.stringify(v)}`);
+    assert(tcReg.active.has('TC-SAL-0001'), 'TC 登记表应把 retired 条目收进可解析集合');
+    const kept = fixtureIdentity({ active: { TC: [...tcReg.active] }, issued: { TC: ['TC-SAL-0001'] } });
+    assert(kept.length === 0, `账本 TC 在登记表内（retired）应可解析: ${JSON.stringify(kept)}`);
+    const removed = fixtureIdentity({ active: { TC: [] }, issued: { TC: ['TC-SAL-0001'] } });
+    has(removed, '不可解析', '附加: 登记表移除后 TC 不可解析');
+  }
+  // 附加：登记表 TC 墓碑并入 registryTombstones（successor 悬空被抓）
+  {
+    const v = fixtureIdentity({
+      issued: { TC: ['TC-SAL-0002'] },
+      registryTombstones: { TC: [{ key: 'TC-SAL-0002', state: 'retired', reason: 'r', date: '2026-12-21', owner: 'o', successor: 'TC-SAL-9999' }] },
+    });
+    has(v, 'successor 不可解析', '附加: 登记表 TC 墓碑并入');
+  }
+  // 附加：--update 并集语义（TC 分配路径：只增不删、序列化往返）
+  {
+    const ledger = emptyLedger();
+    ledger.families.set('TC', { issued: new Set(['TC-FIN-0001']), tombstones: new Map(), aliases: new Map() });
+    const next = updateLedger(ledger, new Map([['TC', new Set(['TC-FIN-0001', 'TC-SAL-0100'])]]));
+    const round = parseLedgerText(serializeLedger(next));
+    const issued = round.ledger.families.get('TC').issued;
+    assert(round.errors.length === 0, `--update 并集序列化应可回读: ${JSON.stringify(round.errors)}`);
+    assert(issued.has('TC-FIN-0001') && issued.has('TC-SAL-0100') && issued.size === 2, '--update 并集：新增 TC 且不删除既有');
+    assert(!ledger.families.get('TC').issued.has('TC-SAL-0100'), 'updateLedger 不得修改原账本');
+  }
+  // 附加：--retire 对登记表内 TC 的守卫
+  {
+    assert(retireRegistryGuard({ family: 'TC', key: 'TC-SAL-0001', registryIds: new Set(['TC-SAL-0001']) }) !== null, '--retire 应拒绝登记表内的 TC');
+    assert(retireRegistryGuard({ family: 'TC', key: 'TC-SAL-0099', registryIds: new Set(['TC-SAL-0001']) }) === null, '--retire 应允许登记表外的 TC');
+    assert(retireRegistryGuard({ family: 'FEAT', key: 'SAL-ORDER-001', registryIds: new Set(['TC-SAL-0001']) }) === null, '--retire 守卫只约束 TC 族');
+  }
 
   if (fails.length) {
     for (const f of fails) console.error(`[self-test] FAIL: ${f}`);
     console.error(`[check-id-lifecycle] self-test FAIL (${fails.length})`);
     return 1;
   }
-  console.log('[check-id-lifecycle] self-test OK (14 fault classes + 绿色 fixture + 墓碑冲突 + DOC 登记表样例)');
+  console.log('[check-id-lifecycle] self-test OK (14 fault classes + 绿色 fixture + 墓碑冲突 + DOC/TC 登记表样例 + --update 并集 + --retire 守卫)');
   return 0;
 }
 

@@ -35,7 +35,7 @@
 | Family | Grammar | Scope | Allocator | Registry | Lifecycle | Tombstone | Enforcement | Consumers |
 |---|---|---|---|---|---|---|---|---|
 | FEAT | `^[A-Z][A-Z0-9]*-(?:[A-Z][A-Z0-9]*)(?:_[A-Z][A-Z0-9]*)?-\d{3}$` | MOD ∈ 前缀表（canonical 大写，比较不区分大小写） | 模块 owner；在 `<mod>.features.yaml` 内顺序分配 | `docs/requirements/features/<mod>.features.yaml`（20 表） | `proposed → accepted → deprecated → retired`（`retired` 为墓碑终态） | `docs/requirements/features/<mod>.features.yaml` 的 `tombstones` 区（优先）；`docs/context/id-ledger.json` 为历史记录（`deprecated` ≠ 墓碑，原行保留） | `enforced` | `check-feature-registry.mjs` · `check-feat-annotations.mjs` · `gen-test-index.mjs` · `check-feature-coverage.mjs` · `gen-flow-report.mjs` · kms `ingest-annotations.mjs` |
-| TC | `^TC-[A-Z][A-Z0-9]*-\d{4}$` | MOD ∈ 前缀表；NNNN 恰 4 位 | 测试作者；模块内顺序分配（WI6 起由分配器） | `docs/testing/test-index.json`（生成物：flux spec 头 `tc:` + Java `_TC_` 类名）；`docs/testing/test-cases.yaml`（WI6 交付） | `annotated → registered（WI6）→ retired`（`retired` 为墓碑终态） | `docs/context/id-ledger.json`；WI6 登记表墓碑区落地后登记表优先 | `enforced`（标注面） | `gen-test-index.mjs` · `check-test-registry.mjs`（WI6）· `e2e-run.mjs`（WI10） |
+| TC | `^TC-[A-Z][A-Z0-9]*-\d{4}$` | MOD ∈ 前缀表；NNNN 恰 4 位 | 测试作者；模块内只增不改，唯一写入口 `tools/alloc-test-case.mjs` | `docs/testing/test-cases.yaml`（SSOT 登记表，信封 `test-case-registry/v1`）；`docs/testing/test-index.json` 为生成投影（flux spec 头 `tc:` + Java `_TC_` 类名），不是身份来源 | `annotated → registered → deprecated → retired`（`retired` 为墓碑终态；`deprecated`/`retired` 条目保留在登记表内且可解析） | `docs/testing/test-cases.yaml` 的 `tombstones` 区（仅撤销错误登记时使用；retired 条目保留在 `testCases`）；`docs/context/id-ledger.json` 为历史记录 | `enforced` | `gen-test-index.mjs` · `check-test-registry.mjs` · `alloc-test-case.mjs` · `check-id-lifecycle.mjs` · `check-feature-coverage.mjs` · `e2e-run.mjs`（WI10） |
 | ISSUE | `^ISSUE-[A-Z][A-Z0-9]*-\d{4}$` | MOD ∈ 前缀表 | issue 登记人（WI14 起） | `docs/issues/<mod>.issues.yaml`（WI14 交付，尚未存在） | `open → in-progress → resolved → closed → retired`（`retired` 为墓碑终态） | `docs/context/id-ledger.json`（WI14 登记表墓碑区落地后优先）；登记表交付前不入账本 | `declared` | `check-issues.mjs`（WI14）· `trace-query.mjs`（WI16） |
 | RUN | `^RUN-\d{8}T\d{6}Z(?:-[a-z0-9]+(?:-[a-z0-9]+)*)?$` | 无模块段（运行级 id）；跨仓引用 `<repo>:RUN-…` | 运行工具自动分配（WI12 `e2e-run.mjs`） | `test-results/<RUN-ID>/manifest.json`（WI12 交付） | `recorded → archived → retired`（`retired` 为墓碑终态） | `docs/context/id-ledger.json`（WI12 登记表墓碑区落地后优先）；登记表交付前不入账本 | `declared` | `e2e-run.mjs`（WI12）· `e2e-report.mjs`（WI12）· `trace-query.mjs`（WI16） |
 | ANN | `^ANN-[A-Z][A-Z0-9]*-\d{3}$` | MOD ∈ 前缀表 | 注解作者（AI/人）；模块内顺序分配 | `docs/annotations/<mod>.annotations.yaml`（4 表） | `pending → approved → retired`（`retired` 为墓碑终态） | `docs/annotations/<mod>.annotations.yaml` 的 `tombstones` 区（优先）；`docs/context/id-ledger.json` 为历史记录（旧顶层 `retired` 区已由信封取代） | `enforced` | `check-ai-annotations.mjs` · kms `ingest-annotations.mjs` |
@@ -128,7 +128,7 @@ DOC 族无 legacy 别名：文档的前身是路径身份而非旧 ID 形态；�
 
 | 状态 | 含义 | 当前族 |
 |---|---|---|
-| `enforced` | 登记表已存在且本工具校验 | FEAT、TC（标注面）、ANN、UC、US、WI、DOC |
+| `enforced` | 登记表已存在且本工具校验 | FEAT、TC、ANN、UC、US、WI、DOC |
 | `declared` | 族已登记、登记表由后续 WI 交付；工具只校验已有引用语法，不假装有登记表，也不因"未登记"报红 | ISSUE（WI14）、RUN（WI12） |
 | `external` | 登记表在 kms 仓；本仓只登记引用语法与跨仓全限定形式，不改 kms | MC、GAP |
 
@@ -191,7 +191,7 @@ npm run check:id-lifecycle:self-test
 > ID 登记表的统一信封（`schema` / `tombstones` / `aliases`、kind 表、确定性排序）见 `docs/guides/registry-schema.md`；本节只描述各族登记面与计数。
 
 - **FEAT**：20 份登记表 / 135 条（132 `accepted` / 2 `deprecated`：`SAL-USECASE-007`、`SAL-WIZARD-010` / 1 `proposed`：`CRM-CPQ-001`）。样本 `SAL-ORDER-002`。定义点 `docs/requirements/features/*.features.yaml`；引用点 flux spec 头 `feat:`（18 个 spec）；校验器 `tools/check-feature-registry.mjs`、`tools/check-ai-annotations.mjs`；消费方 `tools/gen-test-index.mjs`、`tools/check-feature-coverage.mjs`、`tools/gen-flow-report.mjs`。legacy 形态：无。
-- **TC**：`docs/testing/test-index.json` 有 `fluxSpecs` 45 条（FIN 24 / INV 12 / SAL 9），`unitTests` 0 条；Java `_TC_` 类名 0 个。样本 `TC-FIN-0002`。定义点 flux spec 头 `tc:`；生成器 `tools/gen-test-index.mjs`；`docs/testing/test-cases.yaml` 尚未存在（WI6）。
+- **TC**：`docs/testing/test-cases.yaml` 45 条（FIN 24 / INV 12 / SAL 9，全部 `active`；`type: e2e`、`automation: automated`），信封 `tombstones`/`aliases` 均为空。`docs/testing/test-index.json` 投影：`fluxSpecs` 45 条、`unitTests` 0 条；Java `_TC_` 类名 0 个。样本 `TC-FIN-0002`。定义点 = 登记表 `testCases`；写入口 `tools/alloc-test-case.mjs`；校验器 `tools/check-test-registry.mjs`；投影生成器 `tools/gen-test-index.mjs`；消费方 `tools/check-feature-coverage.mjs`、`tools/check-id-lifecycle.mjs`（登记表装载并入可解析面）。legacy 形态：无（`aliases` 区为空）。
 - **ANN**：4 份注解文件 / 5 条（`ANN-CT-001`、`ANN-FIN-001`、`ANN-INV-001`、`ANN-SAL-001`、`ANN-SAL-002`），全部 `review.status: pending`。定义点 `docs/annotations/*.annotations.yaml`；校验器 `tools/check-ai-annotations.mjs`；无生命周期状态（本规范补齐）。
 - **UC**：19 份 `docs/design/*/use-cases.md` / 199 个 `## UC-…` 定义（无重复）：191 个两位编号 + 8 个三位编号（全为 `UC-B2B-00N`）。scope token 19 个：17 个直接命中前缀表，`MAIN` / `SYS` 为 legacy，`MD` 为大小写别名。样本 `UC-PUR-01`、`UC-MAIN-01`、`UC-B2B-001`。引用面：`docs/` 内跨文档重复引用远多于定义行（`grep -rhoE 'UC-[A-Z0-9]+-[0-9]+' docs --include=*.md | wc -l`），`action-auth.xml` 的 `app:useCases`；工具 `tools/use-case-map.cjs`。
 - **US**：定义表 53 行；全文 54 处 id（`US-PL-06` 另在正文第 150 行出现）。12 个域缩写：`MD PO SO IV FN MF OP HR CT B2 LG PL`。样本 `US-PL-01`。同一 id 在 design/analysis/plan 中反复引用，故唯一性只对定义行判定。
