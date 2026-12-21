@@ -11,11 +11,13 @@
 - [x] WI-T1 裁决残余 2 条（2026-12-21 完成三次独立裁决）：SAL-USECASE-007 → deprecated（judge-2/3 多数：规格索引非特性，UC 行为被 7 条具体行全覆盖，judge-1 少数 ACCEPT 记录在案）；SAL-WIZARD-010 → deprecated + 迁移 CRM-CPQ-001（crm.features.yaml，双 judge 一致；实现面全在 module-crm）。 Owner: `docs/requirements/features/sal.features.yaml` Deliverable: 2 行 status 裁决 + 归属调整
 - [x] WI-T2 缺口特性补实现与测试：INV-AUDIT-007（设计态，audit-snapshot-cycle-count.md；实现面 snapshot 已有 TestErpInvSnapshotAndStockCheck 雏形）、CRM-CPQ-001（实现/单测已在 module-crm，需 MODULE_DIRS 扩 crm + feat:featId 锚点 + test-index 标注后方可 full；SAL-USECASE-007 已 deprecated 移出缺口面）。 Owner: `docs/requirements/features/` Deliverable: 缺口特性实现侧锚点接线完成，feature-coverage.json none=0（CRM-CPQ-001 / INV-AUDIT-007 均 impl-only——测试面为存量无 TC 标记，规范零存量改造，full 需未来新测试承载 TC）；周期盘点（CycleCountTask）实现维持 owner doc 触发条件门控（真实业务需求 + ABC 数据就绪），不在本 WI 实现面
 
-### M2 一致性发现治理（数据源：kms consistency-report.json 2912 findings）
+### M2 一致性发现治理（数据源：kms consistency-report.json；T3~T5 已按双 judge 共识完成口径治理，kms mk5c 1d994bb）
 
-- [ ] WI-T3 MC-01 label-mismatch 1903 条分域治理：以 xmeta displayName 为权威或确认 view 覆盖合法（分批 per-domain）。 Owner: `module-*/erp-*-meta` Deliverable: MC-01 error/warn 归零或逐条裁定登记
-- [ ] WI-T4 MC-01 unknown-view-field 78 条（custom="true" UI 字段）裁定：合法 UI-only（登记白名单）vs 应入 xmeta。 Owner: `tools/check-model-consistency.mjs` severityPolicy Deliverable: 白名单/迁移清单
-- [ ] WI-T5 MC-05 CRUD 表单矛盾 823 条治理：add/edit 表单展示 insertable/updatable=false 审计字段的分域清理（161 error 优先）。 Owner: `module-*/erp-*-web` Deliverable: error 归零
+- [ ] WI-T3R 残余评审（数据支撑：consistency-report 计数器）：非 substring paraphrase 1360 warn 分域评审（含 ErpAstAssetCategory 科目标签语义分歧家族）+ add-edit-layout-divergence 1 处修复。 Owner: `module-*/erp-*-meta|web` Deliverable: 逐条裁定登记（评审批次）
+
+- [x] WI-T3 MC-01 label 口径治理（kms mk5c 1d994bb，双 judge 共识 POLICY-ADJUST）：同语言配对修复（跨语言 112 转计数-only 诊断）、substring 1163→info、真实 paraphrase 1360 warn 保留 + 每实体计数器（ErpAstAssetCategory 科目标签族等残余 → 残余评审 backlog 行）。 Owner: `tools/check-model-consistency.mjs`（kms） Deliverable: 口径修复 + 计数器在案
+- [x] WI-T4 unknown-view-field 78 条全量核实：78/78 均带 custom="true"（约定文档 page-structure-patterns.md:243）→ 拆分 custom-view-field@info（36）+ 无标记 unknown-view-field 保持 error（43，当前全为 grid 侧真实信号）。 Owner: `tools/check-model-consistency.mjs`（kms mk5c） Deliverable: 代码拆分 + 计数器
+- [x] WI-T5 MC-05 CRUD 表单矛盾治理（kms mk5c）：审计/系统列（1311 条 insertable=false&&updatable=false）→ audit-*-info@info；crud-insert/update-contradiction 归 0；readonly-mandatory 108 warn 保留（测量推翻 updatable=false 预判，诚实偏差在案）；新增 add-edit-layout-divergence 规则（真发现 1：ErpInvLandedCost）+ x:prototype 解析。 Owner: `tools/check-model-consistency.mjs`（kms） Deliverable: error 归零 + 分歧规则
 - [ ] WI-T6 84 条 dangling ext:dict refs（erp/doc-status、wf/approve-status 等占位/未定义字典）补齐或替换（kms gap-registry 已回链 field 级）。 Owner: `module-*/model/*.orm.xml` Deliverable: danglingDictRefs=0（ORM 保护区，plan-first + 按保护区表）
 
 ## 关联

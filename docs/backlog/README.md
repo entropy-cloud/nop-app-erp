@@ -11,7 +11,7 @@
 | 优先级 | 工作项 | 路线图 | 状态 | AI 自主权 |
 |--------|--------|--------|------|-----------|
 | P1 | 特性追溯 follow-up：WI-T1 已完成（USECASE deprecated / WIZARD 迁移 CRM-CPQ-001）+ WI-T2 缺口特性补实现与测试（INV-AUDIT-007、CRM-CPQ-001 接线，none=0） | `feature-traceability-followup-roadmap.md` | todo（WI-T1~T2） | `plan-first` |
-| P2 | 特性追溯 follow-up：WI-T3~T5 MC 一致性发现分域治理（label-mismatch 1903 / unknown-view-field 78 / CRUD 表单矛盾 823，数据源 kms consistency-report）+ WI-T6 84 dangling dict refs 补齐（ORM 保护区） | `feature-traceability-followup-roadmap.md` | todo（WI-T3~T6） | `plan-first`（T6 另按保护区表） |
+| P2 | 特性追溯 follow-up：WI-T3R 残余评审（paraphrase 1360 warn 分域 + ErpInvLandedCost 布局分歧修复，计数器在 kms consistency-report）+ WI-T6 84 dangling dict refs 补齐（ORM 保护区） | `feature-traceability-followup-roadmap.md` | todo（WI-T3R/T6；T3~T5 ✅ done kms mk5c 1d994bb） | `plan-first`（T6 另按保护区表） |
 | P0 | 历史 successor/follow-up 收口（确诊缺陷收口 + ai-check 残量 + 一致性裁决，M1-M3 共 8 工作项；watch 存量注册面 §9） | `successor-followup-closure-roadmap.md` | todo（WI-01~08） | `plan-first`（WI-01 auth 保护区 / WI-02 涉 shell 双批准） |
 | P0 | CRUD 全 18 域（Milestone 1-3） | `crud-roadmap.md` | ✅ done | `implement` |
 | P1 | 核心业务循环（进销存+财务） | `core-business-roadmap.md` M1 | ✅ done | `plan-first` |
