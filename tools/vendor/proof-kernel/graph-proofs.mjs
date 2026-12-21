@@ -22,7 +22,8 @@
  *   P4 可终结：无终态 → VACUOUS-BY-CONSTRUCTION(no-final-state, approx=under)；
  *      困局 → FAIL(reach, witness=trapped 清单)
  *   P5 确定性：零迁移 → NOT-APPLICABLE(no-transitions)；无同 (state,event) 多边组 →
- *      NOT-APPLICABLE(no-shadow-candidates)；遮蔽 → FAIL(safety, message=遮蔽组清单)
+ *      NOT-APPLICABLE(no-shadow-candidates)；同组至少一条带守卫 → FAIL(safety, 遮蔽组清单)；
+ *      同组全部无守卫 → NOT-APPLICABLE(multi-target-no-guards)（多目标动作，非守卫遮蔽）
  * 结构校验：initial 存在、edge.target ∈ states（违例 FAIL(safety)）。
  * 真实 FAIL 不被四态化吞掉（基线判定不消失）；依赖推断终态的改标由检查器层（fsm-check）完成。
  */
@@ -43,7 +44,7 @@ function judgment(checks, id, verdict, extra = {}) {
   });
 }
 
-export function exhaustiveGraphChecks({ id = 'graph', states, initial, finals, edges, hasGuard = null }) {
+export function exhaustiveGraphChecks({ id = 'graph', states, initial, finals, edges, hasGuard = null, declaredOnly = new Set() }) {
   void id;
   const checks = [];
   const stateIds = states instanceof Set ? states : new Set(states);
@@ -93,9 +94,19 @@ export function exhaustiveGraphChecks({ id = 'graph', states, initial, finals, e
         }
       }
     }
-    const unreachable = [...stateIds].filter((s) => !reach.has(s));
+    const allUnreachable = [...stateIds].filter((s) => !reach.has(s));
+    // declared-only（仅枚举声明、无迁移引用）不是缺陷：单列，不阻塞（G2-WI4）。
+    const declaredOnlySet = declaredOnly instanceof Set ? declaredOnly : new Set(declaredOnly);
+    const declaredOnlyUnreachable = allUnreachable.filter((s) => declaredOnlySet.has(s)).sort();
+    const unreachable = allUnreachable.filter((s) => !declaredOnlySet.has(s));
     const guarded = !!hasGuard && edges.some((e) => hasGuard(e));
-    if (unreachable.length) {
+    if (!unreachable.length && declaredOnlyUnreachable.length) {
+      judgment(checks, 'P1 可达性', 'NOT-APPLICABLE', {
+        reason: 'declared-only',
+        approx: undefined,
+        message: `declared-only: [${declaredOnlyUnreachable.join(',')}]`,
+      });
+    } else if (unreachable.length) {
       judgment(checks, 'P1 可达性', 'FAIL', {
         polarity: 'reach',
         approx: guarded ? 'over' : 'exact',
@@ -179,9 +190,11 @@ export function exhaustiveGraphChecks({ id = 'graph', states, initial, finals, e
       multiGroups++;
       const guards = hasGuard ? list.filter((e) => hasGuard(e)).length : 0;
       if (guards > 0) {
+        // 至少一条带守卫：同 (state,event) 下守卫可能重叠或被无守卫边遮蔽 → 真正的遮蔽候选
         guardedGroups++;
         shadowed.push(k);
       } else {
+        // 全部无守卫：这是多目标动作（目标由处理器/方向决定），不是守卫遮蔽
         multiTargetNoGuard++;
       }
     }
