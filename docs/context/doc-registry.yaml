@@ -289,7 +289,8 @@ documents:
     path: docs/context/ai-autonomy-policy.md
     status: active
     owner: common
-    features: []
+    features:
+      - COMMON-AI_AUTONOMY-001
   - id: DOC-0059
     path: docs/context/codebase-map.md
     status: active
@@ -299,17 +300,20 @@ documents:
     path: docs/context/conventions.md
     status: active
     owner: common
-    features: []
+    features:
+      - COMMON-CONVENTIONS-002
   - id: DOC-0061
     path: docs/context/feature-module-prefixes.md
     status: active
     owner: common
-    features: []
+    features:
+      - COMMON-PREFIX-003
   - id: DOC-0062
     path: docs/context/id-namespaces.md
     status: active
     owner: common
-    features: []
+    features:
+      - COMMON-ID_GOVERNANCE-005
   - id: DOC-0063
     path: docs/context/project-context.md
     status: active
@@ -319,7 +323,8 @@ documents:
     path: docs/context/source-of-truth-and-precedence.md
     status: active
     owner: common
-    features: []
+    features:
+      - COMMON-TRUTH_SOURCE-004
   - id: DOC-0065
     path: docs/design/README.md
     status: active
@@ -344,22 +349,26 @@ documents:
     path: docs/design/aps/alternative-routing.md
     status: active
     owner: aps
-    features: []
+    features:
+      - APS-ROUTING-005
   - id: DOC-0070
     path: docs/design/aps/auto-dispatch.md
     status: active
     owner: aps
-    features: []
+    features:
+      - APS-DISPATCH-006
   - id: DOC-0071
     path: docs/design/aps/constraint-based-planning.md
     status: active
     owner: aps
-    features: []
+    features:
+      - APS-CONSTRAINT-003
   - id: DOC-0072
     path: docs/design/aps/scheduling.md
     status: active
     owner: aps
-    features: []
+    features:
+      - APS-SCHEDULING-001
   - id: DOC-0073
     path: docs/design/aps/seed-data.md
     status: active
@@ -369,7 +378,8 @@ documents:
     path: docs/design/aps/state-machine.md
     status: active
     owner: aps
-    features: []
+    features:
+      - APS-OPERATION_ORDER-002
   - id: DOC-0075
     path: docs/design/aps/ui-patterns.md
     status: active
@@ -379,7 +389,8 @@ documents:
     path: docs/design/aps/use-cases.md
     status: active
     owner: aps
-    features: []
+    features:
+      - APS-ATP-004
   - id: DOC-0077
     path: docs/design/assets/README.md
     status: active
@@ -449,12 +460,14 @@ documents:
     path: docs/design/b2b/asn-processing.md
     status: active
     owner: b2b
-    features: []
+    features:
+      - B2B-ASN-002
   - id: DOC-0090
     path: docs/design/b2b/edi-formats.md
     status: active
     owner: b2b
-    features: []
+    features:
+      - B2B-EDI-003
   - id: DOC-0091
     path: docs/design/b2b/managed-file-transfer.md
     status: active
@@ -464,7 +477,8 @@ documents:
     path: docs/design/b2b/partner-onboarding.md
     status: active
     owner: b2b
-    features: []
+    features:
+      - B2B-PARTNER-001
   - id: DOC-0093
     path: docs/design/b2b/seed-data.md
     status: active
@@ -504,12 +518,14 @@ documents:
     path: docs/design/contract/approval-workflow.md
     status: active
     owner: ct
-    features: []
+    features:
+      - CT-APPROVAL-001
   - id: DOC-0101
     path: docs/design/contract/contract-repository.md
     status: active
     owner: ct
-    features: []
+    features:
+      - CT-REPOSITORY-002
   - id: DOC-0102
     path: docs/design/contract/e-signature.md
     status: active
@@ -524,12 +540,14 @@ documents:
     path: docs/design/contract/state-machine.md
     status: active
     owner: ct
-    features: []
+    features:
+      - CT-LIFECYCLE-003
   - id: DOC-0105
     path: docs/design/contract/ui-patterns.md
     status: active
     owner: ct
-    features: []
+    features:
+      - CT-TEMPLATE-004
   - id: DOC-0106
     path: docs/design/contract/use-cases.md
     status: active
@@ -539,12 +557,15 @@ documents:
     path: docs/design/contract/volume-discount.md
     status: active
     owner: ct
-    features: []
+    features:
+      - CT-REBATE-005
   - id: DOC-0108
     path: docs/design/crm/README.md
     status: active
     owner: crm
-    features: []
+    features:
+      - CRM-CONVERSION-009
+      - CRM-LEAD-003
   - id: DOC-0109
     path: docs/design/crm/cpq.md
     status: active
@@ -556,27 +577,32 @@ documents:
     path: docs/design/crm/lead-scoring.md
     status: active
     owner: crm
-    features: []
+    features:
+      - CRM-LEAD_SCORE-004
   - id: DOC-0111
     path: docs/design/crm/lead-waterfall.md
     status: active
     owner: crm
-    features: []
+    features:
+      - CRM-FUNNEL-005
   - id: DOC-0112
     path: docs/design/crm/marketing.md
     status: active
     owner: crm
-    features: []
+    features:
+      - CRM-MARKETING-002
   - id: DOC-0113
     path: docs/design/crm/sales-forecast.md
     status: active
     owner: crm
-    features: []
+    features:
+      - CRM-FORECAST-006
   - id: DOC-0114
     path: docs/design/crm/sales-sequence.md
     status: active
     owner: crm
-    features: []
+    features:
+      - CRM-SEQUENCE-007
   - id: DOC-0115
     path: docs/design/crm/seed-data.md
     status: active
@@ -591,12 +617,15 @@ documents:
     path: docs/design/crm/territory.md
     status: active
     owner: crm
-    features: []
+    features:
+      - CRM-QUOTA-011
+      - CRM-TERRITORY-008
   - id: DOC-0118
     path: docs/design/crm/ui-patterns.md
     status: active
     owner: crm
-    features: []
+    features:
+      - CRM-EVENT-010
   - id: DOC-0119
     path: docs/design/crm/use-cases.md
     status: active
@@ -611,22 +640,28 @@ documents:
     path: docs/design/customer-service/README.md
     status: active
     owner: cs
-    features: []
+    features:
+      - CS-KB-007
+      - CS-QUALITY-010
+      - CS-TICKET-005
   - id: DOC-0122
     path: docs/design/customer-service/canned-response.md
     status: active
     owner: cs
-    features: []
+    features:
+      - CS-CANNED-001
   - id: DOC-0123
     path: docs/design/customer-service/csat.md
     status: active
     owner: cs
-    features: []
+    features:
+      - CS-CSAT-002
   - id: DOC-0124
     path: docs/design/customer-service/entitlement.md
     status: active
     owner: cs
-    features: []
+    features:
+      - CS-ENTITLEMENT-004
   - id: DOC-0125
     path: docs/design/customer-service/seed-data.md
     status: active
@@ -636,12 +671,14 @@ documents:
     path: docs/design/customer-service/service-catalog.md
     status: active
     owner: cs
-    features: []
+    features:
+      - CS-CATALOG-008
   - id: DOC-0127
     path: docs/design/customer-service/sla.md
     status: active
     owner: cs
-    features: []
+    features:
+      - CS-SLA-009
   - id: DOC-0128
     path: docs/design/customer-service/state-machine.md
     status: active
@@ -651,7 +688,8 @@ documents:
     path: docs/design/customer-service/time-tracking.md
     status: active
     owner: cs
-    features: []
+    features:
+      - CS-TIME-006
   - id: DOC-0130
     path: docs/design/customer-service/ui-patterns.md
     status: active
@@ -672,6 +710,7 @@ documents:
     status: active
     owner: common
     features:
+      - CS-DASHBOARD-003
       - FIN-DASHBOARD-008
       - INV-DASHBOARD-008
       - MFG-DASHBOARD-001
@@ -698,12 +737,14 @@ documents:
     path: docs/design/drp/README.md
     status: active
     owner: drp
-    features: []
+    features:
+      - DRP-SCENARIO-004
   - id: DOC-0138
     path: docs/design/drp/cross-dock.md
     status: active
     owner: drp
-    features: []
+    features:
+      - DRP-CROSS_DOCK-001
   - id: DOC-0139
     path: docs/design/drp/lead-time-tracking.md
     status: active
@@ -713,7 +754,8 @@ documents:
     path: docs/design/drp/safety-stock-optimization.md
     status: active
     owner: drp
-    features: []
+    features:
+      - DRP-SAFETY_STOCK-002
   - id: DOC-0141
     path: docs/design/drp/seed-data.md
     status: active
@@ -723,7 +765,8 @@ documents:
     path: docs/design/drp/state-machine.md
     status: active
     owner: drp
-    features: []
+    features:
+      - DRP-PLAN-003
   - id: DOC-0143
     path: docs/design/drp/ui-patterns.md
     status: active
@@ -881,32 +924,41 @@ documents:
     path: docs/design/human-resource/README.md
     status: active
     owner: hr
-    features: []
+    features:
+      - HR-ATTENDANCE-005
+      - HR-EMPLOYEE-002
+      - HR-LEAVE-007
+      - HR-TIMESHEET-008
   - id: DOC-0172
     path: docs/design/human-resource/competency-management.md
     status: active
     owner: hr
-    features: []
+    features:
+      - HR-COMPETENCY-004
   - id: DOC-0173
     path: docs/design/human-resource/employee-survey.md
     status: active
     owner: hr
-    features: []
+    features:
+      - HR-SURVEY-003
   - id: DOC-0174
     path: docs/design/human-resource/payroll-simulation.md
     status: active
     owner: hr
-    features: []
+    features:
+      - HR-PAYROLL_SIM-006
   - id: DOC-0175
     path: docs/design/human-resource/payroll.md
     status: active
     owner: hr
-    features: []
+    features:
+      - HR-PAYROLL-001
   - id: DOC-0176
     path: docs/design/human-resource/recruitment.md
     status: active
     owner: hr
-    features: []
+    features:
+      - HR-RECRUITMENT-009
   - id: DOC-0177
     path: docs/design/human-resource/seed-data.md
     status: active
@@ -916,7 +968,8 @@ documents:
     path: docs/design/human-resource/shift-scheduling.md
     status: active
     owner: hr
-    features: []
+    features:
+      - HR-SHIFT-010
   - id: DOC-0179
     path: docs/design/human-resource/state-machine.md
     status: active
@@ -1018,7 +1071,8 @@ documents:
     path: docs/design/logistics/carrier-integration.md
     status: active
     owner: log
-    features: []
+    features:
+      - LOG-CARRIER-002
   - id: DOC-0197
     path: docs/design/logistics/delivery-window.md
     status: active
@@ -1033,7 +1087,8 @@ documents:
     path: docs/design/logistics/state-machine.md
     status: active
     owner: log
-    features: []
+    features:
+      - LOG-SHIPMENT-001
   - id: DOC-0200
     path: docs/design/logistics/ui-patterns.md
     status: active
@@ -1207,7 +1262,8 @@ documents:
     path: docs/design/notify/README.md
     status: active
     owner: notify
-    features: []
+    features:
+      - NOTIFY-NOTIFICATION-001
   - id: DOC-0232
     path: docs/design/notify/inbox-patterns.md
     status: active

@@ -1,6 +1,36 @@
 # 机器可读 SSOT，人工编辑须过校验器：node tools/check-feature-registry.mjs
 schema: feature-registry/v1
 module: aps
-features: []  # 待 WI-F4 排期盘点
+features:
+  - id: APS-ATP-004
+    title: ATP/CTP 交期承诺
+    status: accepted
+    owner-doc: docs/design/aps/use-cases.md
+    acceptance: 销售订单审核时可经模拟排产获得 ATP/CTP 可承诺交期
+  - id: APS-CONSTRAINT-003
+    title: 约束排产与 TOC 瓶颈
+    status: accepted
+    owner-doc: docs/design/aps/constraint-based-planning.md
+    acceptance: 工作中心停机/刀具寿命/人员等约束可维护并在排产时扣减可用时段，瓶颈识别与 TOC 拉动式排产可运行
+  - id: APS-DISPATCH-006
+    title: 自动派工
+    status: accepted
+    owner-doc: docs/design/aps/auto-dispatch.md
+    acceptance: 派工规则可配置并自动派工，齐套与操作工可用检查通过后写派工日志，支持保持与手动派工
+  - id: APS-OPERATION_ORDER-002
+    title: 工序工单管理
+    status: accepted
+    owner-doc: docs/design/aps/state-machine.md
+    acceptance: 工序工单可从主工单创建并按 DRAFT→PLANNED→IN_PROGRESS→FINISHED/CANCELLED 流转，排产结果回写时间字段
+  - id: APS-ROUTING-005
+    title: 替代工艺路线
+    status: accepted
+    owner-doc: docs/design/aps/alternative-routing.md
+    acceptance: 替代工艺路线可维护，排产时按主选/替代与换模差异自动选择或过载降级，并支持人工强制指定
+  - id: APS-SCHEDULING-001
+    title: 工序级有限产能排产
+    status: accepted
+    owner-doc: docs/design/aps/scheduling.md
+    acceptance: 前向/后向排产按有限产能与前置工序约束生成工序时间，插单/急单可区间重排，排产方案可发布归档
 tombstones: []
 aliases: []

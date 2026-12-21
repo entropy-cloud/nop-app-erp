@@ -1,0 +1,31 @@
+# 机器可读 SSOT，人工编辑须过校验器：node tools/check-feature-registry.mjs
+schema: feature-registry/v1
+module: common
+features:
+  - id: COMMON-AI_AUTONOMY-001
+    title: AI 自主分级与保护区治理
+    status: accepted
+    owner-doc: docs/context/ai-autonomy-policy.md
+    acceptance: 代理按自主级别行动，保护区域内的操作必须先获批，审查者不可用时按政策降级或停止
+  - id: COMMON-CONVENTIONS-002
+    title: 项目工程约定与验证规则
+    status: accepted
+    owner-doc: docs/context/conventions.md
+    acceptance: 文件输入输出、审查/Bug/注释/i18n/验证/时间 API 约定成文并可被评审与验证命令执行
+  - id: COMMON-ID_GOVERNANCE-005
+    title: ID 命名空间与生命周期治理
+    status: accepted
+    owner-doc: docs/context/id-namespaces.md
+    acceptance: 每个 ID 族有语法/owner/状态机/墓碑与别名规则，账本记录历史且校验器按族表强制执行
+  - id: COMMON-PREFIX-003
+    title: 特性模块前缀规范
+    status: accepted
+    owner-doc: docs/context/feature-module-prefixes.md
+    acceptance: 特性 ID 的 MOD 段只能取前缀表的 20 个 token，登记表校验器按该表解析并通过
+  - id: COMMON-TRUTH_SOURCE-004
+    title: 真相源与优先级
+    status: accepted
+    owner-doc: docs/context/source-of-truth-and-precedence.md
+    acceptance: 按问题类型可查到唯一 owner 文档，冲突按优先级解决，文档登记表与特性登记表保持一致
+tombstones: []
+aliases: []

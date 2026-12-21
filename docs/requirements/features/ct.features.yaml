@@ -1,6 +1,31 @@
 # 机器可读 SSOT，人工编辑须过校验器：node tools/check-feature-registry.mjs
 schema: feature-registry/v1
 module: ct
-features: []  # 待 WI-F4 排期盘点
+features:
+  - id: CT-APPROVAL-001
+    title: 合同审批工作流
+    status: accepted
+    owner-doc: docs/design/contract/approval-workflow.md
+    acceptance: 合同审批矩阵可按金额/类型配置，审批记录逐级留痕，审批通过后合同可激活
+  - id: CT-LIFECYCLE-003
+    title: 合同全生命周期与版本管理
+    status: accepted
+    owner-doc: docs/design/contract/state-machine.md
+    acceptance: 合同按起草→签署→执行→到期/终止流转，变更生成新版本并可 diff 对比，开票计划随版本联动
+  - id: CT-REBATE-005
+    title: 合同批量折扣与返利
+    status: accepted
+    owner-doc: docs/design/contract/volume-discount.md
+    acceptance: 返利协议按阶梯累计、按期计提并可结算过账，合同消费行可汇总
+  - id: CT-REPOSITORY-002
+    title: 合同仓库与全文检索
+    status: accepted
+    owner-doc: docs/design/contract/contract-repository.md
+    acceptance: 合同文档可归档存储并按全文检索命中，文档版本与合同版本可关联查询
+  - id: CT-TEMPLATE-004
+    title: 合同模板管理
+    status: accepted
+    owner-doc: docs/design/contract/ui-patterns.md
+    acceptance: 合同模板可维护并用于生成合同正文与版本
 tombstones: []
 aliases: []

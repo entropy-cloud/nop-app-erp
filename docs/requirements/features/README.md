@@ -61,7 +61,7 @@ aliases: []                 # 别名区：legacy id → canonical/successor id
 
 ## 4. 工具
 
-- `node tools/extract-features.mjs [--module=<mod>] [--out=<path>]`——从 `docs/requirements/**/*.md`、`docs/design/**/*.md` 标题抽取候选清单到 `docs/requirements/features/_candidates.md`（生成物，禁止手编辑；人工确认结果写入 `<mod>.features.yaml`）。
+- `node tools/extract-features.mjs [--module=<mod>] [--out=<path>]`——从 `docs/requirements/**/*.md`、`docs/design/**/*.md`、`docs/context/**/*.md`（路径优先映射 common）标题抽取候选清单到 `docs/requirements/features/_candidates.md`（生成物，禁止手编辑；人工确认结果写入 `<mod>.features.yaml`）。
 - `node tools/check-feature-registry.mjs [--adjudication] [--self-test]`——校验全部登记表（ID 格式 / 全局唯一 / owner-doc 存在 / status 枚举 / 前缀在表内 / schema 完整）；`--adjudication` 追加候选↔账本↔登记表三方对账（§5）；`--self-test` 故障注入自检。
 
 ## 5. 候选与裁决账本（`_adjudication.yaml`）

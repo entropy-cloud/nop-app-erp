@@ -1,6 +1,26 @@
 # 机器可读 SSOT，人工编辑须过校验器：node tools/check-feature-registry.mjs
 schema: feature-registry/v1
 module: drp
-features: []  # 待 WI-F4 排期盘点
+features:
+  - id: DRP-CROSS_DOCK-001
+    title: DRP 越库
+    status: accepted
+    owner-doc: docs/design/drp/cross-dock.md
+    acceptance: DRP 计划行可标记越库并生成越库单，越库任务与预约可执行
+  - id: DRP-PLAN-003
+    title: DRP 计划运行与补货
+    status: accepted
+    owner-doc: docs/design/drp/state-machine.md
+    acceptance: DRP 计划头/行按草稿→审批→释放流转，净需求计算生成补货建议并可自动生成补货单
+  - id: DRP-SAFETY_STOCK-002
+    title: 安全库存优化与提前期跟踪
+    status: accepted
+    owner-doc: docs/design/drp/safety-stock-optimization.md
+    acceptance: 按历史需求与提前期计算建议安全库存，可确认回写参数，并跟踪供应商提前期与评分
+  - id: DRP-SCENARIO-004
+    title: DRP 多场景仿真与正式计划提升
+    status: accepted
+    owner-doc: docs/design/drp/README.md
+    acceptance: 场景/版本/参数变体可维护并运行仿真，仿真结果可提升为正式计划
 tombstones: []
 aliases: []

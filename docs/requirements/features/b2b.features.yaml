@@ -1,6 +1,21 @@
 # 机器可读 SSOT，人工编辑须过校验器：node tools/check-feature-registry.mjs
 schema: feature-registry/v1
 module: b2b
-features: []  # 待 WI-F4 排期盘点
+features:
+  - id: B2B-ASN-002
+    title: ASN 入站处理与收货匹配
+    status: accepted
+    owner-doc: docs/design/b2b/asn-processing.md
+    acceptance: 入站 ASN 可解析并匹配采购订单，匹配成功后自动收货，失败可重试并留日志
+  - id: B2B-EDI-003
+    title: EDI 格式与报文集成
+    status: accepted
+    owner-doc: docs/design/b2b/edi-formats.md
+    acceptance: EDI 格式可配置，出入站报文可生成/解析并落 EDI 文档与日志，代码映射与 webhook 集成、错误重试可用
+  - id: B2B-PARTNER-001
+    title: B2B 合作伙伴上线与 MFT
+    status: accepted
+    owner-doc: docs/design/b2b/partner-onboarding.md
+    acceptance: 合作伙伴档案与凭证可维护，托管文件传输（MFT）配置与证书可用，上线流程可走通
 tombstones: []
 aliases: []

@@ -131,6 +131,153 @@
 - `B2B-C19_B2B-018` C19 B2B ASN 自动收货与物流到岸成本
   - source: docs/design/integration-testing.md:519
 
+## COMMON
+
+- `COMMON-AI-001` AI 自主政策
+  - source: docs/context/ai-autonomy-policy.md:1
+- `COMMON-DOC-002` 目的
+  - source: docs/context/ai-autonomy-policy.md:3
+  - source: docs/context/codebase-map.md:3
+  - source: docs/context/conventions.md:3
+  - source: docs/context/project-context.md:3
+  - source: docs/context/source-of-truth-and-precedence.md:3
+- `COMMON-DOC-003` 自主级别
+  - source: docs/context/ai-autonomy-policy.md:13
+- `COMMON-DOC-004` 审查者可用性
+  - source: docs/context/ai-autonomy-policy.md:25
+- `COMMON-AI-005` AI 无需询问即可继续的情况
+  - source: docs/context/ai-autonomy-policy.md:39
+- `COMMON-AI-006` AI 必须询问或停止的情况
+  - source: docs/context/ai-autonomy-policy.md:50
+- `COMMON-DOC-007` 保护区域
+  - source: docs/context/ai-autonomy-policy.md:61
+- `COMMON-DOC-008` 待办事项选择规则
+  - source: docs/context/ai-autonomy-policy.md:90
+- `COMMON-DOC-009` 代码库映射
+  - source: docs/context/codebase-map.md:1
+- `COMMON-DOC-010` 当前结构
+  - source: docs/context/codebase-map.md:9
+- `COMMON-DOC-011` 入口点
+  - source: docs/context/codebase-map.md:19
+- `COMMON-ORM-012` ORM 模型清单
+  - source: docs/context/codebase-map.md:32
+- `COMMON-DOC-013` 常见变更路由
+  - source: docs/context/codebase-map.md:56
+- `COMMON-DOC-014` 大型或脆弱文件
+  - source: docs/context/codebase-map.md:68
+- `COMMON-DOC-015` 项目特定搜索提示
+  - source: docs/context/codebase-map.md:76
+- `COMMON-DOC-016` 更新规则
+  - source: docs/context/codebase-map.md:82
+- `COMMON-DOC-017` 项目约定
+  - source: docs/context/conventions.md:1
+- `COMMON-DOC-018` 文件输入/输出
+  - source: docs/context/conventions.md:9
+- `COMMON-DOC-019` 设计拆分
+  - source: docs/context/conventions.md:16
+- `COMMON-DOC-020` 审查规则
+  - source: docs/context/conventions.md:22
+- `COMMON-BUG-021` Bug 规则
+  - source: docs/context/conventions.md:30
+- `COMMON-DOC-022` 注释策略
+  - source: docs/context/conventions.md:35
+- `COMMON-I18N-023` i18n 与日志语言
+  - source: docs/context/conventions.md:40
+- `COMMON-DOC-024` 验证规则
+  - source: docs/context/conventions.md:49
+- `COMMON-API-025` 时间 API 使用约定
+  - source: docs/context/conventions.md:56
+- `COMMON-DOC-026` 特性模块前缀表 唯一规范
+  - source: docs/context/feature-module-prefixes.md:1
+- `COMMON-DOC-027` 规则
+  - source: docs/context/feature-module-prefixes.md:8
+- `COMMON-DOC-028` 前缀表
+  - source: docs/context/feature-module-prefixes.md:14
+- `COMMON-ID-029` ID 命名空间、生命周期与墓碑规范 唯一规范面
+  - source: docs/context/id-namespaces.md:1
+- `COMMON-DOC-030` 1. 范围与身份不变量
+  - source: docs/context/id-namespaces.md:10
+- `COMMON-DOC-031` 2. 族表 机器可读
+  - source: docs/context/id-namespaces.md:29
+- `COMMON-LEGACY-032` 3. Legacy 别名登记 机器可读
+  - source: docs/context/id-namespaces.md:49
+- `COMMON-DOC-033` 4. 生命周期、墓碑与别名规则
+  - source: docs/context/id-namespaces.md:85
+- `COMMON-DOC-034` 4.1 状态与非终态
+  - source: docs/context/id-namespaces.md:87
+- `COMMON-DOC-035` 4.2 墓碑必填字段
+  - source: docs/context/id-namespaces.md:95
+- `COMMON-ID_TOKEN-036` 4.3 别名 id 级与 token 级
+  - source: docs/context/id-namespaces.md:106
+- `COMMON-DOC-037` 4.4 跨仓全限定
+  - source: docs/context/id-namespaces.md:112
+- `COMMON-DOC-038` 4.5 编号、大小写与宽度
+  - source: docs/context/id-namespaces.md:118
+- `COMMON-DOC-039` 5. 执行与强制
+  - source: docs/context/id-namespaces.md:125
+- `COMMON-ENFORCEMENT-040` 5.1 enforcement 三态
+  - source: docs/context/id-namespaces.md:127
+- `COMMON-DOCS_CONTEXT-041` 5.2 账本协议  docs/context/id-ledger.json
+  - source: docs/context/id-namespaces.md:137
+- `COMMON-REPORT_ONLY-042` 5.3 退出码与 report-only 边界
+  - source: docs/context/id-namespaces.md:162
+- `COMMON-DOC-043` 5.4 工具接入
+  - source: docs/context/id-namespaces.md:174
+- `COMMON-DOC-044` 6. 族证据指针 2026-12-21 实仓复核
+  - source: docs/context/id-namespaces.md:187
+- `COMMON-DOC-045` 7. 变更控制
+  - source: docs/context/id-namespaces.md:205
+- `COMMON-DOC-046` 项目上下文
+  - source: docs/context/project-context.md:1
+- `COMMON-DOC-047` 项目标识
+  - source: docs/context/project-context.md:9
+- `COMMON-DOC-048` 当前技术基线
+  - source: docs/context/project-context.md:22
+- `COMMON-DOC-049` 当前项目阶段
+  - source: docs/context/project-context.md:28
+- `COMMON-DOC-050` 验证命令
+  - source: docs/context/project-context.md:37
+- `COMMON-DOC-051` 当前使用的可选层
+  - source: docs/context/project-context.md:59
+- `COMMON-AI-052` AI 阻塞条件
+  - source: docs/context/project-context.md:71
+- `COMMON-AI-053` AI 代理注意事项
+  - source: docs/context/project-context.md:83
+- `COMMON-DOC-054` 已知失败模式 速查
+  - source: docs/context/project-context.md:92
+- `COMMON-DOC-055` 真相源与优先级
+  - source: docs/context/source-of-truth-and-precedence.md:1
+- `COMMON-DOC-056` 按问题划分的优先级
+  - source: docs/context/source-of-truth-and-precedence.md:9
+- `COMMON-DOC-057` 现在应该构建什么？
+  - source: docs/context/source-of-truth-and-precedence.md:11
+- `COMMON-DOC-058` 当前支持的应用行为是什么？
+  - source: docs/context/source-of-truth-and-precedence.md:28
+- `COMMON-DOC-059` 当前支持的技术结构是什么？
+  - source: docs/context/source-of-truth-and-precedence.md:39
+- `COMMON-DOC-060` 数据库真相是什么？
+  - source: docs/context/source-of-truth-and-precedence.md:49
+- `COMMON-API-061` API 契约真相是什么？
+  - source: docs/context/source-of-truth-and-precedence.md:66
+- `COMMON-DOC-062` 外部集成真相是什么？
+  - source: docs/context/source-of-truth-and-precedence.md:76
+- `COMMON-DOC-063` 环境/部署真相是什么？
+  - source: docs/context/source-of-truth-and-precedence.md:87
+- `COMMON-ID-064` ID 身份真相是什么？
+  - source: docs/context/source-of-truth-and-precedence.md:99
+- `COMMON-DOC-065` 此切片应如何执行和关闭？
+  - source: docs/context/source-of-truth-and-precedence.md:111
+- `COMMON-DOC-066` 执行期间实际发生了什么？
+  - source: docs/context/source-of-truth-and-precedence.md:121
+- `COMMON-AI-067` 未来 AI 会话应从重复失败中学到什么？
+  - source: docs/context/source-of-truth-and-precedence.md:134
+- `COMMON-DOC-068` 冲突解决
+  - source: docs/context/source-of-truth-and-precedence.md:146
+- `COMMON-DOC-069` 遗留或过时文档模式
+  - source: docs/context/source-of-truth-and-precedence.md:155
+- `COMMON-DOC-070` 简单经验法则
+  - source: docs/context/source-of-truth-and-precedence.md:165
+
 ## CRM
 
 - `CRM-CRM-001` CRM

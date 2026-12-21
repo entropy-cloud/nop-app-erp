@@ -1,6 +1,16 @@
 # 机器可读 SSOT，人工编辑须过校验器：node tools/check-feature-registry.mjs
 schema: feature-registry/v1
 module: log
-features: []  # 待 WI-F4 排期盘点
+features:
+  - id: LOG-CARRIER-002
+    title: 承运商管理与网关集成
+    status: accepted
+    owner-doc: docs/design/logistics/carrier-integration.md
+    acceptance: 承运商与凭证配置可维护，网关客户端/工厂按承运商路由，追踪 webhook 可回调更新发运单状态
+  - id: LOG-SHIPMENT-001
+    title: 发运单管理与追踪
+    status: accepted
+    owner-doc: docs/design/logistics/state-machine.md
+    acceptance: 发运单可创建、派发、扫描追踪、签收完成或取消，状态机迁移与物流业务类型过账面一致
 tombstones: []
 aliases: []

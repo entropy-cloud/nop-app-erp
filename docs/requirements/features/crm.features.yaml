@@ -2,10 +2,60 @@
 schema: feature-registry/v1
 module: crm
 features:
+  - id: CRM-CONVERSION-009
+    title: 线索转化闭环
+    status: accepted
+    owner-doc: docs/design/crm/README.md
+    acceptance: 线索可转客户+商机或原地升格为商机，商机在 QUALIFIED、赢单阶段且客户齐全时可转报价单并以弱指针回写转化结果
   - id: CRM-CPQ-001
     title: CPQ 配置-定价-报价
     status: proposed
     owner-doc: docs/design/crm/cpq.md
     acceptance: CPQ 配置规则引擎-引导式向导-捆绑/价格规则定价-跨域生成报价单（IErpSalQuotationBiz.save）链路可用  # 待 WI-F4 排期盘点
+  - id: CRM-EVENT-010
+    title: 活动/事件与日历提醒
+    status: accepted
+    owner-doc: docs/design/crm/ui-patterns.md
+    acceptance: 活动事件可排程并流转 PLANNED→COMPLETED/CANCELLED，到期提醒由定时任务发出，日历视图按日/周/月展示并回写线索最后联系与下次活动日期
+  - id: CRM-FORECAST-006
+    title: 销售预测
+    status: accepted
+    owner-doc: docs/design/crm/sales-forecast.md
+    acceptance: 预测按期间聚合商机管道并做个人/团队/区域/公司四级 rollup，期间可冻结/关闭，关闭后计算 commit/upside 准确率
+  - id: CRM-FUNNEL-005
+    title: 线索漏斗分析
+    status: accepted
+    owner-doc: docs/design/crm/lead-waterfall.md
+    acceptance: 漏斗聚合按阶段输出停留时长、转化率与丢失原因归因，物化指标可刷新且按期间查询
+  - id: CRM-LEAD-003
+    title: 线索/商机生命周期管理
+    status: accepted
+    owner-doc: docs/design/crm/README.md
+    acceptance: 线索可创建并查重，经 qualify/moveStage 推进漏斗，lose 必填丢单原因，cancel 置无效，docStatus 与 stageId 两轴状态保持一致
+  - id: CRM-LEAD_SCORE-004
+    title: 线索评分
+    status: accepted
+    owner-doc: docs/design/crm/lead-scoring.md
+    acceptance: 按评分规则配置计算线索得分并在相关字段变更后重算，达阈值按配置触发自动转商机等动作
+  - id: CRM-MARKETING-002
+    title: 营销活动与 UTM 归因
+    status: accepted
+    owner-doc: docs/design/crm/marketing.md
+    acceptance: 营销活动按生命周期维护预算与成本，线索创建时按 campaign 复制 UTM medium/source，归因报表按活动聚合线索与实际收入并计算 ROI
+  - id: CRM-QUOTA-011
+    title: 销售配额管理
+    status: accepted
+    owner-doc: docs/design/crm/territory.md
+    acceptance: 配额按期间与区域/团队/个人层级维护并支持年度配额向下分配，配额层级汇总与预测管道子树视图对账
+  - id: CRM-SEQUENCE-007
+    title: 销售序列/节奏管理
+    status: accepted
+    owner-doc: docs/design/crm/sales-sequence.md
+    acceptance: 序列按分配规则挂到线索并逐步推进、超时处理与切换，线索序列进度可查询
+  - id: CRM-TERRITORY-008
+    title: 销售区域管理与自动分配
+    status: accepted
+    owner-doc: docs/design/crm/territory.md
+    acceptance: 区域树与分配规则可维护，线索按 ROUND_ROBIN/LOAD_BALANCED 等策略自动回写区域/团队/负责人，并支持手工重分配
 tombstones: []
 aliases: []

@@ -1,4 +1,4 @@
-# 特性候选裁决账本（WI4）。schema 与语义见 docs/requirements/features/README.md §5。
+# 特性候选裁决账本（WI4/WI5）。schema 与语义见 docs/requirements/features/README.md §5。
 # 条目按 candidate 升序，模块按前缀表顺序；registry:<id> 条目表示「无候选描述该既有行」。
 schema: feature-adjudication/v1
 modules:
@@ -3035,3 +3035,2642 @@ modules:
       source: docs/design/maintenance/ui-patterns.md:1
       decision: rejected
       rationale: 页面设计总览标题，具体页面面并入各能力行。
+  crm:
+    - candidate: CRM-CRM-001
+      title: CRM
+      source: 'docs/requirements/features/_candidates.md:134'
+      decision: rejected
+      rationale: '生成物自引用标题（_candidates.md 的 ## CRM 段标题），不是业务能力。'
+    - candidate: CRM-CRM_CPQ-002
+      title: CRM 域 - CPQ 配置-定价-报价 Configure-Price-Quote
+      source: 'docs/design/crm/cpq.md:1'
+      decision: existing
+      feature: CRM-CPQ-001
+      rationale: 'CPQ 能力已由 crm 既有 proposed 行 CRM-CPQ-001 承载（owner-doc 即 cpq.md）；本 WI 只认领，不改该行字段与 status。'
+    - candidate: CRM-CRM_LEAD-003
+      title: CRM 域 - 线索评分 Lead Scoring
+      source: 'docs/design/crm/lead-scoring.md:1'
+      decision: accepted
+      feature: CRM-LEAD_SCORE-004
+      rationale: '线索评分是独立业务能力（评分规则配置、阈值动作矩阵、字段变更重算）。'
+      evidence:
+        - 'processor: ErpCrmLeadScoreRecalculateScoreProcessor'
+        - 'view: module-crm/erp-crm-web/src/main/resources/_vfs/erp/crm/pages/ErpCrmLeadScore/ErpCrmLeadScore.view.xml'
+    - candidate: CRM-CRM_LEAD-004
+      title: CRM 域 - 线索漏斗分析 Lead Waterfall / Funnel Analytics
+      source: 'docs/design/crm/lead-waterfall.md:1'
+      decision: accepted
+      feature: CRM-FUNNEL-005
+      rationale: '漏斗分析有独立物化聚合实体与刷新动作，是独立分析能力。'
+      evidence:
+        - 'processor: ErpCrmLeadFunnelRefreshFunnelProcessor'
+        - 'view: module-crm/erp-crm-web/src/main/resources/_vfs/erp/crm/pages/ErpCrmLeadFunnel/ErpCrmLeadFunnel.view.xml'
+    - candidate: CRM-CRM-005
+      title: CRM 域 - 营销活动管理
+      source: 'docs/design/crm/marketing.md:1'
+      decision: accepted
+      feature: CRM-MARKETING-002
+      rationale: '营销活动模型 + UTM 归因 + 预算 ROI 构成一个可独立验收的业务能力。'
+      evidence:
+        - 'xbiz: ErpCrmCampaignBizModel'
+        - 'view: module-crm/erp-crm-web/src/main/resources/_vfs/erp/crm/pages/ErpCrmCampaign/ErpCrmCampaign.view.xml'
+    - candidate: CRM-CRM-006
+      title: 五、与 CRM 线索跟踪的集成
+      source: 'docs/design/crm/marketing.md:210'
+      decision: accepted
+      feature: CRM-MARKETING-002
+      rationale: '营销文档 §5 的线索跟踪集成章节，并入营销活动与 UTM 归因能力（多对一）。'
+      evidence:
+        - 'xbiz: ErpCrmLeadBizModel.defaultPrepareSave（UTM copy-on-create）'
+    - candidate: CRM-CRM_SALES-007
+      title: CRM 域 - 销售预测 Sales Forecast
+      source: 'docs/design/crm/sales-forecast.md:1'
+      decision: accepted
+      feature: CRM-FORECAST-006
+      rationale: '预测期间状态机 + 聚合 rollup + 准确率构成独立能力。'
+      evidence:
+        - 'processor: ErpCrmForecastRefreshForecastProcessor'
+        - 'view: module-crm/erp-crm-web/src/main/resources/_vfs/erp/crm/pages/ErpCrmForecast/ErpCrmForecast.view.xml'
+    - candidate: CRM-CRM_SALES-008
+      title: CRM 域 - 销售序列/流程管理 Sales Sequence / Cadence
+      source: 'docs/design/crm/sales-sequence.md:1'
+      decision: accepted
+      feature: CRM-SEQUENCE-007
+      rationale: '序列模板/步骤/分配/进度推进是独立能力。'
+      evidence:
+        - 'processor: ErpCrmLeadSequenceProgressAdvanceStepProcessor'
+        - 'view: module-crm/erp-crm-web/src/main/resources/_vfs/erp/crm/pages/ErpCrmSequence/ErpCrmSequence.view.xml'
+    - candidate: CRM-CRM_SEED-009
+      title: CRM 域种子数据 Seed Data
+      source: 'docs/design/crm/seed-data.md:1'
+      decision: rejected
+      rationale: '种子数据是开发工件，不是业务能力。'
+    - candidate: CRM-CRM-010
+      title: CRM 域状态机
+      source: 'docs/design/crm/state-machine.md:1'
+      decision: accepted
+      feature: CRM-LEAD-003
+      rationale: '线索/商机 docStatus 状态机是线索生命周期能力的一部分（qualify/lose/cancel 处理器），并入 CRM-LEAD-003。'
+      evidence:
+        - 'xbiz: ErpCrmLeadBizModel.qualify'
+        - 'processor: ErpCrmLeadCancelProcessor'
+    - candidate: CRM-CRM_TERRITORY-011
+      title: CRM 域 - 销售区域管理 Territory Management
+      source: 'docs/design/crm/territory.md:1'
+      decision: accepted
+      feature: CRM-TERRITORY-008
+      rationale: '区域树 + 分配规则 + 挑人算法是独立能力。'
+      evidence:
+        - 'xbiz: ErpCrmLeadBizModel.assignLead'
+        - 'view: module-crm/erp-crm-web/src/main/resources/_vfs/erp/crm/pages/ErpCrmTerritory/ErpCrmTerritory.view.xml'
+    - candidate: CRM-CRM-012
+      title: CRM 域页面设计要点
+      source: 'docs/design/crm/ui-patterns.md:1'
+      decision: rejected
+      rationale: '页面设计总览标题（文档级），不是可独立验收能力；具体页面面并入所属能力行。'
+    - candidate: CRM-CRM_CRM-013
+      title: CRM 域用例规格 CRM Use Cases
+      source: 'docs/design/crm/use-cases.md:1'
+      decision: rejected
+      rationale: '用例规格索引标题（文档级）；UC 逐条并入所属能力行。'
+    - candidate: CRM-UC_CRM-014
+      title: UC-CRM-01 线索创建与验证
+      source: 'docs/design/crm/use-cases.md:15'
+      decision: accepted
+      feature: CRM-LEAD-003
+      rationale: '线索创建、必填校验与查重属于线索生命周期能力。'
+      evidence:
+        - 'uc: UC-CRM-01 线索创建与验证'
+        - 'xbiz: ErpCrmLeadBizModel.findDuplicates'
+    - candidate: CRM-UC_CRM-015
+      title: UC-CRM-02 线索 → 商机转化
+      source: 'docs/design/crm/use-cases.md:33'
+      decision: accepted
+      feature: CRM-CONVERSION-009
+      rationale: '线索转客户/原地升格商机的转化闭环能力。'
+      evidence:
+        - 'uc: UC-CRM-02 线索 → 商机转化'
+        - 'xbiz: ErpCrmLeadBizModel.convertToOpportunity'
+    - candidate: CRM-UC_CRM-016
+      title: UC-CRM-03 商机 → 报价单转化
+      source: 'docs/design/crm/use-cases.md:54'
+      decision: accepted
+      feature: CRM-CONVERSION-009
+      rationale: '商机转报价单的跨域转化与弱指针回写，同属转化闭环。'
+      evidence:
+        - 'uc: UC-CRM-03 商机 → 报价单转化'
+        - 'xbiz: ErpCrmLeadBizModel.convertToQuotation'
+    - candidate: CRM-UC_CRM-017
+      title: UC-CRM-04 丢单原因记录
+      source: 'docs/design/crm/use-cases.md:74'
+      decision: accepted
+      feature: CRM-LEAD-003
+      rationale: '丢单原因必填是线索终态规则的一部分。'
+      evidence:
+        - 'uc: UC-CRM-04 丢单原因记录'
+        - 'xbiz: ErpCrmLeadBizModel.lose'
+    - candidate: CRM-UC_CRM-018
+      title: UC-CRM-05 活动/事件记录
+      source: 'docs/design/crm/use-cases.md:92'
+      decision: accepted
+      feature: CRM-EVENT-010
+      rationale: '活动/事件记录与线索时间线派生属于活动事件能力。'
+      evidence:
+        - 'uc: UC-CRM-05 活动/事件记录'
+        - 'xbiz: ErpCrmEventBizModel'
+    - candidate: CRM-UC_CRM-019
+      title: UC-CRM-06 漏斗阶段推进
+      source: 'docs/design/crm/use-cases.md:113'
+      decision: accepted
+      feature: CRM-LEAD-003
+      rationale: '阶段推进是线索生命周期（stageId 维度）的一部分。'
+      evidence:
+        - 'uc: UC-CRM-06 漏斗阶段推进'
+        - 'xbiz: ErpCrmLeadBizModel.moveStage'
+    - candidate: CRM-UC_CRM-020
+      title: UC-CRM-07 UTM 营销活动归因
+      source: 'docs/design/crm/use-cases.md:132'
+      decision: accepted
+      feature: CRM-MARKETING-002
+      rationale: 'UTM 归因是营销活动能力的一部分。'
+      evidence:
+        - 'uc: UC-CRM-07 UTM 营销活动归因'
+        - 'xbiz: ErpCrmCampaignBizModel'
+    - candidate: CRM-UC_CRM-021
+      title: UC-CRM-08 事件提醒 Job
+      source: 'docs/design/crm/use-cases.md:154'
+      decision: accepted
+      feature: CRM-EVENT-010
+      rationale: '到期事件提醒是活动事件能力的调度面。'
+      evidence:
+        - 'uc: UC-CRM-08 事件提醒 Job'
+        - 'processor: ErpCrmEventCompleteProcessor'
+    - candidate: CRM-UC_CRM-022
+      title: UC-CRM-09 线索自动评分
+      source: 'docs/design/crm/use-cases.md:175'
+      decision: accepted
+      feature: CRM-LEAD_SCORE-004
+      rationale: '自动评分与阈值动作是线索评分能力。'
+      evidence:
+        - 'uc: UC-CRM-09 线索自动评分'
+        - 'processor: ErpCrmLeadScoreRecalculateScoreProcessor'
+    - candidate: CRM-UC_CRM-023
+      title: UC-CRM-10 销售预测生成
+      source: 'docs/design/crm/use-cases.md:208'
+      decision: accepted
+      feature: CRM-FORECAST-006
+      rationale: '预测生成是销售预测能力的核心用例。'
+      evidence:
+        - 'uc: UC-CRM-10 销售预测生成'
+        - 'processor: ErpCrmForecastRefreshForecastProcessor'
+    - candidate: CRM-UC_CRM-024
+      title: UC-CRM-11 线索区域自动分配
+      source: 'docs/design/crm/use-cases.md:239'
+      decision: accepted
+      feature: CRM-TERRITORY-008
+      rationale: '区域自动分配是区域管理能力。'
+      evidence:
+        - 'uc: UC-CRM-11 线索区域自动分配'
+        - 'xbiz: ErpCrmLeadBizModel.assignLead'
+    - candidate: CRM-UC_CRM-025
+      title: UC-CRM-12 销售配额管理
+      source: 'docs/design/crm/use-cases.md:269'
+      decision: accepted
+      feature: CRM-QUOTA-011
+      rationale: '配额与预测是两套独立数据（sales-forecast.md 反模式），配额有独立实体与分配动作。'
+      evidence:
+        - 'uc: UC-CRM-12 销售配额管理'
+        - 'processor: ErpCrmQuotaDistributeAnnualQuotaProcessor'
+        - 'view: module-crm/erp-crm-web/src/main/resources/_vfs/erp/crm/pages/ErpCrmQuota/ErpCrmQuota.view.xml'
+    - candidate: CRM-UC_CRM-026
+      title: UC-CRM-13 CPQ 配置-定价-报价
+      source: 'docs/design/crm/use-cases.md:300'
+      decision: existing
+      feature: CRM-CPQ-001
+      rationale: 'CPQ 用例由既有 proposed 行 CRM-CPQ-001 承载；不改该行字段。'
+    - candidate: CRM-UC_CRM-027
+      title: UC-CRM-14 销售序列自动分配与推进
+      source: 'docs/design/crm/use-cases.md:332'
+      decision: accepted
+      feature: CRM-SEQUENCE-007
+      rationale: '序列自动分配与步骤推进是序列能力。'
+      evidence:
+        - 'uc: UC-CRM-14 销售序列自动分配与推进'
+        - 'processor: ErpCrmLeadSequenceProgressAssignSequenceProcessor'
+    - candidate: CRM-UC_CRM-028
+      title: UC-CRM-15 线索漏斗分析
+      source: 'docs/design/crm/use-cases.md:366'
+      decision: accepted
+      feature: CRM-FUNNEL-005
+      rationale: '漏斗分析用例属于漏斗分析能力。'
+      evidence:
+        - 'uc: UC-CRM-15 线索漏斗分析'
+        - 'processor: ErpCrmLeadFunnelRefreshFunnelProcessor'
+    - candidate: CRM-CRM_CRM-029
+      title: CRM 词汇 crm
+      source: 'docs/design/domain-glossary.md:145'
+      decision: rejected
+      rationale: '术语表条目（CRM 词汇），非业务能力。'
+    - candidate: CRM-C15_CRM-030
+      title: C15 CRM 线索转化与销售预测
+      source: 'docs/design/integration-testing.md:454'
+      decision: rejected
+      rationale: '集成测试场景标题；线索转化由 CRM-CONVERSION-009、销售预测由 CRM-FORECAST-006 的能力行验收覆盖。'
+    - candidate: CRM-CRM_VS-031
+      title: CRM 销售预测 vs 运营需求预测的关系
+      source: 'docs/design/manufacturing/mrp.md:100'
+      decision: accepted
+      feature: CRM-FORECAST-006
+      rationale: '跨域关系章节，CRM 侧即销售预测能力（运营需求侧属 mfg），并入 CRM-FORECAST-006。'
+      evidence:
+        - 'uc: UC-CRM-10 销售预测生成'
+        - 'design: docs/design/manufacturing/mrp.md §CRM 销售预测 vs 运营需求预测的关系'
+    - candidate: CRM-CALENDAR_CRM-032
+      title: 4.2 落地范式 A 原生 calendar CRM 活动日历
+      source: 'docs/design/non-standard-views-patterns.md:170'
+      decision: accepted
+      feature: CRM-EVENT-010
+      rationale: '活动日历是活动事件能力的展示面，并入 CRM-EVENT-010。'
+      evidence:
+        - 'uc: UC-CRM-05 活动/事件记录'
+        - 'view: module-crm/erp-crm-web/src/main/resources/_vfs/erp/crm/pages/ErpCrmEvent/ErpCrmEvent.view.xml'
+  cs:
+    - candidate: CS-CS-001
+      title: CS
+      source: 'docs/requirements/features/_candidates.md:201'
+      decision: rejected
+      rationale: '生成物自引用标题（_candidates.md 的 ## CS 段标题），不是业务能力。'
+    - candidate: CS-OPERATIONORDER-002
+      title: 适用对象 工序工单 OperationOrder
+      source: 'docs/design/aps/state-machine.md:7'
+      decision: accepted
+      feature: APS-OPERATION_ORDER-002
+      rationale: 'aps 已于本 WI Phase 2 登记 APS-OPERATION_ORDER-002（工序工单管理），该候选并入该行（多对一）。'
+      evidence:
+        - 'view: module-aps/erp-aps-web/src/main/resources/_vfs/erp/aps/pages/ErpApsOperationOrder/ErpApsOperationOrder.view.xml'
+        - 'uc: UC-APS-01 工序工单创建 从主工单'
+      history:
+        - date: 2026-12-21
+          decision: pending
+          rationale: '锚点是 APS 工序工单状态机（aps 模块），不是 cs 能力；aps 登记表应在 WI5 Phase 2 裁决后并入 APS 能力行。'
+        - date: 2026-12-21
+          decision: accepted
+          feature: APS-OPERATION_ORDER-002
+          rationale: 'aps 于本 WI Phase 2 登记后改判为并入 APS-OPERATION_ORDER-002。'
+    - candidate: CS-DOC-003
+      title: 工序工单
+      source: 'docs/design/aps/ui-patterns.md:91'
+      decision: accepted
+      feature: APS-OPERATION_ORDER-002
+      rationale: 'aps 已于本 WI Phase 2 登记 APS-OPERATION_ORDER-002（工序工单管理），该候选并入该行（多对一）。'
+      evidence:
+        - 'view: module-aps/erp-aps-web/src/main/resources/_vfs/erp/aps/pages/ErpApsOperationOrder/ErpApsOperationOrder.view.xml'
+        - 'uc: UC-APS-01 工序工单创建 从主工单'
+      history:
+        - date: 2026-12-21
+          decision: pending
+          rationale: 'APS 工序工单页面设计，属 aps 能力面而非 cs。'
+        - date: 2026-12-21
+          decision: accepted
+          feature: APS-OPERATION_ORDER-002
+          rationale: 'aps 于本 WI Phase 2 登记后改判为并入 APS-OPERATION_ORDER-002。'
+    - candidate: CS-ERPAPSOPERATIONORDER-004
+      title: ErpApsOperationOrder 模板 工序工单，22 字段大表单
+      source: 'docs/design/aps/ui-patterns.md:262'
+      decision: accepted
+      feature: APS-OPERATION_ORDER-002
+      rationale: 'aps 已于本 WI Phase 2 登记 APS-OPERATION_ORDER-002（工序工单管理），该候选并入该行（多对一）。'
+      evidence:
+        - 'view: module-aps/erp-aps-web/src/main/resources/_vfs/erp/aps/pages/ErpApsOperationOrder/ErpApsOperationOrder.view.xml'
+        - 'uc: UC-APS-01 工序工单创建 从主工单'
+      history:
+        - date: 2026-12-21
+          decision: pending
+          rationale: 'APS 工序工单表单模板，属 aps 能力面而非 cs。'
+        - date: 2026-12-21
+          decision: accepted
+          feature: APS-OPERATION_ORDER-002
+          rationale: 'aps 于本 WI Phase 2 登记后改判为并入 APS-OPERATION_ORDER-002。'
+    - candidate: CS-ERPASTMAINTENANCE_STATUS-005
+      title: 一、状态机 维修工单头  ErpAstMaintenance.status
+      source: 'docs/design/assets/maintenance.md:7'
+      decision: rejected
+      rationale: '锚点属固定资产维修能力面，已由 AST-MAINTENANCE-003 承载（WI4）；跨 WI 不重复登记。'
+    - candidate: CS-CANNED_RESPONSE-006
+      title: '客服工单域 — 预设应答模板 Canned Response'
+      source: 'docs/design/customer-service/canned-response.md:1'
+      decision: accepted
+      feature: CS-CANNED-001
+      rationale: '预设应答（模板/分类/变量/宏匹配/应用流程）是独立客服能力。'
+      evidence:
+        - 'processor: ErpCsCannedResponseApplyCannedResponseProcessor'
+        - 'view: module-cs/erp-cs-web/src/main/resources/_vfs/erp/cs/pages/ErpCsCannedResponse/ErpCsCannedResponse.view.xml'
+    - candidate: CS-CSAT-007
+      title: '客服工单域 — 客户满意度调查 CSAT'
+      source: 'docs/design/customer-service/csat.md:1'
+      decision: accepted
+      feature: CS-CSAT-002
+      rationale: '满意度调查（问卷生命周期/发送/提醒/聚合报表）是独立能力。'
+      evidence:
+        - 'processor: ErpCsSurveyCreateSurveyProcessor'
+        - 'view: module-cs/erp-cs-web/src/main/resources/_vfs/erp/cs/pages/ErpCsSurvey/ErpCsSurvey.view.xml'
+    - candidate: CS-ENTITLEMENT-008
+      title: '客服工单域 — 客户服务权益 Entitlement'
+      source: 'docs/design/customer-service/entitlement.md:1'
+      decision: accepted
+      feature: CS-ENTITLEMENT-004
+      rationale: '权益模型（匹配/扣减/到期/保修/报表）是独立能力。'
+      evidence:
+        - 'processor: ErpCsEntitlementDeactivateExpiredEntitlementsProcessor'
+        - 'view: module-cs/erp-cs-web/src/main/resources/_vfs/erp/cs/pages/ErpCsEntitlement/ErpCsEntitlement.view.xml'
+    - candidate: CS-DOC-009
+      title: 2.1 工单创建时的权益匹配
+      source: 'docs/design/customer-service/entitlement.md:58'
+      decision: accepted
+      feature: CS-ENTITLEMENT-004
+      rationale: '建单权益匹配是权益能力的核心流程章节（多对一）。'
+      evidence:
+        - 'processor: ErpCsTicketMatchAndAttachSlaProcessor'
+    - candidate: CS-DECISION-010
+      title: 8.1 工单建单权益集成钩子点 Decision
+      source: 'docs/design/customer-service/entitlement.md:223'
+      decision: accepted
+      feature: CS-ENTITLEMENT-004
+      rationale: '建单权益集成钩子点的决策记录，属权益能力实现约定（多对一）。'
+      evidence:
+        - 'design: docs/design/customer-service/entitlement.md §8.1'
+        - 'processor: ErpCsTicketMatchAndAttachSlaProcessor'
+    - candidate: CS-CS_SEED-011
+      title: CS 域种子数据 Seed Data
+      source: 'docs/design/customer-service/seed-data.md:1'
+      decision: rejected
+      rationale: '种子数据是开发工件，不是业务能力。'
+    - candidate: CS-SLA-012
+      title: 客服工单域 - SLA 策略与计时管理
+      source: 'docs/design/customer-service/sla.md:1'
+      decision: accepted
+      feature: CS-SLA-009
+      rationale: 'SLA 策略/计时/升级/绩效是独立能力。'
+      evidence:
+        - 'processor: ErpCsTicketMatchAndAttachSlaProcessor'
+        - 'view: module-cs/erp-cs-web/src/main/resources/_vfs/erp/cs/pages/ErpCsSlaPolicy/ErpCsSlaPolicy.view.xml'
+    - candidate: CS-DOC-013
+      title: 售后服务/客服工单域状态机
+      source: 'docs/design/customer-service/state-machine.md:1'
+      decision: accepted
+      feature: CS-TICKET-005
+      rationale: '工单状态机是工单生命周期能力的一部分。'
+      evidence:
+        - 'processor: ErpCsTicketResolveProcessor'
+        - 'processor: ErpCsTicketReopenProcessor'
+    - candidate: CS-TICKET-014
+      title: 适用对象 客服工单 Ticket
+      source: 'docs/design/customer-service/state-machine.md:7'
+      decision: accepted
+      feature: CS-TICKET-005
+      rationale: '工单状态机适用对象定义，并入工单能力。'
+      evidence:
+        - 'entity: ErpCsTicket（module-cs/model/app-erp-cs.orm.xml）'
+    - candidate: CS-DOC-015
+      title: 场景 C 工单取消 重复提交
+      source: 'docs/design/customer-service/state-machine.md:137'
+      decision: accepted
+      feature: CS-TICKET-005
+      rationale: '取消场景演练属工单状态机能力（多对一）。'
+      evidence:
+        - 'processor: ErpCsTicketResolveProcessor'
+    - candidate: CS-TIME_TRACKING-016
+      title: '客服工单域 — 工单计时 Time Tracking'
+      source: 'docs/design/customer-service/time-tracking.md:1'
+      decision: accepted
+      feature: CS-TIME-006
+      rationale: '工时跟踪（计时条目/聚合）是独立能力。'
+      evidence:
+        - 'processor: ErpCsTicketTimerSessionStartTimerProcessor'
+        - 'view: module-cs/erp-cs-web/src/main/resources/_vfs/erp/cs/pages/ErpCsTimeEntry/ErpCsTimeEntry.view.xml'
+    - candidate: CS-ERPCSTIMEENTRY-017
+      title: 1.1 ErpCsTimeEntry 工单计时条目
+      source: 'docs/design/customer-service/time-tracking.md:11'
+      decision: accepted
+      feature: CS-TIME-006
+      rationale: '计时条目实体设计属工时能力（多对一）。'
+      evidence:
+        - 'entity: ErpCsTimeEntry（module-cs/model/app-erp-cs.orm.xml）'
+    - candidate: CS-DOC-018
+      title: 四、工单总计时聚合
+      source: 'docs/design/customer-service/time-tracking.md:144'
+      decision: accepted
+      feature: CS-TIME-006
+      rationale: '总工时聚合属工时能力（多对一）。'
+      evidence:
+        - 'entity: ErpCsTimeEntry（module-cs/model/app-erp-cs.orm.xml）'
+    - candidate: CS-DOC-019
+      title: 客服工单域页面设计要点
+      source: 'docs/design/customer-service/ui-patterns.md:1'
+      decision: rejected
+      rationale: '页面设计总览标题（文档级），不是可独立验收能力；具体页面面并入所属能力行。'
+    - candidate: CS-DOC-020
+      title: 工单看板
+      source: 'docs/design/customer-service/ui-patterns.md:117'
+      decision: accepted
+      feature: CS-TICKET-005
+      rationale: '工单看板是按状态分组的工单视图，属工单能力展示面（多对一）。'
+      evidence:
+        - 'view: module-cs/erp-cs-web/src/main/resources/_vfs/erp/cs/pages/ErpCsTicket/ErpCsTicket.view.xml'
+    - candidate: CS-DOC-021
+      title: 知识库嵌入工单创建
+      source: 'docs/design/customer-service/ui-patterns.md:242'
+      decision: accepted
+      feature: CS-KB-007
+      rationale: '建单时知识库建议是知识库能力的交互面（多对一）。'
+      evidence:
+        - 'xbiz: ErpCsKnowledgeBaseBizModel'
+        - 'view: module-cs/erp-cs-web/src/main/resources/_vfs/erp/cs/pages/ErpCsKnowledgeBase/ErpCsKnowledgeBase.view.xml'
+    - candidate: CS-ERPCSSERVICECATALOGITEM_F12-022
+      title: ErpCsServiceCatalogItem 域专用约束 F12 工单详情目录树 successor
+      source: 'docs/design/customer-service/ui-patterns.md:321'
+      decision: accepted
+      feature: CS-CATALOG-008
+      rationale: '服务目录项在工单详情的目录树约束属服务目录能力（多对一）。'
+      evidence:
+        - 'view: module-cs/erp-cs-web/src/main/resources/_vfs/erp/cs/pages/ErpCsServiceCatalogItem/ErpCsServiceCatalogItem.view.xml'
+        - 'processor: ErpCsServiceCatalogItemCreateFromCatalogProcessor'
+    - candidate: CS-DOC-023
+      title: '售后服务/客服工单域 — 典型用例'
+      source: 'docs/design/customer-service/use-cases.md:1'
+      decision: rejected
+      rationale: '用例规格索引标题（文档级）；UC 逐条并入所属能力行。'
+    - candidate: CS-UC_CS-024
+      title: UC-CS-01 客户创建工单 Ticket Creation
+      source: 'docs/design/customer-service/use-cases.md:3'
+      decision: accepted
+      feature: CS-TICKET-005
+      rationale: '建单是工单生命周期核心用例。'
+      evidence:
+        - 'uc: UC-CS-01 客户创建工单 Ticket Creation'
+        - 'xbiz: ErpCsTicketBizModel'
+    - candidate: CS-UC_CS-025
+      title: UC-CS-02 工单分派与接受 Ticket Assignment
+      source: 'docs/design/customer-service/use-cases.md:23'
+      decision: accepted
+      feature: CS-TICKET-005
+      rationale: '分派与接受属工单能力。'
+      evidence:
+        - 'uc: UC-CS-02 工单分派与接受 Ticket Assignment'
+    - candidate: CS-UC_CS-026
+      title: UC-CS-03 工单解决与客户确认 In-Progress Resolution
+      source: 'docs/design/customer-service/use-cases.md:42'
+      decision: accepted
+      feature: CS-TICKET-005
+      rationale: '解决与确认属工单状态机能力。'
+      evidence:
+        - 'uc: UC-CS-03 工单解决与客户确认 In-Progress Resolution'
+        - 'processor: ErpCsTicketResolveProcessor'
+    - candidate: CS-UC_CS-027
+      title: 'UC-CS-04 SLA 超时与升级 SLA Breach & Escalation'
+      source: 'docs/design/customer-service/use-cases.md:63'
+      decision: accepted
+      feature: CS-SLA-009
+      rationale: 'SLA 超时与多级升级属 SLA 能力。'
+      evidence:
+        - 'uc: UC-CS-04 SLA 超时与升级 SLA Breach & Escalation'
+        - 'processor: ErpCsTicketScanOverdueTicketsProcessor'
+    - candidate: CS-UC_CS-028
+      title: UC-CS-05 知识库搜索与建议 Knowledge Base Suggestion
+      source: 'docs/design/customer-service/use-cases.md:84'
+      decision: accepted
+      feature: CS-KB-007
+      rationale: '知识库搜索与建议属知识库能力。'
+      evidence:
+        - 'uc: UC-CS-05 知识库搜索与建议 Knowledge Base Suggestion'
+        - 'xbiz: ErpCsKnowledgeBaseBizModel'
+    - candidate: CS-UC_CS-029
+      title: UC-CS-06 工单升级为质量事件 Escalation to Quality NCR
+      source: 'docs/design/customer-service/use-cases.md:107'
+      decision: accepted
+      feature: CS-QUALITY-010
+      rationale: '工单升级质量 NCR 是独立跨域能力（强弱双指针闭环）。'
+      evidence:
+        - 'uc: UC-CS-06 工单升级为质量事件 Escalation to Quality NCR'
+        - 'processor: ErpCsTicketEscalateToQualityProcessor'
+    - candidate: CS-UC_CS-030
+      title: UC-CS-07 预设应答使用 Canned Response Usage
+      source: 'docs/design/customer-service/use-cases.md:128'
+      decision: accepted
+      feature: CS-CANNED-001
+      rationale: '预设应答使用属预设应答能力。'
+      evidence:
+        - 'uc: UC-CS-07 预设应答使用 Canned Response Usage'
+        - 'processor: ErpCsCannedResponseApplyCannedResponseProcessor'
+    - candidate: CS-UC_CS-031
+      title: UC-CS-08 满意度调查发送与评分 CSAT Survey
+      source: 'docs/design/customer-service/use-cases.md:149'
+      decision: accepted
+      feature: CS-CSAT-002
+      rationale: '问卷发送与评分属满意度调查能力。'
+      evidence:
+        - 'uc: UC-CS-08 满意度调查发送与评分 CSAT Survey'
+        - 'processor: ErpCsSurveyCreateSurveyProcessor'
+    - candidate: CS-UC_CS-032
+      title: UC-CS-09 服务权益校验 Entitlement Check
+      source: 'docs/design/customer-service/use-cases.md:169'
+      decision: accepted
+      feature: CS-ENTITLEMENT-004
+      rationale: '权益校验属权益能力。'
+      evidence:
+        - 'uc: UC-CS-09 服务权益校验 Entitlement Check'
+        - 'processor: ErpCsTicketMatchAndAttachSlaProcessor'
+    - candidate: CS-UC_CS-033
+      title: UC-CS-11 工单计时录入 Time Tracking
+      source: 'docs/design/customer-service/use-cases.md:207'
+      decision: accepted
+      feature: CS-TIME-006
+      rationale: '计时录入属工时能力。'
+      evidence:
+        - 'uc: UC-CS-11 工单计时录入 Time Tracking'
+        - 'processor: ErpCsTicketTimerSessionStartTimerProcessor'
+    - candidate: CS-CS_ERPCSQUALITYDASHBOARD-034
+      title: CS 域 ErpCsQualityDashboard，客服绩效看板
+      source: 'docs/design/dashboards.md:378'
+      decision: accepted
+      feature: CS-DASHBOARD-003
+      rationale: '客服绩效看板是独立聚合能力（专属 BizModel）。'
+      evidence:
+        - 'xbiz: ErpCsQualityDashboardBizModel'
+        - 'design: docs/design/dashboards.md §ErpCsQualityDashboard'
+    - candidate: CS-CUSTOMER_SERVICE-035
+      title: 客户服务词汇 customer-service
+      source: 'docs/design/domain-glossary.md:160'
+      decision: rejected
+      rationale: '术语表条目（客户服务词汇），非业务能力。'
+    - candidate: CS-C07-036
+      title: C07 制造工单全生命周期与完工过账
+      source: 'docs/design/integration-testing.md:307'
+      decision: rejected
+      rationale: '集成测试场景标题；制造工单全生命周期由 MFG-STATE-003 等制造能力行验收覆盖（WI4），非 cs 能力。'
+    - candidate: CS-C10-037
+      title: C10 维护工单与备件消耗过账
+      source: 'docs/design/integration-testing.md:370'
+      decision: rejected
+      rationale: '集成测试场景标题；维护工单由 MNT-EQUIPMENT-001/MNT-STATE-002 验收覆盖（WI4），非 cs 能力。'
+    - candidate: CS-DOC-038
+      title: 工单物料预留设计
+      source: 'docs/design/manufacturing/material-reservation.md:1'
+      decision: rejected
+      rationale: '制造域物料预留文档标题，已由 MFG-KITTING-006（齐套检查与物料预留）承载；跨 WI 不重复登记。'
+    - candidate: CS-DOC-039
+      title: 工单预留状态维度
+      source: 'docs/design/manufacturing/material-reservation.md:66'
+      decision: rejected
+      rationale: '制造域物料预留章节，由 MFG-KITTING-006 承载。'
+    - candidate: CS-DOC-040
+      title: 工单审核触发预留
+      source: 'docs/design/manufacturing/material-reservation.md:74'
+      decision: rejected
+      rationale: '制造域物料预留章节，由 MFG-KITTING-006 承载。'
+    - candidate: CS-WORKORDER-041
+      title: 适用对象一 工单 WorkOrder
+      source: 'docs/design/manufacturing/state-machine.md:7'
+      decision: rejected
+      rationale: '制造工单状态机适用对象，由 MFG-STATE-003 承载；非 cs 能力。'
+    - candidate: CS-DOC-042
+      title: 质检对工单状态的约束声明
+      source: 'docs/design/manufacturing/state-machine.md:155'
+      decision: rejected
+      rationale: '制造工单与质检的状态约束，由 MFG-STATE-003 承载；非 cs 能力。'
+    - candidate: CS-SUBCONTRACTORDER-043
+      title: 适用对象三 委外加工单 SubcontractOrder
+      source: 'docs/design/manufacturing/state-machine.md:236'
+      decision: rejected
+      rationale: '委外加工单状态机属制造能力面，由 MFG-STATE-003 承载；非 cs 能力。'
+    - candidate: CS-DOC-044
+      title: 与自制工单的区别
+      source: 'docs/design/manufacturing/subcontracting.md:39'
+      decision: rejected
+      rationale: '委外与自制工单区别章节，属制造能力面（MFG-STATE-003）；非 cs 能力。'
+    - candidate: CS-DOC-045
+      title: 工单详情 进度仪表板
+      source: 'docs/design/manufacturing/ui-patterns.md:96'
+      decision: rejected
+      rationale: '制造工单进度看板，由 MFG-DASHBOARD-001 承载；非 cs 能力。'
+    - candidate: CS-UC_MFG-046
+      title: UC-MFG-01 工单正常生产全流程
+      source: 'docs/design/manufacturing/use-cases.md:18'
+      decision: rejected
+      rationale: '制造用例，属制造能力面（MFG-STATE-003）；非 cs 能力。'
+    - candidate: CS-UC_MFG-047
+      title: UC-MFG-05 工单审核触发物料预留
+      source: 'docs/design/manufacturing/use-cases.md:90'
+      decision: rejected
+      rationale: '制造用例，由 MFG-KITTING-006 承载；非 cs 能力。'
+    - candidate: CS-UC_MFG-048
+      title: UC-MFG-07 工单完工入库与成本结转
+      source: 'docs/design/manufacturing/use-cases.md:125'
+      decision: rejected
+      rationale: '制造用例，由 MFG-VARIANCE-002 等制造能力行承载；非 cs 能力。'
+    - candidate: CS-UC_MFG-049
+      title: UC-MFG-08 工单取消/完工释放预留
+      source: 'docs/design/manufacturing/use-cases.md:144'
+      decision: rejected
+      rationale: '制造用例，由 MFG-KITTING-006 承载；非 cs 能力。'
+    - candidate: CS-UC_MFG-050
+      title: UC-MFG-09 完工质检不合格→返工工单
+      source: 'docs/design/manufacturing/use-cases.md:160'
+      decision: rejected
+      rationale: '制造/质检用例，由 MFG-STATE-003 等制造能力行承载；非 cs 能力。'
+    - candidate: CS-UC_MFG-051
+      title: UC-MFG-10 BOM 变更不影响已开工工单 快照原则
+      source: 'docs/design/manufacturing/use-cases.md:176'
+      decision: rejected
+      rationale: '制造用例（BOM 快照），由 MFG-BOM-005 承载；非 cs 能力。'
+    - candidate: CS-MANUFACTURING-052
+      title: 8.4 进度仪表板 manufacturing 工单进度
+      source: 'docs/design/page-structure-patterns.md:563'
+      decision: rejected
+      rationale: '制造工单进度仪表板的页面模式章节，由 MFG-DASHBOARD-001 承载；非 cs 能力。'
+  hr:
+    - candidate: HR-HR-001
+      title: HR
+      source: 'docs/requirements/features/_candidates.md:657'
+      decision: rejected
+      rationale: '生成物自引用标题（_candidates.md 的 ## HR 段标题），不是业务能力。'
+    - candidate: HR-HR-002
+      title: 5.3 与 HR 考勤集成 可选
+      source: 'docs/design/customer-service/time-tracking.md:191'
+      decision: accepted
+      feature: HR-ATTENDANCE-005
+      rationale: '客服工时与 HR 考勤的集成章节，落地面是 HR 考勤能力（多对一）。'
+      evidence:
+        - 'xbiz: ErpHrAttendanceBizModel'
+        - 'processor: ErpHrAttendanceClockInProcessor'
+    - candidate: HR-HUMAN_RESOURCE-003
+      title: 人力资源词汇 human-resource
+      source: 'docs/design/domain-glossary.md:172'
+      decision: rejected
+      rationale: '术语表条目（人力资源词汇），非业务能力。'
+    - candidate: HR-HR-004
+      title: 9.7.4 面A 薪酬面 hr
+      source: 'docs/design/field-formatting-patterns.md:462'
+      decision: accepted
+      feature: HR-PAYROLL-001
+      rationale: '薪酬字段脱敏/格式化面，属薪酬核算能力的字段安全与展示约定（多对一）。'
+      evidence:
+        - 'xbiz: ErpHrSalaryBizModel'
+        - 'view: module-hr/erp-hr-web/src/main/resources/_vfs/erp/hr/pages/ErpHrSalary/ErpHrSalary.view.xml'
+    - candidate: HR-EXPENSE_CLAIM-005
+      title: '费用报销 / 员工借款 / 备用金 Expense Claim & Employee Advance'
+      source: 'docs/design/finance/expense-claim.md:1'
+      decision: pending
+      rationale: '锚点是财务域费用报销/员工借款/备用金设计文档（ErpFin* 实体），不是 hr 能力；fin 登记表未登记该能力，跨 WI 无行可指向。'
+      owner: fin 域负责人 / 后续 fin 扩面 WI
+      reopen: fin 登记表扩面或费用报销能力裁决时
+      blocker: fin 未登记费用报销/员工借款能力，跨 WI 无登记行可指向
+    - candidate: HR-ERPFINEMPLOYEEADVANCE_ERP-006
+      title: ErpFinEmployeeAdvance 员工借款/预支，表  erp fin employee advance
+      source: 'docs/design/finance/expense-claim.md:81'
+      decision: pending
+      rationale: '财务域员工借款实体章节，属 fin 能力面；fin 未登记该能力。'
+      owner: fin 域负责人 / 后续 fin 扩面 WI
+      reopen: fin 登记表扩面或员工借款能力裁决时
+      blocker: fin 未登记员工借款能力，跨 WI 无登记行可指向
+    - candidate: HR-DOC-007
+      title: 人力资源业务类型
+      source: 'docs/design/finance/posting.md:141'
+      decision: accepted
+      feature: HR-PAYROLL-001
+      rationale: 'HR 业务类型的过账章节，落地面是薪酬核算的过账/审批环节（多对一）。'
+      evidence:
+        - 'processor: ErpHrSalaryPostApprovalProcessor'
+    - candidate: HR-DOC-008
+      title: 对象六 员工借款单状态机 双轴
+      source: 'docs/design/finance/state-machine.md:445'
+      decision: pending
+      rationale: '财务域员工借款单状态机，属 fin 能力面；fin 未登记该能力。'
+      owner: fin 域负责人 / 后续 fin 扩面 WI
+      reopen: fin 登记表扩面或员工借款能力裁决时
+      blocker: fin 未登记员工借款能力，跨 WI 无登记行可指向
+    - candidate: HR-ERPHREMPLOYEEASSESSMENT-009
+      title: ErpHrEmployeeAssessment 员工评估
+      source: 'docs/design/human-resource/competency-management.md:70'
+      decision: accepted
+      feature: HR-COMPETENCY-004
+      rationale: '员工评估实体是胜任力管理与评估能力的核心（多对一）。'
+      evidence:
+        - 'xbiz: ErpHrEmployeeAssessmentBizModel'
+        - 'view: module-hr/erp-hr-web/src/main/resources/_vfs/erp/hr/pages/ErpHrEmployeeAssessment/ErpHrEmployeeAssessment.view.xml'
+    - candidate: HR-EMPLOYEE_SURVEY-010
+      title: 员工调研设计 Employee Survey
+      source: 'docs/design/human-resource/employee-survey.md:1'
+      decision: accepted
+      feature: HR-SURVEY-003
+      rationale: '员工调研（问卷/响应/结果）是独立能力。'
+      evidence:
+        - 'xbiz: ErpHrSurveyBizModel'
+        - 'view: module-hr/erp-hr-web/src/main/resources/_vfs/erp/hr/pages/ErpHrSurvey/ErpHrSurvey.view.xml'
+    - candidate: HR-PAYROLL_SIMULATION-011
+      title: 薪酬模拟 Payroll Simulation
+      source: 'docs/design/human-resource/payroll-simulation.md:1'
+      decision: accepted
+      feature: HR-PAYROLL_SIM-006
+      rationale: '薪酬模拟（多套方案/调整/对比/转正式）是与核算分离的独立能力。'
+      evidence:
+        - 'processor: ErpHrSalarySimulationCreateSimulationProcessor'
+        - 'view: module-hr/erp-hr-web/src/main/resources/_vfs/erp/hr/pages/ErpHrSalarySimulation/ErpHrSalarySimulation.view.xml'
+    - candidate: HR-ERPHRSALARYSIMULATION-012
+      title: 一、薪酬模拟实体 ErpHrSalarySimulation
+      source: 'docs/design/human-resource/payroll-simulation.md:15'
+      decision: accepted
+      feature: HR-PAYROLL_SIM-006
+      rationale: '模拟实体设计属薪酬模拟能力（多对一）。'
+      evidence:
+        - 'entity: ErpHrSalarySimulation（module-hr/model/app-erp-hr.orm.xml）'
+    - candidate: HR-PAYROLL-013
+      title: 薪酬核算 Payroll
+      source: 'docs/design/human-resource/payroll.md:1'
+      decision: accepted
+      feature: HR-PAYROLL-001
+      rationale: '薪酬核算（结构/项目/周期/审批/发放）是核心独立能力。'
+      evidence:
+        - 'processor: ErpHrSalaryRunPayrollProcessor'
+        - 'view: module-hr/erp-hr-web/src/main/resources/_vfs/erp/hr/pages/ErpHrSalary/ErpHrSalary.view.xml'
+    - candidate: HR-DOC-014
+      title: 一、薪酬结构
+      source: 'docs/design/human-resource/payroll.md:39'
+      decision: accepted
+      feature: HR-PAYROLL-001
+      rationale: '薪酬结构章节属薪酬核算能力（多对一）。'
+      evidence:
+        - 'entity: ErpHrSalary（module-hr/model/app-erp-hr.orm.xml）'
+    - candidate: HR-ERPHRSALARYITEM-015
+      title: 1.1 薪酬项目定义 ErpHrSalaryItem
+      source: 'docs/design/human-resource/payroll.md:41'
+      decision: accepted
+      feature: HR-PAYROLL-001
+      rationale: '薪酬项目实体属薪酬核算能力（多对一）。'
+      evidence:
+        - 'entity: ErpHrSalaryItem（module-hr/model/app-erp-hr.orm.xml）'
+    - candidate: HR-DOC-016
+      title: 4.6 员工专项附加扣除数据源
+      source: 'docs/design/human-resource/payroll.md:264'
+      decision: accepted
+      feature: HR-PAYROLL-001
+      rationale: '专项附加扣除数据源属个税计算（薪酬核算能力，多对一）。'
+      evidence:
+        - 'entity: ErpHrTaxSpecialDeduction（module-hr/model/app-erp-hr.orm.xml）'
+    - candidate: HR-DOC-017
+      title: 五、薪酬核算流程
+      source: 'docs/design/human-resource/payroll.md:279'
+      decision: accepted
+      feature: HR-PAYROLL-001
+      rationale: '核算流程章节属薪酬核算能力（多对一）。'
+      evidence:
+        - 'processor: ErpHrSalaryRunPayrollProcessor'
+    - candidate: HR-DOC-018
+      title: 5.1 薪酬周期
+      source: 'docs/design/human-resource/payroll.md:281'
+      decision: accepted
+      feature: HR-PAYROLL-001
+      rationale: '薪酬周期章节属薪酬核算能力（多对一）。'
+      evidence:
+        - 'processor: ErpHrSalaryRunPayrollProcessor'
+    - candidate: HR-DOC-019
+      title: 六、薪酬审批工作流
+      source: 'docs/design/human-resource/payroll.md:375'
+      decision: accepted
+      feature: HR-PAYROLL-001
+      rationale: '薪酬审批工作流属薪酬核算能力（多对一）。'
+      evidence:
+        - 'processor: ErpHrSalaryPostApprovalProcessor'
+    - candidate: HR-SEED_DATA-020
+      title: 人力资源域种子数据 Seed Data
+      source: 'docs/design/human-resource/seed-data.md:1'
+      decision: rejected
+      rationale: '种子数据是开发工件，不是业务能力。'
+    - candidate: HR-DOC-021
+      title: 人力资源管理域状态机
+      source: 'docs/design/human-resource/state-machine.md:1'
+      decision: accepted
+      feature: HR-EMPLOYEE-002
+      rationale: '员工/雇佣/薪酬审批状态机；员工与雇佣状态部分并入员工生命周期能力。'
+      evidence:
+        - 'xbiz: ErpHrEmployeeBizModel'
+        - 'processor: ErpHrEmployeeTransferEmployeeProcessor'
+    - candidate: HR-EMPLOYMENTSTATUS-022
+      title: 适用对象二 员工雇佣状态 EmploymentStatus
+      source: 'docs/design/human-resource/state-machine.md:128'
+      decision: accepted
+      feature: HR-EMPLOYEE-002
+      rationale: '雇佣状态是员工生命周期能力的一部分（多对一）。'
+      evidence:
+        - 'entity: ErpHrEmployee（module-hr/model/app-erp-hr.orm.xml）'
+    - candidate: HR-DOC-023
+      title: 场景 D 员工主动离职
+      source: 'docs/design/human-resource/state-machine.md:166'
+      decision: accepted
+      feature: HR-EMPLOYEE-002
+      rationale: '离职场景演练属员工生命周期能力（多对一）。'
+      evidence:
+        - 'entity: ErpHrEmployee（module-hr/model/app-erp-hr.orm.xml）'
+    - candidate: HR-ERPHRSALARY_APPROVESTATUS-024
+      title: 适用对象四 薪酬审批 ErpHrSalary.approveStatus
+      source: 'docs/design/human-resource/state-machine.md:217'
+      decision: accepted
+      feature: HR-PAYROLL-001
+      rationale: '薪酬审批状态属薪酬核算能力（多对一）。'
+      evidence:
+        - 'processor: ErpHrSalaryPostApprovalProcessor'
+    - candidate: HR-UI-025
+      title: 人力资源管理域 - UI 模式指南
+      source: 'docs/design/human-resource/ui-patterns.md:1'
+      decision: rejected
+      rationale: '页面设计总览标题（文档级），不是可独立验收能力；具体页面面并入所属能力行。'
+    - candidate: HR-DOC-026
+      title: 一、员工列表页
+      source: 'docs/design/human-resource/ui-patterns.md:18'
+      decision: accepted
+      feature: HR-EMPLOYEE-002
+      rationale: '员工列表页是员工能力的页面面（多对一）。'
+      evidence:
+        - 'view: module-hr/erp-hr-web/src/main/resources/_vfs/erp/hr/pages/ErpHrEmployee/ErpHrEmployee.view.xml'
+    - candidate: HR-DOC-027
+      title: 二、员工详情页
+      source: 'docs/design/human-resource/ui-patterns.md:66'
+      decision: accepted
+      feature: HR-EMPLOYEE-002
+      rationale: '员工详情页是员工能力的页面面（多对一）。'
+      evidence:
+        - 'view: module-hr/erp-hr-web/src/main/resources/_vfs/erp/hr/pages/ErpHrEmployee/ErpHrEmployee.view.xml'
+    - candidate: HR-DOC-028
+      title: 七、薪酬审批页
+      source: 'docs/design/human-resource/ui-patterns.md:269'
+      decision: accepted
+      feature: HR-PAYROLL-001
+      rationale: '薪酬审批页属薪酬核算能力（多对一）。'
+      evidence:
+        - 'view: module-hr/erp-hr-web/src/main/resources/_vfs/erp/hr/pages/ErpHrSalary/ErpHrSalary.view.xml'
+    - candidate: HR-DOC-029
+      title: 7.1 薪酬汇总表
+      source: 'docs/design/human-resource/ui-patterns.md:271'
+      decision: accepted
+      feature: HR-PAYROLL-001
+      rationale: '薪酬汇总表属薪酬核算能力（多对一）。'
+      evidence:
+        - 'view: module-hr/erp-hr-web/src/main/resources/_vfs/erp/hr/pages/ErpHrSalary/ErpHrSalary.view.xml'
+    - candidate: HR-ERPHRSALARY-030
+      title: ErpHrSalary 模板 薪酬记录，最大 33 字段实体
+      source: 'docs/design/human-resource/ui-patterns.md:437'
+      decision: accepted
+      feature: HR-PAYROLL-001
+      rationale: '薪酬记录表单模板属薪酬核算能力（多对一）。'
+      evidence:
+        - 'entity: ErpHrSalary（module-hr/model/app-erp-hr.orm.xml）'
+    - candidate: HR-DOC-031
+      title: 人力资源管理域用例
+      source: 'docs/design/human-resource/use-cases.md:1'
+      decision: rejected
+      rationale: '用例规格索引标题（文档级）；UC 逐条并入所属能力行。'
+    - candidate: HR-UC_HR-032
+      title: UC-HR-01 员工入职
+      source: 'docs/design/human-resource/use-cases.md:3'
+      decision: accepted
+      feature: HR-EMPLOYEE-002
+      rationale: '入职属员工生命周期能力。'
+      evidence:
+        - 'uc: UC-HR-01 员工入职'
+        - 'xbiz: ErpHrEmployeeBizModel'
+    - candidate: HR-UC_HR-033
+      title: UC-HR-02 休假申请流程
+      source: 'docs/design/human-resource/use-cases.md:15'
+      decision: accepted
+      feature: HR-LEAVE-007
+      rationale: '休假申请流程是独立能力（申请/审批/余额）。'
+      evidence:
+        - 'uc: UC-HR-02 休假申请流程'
+        - 'processor: ErpHrLeaveRequestSubmitProcessor'
+    - candidate: HR-UC_HR-034
+      title: UC-HR-03 工时表提交
+      source: 'docs/design/human-resource/use-cases.md:27'
+      decision: accepted
+      feature: HR-TIMESHEET-008
+      rationale: '工时表提交是独立能力（行录入/提交/审批）。'
+      evidence:
+        - 'uc: UC-HR-03 工时表提交'
+        - 'xbiz: ErpHrTimesheetBizModel'
+    - candidate: HR-UC_HR-035
+      title: UC-HR-04 薪酬核算
+      source: 'docs/design/human-resource/use-cases.md:39'
+      decision: accepted
+      feature: HR-PAYROLL-001
+      rationale: '薪酬核算用例属薪酬能力。'
+      evidence:
+        - 'uc: UC-HR-04 薪酬核算'
+        - 'processor: ErpHrSalaryRunPayrollProcessor'
+    - candidate: HR-UC_HR-036
+      title: UC-HR-05 招聘录用
+      source: 'docs/design/human-resource/use-cases.md:51'
+      decision: accepted
+      feature: HR-RECRUITMENT-009
+      rationale: '招聘录用是独立能力。'
+      evidence:
+        - 'uc: UC-HR-05 招聘录用'
+        - 'processor: ErpHrRecruitmentHireProcessor'
+    - candidate: HR-UC_HR-037
+      title: UC-HR-06 考勤跟踪
+      source: 'docs/design/human-resource/use-cases.md:63'
+      decision: accepted
+      feature: HR-ATTENDANCE-005
+      rationale: '考勤跟踪属考勤能力。'
+      evidence:
+        - 'uc: UC-HR-06 考勤跟踪'
+        - 'processor: ErpHrAttendanceClockInProcessor'
+    - candidate: HR-UC_HR-038
+      title: UC-HR-08 部门调动
+      source: 'docs/design/human-resource/use-cases.md:87'
+      decision: accepted
+      feature: HR-EMPLOYEE-002
+      rationale: '部门调动属员工生命周期能力。'
+      evidence:
+        - 'uc: UC-HR-08 部门调动'
+        - 'processor: ErpHrEmployeeTransferEmployeeProcessor'
+    - candidate: HR-UC_HR-039
+      title: UC-HR-09 排班管理
+      source: 'docs/design/human-resource/use-cases.md:101'
+      decision: accepted
+      feature: HR-SHIFT-010
+      rationale: '排班管理是独立能力。'
+      evidence:
+        - 'uc: UC-HR-09 排班管理'
+        - 'processor: ErpHrShiftAssignmentAssignBatchProcessor'
+    - candidate: HR-UC_HR-040
+      title: UC-HR-10 薪酬模拟
+      source: 'docs/design/human-resource/use-cases.md:113'
+      decision: accepted
+      feature: HR-PAYROLL_SIM-006
+      rationale: '薪酬模拟用例属模拟能力。'
+      evidence:
+        - 'uc: UC-HR-10 薪酬模拟'
+        - 'processor: ErpHrSalarySimulationCreateSimulationProcessor'
+    - candidate: HR-UC_HR-041
+      title: UC-HR-11 员工调研
+      source: 'docs/design/human-resource/use-cases.md:125'
+      decision: accepted
+      feature: HR-SURVEY-003
+      rationale: '员工调研用例属调研能力。'
+      evidence:
+        - 'uc: UC-HR-11 员工调研'
+        - 'xbiz: ErpHrSurveyBizModel'
+    - candidate: HR-UC_HR-042
+      title: UC-HR-12 胜任力管理与评估
+      source: 'docs/design/human-resource/use-cases.md:137'
+      decision: accepted
+      feature: HR-COMPETENCY-004
+      rationale: '胜任力管理与评估用例属该能力。'
+      evidence:
+        - 'uc: UC-HR-12 胜任力管理与评估'
+        - 'xbiz: ErpHrEmployeeAssessmentBizModel'
+    - candidate: HR-C17_HR-043
+      title: C17 HR 薪酬发放闭环
+      source: 'docs/design/integration-testing.md:486'
+      decision: rejected
+      rationale: '集成测试场景标题；薪酬发放闭环由 HR-PAYROLL-001 能力行验收覆盖。'
+    - candidate: HR-CUSTOM_TABLE-044
+      title: 4.3 落地范式 B custom 矩阵 table HR 团队休假日历
+      source: 'docs/design/non-standard-views-patterns.md:189'
+      decision: accepted
+      feature: HR-SHIFT-010
+      rationale: '团队休假日历是排班能力的自定义视图面（多对一）。'
+      evidence:
+        - 'view: module-hr/erp-hr-web/src/main/resources/_vfs/erp/hr/pages/ErpHrShift/ErpHrShift.view.xml'
+    - candidate: HR-HR-045
+      title: 8.9 汇总审批页 hr 薪酬核算审批
+      source: 'docs/design/page-structure-patterns.md:657'
+      decision: accepted
+      feature: HR-PAYROLL-001
+      rationale: '薪酬核算汇总审批页属薪酬能力（多对一）。'
+      evidence:
+        - 'view: module-hr/erp-hr-web/src/main/resources/_vfs/erp/hr/pages/ErpHrSalary/ErpHrSalary.view.xml'
+    - candidate: HR-ERPMDEMPLOYEE-046
+      title: 6.3 ErpMdEmployee 员工选择器
+      source: 'docs/design/picker-patterns.md:181'
+      decision: rejected
+      rationale: '模式文档章节（员工选择器）；ErpMdEmployee 属 master-data 主数据实体，选择器是通用交互模式而非独立业务能力，md 交互能力已由 MD-INTERACTION-007 承载。'
+    - candidate: HR-ERPPRJTIMESHEET-047
+      title: ErpPrjTimesheet 模板 员工/工时/日期
+      source: 'docs/design/projects/ui-patterns.md:181'
+      decision: rejected
+      rationale: '项目域工时表表单模板，由 PRJ-TIMESHEET-008（项目工时记录）承载；跨 WI 不重复登记。'
+  aps:
+    - candidate: APS-APS-001
+      title: APS
+      source: 'docs/requirements/features/_candidates.md:5'
+      decision: rejected
+      rationale: '生成物自引用标题（_candidates.md 的 ## APS 段标题），不是业务能力。'
+    - candidate: APS-APS_CONSTRAINT-002
+      title: APS 约束排产深化设计 Constraint-Based Planning
+      source: 'docs/design/aps/constraint-based-planning.md:1'
+      decision: accepted
+      feature: APS-CONSTRAINT-003
+      rationale: '约束排产（求解引擎分离/瓶颈拉动/多约束/KPI）是独立能力。'
+      evidence:
+        - 'xbiz: ErpApsConstraintBizModel'
+        - 'view: module-aps/erp-aps-web/src/main/resources/_vfs/erp/aps/pages/ErpApsConstraint/ErpApsConstraint.view.xml'
+    - candidate: APS-APS-003
+      title: APS 排产算法
+      source: 'docs/design/aps/scheduling.md:1'
+      decision: accepted
+      feature: APS-SCHEDULING-001
+      rationale: '前向/后向/优先级/有限产能/插单重排是 APS 核心能力。'
+      evidence:
+        - 'processor: ErpApsSchedulingScheduleForwardProcessor'
+        - 'view: module-aps/erp-aps-web/src/main/resources/_vfs/erp/aps/pages/ErpApsSchedule/ErpApsSchedule.view.xml'
+    - candidate: APS-APS_SEED-004
+      title: APS 域种子数据 Seed Data
+      source: 'docs/design/aps/seed-data.md:1'
+      decision: rejected
+      rationale: '种子数据是开发工件，不是业务能力。'
+    - candidate: APS-APS-005
+      title: APS 域状态机
+      source: 'docs/design/aps/state-machine.md:1'
+      decision: accepted
+      feature: APS-OPERATION_ORDER-002
+      rationale: '工序工单状态机是工序工单管理能力的一部分。'
+      evidence:
+        - 'xbiz: ErpApsOperationOrderBizModel'
+        - 'view: module-aps/erp-aps-web/src/main/resources/_vfs/erp/aps/pages/ErpApsOperationOrder/ErpApsOperationOrder.view.xml'
+    - candidate: APS-APS-006
+      title: APS/排产域页面设计要点
+      source: 'docs/design/aps/ui-patterns.md:1'
+      decision: rejected
+      rationale: '页面设计总览标题（文档级），不是可独立验收能力；具体页面面并入所属能力行。'
+    - candidate: APS-APS-007
+      title: APS 高级排产 域用例
+      source: 'docs/design/aps/use-cases.md:1'
+      decision: rejected
+      rationale: '用例规格索引标题（文档级）；UC 逐条并入所属能力行。'
+    - candidate: APS-UC_APS-008
+      title: UC-APS-01 工序工单创建 从主工单
+      source: 'docs/design/aps/use-cases.md:3'
+      decision: accepted
+      feature: APS-OPERATION_ORDER-002
+      rationale: '从主工单创建工序工单属工序工单管理能力。'
+      evidence:
+        - 'uc: UC-APS-01 工序工单创建 从主工单'
+        - 'processor: ErpApsWorkOrderToOperationProcessor'
+    - candidate: APS-UC_APS-009
+      title: UC-APS-02 前向排产
+      source: 'docs/design/aps/use-cases.md:15'
+      decision: accepted
+      feature: APS-SCHEDULING-001
+      rationale: '前向排产属排产能力。'
+      evidence:
+        - 'uc: UC-APS-02 前向排产'
+        - 'processor: ErpApsSchedulingScheduleForwardProcessor'
+    - candidate: APS-UC_APS-010
+      title: UC-APS-03 后向排产
+      source: 'docs/design/aps/use-cases.md:27'
+      decision: accepted
+      feature: APS-SCHEDULING-001
+      rationale: '后向排产属排产能力。'
+      evidence:
+        - 'uc: UC-APS-03 后向排产'
+        - 'processor: ErpApsSchedulingScheduleBackwardProcessor'
+    - candidate: APS-UC_APS-011
+      title: UC-APS-04 插单/急单插入
+      source: 'docs/design/aps/use-cases.md:39'
+      decision: accepted
+      feature: APS-SCHEDULING-001
+      rationale: '插单/急单插入属排产能力（区间重排）。'
+      evidence:
+        - 'uc: UC-APS-04 插单/急单插入'
+        - 'processor: ErpApsSchedulingInsertRushOrderProcessor'
+    - candidate: APS-UC_APS-012
+      title: UC-APS-05 ATP/CTP 交期承诺
+      source: 'docs/design/aps/use-cases.md:51'
+      decision: accepted
+      feature: APS-ATP-004
+      rationale: 'ATP/CTP 交期承诺是独立能力（销售订单可承诺交期）。'
+      evidence:
+        - 'uc: UC-APS-05 ATP/CTP 交期承诺'
+        - 'processor: ErpApsSchedulingProcessor'
+    - candidate: APS-UC_APS-013
+      title: UC-APS-06 替代工艺路线
+      source: 'docs/design/aps/use-cases.md:63'
+      decision: accepted
+      feature: APS-ROUTING-005
+      rationale: '替代工艺路线是独立能力（路由选择/降级/强制指定）。'
+      evidence:
+        - 'uc: UC-APS-06 替代工艺路线'
+        - 'processor: ErpApsRoutingManualOverrideProcessor'
+    - candidate: APS-UC_APS-014
+      title: UC-APS-07 自动派工
+      source: 'docs/design/aps/use-cases.md:75'
+      decision: accepted
+      feature: APS-DISPATCH-006
+      rationale: '自动派工是独立能力（规则/检查/日志/保持）。'
+      evidence:
+        - 'uc: UC-APS-07 自动派工'
+        - 'processor: ErpApsAutoDispatchProcessor'
+    - candidate: APS-APS-015
+      title: 高级排程词汇 aps
+      source: 'docs/design/domain-glossary.md:186'
+      decision: rejected
+      rationale: '术语表条目（高级排程词汇），非业务能力。'
+    - candidate: APS-C08_MRP-016
+      title: C08 MRP 计划 → APS 排程 → 工单释放
+      source: 'docs/design/integration-testing.md:322'
+      decision: rejected
+      rationale: '集成测试场景标题；MRP→APS→工单释放由 APS-SCHEDULING-001 与制造能力行验收覆盖。'
+    - candidate: APS-C21_APS-017
+      title: C21 APS 排程发布与产能负荷
+      source: 'docs/design/integration-testing.md:338'
+      decision: rejected
+      rationale: '集成测试场景标题；排程发布与产能负荷由 APS-SCHEDULING-001 能力行验收覆盖。'
+    - candidate: APS-UC_MAIN-018
+      title: UC-MAIN-09 排程冲突检测
+      source: 'docs/design/maintenance/use-cases.md:151'
+      decision: accepted
+      feature: APS-SCHEDULING-001
+      rationale: '排程冲突检测是排产能力（有限产能与设备停机约束）的跨域用例面，并入 APS-SCHEDULING-001（多对一）。'
+      evidence:
+        - 'uc: UC-MAIN-09 排程冲突检测'
+        - 'processor: ErpApsSchedulingProcessor'
+    - candidate: APS-APS-019
+      title: APS 排程来源建卡
+      source: 'docs/design/manufacturing/state-machine.md:207'
+      decision: accepted
+      feature: APS-OPERATION_ORDER-002
+      rationale: 'APS 排程来源建卡（排程结果驱动工序工单/作业卡建卡）属工序工单管理能力（多对一）。'
+      evidence:
+        - 'processor: ErpApsWorkOrderToOperationProcessor'
+  ct:
+    - candidate: CT-DOC-001
+      title: 合同审批工作流设计
+      source: 'docs/design/contract/approval-workflow.md:1'
+      decision: accepted
+      feature: CT-APPROVAL-001
+      rationale: '合同审批工作流是独立能力（审批矩阵/记录/激活门控）。'
+      evidence:
+        - 'xbiz: ErpCtApprovalMatrixBizModel'
+        - 'view: module-contract/erp-ct-web/src/main/resources/_vfs/erp/ct/pages/ErpCtApprovalMatrix/ErpCtApprovalMatrix.view.xml'
+    - candidate: CT-DOC-002
+      title: 合同仓库与全文检索设计
+      source: 'docs/design/contract/contract-repository.md:1'
+      decision: accepted
+      feature: CT-REPOSITORY-002
+      rationale: '合同仓库与全文检索是独立能力（文档存储/索引/检索）。'
+      evidence:
+        - 'xbiz: ErpCtDocumentBizModel'
+        - 'view: module-contract/erp-ct-web/src/main/resources/_vfs/erp/ct/pages/ErpCtDocument/ErpCtDocument.view.xml'
+    - candidate: CT-DOC-003
+      title: 合同文档存储
+      source: 'docs/design/contract/contract-repository.md:42'
+      decision: accepted
+      feature: CT-REPOSITORY-002
+      rationale: '合同文档存储属合同仓库能力（多对一）。'
+      evidence:
+        - 'entity: ErpCtDocument（module-contract/model/app-erp-ct.orm.xml）'
+    - candidate: CT-ERPCTDOCUMENT-004
+      title: ErpCtDocument 合同文档
+      source: 'docs/design/contract/contract-repository.md:44'
+      decision: accepted
+      feature: CT-REPOSITORY-002
+      rationale: '合同文档实体属合同仓库能力（多对一）。'
+      evidence:
+        - 'entity: ErpCtDocument（module-contract/model/app-erp-ct.orm.xml）'
+    - candidate: CT-DOC-005
+      title: 合同全生命周期管理域状态机
+      source: 'docs/design/contract/state-machine.md:1'
+      decision: accepted
+      feature: CT-LIFECYCLE-003
+      rationale: '合同与版本状态机是合同生命周期能力的一部分。'
+      evidence:
+        - 'processor: ErpCtContractActivateProcessor'
+        - 'view: module-contract/erp-ct-web/src/main/resources/_vfs/erp/ct/pages/ErpCtContract/ErpCtContract.view.xml'
+    - candidate: CT-CONTRACT-006
+      title: 适用对象一 合同 Contract
+      source: 'docs/design/contract/state-machine.md:7'
+      decision: accepted
+      feature: CT-LIFECYCLE-003
+      rationale: '合同状态机适用对象定义（多对一）。'
+      evidence:
+        - 'entity: ErpCtContract（module-contract/model/app-erp-ct.orm.xml）'
+    - candidate: CT-DOC-007
+      title: 场景 A 采购合同起草 → 签署 → 执行 → 到期
+      source: 'docs/design/contract/state-machine.md:143'
+      decision: accepted
+      feature: CT-LIFECYCLE-003
+      rationale: '合同全流程场景演练属生命周期能力（多对一）。'
+      evidence:
+        - 'processor: ErpCtContractActivateProcessor'
+    - candidate: CT-AMENDMENT-008
+      title: 场景 B 合同变更 Amendment + 开票计划
+      source: 'docs/design/contract/state-machine.md:154'
+      decision: accepted
+      feature: CT-LIFECYCLE-003
+      rationale: '变更与开票计划联动属生命周期能力（多对一）。'
+      evidence:
+        - 'processor: ErpCtContractAmendProcessor'
+        - 'processor: ErpCtInvoicePlanGenerateByTermProcessor'
+    - candidate: CT-DOC-009
+      title: 场景 C 合同提前终止 + 善后结算
+      source: 'docs/design/contract/state-machine.md:164'
+      decision: accepted
+      feature: CT-LIFECYCLE-003
+      rationale: '提前终止与善后结算属生命周期能力（多对一）。'
+      evidence:
+        - 'processor: ErpCtContractAmendProcessor'
+    - candidate: CT-CONTRACTVERSION-010
+      title: 适用对象二 合同版本 ContractVersion
+      source: 'docs/design/contract/state-machine.md:181'
+      decision: accepted
+      feature: CT-LIFECYCLE-003
+      rationale: '合同版本状态机属生命周期能力（多对一）。'
+      evidence:
+        - 'processor: ErpCtContractVersionSignVersionProcessor'
+    - candidate: CT-DOC-011
+      title: 合同管理域页面设计要点
+      source: 'docs/design/contract/ui-patterns.md:1'
+      decision: rejected
+      rationale: '页面设计总览标题（文档级），不是可独立验收能力；具体页面面并入所属能力行。'
+    - candidate: CT-TAB-012
+      title: 合同详情页结构 多Tab布局
+      source: 'docs/design/contract/ui-patterns.md:57'
+      decision: accepted
+      feature: CT-LIFECYCLE-003
+      rationale: '合同详情页多 Tab 结构属合同生命周期能力的展示面（多对一）。'
+      evidence:
+        - 'view: module-contract/erp-ct-web/src/main/resources/_vfs/erp/ct/pages/ErpCtContract/ErpCtContract.view.xml'
+    - candidate: CT-DOC-013
+      title: 合同详情/编辑
+      source: 'docs/design/contract/ui-patterns.md:108'
+      decision: accepted
+      feature: CT-LIFECYCLE-003
+      rationale: '合同详情/编辑页属合同生命周期能力（多对一）。'
+      evidence:
+        - 'view: module-contract/erp-ct-web/src/main/resources/_vfs/erp/ct/pages/ErpCtContract/ErpCtContract.view.xml'
+    - candidate: CT-DOC-014
+      title: 合同模板管理
+      source: 'docs/design/contract/ui-patterns.md:207'
+      decision: accepted
+      feature: CT-TEMPLATE-004
+      rationale: '合同模板管理是独立能力（模板维护/正文生成）。'
+      evidence:
+        - 'xbiz: ErpCtTemplateBizModel'
+        - 'view: module-contract/erp-ct-web/src/main/resources/_vfs/erp/ct/pages/ErpCtTemplate/ErpCtTemplate.view.xml'
+    - candidate: CT-DOC-015
+      title: 正向合同管理流程导航
+      source: 'docs/design/contract/ui-patterns.md:218'
+      decision: accepted
+      feature: CT-LIFECYCLE-003
+      rationale: '正向合同流程导航属生命周期能力展示面（多对一）。'
+      evidence:
+        - 'view: module-contract/erp-ct-web/src/main/resources/_vfs/erp/ct/pages/ErpCtContract/ErpCtContract.view.xml'
+    - candidate: CT-ERPCTCONTRACTVERSION-016
+      title: ErpCtContractVersion 模板 合同版本
+      source: 'docs/design/contract/ui-patterns.md:304'
+      decision: accepted
+      feature: CT-LIFECYCLE-003
+      rationale: '合同版本表单模板属生命周期能力（多对一）。'
+      evidence:
+        - 'view: module-contract/erp-ct-web/src/main/resources/_vfs/erp/ct/pages/ErpCtContractVersion/ErpCtContractVersion.view.xml'
+    - candidate: CT-DOC-017
+      title: '合同全生命周期管理域 — 典型用例'
+      source: 'docs/design/contract/use-cases.md:1'
+      decision: rejected
+      rationale: '用例规格索引标题（文档级）；UC 逐条并入所属能力行。'
+    - candidate: CT-UC_CT-018
+      title: 'UC-CT-01 合同创建与签署 Contract Creation & Signing'
+      source: 'docs/design/contract/use-cases.md:3'
+      decision: accepted
+      feature: CT-LIFECYCLE-003
+      rationale: '创建与签署属合同生命周期能力。'
+      evidence:
+        - 'uc: UC-CT-01 合同创建与签署 Contract Creation & Signing'
+        - 'processor: ErpCtSignatureRequestInitSignatureRequestProcessor'
+    - candidate: CT-UC_CT-019
+      title: UC-CT-02 合同变更与版本管理 Contract Amendment
+      source: 'docs/design/contract/use-cases.md:25'
+      decision: accepted
+      feature: CT-LIFECYCLE-003
+      rationale: '变更与版本管理属合同生命周期能力。'
+      evidence:
+        - 'uc: UC-CT-02 合同变更与版本管理 Contract Amendment'
+        - 'processor: ErpCtContractAmendProcessor'
+    - candidate: CT-UC_CT-020
+      title: 'UC-CT-05 合同到期提醒与续期 Expiry Reminder & Renewal'
+      source: 'docs/design/contract/use-cases.md:89'
+      decision: accepted
+      feature: CT-LIFECYCLE-003
+      rationale: '到期提醒与续期属合同生命周期能力。'
+      evidence:
+        - 'uc: UC-CT-05 合同到期提醒与续期 Expiry Reminder & Renewal'
+        - 'processor: ErpCtInvoicePlanTriggerDuePlansProcessor'
+    - candidate: CT-UC_CT-021
+      title: UC-CT-06 合同提前终止 Contract Termination
+      source: 'docs/design/contract/use-cases.md:111'
+      decision: accepted
+      feature: CT-LIFECYCLE-003
+      rationale: '提前终止属合同生命周期能力。'
+      evidence:
+        - 'uc: UC-CT-06 合同提前终止 Contract Termination'
+        - 'processor: ErpCtContractAmendProcessor'
+    - candidate: CT-UC_CT-022
+      title: UC-CT-07 合同审批工作流
+      source: 'docs/design/contract/use-cases.md:134'
+      decision: accepted
+      feature: CT-APPROVAL-001
+      rationale: '审批工作流用例属审批能力。'
+      evidence:
+        - 'uc: UC-CT-07 合同审批工作流'
+        - 'xbiz: ErpCtApprovalRecordBizModel'
+    - candidate: CT-UC_CT-023
+      title: UC-CT-10 合同仓库与全文检索
+      source: 'docs/design/contract/use-cases.md:170'
+      decision: accepted
+      feature: CT-REPOSITORY-002
+      rationale: '仓库与全文检索用例属仓库能力。'
+      evidence:
+        - 'uc: UC-CT-10 合同仓库与全文检索'
+        - 'xbiz: ErpCtDocumentBizModel'
+    - candidate: CT-DOC-024
+      title: 合同批量折扣与返利设计
+      source: 'docs/design/contract/volume-discount.md:1'
+      decision: accepted
+      feature: CT-REBATE-005
+      rationale: '批量折扣与返利（阶梯/计提/结算）是独立能力。'
+      evidence:
+        - 'processor: ErpCtRebateAgreementRunAccrualProcessor'
+        - 'view: module-contract/erp-ct-web/src/main/resources/_vfs/erp/ct/pages/ErpCtRebateAgreement/ErpCtRebateAgreement.view.xml'
+    - candidate: CT-ERPCSCONTRACT-025
+      title: 1.3 ErpCsContract 支持合同，轻量级
+      source: 'docs/design/customer-service/entitlement.md:38'
+      decision: accepted
+      feature: CS-ENTITLEMENT-004
+      rationale: '支持合同是客服权益能力的组成部分（entitlement.md §1.3）；cs 行由本 WI Phase 1 新建，跨模块认领为 accepted（同 WI 新行）。'
+      evidence:
+        - 'view: module-cs/erp-cs-web/src/main/resources/_vfs/erp/cs/pages/ErpCsContract/ErpCsContract.view.xml'
+    - candidate: CT-CONTRACT-026
+      title: 合同词汇 contract
+      source: 'docs/design/domain-glossary.md:196'
+      decision: rejected
+      rationale: '术语表条目（合同词汇），非业务能力。'
+    - candidate: CT-CONTRACT-027
+      title: 9.7.5 面B 合同面 contract
+      source: 'docs/design/field-formatting-patterns.md:494'
+      decision: accepted
+      feature: CT-LIFECYCLE-003
+      rationale: '合同字段脱敏/格式化面，属合同生命周期能力的字段安全约定（多对一）。'
+      evidence:
+        - 'view: module-contract/erp-ct-web/src/main/resources/_vfs/erp/ct/pages/ErpCtContract/ErpCtContract.view.xml'
+    - candidate: CT-ERPHREMPLOYMENTCONTRACT-028
+      title: 合同 ErpHrEmploymentContract
+      source: 'docs/design/human-resource/state-machine.md:279'
+      decision: accepted
+      feature: HR-EMPLOYEE-002
+      rationale: '劳动合同属员工雇佣生命周期能力；hr 行由本 WI Phase 2 新建，跨模块认领为 accepted（同 WI 新行）。'
+      evidence:
+        - 'view: module-hr/erp-hr-web/src/main/resources/_vfs/erp/hr/pages/ErpHrEmploymentContract/ErpHrEmploymentContract.view.xml'
+    - candidate: CT-ERPHREMPLOYMENTCONTRACT-029
+      title: ErpHrEmploymentContract 模板 劳动合同
+      source: 'docs/design/human-resource/ui-patterns.md:475'
+      decision: accepted
+      feature: HR-EMPLOYEE-002
+      rationale: '劳动合同表单模板属员工雇佣生命周期能力；跨模块认领为 accepted（同 WI 新行）。'
+      evidence:
+        - 'view: module-hr/erp-hr-web/src/main/resources/_vfs/erp/hr/pages/ErpHrEmploymentContract/ErpHrEmploymentContract.view.xml'
+    - candidate: CT-UC_HR-030
+      title: UC-HR-07 合同到期提醒
+      source: 'docs/design/human-resource/use-cases.md:75'
+      decision: accepted
+      feature: HR-EMPLOYEE-002
+      rationale: '劳动合同到期提醒属员工雇佣生命周期能力；跨模块认领为 accepted（同 WI 新行）。'
+      evidence:
+        - 'uc: UC-HR-07 合同到期提醒'
+        - 'processor: ErpHrEmploymentContractExpireOverdueContractsProcessor'
+    - candidate: CT-C18-031
+      title: C18 合同生命周期与返利计提结算
+      source: 'docs/design/integration-testing.md:504'
+      decision: rejected
+      rationale: '集成测试场景标题；合同生命周期由 CT-LIFECYCLE-003、返利由 CT-REBATE-005 能力行验收覆盖。'
+    - candidate: CT-DIFF_CONTRACT-032
+      title: 8.10 版本 diff 对比 contract 合同版本对比
+      source: 'docs/design/page-structure-patterns.md:682'
+      decision: accepted
+      feature: CT-LIFECYCLE-003
+      rationale: '合同版本 diff 对比是版本管理能力的展示面（多对一）。'
+      evidence:
+        - 'processor: ErpCtContractVersionSignVersionProcessor'
+    - candidate: CT-SALES_CONTRACT-033
+      title: 销售合同 Sales Contract
+      source: 'docs/design/sales/contract.md:1'
+      decision: pending
+      rationale: '销售合同设计文档标题，锚点属 sales 域（模块外）；sal 登记表未登记销售合同能力，跨 WI 无行可指向。'
+      owner: sal 域负责人 / 后续 sal 扩面 WI
+      reopen: sal 登记表扩面或销售合同能力裁决时
+      blocker: sal 未登记销售合同能力，跨 WI 无登记行可指向
+  drp:
+    - candidate: DRP-DRP-001
+      title: DRP
+      source: 'docs/requirements/features/_candidates.md:377'
+      decision: rejected
+      rationale: '生成物自引用标题（_candidates.md 的 ## DRP 段标题），不是业务能力。'
+    - candidate: DRP-DRP-002
+      title: 分销需求计划词汇 drp
+      source: 'docs/design/domain-glossary.md:207'
+      decision: rejected
+      rationale: '术语表条目（DRP 词汇），非业务能力。'
+    - candidate: DRP-DRP_CROSS-003
+      title: DRP 越库 Cross-Dock 设计
+      source: 'docs/design/drp/cross-dock.md:1'
+      decision: accepted
+      feature: DRP-CROSS_DOCK-001
+      rationale: '越库（计划行标记/越库单/任务）是独立能力。'
+      evidence:
+        - 'processor: ErpInvDrpCrossDockProcessor'
+        - 'view: module-drp/erp-drp-web/src/main/resources/_vfs/erp/drp/pages/ErpInvDrpCrossDock/ErpInvDrpCrossDock.view.xml'
+    - candidate: DRP-DRP-004
+      title: 方式 1 DRP 计划行标记越库
+      source: 'docs/design/drp/cross-dock.md:35'
+      decision: accepted
+      feature: DRP-CROSS_DOCK-001
+      rationale: '计划行标记越库属越库能力（多对一）。'
+      evidence:
+        - 'processor: ErpInvDrpCrossDockProcessor'
+    - candidate: DRP-DRP-005
+      title: DRP 安全库存优化设计
+      source: 'docs/design/drp/safety-stock-optimization.md:1'
+      decision: accepted
+      feature: DRP-SAFETY_STOCK-002
+      rationale: '安全库存优化是独立能力（计算/确认回写/提前期）。'
+      evidence:
+        - 'processor: ErpInvDrpSafetyStockCalcCalculateProcessor'
+        - 'view: module-drp/erp-drp-web/src/main/resources/_vfs/erp/drp/pages/ErpInvDrpSafetyStockCalc/ErpInvDrpSafetyStockCalc.view.xml'
+    - candidate: DRP-DRP-006
+      title: 与 DRP 集成
+      source: 'docs/design/drp/safety-stock-optimization.md:141'
+      decision: accepted
+      feature: DRP-SAFETY_STOCK-002
+      rationale: '与 DRP 参数集成属安全库存能力（多对一）。'
+      evidence:
+        - 'processor: ErpInvDrpSafetyStockCalcConfirmWritebackProcessor'
+    - candidate: DRP-DRP_SEED-007
+      title: DRP 域种子数据 Seed Data
+      source: 'docs/design/drp/seed-data.md:1'
+      decision: rejected
+      rationale: '种子数据是开发工件，不是业务能力。'
+    - candidate: DRP-DRP-008
+      title: DRP 分销需求计划 域状态机
+      source: 'docs/design/drp/state-machine.md:1'
+      decision: accepted
+      feature: DRP-PLAN-003
+      rationale: '计划头/明细行状态机是 DRP 计划能力的一部分。'
+      evidence:
+        - 'processor: ErpDrpPlanRunDrpProcessor'
+        - 'view: module-drp/erp-drp-web/src/main/resources/_vfs/erp/drp/pages/ErpDrpPlan/ErpDrpPlan.view.xml'
+    - candidate: DRP-DRP_DRPPLAN-009
+      title: 适用对象一 DRP 计划头 DrpPlan
+      source: 'docs/design/drp/state-machine.md:7'
+      decision: accepted
+      feature: DRP-PLAN-003
+      rationale: '计划头状态机适用对象（多对一）。'
+      evidence:
+        - 'entity: ErpDrpPlan（module-drp/model/app-erp-drp.orm.xml）'
+    - candidate: DRP-DRP-010
+      title: 场景 A 月度 DRP 计划 完整流程
+      source: 'docs/design/drp/state-machine.md:101'
+      decision: accepted
+      feature: DRP-PLAN-003
+      rationale: '月度计划全流程场景属 DRP 计划能力（多对一）。'
+      evidence:
+        - 'processor: ErpDrpPlanApprovePlanProcessor'
+    - candidate: DRP-DRP_DRPLINE-011
+      title: 适用对象二 DRP 明细行 DrpLine
+      source: 'docs/design/drp/state-machine.md:124'
+      decision: accepted
+      feature: DRP-PLAN-003
+      rationale: '明细行状态机属 DRP 计划能力（多对一）。'
+      evidence:
+        - 'processor: ErpDrpLineReleaseLineProcessor'
+    - candidate: DRP-DOC-012
+      title: 分销需求计划域页面设计要点
+      source: 'docs/design/drp/ui-patterns.md:1'
+      decision: rejected
+      rationale: '页面设计总览标题（文档级），不是可独立验收能力；具体页面面并入所属能力行。'
+    - candidate: DRP-DRP-013
+      title: DRP计划详情页结构
+      source: 'docs/design/drp/ui-patterns.md:55'
+      decision: accepted
+      feature: DRP-PLAN-003
+      rationale: '计划详情页结构属 DRP 计划能力展示面（多对一）。'
+      evidence:
+        - 'view: module-drp/erp-drp-web/src/main/resources/_vfs/erp/drp/pages/ErpDrpPlan/ErpDrpPlan.view.xml'
+    - candidate: DRP-DRP-014
+      title: 正向DRP流程导航
+      source: 'docs/design/drp/ui-patterns.md:204'
+      decision: accepted
+      feature: DRP-PLAN-003
+      rationale: '正向 DRP 流程导航属 DRP 计划能力展示面（多对一）。'
+      evidence:
+        - 'view: module-drp/erp-drp-web/src/main/resources/_vfs/erp/drp/pages/ErpDrpPlan/ErpDrpPlan.view.xml'
+    - candidate: DRP-ERPDRPPLAN_DRP-015
+      title: ErpDrpPlan 模板 DRP 计划头
+      source: 'docs/design/drp/ui-patterns.md:261'
+      decision: accepted
+      feature: DRP-PLAN-003
+      rationale: '计划头表单模板属 DRP 计划能力（多对一）。'
+      evidence:
+        - 'entity: ErpDrpPlan（module-drp/model/app-erp-drp.orm.xml）'
+    - candidate: DRP-ERPDRPLINE_DRP-016
+      title: ErpDrpLine 模板 DRP 明细行
+      source: 'docs/design/drp/ui-patterns.md:316'
+      decision: accepted
+      feature: DRP-PLAN-003
+      rationale: '明细行表单模板属 DRP 计划能力（多对一）。'
+      evidence:
+        - 'entity: ErpDrpLine（module-drp/model/app-erp-drp.orm.xml）'
+    - candidate: DRP-DRP-017
+      title: DRP 分销需求计划 域用例
+      source: 'docs/design/drp/use-cases.md:1'
+      decision: rejected
+      rationale: '用例规格索引标题（文档级）；UC 逐条并入所属能力行。'
+    - candidate: DRP-UC_DRP-018
+      title: UC-DRP-01 DRP 计划创建
+      source: 'docs/design/drp/use-cases.md:3'
+      decision: accepted
+      feature: DRP-PLAN-003
+      rationale: '计划创建属 DRP 计划能力。'
+      evidence:
+        - 'uc: UC-DRP-01 DRP 计划创建'
+        - 'xbiz: ErpDrpPlanBizModel'
+    - candidate: DRP-UC_DRP-019
+      title: UC-DRP-02 净需求计算 DRP 运行
+      source: 'docs/design/drp/use-cases.md:15'
+      decision: accepted
+      feature: DRP-PLAN-003
+      rationale: '净需求计算属 DRP 计划能力。'
+      evidence:
+        - 'uc: UC-DRP-02 净需求计算 DRP 运行'
+        - 'processor: ErpDrpPlanRunDrpProcessor'
+    - candidate: DRP-UC_DRP-020
+      title: UC-DRP-03 补货建议审批
+      source: 'docs/design/drp/use-cases.md:27'
+      decision: accepted
+      feature: DRP-PLAN-003
+      rationale: '补货建议审批属 DRP 计划能力。'
+      evidence:
+        - 'uc: UC-DRP-03 补货建议审批'
+        - 'processor: ErpDrpPlanApprovePlanProcessor'
+    - candidate: DRP-UC_DRP-021
+      title: UC-DRP-04 自动生成补货单
+      source: 'docs/design/drp/use-cases.md:39'
+      decision: accepted
+      feature: DRP-PLAN-003
+      rationale: '自动生成补货单属 DRP 计划能力。'
+      evidence:
+        - 'uc: UC-DRP-04 自动生成补货单'
+        - 'processor: ErpDrpLineReleaseApprovedProcessor'
+    - candidate: DRP-UC_DRP-022
+      title: UC-DRP-05 安全库存调整
+      source: 'docs/design/drp/use-cases.md:51'
+      decision: accepted
+      feature: DRP-SAFETY_STOCK-002
+      rationale: '安全库存调整属安全库存能力。'
+      evidence:
+        - 'uc: UC-DRP-05 安全库存调整'
+        - 'xbiz: ErpDrpParameterBizModel'
+    - candidate: DRP-UC_DRP-023
+      title: UC-DRP-06 安全库存优化
+      source: 'docs/design/drp/use-cases.md:63'
+      decision: accepted
+      feature: DRP-SAFETY_STOCK-002
+      rationale: '安全库存优化属安全库存能力。'
+      evidence:
+        - 'uc: UC-DRP-06 安全库存优化'
+        - 'processor: ErpInvDrpSafetyStockCalcCalculateProcessor'
+    - candidate: DRP-UC_DRP-024
+      title: UC-DRP-07 越库 Cross-Dock
+      source: 'docs/design/drp/use-cases.md:75'
+      decision: accepted
+      feature: DRP-CROSS_DOCK-001
+      rationale: '越库用例属越库能力。'
+      evidence:
+        - 'uc: UC-DRP-07 越库 Cross-Dock'
+        - 'processor: ErpInvDrpCrossDockProcessor'
+    - candidate: DRP-UC_DRP-025
+      title: UC-DRP-08 提前期跟踪与动态安全库存
+      source: 'docs/design/drp/use-cases.md:87'
+      decision: accepted
+      feature: DRP-SAFETY_STOCK-002
+      rationale: '提前期跟踪与动态安全库存属安全库存能力。'
+      evidence:
+        - 'uc: UC-DRP-08 提前期跟踪与动态安全库存'
+        - 'processor: ErpInvDrpLeadTimeProcessor'
+    - candidate: DRP-C20A_DRP-026
+      title: C20a DRP 净需求与补货释放
+      source: 'docs/design/integration-testing.md:537'
+      decision: rejected
+      rationale: '集成测试场景标题；净需求与补货释放由 DRP-PLAN-003 能力行验收覆盖。'
+    - candidate: DRP-C20B_DRP-027
+      title: C20b DRP 仿真与正式计划提升
+      source: 'docs/design/integration-testing.md:553'
+      decision: rejected
+      rationale: '集成测试场景标题；仿真与正式计划提升由 DRP-SCENARIO-004 能力行验收覆盖。'
+    - candidate: DRP-MRP_DRP-028
+      title: MRP/DRP 仿真引擎 Simulation Engine
+      source: 'docs/design/manufacturing/simulation-engine.md:1'
+      decision: accepted
+      feature: DRP-SCENARIO-004
+      rationale: 'DRP 仿真引擎（场景/版本/参数覆盖）是 DRP 多场景仿真能力的设计来源，DRP 侧对应物并入该行（多对一）。'
+      evidence:
+        - 'xbiz: ErpDrpScenarioBizModel'
+        - 'view: module-drp/erp-drp-web/src/main/resources/_vfs/erp/drp/pages/ErpDrpScenario/ErpDrpScenario.view.xml'
+    - candidate: DRP-DRP-029
+      title: DRP 对应物 同构包装
+      source: 'docs/design/manufacturing/simulation-engine.md:192'
+      decision: accepted
+      feature: DRP-SCENARIO-004
+      rationale: 'DRP 对应物同构包装章节属 DRP 仿真能力（多对一）。'
+      evidence:
+        - 'processor: ErpDrpScenarioRunSimulationProcessor'
+    - candidate: DRP-CRM_CS-030
+      title: 第二批扩展域角色基线 CRM/CS/HR/APS/Logistics/B2B/Contract/DRP
+      source: 'docs/design/roles-and-permissions.md:186'
+      decision: rejected
+      rationale: '多域角色基线章节（权限矩阵），不是 DRP 业务能力；角色权限属跨模块机制。'
+  log:
+    - candidate: LOG-LOGISTICS-001
+      title: 物流词汇 logistics
+      source: 'docs/design/domain-glossary.md:218'
+      decision: rejected
+      rationale: '术语表条目（物流词汇），非业务能力。'
+    - candidate: LOG-DOC-002
+      title: 制造与物流业务类型
+      source: 'docs/design/finance/posting.md:123'
+      decision: accepted
+      feature: LOG-SHIPMENT-001
+      rationale: '物流业务类型的过账章节，落地面是发运单管理的过账面（多对一）。'
+      evidence:
+        - 'processor: ErpLogShipmentAdviseProcessor'
+        - 'view: module-logistics/erp-log-web/src/main/resources/_vfs/erp/log/pages/ErpLogShipment/ErpLogShipment.view.xml'
+    - candidate: LOG-DOC-003
+      title: '物流域 — 承运商网关集成设计'
+      source: 'docs/design/logistics/carrier-integration.md:1'
+      decision: accepted
+      feature: LOG-CARRIER-002
+      rationale: '承运商网关集成（客户端/工厂/webhook/凭证）是独立能力。'
+      evidence:
+        - 'xbiz: ErpLogCarrierBizModel'
+        - 'view: module-logistics/erp-log-web/src/main/resources/_vfs/erp/log/pages/ErpLogCarrier/ErpLogCarrier.view.xml'
+    - candidate: LOG-IERPLOGCARRIERGATEWAYCLIENT-004
+      title: 1.1 第一层 IErpLogCarrierGatewayClient 承运商网关客户端
+      source: 'docs/design/logistics/carrier-integration.md:13'
+      decision: accepted
+      feature: LOG-CARRIER-002
+      rationale: '网关客户端接口是承运商集成能力的设计面（多对一）。'
+      evidence:
+        - 'processor: ErpLogShipmentHandleTrackingWebhookProcessor'
+    - candidate: LOG-IERPLOGCARRIERGATEWAYCLIENTFACTORY-005
+      title: 1.2 第二层 IErpLogCarrierGatewayClientFactory 承运商客户端工厂
+      source: 'docs/design/logistics/carrier-integration.md:40'
+      decision: accepted
+      feature: LOG-CARRIER-002
+      rationale: '客户端工厂是承运商集成能力的设计面（多对一）。'
+      evidence:
+        - 'xbiz: ErpLogCarrierConfigBizModel'
+    - candidate: LOG-DOC-006
+      title: 二、承运商接入流程
+      source: 'docs/design/logistics/carrier-integration.md:97'
+      decision: accepted
+      feature: LOG-CARRIER-002
+      rationale: '承运商接入流程属承运商集成能力（多对一）。'
+      evidence:
+        - 'xbiz: ErpLogCarrierBizModel'
+    - candidate: LOG-DOC-007
+      title: 2.1 新增承运商步骤
+      source: 'docs/design/logistics/carrier-integration.md:99'
+      decision: accepted
+      feature: LOG-CARRIER-002
+      rationale: '新增承运商步骤属承运商管理能力（多对一）。'
+      evidence:
+        - 'xbiz: ErpLogCarrierBizModel'
+    - candidate: LOG-DOC-008
+      title: 2.3 承运商凭证安全
+      source: 'docs/design/logistics/carrier-integration.md:127'
+      decision: accepted
+      feature: LOG-CARRIER-002
+      rationale: '承运商凭证安全属承运商配置能力（多对一）。'
+      evidence:
+        - 'xbiz: ErpLogCarrierConfigBizModel'
+    - candidate: LOG-WEBHOOK_ERP-009
+      title: 五、追踪更新 Webhook 承运商 → ERP 状态回调
+      source: 'docs/design/logistics/carrier-integration.md:294'
+      decision: accepted
+      feature: LOG-CARRIER-002
+      rationale: '追踪 webhook 回调是承运商集成能力的核心交互。'
+      evidence:
+        - 'processor: ErpLogShipmentHandleTrackingWebhookProcessor'
+    - candidate: LOG-DOC-010
+      title: 6.4 承运商不参与比价
+      source: 'docs/design/logistics/carrier-integration.md:419'
+      decision: accepted
+      feature: LOG-CARRIER-002
+      rationale: '承运商职责边界章节，属承运商能力设计约定（多对一）。'
+      evidence:
+        - 'xbiz: ErpLogCarrierBizModel'
+    - candidate: LOG-DOC-011
+      title: 物流/运输域状态机
+      source: 'docs/design/logistics/state-machine.md:1'
+      decision: accepted
+      feature: LOG-SHIPMENT-001
+      rationale: '发运单状态机是发运单管理能力的一部分。'
+      evidence:
+        - 'processor: ErpLogShipmentAdviseProcessor'
+        - 'processor: ErpLogShipmentCompleteShipmentProcessor'
+    - candidate: LOG-SHIPMENT-012
+      title: 适用对象 发运单 Shipment
+      source: 'docs/design/logistics/state-machine.md:7'
+      decision: accepted
+      feature: LOG-SHIPMENT-001
+      rationale: '发运单状态机适用对象定义（多对一）。'
+      evidence:
+        - 'entity: ErpLogShipment（module-logistics/model/app-erp-log.orm.xml）'
+    - candidate: LOG-DOC-013
+      title: 场景 B 承运商网关异常
+      source: 'docs/design/logistics/state-machine.md:145'
+      decision: accepted
+      feature: LOG-CARRIER-002
+      rationale: '承运商网关异常场景演练属承运商集成能力（多对一）。'
+      evidence:
+        - 'processor: ErpLogShipmentHandleTrackingWebhookProcessor'
+    - candidate: LOG-DOC-014
+      title: 物流/运输域页面设计要点
+      source: 'docs/design/logistics/ui-patterns.md:1'
+      decision: rejected
+      rationale: '页面设计总览标题（文档级），不是可独立验收能力；具体页面面并入所属能力行。'
+    - candidate: LOG-DOC-015
+      title: 发运单列表
+      source: 'docs/design/logistics/ui-patterns.md:131'
+      decision: accepted
+      feature: LOG-SHIPMENT-001
+      rationale: '发运单列表页属发运单管理能力（多对一）。'
+      evidence:
+        - 'view: module-logistics/erp-log-web/src/main/resources/_vfs/erp/log/pages/ErpLogShipment/ErpLogShipment.view.xml'
+    - candidate: LOG-DOC-016
+      title: 发运单详情 追踪时间线地图
+      source: 'docs/design/logistics/ui-patterns.md:147'
+      decision: accepted
+      feature: LOG-SHIPMENT-001
+      rationale: '发运单详情追踪时间线属发运单管理能力（多对一）。'
+      evidence:
+        - 'view: module-logistics/erp-log-web/src/main/resources/_vfs/erp/log/pages/ErpLogShipment/ErpLogShipment.view.xml'
+    - candidate: LOG-DOC-017
+      title: 承运商管理
+      source: 'docs/design/logistics/ui-patterns.md:203'
+      decision: accepted
+      feature: LOG-CARRIER-002
+      rationale: '承运商管理页属承运商能力（多对一）。'
+      evidence:
+        - 'view: module-logistics/erp-log-web/src/main/resources/_vfs/erp/log/pages/ErpLogCarrier/ErpLogCarrier.view.xml'
+    - candidate: LOG-DOC-018
+      title: 承运商配置 凭证管理
+      source: 'docs/design/logistics/ui-patterns.md:236'
+      decision: accepted
+      feature: LOG-CARRIER-002
+      rationale: '承运商配置与凭证管理页属承运商能力（多对一）。'
+      evidence:
+        - 'xbiz: ErpLogCarrierConfigBizModel'
+    - candidate: LOG-DOC-019
+      title: 正向物流流程导航
+      source: 'docs/design/logistics/ui-patterns.md:347'
+      decision: accepted
+      feature: LOG-SHIPMENT-001
+      rationale: '正向物流流程导航属发运单流程展示面（多对一）。'
+      evidence:
+        - 'view: module-logistics/erp-log-web/src/main/resources/_vfs/erp/log/pages/ErpLogShipment/ErpLogShipment.view.xml'
+    - candidate: LOG-ERPLOGCARRIER-020
+      title: ErpLogCarrier 模板 承运商
+      source: 'docs/design/logistics/ui-patterns.md:415'
+      decision: accepted
+      feature: LOG-CARRIER-002
+      rationale: '承运商表单模板属承运商能力（多对一）。'
+      evidence:
+        - 'entity: ErpLogCarrier（module-logistics/model/app-erp-log.orm.xml）'
+    - candidate: LOG-ERPLOGCARRIERCONFIG-021
+      title: ErpLogCarrierConfig 模板 承运商配置，含敏感字段
+      source: 'docs/design/logistics/ui-patterns.md:436'
+      decision: accepted
+      feature: LOG-CARRIER-002
+      rationale: '承运商配置模板属承运商能力（多对一）。'
+      evidence:
+        - 'entity: ErpLogCarrierConfig（module-logistics/model/app-erp-log.orm.xml）'
+    - candidate: LOG-DOC-022
+      title: 物流/运输域用例
+      source: 'docs/design/logistics/use-cases.md:1'
+      decision: rejected
+      rationale: '用例规格索引标题（文档级）；UC 逐条并入所属能力行。'
+    - candidate: LOG-UC_LOG-023
+      title: UC-LOG-01 发运单创建
+      source: 'docs/design/logistics/use-cases.md:5'
+      decision: accepted
+      feature: LOG-SHIPMENT-001
+      rationale: '发运单创建属发运单管理能力。'
+      evidence:
+        - 'uc: UC-LOG-01 发运单创建'
+        - 'xbiz: ErpLogShipmentBizModel'
+    - candidate: LOG-UC_LOG-024
+      title: UC-LOG-02 承运商派发
+      source: 'docs/design/logistics/use-cases.md:17'
+      decision: accepted
+      feature: LOG-CARRIER-002
+      rationale: '承运商派发属承运商集成能力。'
+      evidence:
+        - 'uc: UC-LOG-02 承运商派发'
+        - 'processor: ErpLogShipmentAdviseProcessor'
+    - candidate: LOG-UC_LOG-025
+      title: UC-LOG-05 承运商集成
+      source: 'docs/design/logistics/use-cases.md:53'
+      decision: accepted
+      feature: LOG-CARRIER-002
+      rationale: '承运商集成用例属承运商集成能力。'
+      evidence:
+        - 'uc: UC-LOG-05 承运商集成'
+        - 'processor: ErpLogShipmentHandleTrackingWebhookProcessor'
+  b2b:
+    - candidate: B2B-B2B-001
+      title: B2B
+      source: 'docs/requirements/features/_candidates.md:95'
+      decision: rejected
+      rationale: '生成物自引用标题（_candidates.md 的 ## B2B 段标题），不是业务能力。'
+    - candidate: B2B-B2B_EDI-002
+      title: 'B2B/EDI 域 — ASN 入站处理设计'
+      source: 'docs/design/b2b/asn-processing.md:1'
+      decision: accepted
+      feature: B2B-ASN-002
+      rationale: 'ASN 入站处理（解析/匹配 PO/自动收货/重试）是独立能力。'
+      evidence:
+        - 'processor: ErpB2bAsnCreateReceiveFromAsnProcessor'
+        - 'view: module-b2b/erp-b2b-web/src/main/resources/_vfs/erp/b2b/pages/ErpB2bAsn/ErpB2bAsn.view.xml'
+    - candidate: B2B-B2B_EDI-003
+      title: 'B2B/EDI 域 — EDI 格式支持设计'
+      source: 'docs/design/b2b/edi-formats.md:1'
+      decision: accepted
+      feature: B2B-EDI-003
+      rationale: 'EDI 格式与报文集成是独立能力。'
+      evidence:
+        - 'processor: ErpB2bEdiDocCreateOutboundProcessor'
+        - 'view: module-b2b/erp-b2b-web/src/main/resources/_vfs/erp/b2b/pages/ErpB2bEdiDoc/ErpB2bEdiDoc.view.xml'
+    - candidate: B2B-B2B-004
+      title: B2B 合作伙伴上线设计
+      source: 'docs/design/b2b/partner-onboarding.md:1'
+      decision: accepted
+      feature: B2B-PARTNER-001
+      rationale: '合作伙伴上线（档案/凭证/MFT）是独立能力。'
+      evidence:
+        - 'xbiz: ErpB2bPartnerProfileBizModel'
+        - 'view: module-b2b/erp-b2b-web/src/main/resources/_vfs/erp/b2b/pages/ErpB2bPartnerProfile/ErpB2bPartnerProfile.view.xml'
+    - candidate: B2B-B2B_SEED-005
+      title: B2B 域种子数据 Seed Data
+      source: 'docs/design/b2b/seed-data.md:1'
+      decision: rejected
+      rationale: '种子数据是开发工件，不是业务能力。'
+    - candidate: B2B-B2B_EDI-006
+      title: B2B/EDI 域状态机
+      source: 'docs/design/b2b/state-machine.md:1'
+      decision: accepted
+      feature: B2B-EDI-003
+      rationale: 'EDI 文档/ASN 状态机是报文集成能力的一部分（ASN 侧并入 B2B-ASN-002）。'
+      evidence:
+        - 'entity: ErpB2bEdiDoc（module-b2b/model/app-erp-b2b.orm.xml）'
+    - candidate: B2B-B2B-007
+      title: B2B集成域页面设计要点
+      source: 'docs/design/b2b/ui-patterns.md:1'
+      decision: rejected
+      rationale: '页面设计总览标题（文档级），不是可独立验收能力；具体页面面并入所属能力行。'
+    - candidate: B2B-B2B_EDI-008
+      title: B2B/EDI 用例
+      source: 'docs/design/b2b/use-cases.md:1'
+      decision: rejected
+      rationale: '用例规格索引标题（文档级）；UC 逐条并入所属能力行。'
+    - candidate: B2B-UC_B2B-009
+      title: UC-B2B-001 EDI 格式配置
+      source: 'docs/design/b2b/use-cases.md:3'
+      decision: accepted
+      feature: B2B-EDI-003
+      rationale: 'EDI 格式配置属报文集成能力。'
+      evidence:
+        - 'uc: UC-B2B-001 EDI 格式配置'
+        - 'xbiz: ErpB2bEdiFormatBizModel'
+    - candidate: B2B-UC_B2B-010
+      title: UC-B2B-002 EDI 出站发送
+      source: 'docs/design/b2b/use-cases.md:35'
+      decision: accepted
+      feature: B2B-EDI-003
+      rationale: '出站发送属报文集成能力。'
+      evidence:
+        - 'uc: UC-B2B-002 EDI 出站发送'
+        - 'processor: ErpB2bEdiDocCreateOutboundProcessor'
+    - candidate: B2B-UC_B2B-011
+      title: UC-B2B-003 ASN 入站接收
+      source: 'docs/design/b2b/use-cases.md:69'
+      decision: accepted
+      feature: B2B-ASN-002
+      rationale: 'ASN 入站接收属 ASN 处理能力。'
+      evidence:
+        - 'uc: UC-B2B-003 ASN 入站接收'
+        - 'processor: ErpB2bAsnCreateReceiveFromAsnProcessor'
+    - candidate: B2B-UC_B2B-012
+      title: UC-B2B-004 代码映射管理
+      source: 'docs/design/b2b/use-cases.md:105'
+      decision: accepted
+      feature: B2B-EDI-003
+      rationale: '代码映射属报文集成能力。'
+      evidence:
+        - 'uc: UC-B2B-004 代码映射管理'
+        - 'xbiz: ErpB2bCodeMappingBizModel'
+    - candidate: B2B-UC_B2B-013
+      title: UC-B2B-005 Webhook 集成
+      source: 'docs/design/b2b/use-cases.md:132'
+      decision: accepted
+      feature: B2B-EDI-003
+      rationale: 'Webhook 集成属报文集成能力。'
+      evidence:
+        - 'uc: UC-B2B-005 Webhook 集成'
+        - 'processor: ErpB2bAsnHandleInboundWebhookProcessor'
+    - candidate: B2B-UC_B2B-014
+      title: UC-B2B-006 错误处理与重试
+      source: 'docs/design/b2b/use-cases.md:166'
+      decision: accepted
+      feature: B2B-EDI-003
+      rationale: '错误处理与重试属报文集成能力。'
+      evidence:
+        - 'uc: UC-B2B-006 错误处理与重试'
+        - 'processor: ErpB2bAsnRetryMatchProcessor'
+    - candidate: B2B-UC_B2B-015
+      title: UC-B2B-007 合作伙伴上线
+      source: 'docs/design/b2b/use-cases.md:220'
+      decision: accepted
+      feature: B2B-PARTNER-001
+      rationale: '合作伙伴上线用例属合作伙伴能力。'
+      evidence:
+        - 'uc: UC-B2B-007 合作伙伴上线'
+        - 'xbiz: ErpB2bPartnerProfileBizModel'
+    - candidate: B2B-UC_B2B-016
+      title: UC-B2B-008 托管文件传输 MFT 配置
+      source: 'docs/design/b2b/use-cases.md:234'
+      decision: accepted
+      feature: B2B-PARTNER-001
+      rationale: 'MFT 配置属合作伙伴上线能力。'
+      evidence:
+        - 'uc: UC-B2B-008 托管文件传输 MFT 配置'
+        - 'xbiz: ErpB2bMftConfigBizModel'
+    - candidate: B2B-B2B_B2B-017
+      title: B2B 集成词汇 b2b
+      source: 'docs/design/domain-glossary.md:229'
+      decision: rejected
+      rationale: '术语表条目（B2B 集成词汇），非业务能力。'
+    - candidate: B2B-C19_B2B-018
+      title: C19 B2B ASN 自动收货与物流到岸成本
+      source: 'docs/design/integration-testing.md:519'
+      decision: rejected
+      rationale: '集成测试场景标题；ASN 自动收货由 B2B-ASN-002、到岸成本由库存能力行验收覆盖。'
+  notify:
+    - candidate: NOTIFY-DOC-001
+      title: 5.1 预收货通知
+      source: 'docs/design/b2b/asn-processing.md:284'
+      decision: accepted
+      feature: B2B-ASN-002
+      rationale: '预收货通知是 ASN 入站处理能力的通知面；b2b 行由本 WI Phase 4 新建，跨模块认领为 accepted（同 WI 新行）。'
+      evidence:
+        - 'view: module-b2b/erp-b2b-web/src/main/resources/_vfs/erp/b2b/pages/ErpB2bAsn/ErpB2bAsn.view.xml'
+    - candidate: NOTIFY-ERPB2BASN-002
+      title: 适用对象二 ErpB2bAsn 提前发货通知
+      source: 'docs/design/b2b/state-machine.md:189'
+      decision: accepted
+      feature: B2B-ASN-002
+      rationale: 'ASN 状态机适用对象属 ASN 处理能力；跨模块认领为 accepted（同 WI 新行）。'
+      evidence:
+        - 'entity: ErpB2bAsn（module-b2b/model/app-erp-b2b.orm.xml）'
+    - candidate: NOTIFY-ERPB2BASN_ASN-003
+      title: ErpB2bAsn 模板 ASN 高级发货通知
+      source: 'docs/design/b2b/ui-patterns.md:314'
+      decision: accepted
+      feature: B2B-ASN-002
+      rationale: 'ASN 表单模板属 ASN 处理能力；跨模块认领为 accepted（同 WI 新行）。'
+      evidence:
+        - 'view: module-b2b/erp-b2b-web/src/main/resources/_vfs/erp/b2b/pages/ErpB2bAsn/ErpB2bAsn.view.xml'
+    - candidate: NOTIFY-C16_CS-004
+      title: C16 CS 工单 SLA 与通知派发
+      source: 'docs/design/integration-testing.md:470'
+      decision: rejected
+      rationale: '集成测试场景标题；CS 工单 SLA 由 CS-SLA-009、通知派发由 NOTIFY-NOTIFICATION-001 能力行验收覆盖。'
+    - candidate: NOTIFY-DOC-005
+      title: 通知收件箱前端范式 用户面通知中心
+      source: 'docs/design/notify/inbox-patterns.md:1'
+      decision: accepted
+      feature: NOTIFY-NOTIFICATION-001
+      rationale: '通知收件箱前端范式是通知派发能力的用户面（多对一）。'
+      evidence:
+        - 'view: module-notify/erp-notify-web/src/main/resources/_vfs/erp/notify/pages/ErpSysNotification/ErpSysNotification.view.xml'
+    - candidate: NOTIFY-NOTIFY_USE-006
+      title: 通知派发子系统用例 Notify Use Cases
+      source: 'docs/design/notify/use-cases.md:1'
+      decision: rejected
+      rationale: '用例规格索引标题（文档级）；UC 逐条并入所属能力行。'
+    - candidate: NOTIFY-UC_SYS-007
+      title: UC-SYS-01 通知模板生命周期与查找
+      source: 'docs/design/notify/use-cases.md:28'
+      decision: accepted
+      feature: NOTIFY-NOTIFICATION-001
+      rationale: '模板生命周期与查找属通知派发能力。'
+      evidence:
+        - 'uc: UC-SYS-01 通知模板生命周期与查找'
+        - 'xbiz: ErpSysNotificationTemplateBizModel'
+    - candidate: NOTIFY-UC_SYS-008
+      title: UC-SYS-02 通知实例端到端派发链
+      source: 'docs/design/notify/use-cases.md:48'
+      decision: accepted
+      feature: NOTIFY-NOTIFICATION-001
+      rationale: '通知实例端到端派发链属通知派发能力。'
+      evidence:
+        - 'uc: UC-SYS-02 通知实例端到端派发链'
+        - 'processor: ErpSysNotificationNotifyProcessor'
+  common:
+    - candidate: COMMON-AI-001
+      title: AI 自主政策
+      source: 'docs/context/ai-autonomy-policy.md:1'
+      decision: accepted
+      feature: COMMON-AI_AUTONOMY-001
+      rationale: 'AI 自主政策章节，属「AI 自主分级与保护区治理」跨模块机制（多对一）。'
+      evidence:
+        - 'design: docs/context/ai-autonomy-policy.md §保护区域'
+        - 'tc: npm run check:plan-status（计划状态门禁）'
+    - candidate: COMMON-DOC-002
+      title: 目的
+      source: 'docs/context/ai-autonomy-policy.md:3, docs/context/codebase-map.md:3, docs/context/conventions.md:3, docs/context/project-context.md:3, docs/context/source-of-truth-and-precedence.md:3'
+      decision: accepted
+      feature: COMMON-AI_AUTONOMY-001
+      rationale: 'AI 自主政策章节，属「AI 自主分级与保护区治理」跨模块机制（多对一）。'
+      evidence:
+        - 'design: docs/context/ai-autonomy-policy.md §保护区域'
+        - 'tc: npm run check:plan-status（计划状态门禁）'
+    - candidate: COMMON-DOC-003
+      title: 自主级别
+      source: 'docs/context/ai-autonomy-policy.md:13'
+      decision: accepted
+      feature: COMMON-AI_AUTONOMY-001
+      rationale: 'AI 自主政策章节，属「AI 自主分级与保护区治理」跨模块机制（多对一）。'
+      evidence:
+        - 'design: docs/context/ai-autonomy-policy.md §保护区域'
+        - 'tc: npm run check:plan-status（计划状态门禁）'
+    - candidate: COMMON-DOC-004
+      title: 审查者可用性
+      source: 'docs/context/ai-autonomy-policy.md:25'
+      decision: accepted
+      feature: COMMON-AI_AUTONOMY-001
+      rationale: 'AI 自主政策章节，属「AI 自主分级与保护区治理」跨模块机制（多对一）。'
+      evidence:
+        - 'design: docs/context/ai-autonomy-policy.md §保护区域'
+        - 'tc: npm run check:plan-status（计划状态门禁）'
+    - candidate: COMMON-AI-005
+      title: AI 无需询问即可继续的情况
+      source: 'docs/context/ai-autonomy-policy.md:39'
+      decision: accepted
+      feature: COMMON-AI_AUTONOMY-001
+      rationale: 'AI 自主政策章节，属「AI 自主分级与保护区治理」跨模块机制（多对一）。'
+      evidence:
+        - 'design: docs/context/ai-autonomy-policy.md §保护区域'
+        - 'tc: npm run check:plan-status（计划状态门禁）'
+    - candidate: COMMON-AI-006
+      title: AI 必须询问或停止的情况
+      source: 'docs/context/ai-autonomy-policy.md:50'
+      decision: accepted
+      feature: COMMON-AI_AUTONOMY-001
+      rationale: 'AI 自主政策章节，属「AI 自主分级与保护区治理」跨模块机制（多对一）。'
+      evidence:
+        - 'design: docs/context/ai-autonomy-policy.md §保护区域'
+        - 'tc: npm run check:plan-status（计划状态门禁）'
+    - candidate: COMMON-DOC-007
+      title: 保护区域
+      source: 'docs/context/ai-autonomy-policy.md:61'
+      decision: accepted
+      feature: COMMON-AI_AUTONOMY-001
+      rationale: 'AI 自主政策章节，属「AI 自主分级与保护区治理」跨模块机制（多对一）。'
+      evidence:
+        - 'design: docs/context/ai-autonomy-policy.md §保护区域'
+        - 'tc: npm run check:plan-status（计划状态门禁）'
+    - candidate: COMMON-DOC-008
+      title: 待办事项选择规则
+      source: 'docs/context/ai-autonomy-policy.md:90'
+      decision: accepted
+      feature: COMMON-AI_AUTONOMY-001
+      rationale: 'AI 自主政策章节，属「AI 自主分级与保护区治理」跨模块机制（多对一）。'
+      evidence:
+        - 'design: docs/context/ai-autonomy-policy.md §保护区域'
+        - 'tc: npm run check:plan-status（计划状态门禁）'
+    - candidate: COMMON-DOC-009
+      title: 代码库映射
+      source: 'docs/context/codebase-map.md:1'
+      decision: rejected
+      rationale: '代码库映射的导航/清单章节，是描述性索引文档而非可独立验收的跨模块机制。'
+    - candidate: COMMON-DOC-010
+      title: 当前结构
+      source: 'docs/context/codebase-map.md:9'
+      decision: rejected
+      rationale: '代码库映射的导航/清单章节，是描述性索引文档而非可独立验收的跨模块机制。'
+    - candidate: COMMON-DOC-011
+      title: 入口点
+      source: 'docs/context/codebase-map.md:19'
+      decision: rejected
+      rationale: '代码库映射的导航/清单章节，是描述性索引文档而非可独立验收的跨模块机制。'
+    - candidate: COMMON-ORM-012
+      title: ORM 模型清单
+      source: 'docs/context/codebase-map.md:32'
+      decision: rejected
+      rationale: '代码库映射的导航/清单章节，是描述性索引文档而非可独立验收的跨模块机制。'
+    - candidate: COMMON-DOC-013
+      title: 常见变更路由
+      source: 'docs/context/codebase-map.md:56'
+      decision: rejected
+      rationale: '代码库映射的导航/清单章节，是描述性索引文档而非可独立验收的跨模块机制。'
+    - candidate: COMMON-DOC-014
+      title: 大型或脆弱文件
+      source: 'docs/context/codebase-map.md:68'
+      decision: rejected
+      rationale: '代码库映射的导航/清单章节，是描述性索引文档而非可独立验收的跨模块机制。'
+    - candidate: COMMON-DOC-015
+      title: 项目特定搜索提示
+      source: 'docs/context/codebase-map.md:76'
+      decision: rejected
+      rationale: '代码库映射的导航/清单章节，是描述性索引文档而非可独立验收的跨模块机制。'
+    - candidate: COMMON-DOC-016
+      title: 更新规则
+      source: 'docs/context/codebase-map.md:82'
+      decision: rejected
+      rationale: '代码库映射的导航/清单章节，是描述性索引文档而非可独立验收的跨模块机制。'
+    - candidate: COMMON-DOC-017
+      title: 项目约定
+      source: 'docs/context/conventions.md:1'
+      decision: accepted
+      feature: COMMON-CONVENTIONS-002
+      rationale: '项目约定章节，属「工程约定与验证规则」跨模块机制（多对一）。'
+      evidence:
+        - 'design: docs/context/conventions.md §验证规则'
+        - 'tc: npm run check:traceability'
+    - candidate: COMMON-DOC-018
+      title: 文件输入/输出
+      source: 'docs/context/conventions.md:9'
+      decision: accepted
+      feature: COMMON-CONVENTIONS-002
+      rationale: '项目约定章节，属「工程约定与验证规则」跨模块机制（多对一）。'
+      evidence:
+        - 'design: docs/context/conventions.md §验证规则'
+        - 'tc: npm run check:traceability'
+    - candidate: COMMON-DOC-019
+      title: 设计拆分
+      source: 'docs/context/conventions.md:16'
+      decision: accepted
+      feature: COMMON-CONVENTIONS-002
+      rationale: '项目约定章节，属「工程约定与验证规则」跨模块机制（多对一）。'
+      evidence:
+        - 'design: docs/context/conventions.md §验证规则'
+        - 'tc: npm run check:traceability'
+    - candidate: COMMON-DOC-020
+      title: 审查规则
+      source: 'docs/context/conventions.md:22'
+      decision: accepted
+      feature: COMMON-CONVENTIONS-002
+      rationale: '项目约定章节，属「工程约定与验证规则」跨模块机制（多对一）。'
+      evidence:
+        - 'design: docs/context/conventions.md §验证规则'
+        - 'tc: npm run check:traceability'
+    - candidate: COMMON-BUG-021
+      title: Bug 规则
+      source: 'docs/context/conventions.md:30'
+      decision: accepted
+      feature: COMMON-CONVENTIONS-002
+      rationale: '项目约定章节，属「工程约定与验证规则」跨模块机制（多对一）。'
+      evidence:
+        - 'design: docs/context/conventions.md §验证规则'
+        - 'tc: npm run check:traceability'
+    - candidate: COMMON-DOC-022
+      title: 注释策略
+      source: 'docs/context/conventions.md:35'
+      decision: accepted
+      feature: COMMON-CONVENTIONS-002
+      rationale: '项目约定章节，属「工程约定与验证规则」跨模块机制（多对一）。'
+      evidence:
+        - 'design: docs/context/conventions.md §验证规则'
+        - 'tc: npm run check:traceability'
+    - candidate: COMMON-I18N-023
+      title: i18n 与日志语言
+      source: 'docs/context/conventions.md:40'
+      decision: accepted
+      feature: COMMON-CONVENTIONS-002
+      rationale: '项目约定章节，属「工程约定与验证规则」跨模块机制（多对一）。'
+      evidence:
+        - 'design: docs/context/conventions.md §验证规则'
+        - 'tc: npm run check:traceability'
+    - candidate: COMMON-DOC-024
+      title: 验证规则
+      source: 'docs/context/conventions.md:49'
+      decision: accepted
+      feature: COMMON-CONVENTIONS-002
+      rationale: '项目约定章节，属「工程约定与验证规则」跨模块机制（多对一）。'
+      evidence:
+        - 'design: docs/context/conventions.md §验证规则'
+        - 'tc: npm run check:traceability'
+    - candidate: COMMON-API-025
+      title: 时间 API 使用约定
+      source: 'docs/context/conventions.md:56'
+      decision: accepted
+      feature: COMMON-CONVENTIONS-002
+      rationale: '项目约定章节，属「工程约定与验证规则」跨模块机制（多对一）。'
+      evidence:
+        - 'design: docs/context/conventions.md §验证规则'
+        - 'tc: npm run check:traceability'
+    - candidate: COMMON-DOC-026
+      title: 特性模块前缀表 唯一规范
+      source: 'docs/context/feature-module-prefixes.md:1'
+      decision: accepted
+      feature: COMMON-PREFIX-003
+      rationale: '前缀表规范章节，属「特性模块前缀规范」机制（多对一）。'
+      evidence:
+        - 'tool: tools/check-feature-registry.mjs loadPrefixes()'
+        - 'tc: npm run check:feature-registry:self-test'
+    - candidate: COMMON-DOC-027
+      title: 规则
+      source: 'docs/context/feature-module-prefixes.md:8'
+      decision: accepted
+      feature: COMMON-PREFIX-003
+      rationale: '前缀表规范章节，属「特性模块前缀规范」机制（多对一）。'
+      evidence:
+        - 'tool: tools/check-feature-registry.mjs loadPrefixes()'
+        - 'tc: npm run check:feature-registry:self-test'
+    - candidate: COMMON-DOC-028
+      title: 前缀表
+      source: 'docs/context/feature-module-prefixes.md:14'
+      decision: accepted
+      feature: COMMON-PREFIX-003
+      rationale: '前缀表规范章节，属「特性模块前缀规范」机制（多对一）。'
+      evidence:
+        - 'tool: tools/check-feature-registry.mjs loadPrefixes()'
+        - 'tc: npm run check:feature-registry:self-test'
+    - candidate: COMMON-ID-029
+      title: ID 命名空间、生命周期与墓碑规范 唯一规范面
+      source: 'docs/context/id-namespaces.md:1'
+      decision: accepted
+      feature: COMMON-ID_GOVERNANCE-005
+      rationale: 'ID 命名空间/生命周期/账本章节，属「ID 命名空间与生命周期治理」机制（多对一）。'
+      evidence:
+        - 'tool: tools/check-id-lifecycle.mjs'
+        - 'ledger: docs/context/id-ledger.json'
+        - 'design: docs/context/id-namespaces.md §2 族表'
+    - candidate: COMMON-DOC-030
+      title: 1. 范围与身份不变量
+      source: 'docs/context/id-namespaces.md:10'
+      decision: accepted
+      feature: COMMON-ID_GOVERNANCE-005
+      rationale: 'ID 命名空间/生命周期/账本章节，属「ID 命名空间与生命周期治理」机制（多对一）。'
+      evidence:
+        - 'tool: tools/check-id-lifecycle.mjs'
+        - 'ledger: docs/context/id-ledger.json'
+        - 'design: docs/context/id-namespaces.md §2 族表'
+    - candidate: COMMON-DOC-031
+      title: 2. 族表 机器可读
+      source: 'docs/context/id-namespaces.md:29'
+      decision: accepted
+      feature: COMMON-ID_GOVERNANCE-005
+      rationale: 'ID 命名空间/生命周期/账本章节，属「ID 命名空间与生命周期治理」机制（多对一）。'
+      evidence:
+        - 'tool: tools/check-id-lifecycle.mjs'
+        - 'ledger: docs/context/id-ledger.json'
+        - 'design: docs/context/id-namespaces.md §2 族表'
+    - candidate: COMMON-LEGACY-032
+      title: 3. Legacy 别名登记 机器可读
+      source: 'docs/context/id-namespaces.md:49'
+      decision: accepted
+      feature: COMMON-ID_GOVERNANCE-005
+      rationale: 'ID 命名空间/生命周期/账本章节，属「ID 命名空间与生命周期治理」机制（多对一）。'
+      evidence:
+        - 'tool: tools/check-id-lifecycle.mjs'
+        - 'ledger: docs/context/id-ledger.json'
+        - 'design: docs/context/id-namespaces.md §2 族表'
+    - candidate: COMMON-DOC-033
+      title: 4. 生命周期、墓碑与别名规则
+      source: 'docs/context/id-namespaces.md:85'
+      decision: accepted
+      feature: COMMON-ID_GOVERNANCE-005
+      rationale: 'ID 命名空间/生命周期/账本章节，属「ID 命名空间与生命周期治理」机制（多对一）。'
+      evidence:
+        - 'tool: tools/check-id-lifecycle.mjs'
+        - 'ledger: docs/context/id-ledger.json'
+        - 'design: docs/context/id-namespaces.md §2 族表'
+    - candidate: COMMON-DOC-034
+      title: 4.1 状态与非终态
+      source: 'docs/context/id-namespaces.md:87'
+      decision: accepted
+      feature: COMMON-ID_GOVERNANCE-005
+      rationale: 'ID 命名空间/生命周期/账本章节，属「ID 命名空间与生命周期治理」机制（多对一）。'
+      evidence:
+        - 'tool: tools/check-id-lifecycle.mjs'
+        - 'ledger: docs/context/id-ledger.json'
+        - 'design: docs/context/id-namespaces.md §2 族表'
+    - candidate: COMMON-DOC-035
+      title: 4.2 墓碑必填字段
+      source: 'docs/context/id-namespaces.md:95'
+      decision: accepted
+      feature: COMMON-ID_GOVERNANCE-005
+      rationale: 'ID 命名空间/生命周期/账本章节，属「ID 命名空间与生命周期治理」机制（多对一）。'
+      evidence:
+        - 'tool: tools/check-id-lifecycle.mjs'
+        - 'ledger: docs/context/id-ledger.json'
+        - 'design: docs/context/id-namespaces.md §2 族表'
+    - candidate: COMMON-ID_TOKEN-036
+      title: 4.3 别名 id 级与 token 级
+      source: 'docs/context/id-namespaces.md:106'
+      decision: accepted
+      feature: COMMON-ID_GOVERNANCE-005
+      rationale: 'ID 命名空间/生命周期/账本章节，属「ID 命名空间与生命周期治理」机制（多对一）。'
+      evidence:
+        - 'tool: tools/check-id-lifecycle.mjs'
+        - 'ledger: docs/context/id-ledger.json'
+        - 'design: docs/context/id-namespaces.md §2 族表'
+    - candidate: COMMON-DOC-037
+      title: 4.4 跨仓全限定
+      source: 'docs/context/id-namespaces.md:112'
+      decision: accepted
+      feature: COMMON-ID_GOVERNANCE-005
+      rationale: 'ID 命名空间/生命周期/账本章节，属「ID 命名空间与生命周期治理」机制（多对一）。'
+      evidence:
+        - 'tool: tools/check-id-lifecycle.mjs'
+        - 'ledger: docs/context/id-ledger.json'
+        - 'design: docs/context/id-namespaces.md §2 族表'
+    - candidate: COMMON-DOC-038
+      title: 4.5 编号、大小写与宽度
+      source: 'docs/context/id-namespaces.md:118'
+      decision: accepted
+      feature: COMMON-ID_GOVERNANCE-005
+      rationale: 'ID 命名空间/生命周期/账本章节，属「ID 命名空间与生命周期治理」机制（多对一）。'
+      evidence:
+        - 'tool: tools/check-id-lifecycle.mjs'
+        - 'ledger: docs/context/id-ledger.json'
+        - 'design: docs/context/id-namespaces.md §2 族表'
+    - candidate: COMMON-DOC-039
+      title: 5. 执行与强制
+      source: 'docs/context/id-namespaces.md:125'
+      decision: accepted
+      feature: COMMON-ID_GOVERNANCE-005
+      rationale: 'ID 命名空间/生命周期/账本章节，属「ID 命名空间与生命周期治理」机制（多对一）。'
+      evidence:
+        - 'tool: tools/check-id-lifecycle.mjs'
+        - 'ledger: docs/context/id-ledger.json'
+        - 'design: docs/context/id-namespaces.md §2 族表'
+    - candidate: COMMON-ENFORCEMENT-040
+      title: 5.1 enforcement 三态
+      source: 'docs/context/id-namespaces.md:127'
+      decision: accepted
+      feature: COMMON-ID_GOVERNANCE-005
+      rationale: 'ID 命名空间/生命周期/账本章节，属「ID 命名空间与生命周期治理」机制（多对一）。'
+      evidence:
+        - 'tool: tools/check-id-lifecycle.mjs'
+        - 'ledger: docs/context/id-ledger.json'
+        - 'design: docs/context/id-namespaces.md §2 族表'
+    - candidate: COMMON-DOCS_CONTEXT-041
+      title: 5.2 账本协议  docs/context/id-ledger.json
+      source: 'docs/context/id-namespaces.md:137'
+      decision: accepted
+      feature: COMMON-ID_GOVERNANCE-005
+      rationale: 'ID 命名空间/生命周期/账本章节，属「ID 命名空间与生命周期治理」机制（多对一）。'
+      evidence:
+        - 'tool: tools/check-id-lifecycle.mjs'
+        - 'ledger: docs/context/id-ledger.json'
+        - 'design: docs/context/id-namespaces.md §2 族表'
+    - candidate: COMMON-REPORT_ONLY-042
+      title: 5.3 退出码与 report-only 边界
+      source: 'docs/context/id-namespaces.md:162'
+      decision: accepted
+      feature: COMMON-ID_GOVERNANCE-005
+      rationale: 'ID 命名空间/生命周期/账本章节，属「ID 命名空间与生命周期治理」机制（多对一）。'
+      evidence:
+        - 'tool: tools/check-id-lifecycle.mjs'
+        - 'ledger: docs/context/id-ledger.json'
+        - 'design: docs/context/id-namespaces.md §2 族表'
+    - candidate: COMMON-DOC-043
+      title: 5.4 工具接入
+      source: 'docs/context/id-namespaces.md:174'
+      decision: accepted
+      feature: COMMON-ID_GOVERNANCE-005
+      rationale: 'ID 命名空间/生命周期/账本章节，属「ID 命名空间与生命周期治理」机制（多对一）。'
+      evidence:
+        - 'tool: tools/check-id-lifecycle.mjs'
+        - 'ledger: docs/context/id-ledger.json'
+        - 'design: docs/context/id-namespaces.md §2 族表'
+    - candidate: COMMON-DOC-044
+      title: 6. 族证据指针 2026-12-21 实仓复核
+      source: 'docs/context/id-namespaces.md:187'
+      decision: accepted
+      feature: COMMON-ID_GOVERNANCE-005
+      rationale: 'ID 命名空间/生命周期/账本章节，属「ID 命名空间与生命周期治理」机制（多对一）。'
+      evidence:
+        - 'tool: tools/check-id-lifecycle.mjs'
+        - 'ledger: docs/context/id-ledger.json'
+        - 'design: docs/context/id-namespaces.md §2 族表'
+    - candidate: COMMON-DOC-045
+      title: 7. 变更控制
+      source: 'docs/context/id-namespaces.md:205'
+      decision: accepted
+      feature: COMMON-ID_GOVERNANCE-005
+      rationale: 'ID 命名空间/生命周期/账本章节，属「ID 命名空间与生命周期治理」机制（多对一）。'
+      evidence:
+        - 'tool: tools/check-id-lifecycle.mjs'
+        - 'ledger: docs/context/id-ledger.json'
+        - 'design: docs/context/id-namespaces.md §2 族表'
+    - candidate: COMMON-DOC-046
+      title: 项目上下文
+      source: 'docs/context/project-context.md:1'
+      decision: rejected
+      rationale: '项目上下文基线章节（事实快照/验证命令索引），不是可独立验收的跨模块机制；验证命令由各能力行与工具承载。'
+    - candidate: COMMON-DOC-047
+      title: 项目标识
+      source: 'docs/context/project-context.md:9'
+      decision: rejected
+      rationale: '项目上下文基线章节（事实快照/验证命令索引），不是可独立验收的跨模块机制；验证命令由各能力行与工具承载。'
+    - candidate: COMMON-DOC-048
+      title: 当前技术基线
+      source: 'docs/context/project-context.md:22'
+      decision: rejected
+      rationale: '项目上下文基线章节（事实快照/验证命令索引），不是可独立验收的跨模块机制；验证命令由各能力行与工具承载。'
+    - candidate: COMMON-DOC-049
+      title: 当前项目阶段
+      source: 'docs/context/project-context.md:28'
+      decision: rejected
+      rationale: '项目上下文基线章节（事实快照/验证命令索引），不是可独立验收的跨模块机制；验证命令由各能力行与工具承载。'
+    - candidate: COMMON-DOC-050
+      title: 验证命令
+      source: 'docs/context/project-context.md:37'
+      decision: rejected
+      rationale: '项目上下文基线章节（事实快照/验证命令索引），不是可独立验收的跨模块机制；验证命令由各能力行与工具承载。'
+    - candidate: COMMON-DOC-051
+      title: 当前使用的可选层
+      source: 'docs/context/project-context.md:59'
+      decision: rejected
+      rationale: '项目上下文基线章节（事实快照/验证命令索引），不是可独立验收的跨模块机制；验证命令由各能力行与工具承载。'
+    - candidate: COMMON-AI-052
+      title: AI 阻塞条件
+      source: 'docs/context/project-context.md:71'
+      decision: rejected
+      rationale: '项目上下文基线章节（事实快照/验证命令索引），不是可独立验收的跨模块机制；验证命令由各能力行与工具承载。'
+    - candidate: COMMON-AI-053
+      title: AI 代理注意事项
+      source: 'docs/context/project-context.md:83'
+      decision: rejected
+      rationale: '项目上下文基线章节（事实快照/验证命令索引），不是可独立验收的跨模块机制；验证命令由各能力行与工具承载。'
+    - candidate: COMMON-DOC-054
+      title: 已知失败模式 速查
+      source: 'docs/context/project-context.md:92'
+      decision: rejected
+      rationale: '项目上下文基线章节（事实快照/验证命令索引），不是可独立验收的跨模块机制；验证命令由各能力行与工具承载。'
+    - candidate: COMMON-DOC-055
+      title: 真相源与优先级
+      source: 'docs/context/source-of-truth-and-precedence.md:1'
+      decision: accepted
+      feature: COMMON-TRUTH_SOURCE-004
+      rationale: '真相源/优先级章节，属「真相源与优先级」机制（多对一）。'
+      evidence:
+        - 'tool: tools/check-doc-registry.mjs'
+        - 'design: docs/context/source-of-truth-and-precedence.md §按问题划分的优先级'
+    - candidate: COMMON-DOC-056
+      title: 按问题划分的优先级
+      source: 'docs/context/source-of-truth-and-precedence.md:9'
+      decision: accepted
+      feature: COMMON-TRUTH_SOURCE-004
+      rationale: '真相源/优先级章节，属「真相源与优先级」机制（多对一）。'
+      evidence:
+        - 'tool: tools/check-doc-registry.mjs'
+        - 'design: docs/context/source-of-truth-and-precedence.md §按问题划分的优先级'
+    - candidate: COMMON-DOC-057
+      title: '现在应该构建什么？'
+      source: 'docs/context/source-of-truth-and-precedence.md:11'
+      decision: accepted
+      feature: COMMON-TRUTH_SOURCE-004
+      rationale: '真相源/优先级章节，属「真相源与优先级」机制（多对一）。'
+      evidence:
+        - 'tool: tools/check-doc-registry.mjs'
+        - 'design: docs/context/source-of-truth-and-precedence.md §按问题划分的优先级'
+    - candidate: COMMON-DOC-058
+      title: '当前支持的应用行为是什么？'
+      source: 'docs/context/source-of-truth-and-precedence.md:28'
+      decision: accepted
+      feature: COMMON-TRUTH_SOURCE-004
+      rationale: '真相源/优先级章节，属「真相源与优先级」机制（多对一）。'
+      evidence:
+        - 'tool: tools/check-doc-registry.mjs'
+        - 'design: docs/context/source-of-truth-and-precedence.md §按问题划分的优先级'
+    - candidate: COMMON-DOC-059
+      title: '当前支持的技术结构是什么？'
+      source: 'docs/context/source-of-truth-and-precedence.md:39'
+      decision: accepted
+      feature: COMMON-TRUTH_SOURCE-004
+      rationale: '真相源/优先级章节，属「真相源与优先级」机制（多对一）。'
+      evidence:
+        - 'tool: tools/check-doc-registry.mjs'
+        - 'design: docs/context/source-of-truth-and-precedence.md §按问题划分的优先级'
+    - candidate: COMMON-DOC-060
+      title: '数据库真相是什么？'
+      source: 'docs/context/source-of-truth-and-precedence.md:49'
+      decision: accepted
+      feature: COMMON-TRUTH_SOURCE-004
+      rationale: '真相源/优先级章节，属「真相源与优先级」机制（多对一）。'
+      evidence:
+        - 'tool: tools/check-doc-registry.mjs'
+        - 'design: docs/context/source-of-truth-and-precedence.md §按问题划分的优先级'
+    - candidate: COMMON-API-061
+      title: 'API 契约真相是什么？'
+      source: 'docs/context/source-of-truth-and-precedence.md:66'
+      decision: accepted
+      feature: COMMON-TRUTH_SOURCE-004
+      rationale: '真相源/优先级章节，属「真相源与优先级」机制（多对一）。'
+      evidence:
+        - 'tool: tools/check-doc-registry.mjs'
+        - 'design: docs/context/source-of-truth-and-precedence.md §按问题划分的优先级'
+    - candidate: COMMON-DOC-062
+      title: '外部集成真相是什么？'
+      source: 'docs/context/source-of-truth-and-precedence.md:76'
+      decision: accepted
+      feature: COMMON-TRUTH_SOURCE-004
+      rationale: '真相源/优先级章节，属「真相源与优先级」机制（多对一）。'
+      evidence:
+        - 'tool: tools/check-doc-registry.mjs'
+        - 'design: docs/context/source-of-truth-and-precedence.md §按问题划分的优先级'
+    - candidate: COMMON-DOC-063
+      title: '环境/部署真相是什么？'
+      source: 'docs/context/source-of-truth-and-precedence.md:87'
+      decision: accepted
+      feature: COMMON-TRUTH_SOURCE-004
+      rationale: '真相源/优先级章节，属「真相源与优先级」机制（多对一）。'
+      evidence:
+        - 'tool: tools/check-doc-registry.mjs'
+        - 'design: docs/context/source-of-truth-and-precedence.md §按问题划分的优先级'
+    - candidate: COMMON-ID-064
+      title: 'ID 身份真相是什么？'
+      source: 'docs/context/source-of-truth-and-precedence.md:99'
+      decision: accepted
+      feature: COMMON-TRUTH_SOURCE-004
+      rationale: '真相源/优先级章节，属「真相源与优先级」机制（多对一）。'
+      evidence:
+        - 'tool: tools/check-doc-registry.mjs'
+        - 'design: docs/context/source-of-truth-and-precedence.md §按问题划分的优先级'
+    - candidate: COMMON-DOC-065
+      title: '此切片应如何执行和关闭？'
+      source: 'docs/context/source-of-truth-and-precedence.md:111'
+      decision: accepted
+      feature: COMMON-TRUTH_SOURCE-004
+      rationale: '真相源/优先级章节，属「真相源与优先级」机制（多对一）。'
+      evidence:
+        - 'tool: tools/check-doc-registry.mjs'
+        - 'design: docs/context/source-of-truth-and-precedence.md §按问题划分的优先级'
+    - candidate: COMMON-DOC-066
+      title: '执行期间实际发生了什么？'
+      source: 'docs/context/source-of-truth-and-precedence.md:121'
+      decision: accepted
+      feature: COMMON-TRUTH_SOURCE-004
+      rationale: '真相源/优先级章节，属「真相源与优先级」机制（多对一）。'
+      evidence:
+        - 'tool: tools/check-doc-registry.mjs'
+        - 'design: docs/context/source-of-truth-and-precedence.md §按问题划分的优先级'
+    - candidate: COMMON-AI-067
+      title: '未来 AI 会话应从重复失败中学到什么？'
+      source: 'docs/context/source-of-truth-and-precedence.md:134'
+      decision: accepted
+      feature: COMMON-TRUTH_SOURCE-004
+      rationale: '真相源/优先级章节，属「真相源与优先级」机制（多对一）。'
+      evidence:
+        - 'tool: tools/check-doc-registry.mjs'
+        - 'design: docs/context/source-of-truth-and-precedence.md §按问题划分的优先级'
+    - candidate: COMMON-DOC-068
+      title: 冲突解决
+      source: 'docs/context/source-of-truth-and-precedence.md:146'
+      decision: accepted
+      feature: COMMON-TRUTH_SOURCE-004
+      rationale: '真相源/优先级章节，属「真相源与优先级」机制（多对一）。'
+      evidence:
+        - 'tool: tools/check-doc-registry.mjs'
+        - 'design: docs/context/source-of-truth-and-precedence.md §按问题划分的优先级'
+    - candidate: COMMON-DOC-069
+      title: 遗留或过时文档模式
+      source: 'docs/context/source-of-truth-and-precedence.md:155'
+      decision: accepted
+      feature: COMMON-TRUTH_SOURCE-004
+      rationale: '真相源/优先级章节，属「真相源与优先级」机制（多对一）。'
+      evidence:
+        - 'tool: tools/check-doc-registry.mjs'
+        - 'design: docs/context/source-of-truth-and-precedence.md §按问题划分的优先级'
+    - candidate: COMMON-DOC-070
+      title: 简单经验法则
+      source: 'docs/context/source-of-truth-and-precedence.md:165'
+      decision: accepted
+      feature: COMMON-TRUTH_SOURCE-004
+      rationale: '真相源/优先级章节，属「真相源与优先级」机制（多对一）。'
+      evidence:
+        - 'tool: tools/check-doc-registry.mjs'
+        - 'design: docs/context/source-of-truth-and-precedence.md §按问题划分的优先级'

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// extract-features.mjs — WI-F1 存量特性盘点：从 docs/requirements、docs/design 标题抽取候选特性清单。
+// extract-features.mjs — WI-F1 存量特性盘点：从 docs/requirements、docs/design、docs/context 标题抽取候选特性清单。
 //
 // Plan: docs/plans/2026-12-20-1-wi-f1-feature-registry.md Phase 2
 // Usage:
@@ -9,6 +9,7 @@
 //
 // 模块映射规则（成文）：
 //   1) 文件路径映射：docs/design/<dir>/ 下的 <dir> 按下表映射到模块前缀；
+//      docs/context/ 是跨模块机制文档，路径优先一律映射到 common（先于关键词映射）；
 //   2) 标题关键词映射：无路径命中时，按标题中的域关键词（如 /分销|DRP/ → drp）匹配；
 //   3) 两者都不命中 → 跳过（跨域/模式类文档不入候选，避免误挂模块）。
 // FEATURE 段由标题中的 ASCII 词归并为大写蛇形（1–2 段）；纯中文标题降级为 DOC。
@@ -60,7 +61,8 @@ async function walkMd(dir) {
   return out;
 }
 
-function mapModule(rel, title) {
+function mapModule(rel, title, base) {
+  if (base === 'docs/context') return 'common';
   const parts = rel.split(path.sep);
   if (parts[0] === 'design' && DIR_TO_MOD[parts[1]]) return DIR_TO_MOD[parts[1]];
   for (const [re, mod] of KEYWORD_TO_MOD) if (re.test(title)) return mod;
@@ -70,7 +72,7 @@ function mapModule(rel, title) {
 const candidates = new Map(); // mod -> Map(title -> {feature, sources[]})
 let headingCount = 0;
 
-for (const base of ['docs/requirements', 'docs/design']) {
+for (const base of ['docs/requirements', 'docs/design', 'docs/context']) {
   const files = await walkMd(path.join(rootDir, base));
   for (const file of files) {
     const lines = (await readFile(file, 'utf8')).split('\n');
@@ -80,7 +82,7 @@ for (const base of ['docs/requirements', 'docs/design']) {
       const title = m[2].replace(/[`*_\[\]（）()：:]/g, ' ').trim();
       if (!title) continue;
       const rel = path.relative(path.join(rootDir, base), file);
-      const mod = mapModule(rel, title);
+      const mod = mapModule(rel, title, base);
       if (!mod) continue;
       headingCount++;
       if (!candidates.has(mod)) candidates.set(mod, new Map());

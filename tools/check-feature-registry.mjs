@@ -262,6 +262,7 @@ async function adjudicate(rows) {
 // ---------------- --self-test 故障注入 ----------------
 export async function selfTest(prefixes) {
   const assert = (cond, msg) => { if (!cond) { console.error(`[self-test] FAIL ${msg}`); process.exitCode = 1; } };
+  assert(prefixes.has('common'), '前缀表应加载 common 前缀（跨模块共享特性，前缀表行须为反引号物理目录单元）');
   const GREEN = `# 机器可读 SSOT
 schema: feature-registry/v1
 module: sal

@@ -1,6 +1,56 @@
 # 机器可读 SSOT，人工编辑须过校验器：node tools/check-feature-registry.mjs
 schema: feature-registry/v1
 module: hr
-features: []  # 待 WI-F4 排期盘点
+features:
+  - id: HR-ATTENDANCE-005
+    title: 考勤与工时表
+    status: accepted
+    owner-doc: docs/design/human-resource/README.md
+    acceptance: 员工上下班打卡并计算考勤，工时表可提交审批，异常可查询
+  - id: HR-COMPETENCY-004
+    title: 胜任力管理与评估
+    status: accepted
+    owner-doc: docs/design/human-resource/competency-management.md
+    acceptance: 胜任力与等级可配置，员工评估产生明细与差距分析，并可生成发展计划
+  - id: HR-EMPLOYEE-002
+    title: 员工主数据与雇佣生命周期
+    status: accepted
+    owner-doc: docs/design/human-resource/README.md
+    acceptance: 员工主数据可维护，入职/部门调动/离职按雇佣状态机流转，员工列表与详情页可用
+  - id: HR-LEAVE-007
+    title: 休假管理
+    status: accepted
+    owner-doc: docs/design/human-resource/README.md
+    acceptance: 休假申请可提交/审批/取消，扣减假期余额并可撤销
+  - id: HR-PAYROLL-001
+    title: 薪酬核算与发放
+    status: accepted
+    owner-doc: docs/design/human-resource/payroll.md
+    acceptance: 薪酬周期内按薪酬项目与公式核算应发/实发、个税与社保，审批工作流通过后可生成银行文件并过账
+  - id: HR-PAYROLL_SIM-006
+    title: 薪酬模拟
+    status: accepted
+    owner-doc: docs/design/human-resource/payroll-simulation.md
+    acceptance: 可创建多套薪酬模拟并对明细调整，批量调整后对比，确认后转为正式薪酬
+  - id: HR-RECRUITMENT-009
+    title: 招聘录用
+    status: accepted
+    owner-doc: docs/design/human-resource/recruitment.md
+    acceptance: 招聘需求可登记，候选人录用后生成员工记录
+  - id: HR-SHIFT-010
+    title: 排班管理
+    status: accepted
+    owner-doc: docs/design/human-resource/shift-scheduling.md
+    acceptance: 班次与轮转模式可配置，排班批量/单条分配并可复制期间，员工换班可申请审批
+  - id: HR-SURVEY-003
+    title: 员工调研
+    status: accepted
+    owner-doc: docs/design/human-resource/employee-survey.md
+    acceptance: 员工调研问卷可设计发布，答案按响应聚合出结果
+  - id: HR-TIMESHEET-008
+    title: 工时表管理
+    status: accepted
+    owner-doc: docs/design/human-resource/README.md
+    acceptance: 工时表按行录入项目/任务工时，可提交审批
 tombstones: []
 aliases: []

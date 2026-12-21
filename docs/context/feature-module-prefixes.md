@@ -34,7 +34,7 @@
 | log | 物流 | `module-logistics/` |
 | b2b | B2B | `module-b2b/` |
 | notify | 通知派发（跨域子系统） | `module-notify/` |
-| common | 跨模块共享特性 | （无物理目录） |
+| common | 跨模块共享特性 | `（无物理目录）` |
 
 合计 20 个前缀 = 19 域前缀（18 业务域 + notify）+ `common`。
 

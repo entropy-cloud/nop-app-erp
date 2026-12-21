@@ -10,7 +10,7 @@
 
 | 侧 | 来源 | 说明 |
 | --- | --- | --- |
-| 登记表侧 | `docs/requirements/features/*.features.yaml`（19 表全解析，取 `id` / `status` 两字段） | 受限平面 schema，行级解析；schema 越界按不可解析输入报错（复用 `check-feature-registry.mjs` 的解析器） |
+| 登记表侧 | `docs/requirements/features/*.features.yaml`（20 表全解析，取 `id` / `status` 两字段） | 受限平面 schema，行级解析；schema 越界按不可解析输入报错（复用 `check-feature-registry.mjs` 的解析器） |
 | 实现侧 | 手维护 xbiz 的 `feat:featId` csv 标注，扫描面与 `check-feat-annotations.mjs` 一致：`module-{sales,inventory,finance}/erp-{sal,inv,fin}-service/src/main/resources/_vfs/erp/{mod}/model/*/*.xbiz` | 仅 `src/main/resources`（`target/` 镜像天然不在扫描面）；`_` 前缀生成文件跳过；锚点文件相对路径随 id 记录 |
 | 测试侧 | **直接消费生成物 `docs/testing/test-index.json`**（`unitTests[].tc` + `fluxSpecs[].tc/feat` → id→TC 集合映射） | **不在本工具内重复扫描测试源**——重复扫描即双写，漂移风险正是 roadmap §0 禁止项；新鲜度由既有 `npm run check:test-index` 门禁保证（verify 面引用） |
 

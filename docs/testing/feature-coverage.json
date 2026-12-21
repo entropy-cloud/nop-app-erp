@@ -4,6 +4,13 @@
     "crm": {
       "features": [
         {
+          "id": "CRM-CONVERSION-009",
+          "status": "accepted",
+          "impl": [],
+          "tests": [],
+          "coverage": "none"
+        },
+        {
           "id": "CRM-CPQ-001",
           "status": "proposed",
           "impl": [
@@ -11,6 +18,69 @@
           ],
           "tests": [],
           "coverage": "impl-only"
+        },
+        {
+          "id": "CRM-EVENT-010",
+          "status": "accepted",
+          "impl": [],
+          "tests": [],
+          "coverage": "none"
+        },
+        {
+          "id": "CRM-FORECAST-006",
+          "status": "accepted",
+          "impl": [],
+          "tests": [],
+          "coverage": "none"
+        },
+        {
+          "id": "CRM-FUNNEL-005",
+          "status": "accepted",
+          "impl": [],
+          "tests": [],
+          "coverage": "none"
+        },
+        {
+          "id": "CRM-LEAD-003",
+          "status": "accepted",
+          "impl": [],
+          "tests": [],
+          "coverage": "none"
+        },
+        {
+          "id": "CRM-LEAD_SCORE-004",
+          "status": "accepted",
+          "impl": [],
+          "tests": [],
+          "coverage": "none"
+        },
+        {
+          "id": "CRM-MARKETING-002",
+          "status": "accepted",
+          "impl": [],
+          "tests": [],
+          "coverage": "none"
+        },
+        {
+          "id": "CRM-QUOTA-011",
+          "status": "accepted",
+          "impl": [],
+          "tests": [],
+          "coverage": "none"
+        },
+        {
+          "id": "CRM-SEQUENCE-007",
+          "status": "accepted",
+          "impl": [],
+          "tests": [],
+          "coverage": "none"
+        },
+        {
+          "id": "CRM-TERRITORY-008",
+          "status": "accepted",
+          "impl": [],
+          "tests": [],
+          "coverage": "none"
         }
       ],
       "orphanImplIds": [],
@@ -407,6 +477,16 @@
     }
   },
   "gaps": [
+    "CRM-CONVERSION-009",
+    "CRM-EVENT-010",
+    "CRM-FORECAST-006",
+    "CRM-FUNNEL-005",
+    "CRM-LEAD-003",
+    "CRM-LEAD_SCORE-004",
+    "CRM-MARKETING-002",
+    "CRM-QUOTA-011",
+    "CRM-SEQUENCE-007",
+    "CRM-TERRITORY-008",
     "FIN-BACKLINK-014",
     "FIN-BUDGET-013",
     "FIN-INTERCOMPANY-010",
@@ -421,12 +501,12 @@
   ],
   "summary": {
     "modules": 4,
-    "features": 36,
+    "features": 46,
     "coverage": {
       "full": 15,
       "impl-only": 5,
       "test-only": 5,
-      "none": 11
+      "none": 21
     },
     "orphanImpl": 0,
     "orphanTest": 0,

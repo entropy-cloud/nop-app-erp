@@ -1,6 +1,56 @@
 # 机器可读 SSOT，人工编辑须过校验器：node tools/check-feature-registry.mjs
 schema: feature-registry/v1
 module: cs
-features: []  # 待 WI-F4 排期盘点
+features:
+  - id: CS-CANNED-001
+    title: 预设应答模板
+    status: accepted
+    owner-doc: docs/design/customer-service/canned-response.md
+    acceptance: 预设应答模板与分类可维护，按工单上下文自动匹配宏并填充变量，客服应用后生成应答内容
+  - id: CS-CATALOG-008
+    title: 服务目录与履约
+    status: accepted
+    owner-doc: docs/design/customer-service/service-catalog.md
+    acceptance: 服务目录项/分类可维护，自助或代客提交按 requestFormConfig 生成工单并执行目录履约步骤
+  - id: CS-CSAT-002
+    title: 客户满意度调查
+    status: accepted
+    owner-doc: docs/design/customer-service/csat.md
+    acceptance: 工单解决后按触发状态生成 CSAT/NPS/CES 问卷，延迟发送、超时提醒与过期处理可用，评分可聚合成报表
+  - id: CS-DASHBOARD-003
+    title: 客服绩效看板
+    status: accepted
+    owner-doc: docs/design/dashboards.md
+    acceptance: 客服绩效看板按坐席/团队聚合工单量、解决时长与满意度指标并可下钻
+  - id: CS-ENTITLEMENT-004
+    title: 客户服务权益
+    status: accepted
+    owner-doc: docs/design/customer-service/entitlement.md
+    acceptance: 权益按客户/合同维护并在建单时匹配扣减，到期自动停用，保修与按次计费规则可查询
+  - id: CS-KB-007
+    title: 知识库与工单建议
+    status: accepted
+    owner-doc: docs/design/customer-service/README.md
+    acceptance: 知识库文章可发布检索，建单与处理时按主题推荐候选方案，采纳后可统计使用并触发新建建议
+  - id: CS-QUALITY-010
+    title: 工单升级质量事件
+    status: accepted
+    owner-doc: docs/design/customer-service/README.md
+    acceptance: 工单可升级为质量 NCR，携带物料与缺陷描述，强弱双指针可反查闭环结果
+  - id: CS-SLA-009
+    title: SLA 策略与计时
+    status: accepted
+    owner-doc: docs/design/customer-service/sla.md
+    acceptance: SLA 策略按工单类型/优先级/团队匹配并计算截止时间，首次处理起算、解决停止、超时多级升级与预警可用
+  - id: CS-TICKET-005
+    title: 工单全生命周期与分派
+    status: accepted
+    owner-doc: docs/design/customer-service/README.md
+    acceptance: 工单可创建、自动匹配 SLA 与处理人、分派接受、解决关闭、重开与取消，状态机迁移与操作审计完整
+  - id: CS-TIME-006
+    title: 工单计时与工时
+    status: accepted
+    owner-doc: docs/design/customer-service/time-tracking.md
+    acceptance: 客服可在工单上启动/暂停/恢复计时并录入工时条目，工单总耗时按条目聚合
 tombstones: []
 aliases: []
