@@ -1,6 +1,36 @@
 # 机器可读 SSOT，人工编辑须过校验器：node tools/check-feature-registry.mjs
 schema: feature-registry/v1
 module: mfg
-features: []  # 待 WI-F4 排期盘点
+features:
+  - id: MFG-BATCH_TRACE-004
+    title: 生产批次追溯
+    status: accepted
+    owner-doc: docs/design/manufacturing/batch-genealogy.md
+    acceptance: 批次家谱记录投入产出关系，可正反向追溯并支撑召回
+  - id: MFG-BOM-005
+    title: BOM 与工艺路线
+    status: accepted
+    owner-doc: docs/design/manufacturing/bom-and-routing.md
+    acceptance: 多级 BOM 展开（含 phantom）、工艺路线与联副产品可维护，版本快照可复现
+  - id: MFG-DASHBOARD-001
+    title: 制造看板
+    status: accepted
+    owner-doc: docs/design/dashboards.md
+    acceptance: 制造看板 KPI 与预警来自实时聚合，且受行级权限约束
+  - id: MFG-KITTING-006
+    title: 齐套检查与物料预留
+    status: accepted
+    owner-doc: docs/design/manufacturing/material-reservation.md
+    acceptance: 工单齐套检查按 BOM 计算缺料并驱动物料预留
+  - id: MFG-STATE-003
+    title: 制造单据状态机
+    status: accepted
+    owner-doc: docs/design/manufacturing/state-machine.md
+    acceptance: 制造工单等对象状态迁移矩阵完备，非法迁移被拒绝
+  - id: MFG-VARIANCE-002
+    title: 生产成本差异分析
+    status: accepted
+    owner-doc: docs/design/manufacturing/variance-analysis.md
+    acceptance: 实际成本与标准成本差异按量差/价差分解，并可追溯到工单与成本卷算
 tombstones: []
 aliases: []

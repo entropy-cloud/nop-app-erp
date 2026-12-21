@@ -399,17 +399,20 @@ documents:
     path: docs/design/assets/depreciation-and-posting.md
     status: active
     owner: ast
-    features: []
+    features:
+      - AST-DEPRECIATION-001
   - id: DOC-0081
     path: docs/design/assets/inventory.md
     status: active
     owner: ast
-    features: []
+    features:
+      - AST-INVENTORY-002
   - id: DOC-0082
     path: docs/design/assets/maintenance.md
     status: active
     owner: ast
-    features: []
+    features:
+      - AST-MAINTENANCE-003
   - id: DOC-0083
     path: docs/design/assets/seed-data.md
     status: active
@@ -424,12 +427,14 @@ documents:
     path: docs/design/assets/state-machine.md
     status: active
     owner: ast
-    features: []
+    features:
+      - AST-STATE-004
   - id: DOC-0086
     path: docs/design/assets/ui-patterns.md
     status: active
     owner: ast
-    features: []
+    features:
+      - AST-CARD-005
   - id: DOC-0087
     path: docs/design/assets/use-cases.md
     status: active
@@ -669,6 +674,10 @@ documents:
     features:
       - FIN-DASHBOARD-008
       - INV-DASHBOARD-008
+      - MFG-DASHBOARD-001
+      - PRJ-DASHBOARD-001
+      - PUR-DASHBOARD-001
+      - QA-DASHBOARD-001
       - SAL-DASHBOARD-008
   - id: DOC-0134
     path: docs/design/date-ranged-validity-pattern.md
@@ -766,12 +775,14 @@ documents:
     path: docs/design/finance/budget.md
     status: active
     owner: fin
-    features: []
+    features:
+      - FIN-BUDGET-013
   - id: DOC-0153
     path: docs/design/finance/cost-center.md
     status: active
     owner: fin
-    features: []
+    features:
+      - MD-COST_CENTER-002
   - id: DOC-0154
     path: docs/design/finance/costing-methods.md
     status: active
@@ -802,7 +813,8 @@ documents:
     path: docs/design/finance/multiple-accounting-schemas.md
     status: active
     owner: fin
-    features: []
+    features:
+      - FIN-MULTI_SCHEMA-009
   - id: DOC-0160
     path: docs/design/finance/opening-balance.md
     status: active
@@ -824,6 +836,7 @@ documents:
     status: active
     owner: fin
     features:
+      - FIN-INTERCOMPANY-010
       - FIN-POSTING-002
   - id: DOC-0164
     path: docs/design/finance/seed-data.md
@@ -835,6 +848,7 @@ documents:
     status: active
     owner: fin
     features:
+      - FIN-STATE-011
       - FIN-TREASURY-007
   - id: DOC-0166
     path: docs/design/finance/treasury.md
@@ -846,6 +860,7 @@ documents:
     status: active
     owner: fin
     features:
+      - FIN-REPORT-012
       - FIN-VOUCHER-001
   - id: DOC-0168
     path: docs/design/finance/use-cases.md
@@ -931,7 +946,9 @@ documents:
     path: docs/design/inventory/README.md
     status: active
     owner: inv
-    features: []
+    features:
+      - INV-CONCURRENCY-013
+      - INV-RESERVATION-012
   - id: DOC-0185
     path: docs/design/inventory/audit-snapshot-cycle-count.md
     status: active
@@ -952,7 +969,8 @@ documents:
     path: docs/design/inventory/cross-domain.md
     status: active
     owner: inv
-    features: []
+    features:
+      - INV-NEGATIVE_STOCK-009
   - id: DOC-0189
     path: docs/design/inventory/seed-data.md
     status: active
@@ -962,7 +980,9 @@ documents:
     path: docs/design/inventory/state-machine.md
     status: active
     owner: inv
-    features: []
+    features:
+      - INV-LANDED_COST-010
+      - INV-STATE-011
   - id: DOC-0191
     path: docs/design/inventory/trace-chain.md
     status: active
@@ -1033,7 +1053,8 @@ documents:
     path: docs/design/maintenance/equipment-integration.md
     status: active
     owner: mnt
-    features: []
+    features:
+      - MNT-EQUIPMENT-001
   - id: DOC-0204
     path: docs/design/maintenance/seed-data.md
     status: active
@@ -1043,7 +1064,8 @@ documents:
     path: docs/design/maintenance/state-machine.md
     status: active
     owner: mnt
-    features: []
+    features:
+      - MNT-STATE-002
   - id: DOC-0206
     path: docs/design/maintenance/ui-patterns.md
     status: active
@@ -1063,12 +1085,14 @@ documents:
     path: docs/design/manufacturing/batch-genealogy.md
     status: active
     owner: mfg
-    features: []
+    features:
+      - MFG-BATCH_TRACE-004
   - id: DOC-0210
     path: docs/design/manufacturing/bom-and-routing.md
     status: active
     owner: mfg
-    features: []
+    features:
+      - MFG-BOM-005
   - id: DOC-0211
     path: docs/design/manufacturing/crp.md
     status: active
@@ -1078,7 +1102,8 @@ documents:
     path: docs/design/manufacturing/material-reservation.md
     status: active
     owner: mfg
-    features: []
+    features:
+      - MFG-KITTING-006
   - id: DOC-0213
     path: docs/design/manufacturing/mrp.md
     status: active
@@ -1098,7 +1123,8 @@ documents:
     path: docs/design/manufacturing/state-machine.md
     status: active
     owner: mfg
-    features: []
+    features:
+      - MFG-STATE-003
   - id: DOC-0217
     path: docs/design/manufacturing/subcontracting.md
     status: active
@@ -1118,17 +1144,20 @@ documents:
     path: docs/design/manufacturing/variance-analysis.md
     status: active
     owner: mfg
-    features: []
+    features:
+      - MFG-VARIANCE-002
   - id: DOC-0221
     path: docs/design/master-data/README.md
     status: active
     owner: md
-    features: []
+    features:
+      - MD-MATERIAL-005
   - id: DOC-0222
     path: docs/design/master-data/cross-border-trade.md
     status: active
     owner: md
-    features: []
+    features:
+      - MD-CROSS_BORDER-003
   - id: DOC-0223
     path: docs/design/master-data/data-migration.md
     status: active
@@ -1148,22 +1177,27 @@ documents:
     path: docs/design/master-data/sku-multi-unit.md
     status: active
     owner: md
-    features: []
+    features:
+      - MD-SKU-004
   - id: DOC-0227
     path: docs/design/master-data/ui-patterns.md
     status: active
     owner: md
-    features: []
+    features:
+      - MD-CATEGORY-006
+      - MD-INTERACTION-007
   - id: DOC-0228
     path: docs/design/master-data/unified-party-identity.md
     status: active
     owner: md
-    features: []
+    features:
+      - MD-PARTY-008
   - id: DOC-0229
     path: docs/design/master-data/use-cases.md
     status: active
     owner: md
-    features: []
+    features:
+      - MD-DASHBOARD-001
   - id: DOC-0230
     path: docs/design/non-standard-views-patterns.md
     status: active
@@ -1223,12 +1257,16 @@ documents:
     path: docs/design/projects/cost-collection.md
     status: active
     owner: prj
-    features: []
+    features:
+      - PRJ-BUDGET-003
+      - PRJ-COST-002
   - id: DOC-0242
     path: docs/design/projects/profitability.md
     status: active
     owner: prj
-    features: []
+    features:
+      - PRJ-PROFITABILITY-004
+      - PRJ-SETTLEMENT-005
   - id: DOC-0243
     path: docs/design/projects/seed-data.md
     status: active
@@ -1238,12 +1276,16 @@ documents:
     path: docs/design/projects/state-machine.md
     status: active
     owner: prj
-    features: []
+    features:
+      - PRJ-BILLING-007
+      - PRJ-LIFECYCLE-006
+      - PRJ-TIMESHEET-008
   - id: DOC-0245
     path: docs/design/projects/task-dag.md
     status: active
     owner: prj
-    features: []
+    features:
+      - PRJ-TASK-009
   - id: DOC-0246
     path: docs/design/projects/ui-patterns.md
     status: active
@@ -1258,17 +1300,21 @@ documents:
     path: docs/design/purchase/README.md
     status: active
     owner: pur
-    features: []
+    features:
+      - PUR-ORDER-007
+      - PUR-RECEIVE-002
   - id: DOC-0249
     path: docs/design/purchase/requisition.md
     status: active
     owner: pur
-    features: []
+    features:
+      - PUR-SOURCING-004
   - id: DOC-0250
     path: docs/design/purchase/returns.md
     status: active
     owner: pur
-    features: []
+    features:
+      - PUR-RETURN-003
   - id: DOC-0251
     path: docs/design/purchase/seed-data.md
     status: active
@@ -1278,17 +1324,20 @@ documents:
     path: docs/design/purchase/state-machine.md
     status: active
     owner: pur
-    features: []
+    features:
+      - PUR-STATE-005
   - id: DOC-0253
     path: docs/design/purchase/supplier-evaluation.md
     status: active
     owner: pur
-    features: []
+    features:
+      - PUR-SUPPLIER-006
   - id: DOC-0254
     path: docs/design/purchase/three-way-match.md
     status: active
     owner: pur
-    features: []
+    features:
+      - PUR-INVOICE-008
   - id: DOC-0255
     path: docs/design/purchase/ui-patterns.md
     status: active
@@ -1308,7 +1357,8 @@ documents:
     path: docs/design/quality/inspection-integration.md
     status: active
     owner: qa
-    features: []
+    features:
+      - QA-INSPECTION-002
   - id: DOC-0259
     path: docs/design/quality/recall.md
     status: active
@@ -1328,7 +1378,8 @@ documents:
     path: docs/design/quality/state-machine.md
     status: active
     owner: qa
-    features: []
+    features:
+      - QA-STATE-003
   - id: DOC-0263
     path: docs/design/quality/ui-patterns.md
     status: active
@@ -1421,7 +1472,8 @@ documents:
     path: docs/design/voucher-back-link-patterns.md
     status: active
     owner: common
-    features: []
+    features:
+      - FIN-BACKLINK-014
   - id: DOC-0280
     path: docs/errors/README.md
     status: active

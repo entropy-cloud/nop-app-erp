@@ -3,11 +3,21 @@
 schema: feature-registry/v1
 module: fin
 features:
+  - id: FIN-BACKLINK-014
+    title: 跨域凭证回链导航
+    status: accepted
+    owner-doc: docs/design/voucher-back-link-patterns.md
+    acceptance: 业务单据→关联凭证与凭证→来源单据双向可导航，红冲凭证可视化
   - id: FIN-BADDEBT-004
     title: 坏账准备与应收核销
     status: accepted
     owner-doc: docs/design/finance/bad-debt.md
     acceptance: 坏账计提与 NRV 呈现正确
+  - id: FIN-BUDGET-013
+    title: 预算检查与控制
+    status: accepted
+    owner-doc: docs/design/finance/budget.md
+    acceptance: 凭证注册时执行预算检查并拦截超预算，控制日志可追溯
   - id: FIN-CLOSE-005
     title: 期末结账流程
     status: accepted
@@ -23,6 +33,16 @@ features:
     status: accepted
     owner-doc: docs/design/dashboards.md
     acceptance: 财务看板聚合 API 与页面数据一致
+  - id: FIN-INTERCOMPANY-010
+    title: 跨法人内部交易凭证
+    status: accepted
+    owner-doc: docs/design/finance/posting.md
+    acceptance: 跨法人调拨生成调出/调入双边内部交易凭证，内部往来科目按对方公司匹配并可抵消
+  - id: FIN-MULTI_SCHEMA-009
+    title: 多账套会计
+    status: accepted
+    owner-doc: docs/design/finance/multiple-accounting-schemas.md
+    acceptance: 凭证生成、查询与期末结账写路径按账套隔离，同一业务在不同账套下互不串账
   - id: FIN-POSTING-002
     title: 凭证模板机制
     status: accepted
@@ -33,6 +53,16 @@ features:
     status: accepted
     owner-doc: docs/design/finance/ar-ap-reconciliation.md
     acceptance: 收款核销应收 / 付款核销应付流程可用
+  - id: FIN-REPORT-012
+    title: 总账明细账与财务报表
+    status: accepted
+    owner-doc: docs/design/finance/ui-patterns.md
+    acceptance: 总账/明细账可按科目与期间查询，三大报表从凭证数据渲染并导出
+  - id: FIN-STATE-011
+    title: 财务单据状态机
+    status: accepted
+    owner-doc: docs/design/finance/state-machine.md
+    acceptance: 凭证/票据等对象的状态迁移矩阵完备，非法迁移被拒绝
   - id: FIN-TREASURY-007
     title: 应收票据状态机
     status: accepted

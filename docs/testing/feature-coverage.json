@@ -20,6 +20,13 @@
     "fin": {
       "features": [
         {
+          "id": "FIN-BACKLINK-014",
+          "status": "accepted",
+          "impl": [],
+          "tests": [],
+          "coverage": "none"
+        },
+        {
           "id": "FIN-BADDEBT-004",
           "status": "accepted",
           "impl": [
@@ -31,6 +38,13 @@
             "TC-FIN-0006"
           ],
           "coverage": "full"
+        },
+        {
+          "id": "FIN-BUDGET-013",
+          "status": "accepted",
+          "impl": [],
+          "tests": [],
+          "coverage": "none"
         },
         {
           "id": "FIN-CLOSE-005",
@@ -66,6 +80,20 @@
           "coverage": "test-only"
         },
         {
+          "id": "FIN-INTERCOMPANY-010",
+          "status": "accepted",
+          "impl": [],
+          "tests": [],
+          "coverage": "none"
+        },
+        {
+          "id": "FIN-MULTI_SCHEMA-009",
+          "status": "accepted",
+          "impl": [],
+          "tests": [],
+          "coverage": "none"
+        },
+        {
           "id": "FIN-POSTING-002",
           "status": "accepted",
           "impl": [],
@@ -92,6 +120,20 @@
             "TC-FIN-0022"
           ],
           "coverage": "full"
+        },
+        {
+          "id": "FIN-REPORT-012",
+          "status": "accepted",
+          "impl": [],
+          "tests": [],
+          "coverage": "none"
+        },
+        {
+          "id": "FIN-STATE-011",
+          "status": "accepted",
+          "impl": [],
+          "tests": [],
+          "coverage": "none"
         },
         {
           "id": "FIN-TREASURY-007",
@@ -150,6 +192,13 @@
           "coverage": "full"
         },
         {
+          "id": "INV-CONCURRENCY-013",
+          "status": "accepted",
+          "impl": [],
+          "tests": [],
+          "coverage": "none"
+        },
+        {
           "id": "INV-COUNT-005",
           "status": "accepted",
           "impl": [
@@ -170,6 +219,13 @@
             "TC-INV-0008"
           ],
           "coverage": "test-only"
+        },
+        {
+          "id": "INV-LANDED_COST-010",
+          "status": "accepted",
+          "impl": [],
+          "tests": [],
+          "coverage": "none"
         },
         {
           "id": "INV-LEDGER-002",
@@ -199,6 +255,27 @@
             "TC-INV-0010"
           ],
           "coverage": "full"
+        },
+        {
+          "id": "INV-NEGATIVE_STOCK-009",
+          "status": "accepted",
+          "impl": [],
+          "tests": [],
+          "coverage": "none"
+        },
+        {
+          "id": "INV-RESERVATION-012",
+          "status": "accepted",
+          "impl": [],
+          "tests": [],
+          "coverage": "none"
+        },
+        {
+          "id": "INV-STATE-011",
+          "status": "accepted",
+          "impl": [],
+          "tests": [],
+          "coverage": "none"
         },
         {
           "id": "INV-TRACE-006",
@@ -329,15 +406,27 @@
       "specCount": 9
     }
   },
-  "gaps": [],
+  "gaps": [
+    "FIN-BACKLINK-014",
+    "FIN-BUDGET-013",
+    "FIN-INTERCOMPANY-010",
+    "FIN-MULTI_SCHEMA-009",
+    "FIN-REPORT-012",
+    "FIN-STATE-011",
+    "INV-CONCURRENCY-013",
+    "INV-LANDED_COST-010",
+    "INV-NEGATIVE_STOCK-009",
+    "INV-RESERVATION-012",
+    "INV-STATE-011"
+  ],
   "summary": {
     "modules": 4,
-    "features": 25,
+    "features": 36,
     "coverage": {
       "full": 15,
       "impl-only": 5,
       "test-only": 5,
-      "none": 0
+      "none": 11
     },
     "orphanImpl": 0,
     "orphanTest": 0,

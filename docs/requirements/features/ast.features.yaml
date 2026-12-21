@@ -1,6 +1,31 @@
 # 机器可读 SSOT，人工编辑须过校验器：node tools/check-feature-registry.mjs
 schema: feature-registry/v1
 module: ast
-features: []  # 待 WI-F4 排期盘点
+features:
+  - id: AST-CARD-005
+    title: 资产卡片管理
+    status: accepted
+    owner-doc: docs/design/assets/ui-patterns.md
+    acceptance: 资产卡片可新增/变更/处置，折旧参数与设备映射完整
+  - id: AST-DEPRECIATION-001
+    title: 资产折旧与过账
+    status: accepted
+    owner-doc: docs/design/assets/depreciation-and-posting.md
+    acceptance: 折旧按资产卡片与折旧方法计算，批量折旧幂等，漏提可补提，生成折旧凭证并过账
+  - id: AST-INVENTORY-002
+    title: 资产盘点
+    status: accepted
+    owner-doc: docs/design/assets/inventory.md
+    acceptance: 资产盘点产生盘盈盘亏并调整资产状态/数量，差异留痕
+  - id: AST-MAINTENANCE-003
+    title: 资产维修与费用归集
+    status: accepted
+    owner-doc: docs/design/assets/maintenance.md
+    acceptance: 维修费用归集到资产并进入折旧计划重算，费用可过账
+  - id: AST-STATE-004
+    title: 固定资产域状态机
+    status: accepted
+    owner-doc: docs/design/assets/state-machine.md
+    acceptance: 资产卡片/处置/折旧计划等对象迁移矩阵完备，非法迁移被拒绝
 tombstones: []
 aliases: []

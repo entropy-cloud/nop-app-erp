@@ -1,0 +1,3037 @@
+# 特性候选裁决账本（WI4）。schema 与语义见 docs/requirements/features/README.md §5。
+# 条目按 candidate 升序，模块按前缀表顺序；registry:<id> 条目表示「无候选描述该既有行」。
+schema: feature-adjudication/v1
+modules:
+  md:
+    - candidate: MD-ASYNC_VALIDATOR-034
+      title: 5. 主数据编码唯一性前置校验范式 async validator on blur
+      source: docs/design/visible-on-patterns.md:96
+      decision: accepted
+      feature: MD-INTERACTION-007
+      rationale: 编码唯一性前置校验有后端 @BizQuery 锚点，是 md 专用交互能力。
+      evidence:
+        - xbiz: ErpMdMaterialBizModel.isCodeUnique
+        - xbiz: ErpMdSubjectBizModel.isCodeUnique
+    - candidate: MD-COUNTREFERENCES_DIALOG-035
+      title: 6. 主数据删除引用预览范式 countReferences + dialog
+      source: docs/design/visible-on-patterns.md:187
+      decision: accepted
+      feature: MD-INTERACTION-007
+      rationale: 删除引用预览 + dialog 阻断有 countReferences 后端锚点与 SPI 跨域聚合实现。
+      evidence:
+        - xbiz: ErpMdMaterialBizModel.countReferences
+        - xbiz: ErpMdPartnerBizModel.countReferences
+    - candidate: MD-DECISION-016
+      title: 物料级列缺失的处理 Decision B 记录
+      source: docs/design/manufacturing/simulation-engine.md:68
+      decision: rejected
+      rationale: mfg 仿真引擎的决策记录章节（物料级列缺失处理），非能力标题。
+    - candidate: MD-DOC-002
+      title: 2.2 物料齐套检查
+      source: docs/design/aps/auto-dispatch.md:107
+      decision: rejected
+      rationale: aps 自动派工文档的章节标题；物料齐套检查属 APS 排程能力面（WI5），md 无实现锚点。
+    - candidate: MD-DOC-003
+      title: 4.2 物料代码映射
+      source: docs/design/b2b/asn-processing.md:247
+      decision: rejected
+      rationale: b2b ASN 处理文档章节；物料代码映射属 b2b 集成能力（WI5），非主数据能力。
+    - candidate: MD-DOC-007
+      title: 3.1 主数据引用分级规则
+      source: docs/design/domain-design-guidelines.md:114
+      decision: rejected
+      rationale: 跨域设计指南章节（主数据引用方式分级约定），是架构约定而非可验收业务能力。
+    - candidate: MD-DOC-008
+      title: 组织与主数据词汇
+      source: docs/design/domain-glossary.md:16
+      decision: rejected
+      rationale: 术语表条目（组织与主数据词汇），非业务能力。
+    - candidate: MD-DOC-009
+      title: 按物料分类推荐
+      source: docs/design/drp/safety-stock-optimization.md:133
+      decision: rejected
+      rationale: drp 安全库存优化文档章节，属 drp 能力面（WI5）。
+    - candidate: MD-DOC-010
+      title: 四、主数据设计
+      source: docs/design/erp-design-audit-checklist.md:62
+      decision: rejected
+      rationale: 审计清单章节标题（主数据设计），非能力；具体条目在清单内逐条核对。
+    - candidate: MD-DOC-013
+      title: 与主数据域协作
+      source: docs/design/inventory/cross-domain.md:61
+      decision: rejected
+      rationale: inventory 跨域协作文档章节（描述 md 被引用关系），不是 md 能力；inventory 能力由 inv 登记表承载。
+    - candidate: MD-DOC-014
+      title: 物料预留模型
+      source: docs/design/manufacturing/material-reservation.md:39
+      decision: rejected
+      rationale: mfg 文档章节（物料预留模型），属 manufacturing 能力面；md 仅提供物料/SKU 主数据。
+    - candidate: MD-DOC-017
+      title: 2. 物料层跨境字段扩展
+      source: docs/design/master-data/cross-border-trade.md:26
+      decision: accepted
+      feature: MD-CROSS_BORDER-003
+      rationale: 物料层跨境字段（税率/HS 编码/原产地/申报单位）是跨境贸易能力的核心面。
+      evidence:
+        - entity: ErpMdMaterial 跨境 9 字段（module-master-data/model/app-erp-master-data.orm.xml）
+        - design: docs/design/master-data/cross-border-trade.md §2
+    - candidate: MD-DOC-022
+      title: 主数据域页面设计要点
+      source: docs/design/master-data/ui-patterns.md:1
+      decision: rejected
+      rationale: 页面设计总览标题（文档级），不是可独立验收能力；具体页面/交互面并入实体行。
+    - candidate: MD-DOC-024
+      title: 物料分类管理
+      source: docs/design/master-data/ui-patterns.md:67
+      decision: accepted
+      feature: MD-CATEGORY-006
+      rationale: 物料分类树管理（树形 CRUD + 删除校验）是独立业务能力。
+      evidence:
+        - view: module-master-data/erp-md-web/src/main/resources/_vfs/erp/md/pages/ErpMdMaterialCategory/ErpMdMaterialCategory.view.xml
+        - xbiz: module-master-data/erp-md-service/src/main/java/app/erp/md/service/entity/ErpMdMaterialCategoryBizModel.java
+    - candidate: MD-DOCS_ARCHITECTURE-018
+      title: docs/architecture/tax-framework.md  —— 物料层跨境税快查段 Phase 3 增量
+      source: docs/design/master-data/cross-border-trade.md:128
+      decision: rejected
+      rationale: 文档组织/回链章节（owner doc 关系说明），不是业务能力；跨境税快查语义已由 MD-CROSS_BORDER-003 覆盖。
+    - candidate: MD-EPIC_MASTER-001
+      title: Epic A 主数据与组织 Master Data
+      source: docs/requirements/2026-09-22-erp-user-stories.md:43
+      decision: rejected
+      rationale: Epic 汇总标题（US 文档结构），不是可独立验收的业务能力；其组成能力由 md 各 accepted 行分别登记。
+    - candidate: MD-ERPMDCOSTCENTER_ERP-012
+      title: ErpMdCostCenter 成本/利润中心主数据,表  erp md cost center ,归属 master-data
+      source: docs/design/finance/cost-center.md:15
+      decision: accepted
+      feature: MD-COST_CENTER-002
+      rationale: 成本/利润中心主数据是 md 实体的独立业务能力（跨域 finance 消费），finance/cost-center.md 为其 owner doc。
+      evidence:
+        - entity: ErpMdCostCenter (module-master-data/model/app-erp-master-data.orm.xml)
+        - xbiz: module-master-data/erp-md-service/src/main/java/app/erp/md/service/entity/ErpMdCostCenterBizModel.java
+        - view: module-master-data/erp-md-web/src/main/resources/_vfs/erp/md/pages/ErpMdCostCenter/ErpMdCostCenter.view.xml
+    - candidate: MD-ERPMDDASHBOARD-006
+      title: 主数据域 ErpMdDashboard
+      source: docs/design/dashboards.md:366
+      decision: accepted
+      feature: MD-DASHBOARD-001
+      rationale: 同一看板能力的实体页面面；并入 MD-DASHBOARD-001（多对一）。
+      evidence:
+        - xbiz: module-master-data/erp-md-service/src/main/java/app/erp/md/service/dashboard/ErpMdDashboardBizModel.java
+        - page: module-master-data/erp-md-web/src/main/resources/_vfs/erp/md/pages/dashboard/main.page.yaml
+    - candidate: MD-ERPMDMATERIAL-032
+      title: 6.1 ErpMdMaterial 物料选择器
+      source: docs/design/picker-patterns.md:143
+      decision: accepted
+      feature: MD-MATERIAL-005
+      rationale: 物料选择器是物料主数据的查询/引用能力面；并入 MD-MATERIAL-005。
+      evidence:
+        - page: module-master-data/erp-md-web/src/main/resources/_vfs/erp/md/pages/ErpMdMaterial/main.page.yaml
+        - xbiz: module-master-data/erp-md-service/src/main/java/app/erp/md/service/entity/ErpMdMaterialBizModel.java
+    - candidate: MD-ERPMDMATERIALCATEGORY_FORM-028
+      title: ErpMdMaterialCategory 模板 物料分类树，仅 form 分组
+      source: docs/design/master-data/ui-patterns.md:351
+      decision: rejected
+      rationale: 物料分类表单布局模板（呈现细节）；分类业务能力由 MD-CATEGORY-006 承载。
+    - candidate: MD-ERPMDMATERIALSKU_SKU-027
+      title: ErpMdMaterialSku 模板 物料 SKU，含多档价格
+      source: docs/design/master-data/ui-patterns.md:314
+      decision: rejected
+      rationale: SKU 表单布局模板（呈现细节）；SKU 业务能力由 MD-SKU-004 承载。
+    - candidate: MD-F7-025
+      title: 主数据专用交互模式 F7 §3
+      source: docs/design/master-data/ui-patterns.md:215
+      decision: accepted
+      feature: MD-INTERACTION-007
+      rationale: F7 §3 定义 md 专用交互（编码唯一性前置校验/删除引用预览/启停 Switch），前两项有后端 @BizQuery 锚点。
+      evidence:
+        - xbiz: ErpMdMaterialBizModel.isCodeUnique / countReferences
+        - xbiz: ErpMdPartnerBizModel.countReferences
+    - candidate: MD-FORM_P3-026
+      title: 主数据实体 form 布局分组 P3 B 类
+      source: docs/design/master-data/ui-patterns.md:273
+      decision: rejected
+      rationale: 表单布局分组是呈现细节，不构成独立业务能力。
+    - candidate: MD-MASTER_DATA-005
+      title: 主数据看板 Master Data Dashboard
+      source: docs/design/dashboards.md:222
+      decision: accepted
+      feature: MD-DASHBOARD-001
+      rationale: 主数据看板（KPI 实时聚合 + 预警 + 行级权限）是独立可验收能力，dashboards.md §主数据看板 + UC-MD-07 为其设计面。
+      evidence:
+        - xbiz: module-master-data/erp-md-service/src/main/java/app/erp/md/service/dashboard/ErpMdDashboardBizModel.java
+        - page: module-master-data/erp-md-web/src/main/resources/_vfs/erp/md/pages/dashboard/main.page.yaml
+        - uc: docs/design/master-data/use-cases.md UC-MD-07
+    - candidate: MD-MASTER_DATA-030
+      title: 主数据域用例规格 Master Data Use Cases
+      source: docs/design/master-data/use-cases.md:1
+      decision: rejected
+      rationale: 用例规格索引标题（文档级）；UC 逐条并入所属能力行（UC-MD-01..06 → MD-SKU-004，UC-MD-07 → MD-DASHBOARD-001）。
+    - candidate: MD-MATERIAL-020
+      title: 物料 Material
+      source: docs/design/master-data/sku-multi-unit.md:32
+      decision: accepted
+      feature: MD-MATERIAL-005
+      rationale: 物料主数据实体能力（基础属性/启停/引用约束）。
+      evidence:
+        - xbiz: module-master-data/erp-md-service/src/main/java/app/erp/md/service/entity/ErpMdMaterialBizModel.java
+        - view: module-master-data/erp-md-web/src/main/resources/_vfs/erp/md/pages/ErpMdMaterial/ErpMdMaterial.view.xml
+    - candidate: MD-MRP-015
+      title: MRP 物料需求计划
+      source: docs/design/manufacturing/mrp.md:1
+      decision: pending
+      rationale: MRP 物料需求计划章节来自 mfg/mrp.md，是 manufacturing 能力；归属待 mfg 阶段裁决。
+      owner: WI4 mfg 阶段（Phase 4）
+      reopen: mfg 域登记表裁决后按其行归并
+      blocker: mfg 尚未裁决，当前无 MFG 行可映射；md 不拥有 MRP 计划能力。
+    - candidate: MD-PARTY_UNIFIED-029
+      title: 主数据统一 Party 身份查询 Unified Party Identity
+      source: docs/design/master-data/unified-party-identity.md:1
+      decision: accepted
+      feature: MD-PARTY-008
+      rationale: 统一 Party 身份查询是独立能力（跨实体检索 + IErpPartyBiz + 联合 picker + 引用预览扩展）。
+      evidence:
+        - xbiz: module-master-data/erp-md-service/src/main/java/app/erp/md/service/party/ErpPartyBizModel.java (findParties/findReferences)
+        - page: module-master-data/erp-md-web/src/main/resources/_vfs/erp/md/pages/party-search/main.picker.page.yaml
+        - spi: IErpMdEmployeeReferenceChecker / IErpMdOrganizationReferenceChecker
+    - candidate: MD-PICKER_ONEVENT-004
+      title: 16.3 科目 picker onEvent.setValue 8 字段快照 P0 物料快照扩展
+      source: docs/design/child-table-editor-patterns.md:471
+      decision: rejected
+      rationale: 通用子表编辑器模式文档章节标题；picker 快照扩展是 UI 模式而非独立业务能力。
+    - candidate: MD-SKU-011
+      title: 4.1 物料与SKU
+      source: docs/design/erp-design-audit-checklist.md:64
+      decision: accepted
+      feature: MD-SKU-004
+      rationale: 物料/SKU 设计的审计清单条目，描述 SKU 多单位/价格/条码能力面；并入 MD-SKU-004。
+      evidence:
+        - xbiz: module-master-data/erp-md-service/src/main/java/app/erp/md/service/entity/ErpMdMaterialSkuBizModel.java
+        - design: docs/design/master-data/sku-multi-unit.md
+    - candidate: MD-SKU-019
+      title: 物料与 SKU 分离
+      source: docs/design/master-data/sku-multi-unit.md:30
+      decision: accepted
+      feature: MD-SKU-004
+      rationale: 物料与 SKU 分离是 SKU 管理能力的基础规则（多单位/条码/价格载体）。
+      evidence:
+        - xbiz: module-master-data/erp-md-service/src/main/java/app/erp/md/service/entity/ErpMdMaterialSkuBizModel.java
+        - design: docs/design/master-data/sku-multi-unit.md
+    - candidate: MD-SKU-021
+      title: 物料与 SKU 关系
+      source: docs/design/master-data/sku-multi-unit.md:40
+      decision: accepted
+      feature: MD-SKU-004
+      rationale: 同一 SKU 能力的字段/关系面；并入 MD-SKU-004（多对一）。
+      evidence:
+        - xbiz: module-master-data/erp-md-service/src/main/java/app/erp/md/service/entity/ErpMdMaterialSkuBizModel.java
+        - design: docs/design/master-data/sku-multi-unit.md
+    - candidate: MD-SKU-023
+      title: 物料/SKU 编辑
+      source: docs/design/master-data/ui-patterns.md:31
+      decision: accepted
+      feature: MD-SKU-004
+      rationale: 物料/SKU 编辑页承载 SKU 子表行内编辑、条码扫描与换算配置；并入 MD-SKU-004。
+      evidence:
+        - view: module-master-data/erp-md-web/src/main/resources/_vfs/erp/md/pages/ErpMdMaterialSku/ErpMdMaterialSku.view.xml
+        - xbiz: module-master-data/erp-md-service/src/main/java/app/erp/md/service/entity/ErpMdMaterialSkuBizModel.java
+    - candidate: MD-SWITCH-036
+      title: 7. 主数据启用/停用 Switch 控件范式
+      source: docs/design/visible-on-patterns.md:312
+      decision: rejected
+      rationale: 启停 Switch 控件是呈现范式；状态迁移与约束由 MD-MATERIAL-005 / MD-SKU-004 行承载，无独立业务规则。
+    - candidate: MD-UC_MD-031
+      title: UC-MD-07 主数据看板
+      source: docs/design/master-data/use-cases.md:106
+      decision: accepted
+      feature: MD-DASHBOARD-001
+      rationale: UC-MD-07 主数据看板是看板能力的可验收用例；并入 MD-DASHBOARD-001。
+      evidence:
+        - uc: docs/design/master-data/use-cases.md UC-MD-07
+        - xbiz: module-master-data/erp-md-service/src/main/java/app/erp/md/service/dashboard/ErpMdDashboardBizModel.java
+    - candidate: MD-VISIBLEON_VISIBLE-033
+      title: 非状态 visibleOn 与主数据专用交互范式 Visible-On Patterns
+      source: docs/design/visible-on-patterns.md:1
+      decision: rejected
+      rationale: 通用 visible-on 范式总览标题（跨域 UI 模式），不是 md 业务能力。
+  inv:
+    - candidate: INV-AI-002
+      title: 3.5 平台 AI 消费能力边界 2026-08-26 活仓核对
+      source: docs/design/ai-native-interface.md:53
+      decision: rejected
+      rationale: 平台 AI 消费能力边界章节（ai-native-interface.md），属平台接口约定而非库存业务能力。
+    - candidate: INV-C05-032
+      title: C05 库存到岸成本分摊过账
+      source: docs/design/integration-testing.md:274
+      decision: accepted
+      feature: INV-LANDED_COST-010
+      rationale: 到岸成本分摊过账是独立业务能力（审批 + 分摊引擎 + 成本层更新 + LANDED_COST 凭证）。
+      evidence:
+        - xbiz: module-inventory/erp-inv-service/src/main/java/app/erp/inv/service/processor/ErpInvLandedCostProcessor.java
+        - processor: LandedCostAllocationEngine（分摊引擎）
+        - test: tests/e2e/business-actions/inv-landed-cost.action.spec.ts
+        - state: state-machines/inv-move.fsm.xml（到岸成本单状态机见 docs/design/inventory/state-machine.md）
+    - candidate: INV-C06_COGS-033
+      title: C06 库存成本流转与 COGS 核算 含质检门控
+      source: docs/design/integration-testing.md:289
+      decision: existing
+      feature: FIN-COST-006
+      rationale: 库存成本流转与 COGS 核算属财务成本核算能力，映射既有 FIN-COST-006。
+    - candidate: INV-CURRENT_BASELINE-065
+      title: 核心约束 Current Baseline 经仓库核实
+      source: docs/design/manufacturing/simulation-engine.md:138
+      decision: rejected
+      rationale: mfg 仿真引擎基线核实素材章节，非业务能力。
+    - candidate: INV-CYCLE_COUNTING-035
+      title: 2. 周期盘点 Cycle Counting
+      source: docs/design/inventory/audit-snapshot-cycle-count.md:33
+      decision: existing
+      feature: INV-AUDIT-007
+      rationale: 周期盘点章节，同一能力映射 INV-AUDIT-007。
+    - candidate: INV-DOC-010
+      title: 3.2 库存域协作规则
+      source: docs/design/domain-design-guidelines.md:126
+      decision: rejected
+      rationale: 跨域设计指南章节（库存域协作规则），是架构约定而非可验收能力。
+    - candidate: INV-DOC-011
+      title: 十一、负库存容错机制
+      source: docs/design/domain-design-guidelines.md:369
+      decision: accepted
+      feature: INV-NEGATIVE_STOCK-009
+      rationale: 负库存容错机制是独立业务规则（可配置放行 + 会计处理 + 告警），UC-INV-09 为其用例。
+      evidence:
+        - xbiz: module-inventory/erp-inv-service/src/main/java/app/erp/inv/service/processor/ErpInvStockMoveProcessor.java（erp-inv.allow-negative-stock）
+        - uc: docs/design/inventory/use-cases.md UC-INV-09
+        - design: docs/design/inventory/cross-domain.md §负库存会计处理
+    - candidate: INV-DOC-012
+      title: 仓库批次策略字段
+      source: docs/design/domain-design-guidelines.md:731
+      decision: rejected
+      rationale: 仓库批次策略字段属主数据字段设计；库存侧策略选择器无实现锚点（全仓零读取点）。
+    - candidate: INV-DOC-013
+      title: 库存词汇
+      source: docs/design/domain-glossary.md:31
+      decision: rejected
+      rationale: 术语表条目（库存词汇），非业务能力。
+    - candidate: INV-DOC-014
+      title: 越库暂存库位
+      source: docs/design/drp/cross-dock.md:66
+      decision: rejected
+      rationale: drp 越库设计章节，属 drp 能力面（WI5）。
+    - candidate: INV-DOC-015
+      title: 库位模型
+      source: docs/design/drp/cross-dock.md:68
+      decision: rejected
+      rationale: drp 越库设计的库位模型章节，属 drp 能力面（WI5）。
+    - candidate: INV-DOC-016
+      title: 库存处理
+      source: docs/design/drp/cross-dock.md:78
+      decision: rejected
+      rationale: drp 越库设计的库存处理章节，属 drp 能力面（WI5）。
+    - candidate: INV-DOC-017
+      title: 提前期变异性跟踪与动态安全库存设计
+      source: docs/design/drp/lead-time-tracking.md:1
+      decision: rejected
+      rationale: drp 提前期变异性跟踪设计文档标题，属 drp 能力面（WI5）。
+    - candidate: INV-DOC-018
+      title: 动态安全库存调整
+      source: docs/design/drp/lead-time-tracking.md:121
+      decision: rejected
+      rationale: drp 动态安全库存调整章节，属 drp 能力面（WI5）。
+    - candidate: INV-DOC-019
+      title: 与现有安全库存优化集成
+      source: docs/design/drp/lead-time-tracking.md:146
+      decision: rejected
+      rationale: drp 与安全库存优化集成章节，属 drp 能力面（WI5）。
+    - candidate: INV-DOC-020
+      title: 统计安全库存公式
+      source: docs/design/drp/safety-stock-optimization.md:15
+      decision: rejected
+      rationale: drp 统计安全库存公式章节，属 drp 能力面（WI5）。
+    - candidate: INV-DOC-022
+      title: 仓库补货参数
+      source: docs/design/drp/ui-patterns.md:180
+      decision: rejected
+      rationale: drp 页面设计章节（仓库补货参数），属 drp 能力面（WI5）。
+    - candidate: INV-DOC-024
+      title: 二、库存三层模型
+      source: docs/design/erp-design-audit-checklist.md:29
+      decision: rejected
+      rationale: 三层库存模型总览章节，由 INV-MOVE-001 / INV-LEDGER-002 / INV-BALANCE-003 三行分别承载。
+    - candidate: INV-DOC-025
+      title: 2.2 库存追溯链
+      source: docs/design/erp-design-audit-checklist.md:36
+      decision: existing
+      feature: INV-TRACE-006
+      rationale: 库存追溯链审计条目，映射既有 INV-TRACE-006。
+    - candidate: INV-DOC-026
+      title: 批次成本法
+      source: docs/design/finance/costing-methods.md:284
+      decision: existing
+      feature: FIN-COST-006
+      rationale: 批次成本法属财务成本核算能力，映射既有 FIN-COST-006（库存提供成本层数据）。
+    - candidate: INV-DOC-027
+      title: 批次成本
+      source: docs/design/finance/costing-methods.md:286
+      decision: existing
+      feature: FIN-COST-006
+      rationale: 批次成本章节，同上映射 FIN-COST-006。
+    - candidate: INV-DOC-028
+      title: 批次出库逻辑
+      source: docs/design/finance/costing-methods.md:311
+      decision: existing
+      feature: FIN-COST-006
+      rationale: 批次出库逻辑章节，同上映射 FIN-COST-006。
+    - candidate: INV-DOC-029
+      title: 2.4 库存管理流程
+      source: docs/design/flow-overview.md:184
+      decision: rejected
+      rationale: 流程总览章节（库存管理流程），非独立能力。
+    - candidate: INV-DOC-031
+      title: 2. 当前基线盘点 机制实证素材
+      source: docs/design/integration-testing.md:28
+      decision: rejected
+      rationale: 集成测试基线盘点素材章节，非业务能力。
+    - candidate: INV-DOC-037
+      title: 库存域跨域协作
+      source: docs/design/inventory/cross-domain.md:1
+      decision: rejected
+      rationale: 跨域协作文档总览标题；具体规则（余量校验/在途/负库存）由相关登记行承载。
+    - candidate: INV-DOC-038
+      title: 在途库存规则
+      source: docs/design/inventory/cross-domain.md:81
+      decision: existing
+      feature: INV-TRANSFER-004
+      rationale: 在途库存规则是调拨的在途语义，映射既有 INV-TRANSFER-004。
+    - candidate: INV-DOC-039
+      title: 负库存会计处理
+      source: docs/design/inventory/cross-domain.md:93
+      decision: accepted
+      feature: INV-NEGATIVE_STOCK-009
+      rationale: 负库存会计处理是同一负库存能力的规则面；并入 INV-NEGATIVE_STOCK-009。
+      evidence:
+        - design: docs/design/inventory/cross-domain.md §负库存会计处理
+        - xbiz: module-inventory/erp-inv-service/src/main/java/app/erp/inv/service/processor/ErpInvStockMoveProcessor.java（erp-inv.allow-negative-stock）
+    - candidate: INV-DOC-041
+      title: 库存域状态机
+      source: docs/design/inventory/state-machine.md:1
+      decision: accepted
+      feature: INV-STATE-011
+      rationale: 库存单据状态机（移动/调拨/盘点/所有权转移/成本调整/到岸成本 6 个实体级 Bean）是独立治理能力。
+      evidence:
+        - xbiz: module-inventory/erp-inv-service/src/main/java/app/erp/inv/service/statemachine/ErpInvStockMoveStateMachine.java（另 5 个实体级 Bean）
+        - state: state-machines/inv-move.fsm.xml
+        - design: docs/design/inventory/state-machine.md
+    - candidate: INV-DOC-042
+      title: 盘点单状态机 独立
+      source: docs/design/inventory/state-machine.md:158
+      decision: existing
+      feature: INV-COUNT-005
+      rationale: 盘点单状态机（独立）章节，映射既有 INV-COUNT-005。
+    - candidate: INV-DOC-043
+      title: 库存追溯链设计
+      source: docs/design/inventory/trace-chain.md:1
+      decision: existing
+      feature: INV-TRACE-006
+      rationale: 库存追溯链设计文档标题，映射既有 INV-TRACE-006。
+    - candidate: INV-DOC-044
+      title: 追溯链与批次
+      source: docs/design/inventory/trace-chain.md:188
+      decision: existing
+      feature: INV-TRACE-006
+      rationale: 追溯链与批次章节，映射 INV-TRACE-006。
+    - candidate: INV-DOC-045
+      title: 批次追溯
+      source: docs/design/inventory/trace-chain.md:190
+      decision: existing
+      feature: INV-TRACE-006
+      rationale: 批次追溯章节，映射 INV-TRACE-006。
+    - candidate: INV-DOC-046
+      title: 批次效期追溯
+      source: docs/design/inventory/trace-chain.md:218
+      decision: existing
+      feature: INV-TRACE-006
+      rationale: 批次效期追溯章节，映射 INV-TRACE-006（效期拦截见 UC-INV-06）。
+    - candidate: INV-DOC-047
+      title: 库存域页面设计要点
+      source: docs/design/inventory/ui-patterns.md:1
+      decision: rejected
+      rationale: 页面设计总览标题，具体页面面并入各实体登记行。
+    - candidate: INV-DOC-048
+      title: 库存移动单
+      source: docs/design/inventory/ui-patterns.md:31
+      decision: existing
+      feature: INV-MOVE-001
+      rationale: 库存移动单页面章节，映射既有 INV-MOVE-001。
+    - candidate: INV-DOC-049
+      title: 库存流水
+      source: docs/design/inventory/ui-patterns.md:56
+      decision: existing
+      feature: INV-LEDGER-002
+      rationale: 库存流水页面章节，映射既有 INV-LEDGER-002。
+    - candidate: INV-DOC-050
+      title: 库存余额
+      source: docs/design/inventory/ui-patterns.md:80
+      decision: existing
+      feature: INV-BALANCE-003
+      rationale: 库存余额页面章节，映射既有 INV-BALANCE-003。
+    - candidate: INV-DOC-051
+      title: 库存调拨
+      source: docs/design/inventory/ui-patterns.md:103
+      decision: existing
+      feature: INV-TRANSFER-004
+      rationale: 库存调拨页面章节，映射既有 INV-TRANSFER-004。
+    - candidate: INV-DOC-052
+      title: 库存盘点
+      source: docs/design/inventory/ui-patterns.md:116
+      decision: existing
+      feature: INV-COUNT-005
+      rationale: 库存盘点页面章节，映射既有 INV-COUNT-005。
+    - candidate: INV-DOC-053
+      title: 批次/序列号台账
+      source: docs/design/inventory/ui-patterns.md:144
+      decision: existing
+      feature: INV-TRACE-006
+      rationale: 批次/序列号台账章节，映射既有 INV-TRACE-006。
+    - candidate: INV-DOC-059
+      title: 7.2 与库存域协作
+      source: docs/design/maintenance/equipment-integration.md:295
+      decision: rejected
+      rationale: mnt 设备集成文档的跨域协作章节，属维护能力面（mnt 阶段）。
+    - candidate: INV-DOC-062
+      title: 场景 1 成品批次召回
+      source: docs/design/manufacturing/batch-genealogy.md:85
+      decision: rejected
+      rationale: mfg 批次家谱文档场景章节，非独立能力标题。
+    - candidate: INV-DOC-063
+      title: 库存预留量更新
+      source: docs/design/manufacturing/material-reservation.md:115
+      decision: accepted
+      feature: INV-RESERVATION-012
+      rationale: 库存预留量更新是库存的独立能力（预留写 API + 可用量=现有量-预留量）。
+      evidence:
+        - design: docs/design/inventory/README.md §关键业务规则 3（预留量机制）
+        - test: module-inventory/erp-inv-service/src/test/java/app/erp/inv/service/TestErpInvReservationWriteApi.java
+    - candidate: INV-DOC-071
+      title: 与库存域协作
+      source: docs/design/purchase/returns.md:99
+      decision: rejected
+      rationale: purchase 退货文档的与库存协作章节，属采购能力面。
+    - candidate: INV-DOC-072
+      title: 批次处理异常
+      source: docs/design/purchase/returns.md:346
+      decision: rejected
+      rationale: purchase 退货批次处理异常章节，属采购能力面。
+    - candidate: INV-DOC-073
+      title: 仓库/库位规则
+      source: docs/design/purchase/returns.md:373
+      decision: rejected
+      rationale: purchase 退货仓库/库位规则章节，属采购能力面。
+    - candidate: INV-EPIC-001
+      title: Epic D 库存与仓储
+      source: docs/requirements/2026-09-22-erp-user-stories.md:74
+      decision: rejected
+      rationale: Epic D 汇总标题（US 文档结构），非独立能力；组成能力由 inv 各登记行承载。
+    - candidate: INV-ERPASTCIP-007
+      title: 15.1 ErpAstCip 不适用范式 实时仓库核实证据
+      source: docs/design/child-table-editor-patterns.md:428
+      decision: rejected
+      rationale: 通用子表编辑器模式章节（ErpAstCip 范式核实），属模式文档而非库存能力。
+    - candidate: INV-ERPASTINVENTORY_STATUS-003
+      title: 一、状态机 盘点单头  ErpAstInventory.status
+      source: docs/design/assets/inventory.md:7
+      decision: accepted
+      feature: AST-INVENTORY-002
+      rationale: 跨域并入 AST-INVENTORY-002（ast 阶段裁决）：资产盘点单头状态机是资产盘点能力的一部分，同一能力共享一个 feature。
+      evidence:
+        - xbiz: module-assets/erp-ast-service/src/main/java/app/erp/ast/service/entity/ErpAstInventoryBizModel.java
+        - design: docs/design/assets/inventory.md
+      history:
+        - date: 2026-12-21T00:00:00.000Z
+          decision: pending
+          rationale: ast 尚未裁决，无 AST 行可映射；ErpAstInventory 属资产实体。
+        - date: 2026-12-21T00:00:00.000Z
+          decision: accepted
+          feature: AST-INVENTORY-002
+          rationale: ast 域已裁决并登记资产盘点能力，跨域并入。
+    - candidate: INV-ERPINVDASHBOARD-009
+      title: 库存域 ErpInvDashboard
+      source: docs/design/dashboards.md:272
+      decision: existing
+      feature: INV-DASHBOARD-008
+      rationale: 看板实体页面面，同一能力映射 INV-DASHBOARD-008。
+    - candidate: INV-ERPINVDRPSAFETYSTOCKCALC-021
+      title: ErpInvDrpSafetyStockCalc 安全库存计算配置与结果
+      source: docs/design/drp/safety-stock-optimization.md:50
+      decision: pending
+      rationale: 安全库存计算配置实体（ErpInvDrpSafetyStockCalc）虽带 Inv 前缀，实现与能力均属 drp。
+      owner: WI5（drp 域）
+      reopen: WI5 启动 drp 域裁决时
+      blocker: drp 不在本 WI 范围；ErpInvDrpSafetyStockCalc 实现在 module-drp，无 drp 登记行。
+    - candidate: INV-ERPINVDRPSAFETYSTOCKCALC-023
+      title: ErpInvDrpSafetyStockCalc 模板 安全库存计算
+      source: docs/design/drp/ui-patterns.md:283
+      decision: rejected
+      rationale: drp 安全库存计算表单模板（呈现细节）；能力面由 INV-ERPINVDRPSAFETYSTOCKCALC-021 的 pending 条目承载。
+    - candidate: INV-ERPMDWAREHOUSE-067
+      title: ErpMdWarehouse 模板 仓库
+      source: docs/design/master-data/ui-patterns.md:294
+      decision: rejected
+      rationale: md 仓库表单布局模板（呈现细节）；仓库能力不在本 WI md 已裁决的 accepted 行内。
+    - candidate: INV-ERPMFGBATCHGENEALOGY-061
+      title: ErpMfgBatchGenealogy 批次追溯记录
+      source: docs/design/manufacturing/batch-genealogy.md:36
+      decision: accepted
+      feature: MFG-BATCH_TRACE-004
+      rationale: 跨域并入 MFG-BATCH_TRACE-004（mfg 阶段裁决）：制造批次追溯记录是生产批次追溯能力的一部分。
+      evidence:
+        - page: module-manufacturing/erp-mfg-web/src/main/resources/_vfs/erp/mfg/pages/ErpMfgBatchGenealogy
+        - design: docs/design/manufacturing/batch-genealogy.md
+      history:
+        - date: 2026-12-21T00:00:00.000Z
+          decision: pending
+          rationale: mfg 尚未裁决，无 MFG 行可映射；ErpMfgBatchGenealogy 属制造实体。
+        - date: 2026-12-21T00:00:00.000Z
+          decision: accepted
+          feature: MFG-BATCH_TRACE-004
+          rationale: mfg 域已裁决并登记生产批次追溯能力，跨域并入。
+    - candidate: INV-INVENTORY_AUDIT-034
+      title: 库存审计快照与周期盘点设计 Inventory Audit Snapshot & Cycle Counting
+      source: docs/design/inventory/audit-snapshot-cycle-count.md:1
+      decision: existing
+      feature: INV-AUDIT-007
+      rationale: 库存审计快照与周期盘点设计，映射既有 INV-AUDIT-007。
+    - candidate: INV-INVENTORY_DASHBOARD-008
+      title: 3. 库存看板 Inventory Dashboard
+      source: docs/design/dashboards.md:86
+      decision: existing
+      feature: INV-DASHBOARD-008
+      rationale: 库存看板设计章节，映射既有 INV-DASHBOARD-008。
+    - candidate: INV-INVENTORY_ERPINVBATCH-079
+      title: 2.3 inventory  ErpInvBatch 批次台账，只读
+      source: docs/design/query-filter-patterns.md:84
+      decision: existing
+      feature: INV-TRACE-006
+      rationale: 批次台账只读查询章节，映射 INV-TRACE-006。
+    - candidate: INV-INVENTORY_ERPINVSTOCKBALANCE-078
+      title: 2.2 inventory  ErpInvStockBalance 库存余额，只读
+      source: docs/design/query-filter-patterns.md:72
+      decision: existing
+      feature: INV-BALANCE-003
+      rationale: 库存余额只读查询章节，映射 INV-BALANCE-003。
+    - candidate: INV-INVENTORY_ERPINVSTOCKLEDGER-077
+      title: 2.1 inventory  ErpInvStockLedger 库存流水，只读
+      source: docs/design/query-filter-patterns.md:60
+      decision: existing
+      feature: INV-LEDGER-002
+      rationale: 库存流水只读查询章节，映射 INV-LEDGER-002。
+    - candidate: INV-INVENTORY_USE-054
+      title: 库存域用例规格 Inventory Use Cases
+      source: docs/design/inventory/use-cases.md:1
+      decision: rejected
+      rationale: 用例规格索引标题；UC 逐条并入所属能力行。
+    - candidate: INV-M1-004
+      title: 种子数据范围 M1.2c 批次 17 表
+      source: docs/design/assets/seed-data.md:7
+      decision: rejected
+      rationale: 种子数据范围（开发工件），非业务能力。
+    - candidate: INV-M1-040
+      title: 种子数据范围 M1.1b 批次 16 表
+      source: docs/design/inventory/seed-data.md:6
+      decision: rejected
+      rationale: 种子数据范围（开发工件），非业务能力。
+    - candidate: INV-M1-060
+      title: 种子数据范围 M1.2b 批次 7 表
+      source: docs/design/maintenance/seed-data.md:7
+      decision: rejected
+      rationale: 种子数据范围（开发工件），非业务能力。
+    - candidate: INV-M1-066
+      title: 种子数据范围 M1.1a 批次 4 表
+      source: docs/design/master-data/seed-data.md:6
+      decision: rejected
+      rationale: 种子数据范围（开发工件），非业务能力。
+    - candidate: INV-M1-068
+      title: 种子数据范围 M1.2c 批次 2 表
+      source: docs/design/notify/seed-data.md:7
+      decision: rejected
+      rationale: 种子数据范围（开发工件），非业务能力。
+    - candidate: INV-M1-070
+      title: 种子数据范围 M1.2b 批次 11 表
+      source: docs/design/projects/seed-data.md:7
+      decision: rejected
+      rationale: 种子数据范围（开发工件），非业务能力。
+    - candidate: INV-M1-074
+      title: 种子数据范围 M1.1c 批次 12 表
+      source: docs/design/purchase/seed-data.md:6
+      decision: rejected
+      rationale: 种子数据范围（开发工件），非业务能力。
+    - candidate: INV-M1-076
+      title: 种子数据范围 M1.2b 批次 10 表
+      source: docs/design/quality/seed-data.md:7
+      decision: rejected
+      rationale: 种子数据范围（开发工件），非业务能力。
+    - candidate: INV-M1-080
+      title: 种子数据范围 M1.1a 批次 8 表
+      source: docs/design/sales/seed-data.md:6
+      decision: rejected
+      rationale: 种子数据范围（开发工件），非业务能力。
+    - candidate: INV-M1_A2-064
+      title: 种子数据范围 M1.2a2 批次 26 表
+      source: docs/design/manufacturing/seed-data.md:7
+      decision: rejected
+      rationale: 种子数据范围（开发工件），非业务能力。
+    - candidate: INV-MI-030
+      title: MI.8 手写页批次新增术语
+      source: docs/design/i18n-glossary.md:92
+      decision: rejected
+      rationale: i18n 术语条目，非业务能力。
+    - candidate: INV-PHASE-006
+      title: 五、Phase 4 仓库准备
+      source: docs/design/b2b/asn-processing.md:282
+      decision: rejected
+      rationale: b2b ASN 处理文档的 Phase 章节，属 b2b 能力面（WI5）。
+    - candidate: INV-RECALL-075
+      title: 批次召回事件 Recall
+      source: docs/design/quality/recall.md:1
+      decision: pending
+      rationale: 批次召回事件设计文档标题来自 quality/recall.md，属 qa 能力面。
+      owner: WI4 qa 阶段（Phase 5）
+      reopen: qa 域登记表裁决后按其行归并
+      blocker: qa 尚未裁决，无 QA 行可映射；批次召回属质量能力。
+    - candidate: INV-STOCK_COUNT-036
+      title: 5. 盘点 Stock Count
+      source: docs/design/inventory/barcode-integration.md:80
+      decision: existing
+      feature: INV-COUNT-005
+      rationale: 条码集成中的盘点章节，映射既有 INV-COUNT-005。
+    - candidate: INV-TIER_TIER-069
+      title: 覆盖范围 本仓库共 16 页面 Tier A/B 8 + Tier D 5 + Tier B 完整 drawer 3
+      source: docs/design/page-structure-patterns.md:329
+      decision: rejected
+      rationale: 页面结构清单条目（Tier 覆盖范围），非业务能力。
+    - candidate: INV-UC_AST-005
+      title: UC-AST-09 资产盘点
+      source: docs/design/assets/use-cases.md:147
+      decision: accepted
+      feature: AST-INVENTORY-002
+      rationale: 跨域并入 AST-INVENTORY-002（ast 阶段裁决）：UC-AST-09 资产盘点是用例面。
+      evidence:
+        - uc: docs/design/assets/use-cases.md UC-AST-09
+        - xbiz: module-assets/erp-ast-service/src/main/java/app/erp/ast/service/entity/ErpAstInventoryBizModel.java
+      history:
+        - date: 2026-12-21T00:00:00.000Z
+          decision: pending
+          rationale: ast 尚未裁决，无 AST 行可映射；UC-AST-09 属资产盘点。
+        - date: 2026-12-21T00:00:00.000Z
+          decision: accepted
+          feature: AST-INVENTORY-002
+          rationale: ast 域已裁决并登记资产盘点能力，跨域并入。
+    - candidate: INV-UC_INV-055
+      title: UC-INV-06 批次追溯与效期拦截
+      source: docs/design/inventory/use-cases.md:106
+      decision: existing
+      feature: INV-TRACE-006
+      rationale: UC-INV-06 批次追溯与效期拦截，映射 INV-TRACE-006。
+    - candidate: INV-UC_INV-056
+      title: UC-INV-07 盘点差异生成移动单
+      source: docs/design/inventory/use-cases.md:122
+      decision: existing
+      feature: INV-COUNT-005
+      rationale: UC-INV-07 盘点差异生成移动单，映射 INV-COUNT-005。
+    - candidate: INV-UC_INV-057
+      title: UC-INV-09 负库存放行
+      source: docs/design/inventory/use-cases.md:155
+      decision: accepted
+      feature: INV-NEGATIVE_STOCK-009
+      rationale: UC-INV-09 负库存放行是同一负库存能力的用例面；并入 INV-NEGATIVE_STOCK-009。
+      evidence:
+        - uc: docs/design/inventory/use-cases.md UC-INV-09
+        - xbiz: module-inventory/erp-inv-service/src/main/java/app/erp/inv/service/processor/ErpInvStockMoveProcessor.java（erp-inv.allow-negative-stock）
+    - candidate: INV-UC_INV-058
+      title: UC-INV-11 库存看板
+      source: docs/design/inventory/use-cases.md:193
+      decision: existing
+      feature: INV-DASHBOARD-008
+      rationale: UC-INV-11 库存看板，映射既有 INV-DASHBOARD-008。
+    - candidate: INV-UC_SAL-081
+      title: UC-SAL-08 赠品行扣库存 + 价税分离
+      source: docs/design/sales/use-cases.md:180
+      decision: existing
+      feature: SAL-ORDER-002
+      rationale: UC-SAL-08 赠品行扣库存 + 价税分离是销售订单能力，映射既有 SAL-ORDER-002（库存只执行移动单）。
+    - candidate: INV-UC_SAL-082
+      title: UC-SAL-10 并发出库扣同一批次
+      source: docs/design/sales/use-cases.md:216
+      decision: accepted
+      feature: INV-CONCURRENCY-013
+      rationale: 并发出库扣同一批次是库存并发控制能力（乐观锁 + 余额行唯一约束 + 重试上限）。
+      evidence:
+        - design: docs/design/inventory/README.md §关键业务规则 9
+        - test: module-inventory/erp-inv-service/src/test/java/app/erp/inv/service/TestErpInvConcurrentDeduct.java
+        - metrics: module-inventory/erp-inv-service/src/main/java/app/erp/inv/service/metrics/ErpInvConcurrencyMetrics.java
+  pur:
+    - candidate: PUR-ASN-004
+      title: 6.1 ASN → 采购入库单
+      source: docs/design/b2b/asn-processing.md:336
+      decision: rejected
+      rationale: b2b ASN→采购入库单集成章节，能力归 b2b 域（WI5）；采购侧由 PUR-RECEIVE-002 承载收货语义。
+    - candidate: PUR-ASN-005
+      title: 6.4 ASN 状态与采购入库关系
+      source: docs/design/b2b/asn-processing.md:392
+      decision: rejected
+      rationale: b2b ASN 状态与采购入库关系章节，属 b2b 能力面（WI5）。
+    - candidate: PUR-AVL_SUPPLIER-032
+      title: 供应商评分卡 / AVL 准入 Supplier Evaluation
+      source: docs/design/purchase/supplier-evaluation.md:1
+      decision: accepted
+      feature: PUR-SUPPLIER-006
+      rationale: 供应商评分卡 / AVL 准入是独立业务能力（评分计算 + 准入资格），supplier-evaluation.md 为其 owner doc。
+      evidence:
+        - xbiz: module-purchase/erp-pur-service/src/main/java/app/erp/pur/service/entity/ErpPurSupplierScorecardBizModel.java
+        - java: module-purchase/erp-pur-service/src/main/java/app/erp/pur/service/ScorecardStandingLinker.java
+        - view: module-purchase/erp-pur-web/src/main/resources/_vfs/erp/pur/pages/ErpPurSupplierScorecard/ErpPurSupplierScorecard.view.xml
+    - candidate: PUR-C01_P2P-013
+      title: C01 P2P 采购到付款黄金路径
+      source: docs/design/integration-testing.md:211
+      decision: rejected
+      rationale: 集成测试场景标题；P2P 黄金路径由采购订单/入库/发票/付款能力行验收覆盖。
+    - candidate: PUR-C02-014
+      title: C02 采购退货与退款闭环
+      source: docs/design/integration-testing.md:226
+      decision: rejected
+      rationale: 集成测试场景标题；采购退货与退款闭环由 PUR-RETURN-003 验收覆盖。
+    - candidate: PUR-DECISION_P2-020
+      title: Decision C 仿真对比第 4 维「总采购额差」 P2-CK-mfg2-006 登记
+      source: docs/design/manufacturing/simulation-engine.md:325
+      decision: rejected
+      rationale: mfg 仿真引擎决策记录章节，非采购能力。
+    - candidate: PUR-DOC-008
+      title: 供应商可靠性评分
+      source: docs/design/drp/lead-time-tracking.md:159
+      decision: rejected
+      rationale: drp 提前期跟踪文档章节（供应商可靠性评分），属 drp 能力面（WI5）。
+    - candidate: PUR-DOC-012
+      title: 2.1 采购到付款流程
+      source: docs/design/flow-overview.md:113
+      decision: rejected
+      rationale: 流程总览章节（采购到付款流程），是全局流程摘要而非域能力。
+    - candidate: PUR-DOC-015
+      title: 与采购域协作
+      source: docs/design/inventory/cross-domain.md:7
+      decision: rejected
+      rationale: inventory 跨域协作文档标题，是库存侧文档结构。
+    - candidate: PUR-DOC-016
+      title: 采购入库 写库存
+      source: docs/design/inventory/cross-domain.md:9
+      decision: accepted
+      feature: PUR-RECEIVE-002
+      rationale: 采购入库写库存是采购入库能力的核心链路（审核触发库存移动单）。
+      evidence:
+        - xbiz: module-purchase/erp-pur-service/src/main/java/app/erp/pur/service/entity/ErpPurReceiveBizModel.java
+        - processor: ReceiveStockMoveBuilder（入库生成库存移动单）
+    - candidate: PUR-DOC-017
+      title: 采购退货 反向出库
+      source: docs/design/inventory/cross-domain.md:16
+      decision: accepted
+      feature: PUR-RETURN-003
+      rationale: 采购退货反向出库是采购退货能力的核心链路。
+      evidence:
+        - xbiz: module-purchase/erp-pur-service/src/main/java/app/erp/pur/service/entity/ErpPurReturnBizModel.java
+        - processor: ReturnStockMoveBuilder（退货生成反向出库移动单）
+    - candidate: PUR-DOC-025
+      title: 6.2 与采购域协作
+      source: docs/design/projects/cost-collection.md:304
+      decision: rejected
+      rationale: projects 成本归集文档的与采购协作章节，属项目能力面。
+    - candidate: PUR-DOC-026
+      title: 采购寻源链 请购→询价→报价
+      source: docs/design/purchase/requisition.md:1
+      decision: accepted
+      feature: PUR-SOURCING-004
+      rationale: 采购寻源链（请购→询价→报价）是独立业务能力，requisition.md 为其 owner doc。
+      evidence:
+        - xbiz: module-purchase/erp-pur-service/src/main/java/app/erp/pur/service/entity/ErpPurRequisitionBizModel.java
+        - xbiz: module-purchase/erp-pur-service/src/main/java/app/erp/pur/service/entity/ErpPurQuotationBizModel.java
+        - view: module-purchase/erp-pur-web/src/main/resources/_vfs/erp/pur/pages/ErpPurRequisition/ErpPurRequisition.view.xml
+    - candidate: PUR-DOC-029
+      title: 采购退货详细流程
+      source: docs/design/purchase/returns.md:1
+      decision: accepted
+      feature: PUR-RETURN-003
+      rationale: 采购退货详细流程是采购退货能力的完整设计面。
+      evidence:
+        - xbiz: module-purchase/erp-pur-service/src/main/java/app/erp/pur/service/entity/ErpPurReturnBizModel.java
+        - view: module-purchase/erp-pur-web/src/main/resources/_vfs/erp/pur/pages/ErpPurReturn/ErpPurReturn.view.xml
+    - candidate: PUR-DOC-030
+      title: 采购单据状态机
+      source: docs/design/purchase/state-machine.md:1
+      decision: accepted
+      feature: PUR-STATE-005
+      rationale: 采购单据三轴状态机（业务/审核/付款）是独立治理能力，state-machine.md 为其 owner doc。
+      evidence:
+        - xbiz: module-purchase/erp-pur-service/src/main/java/app/erp/pur/service/statemachine/ErpPurOrderApprovalStateMachine.java（另有多实体状态机 Bean）
+        - design: docs/design/purchase/state-machine.md
+    - candidate: PUR-DOC-031
+      title: 付款状态机 采购发票，派生状态
+      source: docs/design/purchase/state-machine.md:210
+      decision: accepted
+      feature: PUR-STATE-005
+      rationale: 付款状态机（采购发票派生状态）是同一状态治理能力的付款轴；并入 PUR-STATE-005。
+      evidence:
+        - xbiz: module-purchase/erp-pur-service/src/main/java/app/erp/pur/service/statemachine/ErpPurPaymentApprovalStateMachine.java
+    - candidate: PUR-DOC-034
+      title: 采购域页面设计要点
+      source: docs/design/purchase/ui-patterns.md:1
+      decision: rejected
+      rationale: 页面设计总览标题，具体页面面并入各实体登记行。
+    - candidate: PUR-DOC-035
+      title: 采购订单
+      source: docs/design/purchase/ui-patterns.md:103
+      decision: accepted
+      feature: PUR-ORDER-007
+      rationale: 采购订单页面是采购订单管理能力的界面面。
+      evidence:
+        - view: module-purchase/erp-pur-web/src/main/resources/_vfs/erp/pur/pages/ErpPurOrder/ErpPurOrder.view.xml
+        - xbiz: module-purchase/erp-pur-service/src/main/java/app/erp/pur/service/entity/ErpPurOrderBizModel.java
+    - candidate: PUR-DOC-036
+      title: 采购入库
+      source: docs/design/purchase/ui-patterns.md:125
+      decision: accepted
+      feature: PUR-RECEIVE-002
+      rationale: 采购入库页面是入库能力的界面面；并入 PUR-RECEIVE-002。
+      evidence:
+        - view: module-purchase/erp-pur-web/src/main/resources/_vfs/erp/pur/pages/ErpPurReceive/ErpPurReceive.view.xml
+    - candidate: PUR-DOC-037
+      title: 采购发票
+      source: docs/design/purchase/ui-patterns.md:148
+      decision: accepted
+      feature: PUR-INVOICE-008
+      rationale: 采购发票页面 + 三单匹配是独立能力（发票回链入库/订单行、数量/价格容差、差异处理）。
+      evidence:
+        - view: module-purchase/erp-pur-web/src/main/resources/_vfs/erp/pur/pages/ErpPurInvoice/ErpPurInvoice.view.xml
+        - java: module-purchase/erp-pur-service/src/main/java/app/erp/pur/service/entity/ThreeWayMatcher.java
+        - design: docs/design/purchase/three-way-match.md
+    - candidate: PUR-DOC-038
+      title: 采购退货
+      source: docs/design/purchase/ui-patterns.md:208
+      decision: accepted
+      feature: PUR-RETURN-003
+      rationale: 采购退货页面是退货能力的界面面；并入 PUR-RETURN-003。
+      evidence:
+        - view: module-purchase/erp-pur-web/src/main/resources/_vfs/erp/pur/pages/ErpPurReturn/ErpPurReturn.view.xml
+    - candidate: PUR-DOC-039
+      title: 正向采购流程导航
+      source: docs/design/purchase/ui-patterns.md:229
+      decision: rejected
+      rationale: 跨页面导航流总览章节，非业务能力。
+    - candidate: PUR-DOC-044
+      title: 与采购退货的区别
+      source: docs/design/sales/returns.md:469
+      decision: rejected
+      rationale: sales 退货文档的对比章节（与采购退货的区别），属销售能力面文档结构。
+    - candidate: PUR-EPIC_P2P-001
+      title: Epic B 采购到付款 P2P
+      source: docs/requirements/2026-09-22-erp-user-stories.md:52
+      decision: rejected
+      rationale: Epic B 汇总标题（US 文档结构），非独立能力；P2P 组成能力由采购订单/入库/发票/付款/退货各登记行承载。
+    - candidate: PUR-ERPMDPARTNER-023
+      title: 6.2 ErpMdPartner 往来单位选择器 — 客户/供应商通用
+      source: docs/design/picker-patterns.md:161
+      decision: rejected
+      rationale: 通用 picker 模式章节（往来单位选择器），md 域已裁决且无对应 accepted 行。
+    - candidate: PUR-ERPMDSUPPLIERAPPROVAL_ERP-033
+      title: ErpMdSupplierApproval 供应商准入资格，表  erp md supplier approval
+      source: docs/design/purchase/supplier-evaluation.md:41
+      decision: accepted
+      feature: PUR-SUPPLIER-006
+      rationale: 供应商准入资格（ErpMdSupplierApproval）是 AVL 准入能力的实体面；并入 PUR-SUPPLIER-006。
+      evidence:
+        - xbiz: module-master-data/erp-md-service/src/main/java/app/erp/md/service/entity/ErpMdSupplierApprovalBizModel.java
+        - state: ErpMdSupplierApprovalStateMachine
+    - candidate: PUR-ERPPURDASHBOARD-007
+      title: 采购域 ErpPurDashboard
+      source: docs/design/dashboards.md:259
+      decision: accepted
+      feature: PUR-DASHBOARD-001
+      rationale: 看板实体页面面；并入 PUR-DASHBOARD-001（多对一）。
+      evidence:
+        - page: module-purchase/erp-pur-web/src/main/resources/_vfs/erp/pur/pages/dashboard/main.page.yaml
+        - design: docs/design/dashboards.md §2 采购看板
+    - candidate: PUR-ERPPURQUOTATION-027
+      title: 供应商报价 ErpPurQuotation
+      source: docs/design/purchase/requisition.md:57
+      decision: accepted
+      feature: PUR-SOURCING-004
+      rationale: 供应商报价实体是寻源能力的一环；并入 PUR-SOURCING-004。
+      evidence:
+        - xbiz: module-purchase/erp-pur-service/src/main/java/app/erp/pur/service/entity/ErpPurQuotationBizModel.java
+        - view: module-purchase/erp-pur-web/src/main/resources/_vfs/erp/pur/pages/ErpPurQuotation/ErpPurQuotation.view.xml
+    - candidate: PUR-HAPPY_PATH-018
+      title: 场景 A 采购入库 happy path
+      source: docs/design/inventory/state-machine.md:133
+      decision: accepted
+      feature: PUR-RECEIVE-002
+      rationale: 采购入库 happy path 场景演练，是同一入库能力的验证面；并入 PUR-RECEIVE-002。
+      evidence:
+        - xbiz: module-purchase/erp-pur-service/src/main/java/app/erp/pur/service/entity/ErpPurReceiveBizModel.java
+    - candidate: PUR-ODOO_PORTAL-021
+      title: 供应商协同流程 参考 Odoo Portal 模式
+      source: docs/design/manufacturing/subcontracting.md:30
+      decision: rejected
+      rationale: 供应商协同门户设计愿景（参考 Odoo Portal），全仓无 portal-supplier 实现锚点，不构成已验收能力。
+    - candidate: PUR-ODOO_PORTAL-022
+      title: 供应商协同 参考 Odoo Portal 模式
+      source: docs/design/manufacturing/subcontracting.md:142
+      decision: rejected
+      rationale: 同上（供应商协同参考 Odoo Portal），无实现锚点。
+    - candidate: PUR-PHASE-002
+      title: 四、Phase 3 采购订单匹配
+      source: docs/design/b2b/asn-processing.md:206
+      decision: rejected
+      rationale: b2b ASN 处理文档的 Phase 章节，属 b2b 能力面（WI5）。
+    - candidate: PUR-PHASE-003
+      title: 六、Phase 5 集成采购入库
+      source: docs/design/b2b/asn-processing.md:334
+      decision: rejected
+      rationale: b2b ASN 处理文档的 Phase 章节，属 b2b 能力面（WI5）。
+    - candidate: PUR-PORTAL_SUPPLIER-024
+      title: 供应商门户 portal-supplier
+      source: docs/design/portal/identity-and-access.md:57
+      decision: rejected
+      rationale: 供应商门户身份与访问设计章节，无实现锚点；属设计愿景。
+    - candidate: PUR-PURCHASE_DASHBOARD-006
+      title: 2. 采购看板 Purchase Dashboard
+      source: docs/design/dashboards.md:67
+      decision: accepted
+      feature: PUR-DASHBOARD-001
+      rationale: 采购看板是独立可验收能力（KPI 实时聚合 + 预警 + 行级权限）。
+      evidence:
+        - page: module-purchase/erp-pur-web/src/main/resources/_vfs/erp/pur/pages/dashboard/main.page.yaml
+        - design: docs/design/dashboards.md §2 采购看板
+    - candidate: PUR-PURCHASE_ERPPURORDER-043
+      title: 2.5 purchase  ErpPurOrder 采购订单，可编辑
+      source: docs/design/query-filter-patterns.md:103
+      decision: accepted
+      feature: PUR-ORDER-007
+      rationale: 采购订单只读查询面；并入 PUR-ORDER-007。
+      evidence:
+        - view: module-purchase/erp-pur-web/src/main/resources/_vfs/erp/pur/pages/ErpPurOrder/ErpPurOrder.view.xml
+    - candidate: PUR-PURCHASE_MASTER-009
+      title: 9.7.7 面D 供应商价格面 purchase + master-data
+      source: docs/design/field-formatting-patterns.md:539
+      decision: rejected
+      rationale: 通用字段格式模式文档章节（面D 供应商价格面），是呈现模式而非独立采购能力。
+    - candidate: PUR-PURCHASE_USE-040
+      title: 采购域用例规格 Purchase Use Cases
+      source: docs/design/purchase/use-cases.md:1
+      decision: rejected
+      rationale: 用例规格索引标题；UC 逐条并入所属能力行。
+    - candidate: PUR-Q4-011
+      title: 成本卷算取值豁免边界 采购保密 Q4 裁决交叉引用
+      source: docs/design/finance/costing-methods.md:78
+      decision: rejected
+      rationale: 成本卷算 Q4 裁决交叉引用章节，属财务成本核算文档结构。
+    - candidate: PUR-RC_R1-028
+      title: 实现注记 请购→转订单多供应商拆分 RC-R1.10
+      source: docs/design/purchase/requisition.md:95
+      decision: accepted
+      feature: PUR-SOURCING-004
+      rationale: 请购→转订单多供应商拆分是寻源能力的实现注记；并入 PUR-SOURCING-004。
+      evidence:
+        - java: module-purchase/erp-pur-service/src/main/java/app/erp/pur/service/entity/RequisitionToOrderConverter.java
+    - candidate: PUR-SALES-010
+      title: sales 接入点 镜像采购 3 接入点
+      source: docs/design/finance/budget.md:359
+      decision: rejected
+      rationale: sales 接入点镜像章节来自 finance/budget.md，属预算/销售能力面。
+    - candidate: PUR-UC_INV-019
+      title: UC-INV-01 采购入库移动单全链
+      source: docs/design/inventory/use-cases.md:15
+      decision: accepted
+      feature: PUR-RECEIVE-002
+      rationale: UC-INV-01 采购入库移动单全链是入库能力的跨域用例面；并入 PUR-RECEIVE-002。
+      evidence:
+        - uc: docs/design/inventory/use-cases.md UC-INV-01
+        - xbiz: module-purchase/erp-pur-service/src/main/java/app/erp/pur/service/entity/ErpPurReceiveBizModel.java
+    - candidate: PUR-UC_PUR-041
+      title: UC-PUR-01 标准采购全流程 主路径
+      source: docs/design/purchase/use-cases.md:19
+      decision: accepted
+      feature: PUR-ORDER-007
+      rationale: UC-PUR-01 标准采购全流程以采购订单为主路径枢纽；并入 PUR-ORDER-007。
+      evidence:
+        - uc: docs/design/purchase/use-cases.md UC-PUR-01
+        - xbiz: module-purchase/erp-pur-service/src/main/java/app/erp/pur/service/entity/ErpPurOrderBizModel.java
+    - candidate: PUR-UC_PUR-042
+      title: UC-PUR-04 采购退货
+      source: docs/design/purchase/use-cases.md:104
+      decision: accepted
+      feature: PUR-RETURN-003
+      rationale: UC-PUR-04 采购退货是退货能力的用例面；并入 PUR-RETURN-003。
+      evidence:
+        - uc: docs/design/purchase/use-cases.md UC-PUR-04
+        - xbiz: module-purchase/erp-pur-service/src/main/java/app/erp/pur/service/entity/ErpPurReturnBizModel.java
+  sal:
+    - candidate: SAL-C03_O2C-010
+      title: C03 O2C 销售到收款黄金路径 EDI 订单发起
+      source: docs/design/integration-testing.md:241
+      decision: rejected
+      rationale: 集成测试场景标题；O2C 黄金路径由订单/出库/发票能力行验收覆盖。
+    - candidate: SAL-C04-011
+      title: C04 销售退货与客服联动
+      source: docs/design/integration-testing.md:257
+      decision: rejected
+      rationale: 集成测试场景标题；销售退货与客服联动由 SAL-RETURN-005 验收覆盖。
+    - candidate: SAL-DOC-003
+      title: 2. 引导式销售向导
+      source: docs/design/crm/cpq.md:143
+      decision: deprecated
+      feature: SAL-WIZARD-010
+      rationale: 引导式销售向导已 deprecated 保留；后继行为 crm 的 CRM-CPQ-001（跨域归属迁移，见 sal.features.yaml 行注）。
+    - candidate: SAL-DOC-008
+      title: 采购与销售词汇
+      source: docs/design/domain-glossary.md:49
+      decision: rejected
+      rationale: 术语表条目（采购与销售词汇），非业务能力。
+    - candidate: SAL-DOC-009
+      title: 2.2 销售到收款流程
+      source: docs/design/flow-overview.md:136
+      decision: rejected
+      rationale: 流程总览章节（销售到收款流程），是全局流程摘要而非域能力。
+    - candidate: SAL-DOC-013
+      title: 与销售域协作
+      source: docs/design/inventory/cross-domain.md:21
+      decision: rejected
+      rationale: inventory 跨域协作文档的章节标题（与销售域协作），属文档结构。
+    - candidate: SAL-DOC-014
+      title: 销售出库 扣减库存
+      source: docs/design/inventory/cross-domain.md:23
+      decision: existing
+      feature: SAL-SHIPMENT-003
+      rationale: 销售出库扣减库存链路，映射 SAL-SHIPMENT-003。
+    - candidate: SAL-DOC-015
+      title: 销售退货 反向入库
+      source: docs/design/inventory/cross-domain.md:30
+      decision: existing
+      feature: SAL-RETURN-005
+      rationale: 销售退货反向入库链路，映射 SAL-RETURN-005。
+    - candidate: SAL-DOC-016
+      title: 场景 B 销售出库 可用量不足异常
+      source: docs/design/inventory/state-machine.md:139
+      decision: existing
+      feature: SAL-SHIPMENT-003
+      rationale: 场景 B 销售出库可用量不足异常，映射 SAL-SHIPMENT-003。
+    - candidate: SAL-DOC-017
+      title: 采购→销售链路
+      source: docs/design/inventory/trace-chain.md:97
+      decision: rejected
+      rationale: inventory 追溯链文档章节（采购→销售链路），追溯能力已由 INV-TRACE-006 登记。
+    - candidate: SAL-DOC-019
+      title: 6.3 与销售域协作
+      source: docs/design/projects/cost-collection.md:312
+      decision: rejected
+      rationale: projects 成本归集文档的与销售协作章节，属项目能力面。
+    - candidate: SAL-DOC-020
+      title: 与销售退货的区别
+      source: docs/design/purchase/returns.md:388
+      decision: rejected
+      rationale: purchase 退货文档的对比章节（与销售退货的区别），属采购文档结构。
+    - candidate: SAL-DOC-022
+      title: 与销售订单的关系
+      source: docs/design/sales/contract.md:51
+      decision: rejected
+      rationale: contract 设计文档的与销售订单关系章节，属合同能力面（ct，WI5）。
+    - candidate: SAL-DOC-024
+      title: 销售退货详细流程
+      source: docs/design/sales/returns.md:1
+      decision: existing
+      feature: SAL-RETURN-005
+      rationale: 销售退货详细流程，映射既有 SAL-RETURN-005。
+    - candidate: SAL-DOC-025
+      title: 销售单据状态机
+      source: docs/design/sales/state-machine.md:1
+      decision: existing
+      feature: SAL-STATE-006
+      rationale: 销售单据状态机文档标题，映射既有 SAL-STATE-006。
+    - candidate: SAL-DOC-027
+      title: 场景 B 出库可用量不足 异常，销售独有
+      source: docs/design/sales/state-machine.md:131
+      decision: existing
+      feature: SAL-STATE-006
+      rationale: 场景 B 出库可用量不足异常，映射 SAL-STATE-006。
+    - candidate: SAL-DOC-028
+      title: 场景 C 销售退货退款
+      source: docs/design/sales/state-machine.md:137
+      decision: existing
+      feature: SAL-RETURN-005
+      rationale: 场景 C 销售退货退款，映射 SAL-RETURN-005。
+    - candidate: SAL-DOC-029
+      title: 收款状态机 销售发票，派生状态
+      source: docs/design/sales/state-machine.md:172
+      decision: existing
+      feature: SAL-INVOICE-004
+      rationale: 收款状态机（销售发票派生状态），映射 SAL-INVOICE-004。
+    - candidate: SAL-DOC-030
+      title: 销售域页面设计要点
+      source: docs/design/sales/ui-patterns.md:1
+      decision: rejected
+      rationale: 页面设计总览标题，具体页面面并入各实体登记行。
+    - candidate: SAL-DOC-031
+      title: 销售订单
+      source: docs/design/sales/ui-patterns.md:28
+      decision: existing
+      feature: SAL-ORDER-002
+      rationale: 销售订单页面设计，映射 SAL-ORDER-002。
+    - candidate: SAL-DOC-032
+      title: 销售出库
+      source: docs/design/sales/ui-patterns.md:43
+      decision: existing
+      feature: SAL-SHIPMENT-003
+      rationale: 销售出库页面设计，映射 SAL-SHIPMENT-003。
+    - candidate: SAL-DOC-033
+      title: 销售发票
+      source: docs/design/sales/ui-patterns.md:60
+      decision: existing
+      feature: SAL-INVOICE-004
+      rationale: 销售发票页面设计，映射 SAL-INVOICE-004。
+    - candidate: SAL-DOC-034
+      title: 销售退货
+      source: docs/design/sales/ui-patterns.md:85
+      decision: existing
+      feature: SAL-RETURN-005
+      rationale: 销售退货页面设计，映射 SAL-RETURN-005。
+    - candidate: SAL-EDI_UBL-002
+      title: 场景 A 出站销售发票 EDI UBL Invoice
+      source: docs/design/b2b/state-machine.md:140
+      decision: rejected
+      rationale: b2b 状态机文档的出站 EDI UBL 发票场景，属 b2b 能力面（WI5）。
+    - candidate: SAL-EPIC_O2C-001
+      title: Epic C 销售到收款 O2C
+      source: docs/requirements/2026-09-22-erp-user-stories.md:63
+      decision: rejected
+      rationale: Epic C 汇总标题（US 文档结构），非独立能力；O2C 组成能力由订单/出库/发票/退货/收款各登记行承载。
+    - candidate: SAL-ERPCRMQUOTA-005
+      title: ErpCrmQuota 销售配额
+      source: docs/design/crm/territory.md:84
+      decision: pending
+      rationale: 销售配额是 crm 能力却被抽取器归到 sal；归属 WI5。
+      owner: WI5（crm 域）
+      reopen: WI5 启动 crm 域裁决时
+      blocker: crm 不在本 WI 范围，且 crm 登记表无 quota 行；不得在 sal 新建重复能力。
+    - candidate: SAL-ERPCRMTERRITORY-004
+      title: ErpCrmTerritory 销售区域节点
+      source: docs/design/crm/territory.md:24
+      decision: pending
+      rationale: 销售区域节点是 crm 能力却被抽取器归到 sal（子目录映射缺陷）；归属 WI5。
+      owner: WI5（crm 域）
+      reopen: WI5 启动 crm 域裁决时
+      blocker: crm 不在本 WI 范围，且 crm 登记表无 territory 行；不得在 sal 新建重复能力。
+    - candidate: SAL-ERPSALDASHBOARD-007
+      title: 销售域 ErpSalDashboard
+      source: docs/design/dashboards.md:246
+      decision: existing
+      feature: SAL-DASHBOARD-008
+      rationale: 看板实体页面面，映射 SAL-DASHBOARD-008。
+    - candidate: SAL-HAPPY_PATH-026
+      title: 场景 A 销售出库 happy path
+      source: docs/design/sales/state-machine.md:121
+      decision: existing
+      feature: SAL-STATE-006
+      rationale: 场景 A 销售出库 happy path（state-machine.md 场景演练），映射 SAL-STATE-006。
+    - candidate: SAL-SALES_DASHBOARD-006
+      title: 1. 销售看板 Sales Dashboard
+      source: docs/design/dashboards.md:48
+      decision: existing
+      feature: SAL-DASHBOARD-008
+      rationale: 销售看板设计章节，映射既有 SAL-DASHBOARD-008。
+    - candidate: SAL-SALES_ERPSALORDER-021
+      title: 2.6 sales  ErpSalOrder 销售订单，可编辑
+      source: docs/design/query-filter-patterns.md:115
+      decision: existing
+      feature: SAL-ORDER-002
+      rationale: 销售订单查询章节，映射既有 SAL-ORDER-002。
+    - candidate: SAL-SALES_QUOTATION-023
+      title: 销售报价单 Sales Quotation
+      source: docs/design/sales/quotation.md:1
+      decision: existing
+      feature: SAL-QUOTATION-001
+      rationale: 销售报价单设计文档标题，映射既有 SAL-QUOTATION-001。
+    - candidate: SAL-SALES_USE-035
+      title: 销售域用例规格 Sales Use Cases
+      source: docs/design/sales/use-cases.md:1
+      decision: deprecated
+      feature: SAL-USECASE-007
+      rationale: 销售域用例规格索引已 deprecated（UC 行为由各能力行覆盖），映射 SAL-USECASE-007。
+    - candidate: SAL-SHIPPING-012
+      title: 4. 发货 Shipping
+      source: docs/design/inventory/barcode-integration.md:70
+      decision: existing
+      feature: SAL-SHIPMENT-003
+      rationale: 条码集成中的发货作业章节，是出库执行能力面，映射 SAL-SHIPMENT-003。
+    - candidate: SAL-UC_INV-018
+      title: UC-INV-02 销售出库可用量不足拒绝
+      source: docs/design/inventory/use-cases.md:37
+      decision: existing
+      feature: SAL-SHIPMENT-003
+      rationale: UC-INV-02 销售出库可用量不足拒绝，映射 SAL-SHIPMENT-003。
+    - candidate: SAL-UC_SAL-036
+      title: UC-SAL-01 标准销售全流程 主路径
+      source: docs/design/sales/use-cases.md:20
+      decision: existing
+      feature: SAL-ORDER-002
+      rationale: UC-SAL-01 标准销售全流程以订单为主路径枢纽，映射 SAL-ORDER-002。
+    - candidate: SAL-UC_SAL-037
+      title: UC-SAL-02 出库可用量不足审核回滚 销售独有
+      source: docs/design/sales/use-cases.md:56
+      decision: existing
+      feature: SAL-SHIPMENT-003
+      rationale: UC-SAL-02 出库可用量不足审核回滚，映射 SAL-SHIPMENT-003。
+    - candidate: SAL-UC_SAL-038
+      title: UC-SAL-04 销售退货退款 已开票
+      source: docs/design/sales/use-cases.md:99
+      decision: existing
+      feature: SAL-RETURN-005
+      rationale: UC-SAL-04 销售退货退款（已开票），映射 SAL-RETURN-005。
+    - candidate: SAL-UC_SAL-039
+      title: UC-SAL-11 销售价格管理 ✅
+      source: docs/design/sales/use-cases.md:231
+      decision: existing
+      feature: SAL-PRICE-009
+      rationale: UC-SAL-11 销售价格管理，映射 SAL-PRICE-009。
+    - candidate: SAL-UC_SAL-040
+      title: UC-SAL-12 销售看板
+      source: docs/design/sales/use-cases.md:265
+      decision: existing
+      feature: SAL-DASHBOARD-008
+      rationale: UC-SAL-12 销售看板，映射 SAL-DASHBOARD-008。
+  fin:
+    - candidate: FIN-A3-050
+      title: 跨法人内部交易凭证 A3
+      source: docs/design/finance/posting.md:555
+      decision: accepted
+      feature: FIN-INTERCOMPANY-010
+      rationale: 跨法人内部交易凭证是独立能力（双边凭证 + 内部往来 + 抵消）。
+      evidence:
+        - java: module-finance/erp-fin-service/src/main/java/app/erp/fin/service/intercompany/IntercompanyVoucherGenerator.java
+        - java: module-finance/erp-fin-service/src/main/java/app/erp/fin/service/processor/ErpFinIntercompanyMatchRunMatchingProcessor.java
+        - design: docs/design/finance/posting.md §跨法人内部交易凭证 A3
+    - candidate: FIN-BAD_DEBT-024
+      title: 坏账准备与应收核销 Bad Debt & Allowance for Doubtful Accounts
+      source: docs/design/finance/bad-debt.md:1
+      decision: existing
+      feature: FIN-BADDEBT-004
+      rationale: 坏账准备设计文档标题，映射 FIN-BADDEBT-004。
+    - candidate: FIN-C13-076
+      title: C13 期末结账全链与反结账
+      source: docs/design/integration-testing.md:421
+      decision: rejected
+      rationale: 集成测试场景标题；期末结账全链与反结账由 FIN-CLOSE-005 验收覆盖。
+    - candidate: FIN-CLOSED_FINAL-041
+      title: CLOSED FINAL 凭证锁定
+      source: docs/design/finance/period-close.md:340
+      decision: existing
+      feature: FIN-CLOSE-005
+      rationale: CLOSED FINAL 凭证锁定，映射 FIN-CLOSE-005。
+    - candidate: FIN-COMMITMENT_PROVIDER-051
+      title: 凭证生成路径 与 COMMITMENT 同型，不走 Provider 路由
+      source: docs/design/finance/posting.md:559
+      decision: existing
+      feature: FIN-POSTING-002
+      rationale: 凭证生成路径（COMMITMENT 同型），映射 FIN-POSTING-002。
+    - candidate: FIN-DEFERRED_TIER-086
+      title: Deferred Tier C / 敏感字段脱敏 / 跨域凭证 / 仪表板性能优化 / F16 territory
+      source: docs/design/page-structure-patterns.md:362
+      decision: rejected
+      rationale: Deferred Tier 清单条目，非业务能力。
+    - candidate: FIN-DOC-002
+      title: 核心业务域 进销存+财务，5 个
+      source: docs/requirements/product-scope.md:11
+      decision: rejected
+      rationale: 产品范围章节（核心业务域清单），非能力。
+    - candidate: FIN-DOC-003
+      title: 七、与财务域的交互协议
+      source: docs/design/assets/depreciation-and-posting.md:287
+      decision: existing
+      feature: FIN-POSTING-002
+      rationale: 资产折旧文档的与财务交互协议章节，描述过账交互，映射 FIN-POSTING-002。
+    - candidate: FIN-DOC-006
+      title: 16.8 凭证子表变体反模式自检
+      source: docs/design/child-table-editor-patterns.md:565
+      decision: rejected
+      rationale: 通用子表编辑器模式的反模式自检章节，非业务能力。
+    - candidate: FIN-DOC-007
+      title: 16.9 凭证子表变体可推广性
+      source: docs/design/child-table-editor-patterns.md:577
+      decision: rejected
+      rationale: 通用子表编辑器模式的可推广性章节，非业务能力。
+    - candidate: FIN-DOC-008
+      title: 财务集成
+      source: docs/design/contract/volume-discount.md:202
+      decision: rejected
+      rationale: contract 折扣文档的财务集成章节，属合同能力面（ct，WI5）。
+    - candidate: FIN-DOC-009
+      title: 5.2 财务计费
+      source: docs/design/customer-service/time-tracking.md:181
+      decision: rejected
+      rationale: 客服工时文档的财务计费章节，属客服能力面（cs，WI5）。
+    - candidate: FIN-DOC-012
+      title: 3.3 财务域协作规则
+      source: docs/design/domain-design-guidelines.md:135
+      decision: rejected
+      rationale: 跨域设计指南章节（财务域协作规则），是架构约定而非可验收能力。
+    - candidate: FIN-DOC-013
+      title: 14.5 多账套维度 财务与存货估值相关
+      source: docs/design/domain-design-guidelines.md:503
+      decision: accepted
+      feature: FIN-MULTI_SCHEMA-009
+      rationale: 多账套维度是独立能力（凭证生成/查询/结账写路径按账套隔离）。
+      evidence:
+        - design: docs/design/finance/multiple-accounting-schemas.md
+        - java: module-finance/erp-fin-service/src/main/java/app/erp/fin/service/close/CloseVoucherWriter.java（acctSchemaId）
+        - test: module-finance/erp-fin-service/_cases/app/erp/fin/service/report/TestErpFinMultiSchemaReportIsolation
+    - candidate: FIN-DOC-014
+      title: 财务词汇
+      source: docs/design/domain-glossary.md:67
+      decision: rejected
+      rationale: 术语表条目（财务词汇），非业务能力。
+    - candidate: FIN-DOC-015
+      title: 1.1 凭证三件套
+      source: docs/design/erp-design-audit-checklist.md:11
+      decision: existing
+      feature: FIN-VOUCHER-001
+      rationale: 审计清单章节（凭证三件套），映射 FIN-VOUCHER-001。
+    - candidate: FIN-DOC-016
+      title: 1.3 凭证模板引擎
+      source: docs/design/erp-design-audit-checklist.md:22
+      decision: existing
+      feature: FIN-POSTING-002
+      rationale: 审计清单章节（凭证模板引擎），映射 FIN-POSTING-002。
+    - candidate: FIN-DOC-017
+      title: 七、应收应付核销
+      source: docs/design/erp-design-audit-checklist.md:106
+      decision: existing
+      feature: FIN-RECON-003
+      rationale: 审计清单章节（应收应付核销），映射 FIN-RECON-003。
+    - candidate: FIN-DOC-018
+      title: 六、应收应付核销
+      source: docs/design/erp-design-audit-checklist.md:213
+      decision: existing
+      feature: FIN-RECON-003
+      rationale: 审计清单章节（应收应付核销），映射 FIN-RECON-003。
+    - candidate: FIN-DOC-019
+      title: 应收应付核销机制
+      source: docs/design/finance/ar-ap-reconciliation.md:1
+      decision: existing
+      feature: FIN-RECON-003
+      rationale: 应收应付核销机制文档标题，映射 FIN-RECON-003。
+    - candidate: FIN-DOC-020
+      title: 应收核销流程 收款核销应收
+      source: docs/design/finance/ar-ap-reconciliation.md:59
+      decision: existing
+      feature: FIN-RECON-003
+      rationale: 应收核销流程，映射 FIN-RECON-003。
+    - candidate: FIN-DOC-021
+      title: 应付核销流程 付款核销应付
+      source: docs/design/finance/ar-ap-reconciliation.md:89
+      decision: existing
+      feature: FIN-RECON-003
+      rationale: 应付核销流程，映射 FIN-RECON-003。
+    - candidate: FIN-DOC-022
+      title: 应收余额计算
+      source: docs/design/finance/ar-ap-reconciliation.md:161
+      decision: existing
+      feature: FIN-RECON-003
+      rationale: 应收余额计算，映射 FIN-RECON-003。
+    - candidate: FIN-DOC-023
+      title: 应付余额计算
+      source: docs/design/finance/ar-ap-reconciliation.md:173
+      decision: existing
+      feature: FIN-RECON-003
+      rationale: 应付余额计算，映射 FIN-RECON-003。
+    - candidate: FIN-DOC-026
+      title: 状态含义 应收辅助账扩展
+      source: docs/design/finance/bad-debt.md:228
+      decision: existing
+      feature: FIN-BADDEBT-004
+      rationale: 应收辅助账状态含义章节，映射 FIN-BADDEBT-004。
+    - candidate: FIN-DOC-027
+      title: 成本核算与凭证
+      source: docs/design/finance/costing-methods.md:497
+      decision: existing
+      feature: FIN-COST-006
+      rationale: 成本核算与凭证章节，映射 FIN-COST-006。
+    - candidate: FIN-DOC-028
+      title: 存货估值凭证
+      source: docs/design/finance/costing-methods.md:499
+      decision: existing
+      feature: FIN-COST-006
+      rationale: 存货估值凭证章节，映射 FIN-COST-006。
+    - candidate: FIN-DOC-029
+      title: 成本结转凭证
+      source: docs/design/finance/costing-methods.md:520
+      decision: existing
+      feature: FIN-COST-006
+      rationale: 成本结转凭证章节，映射 FIN-COST-006。
+    - candidate: FIN-DOC-030
+      title: 凭证生成时机
+      source: docs/design/finance/multiple-accounting-schemas.md:62
+      decision: accepted
+      feature: FIN-MULTI_SCHEMA-009
+      rationale: 凭证生成时机的账套维度；并入 FIN-MULTI_SCHEMA-009。
+      evidence:
+        - design: docs/design/finance/multiple-accounting-schemas.md §凭证生成时机
+    - candidate: FIN-DOC-032
+      title: 期末结账流程
+      source: docs/design/finance/period-close.md:1
+      decision: existing
+      feature: FIN-CLOSE-005
+      rationale: 期末结账流程文档标题，映射 FIN-CLOSE-005。
+    - candidate: FIN-DOC-033
+      title: 期末结账流程总览
+      source: docs/design/finance/period-close.md:13
+      decision: existing
+      feature: FIN-CLOSE-005
+      rationale: 期末结账流程总览，映射 FIN-CLOSE-005。
+    - candidate: FIN-DOC-034
+      title: 结账前置检查
+      source: docs/design/finance/period-close.md:25
+      decision: existing
+      feature: FIN-CLOSE-005
+      rationale: 结账前置检查，映射 FIN-CLOSE-005。
+    - candidate: FIN-DOC-035
+      title: 期末结账步骤
+      source: docs/design/finance/period-close.md:60
+      decision: existing
+      feature: FIN-CLOSE-005
+      rationale: 期末结账步骤，映射 FIN-CLOSE-005。
+    - candidate: FIN-DOC-036
+      title: 反结账流程
+      source: docs/design/finance/period-close.md:174
+      decision: existing
+      feature: FIN-CLOSE-005
+      rationale: 反结账流程，映射 FIN-CLOSE-005。
+    - candidate: FIN-DOC-037
+      title: 反结账步骤
+      source: docs/design/finance/period-close.md:182
+      decision: existing
+      feature: FIN-CLOSE-005
+      rationale: 反结账步骤，映射 FIN-CLOSE-005。
+    - candidate: FIN-DOC-038
+      title: 反结账约束
+      source: docs/design/finance/period-close.md:227
+      decision: existing
+      feature: FIN-CLOSE-005
+      rationale: 反结账约束，映射 FIN-CLOSE-005。
+    - candidate: FIN-DOC-043
+      title: 期末结账前置检查覆盖矩阵
+      source: docs/design/finance/posting-log.md:125
+      decision: existing
+      feature: FIN-CLOSE-005
+      rationale: 期末结账前置检查覆盖矩阵，映射 FIN-CLOSE-005。
+    - candidate: FIN-DOC-044
+      title: 核心业务类型 进销存+财务
+      source: docs/design/finance/posting.md:87
+      decision: existing
+      feature: FIN-POSTING-002
+      rationale: 核心业务类型章节，映射 FIN-POSTING-002。
+    - candidate: FIN-DOC-045
+      title: 凭证模板机制
+      source: docs/design/finance/posting.md:151
+      decision: existing
+      feature: FIN-POSTING-002
+      rationale: 凭证模板机制章节，映射 FIN-POSTING-002。
+    - candidate: FIN-DOC-047
+      title: 方向一 业务单据作废 → 凭证冲销 业务侧驱动
+      source: docs/design/finance/posting.md:318
+      decision: existing
+      feature: FIN-POSTING-002
+      rationale: 业务单据作废→凭证冲销方向，映射 FIN-POSTING-002。
+    - candidate: FIN-DOC-048
+      title: 方向二 凭证红冲 → 业务单据回退 冲销反写闭环
+      source: docs/design/finance/posting.md:326
+      decision: existing
+      feature: FIN-POSTING-002
+      rationale: 凭证红冲→业务单据回退方向，映射 FIN-POSTING-002。
+    - candidate: FIN-DOC-053
+      title: 凭证族扩展 既有 3 文件，16 行 → 32 行
+      source: docs/design/finance/seed-data.md:52
+      decision: rejected
+      rationale: 种子数据凭证族扩展（开发工件），非业务能力。
+    - candidate: FIN-DOC-054
+      title: 财务域状态机
+      source: docs/design/finance/state-machine.md:1
+      decision: accepted
+      feature: FIN-STATE-011
+      rationale: 财务域状态机（凭证/票据等对象）是独立治理能力。
+      evidence:
+        - state: module-finance/erp-fin-service/src/main/java/app/erp/fin/service/statemachine/ErpFinVoucherDocumentStateMachine.java（另有多实体状态机 Bean）
+        - design: docs/design/finance/state-machine.md
+    - candidate: FIN-DOC-055
+      title: 对象一 会计凭证状态机
+      source: docs/design/finance/state-machine.md:18
+      decision: accepted
+      feature: FIN-STATE-011
+      rationale: 对象一 会计凭证状态机；并入 FIN-STATE-011。
+      evidence:
+        - state: module-finance/erp-fin-service/src/main/java/app/erp/fin/service/statemachine/ErpFinVoucherDocumentStateMachine.java
+    - candidate: FIN-DOC-056
+      title: 场景 C 期间结账后才发现错误
+      source: docs/design/finance/state-machine.md:138
+      decision: existing
+      feature: FIN-CLOSE-005
+      rationale: 场景 C 期间结账后才发现错误，映射 FIN-CLOSE-005。
+    - candidate: FIN-DOC-057
+      title: 场景 A 正常月末结账
+      source: docs/design/finance/state-machine.md:246
+      decision: existing
+      feature: FIN-CLOSE-005
+      rationale: 场景 A 正常月末结账，映射 FIN-CLOSE-005。
+    - candidate: FIN-DOC-058
+      title: 场景 B 结账失败
+      source: docs/design/finance/state-machine.md:253
+      decision: existing
+      feature: FIN-CLOSE-005
+      rationale: 场景 B 结账失败，映射 FIN-CLOSE-005。
+    - candidate: FIN-DOC-059
+      title: 场景 C 反结账调整
+      source: docs/design/finance/state-machine.md:259
+      decision: existing
+      feature: FIN-CLOSE-005
+      rationale: 场景 C 反结账调整，映射 FIN-CLOSE-005。
+    - candidate: FIN-DOC-060
+      title: 对象三 应收票据状态机
+      source: docs/design/finance/state-machine.md:272
+      decision: accepted
+      feature: FIN-STATE-011
+      rationale: 对象三 应收票据状态机；并入 FIN-STATE-011。
+      evidence:
+        - state: module-finance/erp-fin-service/src/main/java/app/erp/fin/service/statemachine/ErpFinNotesReceivableStateMachine.java
+    - candidate: FIN-DOC-061
+      title: 对象四 应付票据状态机
+      source: docs/design/finance/state-machine.md:326
+      decision: accepted
+      feature: FIN-STATE-011
+      rationale: 对象四 应付票据状态机；并入 FIN-STATE-011。
+      evidence:
+        - state: module-finance/erp-fin-service/src/main/java/app/erp/fin/service/statemachine/ErpFinNotesPayableStateMachine.java
+    - candidate: FIN-DOC-064
+      title: 财务域页面设计要点
+      source: docs/design/finance/ui-patterns.md:1
+      decision: rejected
+      rationale: 页面设计总览标题，具体页面面并入各实体登记行。
+    - candidate: FIN-DOC-065
+      title: 会计凭证录入
+      source: docs/design/finance/ui-patterns.md:31
+      decision: existing
+      feature: FIN-VOUCHER-001
+      rationale: 会计凭证录入页面，映射 FIN-VOUCHER-001。
+    - candidate: FIN-DOC-066
+      title: 凭证查询与详情
+      source: docs/design/finance/ui-patterns.md:71
+      decision: existing
+      feature: FIN-VOUCHER-001
+      rationale: 凭证查询与详情页面，映射 FIN-VOUCHER-001。
+    - candidate: FIN-DOC-067
+      title: 凭证模板配置
+      source: docs/design/finance/ui-patterns.md:96
+      decision: existing
+      feature: FIN-POSTING-002
+      rationale: 凭证模板配置页面，映射 FIN-POSTING-002。
+    - candidate: FIN-DOC-068
+      title: 总账/明细账查询
+      source: docs/design/finance/ui-patterns.md:148
+      decision: accepted
+      feature: FIN-REPORT-012
+      rationale: 总账/明细账查询与财务报表是独立能力（报表渲染 + 导出）。
+      evidence:
+        - xbiz: module-finance/erp-fin-service/src/main/java/app/erp/fin/service/report/ErpFinReportBizModel.java
+        - page: module-finance/erp-fin-web/src/main/resources/_vfs/erp/fin/pages/report/balance-sheet.page.yaml（等 5 报表）
+    - candidate: FIN-DOC-074
+      title: 4.1 凭证生成机制
+      source: docs/design/flow-overview.md:323
+      decision: existing
+      feature: FIN-POSTING-002
+      rationale: 流程总览的凭证生成机制章节，映射 FIN-POSTING-002。
+    - candidate: FIN-DOC-075
+      title: 4.6 收件箱/联查/凭证模板 E 族
+      source: docs/design/flux-complex-pages.md:326
+      decision: existing
+      feature: FIN-POSTING-002
+      rationale: 复杂页面收件箱/联查/凭证模板章节，映射 FIN-POSTING-002。
+    - candidate: FIN-DOC-077
+      title: 与财务域协作 存货估值过账
+      source: docs/design/inventory/cross-domain.md:35
+      decision: existing
+      feature: FIN-POSTING-002
+      rationale: 库存域与财务协作（存货估值过账）章节，映射 FIN-POSTING-002。
+    - candidate: FIN-DOC-079
+      title: 调出公司凭证
+      source: docs/design/inventory/cross-domain.md:135
+      decision: accepted
+      feature: FIN-INTERCOMPANY-010
+      rationale: 调出公司凭证分录；并入 FIN-INTERCOMPANY-010。
+      evidence:
+        - design: docs/design/inventory/cross-domain.md §调出公司凭证
+    - candidate: FIN-DOC-080
+      title: 调入公司凭证
+      source: docs/design/inventory/cross-domain.md:142
+      decision: accepted
+      feature: FIN-INTERCOMPANY-010
+      rationale: 调入公司凭证分录；并入 FIN-INTERCOMPANY-010。
+      evidence:
+        - design: docs/design/inventory/cross-domain.md §调入公司凭证
+    - candidate: FIN-DOC-081
+      title: 追溯链与凭证
+      source: docs/design/inventory/trace-chain.md:236
+      decision: existing
+      feature: FIN-POSTING-002
+      rationale: 追溯链与凭证章节，映射 FIN-POSTING-002（业财凭证回链）。
+    - candidate: FIN-DOC-083
+      title: 2.3 备件消耗凭证
+      source: docs/design/maintenance/equipment-integration.md:79
+      decision: existing
+      feature: FIN-POSTING-002
+      rationale: 备件消耗凭证章节，映射 FIN-POSTING-002。
+    - candidate: FIN-DOC-085
+      title: 时间线/凭证列表
+      source: docs/design/page-structure-patterns.md:214
+      decision: existing
+      feature: FIN-VOUCHER-001
+      rationale: 时间线/凭证列表页面模式，映射 FIN-VOUCHER-001。
+    - candidate: FIN-DOC-091
+      title: 6.1 与财务域协作
+      source: docs/design/projects/cost-collection.md:286
+      decision: existing
+      feature: FIN-POSTING-002
+      rationale: projects 成本归集与财务协作章节，描述凭证生成，映射 FIN-POSTING-002。
+    - candidate: FIN-DOC-092
+      title: 八、凭证注册与预算检查
+      source: docs/design/projects/cost-collection.md:332
+      decision: accepted
+      feature: FIN-BUDGET-013
+      rationale: 凭证注册与预算检查是独立能力（预算控制 + 控制日志）。
+      evidence:
+        - xbiz: module-finance/erp-fin-service/src/main/java/app/erp/fin/service/entity/ErpFinBudgetLineBizModel.java
+        - page: module-finance/erp-fin-web/src/main/resources/_vfs/erp/fin/pages/budget-control-log
+        - design: docs/design/finance/budget.md
+    - candidate: FIN-DOC-093
+      title: 与财务域协作
+      source: docs/design/purchase/returns.md:150
+      decision: existing
+      feature: FIN-POSTING-002
+      rationale: 采购退货与财务协作章节，映射 FIN-POSTING-002。
+    - candidate: FIN-DOC-094
+      title: 暂估应付冲减
+      source: docs/design/purchase/returns.md:162
+      decision: existing
+      feature: FIN-POSTING-002
+      rationale: 暂估应付冲减章节，映射 FIN-POSTING-002。
+    - candidate: FIN-DOC-095
+      title: 凭证分录示例
+      source: docs/design/purchase/returns.md:273
+      decision: existing
+      feature: FIN-POSTING-002
+      rationale: 凭证分录示例章节，映射 FIN-POSTING-002。
+    - candidate: FIN-DOC-096
+      title: 场景1 未开票退货 冲减暂估应付
+      source: docs/design/purchase/returns.md:275
+      decision: existing
+      feature: FIN-POSTING-002
+      rationale: 场景1 未开票退货冲减暂估应付，映射 FIN-POSTING-002。
+    - candidate: FIN-DOC-100
+      title: 应收冲减
+      source: docs/design/sales/returns.md:207
+      decision: existing
+      feature: FIN-RECON-003
+      rationale: 销售退货应收冲减章节，映射 FIN-RECON-003。
+    - candidate: FIN-DOC-101
+      title: 场景1 未开票退货 冲减暂估应收
+      source: docs/design/sales/returns.md:264
+      decision: existing
+      feature: FIN-POSTING-002
+      rationale: 未开票退货冲减暂估应收，映射 FIN-POSTING-002。
+    - candidate: FIN-DOC-106
+      title: 5. 红冲凭证可视化规则
+      source: docs/design/voucher-back-link-patterns.md:173
+      decision: accepted
+      feature: FIN-BACKLINK-014
+      rationale: 红冲凭证可视化规则；并入 FIN-BACKLINK-014。
+      evidence:
+        - design: docs/design/voucher-back-link-patterns.md §5 红冲凭证可视化规则
+    - candidate: FIN-DOCUMENTED_SIMPLIFICATION-040
+      title: 反结账审批 documented simplification — kill-switch successor
+      source: docs/design/finance/period-close.md:334
+      decision: existing
+      feature: FIN-CLOSE-005
+      rationale: 反结账审批 documented simplification，映射 FIN-CLOSE-005。
+    - candidate: FIN-EPIC-001
+      title: Epic E 财务与合规
+      source: docs/requirements/2026-09-22-erp-user-stories.md:85
+      decision: rejected
+      rationale: Epic E 汇总标题（US 文档结构），非独立能力。
+    - candidate: FIN-ERPB2BPARTNERCREDENTIAL-004
+      title: ErpB2bPartnerCredential 伙伴凭证
+      source: docs/design/b2b/partner-onboarding.md:51
+      decision: rejected
+      rationale: b2b 伙伴凭证实体章节，属 b2b 能力面（WI5）。
+    - candidate: FIN-ERPFINDASHBOARD-011
+      title: 财务域 ErpFinDashboard
+      source: docs/design/dashboards.md:286
+      decision: existing
+      feature: FIN-DASHBOARD-008
+      rationale: 看板实体页面面，映射 FIN-DASHBOARD-008。
+    - candidate: FIN-ERPFINNOTESPAYABLE_ERP-063
+      title: ErpFinNotesPayable 应付票据，表  erp fin notes payable
+      source: docs/design/finance/treasury.md:77
+      decision: existing
+      feature: FIN-TREASURY-007
+      rationale: 应付票据实体页面章节，映射票据状态机能力 FIN-TREASURY-007。
+    - candidate: FIN-ERPFINNOTESRECEIVABLE_ERP-062
+      title: ErpFinNotesReceivable 应收票据，表  erp fin notes receivable
+      source: docs/design/finance/treasury.md:38
+      decision: existing
+      feature: FIN-TREASURY-007
+      rationale: 应收票据实体页面章节，映射 FIN-TREASURY-007。
+    - candidate: FIN-ERPMDSUBJECT_PICKER-084
+      title: ErpMdSubject 域专用约束 凭证录入科目 picker
+      source: docs/design/master-data/ui-patterns.md:209
+      decision: existing
+      feature: FIN-VOUCHER-001
+      rationale: 凭证录入科目 picker 域专用约束，映射 FIN-VOUCHER-001。
+    - candidate: FIN-F12_TIER-042
+      title: 期末结账向导 F12 Tier C
+      source: docs/design/finance/period-close.md:413
+      decision: existing
+      feature: FIN-CLOSE-005
+      rationale: 期末结账向导 F12 Tier C，映射 FIN-CLOSE-005。
+    - candidate: FIN-FINANCE-087
+      title: 落地范式 finance 期末结账向导
+      source: docs/design/page-structure-patterns.md:392
+      decision: existing
+      feature: FIN-CLOSE-005
+      rationale: 期末结账向导落地范式，映射 FIN-CLOSE-005。
+    - candidate: FIN-FINANCE-088
+      title: 8.1 实时聚合 / 实时校验 finance 凭证录入
+      source: docs/design/page-structure-patterns.md:508
+      decision: existing
+      feature: FIN-VOUCHER-001
+      rationale: 凭证录入实时聚合/实时校验，映射 FIN-VOUCHER-001。
+    - candidate: FIN-FINANCE-089
+      title: 8.2 表达式引擎预览 finance 凭证模板
+      source: docs/design/page-structure-patterns.md:525
+      decision: existing
+      feature: FIN-POSTING-002
+      rationale: 凭证模板表达式引擎预览，映射 FIN-POSTING-002。
+    - candidate: FIN-FINANCE_DASHBOARD-010
+      title: 4. 财务看板 Finance Dashboard
+      source: docs/design/dashboards.md:105
+      decision: existing
+      feature: FIN-DASHBOARD-008
+      rationale: 财务看板设计章节，映射 FIN-DASHBOARD-008。
+    - candidate: FIN-FINANCE_ERPFINARAPITEM-099
+      title: 2.8 finance  ErpFinArApItem 应收付明细，可编辑
+      source: docs/design/query-filter-patterns.md:139
+      decision: existing
+      feature: FIN-RECON-003
+      rationale: 应收付明细查询章节，映射 FIN-RECON-003。
+    - candidate: FIN-FINANCE_ERPFINVOUCHER-005
+      title: 16. finance 凭证子表变体 ErpFinVoucher ↔ ErpFinVoucherLine
+      source: docs/design/child-table-editor-patterns.md:451
+      decision: existing
+      feature: FIN-VOUCHER-001
+      rationale: 凭证子表变体章节，映射 FIN-VOUCHER-001。
+    - candidate: FIN-FINANCE_ERPFINVOUCHER-098
+      title: 2.7 finance  ErpFinVoucher 凭证，可编辑
+      source: docs/design/query-filter-patterns.md:127
+      decision: existing
+      feature: FIN-VOUCHER-001
+      rationale: 凭证查询章节，映射 FIN-VOUCHER-001。
+    - candidate: FIN-FINANCE_USE-069
+      title: 财务域用例规格 Finance Use Cases
+      source: docs/design/finance/use-cases.md:1
+      decision: rejected
+      rationale: 用例规格索引标题；UC 逐条并入所属能力行。
+    - candidate: FIN-IDEMPIERE-078
+      title: 财务处理 参考 iDempiere 多公司内部交易
+      source: docs/design/inventory/cross-domain.md:133
+      decision: accepted
+      feature: FIN-INTERCOMPANY-010
+      rationale: 多公司内部交易财务处理参考；并入 FIN-INTERCOMPANY-010。
+      evidence:
+        - design: docs/design/inventory/cross-domain.md §跨法人调拨
+    - candidate: FIN-IERPFINFACTSVALIDATOR-046
+      title: 凭证写库前校验扩展点 IErpFinFactsValidator
+      source: docs/design/finance/posting.md:212
+      decision: existing
+      feature: FIN-POSTING-002
+      rationale: 凭证写库前校验扩展点，映射 FIN-POSTING-002。
+    - candidate: FIN-M1_A1-052
+      title: 种子数据范围 M1.2a1 批次 31 表 + 凭证扩展
+      source: docs/design/finance/seed-data.md:7
+      decision: rejected
+      rationale: 种子数据范围（开发工件），非业务能力。
+    - candidate: FIN-NCR-097
+      title: NCR 财务影响规则
+      source: docs/design/quality/state-machine.md:152
+      decision: rejected
+      rationale: quality 状态机文档的 NCR 财务影响章节，属质量能力面。
+    - candidate: FIN-NRV-025
+      title: 应收 NRV 呈现
+      source: docs/design/finance/bad-debt.md:176
+      decision: existing
+      feature: FIN-BADDEBT-004
+      rationale: 应收 NRV 呈现章节，映射 FIN-BADDEBT-004。
+    - candidate: FIN-P1_CK-031
+      title: 期末结账写路径的账套维度 实现注记，P1-CK-fin4-002
+      source: docs/design/finance/multiple-accounting-schemas.md:108
+      decision: accepted
+      feature: FIN-MULTI_SCHEMA-009
+      rationale: 期末结账写路径的账套维度实现注记；并入 FIN-MULTI_SCHEMA-009。
+      evidence:
+        - java: module-finance/erp-fin-service/src/main/java/app/erp/fin/service/close/CloseVoucherWriter.java（acctSchemaId）
+    - candidate: FIN-PHASE_ROW-104
+      title: 3.1 业务→凭证 Phase 1  row-action drawer + 手写 page.yaml + service
+      source: docs/design/voucher-back-link-patterns.md:39
+      decision: accepted
+      feature: FIN-BACKLINK-014
+      rationale: Phase 1 row-action drawer 实现；并入 FIN-BACKLINK-014。
+      evidence:
+        - page: module-finance/erp-fin-web/src/main/resources/_vfs/erp/fin/pages/ErpFinVoucherBillR/voucher-by-bill.page.yaml
+    - candidate: FIN-PHASE_VOUCHERID-105
+      title: 3.2 凭证→业务 Phase 2  voucherId 反查 + 静态路由映射
+      source: docs/design/voucher-back-link-patterns.md:85
+      decision: accepted
+      feature: FIN-BACKLINK-014
+      rationale: Phase 2 voucherId 反查实现；并入 FIN-BACKLINK-014。
+      evidence:
+        - page: module-finance/erp-fin-web/src/main/resources/_vfs/erp/fin/pages/ErpFinVoucherBillR/bills-by-voucher.page.yaml
+    - candidate: FIN-PROVIDER-049
+      title: 承付凭证 Provider
+      source: docs/design/finance/posting.md:538
+      decision: existing
+      feature: FIN-POSTING-002
+      rationale: 承付凭证 Provider，映射 FIN-POSTING-002。
+    - candidate: FIN-RC_R1-039
+      title: 反结账审计轨迹 实现注记，RC-R1.44 / P1-RC-006
+      source: docs/design/finance/period-close.md:234
+      decision: existing
+      feature: FIN-CLOSE-005
+      rationale: 反结账审计轨迹实现注记，映射 FIN-CLOSE-005。
+    - candidate: FIN-TOOLBAR-090
+      title: 8.6 快捷模板 toolbar 凭证录入
+      source: docs/design/page-structure-patterns.md:594
+      decision: existing
+      feature: FIN-VOUCHER-001
+      rationale: 凭证录入快捷模板 toolbar，映射 FIN-VOUCHER-001。
+    - candidate: FIN-UC_FIN-070
+      title: UC-FIN-06 期末结账前置门禁
+      source: docs/design/finance/use-cases.md:110
+      decision: existing
+      feature: FIN-CLOSE-005
+      rationale: UC-FIN-06 期末结账前置门禁，映射 FIN-CLOSE-005。
+    - candidate: FIN-UC_FIN-071
+      title: UC-FIN-07 反结账
+      source: docs/design/finance/use-cases.md:129
+      decision: existing
+      feature: FIN-CLOSE-005
+      rationale: UC-FIN-07 反结账，映射 FIN-CLOSE-005。
+    - candidate: FIN-UC_FIN-072
+      title: UC-FIN-16 财务三大报表
+      source: docs/design/finance/use-cases.md:318
+      decision: accepted
+      feature: FIN-REPORT-012
+      rationale: UC-FIN-16 财务三大报表；并入 FIN-REPORT-012。
+      evidence:
+        - uc: docs/design/finance/use-cases.md UC-FIN-16
+        - page: module-finance/erp-fin-web/src/main/resources/_vfs/erp/fin/pages/report/balance-sheet.page.yaml
+    - candidate: FIN-UC_FIN-073
+      title: UC-FIN-17 财务看板
+      source: docs/design/finance/use-cases.md:350
+      decision: existing
+      feature: FIN-DASHBOARD-008
+      rationale: UC-FIN-17 财务看板，映射 FIN-DASHBOARD-008。
+    - candidate: FIN-UC_INV-082
+      title: UC-INV-10 移动单触发存货估值凭证
+      source: docs/design/inventory/use-cases.md:171
+      decision: existing
+      feature: FIN-POSTING-002
+      rationale: UC-INV-10 移动单触发存货估值凭证，映射 FIN-POSTING-002。
+    - candidate: FIN-UC_SAL-102
+      title: UC-SAL-05 未开票退货冲减暂估应收
+      source: docs/design/sales/use-cases.md:132
+      decision: existing
+      feature: FIN-POSTING-002
+      rationale: UC-SAL-05 未开票退货冲减暂估应收，映射 FIN-POSTING-002。
+    - candidate: FIN-VOUCHER_BACK-103
+      title: 跨域凭证回链与双向导航范式 Voucher Back-Link Patterns
+      source: docs/design/voucher-back-link-patterns.md:1
+      decision: accepted
+      feature: FIN-BACKLINK-014
+      rationale: 跨域凭证回链与双向导航是独立可验收能力（业务单据→凭证、凭证→业务单据）。
+      evidence:
+        - page: module-finance/erp-fin-web/src/main/resources/_vfs/erp/fin/pages/ErpFinVoucherBillR/voucher-by-bill.page.yaml
+        - page: module-finance/erp-fin-web/src/main/resources/_vfs/erp/fin/pages/ErpFinVoucherBillR/bills-by-voucher.page.yaml
+        - entity: ErpFinVoucherBillR（业财回链表，module-finance/model/app-erp-finance.orm.xml）
+  ast:
+    - candidate: AST-DOC-001
+      title: 固定资产域 - 折旧与财务打通
+      source: docs/design/assets/depreciation-and-posting.md:1
+      decision: accepted
+      feature: AST-DEPRECIATION-001
+      rationale: 折旧与财务打通是独立能力（折旧计算 + 批量执行 + 凭证过账 + 追溯）。
+      evidence:
+        - xbiz: module-assets/erp-ast-service/src/main/java/app/erp/ast/service/entity/ErpAstDepreciationScheduleBizModel.java
+        - design: docs/design/assets/depreciation-and-posting.md
+    - candidate: AST-DOC-002
+      title: 一、折旧凭证生成机制
+      source: docs/design/assets/depreciation-and-posting.md:9
+      decision: accepted
+      feature: AST-DEPRECIATION-001
+      rationale: 折旧凭证生成机制章节；并入 AST-DEPRECIATION-001。
+      evidence:
+        - design: docs/design/assets/depreciation-and-posting.md §一 折旧凭证生成机制
+    - candidate: AST-DOC-003
+      title: 1.1 折旧业务类型注册
+      source: docs/design/assets/depreciation-and-posting.md:11
+      decision: accepted
+      feature: AST-DEPRECIATION-001
+      rationale: 折旧业务类型注册章节；并入。
+      evidence:
+        - design: docs/design/assets/depreciation-and-posting.md §1.1
+    - candidate: AST-DOC-004
+      title: 1.2 折旧执行流程
+      source: docs/design/assets/depreciation-and-posting.md:23
+      decision: accepted
+      feature: AST-DEPRECIATION-001
+      rationale: 折旧执行流程章节；并入。
+      evidence:
+        - design: docs/design/assets/depreciation-and-posting.md §1.2
+    - candidate: AST-DOC-005
+      title: 1.3 折旧金额计算规则
+      source: docs/design/assets/depreciation-and-posting.md:61
+      decision: accepted
+      feature: AST-DEPRECIATION-001
+      rationale: 折旧金额计算规则章节；并入（不得因章节编号独立成行）。
+      evidence:
+        - design: docs/design/assets/depreciation-and-posting.md §1.3
+    - candidate: AST-DOC-006
+      title: 五、期末批量折旧
+      source: docs/design/assets/depreciation-and-posting.md:210
+      decision: accepted
+      feature: AST-DEPRECIATION-001
+      rationale: 期末批量折旧章节；并入。
+      evidence:
+        - design: docs/design/assets/depreciation-and-posting.md §五
+    - candidate: AST-DOC-007
+      title: 折旧调度规则
+      source: docs/design/assets/depreciation-and-posting.md:224
+      decision: accepted
+      feature: AST-DEPRECIATION-001
+      rationale: 折旧调度规则章节；并入。
+      evidence:
+        - design: docs/design/assets/depreciation-and-posting.md §折旧调度规则
+    - candidate: AST-DOC-008
+      title: 5.2 批量折旧流程
+      source: docs/design/assets/depreciation-and-posting.md:232
+      decision: accepted
+      feature: AST-DEPRECIATION-001
+      rationale: 批量折旧流程章节；并入。
+      evidence:
+        - design: docs/design/assets/depreciation-and-posting.md §5.2
+    - candidate: AST-DOC-009
+      title: 5.3 批量折旧优化
+      source: docs/design/assets/depreciation-and-posting.md:253
+      decision: accepted
+      feature: AST-DEPRECIATION-001
+      rationale: 批量折旧优化章节；并入。
+      evidence:
+        - design: docs/design/assets/depreciation-and-posting.md §5.3
+    - candidate: AST-DOC-010
+      title: 8.1 折旧追溯链
+      source: docs/design/assets/depreciation-and-posting.md:308
+      decision: accepted
+      feature: AST-DEPRECIATION-001
+      rationale: 折旧追溯链章节；并入。
+      evidence:
+        - design: docs/design/assets/depreciation-and-posting.md §8.1
+    - candidate: AST-DOC-013
+      title: 三、折旧计划重算规则 资本化路径
+      source: docs/design/assets/maintenance.md:57
+      decision: accepted
+      feature: AST-DEPRECIATION-001
+      rationale: 折旧计划重算规则（资本化路径）章节；并入 AST-DEPRECIATION-001。
+      evidence:
+        - design: docs/design/assets/maintenance.md §三 折旧计划重算规则
+    - candidate: AST-DOC-014
+      title: 固定资产域状态机
+      source: docs/design/assets/state-machine.md:1
+      decision: accepted
+      feature: AST-STATE-004
+      rationale: 固定资产域状态机是独立治理能力（资产卡片/处置/折旧计划等对象迁移矩阵）。
+      evidence:
+        - design: docs/design/assets/state-machine.md
+        - xbiz: module-assets/erp-ast-service/src/main/java/app/erp/ast/service/entity/ErpAstDisposalBizModel.java
+    - candidate: AST-DOC-016
+      title: 场景 D 折旧漏提补提
+      source: docs/design/assets/state-machine.md:136
+      decision: accepted
+      feature: AST-DEPRECIATION-001
+      rationale: 场景 D 折旧漏提补提；并入 AST-DEPRECIATION-001。
+      evidence:
+        - design: docs/design/assets/state-machine.md §场景 D
+    - candidate: AST-DOC-017
+      title: 折旧计划条目状态 简单
+      source: docs/design/assets/state-machine.md:392
+      decision: accepted
+      feature: AST-DEPRECIATION-001
+      rationale: 折旧计划条目状态；并入 AST-DEPRECIATION-001。
+      evidence:
+        - design: docs/design/assets/state-machine.md §折旧计划条目状态
+    - candidate: AST-DOC-018
+      title: 固定资产域页面设计要点
+      source: docs/design/assets/ui-patterns.md:1
+      decision: rejected
+      rationale: 页面设计总览标题，具体页面面并入各能力行。
+    - candidate: AST-DOC-019
+      title: 资产卡片详情
+      source: docs/design/assets/ui-patterns.md:30
+      decision: accepted
+      feature: AST-CARD-005
+      rationale: 资产卡片是固定资产主数据/台账的独立能力（新增/变更/处置 + 折旧参数）。
+      evidence:
+        - xbiz: module-assets/erp-ast-service/src/main/java/app/erp/ast/service/entity/ErpAstAssetBizModel.java
+        - view: module-assets/erp-ast-web/src/main/resources/_vfs/erp/ast/pages/ErpAstAsset/ErpAstAsset.view.xml
+    - candidate: AST-DOC-023
+      title: 1.1 设备与资产卡片映射
+      source: docs/design/maintenance/equipment-integration.md:11
+      decision: accepted
+      feature: AST-CARD-005
+      rationale: 设备与资产卡片映射章节；并入 AST-CARD-005。
+      evidence:
+        - design: docs/design/maintenance/equipment-integration.md §1.1
+    - candidate: AST-HAPPY_PATH-015
+      title: 场景 A 设备购置与折旧 happy path
+      source: docs/design/assets/state-machine.md:118
+      decision: accepted
+      feature: AST-STATE-004
+      rationale: 场景 A 设备购置与折旧 happy path；并入 AST-STATE-004。
+      evidence:
+        - design: docs/design/assets/state-machine.md §场景 A
+    - candidate: AST-UC_AST-011
+      title: 固定资产域 - 资产盘点 UC-AST-09
+      source: docs/design/assets/inventory.md:1
+      decision: accepted
+      feature: AST-INVENTORY-002
+      rationale: 资产盘点是独立业务能力（盘点差异调整资产状态/数量），UC-AST-09 为其用例。
+      evidence:
+        - xbiz: module-assets/erp-ast-service/src/main/java/app/erp/ast/service/entity/ErpAstInventoryBizModel.java
+        - page: module-assets/erp-ast-web/src/main/resources/_vfs/erp/ast/pages/asset-stocktake
+        - uc: docs/design/assets/use-cases.md UC-AST-09
+    - candidate: AST-UC_AST-012
+      title: 固定资产域 - 资产维修管理与费用归集 UC-AST-10
+      source: docs/design/assets/maintenance.md:1
+      decision: accepted
+      feature: AST-MAINTENANCE-003
+      rationale: 资产维修管理与费用归集是独立业务能力，UC-AST-10 为其用例。
+      evidence:
+        - xbiz: module-assets/erp-ast-service/src/main/java/app/erp/ast/service/entity/ErpAstMaintenanceBizModel.java
+        - xbiz: module-assets/erp-ast-service/src/main/java/app/erp/ast/service/entity/ErpAstMaintenanceCostBizModel.java
+        - page: module-assets/erp-ast-web/src/main/resources/_vfs/erp/ast/pages/asset-repair
+    - candidate: AST-UC_AST-020
+      title: UC-AST-02 期末直线法折旧
+      source: docs/design/assets/use-cases.md:31
+      decision: accepted
+      feature: AST-DEPRECIATION-001
+      rationale: UC-AST-02 期末直线法折旧；并入 AST-DEPRECIATION-001。
+      evidence:
+        - uc: docs/design/assets/use-cases.md UC-AST-02
+    - candidate: AST-UC_AST-021
+      title: UC-AST-07 折旧漏提补提
+      source: docs/design/assets/use-cases.md:116
+      decision: accepted
+      feature: AST-DEPRECIATION-001
+      rationale: UC-AST-07 折旧漏提补提；并入 AST-DEPRECIATION-001。
+      evidence:
+        - uc: docs/design/assets/use-cases.md UC-AST-07
+    - candidate: AST-UC_AST-022
+      title: UC-AST-08 期末批量折旧容错
+      source: docs/design/assets/use-cases.md:131
+      decision: accepted
+      feature: AST-DEPRECIATION-001
+      rationale: UC-AST-08 期末批量折旧容错；并入 AST-DEPRECIATION-001。
+      evidence:
+        - uc: docs/design/assets/use-cases.md UC-AST-08
+  prj:
+    - candidate: PRJ-C11_CIP-014
+      title: C11 项目成本归集 → CIP → 资产资本化 → 维护设备
+      source: docs/design/integration-testing.md:388
+      decision: rejected
+      rationale: 集成测试场景标题；项目成本归集→CIP→资本化由 PRJ-COST-002 等能力行验收覆盖。
+    - candidate: PRJ-C12-015
+      title: C12 项目工时过账与结算损益
+      source: docs/design/integration-testing.md:404
+      decision: rejected
+      rationale: 集成测试场景标题；项目工时过账与结算损益由 PRJ-TIMESHEET-008 / PRJ-SETTLEMENT-005 验收覆盖。
+    - candidate: PRJ-DECISION-016
+      title: Decision 1 写入时机 —— 完工时一次性写入
+      source: docs/design/manufacturing/batch-genealogy.md:117
+      decision: rejected
+      rationale: mfg 批次家谱文档决策记录章节，非项目能力。
+    - candidate: PRJ-DECISION_ERPINVBATCH-017
+      title: Decision 2 产出批次获取 —— 完工时自动创建  ErpInvBatch
+      source: docs/design/manufacturing/batch-genealogy.md:125
+      decision: rejected
+      rationale: mfg 批次家谱文档决策记录章节，非项目能力。
+    - candidate: PRJ-DOC-002
+      title: 3.2 单件加工时间差异
+      source: docs/design/aps/alternative-routing.md:122
+      decision: rejected
+      rationale: aps 替代工艺路线文档章节（单件加工时间差异），属 APS 能力面（WI5）。
+    - candidate: PRJ-DOC-003
+      title: 5.1 项目工时归集
+      source: docs/design/customer-service/time-tracking.md:171
+      decision: rejected
+      rationale: 客服工时文档章节（项目工时归集），属 cs 能力面（WI5）；prj 工时由 PRJ-TIMESHEET-008 承载。
+    - candidate: PRJ-DOC-006
+      title: 参考对标项目
+      source: docs/design/erp-design-audit-checklist.md:149
+      decision: rejected
+      rationale: 审计清单章节（参考对标项目），非能力。
+    - candidate: PRJ-DOC-007
+      title: 项目侧
+      source: docs/design/flux-complex-pages.md:447
+      decision: rejected
+      rationale: 复杂页面模式文档章节（项目侧），是呈现模式而非业务能力。
+    - candidate: PRJ-DOC-008
+      title: 2.1 社保项目
+      source: docs/design/human-resource/payroll.md:100
+      decision: rejected
+      rationale: hr 薪酬文档章节（社保项目），属 hr 能力面（WI5）。
+    - candidate: PRJ-DOC-010
+      title: 场景 F 工时表提交审批
+      source: docs/design/human-resource/state-machine.md:208
+      decision: rejected
+      rationale: hr 状态机场景章节（工时表提交审批），属 hr 能力面（WI5）。
+    - candidate: PRJ-DOC-011
+      title: 五、工时表录入
+      source: docs/design/human-resource/ui-patterns.md:187
+      decision: rejected
+      rationale: hr 页面设计章节（工时表录入），属 hr 能力面（WI5）。
+    - candidate: PRJ-DOC-012
+      title: 5.1 周工时网格
+      source: docs/design/human-resource/ui-patterns.md:189
+      decision: rejected
+      rationale: hr 页面设计章节（周工时网格），属 hr 能力面（WI5）。
+    - candidate: PRJ-DOC-018
+      title: 5.2 项目默认约定
+      source: docs/design/picker-patterns.md:119
+      decision: rejected
+      rationale: 通用 picker 模式章节（项目默认约定），是 UI 模式而非业务能力。
+    - candidate: PRJ-DOC-019
+      title: 项目管理域 - 成本归集
+      source: docs/design/projects/cost-collection.md:1
+      decision: accepted
+      feature: PRJ-COST-002
+      rationale: 项目成本归集是独立能力（辅助核算 + 工时成本 + 归集流程 + 结转 + 报表）。
+      evidence:
+        - xbiz: module-projects/erp-prj-service/src/main/java/app/erp/prj/service/entity/ErpPrjCostCollectionBizModel.java
+        - design: docs/design/projects/cost-collection.md
+    - candidate: PRJ-DOC-020
+      title: 一、项目辅助核算模型
+      source: docs/design/projects/cost-collection.md:11
+      decision: accepted
+      feature: PRJ-COST-002
+      rationale: 项目辅助核算模型章节；并入 PRJ-COST-002。
+      evidence:
+        - design: docs/design/projects/cost-collection.md §一
+    - candidate: PRJ-DOC-021
+      title: 1.2 科目与项目的关系
+      source: docs/design/projects/cost-collection.md:25
+      decision: accepted
+      feature: PRJ-COST-002
+      rationale: 科目与项目关系章节；并入。
+      evidence:
+        - design: docs/design/projects/cost-collection.md §1.2
+    - candidate: PRJ-DOC-022
+      title: 1.3 项目成本分类
+      source: docs/design/projects/cost-collection.md:33
+      decision: accepted
+      feature: PRJ-COST-002
+      rationale: 项目成本分类章节；并入。
+      evidence:
+        - design: docs/design/projects/cost-collection.md §1.3
+    - candidate: PRJ-DOC-023
+      title: 二、工时成本计算
+      source: docs/design/projects/cost-collection.md:44
+      decision: accepted
+      feature: PRJ-COST-002
+      rationale: 工时成本计算章节；并入。
+      evidence:
+        - design: docs/design/projects/cost-collection.md §二
+    - candidate: PRJ-DOC-024
+      title: 2.1 工时记录内容
+      source: docs/design/projects/cost-collection.md:46
+      decision: accepted
+      feature: PRJ-COST-002
+      rationale: 工时记录内容章节；并入。
+      evidence:
+        - design: docs/design/projects/cost-collection.md §2.1
+    - candidate: PRJ-DOC-025
+      title: 2.3 工时提交流程
+      source: docs/design/projects/cost-collection.md:63
+      decision: accepted
+      feature: PRJ-COST-002
+      rationale: 工时提交流程章节；并入。
+      evidence:
+        - design: docs/design/projects/cost-collection.md §2.3
+    - candidate: PRJ-DOC-026
+      title: 2.4 工时成本凭证示例
+      source: docs/design/projects/cost-collection.md:90
+      decision: accepted
+      feature: PRJ-COST-002
+      rationale: 工时成本凭证示例章节；并入。
+      evidence:
+        - design: docs/design/projects/cost-collection.md §2.4
+    - candidate: PRJ-DOC-027
+      title: 三、项目预算控制
+      source: docs/design/projects/cost-collection.md:118
+      decision: accepted
+      feature: PRJ-BUDGET-003
+      rationale: 项目预算控制是独立能力（STRICT 超支拦截 + 预算回链）。
+      evidence:
+        - xbiz: module-projects/erp-prj-service/src/main/java/app/erp/prj/service/entity/ErpPrjBudgetBizModel.java
+        - design: docs/design/projects/cost-collection.md §三 项目预算控制
+    - candidate: PRJ-DOC-028
+      title: 四、项目成本归集流程
+      source: docs/design/projects/cost-collection.md:172
+      decision: accepted
+      feature: PRJ-COST-002
+      rationale: 项目成本归集流程章节；并入。
+      evidence:
+        - design: docs/design/projects/cost-collection.md §四
+    - candidate: PRJ-DOC-029
+      title: 4.3 项目关闭时的成本结转
+      source: docs/design/projects/cost-collection.md:230
+      decision: accepted
+      feature: PRJ-COST-002
+      rationale: 项目关闭时成本结转章节；并入。
+      evidence:
+        - design: docs/design/projects/cost-collection.md §4.3
+    - candidate: PRJ-DOC-030
+      title: 4.4 项目成本资本化与费用化
+      source: docs/design/projects/cost-collection.md:246
+      decision: accepted
+      feature: PRJ-COST-002
+      rationale: 项目成本资本化与费用化章节；并入。
+      evidence:
+        - design: docs/design/projects/cost-collection.md §4.4
+    - candidate: PRJ-DOC-031
+      title: 五、项目成本报表
+      source: docs/design/projects/cost-collection.md:261
+      decision: accepted
+      feature: PRJ-COST-002
+      rationale: 项目成本报表章节；并入。
+      evidence:
+        - design: docs/design/projects/cost-collection.md §五
+    - candidate: PRJ-DOC-035
+      title: 项目管理域状态机
+      source: docs/design/projects/state-machine.md:1
+      decision: accepted
+      feature: PRJ-LIFECYCLE-006
+      rationale: 项目管理域状态机是独立治理能力（项目/开票/工时/结算对象迁移）。
+      evidence:
+        - design: docs/design/projects/state-machine.md
+        - xbiz: module-projects/erp-prj-service/src/main/java/app/erp/prj/service/entity/ErpPrjProjectBizModel.java
+    - candidate: PRJ-DOC-038
+      title: 场景 B 项目暂停与恢复
+      source: docs/design/projects/state-machine.md:99
+      decision: accepted
+      feature: PRJ-LIFECYCLE-006
+      rationale: 场景 B 项目暂停与恢复；并入。
+      evidence:
+        - design: docs/design/projects/state-machine.md §场景 B
+    - candidate: PRJ-DOC-039
+      title: 场景 C 项目取消
+      source: docs/design/projects/state-machine.md:105
+      decision: accepted
+      feature: PRJ-LIFECYCLE-006
+      rationale: 场景 C 项目取消；并入。
+      evidence:
+        - design: docs/design/projects/state-machine.md §场景 C
+    - candidate: PRJ-DOC-044
+      title: 3. 跨项目依赖校验
+      source: docs/design/projects/task-dag.md:81
+      decision: accepted
+      feature: PRJ-TASK-009
+      rationale: 跨项目依赖校验章节；并入 PRJ-TASK-009。
+      evidence:
+        - design: docs/design/projects/task-dag.md §3
+    - candidate: PRJ-DOC-045
+      title: 项目管理域页面设计要点
+      source: docs/design/projects/ui-patterns.md:1
+      decision: rejected
+      rationale: 页面设计总览标题，具体页面面并入各能力行。
+    - candidate: PRJ-DOC-046
+      title: 项目详情 仪表板
+      source: docs/design/projects/ui-patterns.md:28
+      decision: accepted
+      feature: PRJ-DASHBOARD-001
+      rationale: 项目详情仪表板页面章节；并入 PRJ-DASHBOARD-001。
+      evidence:
+        - page: module-projects/erp-prj-web/src/main/resources/_vfs/erp/prj/pages/dashboard/main.page.yaml
+    - candidate: PRJ-DOC-047
+      title: 工时录入
+      source: docs/design/projects/ui-patterns.md:87
+      decision: accepted
+      feature: PRJ-TIMESHEET-008
+      rationale: 工时录入页面章节；并入 PRJ-TIMESHEET-008。
+      evidence:
+        - xbiz: module-projects/erp-prj-service/src/main/java/app/erp/prj/service/entity/ErpPrjTimesheetBizModel.java
+    - candidate: PRJ-EPIC-001
+      title: Epic G 设备、资产、项目 运营扩展
+      source: docs/requirements/2026-09-22-erp-user-stories.md:109
+      decision: rejected
+      rationale: Epic G 汇总标题（US 文档结构），非独立能力。
+    - candidate: PRJ-ERPHRTIMESHEETLINE-013
+      title: ErpHrTimesheetLine 模板 工时行
+      source: docs/design/human-resource/ui-patterns.md:510
+      decision: rejected
+      rationale: hr 工时行表单模板（呈现细节），属 hr 能力面（WI5）。
+    - candidate: PRJ-ERPPRJBILLING-040
+      title: ErpPrjBilling 项目开票
+      source: docs/design/projects/state-machine.md:153
+      decision: accepted
+      feature: PRJ-BILLING-007
+      rationale: 项目开票是独立能力（开票单 + 回链项目/合同）。
+      evidence:
+        - xbiz: module-projects/erp-prj-service/src/main/java/app/erp/prj/service/entity/ErpPrjBillingBizModel.java
+        - page: module-projects/erp-prj-web/src/main/resources/_vfs/erp/prj/pages/ErpPrjBilling
+    - candidate: PRJ-ERPPRJDASHBOARD-005
+      title: 项目域 ErpPrjDashboard
+      source: docs/design/dashboards.md:311
+      decision: accepted
+      feature: PRJ-DASHBOARD-001
+      rationale: 看板实体页面面；并入 PRJ-DASHBOARD-001。
+      evidence:
+        - page: module-projects/erp-prj-web/src/main/resources/_vfs/erp/prj/pages/dashboard/main.page.yaml
+    - candidate: PRJ-ERPPRJPROJECTPNL_ERP-033
+      title: ErpPrjProjectPnl 项目损益汇总,表  erp prj project pnl
+      source: docs/design/projects/profitability.md:19
+      decision: accepted
+      feature: PRJ-PROFITABILITY-004
+      rationale: 项目损益汇总实体章节；并入 PRJ-PROFITABILITY-004。
+      evidence:
+        - xbiz: module-projects/erp-prj-service/src/main/java/app/erp/prj/service/entity/ErpPrjProjectPnlBizModel.java
+    - candidate: PRJ-ERPPRJPROJECTSETTLEMENT_DOCSTATUS-042
+      title: 适用对象五 项目结算单 ErpPrjProjectSettlement，docStatus + approveStatus 双轴
+      source: docs/design/projects/state-machine.md:243
+      decision: accepted
+      feature: PRJ-SETTLEMENT-005
+      rationale: 项目结算单双轴状态章节；并入 PRJ-SETTLEMENT-005。
+      evidence:
+        - state: module-projects/erp-prj-service/src/main/java/app/erp/prj/service/statemachine/ErpPrjProjectSettlementApprovalStateMachine.java
+    - candidate: PRJ-ERPPRJPROJECTSETTLEMENT_ERP-034
+      title: ErpPrjProjectSettlement 项目结算单,表  erp prj project settlement
+      source: docs/design/projects/profitability.md:43
+      decision: accepted
+      feature: PRJ-SETTLEMENT-005
+      rationale: 项目结算单是独立能力（双轴审批 + 结算转固）。
+      evidence:
+        - xbiz: module-projects/erp-prj-service/src/main/java/app/erp/prj/service/entity/ErpPrjProjectSettlementBizModel.java
+        - design: docs/design/projects/profitability.md §ErpPrjProjectSettlement
+    - candidate: PRJ-ERPPRJTIMESHEET-041
+      title: 适用对象四 工时记录 ErpPrjTimesheet
+      source: docs/design/projects/state-machine.md:174
+      decision: accepted
+      feature: PRJ-TIMESHEET-008
+      rationale: 项目工时记录是独立能力（录入-提交-审批 + 工时成本）。
+      evidence:
+        - xbiz: module-projects/erp-prj-service/src/main/java/app/erp/prj/service/entity/ErpPrjTimesheetBizModel.java
+        - design: docs/design/projects/state-machine.md §工时记录
+    - candidate: PRJ-HAPPY_PATH-037
+      title: 场景 A 研发项目 happy path
+      source: docs/design/projects/state-machine.md:92
+      decision: accepted
+      feature: PRJ-LIFECYCLE-006
+      rationale: 场景 A 研发项目 happy path；并入。
+      evidence:
+        - design: docs/design/projects/state-machine.md §场景 A
+    - candidate: PRJ-PROJECT-036
+      title: 适用对象一 项目 Project
+      source: docs/design/projects/state-machine.md:7
+      decision: accepted
+      feature: PRJ-LIFECYCLE-006
+      rationale: 项目对象章节；并入 PRJ-LIFECYCLE-006。
+      evidence:
+        - xbiz: module-projects/erp-prj-service/src/main/java/app/erp/prj/service/entity/ErpPrjProjectBizModel.java
+    - candidate: PRJ-PROJECTS_DASHBOARD-004
+      title: 6. 项目看板 Projects Dashboard
+      source: docs/design/dashboards.md:144
+      decision: accepted
+      feature: PRJ-DASHBOARD-001
+      rationale: 项目看板是独立可验收能力（KPI 实时聚合 + 预警 + 行级权限）。
+      evidence:
+        - page: module-projects/erp-prj-web/src/main/resources/_vfs/erp/prj/pages/dashboard/main.page.yaml
+        - design: docs/design/dashboards.md §6 项目看板
+    - candidate: PRJ-PROJECTS_USE-048
+      title: 项目域用例规格 Projects Use Cases
+      source: docs/design/projects/use-cases.md:1
+      decision: rejected
+      rationale: 用例规格索引标题；UC 逐条并入所属能力行。
+    - candidate: PRJ-PROJECT_PROFITABILITY-032
+      title: 项目盈利分析 Project Profitability
+      source: docs/design/projects/profitability.md:1
+      decision: accepted
+      feature: PRJ-PROFITABILITY-004
+      rationale: 项目盈利分析是独立能力（项目损益汇总 + 盈利分析）。
+      evidence:
+        - xbiz: module-projects/erp-prj-service/src/main/java/app/erp/prj/service/entity/ErpPrjProjectPnlBizModel.java
+        - design: docs/design/projects/profitability.md
+    - candidate: PRJ-TASK_DEPENDENCY-043
+      title: 项目任务依赖与状态迁移 Task Dependency & State Machine
+      source: docs/design/projects/task-dag.md:1
+      decision: accepted
+      feature: PRJ-TASK-009
+      rationale: 项目任务依赖 DAG 是独立能力（依赖校验 + 状态迁移）。
+      evidence:
+        - xbiz: module-projects/erp-prj-service/src/main/java/app/erp/prj/service/entity/ErpPrjTaskBizModel.java
+        - design: docs/design/projects/task-dag.md
+    - candidate: PRJ-TIMESHEET-009
+      title: 适用对象三 工时表 Timesheet
+      source: docs/design/human-resource/state-machine.md:183
+      decision: pending
+      rationale: hr 状态机文档的工时表对象章节，属 hr 能力面。
+      owner: WI5（hr 域）
+      reopen: WI5 启动 hr 域裁决时
+      blocker: hr 不在本 WI 范围；hr 工时表（ErpHrTimesheetLine）与 prj 工时记录是不同实体。
+    - candidate: PRJ-UC_PRJ-049
+      title: UC-PRJ-01 项目立项
+      source: docs/design/projects/use-cases.md:15
+      decision: accepted
+      feature: PRJ-LIFECYCLE-006
+      rationale: UC-PRJ-01 项目立项；并入 PRJ-LIFECYCLE-006。
+      evidence:
+        - uc: docs/design/projects/use-cases.md UC-PRJ-01
+    - candidate: PRJ-UC_PRJ-050
+      title: UC-PRJ-02 工时提交触发人工成本凭证
+      source: docs/design/projects/use-cases.md:30
+      decision: accepted
+      feature: PRJ-TIMESHEET-008
+      rationale: UC-PRJ-02 工时提交触发人工成本凭证；并入 PRJ-TIMESHEET-008。
+      evidence:
+        - uc: docs/design/projects/use-cases.md UC-PRJ-02
+    - candidate: PRJ-UC_PRJ-051
+      title: UC-PRJ-04 项目预算 STRICT 超支拦截
+      source: docs/design/projects/use-cases.md:65
+      decision: accepted
+      feature: PRJ-BUDGET-003
+      rationale: UC-PRJ-04 项目预算 STRICT 超支拦截；并入 PRJ-BUDGET-003。
+      evidence:
+        - uc: docs/design/projects/use-cases.md UC-PRJ-04
+    - candidate: PRJ-UC_PRJ-052
+      title: UC-PRJ-06 项目损益汇总
+      source: docs/design/projects/use-cases.md:96
+      decision: accepted
+      feature: PRJ-PROFITABILITY-004
+      rationale: UC-PRJ-06 项目损益汇总；并入 PRJ-PROFITABILITY-004。
+      evidence:
+        - uc: docs/design/projects/use-cases.md UC-PRJ-06
+    - candidate: PRJ-UC_PRJ-053
+      title: UC-PRJ-08 项目结算转固
+      source: docs/design/projects/use-cases.md:131
+      decision: accepted
+      feature: PRJ-SETTLEMENT-005
+      rationale: UC-PRJ-08 项目结算转固；并入 PRJ-SETTLEMENT-005。
+      evidence:
+        - uc: docs/design/projects/use-cases.md UC-PRJ-08
+    - candidate: PRJ-UC_PRJ-054
+      title: UC-PRJ-09 项目暂停/关闭约束
+      source: docs/design/projects/use-cases.md:147
+      decision: accepted
+      feature: PRJ-LIFECYCLE-006
+      rationale: UC-PRJ-09 项目暂停/关闭约束；并入 PRJ-LIFECYCLE-006。
+      evidence:
+        - uc: docs/design/projects/use-cases.md UC-PRJ-09
+    - candidate: PRJ-UC_PRJ-055
+      title: UC-PRJ-10 项目看板
+      source: docs/design/projects/use-cases.md:167
+      decision: accepted
+      feature: PRJ-DASHBOARD-001
+      rationale: UC-PRJ-10 项目看板；并入 PRJ-DASHBOARD-001。
+      evidence:
+        - uc: docs/design/projects/use-cases.md UC-PRJ-10
+  mfg:
+    - candidate: MFG-BATCH_GENEALOGY-011
+      title: 生产批次追溯 Batch Genealogy / Traceability
+      source: docs/design/manufacturing/batch-genealogy.md:1
+      decision: accepted
+      feature: MFG-BATCH_TRACE-004
+      rationale: 生产批次追溯是独立业务能力（批次家谱 + 正反向追溯）。
+      evidence:
+        - page: module-manufacturing/erp-mfg-web/src/main/resources/_vfs/erp/mfg/pages/ErpMfgBatchGenealogy
+        - design: docs/design/manufacturing/batch-genealogy.md
+    - candidate: MFG-BOM-013
+      title: BOM 与工艺路线
+      source: docs/design/manufacturing/bom-and-routing.md:1
+      decision: accepted
+      feature: MFG-BOM-005
+      rationale: BOM 与工艺路线是制造核心能力（多级展开/版本快照/联副产品）。
+      evidence:
+        - xbiz: module-manufacturing/erp-mfg-service/src/main/java/app/erp/mfg/service/entity/ErpMfgBomBizModel.java
+        - page: module-manufacturing/erp-mfg-web/src/main/resources/_vfs/erp/mfg/pages/ErpMfgBom
+        - design: docs/design/manufacturing/bom-and-routing.md
+    - candidate: MFG-BOM-014
+      title: BOM 模型
+      source: docs/design/manufacturing/bom-and-routing.md:7
+      decision: accepted
+      feature: MFG-BOM-005
+      rationale: BOM 模型章节；并入。
+      evidence:
+        - design: docs/design/manufacturing/bom-and-routing.md §BOM 模型
+    - candidate: MFG-BOM-019
+      title: 多级 BOM 展开
+      source: docs/design/manufacturing/bom-and-routing.md:62
+      decision: accepted
+      feature: MFG-BOM-005
+      rationale: 多级 BOM 展开章节；并入。
+      evidence:
+        - design: docs/design/manufacturing/bom-and-routing.md §多级 BOM 展开
+    - candidate: MFG-BOM-022
+      title: BOM 版本快照规则
+      source: docs/design/manufacturing/bom-and-routing.md:156
+      decision: accepted
+      feature: MFG-BOM-005
+      rationale: BOM 版本快照规则章节；并入。
+      evidence:
+        - design: docs/design/manufacturing/bom-and-routing.md §BOM 版本快照规则
+    - candidate: MFG-BOM-028
+      title: BOM 编辑
+      source: docs/design/manufacturing/ui-patterns.md:30
+      decision: accepted
+      feature: MFG-BOM-005
+      rationale: BOM 编辑页面章节；并入。
+      evidence:
+        - page: module-manufacturing/erp-mfg-web/src/main/resources/_vfs/erp/mfg/pages/ErpMfgBom
+    - candidate: MFG-BOM-029
+      title: BOM 树形浏览
+      source: docs/design/manufacturing/ui-patterns.md:70
+      decision: accepted
+      feature: MFG-BOM-005
+      rationale: BOM 树形浏览页面章节；并入。
+      evidence:
+        - page: module-manufacturing/erp-mfg-web/src/main/resources/_vfs/erp/mfg/pages/ErpMfgBom
+    - candidate: MFG-BOM_BOM-015
+      title: BOM 头 Bom
+      source: docs/design/manufacturing/bom-and-routing.md:9
+      decision: accepted
+      feature: MFG-BOM-005
+      rationale: BOM 头章节；并入。
+      evidence:
+        - xbiz: module-manufacturing/erp-mfg-service/src/main/java/app/erp/mfg/service/entity/ErpMfgBomBizModel.java
+    - candidate: MFG-BOM_BOMBYPRODUCT-018
+      title: BOM 联副产品 BomByproduct
+      source: docs/design/manufacturing/bom-and-routing.md:48
+      decision: accepted
+      feature: MFG-BOM-005
+      rationale: BOM 联副产品章节；并入。
+      evidence:
+        - xbiz: module-manufacturing/erp-mfg-service/src/main/java/app/erp/mfg/service/entity/ErpMfgBomByproductBizModel.java
+    - candidate: MFG-BOM_BOMITEM-016
+      title: BOM 子件行 BomItem
+      source: docs/design/manufacturing/bom-and-routing.md:24
+      decision: accepted
+      feature: MFG-BOM-005
+      rationale: BOM 子件行章节；并入。
+      evidence:
+        - xbiz: module-manufacturing/erp-mfg-service/src/main/java/app/erp/mfg/service/entity/ErpMfgBomLineBizModel.java
+    - candidate: MFG-BOM_BOMOPERATION-017
+      title: BOM 工艺行 BomOperation
+      source: docs/design/manufacturing/bom-and-routing.md:35
+      decision: accepted
+      feature: MFG-BOM-005
+      rationale: BOM 工艺行章节；并入。
+      evidence:
+        - xbiz: module-manufacturing/erp-mfg-service/src/main/java/app/erp/mfg/service/entity/ErpMfgBomOperationBizModel.java
+    - candidate: MFG-BOM_EBOM-021
+      title: 单 BOM 模型与三视图 EBOM/MBOM/PBOM
+      source: docs/design/manufacturing/bom-and-routing.md:128
+      decision: accepted
+      feature: MFG-BOM-005
+      rationale: 单 BOM 模型与三视图（EBOM/MBOM/PBOM）章节；并入。
+      evidence:
+        - design: docs/design/manufacturing/bom-and-routing.md §单 BOM 模型与三视图
+    - candidate: MFG-BOM_MANUFACTURING-036
+      title: 8.8 BOM 树 manufacturing
+      source: docs/design/page-structure-patterns.md:624
+      decision: accepted
+      feature: MFG-BOM-005
+      rationale: BOM 树页面结构章节；并入。
+      evidence:
+        - page: module-manufacturing/erp-mfg-web/src/main/resources/_vfs/erp/mfg/pages/ErpMfgBom
+    - candidate: MFG-BOM_RC-023
+      title: §BOM 版本快照规则 实现注记 RC-R1.49，plan 2026-08-16-0904-1
+      source: docs/design/manufacturing/bom-and-routing.md:166
+      decision: accepted
+      feature: MFG-BOM-005
+      rationale: 版本快照实现注记；并入。
+      evidence:
+        - design: docs/design/manufacturing/bom-and-routing.md §实现注记
+    - candidate: MFG-DOC-001
+      title: 2.4 前置工序约束
+      source: docs/design/aps/scheduling.md:114
+      decision: rejected
+      rationale: aps 排程文档章节（前置工序约束），属 APS 能力面（WI5）。
+    - candidate: MFG-DOC-003
+      title: 生产监控
+      source: docs/design/b2b/partner-onboarding.md:205
+      decision: rejected
+      rationale: b2b 伙伴准入文档的生产监控章节，属 b2b 能力面（WI5）。
+    - candidate: MFG-DOC-006
+      title: 实现注记 生产差异计算
+      source: docs/design/finance/costing-methods.md:96
+      decision: accepted
+      feature: MFG-VARIANCE-002
+      rationale: 生产差异计算实现注记是成本差异分析能力面。
+      evidence:
+        - design: docs/design/finance/costing-methods.md §实现注记 生产差异计算
+        - page: module-manufacturing/erp-mfg-web/src/main/resources/_vfs/erp/mfg/pages/ErpMfgCostVariance
+    - candidate: MFG-DOC-007
+      title: 2.3 生产流程
+      source: docs/design/flow-overview.md:159
+      decision: rejected
+      rationale: 流程总览章节（生产流程），是全局流程摘要而非域能力。
+    - candidate: MFG-DOC-008
+      title: 2.6 生产异常处理流程
+      source: docs/design/flow-overview.md:237
+      decision: rejected
+      rationale: 流程总览章节（生产异常处理流程），是全局流程摘要而非域能力。
+    - candidate: MFG-DOC-010
+      title: 7.3 与制造域协作
+      source: docs/design/maintenance/equipment-integration.md:307
+      decision: rejected
+      rationale: 维护设备集成文档的与制造域协作章节，属维护能力面。
+    - candidate: MFG-DOC-012
+      title: 场景 3 生产过程合规
+      source: docs/design/manufacturing/batch-genealogy.md:100
+      decision: accepted
+      feature: MFG-BATCH_TRACE-004
+      rationale: 场景 3 生产过程合规章节；并入 MFG-BATCH_TRACE-004。
+      evidence:
+        - design: docs/design/manufacturing/batch-genealogy.md §场景 3
+    - candidate: MFG-DOC-020
+      title: 外协工序
+      source: docs/design/manufacturing/bom-and-routing.md:113
+      decision: accepted
+      feature: MFG-BOM-005
+      rationale: 外协工序章节；并入 MFG-BOM-005。
+      evidence:
+        - design: docs/design/manufacturing/bom-and-routing.md §外协工序
+    - candidate: MFG-DOC-024
+      title: 齐套状态与生产
+      source: docs/design/manufacturing/material-reservation.md:177
+      decision: accepted
+      feature: MFG-KITTING-006
+      rationale: 齐套状态与生产是独立能力（按 BOM 检查缺料并驱动物料预留）。
+      evidence:
+        - design: docs/design/manufacturing/material-reservation.md §齐套状态与生产
+        - xbiz: module-manufacturing/erp-mfg-service/src/main/java/app/erp/mfg/service/entity/ErpMfgWorkOrderBizModel.java
+    - candidate: MFG-DOC-025
+      title: 制造域状态机
+      source: docs/design/manufacturing/state-machine.md:1
+      decision: accepted
+      feature: MFG-STATE-003
+      rationale: 制造域状态机文档标题；并入 MFG-STATE-003。
+      evidence:
+        - design: docs/design/manufacturing/state-machine.md
+    - candidate: MFG-DOC-027
+      title: 制造域页面设计要点
+      source: docs/design/manufacturing/ui-patterns.md:1
+      decision: rejected
+      rationale: 页面设计总览标题，具体页面面并入各能力行。
+    - candidate: MFG-DOCSTATUS-009
+      title: 3.3 制造域状态映射 docStatus
+      source: docs/design/flow-overview.md:292
+      decision: accepted
+      feature: MFG-STATE-003
+      rationale: 制造域状态映射是状态治理能力的规则面。
+      evidence:
+        - design: docs/design/flow-overview.md §3.3 制造域状态映射
+        - xbiz: module-manufacturing/erp-mfg-service/src/main/java/app/erp/mfg/service/entity/ErpMfgWorkOrderBizModel.java
+    - candidate: MFG-ERPMFGBOM_BOM-037
+      title: 8.1 ErpMfgBom 多级 BOM 展开
+      source: docs/design/tree-entity-patterns.md:164
+      decision: accepted
+      feature: MFG-BOM-005
+      rationale: ErpMfgBom 多级 BOM 展开树形范式；并入。
+      evidence:
+        - page: module-manufacturing/erp-mfg-web/src/main/resources/_vfs/erp/mfg/pages/ErpMfgBom
+    - candidate: MFG-ERPMFGDASHBOARD-005
+      title: 制造域 ErpMfgDashboard
+      source: docs/design/dashboards.md:326
+      decision: accepted
+      feature: MFG-DASHBOARD-001
+      rationale: 看板实体页面面；并入 MFG-DASHBOARD-001。
+      evidence:
+        - page: module-manufacturing/erp-mfg-web/src/main/resources/_vfs/erp/mfg/pages/dashboard/main.page.yaml
+    - candidate: MFG-HAPPY_PATH-026
+      title: 场景 A 正常生产 happy path
+      source: docs/design/manufacturing/state-machine.md:125
+      decision: accepted
+      feature: MFG-STATE-003
+      rationale: 场景 A 正常生产 happy path；并入 MFG-STATE-003。
+      evidence:
+        - design: docs/design/manufacturing/state-machine.md §场景 A
+    - candidate: MFG-MANUFACTURING_DASHBOARD-004
+      title: 7. 制造看板 Manufacturing Dashboard
+      source: docs/design/dashboards.md:163
+      decision: accepted
+      feature: MFG-DASHBOARD-001
+      rationale: 制造看板是独立可验收能力（KPI 实时聚合 + 预警 + 行级权限）。
+      evidence:
+        - page: module-manufacturing/erp-mfg-web/src/main/resources/_vfs/erp/mfg/pages/dashboard/main.page.yaml
+        - design: docs/design/dashboards.md §7 制造看板
+    - candidate: MFG-MANUFACTURING_USE-030
+      title: 制造域用例规格 Manufacturing Use Cases
+      source: docs/design/manufacturing/use-cases.md:1
+      decision: rejected
+      rationale: 用例规格索引标题；UC 逐条并入所属能力行。
+    - candidate: MFG-STAGE_PRODUCTION-002
+      title: Stage 4  PRODUCTION 生产中
+      source: docs/design/b2b/partner-onboarding.md:178
+      decision: rejected
+      rationale: b2b 伙伴准入文档章节（Stage 4 PRODUCTION），属 b2b 能力面（WI5）。
+    - candidate: MFG-UC_MFG-031
+      title: UC-MFG-02 多级 BOM 展开 phantom 虚拟件
+      source: docs/design/manufacturing/use-cases.md:43
+      decision: accepted
+      feature: MFG-BOM-005
+      rationale: UC-MFG-02 多级 BOM 展开 phantom 虚拟件；并入 MFG-BOM-005。
+      evidence:
+        - uc: docs/design/manufacturing/use-cases.md UC-MFG-02
+    - candidate: MFG-UC_MFG-032
+      title: UC-MFG-11 制造看板
+      source: docs/design/manufacturing/use-cases.md:195
+      decision: accepted
+      feature: MFG-DASHBOARD-001
+      rationale: UC-MFG-11 制造看板；并入 MFG-DASHBOARD-001。
+      evidence:
+        - uc: docs/design/manufacturing/use-cases.md UC-MFG-11
+    - candidate: MFG-UC_MFG-033
+      title: UC-MFG-12 生产成本差异分析
+      source: docs/design/manufacturing/use-cases.md:216
+      decision: accepted
+      feature: MFG-VARIANCE-002
+      rationale: UC-MFG-12 生产成本差异分析；并入 MFG-VARIANCE-002。
+      evidence:
+        - uc: docs/design/manufacturing/use-cases.md UC-MFG-12
+    - candidate: MFG-UC_MFG-034
+      title: UC-MFG-13 生产批次追溯
+      source: docs/design/manufacturing/use-cases.md:238
+      decision: accepted
+      feature: MFG-BATCH_TRACE-004
+      rationale: UC-MFG-13 生产批次追溯；并入 MFG-BATCH_TRACE-004。
+      evidence:
+        - uc: docs/design/manufacturing/use-cases.md UC-MFG-13
+    - candidate: MFG-VARIANCE_ANALYSIS-035
+      title: 生产成本差异分析 Variance Analysis
+      source: docs/design/manufacturing/variance-analysis.md:1
+      decision: accepted
+      feature: MFG-VARIANCE-002
+      rationale: 生产成本差异分析设计文档标题；并入。
+      evidence:
+        - design: docs/design/manufacturing/variance-analysis.md
+  qa:
+    - candidate: QA-DOC-002
+      title: 第一批扩展 资产/项目/制造/质量/维护，5 个
+      source: docs/requirements/product-scope.md:23
+      decision: rejected
+      rationale: 产品范围章节（域清单），非能力。
+    - candidate: QA-DOC-005
+      title: 资产/项目/制造/质量/维护词汇
+      source: docs/design/domain-glossary.md:116
+      decision: rejected
+      rationale: 术语表条目（资产/项目/制造/质量/维护词汇），非业务能力。
+    - candidate: QA-DOC-006
+      title: 质量与异常业务类型
+      source: docs/design/finance/posting.md:133
+      decision: existing
+      feature: FIN-POSTING-002
+      rationale: 财务过账文档的质量与异常业务类型章节，属凭证模板机制，映射 FIN-POSTING-002。
+    - candidate: QA-DOC-007
+      title: 质量管控
+      source: docs/design/manufacturing/subcontracting.md:160
+      decision: accepted
+      feature: QA-INSPECTION-002
+      rationale: 外协质量管控是质检能力的业务面；并入 QA-INSPECTION-002。
+      evidence:
+        - design: docs/design/manufacturing/subcontracting.md §质量管控
+        - xbiz: module-quality/erp-qa-service/src/main/java/app/erp/qa/service/entity/ErpQaInspectionBizModel.java
+    - candidate: QA-DOC-008
+      title: 来料检验
+      source: docs/design/manufacturing/subcontracting.md:162
+      decision: accepted
+      feature: QA-INSPECTION-002
+      rationale: 来料检验是质检能力的核心场景；并入 QA-INSPECTION-002。
+      evidence:
+        - design: docs/design/manufacturing/subcontracting.md §来料检验
+        - xbiz: module-quality/erp-qa-service/src/main/java/app/erp/qa/service/entity/ErpQaInspectionBizModel.java
+    - candidate: QA-DOC-009
+      title: 质量管理域 - 质检与业务集成
+      source: docs/design/quality/inspection-integration.md:1
+      decision: accepted
+      feature: QA-INSPECTION-002
+      rationale: 质检与业务集成是独立能力（检验单 + 抽样判定 + 业务联动 + 指标报表）。
+      evidence:
+        - xbiz: module-quality/erp-qa-service/src/main/java/app/erp/qa/service/entity/ErpQaInspectionBizModel.java
+        - design: docs/design/quality/inspection-integration.md
+    - candidate: QA-DOC-010
+      title: 5.3 检验读数判定
+      source: docs/design/quality/inspection-integration.md:208
+      decision: accepted
+      feature: QA-INSPECTION-002
+      rationale: 检验读数判定章节；并入 QA-INSPECTION-002。
+      evidence:
+        - design: docs/design/quality/inspection-integration.md §5.3
+    - candidate: QA-DOC-011
+      title: 六、质量指标与报表
+      source: docs/design/quality/inspection-integration.md:236
+      decision: accepted
+      feature: QA-INSPECTION-002
+      rationale: 质量指标与报表章节；并入 QA-INSPECTION-002。
+      evidence:
+        - design: docs/design/quality/inspection-integration.md §六
+    - candidate: QA-DOC-012
+      title: 6.1 关键质量指标
+      source: docs/design/quality/inspection-integration.md:238
+      decision: accepted
+      feature: QA-INSPECTION-002
+      rationale: 关键质量指标章节；并入。
+      evidence:
+        - design: docs/design/quality/inspection-integration.md §6.1
+    - candidate: QA-DOC-013
+      title: 6.2 质量报表
+      source: docs/design/quality/inspection-integration.md:248
+      decision: accepted
+      feature: QA-INSPECTION-002
+      rationale: 质量报表章节；并入。
+      evidence:
+        - design: docs/design/quality/inspection-integration.md §6.2
+    - candidate: QA-DOC-014
+      title: 九、抽样检验规则
+      source: docs/design/quality/inspection-integration.md:306
+      decision: accepted
+      feature: QA-INSPECTION-002
+      rationale: 抽样检验规则章节；并入。
+      evidence:
+        - design: docs/design/quality/inspection-integration.md §九
+        - xbiz: module-quality/erp-qa-service/src/main/java/app/erp/qa/service/entity/ErpQaSamplingPlanBizModel.java
+    - candidate: QA-DOC-015
+      title: 质量管理域状态机
+      source: docs/design/quality/state-machine.md:1
+      decision: accepted
+      feature: QA-STATE-003
+      rationale: 质量管理域状态机是独立治理能力（检验/不合格品等对象迁移矩阵）。
+      evidence:
+        - design: docs/design/quality/state-machine.md
+        - xbiz: module-quality/erp-qa-service/src/main/java/app/erp/qa/service/entity/ErpQaNonConformanceBizModel.java
+    - candidate: QA-DOC-016
+      title: 场景 A 来料检验合格
+      source: docs/design/quality/state-machine.md:90
+      decision: accepted
+      feature: QA-STATE-003
+      rationale: 场景 A 来料检验合格；并入 QA-STATE-003。
+      evidence:
+        - design: docs/design/quality/state-machine.md §场景 A
+    - candidate: QA-DOC-017
+      title: 场景 B 来料检验不合格退货
+      source: docs/design/quality/state-machine.md:96
+      decision: accepted
+      feature: QA-STATE-003
+      rationale: 场景 B 来料检验不合格退货；并入。
+      evidence:
+        - design: docs/design/quality/state-machine.md §场景 B
+    - candidate: QA-DOC-018
+      title: 场景 D 完工检验返工
+      source: docs/design/quality/state-machine.md:108
+      decision: accepted
+      feature: QA-STATE-003
+      rationale: 场景 D 完工检验返工；并入。
+      evidence:
+        - design: docs/design/quality/state-machine.md §场景 D
+    - candidate: QA-DOC-019
+      title: 质量管理域页面设计要点
+      source: docs/design/quality/ui-patterns.md:1
+      decision: rejected
+      rationale: 页面设计总览标题，具体页面面并入各能力行。
+    - candidate: QA-DOC-023
+      title: 质量域协作
+      source: docs/design/sales/returns.md:366
+      decision: rejected
+      rationale: sales 退货文档的质量域协作章节，属销售文档结构。
+    - candidate: QA-EPIC-001
+      title: Epic F 制造与质量
+      source: docs/requirements/2026-09-22-erp-user-stories.md:98
+      decision: rejected
+      rationale: Epic F 汇总标题（US 文档结构），非独立能力。
+    - candidate: QA-ERPQADASHBOARD-004
+      title: 质量域 ErpQaDashboard
+      source: docs/design/dashboards.md:352
+      decision: accepted
+      feature: QA-DASHBOARD-001
+      rationale: 看板实体页面面；并入 QA-DASHBOARD-001。
+      evidence:
+        - xbiz: module-quality/erp-qa-service/src/main/java/app/erp/qa/service/dashboard/ErpQaDashboardBizModel.java
+    - candidate: QA-QUALITY_DASHBOARD-003
+      title: 9. 质量看板 Quality Dashboard
+      source: docs/design/dashboards.md:203
+      decision: accepted
+      feature: QA-DASHBOARD-001
+      rationale: 质量看板是独立可验收能力（KPI 实时聚合 + 预警 + 行级权限）。
+      evidence:
+        - xbiz: module-quality/erp-qa-service/src/main/java/app/erp/qa/service/dashboard/ErpQaDashboardBizModel.java
+        - page: module-quality/erp-qa-web/src/main/resources/_vfs/erp/qa/pages/dashboard/main.page.yaml
+        - design: docs/design/dashboards.md §9 质量看板
+    - candidate: QA-QUALITY_USE-020
+      title: 质量域用例规格 Quality Use Cases
+      source: docs/design/quality/use-cases.md:1
+      decision: rejected
+      rationale: 用例规格索引标题；UC 逐条并入所属能力行。
+    - candidate: QA-UC_QA-021
+      title: UC-QA-04 完工检验不合格→返工
+      source: docs/design/quality/use-cases.md:67
+      decision: accepted
+      feature: QA-STATE-003
+      rationale: UC-QA-04 完工检验不合格→返工；并入 QA-STATE-003。
+      evidence:
+        - uc: docs/design/quality/use-cases.md UC-QA-04
+    - candidate: QA-UC_QA-022
+      title: UC-QA-12 质量看板
+      source: docs/design/quality/use-cases.md:207
+      decision: accepted
+      feature: QA-DASHBOARD-001
+      rationale: UC-QA-12 质量看板；并入 QA-DASHBOARD-001。
+      evidence:
+        - uc: docs/design/quality/use-cases.md UC-QA-12
+  mnt:
+    - candidate: MNT-DOC-001
+      title: 设备维护域 - 设备与业务集成
+      source: docs/design/maintenance/equipment-integration.md:1
+      decision: accepted
+      feature: MNT-EQUIPMENT-001
+      rationale: 设备与业务集成是独立能力（设备主数据 + 资产映射 + 维修费用归集 + 停机）。
+      evidence:
+        - page: module-maintenance/erp-mnt-web/src/main/resources/_vfs/erp/mnt/pages/ErpMntEquipment
+        - design: docs/design/maintenance/equipment-integration.md
+    - candidate: MNT-DOC-002
+      title: 设备维护域状态机
+      source: docs/design/maintenance/state-machine.md:1
+      decision: accepted
+      feature: MNT-STATE-002
+      rationale: 设备维护域状态机是独立治理能力（维护请求/工单/计划等对象迁移矩阵）。
+      evidence:
+        - page: module-maintenance/erp-mnt-web/src/main/resources/_vfs/erp/mnt/pages/ErpMntRequest
+        - design: docs/design/maintenance/state-machine.md
+    - candidate: MNT-DOC-003
+      title: 设备维护域页面设计要点
+      source: docs/design/maintenance/ui-patterns.md:1
+      decision: rejected
+      rationale: 页面设计总览标题，具体页面面并入各能力行。

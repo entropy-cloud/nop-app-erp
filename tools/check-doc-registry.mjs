@@ -13,6 +13,7 @@
 //   node tools/check-doc-registry.mjs --move <id> <new-path> [--approval <ref>]
 //   node tools/check-doc-registry.mjs --set-status <id> <status> [--successor DOC-xxxx] [--approval <ref>]
 //   node tools/check-doc-registry.mjs --retire <id> --reason <text> [--successor DOC-xxxx]
+//   node tools/check-doc-registry.mjs --sync-features             # owner-doc 反向映射并集补齐（只增不减）
 //   node tools/check-doc-registry.mjs <command> --base <dir>  # 在临时副本上运行（证明/自检用；默认仓库根）
 //
 // 零新增依赖：node 内置 + tools/vendor/js-yaml.mjs。
@@ -477,6 +478,22 @@ export function applyRetire(doc, id, { reason, successor = null } = {}, ctx) {
   return next;
 }
 
+// --sync-features：把特性登记表 owner-doc 反向映射并集补齐到各文档条目的 features（只增不减，保留人工额外关联）。
+export function applySyncFeatures(doc, ctx) {
+  const next = JSON.parse(JSON.stringify(doc));
+  const changed = [];
+  for (const entry of Array.isArray(next.documents) ? next.documents : []) {
+    if (!entry || typeof entry.path !== 'string') continue;
+    const reverse = ctx.featureOwnerDocs.get(entry.path) || ctx.featureOwnerDocs.get(normalizeRel(entry.path)) || [];
+    if (!reverse.length) continue;
+    const cur = Array.isArray(entry.features) ? entry.features : (entry.features = []);
+    const want = [...new Set([...cur, ...reverse])].sort(cmpCodeUnit);
+    if (want.length !== cur.length) changed.push({ id: entry.id, added: want.filter((f) => !cur.includes(f)) });
+    entry.features = want;
+  }
+  return { doc: next, changed };
+}
+
 // ---------------- --self-test（内嵌 fixture，不落盘） ----------------
 
 function dumpDoc(doc) {
@@ -657,13 +674,22 @@ export function selfTest() {
     const res2 = check(retired);
     ok(res2.violations.length === 0, `--retire 结果应零违规: ${JSON.stringify(res2.violations)}`);
   }
+  {
+    const syncCtx = ctx({ featureOwnerDocs: new Map([['docs/design/sales/order.md', ['SAL-ORDER-001']], ['docs/design/sales/moved.md', ['SAL-NEW-002']]]) });
+    const synced = applySyncFeatures(green(), syncCtx);
+    const moved = synced.doc.documents.find((e) => e.id === 'DOC-0005');
+    ok(moved.features.includes('SAL-NEW-002'), `(22) --sync-features 应补齐反向映射（得到 ${JSON.stringify(moved.features)}）`);
+    ok(synced.doc.documents.find((e) => e.id === 'DOC-0002').features.join(',') === 'SAL-ORDER-001', '(22) --sync-features 不应删除既有/人工关联');
+    ok(synced.changed.length === 1, `(22) --sync-features 只改有新增的文档（得到 ${synced.changed.length}）`);
+    ok(applySyncFeatures(synced.doc, syncCtx).changed.length === 0, '(22) --sync-features 应幂等');
+  }
 
   if (fails.length) {
     for (const f of fails) console.error(`[self-test] FAIL: ${f}`);
     console.error(`[check-doc-registry] self-test FAIL (${fails.length})`);
     return 1;
   }
-  console.log('[check-doc-registry] self-test OK (21 fault classes + 绿色 fixture + 写命令语义)');
+  console.log('[check-doc-registry] self-test OK (22 fault classes + 绿色 fixture + 写命令语义)');
   return 0;
 }
 
@@ -704,12 +730,13 @@ function parseArgs(args) {
     else if (a === '--move') { out.command = 'move'; out.params = [args[++i], args[++i]]; }
     else if (a === '--set-status') { out.command = 'set-status'; out.params = [args[++i], args[++i]]; }
     else if (a === '--retire') { out.command = 'retire'; out.params = [args[++i]]; }
+    else if (a === '--sync-features') { out.command = 'sync-features'; out.params = []; }
     else if (a === '--approval') out.approval = args[++i];
     else if (a === '--successor') out.successor = args[++i];
     else if (a === '--reason') out.reason = args[++i];
     else throw new DocRegistryError(`未知参数: ${a}`);
   }
-  const expect = { register: 1, move: 2, 'set-status': 2, retire: 1 }[out.command];
+  const expect = { register: 1, move: 2, 'set-status': 2, retire: 1, 'sync-features': 0 }[out.command];
   if (out.command && (out.params.length !== expect || out.params.some((v) => !v || v.startsWith('--')))) {
     throw new DocRegistryError(`--${out.command} 需要 ${expect} 个参数（得到 ${JSON.stringify(out.params)}）`);
   }
@@ -752,6 +779,10 @@ async function runWrite(opts) {
       const id = opts.params[0];
       next = applyRetire(doc, id, { reason: opts.reason, successor: opts.successor }, ctx);
       message = `--retire ${id}`;
+    } else if (opts.command === 'sync-features') {
+      const res = applySyncFeatures(doc, ctx);
+      next = res.doc;
+      message = `--sync-features（补齐 ${res.changed.length} 份文档：${res.changed.map((c) => `${c.id}+${c.added.length}`).join(', ') || '无变化'}）`;
     }
   } catch (e) {
     if (e instanceof DocRegistryError) { console.error(`[check-doc-registry] 拒绝: ${e.message}`); return 1; }

@@ -1,6 +1,16 @@
 # 机器可读 SSOT，人工编辑须过校验器：node tools/check-feature-registry.mjs
 schema: feature-registry/v1
 module: mnt
-features: []  # 待 WI-F4 排期盘点
+features:
+  - id: MNT-EQUIPMENT-001
+    title: 设备维护与业务集成
+    status: accepted
+    owner-doc: docs/design/maintenance/equipment-integration.md
+    acceptance: 设备主数据与资产卡片映射、维修费用归集与停机记录可执行
+  - id: MNT-STATE-002
+    title: 设备维护状态机
+    status: accepted
+    owner-doc: docs/design/maintenance/state-machine.md
+    acceptance: 维护请求/工单/计划等对象状态迁移矩阵完备，非法迁移被拒绝
 tombstones: []
 aliases: []

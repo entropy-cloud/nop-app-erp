@@ -1,6 +1,6 @@
 # 特性登记表（机器可读 SSOT）
 
-> Last Reviewed: 2026-12-20
+> Last Reviewed: 2026-12-21
 > 本目录存放每模块特性登记表 `<mod>.features.yaml`——特性编号的**唯一真相源**（SSOT）。机器可读；人工编辑必须通过校验器 `node tools/check-feature-registry.mjs`。
 > 前缀唯一规范：`docs/context/feature-module-prefixes.md`；roadmap：`docs/roadmaps/feature-traceability-model-governance-roadmap.md`（WI-F1）。
 > 信封：本目录登记表采用 `docs/guides/registry-schema.md` 的统一信封（`schema` / `tombstones` / `aliases` 三个保留顶层键 + payload 键）。
@@ -62,4 +62,41 @@ aliases: []                 # 别名区：legacy id → canonical/successor id
 ## 4. 工具
 
 - `node tools/extract-features.mjs [--module=<mod>] [--out=<path>]`——从 `docs/requirements/**/*.md`、`docs/design/**/*.md` 标题抽取候选清单到 `docs/requirements/features/_candidates.md`（生成物，禁止手编辑；人工确认结果写入 `<mod>.features.yaml`）。
-- `node tools/check-feature-registry.mjs [--self-test]`——校验全部登记表（ID 格式 / 全局唯一 / owner-doc 存在 / status 枚举 / 前缀在表内 / schema 完整）；`--self-test` 故障注入自检。
+- `node tools/check-feature-registry.mjs [--adjudication] [--self-test]`——校验全部登记表（ID 格式 / 全局唯一 / owner-doc 存在 / status 枚举 / 前缀在表内 / schema 完整）；`--adjudication` 追加候选↔账本↔登记表三方对账（§5）；`--self-test` 故障注入自检。
+
+## 5. 候选与裁决账本（`_adjudication.yaml`）
+
+`_candidates.md` 是从文档标题抽取的**候选**清单（生成物）。每个候选是否成为登记特性，由人工/AI 逐条裁决并记录在 `docs/requirements/features/_adjudication.yaml`（`schema: feature-adjudication/v1`，顶层 `modules: {<mod>: [条目]}`）。**`_adjudication.yaml` 才是拒绝/待定的承载面**：`_candidates.md` 头部那句「拒绝条目在下方逐条标注」只是历史文案，生成物不可手写，拒绝与待定一律记在账本里。
+
+### 5.1 条目 schema
+
+| 字段 | 必填 | 说明 |
+|---|---|---|
+| `candidate` | 是 | `_candidates.md` 的候选 id（全局唯一）；或 `registry:<feature-id>`（见 §5.3） |
+| `title` / `source` | 否 | 候选标题与来源 `文件:行`（从 `_candidates.md` 回填，便于人读） |
+| `decision` | 是 | `accepted \| existing \| deprecated \| rejected \| pending`（§5.2） |
+| `feature` | accepted/existing/deprecated 必填 | 目标登记行 id（可跨模块） |
+| `rationale` | rejected/pending 必填 | 裁决理由；accepted 建议写 |
+| `evidence` | accepted 必填（≥1） | 真实锚点（xbiz 方法 / view 页面 / processor / UC 定义 / TC / 实体） |
+| `owner` / `reopen` / `blocker` | pending 必填 | 后继负责人/WI、重开触发、当前缺什么证据 |
+| `history` | 否 | 改判记录 `{date, decision, feature?, rationale}`；只增，非空时当前裁决必须等于最后一条 |
+
+### 5.2 决策枚举
+
+| 值 | 含义 |
+|---|---|
+| `accepted` | 本 WI 新增登记行（该 feature 由本 WI 新建） |
+| `existing` | 映射到既有 `accepted`/`proposed` 行 |
+| `deprecated` | 映射到既有 `deprecated` 行（与 existing 按目标行 status 互斥） |
+| `rejected` | 非业务能力 / 重复面 / 无实现证据（必带 rationale，永久保留可复查） |
+| `pending` | 证据不足，无法裁决（必带 rationale/owner/reopen/blocker；每域上限 `max(1, ceil(5% × 候选数))`） |
+
+### 5.3 粒度与映射规则
+
+- **粒度 = 业务能力**，不是标题、章节或实体：一个登记特性 = 一个可独立验收的业务能力（有明确业务结果，可被至少一个 UC/xbiz 方法/测试锚定）。章节编号/子标题并入所属能力；同一能力在 README/UC/状态机/页面文档中的多个候选合并。
+- **合并编码（多对一）**：多个候选描述同一能力时，它们共享同一个 `feature`，且都记 `accepted`（新行）或都记 `existing`/`deprecated`（既有行）。同一 feature **不得**同时被 `accepted` 与 `existing`/`deprecated` 认领。
+- **优先级**：已被任何模块登记的能力 → `existing`/`deprecated`；未登记、属本模块且有真实锚点 → `accepted`；未登记、锚点属本 WI 之外的模块 → 该模块已有行则 `existing`，否则 `pending`（owner = 该模块的 WI）；非能力标题/无锚点 → `rejected` 或 `pending`。
+- **零锚点不得 accepted**：`owner-doc` 必须是真实存在且确实拥有该能力的设计文档；`acceptance` 必须是可观察结果而不是标题复述。
+- **ID 分配**：`NNN` = 模块现存全部行（含 deprecated）最大编号 + 1，同一模块内按候选 id 升序依次分配；`FEATURE` 段为能力名归一的大写蛇形（1–2 段）。不重编号、不补空洞、不复用 deprecated 编号；新行一律 `status: accepted`，写后经 `node tools/lib/registry.mjs --normalize feature-registry <文件>` 保持 id 有序。
+- **无候选的既有行**：对账范围内的既有登记行若没有任何候选描述它，补一条 `candidate: registry:<feature-id>`、`decision: existing`（deprecated 行为 `deprecated`）、`rationale: no candidate describes this row`，保证每行都被账本认领。
+- **对账范围**：只对账本 `modules` 中**已出现**的模块执行候选全覆盖与登记行认领；未出现的模块 report-only（尚未裁决）。历史候选条目（`_candidates.md` 再生成后已不存在）保留但不参与当前覆盖检查。

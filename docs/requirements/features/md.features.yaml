@@ -1,6 +1,46 @@
 # 机器可读 SSOT，人工编辑须过校验器：node tools/check-feature-registry.mjs
 schema: feature-registry/v1
 module: md
-features: []  # 待 WI-F4 排期盘点
+features:
+  - id: MD-CATEGORY-006
+    title: 物料分类树管理
+    status: accepted
+    owner-doc: docs/design/master-data/ui-patterns.md
+    acceptance: 分类树可增删改并拖拽移动，删除前校验子分类与物料引用
+  - id: MD-COST_CENTER-002
+    title: 成本/利润中心主数据
+    status: accepted
+    owner-doc: docs/design/finance/cost-center.md
+    acceptance: 成本/利润中心按 parentId 层级维护，并被财务凭证与预算引用
+  - id: MD-CROSS_BORDER-003
+    title: 跨境贸易与报关记录
+    status: accepted
+    owner-doc: docs/design/master-data/cross-border-trade.md
+    acceptance: 物料跨境字段可维护，报关记录保存时校验报关单号唯一、报关行类型与业务单据回链
+  - id: MD-DASHBOARD-001
+    title: 主数据看板
+    status: accepted
+    owner-doc: docs/design/master-data/use-cases.md
+    acceptance: 看板 KPI 与预警来自实时聚合且受行级权限约束（UC-MD-07）
+  - id: MD-INTERACTION-007
+    title: 主数据编码唯一性与引用预览交互
+    status: accepted
+    owner-doc: docs/design/master-data/ui-patterns.md
+    acceptance: 编码输入失焦即返回唯一性结果；删除/停用前展示跨域引用计数并阻断
+  - id: MD-MATERIAL-005
+    title: 物料主数据管理
+    status: accepted
+    owner-doc: docs/design/master-data/README.md
+    acceptance: 物料 CRUD、编码唯一性校验、启停与删除引用约束可用
+  - id: MD-PARTY-008
+    title: 统一 Party 身份查询
+    status: accepted
+    owner-doc: docs/design/master-data/unified-party-identity.md
+    acceptance: 单一关键字跨 Partner/Employee/Organization 检索，联合 picker 回填，引用计数按 partyType 分派
+  - id: MD-SKU-004
+    title: 物料 SKU 管理
+    status: accepted
+    owner-doc: docs/design/master-data/sku-multi-unit.md
+    acceptance: 条码反查 SKU、多单位换算落 baseQty、多档价格与最低价校验、默认 SKU 兜底、停用/删除守卫可用
 tombstones: []
 aliases: []

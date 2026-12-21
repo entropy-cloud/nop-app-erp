@@ -1,6 +1,21 @@
 # 机器可读 SSOT，人工编辑须过校验器：node tools/check-feature-registry.mjs
 schema: feature-registry/v1
 module: qa
-features: []  # 待 WI-F4 排期盘点
+features:
+  - id: QA-DASHBOARD-001
+    title: 质量看板
+    status: accepted
+    owner-doc: docs/design/dashboards.md
+    acceptance: 质量看板 KPI 与预警来自实时聚合，且受行级权限约束
+  - id: QA-INSPECTION-002
+    title: 质检与业务集成
+    status: accepted
+    owner-doc: docs/design/quality/inspection-integration.md
+    acceptance: 来料/完工检验按抽样规则判定读数，联动业务单据并产出质量指标与报表
+  - id: QA-STATE-003
+    title: 质量单据状态机
+    status: accepted
+    owner-doc: docs/design/quality/state-machine.md
+    acceptance: 检验/不合格品等对象状态迁移矩阵完备，非法迁移被拒绝
 tombstones: []
 aliases: []

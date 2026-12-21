@@ -88,6 +88,7 @@ canonical 顶层键序：`schema` → payload 键（保持既有顺序：`module
 | Registry | Kind | Payload keys | Entry sort key | Tombstone carrier | Format | Status |
 |---|---|---|---|---|---|---|
 | `docs/requirements/features/<mod>.features.yaml`（19 表） | `feature-registry/v1` | `module`, `features` | `id` | 登记表 `tombstones`；账本为历史记录 | YAML | adopted |
+| `docs/requirements/features/_adjudication.yaml` | `feature-adjudication/v1` | `modules` | `candidate` | — | YAML | excluded：决策记录非 ID 登记表；schema 归 `docs/requirements/features/README.md` §5 |
 | `docs/annotations/<mod>.annotations.yaml`（4 表） | `annotation-registry/v1` | `annotations` | `id` | 登记表 `tombstones`；账本为历史记录 | YAML | adopted |
 | `docs/context/doc-registry.yaml` | `doc-registry/v1` | `documents` | `id` | 登记表 `tombstones`；账本为历史记录 | YAML | adopted |
 | TC 登记表（WI6，`docs/testing/test-cases.yaml`） | `test-case-registry/v1` | `testCases` | `id` | 登记表 `tombstones` | YAML | planned |

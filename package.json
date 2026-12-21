@@ -43,7 +43,9 @@
     "check:id-lifecycle:self-test": "node tools/check-id-lifecycle.mjs --self-test",
     "check:doc-registry": "node tools/check-doc-registry.mjs",
     "check:doc-registry:self-test": "node tools/check-doc-registry.mjs --self-test",
-    "check:traceability": "npm run check:registry-lib:self-test && npm run check:feature-registry && npm run check:feat-annotations && npm run check:test-index && npm run check:feature-coverage && npm run check:proof-kernel-sync && npm run check:state-machine-proofs:self-test && npm run check:flow-report && npm run check:ai-annotations:self-test && npm run check:id-lifecycle && npm run check:id-lifecycle:self-test && npm run check:doc-registry && npm run check:doc-registry:self-test"
+    "check:traceability": "npm run check:registry-lib:self-test && npm run check:feature-registry && npm run check:adjudication && npm run check:feat-annotations && npm run check:test-index && npm run check:feature-coverage && npm run check:proof-kernel-sync && npm run check:state-machine-proofs:self-test && npm run check:flow-report && npm run check:ai-annotations:self-test && npm run check:id-lifecycle && npm run check:id-lifecycle:self-test && npm run check:doc-registry && npm run check:doc-registry:self-test",
+    "check:adjudication": "node tools/check-feature-registry.mjs --adjudication",
+    "check:adjudication:self-test": "node tools/check-feature-registry.mjs --self-test"
   },
   "devDependencies": {
     "js-yaml": "^5.4.3",

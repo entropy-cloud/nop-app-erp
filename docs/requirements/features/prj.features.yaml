@@ -1,6 +1,51 @@
 # 机器可读 SSOT，人工编辑须过校验器：node tools/check-feature-registry.mjs
 schema: feature-registry/v1
 module: prj
-features: []  # 待 WI-F4 排期盘点
+features:
+  - id: PRJ-BILLING-007
+    title: 项目开票
+    status: accepted
+    owner-doc: docs/design/projects/state-machine.md
+    acceptance: 项目开票单可生成并回链项目与合同
+  - id: PRJ-BUDGET-003
+    title: 项目预算控制
+    status: accepted
+    owner-doc: docs/design/projects/cost-collection.md
+    acceptance: STRICT 模式下超预算被拦截，预算行回链成本归集
+  - id: PRJ-COST-002
+    title: 项目成本归集
+    status: accepted
+    owner-doc: docs/design/projects/cost-collection.md
+    acceptance: 项目成本按辅助核算维度归集，项目关闭时结转，成本按规则资本化或费用化
+  - id: PRJ-DASHBOARD-001
+    title: 项目看板
+    status: accepted
+    owner-doc: docs/design/dashboards.md
+    acceptance: 项目看板 KPI 与预警来自实时聚合，且受行级权限约束
+  - id: PRJ-LIFECYCLE-006
+    title: 项目全生命周期
+    status: accepted
+    owner-doc: docs/design/projects/state-machine.md
+    acceptance: 立项/暂停/恢复/取消/关闭状态迁移完备，关闭受未结成本约束
+  - id: PRJ-PROFITABILITY-004
+    title: 项目盈利分析
+    status: accepted
+    owner-doc: docs/design/projects/profitability.md
+    acceptance: 项目损益汇总（收入-成本-费用）与盈利分析可从单据重建
+  - id: PRJ-SETTLEMENT-005
+    title: 项目结算
+    status: accepted
+    owner-doc: docs/design/projects/profitability.md
+    acceptance: 项目结算单按双轴状态机审批，结算转固生成资产
+  - id: PRJ-TASK-009
+    title: 项目任务依赖
+    status: accepted
+    owner-doc: docs/design/projects/task-dag.md
+    acceptance: 任务依赖 DAG 可校验（环检测、跨项目依赖），状态按依赖迁移
+  - id: PRJ-TIMESHEET-008
+    title: 项目工时记录
+    status: accepted
+    owner-doc: docs/design/projects/state-machine.md
+    acceptance: 工时录入-提交-审批链路可用，工时成本进入项目归集并生成凭证
 tombstones: []
 aliases: []

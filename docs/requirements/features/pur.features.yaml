@@ -1,6 +1,46 @@
 # 机器可读 SSOT，人工编辑须过校验器：node tools/check-feature-registry.mjs
 schema: feature-registry/v1
 module: pur
-features: []  # 待 WI-F4 排期盘点
+features:
+  - id: PUR-DASHBOARD-001
+    title: 采购看板
+    status: accepted
+    owner-doc: docs/design/dashboards.md
+    acceptance: 采购看板 KPI 与预警来自实时聚合，且受行级权限约束
+  - id: PUR-INVOICE-008
+    title: 采购发票与三单匹配
+    status: accepted
+    owner-doc: docs/design/purchase/three-way-match.md
+    acceptance: 发票行回链入库行/订单行，数量与价格容差匹配，差异按策略处理
+  - id: PUR-ORDER-007
+    title: 采购订单管理
+    status: accepted
+    owner-doc: docs/design/purchase/README.md
+    acceptance: 采购订单 CRUD 与审批-部分入库-开票链路可用，未交量派生正确
+  - id: PUR-RECEIVE-002
+    title: 采购入库
+    status: accepted
+    owner-doc: docs/design/purchase/README.md
+    acceptance: 入库单审核生成库存入库移动单并更新可用量，来源订单行回链可追溯
+  - id: PUR-RETURN-003
+    title: 采购退货
+    status: accepted
+    owner-doc: docs/design/purchase/returns.md
+    acceptance: 退货单审核生成反向出库移动单、红冲原入库凭证，并处理已开票红冲或贷项
+  - id: PUR-SOURCING-004
+    title: 采购寻源（请购/询价/报价）
+    status: accepted
+    owner-doc: docs/design/purchase/requisition.md
+    acceptance: 请购可转询价或直转订单，多供应商拆分可执行，报价可回链
+  - id: PUR-STATE-005
+    title: 采购单据状态机
+    status: accepted
+    owner-doc: docs/design/purchase/state-machine.md
+    acceptance: 业务/审核/付款三轴状态矩阵完备，非法迁移被拒绝，付款进度由行级核销聚合
+  - id: PUR-SUPPLIER-006
+    title: 供应商评估与准入
+    status: accepted
+    owner-doc: docs/design/purchase/supplier-evaluation.md
+    acceptance: 评分卡按指标计算得分，AVL 准入资格按状态机审批并影响采购可用性
 tombstones: []
 aliases: []

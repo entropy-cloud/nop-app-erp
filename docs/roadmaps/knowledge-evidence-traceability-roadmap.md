@@ -19,7 +19,7 @@ audit-rounds: 0
 
 ### M2 — 特性面扩面
 
-- [ ] WI4 特性登记扩面（核心与运营 10 域）：md/inv/pur/sal/fin/ast/prj/mfg/qa/mnt 逐域裁决 `_candidates.md` 候选（粒度按业务能力而非实体）并补 owner-doc 与 acceptance；每域批次为计划内阶段 (Owner: `docs/requirements/features/README.md`; Deliverable: 10 份登记表全量登记 + 裁决账本; deps: WI2)
+- [x] WI4 特性登记扩面（核心与运营 10 域）：md/inv/pur/sal/fin/ast/prj/mfg/qa/mnt 逐域裁决 `_candidates.md` 候选（粒度按业务能力而非实体）并补 owner-doc 与 acceptance；每域批次为计划内阶段 (Owner: `docs/requirements/features/README.md`; Deliverable: 10 份登记表全量登记 + 裁决账本; deps: WI2)
 - [ ] WI5 特性登记扩面（扩展与第二批 9 域 + common）：crm/cs/hr/aps/log/ct/drp/b2b/notify/common，口径同 WI4 (Owner: `docs/requirements/features/README.md`; Deliverable: 9 份登记表全量登记 + `common.features.yaml` + 裁决账本; deps: WI2)
 
 ### M3 — 测试身份与用例文档
