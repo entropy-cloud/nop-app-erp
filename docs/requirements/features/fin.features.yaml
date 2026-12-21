@@ -1,22 +1,8 @@
 # 机器可读 SSOT，人工编辑须过校验器：node tools/check-feature-registry.mjs
 # 状态裁决 2026-12-21：双独立子 agent（adj-a/adj-b）共识 accepted，证据见各 row（owner-doc/xbiz 锚点/test-index）；全 26 条无 REJECT。
+schema: feature-registry/v1
 module: fin
 features:
-  - id: FIN-VOUCHER-001
-    title: 会计凭证录入
-    status: accepted
-    owner-doc: docs/design/finance/ui-patterns.md
-    acceptance: 凭证录入、查询、模板配置全链路可用
-  - id: FIN-POSTING-002
-    title: 凭证模板机制
-    status: accepted
-    owner-doc: docs/design/finance/posting.md
-    acceptance: 业务单据过账按模板自动生成凭证
-  - id: FIN-RECON-003
-    title: 应收应付核销
-    status: accepted
-    owner-doc: docs/design/finance/ar-ap-reconciliation.md
-    acceptance: 收款核销应收 / 付款核销应付流程可用
   - id: FIN-BADDEBT-004
     title: 坏账准备与应收核销
     status: accepted
@@ -32,13 +18,30 @@ features:
     status: accepted
     owner-doc: docs/design/finance/costing-methods.md
     acceptance: 成本结转凭证与存货估值一致
-  - id: FIN-TREASURY-007
-    title: 应收票据状态机
-    status: accepted
-    owner-doc: docs/design/finance/state-machine.md
-    acceptance: 票据状态机全场景覆盖
   - id: FIN-DASHBOARD-008
     title: 财务看板
     status: accepted
     owner-doc: docs/design/dashboards.md
     acceptance: 财务看板聚合 API 与页面数据一致
+  - id: FIN-POSTING-002
+    title: 凭证模板机制
+    status: accepted
+    owner-doc: docs/design/finance/posting.md
+    acceptance: 业务单据过账按模板自动生成凭证
+  - id: FIN-RECON-003
+    title: 应收应付核销
+    status: accepted
+    owner-doc: docs/design/finance/ar-ap-reconciliation.md
+    acceptance: 收款核销应收 / 付款核销应付流程可用
+  - id: FIN-TREASURY-007
+    title: 应收票据状态机
+    status: accepted
+    owner-doc: docs/design/finance/state-machine.md
+    acceptance: 票据状态机全场景覆盖
+  - id: FIN-VOUCHER-001
+    title: 会计凭证录入
+    status: accepted
+    owner-doc: docs/design/finance/ui-patterns.md
+    acceptance: 凭证录入、查询、模板配置全链路可用
+tombstones: []
+aliases: []

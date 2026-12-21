@@ -1,32 +1,43 @@
 # 机器可读 SSOT，人工编辑须过校验器：node tools/check-feature-registry.mjs
 # 状态裁决 2026-12-21：双独立子 agent（adj-a/adj-b）共识 accepted，证据见各 row（owner-doc/xbiz 锚点/test-index）；全 26 条无 REJECT。
+schema: feature-registry/v1
 module: sal
 features:
-  - id: SAL-QUOTATION-001
-    title: 销售报价单
+  - id: SAL-DASHBOARD-008
+    title: 销售看板
     status: accepted
-    owner-doc: docs/design/sales/quotation.md
-    acceptance: 报价单全生命周期可管理并转销售订单
-  - id: SAL-ORDER-002
-    title: 销售订单
-    status: accepted
-    owner-doc: docs/design/sales/ui-patterns.md
-    acceptance: 销售订单 CRUD 与审批-发货-开票链路可用
-  - id: SAL-SHIPMENT-003
-    title: 销售出库
-    status: accepted
-    owner-doc: docs/design/sales/ui-patterns.md
-    acceptance: 出库扣减可用量，可用量不足走审核回滚路径
+    owner-doc: docs/design/dashboards.md
+    acceptance: 销售看板聚合 API 与页面数据一致
   - id: SAL-INVOICE-004
     title: 销售发票
     status: accepted
     owner-doc: docs/design/sales/ui-patterns.md
     acceptance: 发票派生状态与收款核销联动正确
+  - id: SAL-ORDER-002
+    title: 销售订单
+    status: accepted
+    owner-doc: docs/design/sales/ui-patterns.md
+    acceptance: 销售订单 CRUD 与审批-发货-开票链路可用
+  - id: SAL-PRICE-009
+    title: 销售价格管理
+    status: accepted
+    owner-doc: docs/design/sales/use-cases.md
+    acceptance: 价格策略生效于订单取价
+  - id: SAL-QUOTATION-001
+    title: 销售报价单
+    status: accepted
+    owner-doc: docs/design/sales/quotation.md
+    acceptance: 报价单全生命周期可管理并转销售订单
   - id: SAL-RETURN-005
     title: 销售退货
     status: accepted
     owner-doc: docs/design/sales/returns.md
     acceptance: 已开票退货退款流程走通并反向入库
+  - id: SAL-SHIPMENT-003
+    title: 销售出库
+    status: accepted
+    owner-doc: docs/design/sales/ui-patterns.md
+    acceptance: 出库扣减可用量，可用量不足走审核回滚路径
   - id: SAL-STATE-006
     title: 销售单据状态机
     status: accepted
@@ -38,19 +49,11 @@ features:
     owner-doc: docs/design/sales/use-cases.md
     acceptance: UC-SAL 用例逐条可执行验收
     adjudication: 裁决采纳 DEPRECATE（judge-2/judge-3 多数，judge-1 少数记录 ACCEPT；2026-12-21 WI-T1）：用例规格为索引文档，UC-SAL-01..12 行为分别由 SAL-ORDER-002/SAL-SHIPMENT-003/SAL-INVOICE-004/SAL-RETURN-005/SAL-STATE-006/SAL-PRICE-009/SAL-DASHBOARD-008 全覆盖（SAL-PRICE-009 owner-doc 即本文档）；按 feature-coverage.md §2 边界警示走 deprecated 豁免通道。id/title/owner-doc/acceptance 不变。
-  - id: SAL-DASHBOARD-008
-    title: 销售看板
-    status: accepted
-    owner-doc: docs/design/dashboards.md
-    acceptance: 销售看板聚合 API 与页面数据一致
-  - id: SAL-PRICE-009
-    title: 销售价格管理
-    status: accepted
-    owner-doc: docs/design/sales/use-cases.md
-    acceptance: 价格策略生效于订单取价
   - id: SAL-WIZARD-010
     title: 引导式销售向导
     status: deprecated
     owner-doc: docs/design/crm/cpq.md
     acceptance: CPQ 向导选品-报价-下单链路可用
     adjudication: 裁决共识（judge-1/judge-2 一致，2026-12-21 WI-T1）：跨域归属迁移——实现面全在 module-crm（ErpCrmProductConfigurator + GenerateQuoteProcessor），owner-doc 为 crm/cpq.md；本行 deprecated 保留，后继行 CRM-CPQ-001 已登记 crm.features.yaml（覆盖工具按行模块扫描 impl，sal 行永远无法 full）。
+tombstones: []
+aliases: []

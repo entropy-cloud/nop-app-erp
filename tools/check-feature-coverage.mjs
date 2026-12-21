@@ -56,6 +56,7 @@ export function parseRegistries(texts) {
       if (!noComment.trim() || /^\s*#/.test(noComment)) continue;
       let m;
       if ((m = noComment.match(/^module:\s*(\S+)\s*$/))) { sawModule = true; continue; }
+      if (/^(schema|tombstones|aliases):/.test(noComment)) continue; // 信封保留键（docs/guides/registry-schema.md）；本工具只消费 id/status
       if (/^features:\s*$/.test(noComment)) continue;
       if ((m = noComment.match(/^ {2}- id:\s*(\S+)\s*$/))) {
         if (!REG_ID_RE.test(m[1])) throw new YamlError(`${file}:${lineNo} id "${m[1]}" 不符合 <MOD>-<FEATURE>-<NNN> 格式`);

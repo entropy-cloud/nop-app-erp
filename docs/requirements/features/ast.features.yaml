@@ -1,3 +1,6 @@
 # 机器可读 SSOT，人工编辑须过校验器：node tools/check-feature-registry.mjs
+schema: feature-registry/v1
 module: ast
 features: []  # 待 WI-F4 排期盘点
+tombstones: []
+aliases: []

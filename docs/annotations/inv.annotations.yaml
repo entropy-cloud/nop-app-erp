@@ -1,5 +1,6 @@
 # AI 业务注解登记面（机器可读 SSOT，人工编辑须过校验器：node tools/check-ai-annotations.mjs）
 # 规范：docs/architecture/ai-annotation-protocol.md
+schema: annotation-registry/v1
 annotations:
   - id: ANN-INV-001
     kind: rationale
@@ -16,3 +17,5 @@ annotations:
       date: '2026-12-20'
     review:
       status: pending
+tombstones: []
+aliases: []

@@ -34,11 +34,11 @@
 
 | Family | Grammar | Scope | Allocator | Registry | Lifecycle | Tombstone | Enforcement | Consumers |
 |---|---|---|---|---|---|---|---|---|
-| FEAT | `^[A-Z][A-Z0-9]*-(?:[A-Z][A-Z0-9]*)(?:_[A-Z][A-Z0-9]*)?-\d{3}$` | MOD ∈ 前缀表（canonical 大写，比较不区分大小写） | 模块 owner；在 `<mod>.features.yaml` 内顺序分配 | `docs/requirements/features/<mod>.features.yaml`（19 表） | `proposed → accepted → deprecated → retired`（`retired` 为墓碑终态） | `docs/context/id-ledger.json`（登记表无墓碑区；`deprecated` ≠ 墓碑，原行保留） | `enforced` | `check-feature-registry.mjs` · `check-feat-annotations.mjs` · `gen-test-index.mjs` · `check-feature-coverage.mjs` · `gen-flow-report.mjs` · kms `ingest-annotations.mjs` |
+| FEAT | `^[A-Z][A-Z0-9]*-(?:[A-Z][A-Z0-9]*)(?:_[A-Z][A-Z0-9]*)?-\d{3}$` | MOD ∈ 前缀表（canonical 大写，比较不区分大小写） | 模块 owner；在 `<mod>.features.yaml` 内顺序分配 | `docs/requirements/features/<mod>.features.yaml`（19 表） | `proposed → accepted → deprecated → retired`（`retired` 为墓碑终态） | `docs/requirements/features/<mod>.features.yaml` 的 `tombstones` 区（优先）；`docs/context/id-ledger.json` 为历史记录（`deprecated` ≠ 墓碑，原行保留） | `enforced` | `check-feature-registry.mjs` · `check-feat-annotations.mjs` · `gen-test-index.mjs` · `check-feature-coverage.mjs` · `gen-flow-report.mjs` · kms `ingest-annotations.mjs` |
 | TC | `^TC-[A-Z][A-Z0-9]*-\d{4}$` | MOD ∈ 前缀表；NNNN 恰 4 位 | 测试作者；模块内顺序分配（WI6 起由分配器） | `docs/testing/test-index.json`（生成物：flux spec 头 `tc:` + Java `_TC_` 类名）；`docs/testing/test-cases.yaml`（WI6 交付） | `annotated → registered（WI6）→ retired`（`retired` 为墓碑终态） | `docs/context/id-ledger.json`；WI6 登记表墓碑区落地后登记表优先 | `enforced`（标注面） | `gen-test-index.mjs` · `check-test-registry.mjs`（WI6）· `e2e-run.mjs`（WI10） |
 | ISSUE | `^ISSUE-[A-Z][A-Z0-9]*-\d{4}$` | MOD ∈ 前缀表 | issue 登记人（WI14 起） | `docs/issues/<mod>.issues.yaml`（WI14 交付，尚未存在） | `open → in-progress → resolved → closed → retired`（`retired` 为墓碑终态） | `docs/context/id-ledger.json`（WI14 登记表墓碑区落地后优先）；登记表交付前不入账本 | `declared` | `check-issues.mjs`（WI14）· `trace-query.mjs`（WI16） |
 | RUN | `^RUN-\d{8}T\d{6}Z(?:-[a-z0-9]+(?:-[a-z0-9]+)*)?$` | 无模块段（运行级 id）；跨仓引用 `<repo>:RUN-…` | 运行工具自动分配（WI12 `e2e-run.mjs`） | `test-results/<RUN-ID>/manifest.json`（WI12 交付） | `recorded → archived → retired`（`retired` 为墓碑终态） | `docs/context/id-ledger.json`（WI12 登记表墓碑区落地后优先）；登记表交付前不入账本 | `declared` | `e2e-run.mjs`（WI12）· `e2e-report.mjs`（WI12）· `trace-query.mjs`（WI16） |
-| ANN | `^ANN-[A-Z][A-Z0-9]*-\d{3}$` | MOD ∈ 前缀表 | 注解作者（AI/人）；模块内顺序分配 | `docs/annotations/<mod>.annotations.yaml`（4 表） | `pending → approved → retired`（`retired` 为墓碑终态） | `docs/context/id-ledger.json`；注解 yaml 顶层 `retired` 区（未来）优先 | `enforced` | `check-ai-annotations.mjs` · kms `ingest-annotations.mjs` |
+| ANN | `^ANN-[A-Z][A-Z0-9]*-\d{3}$` | MOD ∈ 前缀表 | 注解作者（AI/人）；模块内顺序分配 | `docs/annotations/<mod>.annotations.yaml`（4 表） | `pending → approved → retired`（`retired` 为墓碑终态） | `docs/annotations/<mod>.annotations.yaml` 的 `tombstones` 区（优先）；`docs/context/id-ledger.json` 为历史记录（旧顶层 `retired` 区已由信封取代） | `enforced` | `check-ai-annotations.mjs` · kms `ingest-annotations.mjs` |
 | UC | `^UC-[A-Z][A-Z0-9]*-\d{2,3}$` | DOMAIN ∈ 前缀表 token（大写）或已登记 legacy scope token（§3）；canonical 两位，三位为 legacy | 域设计者；在 `docs/design/<domain>/use-cases.md` 顺序分配 | `docs/design/<domain>/use-cases.md` 的 `## UC-…` 定义行（19 份） | `defined → deprecated → retired`（`retired` 为墓碑终态） | `docs/context/id-ledger.json`（use-cases.md 无墓碑区） | `enforced` | `tools/use-case-map.cjs` · `action-auth.xml` 的 `app:useCases` · 测试注释 |
 | US | `^US-[A-Z][A-Z0-9]*-\d{2}$` | 域缩写（12 个已登记 legacy token，§3）；canonical MOD crosswalk 归 WI9 | 需求作者；在定义表内顺序分配 | `docs/requirements/2026-09-22-erp-user-stories.md` 定义表 | `defined → deprecated → retired`（`retired` 为墓碑终态） | `docs/context/id-ledger.json` | `enforced` | `docs/analysis/2026-09-22-erp-user-story-gap-analysis.md` · 各域 design/plan 引用 |
 | WI | `^(?:WI\d+\|WI-[A-Z][A-Z0-9]*)$` | roadmap 文件内序号；无模块段 | roadmap 作者；文件内递增（跨 milestone 不重置） | `docs/roadmaps/*.md` 的工作项行/标题（4 份） | `open → closed（[x]）→ retired`（`retired` 为墓碑终态） | `docs/context/id-ledger.json`（键 `<roadmap-stem>:<label>`） | `enforced` | `plan-status.mjs --roadmap` · `commit-plan.mjs` · `docs/plans/**` frontmatter `work-item:`（report-only） |
@@ -90,8 +90,11 @@
 
 ### 4.2 墓碑必填字段
 
-`family`、`key`、`state`、`reason`、`date`、`owner` 必填；`successor` 可选。
+登记表墓碑区（信封 `tombstones`，记录 schema 见 `docs/guides/registry-schema.md` §3）**优先**；`docs/context/id-ledger.json` 是历史记录。
 
+`key`、`state`、`reason`、`date`、`owner` 必填；`family` 由载体结构提供（账本按族分区、单族登记表由 kind 声明），显式写出时必须与载体族一致；`successor` 在 `state: superseded` 时必填，`state: retired` 时可省略。
+
+- `state` 枚举仅 `retired | superseded`；`deprecated` 不是墓碑（§4.1），出现在墓碑区即违规。
 - `successor` 必须可解析（active / 墓碑 / 经别名可达）且不得自指。
 - 同一 id 在登记表墓碑与账本墓碑中同时存在时必须一致（`state` 与 `successor`）；冲突即红。
 - 墓碑只由工具写入（§5.2），禁止手写。
@@ -179,6 +182,8 @@ npm run check:id-lifecycle:self-test
 ## 6. 族证据指针（2026-12-21 实仓复核）
 
 以下计数均可用给出的命令复跑；不引用聊天结论。
+
+> ID 登记表的统一信封（`schema` / `tombstones` / `aliases`、kind 表、确定性排序）见 `docs/guides/registry-schema.md`；本节只描述各族登记面与计数。
 
 - **FEAT**：19 份登记表 / 27 条（24 `accepted` / 2 `deprecated`：`SAL-USECASE-007`、`SAL-WIZARD-010` / 1 `proposed`：`CRM-CPQ-001`）。样本 `SAL-ORDER-002`。定义点 `docs/requirements/features/*.features.yaml`；引用点 flux spec 头 `feat:`（18 个 spec）；校验器 `tools/check-feature-registry.mjs`、`tools/check-ai-annotations.mjs`；消费方 `tools/gen-test-index.mjs`、`tools/check-feature-coverage.mjs`、`tools/gen-flow-report.mjs`。legacy 形态：无。
 - **TC**：`docs/testing/test-index.json` 有 `fluxSpecs` 45 条（FIN 24 / INV 12 / SAL 9），`unitTests` 0 条；Java `_TC_` 类名 0 个。样本 `TC-FIN-0002`。定义点 flux spec 头 `tc:`；生成器 `tools/gen-test-index.mjs`；`docs/testing/test-cases.yaml` 尚未存在（WI6）。

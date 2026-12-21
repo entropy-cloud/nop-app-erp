@@ -22,7 +22,10 @@
 
 ### 2.1 注记 schema
 
+登记表采用统一信封（`schema` / `tombstones` / `aliases` 三个保留顶层键 + `annotations` payload），规范见 `docs/guides/registry-schema.md`；`ANN` 的墓碑承载面以登记表 `tombstones` 区为准，账本为历史记录。
+
 ```yaml
+schema: annotation-registry/v1   # 信封 schema id（docs/guides/registry-schema.md）
 annotations:
   - id: ANN-<MOD>-<NNN>          # MOD ∈ 前缀表 20 token；NNN 三位数字，模块内顺序分配
     kind: rationale | risk | derived
@@ -42,6 +45,8 @@ annotations:
       status: pending | approved
       reviewer: <人工 reviewer 标识>   # approved 时必填
       date: YYYY-MM-DD
+tombstones: []                   # 墓碑区：state ∈ {retired, superseded}
+aliases: []                      # 别名区：from → to（单向、无环、源不得 active）
 ```
 
 ### 2.2 格式正反例

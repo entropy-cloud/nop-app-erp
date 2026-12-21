@@ -20,7 +20,7 @@ import { readFile, readdir, writeFile } from 'fs/promises';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { existsSync } from 'fs';
-import { load as yamlLoad } from './vendor/js-yaml.mjs';
+import { parseRegistry, validateRegistry, validateTombstones, validateAliases, cmpCodeUnit } from './lib/registry.mjs';
 
 const __dirname = fileURLToPath(new URL('.', import.meta.url));
 const rootDir = path.join(__dirname, '..');
@@ -44,6 +44,7 @@ const LEDGER_MODES = new Set(['yes', 'no', 'never']);
 const FEAT_STATUSES = new Set(['proposed', 'accepted', 'deprecated']);
 const LEDGER_SCHEMA = 'id-ledger/v1';
 const APPEND_ONLY_NOTE = 'append-only: written only by tools/check-id-lifecycle.mjs (--update union, --retire, --alias); never hand-edit and never delete entries';
+const STRICT = true; // WI2 Phase 4：23 份登记表已迁移，严格模式生效（docs/guides/registry-schema.md §5）。
 
 class InputError extends Error {}
 
@@ -243,12 +244,14 @@ export function validateFeatures(files, cfg, violations) {
   const seen = new Map();
   for (const { name, text } of files) {
     const stem = path.basename(name).replace(/\.features\.yaml$/, '');
-    let doc;
-    try { doc = yamlLoad(text); } catch (e) { violations.push(`${name}: YAML 不可解析: ${e.message}`); continue; }
-    if (!doc || typeof doc !== 'object') { violations.push(`${name}: 顶层必须是映射`); continue; }
+    let reg;
+    try { reg = parseRegistry(text, { kind: 'feature-registry', file: name }); }
+    catch (e) { violations.push(`${name}: 登记表不可解析: ${e.message}`); continue; }
+    const doc = reg.doc;
+    violations.push(...validateRegistry(reg, { kind: 'feature-registry', file: name, strict: STRICT }).violations);
     if (doc.module !== stem) violations.push(`${name}: module "${doc.module}" 与文件名 "${stem}" 不一致`);
     if (!cfgIsPrefix(cfg, stem)) violations.push(`${name}: 模块 "${stem}" 不在前缀表`);
-    if (!Array.isArray(doc.features)) { violations.push(`${name}: features 必须是数组`); continue; }
+    if (!Array.isArray(doc.features)) continue; // 共享库已报 payload 键类型
     for (const f of doc.features) {
       if (!f || typeof f.id !== 'string') { violations.push(`${name}: feature 条目缺字符串 id`); continue; }
       const id = f.id;
@@ -258,7 +261,7 @@ export function validateFeatures(files, cfg, violations) {
         if (mod && mod.toUpperCase() !== stem.toUpperCase()) violations.push(`${name}: FEAT id 模块段 ${mod} 与文件模块 ${stem} 不一致`);
         if (mod && !scopeAccepted('FEAT', mod, cfg)) violations.push(`${name}: FEAT id 模块段 ${mod} 不在前缀表`);
       }
-      if (seen.has(id)) violations.push(`${name}: FEAT id 重复: ${id}（先见于 ${seen.get(id)}）`);
+      if (seen.has(id)) { if (seen.get(id) !== name) violations.push(`${name}: FEAT id 重复: ${id}（先见于 ${seen.get(id)}）`); }
       else seen.set(id, name);
       if (typeof f.status !== 'string' || !FEAT_STATUSES.has(f.status)) violations.push(`${name}: FEAT ${id} status 非法: ${JSON.stringify(f.status)}（允许 proposed|accepted|deprecated）`);
       active.add(id);
@@ -273,13 +276,14 @@ export function validateAnnotations(files, cfg, violations) {
   const seen = new Map();
   for (const { name, text } of files) {
     const stem = path.basename(name).replace(/\.annotations\.yaml$/, '');
-    let doc;
-    try { doc = yamlLoad(text); } catch (e) { violations.push(`${name}: YAML 不可解析: ${e.message}`); continue; }
-    if (!doc || typeof doc !== 'object') { violations.push(`${name}: 顶层必须是映射`); continue; }
+    let reg;
+    try { reg = parseRegistry(text, { kind: 'annotation-registry', file: name }); }
+    catch (e) { violations.push(`${name}: 登记表不可解析: ${e.message}`); continue; }
+    const doc = reg.doc;
+    violations.push(...validateRegistry(reg, { kind: 'annotation-registry', file: name, strict: STRICT }).violations);
     if (!cfgIsPrefix(cfg, stem)) violations.push(`${name}: 模块 "${stem}" 不在前缀表`);
     const records = doc.annotations;
-    if (!Array.isArray(records)) { violations.push(`${name}: 缺 annotations 列表`); }
-    else for (const rec of records) {
+    if (Array.isArray(records)) for (const rec of records) {
       if (!rec || typeof rec.id !== 'string') { violations.push(`${name}: 注解条目缺字符串 id`); continue; }
       if (!cfg.families.get('ANN').re.test(rec.id)) violations.push(`${name}: ANN id 语法坏: ${rec.id}`);
       else {
@@ -287,15 +291,13 @@ export function validateAnnotations(files, cfg, violations) {
         if (mod && mod.toUpperCase() !== stem.toUpperCase()) violations.push(`${name}: ANN id 模块段 ${mod} 与文件模块 ${stem} 不一致`);
         if (mod && !scopeAccepted('ANN', mod, cfg)) violations.push(`${name}: ANN id 模块段 ${mod} 不在前缀表`);
       }
-      if (seen.has(rec.id)) violations.push(`${name}: ANN id 重复: ${rec.id}（先见于 ${seen.get(rec.id)}）`);
+      if (seen.has(rec.id)) { if (seen.get(rec.id) !== name) violations.push(`${name}: ANN id 重复: ${rec.id}（先见于 ${seen.get(rec.id)}）`); }
       else seen.set(rec.id, name);
       active.add(rec.id);
     }
-    if (Array.isArray(doc.retired)) {
-      for (const t of doc.retired) {
-        if (!t || typeof t.id !== 'string') { violations.push(`${name}: retired 条目缺字符串 id`); continue; }
-        tombstones.push({ family: 'ANN', key: t.id, state: t.state || 'retired', reason: t.reason, successor: t.successor || null, date: t.date, owner: t.owner, source: name });
-      }
+    for (const t of reg.tombstones) {
+      if (!t || typeof t !== 'object') continue; // 共享库已报记录 schema
+      tombstones.push({ family: 'ANN', key: t.key, state: t.state, reason: t.reason, successor: t.successor ?? null, date: t.date, owner: t.owner, source: name });
     }
   }
   return { active, tombstones };
@@ -458,14 +460,16 @@ export function parseLedgerText(text) {
       issued.add(id);
     }
     const tombstones = new Map();
-    for (const t of val.tombstones || []) {
-      if (!t || typeof t.key !== 'string') { errors.push(`${LEDGER_DOC}: ${fam} 墓碑缺 key`); continue; }
+    const tombRes = validateTombstones(val.tombstones || [], { family: fam, file: LEDGER_DOC });
+    errors.push(...tombRes.violations);
+    for (const t of tombRes.records) {
       if (tombstones.has(t.key)) errors.push(`${LEDGER_DOC}: ${fam} 墓碑重复 ${t.key}`);
-      tombstones.set(t.key, { family: fam, key: t.key, state: t.state, reason: t.reason, successor: t.successor ?? null, date: t.date, owner: t.owner, source: 'ledger' });
+      tombstones.set(t.key, { ...t, family: fam, source: 'ledger' });
     }
     const aliases = new Map();
-    for (const a of val.aliases || []) {
-      if (!a || typeof a.from !== 'string' || typeof a.to !== 'string') { errors.push(`${LEDGER_DOC}: ${fam} 别名缺 from/to`); continue; }
+    const aliasRes = validateAliases(val.aliases || [], { family: fam, file: LEDGER_DOC });
+    errors.push(...aliasRes.violations);
+    for (const a of aliasRes.records) {
       if (aliases.has(a.from)) errors.push(`${LEDGER_DOC}: ${fam} 别名源重复 ${a.from}`);
       aliases.set(a.from, a.to);
     }
@@ -479,9 +483,9 @@ export function serializeLedger(ledger) {
   for (const fam of [...ledger.families.keys()].sort()) {
     const f = ledger.families.get(fam);
     families[fam] = {
-      aliases: [...f.aliases.entries()].sort(([a], [b]) => a.localeCompare(b)).map(([from, to]) => ({ family: fam, from, to })),
+      aliases: [...f.aliases.entries()].sort(([a], [b]) => cmpCodeUnit(a, b)).map(([from, to]) => ({ family: fam, from, to })),
       issued: [...f.issued].sort(),
-      tombstones: [...f.tombstones.values()].sort((a, b) => a.key.localeCompare(b.key)).map((t) => ({
+      tombstones: [...f.tombstones.values()].sort((a, b) => cmpCodeUnit(a.key, b.key)).map((t) => ({
         family: fam,
         key: t.key,
         state: t.state,
@@ -928,8 +932,8 @@ export function selfTest() {
   {
     const cfg = fixtureCfg();
     const v = [];
-    const feat = validateFeatures([{ name: 'sal.features.yaml', text: 'module: sal\nfeatures:\n  - id: SAL-ORDER-001\n    status: accepted\n' }], cfg, v);
-    const ann = validateAnnotations([{ name: 'sal.annotations.yaml', text: 'annotations:\n  - id: ANN-SAL-001\n' }], cfg, v);
+    const feat = validateFeatures([{ name: 'sal.features.yaml', text: 'schema: feature-registry/v1\nmodule: sal\nfeatures:\n  - id: SAL-ORDER-001\n    status: accepted\ntombstones: []\naliases: []\n' }], cfg, v);
+    const ann = validateAnnotations([{ name: 'sal.annotations.yaml', text: 'schema: annotation-registry/v1\nannotations:\n  - id: ANN-SAL-001\ntombstones: []\naliases: []\n' }], cfg, v);
     const uc = validateUseCases([{ name: 'docs/design/sales/use-cases.md', text: '## UC-SAL-01 下单\n' }], cfg, v);
     const us = validateUserStories('| US-PO-01 | x |\n', cfg, v);
     const wi = validateRoadmaps([{ name: 'sales-roadmap.md', text: '- [ ] WI1 事项\n' }], cfg, v);

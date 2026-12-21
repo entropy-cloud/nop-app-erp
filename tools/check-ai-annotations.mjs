@@ -19,12 +19,14 @@
 //       anchors 至少一项且全部命中权威集（孤儿锚点 = 结构性违规，语义同 WI-F4 孤儿 ID）；
 //       source.file 必须存在；provenance/review 形状强制；review.status ∈ pending|approved。
 // 退出码：结构性违规 = 1；通过（pending 人审缺口 report-only）= 0；用法错/操作性失败 = 2。
-// 零新增依赖（node 内置 + 受限手写 YAML 子集解析；YAML 面仅本仓登记文件的固定形状）。
+// 零新增依赖：注记登记表读取/信封结构归共享库 tools/lib/registry.mjs（kind annotation-registry）；
+// 本文件保留 parseYamlSubset 仅用于非登记表输入 docs/references/xdef-annotations.yaml（边界见 §6）。
 
 import { readFile, readdir } from 'fs/promises';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { existsSync } from 'fs';
+import { parseRegistry, validateRegistry as validateEnvelope, RegistryError } from './lib/registry.mjs';
 
 const __dirname = fileURLToPath(new URL('.', import.meta.url));
 const rootDir = path.join(__dirname, '..');
@@ -39,11 +41,12 @@ const ORM_GLOB_PREFIX = 'module-';
 const ORM_SUFFIX = '/model';
 const KINDS = ['rationale', 'risk', 'derived'];
 const REVIEW_STATUS = ['pending', 'approved'];
+const STRICT = true; // WI2 Phase 4：23 份登记表已迁移，严格模式生效（docs/guides/registry-schema.md §5）。
 
 class YamlError extends Error {}
 class InputError extends Error {}
 
-// ---------------- 受限 YAML 子集解析（固定形状：map / list / inline flow-map / 标量） ----------------
+// ---------------- 受限 YAML 子集解析（仅非登记表输入：xdef-annotations.yaml） ----------------
 
 function stripComment(line) {
   let out = '';
@@ -413,10 +416,13 @@ async function runDefault() {
   for (const f of annFiles) {
     const mod = path.basename(f, '.annotations.yaml');
     if (!prefixes.has(mod)) { violations.push(`${f} 模块名 ${mod} 不在前缀表`); continue; }
-    let doc;
-    try { doc = parseYamlSubset(await readFile(path.join(rootDir, f), 'utf8'), f); }
+    let reg;
+    try { reg = parseRegistry(await readFile(path.join(rootDir, f), 'utf8'), { kind: 'annotation-registry', file: f }); }
     catch (e) { violations.push(`${f} 不可解析: ${e.message}`); continue; }
-    const records = doc.annotations;
+    const env = validateEnvelope(reg, { kind: 'annotation-registry', file: f, strict: STRICT });
+    violations.push(...env.violations);
+    for (const w of env.warnings) console.log(w);
+    const records = reg.doc.annotations;
     if (!Array.isArray(records) || records.length === 0) { violations.push(`${f} 缺 annotations 列表（登记面须显式，空文件用空列表）`); continue; }
     counts[mod] = records.length;
     const seen = validateAnnotations(records, mod, f, ctx, violations);
@@ -497,6 +503,9 @@ function selfTest() {
     threw = null;
     try { parseYamlSubset('', 'empty.annotations.yaml'); } catch (e) { threw = e; }
     assert(threw instanceof YamlError, '(10) 空文档应抛 YamlError');
+    threw = null;
+    try { parseRegistry('annotations: [unclosed\n', { kind: 'annotation-registry', file: 'bad.annotations.yaml' }); } catch (e) { threw = e; }
+    assert(threw instanceof RegistryError, '(10) 注记登记表坏 YAML 应抛 RegistryError');
   }
   // (11) MOD 不在前缀表
   {

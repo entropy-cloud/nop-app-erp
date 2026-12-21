@@ -24,6 +24,7 @@
     "check:state-machine-proofs:self-test": "node tools/check-state-machine-proofs.mjs --self-test",
     "check:proof-kernel-sync": "node tools/check-proof-kernel-sync.mjs",
     "extract:state-machines": "node tools/extract-state-machines.mjs",
+    "check:registry-lib:self-test": "node tools/lib/registry.mjs --self-test",
     "check:feature-registry": "node tools/check-feature-registry.mjs",
     "check:feature-registry:self-test": "node tools/check-feature-registry.mjs --self-test",
     "check:feat-annotations": "node tools/check-feat-annotations.mjs",
@@ -40,7 +41,7 @@
     "check:ai-annotations:self-test": "node tools/check-ai-annotations.mjs --self-test",
     "check:id-lifecycle": "node tools/check-id-lifecycle.mjs",
     "check:id-lifecycle:self-test": "node tools/check-id-lifecycle.mjs --self-test",
-    "check:traceability": "npm run check:feature-registry && npm run check:feat-annotations && npm run check:test-index && npm run check:feature-coverage && npm run check:proof-kernel-sync && npm run check:state-machine-proofs:self-test && npm run check:flow-report && npm run check:ai-annotations:self-test && npm run check:id-lifecycle && npm run check:id-lifecycle:self-test"
+    "check:traceability": "npm run check:registry-lib:self-test && npm run check:feature-registry && npm run check:feat-annotations && npm run check:test-index && npm run check:feature-coverage && npm run check:proof-kernel-sync && npm run check:state-machine-proofs:self-test && npm run check:flow-report && npm run check:ai-annotations:self-test && npm run check:id-lifecycle && npm run check:id-lifecycle:self-test"
   },
   "devDependencies": {
     "js-yaml": "^5.4.3",
