@@ -1,6 +1,6 @@
 # Roadmap：特性追溯 follow-up（traceability follow-ups）
 
-> **Status**: active
+> **Status**: done（2026-12-21 收口：10/10 checkbox 全勾；WI-T2 test-side promotion 与 WI-T9 en-cleanup 均以显式 defer 裁定收口，残余评审数据面由 kms consistency-report 计数器承载）
 > **来源**：feature-traceability-model-governance-roadmap（done，2026-12-21）收口总结的未修复发现 + 双独立子 agent 裁决残余，经协调会话自动排期登记。
 > **验收权威**：各行 Owner / Deliverable 所指；不在本文件复述业务规则。
 
