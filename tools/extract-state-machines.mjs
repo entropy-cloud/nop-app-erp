@@ -237,10 +237,11 @@ for (const dBean of dDoc.beans) {
   }
   const src = readFileSync(srcByBean.get(beanName), 'utf8');
   let declaredAdded = 0;
+  const declaredEdges = edges.length ? extractDeclaredEdges(src, constIndex) : [];
   if (INCLUDE_DECLARED && edges.length) {
     // 声明边并入：D 守卫表不含无守卫的算法写（如 DRAFT->PLANNED），而 transitions() 是 SM 自己的契约。
     const seenEdge = new Set(edges.map((e) => `${e.event}|${e.from}|${e.to}`));
-    for (const e of extractDeclaredEdges(src, constIndex)) {
+    for (const e of declaredEdges) {
       const k = `${e.event}|${e.from}|${e.to}`;
       if (seenEdge.has(k)) continue;
       seenEdge.add(k);
@@ -264,6 +265,17 @@ for (const dBean of dDoc.beans) {
   const terminals = extractTerminals(src, constIndex);
   const states = new Set(edges.flatMap((t) => [t.from, t.to]));
   const bean = { beanName, edges, initials, terminals, states, edgesInferred };
+  // declared-only：从 initial 不可达、且不被 transitions() 声明边引用的状态（死枚举候选）。
+  // 只登记在 coverage 里，不改模型/不改 schema；P1 的排除是登记的 successor。
+  const startState = initials.length ? initials[0] : inferInitial(bean);
+  const reachable = new Set([startState]);
+  const stack = [startState];
+  while (stack.length) {
+    const cur = stack.pop();
+    for (const e of edges) if (e.from === cur && !reachable.has(e.to)) { reachable.add(e.to); stack.push(e.to); }
+  }
+  const declaredStates = new Set(declaredEdges.flatMap((e) => [e.from, e.to]));
+  const declaredOnly = [...states].filter((st) => !reachable.has(st) && !declaredStates.has(st)).sort();
   const xml = toFsmXml(bean, dSha256);
   writeFileSync(path.join(OUT_DIR, `${beanName}.fsm.xml`), xml);
   okCount++;
@@ -273,7 +285,8 @@ for (const dBean of dDoc.beans) {
     initial: initials.length ? initials : inferInitial(bean),
     terminals: terminals.length ? terminals : inferTerminal(bean),
     finalInferred: !terminals.length, initialInferred: !initials.length, edgesInferred,
-    ...(INCLUDE_DECLARED ? { declaredAdded } : {}) });
+    ...(INCLUDE_DECLARED ? { declaredAdded } : {}),
+    ...(declaredOnly.length ? { declaredOnly } : {}) });
 }
 
 writeFileSync(path.join(OUT_DIR, 'coverage-report.json'),
