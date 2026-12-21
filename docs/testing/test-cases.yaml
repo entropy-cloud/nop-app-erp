@@ -296,6 +296,45 @@ testCases:
     owner: inv
     issue: []
     status: active
+  - id: TC-PUR-0001
+    features:
+      - PUR-ORDER-007
+      - PUR-RECEIVE-002
+    type: e2e
+    automation: manual
+    owner: pur
+    issue: []
+    status: active
+    rationale: 该 UC 尚无自动化 spec，归 WI13/WI23-WI25 后续回溯；features 依据：UC-PUR-03「收货→入库单审核」对应 PUR-RECEIVE-002；已入库数量/未交量派生与订单不自动关闭对应 PUR-ORDER-007
+  - id: TC-PUR-0002
+    features:
+      - PUR-INVOICE-008
+    type: e2e
+    automation: manual
+    owner: pur
+    issue: []
+    status: active
+    rationale: 该 UC 尚无自动化 spec，归 WI13/WI23-WI25 后续回溯；features 依据：UC-PUR-05 涉及机制 three-way-match.md §价格差异/§不匹配处理策略，对应 PUR-INVOICE-008
+  - id: TC-PUR-0003
+    features:
+      - PUR-INVOICE-008
+      - PUR-RECEIVE-002
+    type: e2e
+    automation: manual
+    owner: pur
+    issue: []
+    status: active
+    rationale: 该 UC 尚无自动化 spec，归 WI13/WI23-WI25 后续回溯；features 依据：UC-PUR-06 的数量差异/短收容差对应 PUR-INVOICE-008，「按实际入库过账」对应 PUR-RECEIVE-002
+  - id: TC-PUR-0004
+    features:
+      - PUR-ORDER-007
+      - PUR-SOURCING-004
+    type: e2e
+    automation: manual
+    owner: pur
+    issue: []
+    status: active
+    rationale: 该 UC 尚无自动化 spec，归 WI13/WI23-WI25 后续回溯；features 依据：UC-PUR-08 请购审核后转订单对应 PUR-SOURCING-004；订单行继承与已转订单幂等标记对应 PUR-ORDER-007
   - id: TC-SAL-0001
     features:
       - SAL-RETURN-005

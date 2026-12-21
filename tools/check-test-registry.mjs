@@ -30,6 +30,7 @@ const rootDir = path.join(__dirname, '..');
 const TEST_CASES = 'docs/testing/test-cases.yaml';
 const TEST_INDEX = 'docs/testing/test-index.json';
 const FEATURES_DIR = 'docs/requirements/features';
+const CASE_DOCS_DIR = 'docs/testing/cases';
 const SPEC_DOC = 'docs/context/id-namespaces.md';
 const PREFIX_DOC = 'docs/context/feature-module-prefixes.md';
 const LEDGER_DOC = 'docs/context/id-ledger.json';
@@ -40,18 +41,48 @@ const TYPES = new Set(['e2e', 'unit', 'integration']);
 const AUTOMATIONS = new Set(['automated', 'manual']);
 const STATUSES = new Set(['active', 'deprecated', 'retired']);
 
+// 用例文档 grammar（唯一语法权威：docs/design/test-case-authoring-guide.md §3）
+const CASE_META_FIELDS = ['角色', '前置数据', '入口', '复测频率', '自动化指针', '录屏指针', '关联 issue', '评审状态'];
+const CASE_SECTIONS = ['步骤', '可观察期望', '清理'];
+const CASE_FREQ_RE = /^(on-change|per-release|quarterly|monthly|ad-hoc)（([^|]+)）$/;
+const CASE_REVIEW_APPROVED_RE = /^approved（reviewer: ([A-Za-z0-9][A-Za-z0-9._-]*), date: (\d{4})-(\d{2})-(\d{2})）$/;
+const CASE_SCREENING_PENDING = 'pending:WI11';
+const CASE_SPEC_PATH_RE = /^[A-Za-z0-9_./-]+\.flux-spec\.ts$/;
+const CASE_ISSUE_LIST_RE = /^\[\]$|^\[ISSUE-[A-Z][A-Z0-9]*-\d{4}(?:, ISSUE-[A-Z][A-Z0-9]*-\d{4})*\]$/;
+
 class InputError extends Error {}
 
 const nonEmpty = (v) => typeof v === 'string' && v.trim() !== '';
 const modOf = (id) => String(id).split('-')[0] || '';
 const tcModOf = (id) => String(id).split('-')[1] || '';
 
+// 按未转义的 `|` 切分表格行；`\|` 还原为值内的字面 `|`（指南 §3.2）。
+function splitTableRow(line) {
+  const s = String(line).trim();
+  if (!s.startsWith('|') || !s.endsWith('|')) return null;
+  const cells = [];
+  let cur = '';
+  for (let i = 1; i < s.length - 1; i++) {
+    const ch = s[i];
+    if (ch === '\\' && s[i + 1] === '|') { cur += '|'; i++; continue; }
+    if (ch === '|') { cells.push(cur.trim()); cur = ''; continue; }
+    cur += ch;
+  }
+  cells.push(cur.trim());
+  return cells;
+}
+
+function isRealDate(y, m, d) {
+  const dt = new Date(Date.UTC(Number(y), Number(m) - 1, Number(d)));
+  return dt.getUTCFullYear() === Number(y) && dt.getUTCMonth() === Number(m) - 1 && dt.getUTCDate() === Number(d);
+}
+
 // ---------------- 核心校验（纯函数，--self-test 复用） ----------------
 
 export function checkRegistry(inputs, cfg) {
   const violations = [];
   const reportOnly = [];
-  const counts = { entries: 0, active: 0, deprecated: 0, retired: 0, specs: 0, unitTests: 0, gaps: 0, aliases: 0, ledgerAliases: 0 };
+  const counts = { entries: 0, active: 0, deprecated: 0, retired: 0, specs: 0, unitTests: 0, gaps: 0, aliases: 0, ledgerAliases: 0, caseDocs: 0, caseEntries: 0 };
   const name = TEST_CASES;
   const tcRe = cfg.families.get('TC')?.re;
   const featRe = cfg.families.get('FEAT')?.re;
@@ -193,6 +224,131 @@ export function checkRegistry(inputs, cfg) {
     if (!aliasFrom.has(from)) violations.push(`${LEDGER_DOC}: TC 别名不在登记表 aliases 区（账本不得超前于分配面）: ${from}`);
   }
 
+  // 用例文档一致性（WI8）：身份、唯一性、8 行元数据表、受控词表、指针交叉核对。
+  const caseResult = checkCaseDocs(inputs.caseDocs || [], { tcRe, entryById, specByTc });
+  violations.push(...caseResult.violations);
+  reportOnly.push(...caseResult.reportOnly);
+  counts.caseDocs = caseResult.counts.docs;
+  counts.caseEntries = caseResult.counts.entries;
+
+  return { violations, reportOnly, counts };
+}
+
+// ---------------- 用例文档扫描（docs/testing/cases/*.test-cases.md） ----------------
+// 语法权威：docs/design/test-case-authoring-guide.md §3；本函数逐字实现其结构规则。
+// 语义类要求（步骤可执行、期望可查证）由人工评审，不在本函数伪装成机械检查。
+
+export function checkCaseDocs(caseDocs, { tcRe, entryById, specByTc }) {
+  const violations = [];
+  const reportOnly = [];
+  const counts = { docs: 0, entries: 0 };
+  const seen = new Map(); // TC → 首次出现的文档
+
+  for (const doc of Array.isArray(caseDocs) ? caseDocs : []) {
+    const name = doc && typeof doc.name === 'string' ? doc.name : `${CASE_DOCS_DIR}/<unknown>`;
+    counts.docs++;
+    const lines = String(doc && doc.text != null ? doc.text : '').split(/\r?\n/);
+
+    // 条目 = 以 `## <TC...>` 开头的二级标题；任何 `##` 标题结束上一条目（附录章节因此合法）。
+    const starts = [];
+    for (let i = 0; i < lines.length; i++) {
+      const m = /^##\s+(TC-\S+)(?:\s+(.*))?$/.exec(lines[i]);
+      if (m) starts.push({ i, id: m[1], title: (m[2] || '').trim() });
+    }
+    for (const st of starts) {
+      let end = lines.length;
+      for (let j = st.i + 1; j < lines.length; j++) if (/^##\s/.test(lines[j])) { end = j; break; }
+      const block = lines.slice(st.i + 1, end);
+      const at = (m) => violations.push(`${name}: ${st.id}: ${m}`);
+      counts.entries++;
+
+      if (!st.title) at('条目标题为空');
+      if (tcRe && !tcRe.test(st.id)) at('TC id 语法坏');
+      if (seen.has(st.id)) at(`TC 重复（另见 ${seen.get(st.id)}）`);
+      else seen.set(st.id, name);
+
+      const entry = entryById.get(st.id);
+      if (!entry) at(`TC 未在登记表登记: ${st.id}`);
+      else if (entry.status !== 'active') at(`TC 不是 active: ${st.id}（status=${entry.status}）`);
+
+      // 收集元数据行与小节内容。
+      const metaLines = [];
+      const sections = [];
+      let section = null;
+      for (const line of block) {
+        const t = line.trim();
+        if (t === '') continue;
+        if (t.startsWith('### ')) {
+          section = { name: t.slice(4).trim(), lines: [] };
+          sections.push(section);
+          continue;
+        }
+        if (section) section.lines.push(line);
+        else metaLines.push(t);
+      }
+
+      // 元数据表：表头 + 分隔行 + 恰好 8 行。
+      if (metaLines[0] !== '| 字段 | 内容 |') at(`元数据表头必须逐字为 "| 字段 | 内容 |": ${JSON.stringify(metaLines[0] ?? '')}`);
+      if (metaLines[1] !== '|---|---|') at(`元数据分隔行必须逐字为 "|---|---|": ${JSON.stringify(metaLines[1] ?? '')}`);
+      const rows = metaLines.slice(2);
+      if (rows.length !== CASE_META_FIELDS.length) at(`元数据表必须恰好 ${CASE_META_FIELDS.length} 行（得到 ${rows.length}）`);
+      const parsed = [];
+      for (const row of rows) {
+        const cells = splitTableRow(row);
+        if (!cells || cells.length !== 2) { at(`元数据行坏（应为 | 字段 | 内容 | 且值内 | 转义为 \\|）: ${row}`); continue; }
+        parsed.push(cells);
+      }
+      const meta = new Map();
+      for (const [field, value] of parsed) {
+        if (meta.has(field)) at(`元数据字段重复: ${field}`);
+        else meta.set(field, value);
+      }
+      parsed.forEach(([field], k) => {
+        const expected = CASE_META_FIELDS[k];
+        if (field !== expected) at(`元数据字段顺序错误（第 ${k + 1} 行应为 ${expected}，得到 ${field}）`);
+      });
+      for (const [field, value] of parsed) if (!value) at(`元数据字段 ${field} 内容为空`);
+
+      const get = (f) => meta.get(f) ?? '';
+      const freq = get('复测频率');
+      if (freq && !CASE_FREQ_RE.test(freq)) at(`复测频率非法: ${JSON.stringify(freq)}（应为 <on-change|per-release|quarterly|monthly|ad-hoc>（<一句 rationale>））`);
+      const review = get('评审状态');
+      if (review && review !== 'pending') {
+        const m = CASE_REVIEW_APPROVED_RE.exec(review);
+        if (!m) at(`评审状态非法: ${JSON.stringify(review)}（允许 pending | approved（reviewer: <id>, date: YYYY-MM-DD））`);
+        else if (!isRealDate(m[2], m[3], m[4])) at(`评审状态日期非法: ${review}`);
+      }
+      const screening = get('录屏指针');
+      if (screening && screening !== CASE_SCREENING_PENDING) at(`录屏指针在 WI11 前必须为 ${CASE_SCREENING_PENDING}: ${JSON.stringify(screening)}`);
+      const issue = get('关联 issue');
+      if (issue) {
+        if (!CASE_ISSUE_LIST_RE.test(issue)) at(`关联 issue 语法坏: ${JSON.stringify(issue)}（应为 [] 或 [ISSUE-<MOD>-<NNNN>, ...]）`);
+        else if (issue !== '[]') at(`WI14 前关联 issue 必须为空列表: ${JSON.stringify(issue)}`);
+      }
+      const auto = get('自动化指针');
+      if (auto && entry) {
+        if (entry.automation === 'manual') {
+          if (auto !== 'manual') at(`登记表 automation=manual，自动化指针必须为 manual: ${JSON.stringify(auto)}`);
+        } else if (entry.automation === 'automated') {
+          if (auto === 'manual') at('登记表 automation=automated，自动化指针不得为 manual');
+          else if (!CASE_SPEC_PATH_RE.test(auto)) at(`自动化指针语法坏（应为 .flux-spec.ts 仓库相对路径）: ${JSON.stringify(auto)}`);
+          else {
+            const spec = specByTc.get(st.id);
+            if (!spec) at(`TC 无 test-index flux spec，自动化指针不可解析: ${auto}`);
+            else if (spec.file !== auto) at(`自动化指针 ≠ test-index spec: ${auto} ≠ ${spec.file}`);
+          }
+        }
+      }
+
+      // 三个小节：固定顺序、各至少一行内容。
+      const got = sections.map((s) => s.name);
+      for (let k = 0; k < Math.max(got.length, CASE_SECTIONS.length); k++) {
+        if (got[k] !== CASE_SECTIONS[k]) at(`小节顺序/集合错误（第 ${k + 1} 节应为 ${CASE_SECTIONS[k] ?? '（无）'}，得到 ${got[k] ?? '（无）'}）`);
+      }
+      for (const s of sections) if (!s.lines.some((l) => l.trim() !== '')) at(`小节 ${s.name} 内容为空`);
+    }
+  }
+
   return { violations, reportOnly, counts };
 }
 
@@ -211,7 +367,15 @@ async function loadInputs() {
   if (spec.errors.length) throw new InputError(`${SPEC_DOC}: ${spec.errors.join('; ')}`);
   const prefixes = parsePrefixes(await readFile(path.join(rootDir, PREFIX_DOC), 'utf8'));
   if (!prefixes.size) throw new InputError(`无法从前缀表解析 token: ${PREFIX_DOC}`);
-  return { inputs: { registryText, testIndexText, featureFiles, ledgerText }, cfg: { families: spec.families, prefixes } };
+  // 用例文档目录可以不存在（WI8 之前的状态合法）：0 文档。
+  const caseDocs = [];
+  const caseDir = path.join(rootDir, CASE_DOCS_DIR);
+  if (existsSync(caseDir)) {
+    for (const fname of (await readdir(caseDir)).filter((n) => n.endsWith('.test-cases.md')).sort()) {
+      caseDocs.push({ name: `${CASE_DOCS_DIR}/${fname}`, text: await readFile(path.join(caseDir, fname), 'utf8') });
+    }
+  }
+  return { inputs: { registryText, testIndexText, featureFiles, ledgerText, caseDocs }, cfg: { families: spec.families, prefixes } };
 }
 
 // ---------------- 输出 ----------------
@@ -222,6 +386,7 @@ function printHuman(result) {
   console.log(`  条目: ${c.entries}（active=${c.active} · deprecated=${c.deprecated} · retired=${c.retired}）`);
   console.log(`  投影: fluxSpecs=${c.specs} · unitTests=${c.unitTests}`);
   console.log(`  别名: 登记表 ${c.aliases} · 账本 ${c.ledgerAliases}（账本 ⊆ 登记表）`);
+  console.log(`  用例文档: ${c.caseDocs} 份 / ${c.caseEntries} 条`);
   console.log(`  覆盖缺口（report-only）: ${c.gaps}`);
   for (const r of result.reportOnly) console.log(`  report-only: ${r}`);
   if (result.violations.length) {
@@ -267,7 +432,37 @@ export function selfTest() {
   ].join('\n');
   const GREEN_INDEX = JSON.stringify({ fluxSpecs: [{ file: 'a.flux-spec.ts', tc: 'TC-SAL-0001', feat: ['SAL-ORDER-002'] }], unitTests: [] });
   const GREEN_LEDGER = JSON.stringify({ schema: 'id-ledger/v1', families: { TC: { aliases: [], issued: ['TC-SAL-0001'], tombstones: [] } } });
-  const run = (over = {}) => checkRegistry({ registryText: GREEN_REG, testIndexText: GREEN_INDEX, featureFiles: FEATURES, ledgerText: GREEN_LEDGER, ...over }, cfg);
+  const GREEN_CASE = [
+    '# SAL 复杂业务用例',
+    '',
+    '## TC-SAL-0001 销售退货审批',
+    '',
+    '| 字段 | 内容 |',
+    '|---|---|',
+    '| 角色 | 销售员、审核人 |',
+    '| 前置数据 | O2C 链路已审批出库单 |',
+    '| 入口 | 销售退货单页 |',
+    '| 复测频率 | quarterly（每季复测） |',
+    '| 自动化指针 | a.flux-spec.ts |',
+    '| 录屏指针 | pending:WI11 |',
+    '| 关联 issue | [] |',
+    '| 评审状态 | pending |',
+    '',
+    '### 步骤',
+    '',
+    '1. 建退货单并提交。',
+    '',
+    '### 可观察期望',
+    '',
+    '- approveStatus = APPROVED。',
+    '',
+    '### 清理',
+    '',
+    '- 无需清理：共享库期初重置。',
+    '',
+  ].join('\n');
+  const run = (over = {}) => checkRegistry({ registryText: GREEN_REG, testIndexText: GREEN_INDEX, featureFiles: FEATURES, ledgerText: GREEN_LEDGER, caseDocs: [], ...over }, cfg);
+  const withCase = (text, over = {}) => run({ caseDocs: [{ name: 'docs/testing/cases/sal.test-cases.md', text }], ...over });
   const withReg = (text) => run({ registryText: text });
 
   // 绿色 fixture 零误报
@@ -351,13 +546,59 @@ export function selfTest() {
   has(run({ testIndexText: JSON.stringify({ fluxSpecs: [{ file: 'a.flux-spec.ts', tc: 'TC-SAL-0001', feat: ['SAL-ORDER-002'] }, { file: 'b.flux-spec.ts', tc: 'TC-SAL-0001', feat: ['SAL-ORDER-002'] }], unitTests: [] }) }), '在多个 spec 中重复', '(25) test-index 重复 TC');
   // (26) unit test 引用未登记 TC
   has(run({ testIndexText: JSON.stringify({ fluxSpecs: [{ file: 'a.flux-spec.ts', tc: 'TC-SAL-0001', feat: ['SAL-ORDER-002'] }], unitTests: [{ file: 'XTest_TC_SAL_0100.java', className: 'XTest_TC_SAL_0100', tc: 'TC-SAL-0100' }] }) }), '引用了未登记 TC', '(26) unit 引用未登记 TC');
+  // (27) 用例文档绿色 fixture（8 行表 + 3 小节 + 受控词表 + 指针交叉）
+  {
+    const res = withCase(GREEN_CASE);
+    clean(res, '(27) 用例文档绿色 fixture');
+    ok(res.counts.caseDocs === 1 && res.counts.caseEntries === 1, `(27) 用例文档计数: ${JSON.stringify(res.counts)}`);
+  }
+  // (28) 用例文档目录缺失 → 合法 0 文档
+  {
+    const res = run({ caseDocs: [] });
+    clean(res, '(28) 目录缺失应合法');
+    ok(res.counts.caseDocs === 0 && res.counts.caseEntries === 0, '(28) 目录缺失应计 0 文档');
+  }
+  // (29) 同一 TC 跨文档重复
+  has(run({ caseDocs: [{ name: 'docs/testing/cases/sal.test-cases.md', text: GREEN_CASE }, { name: 'docs/testing/cases/fin.test-cases.md', text: GREEN_CASE.replace('# SAL', '# FIN') }] }), 'TC 重复', '(29) 跨文档重复 TC');
+  // (30) 未登记 TC
+  has(withCase(GREEN_CASE.replace('## TC-SAL-0001', '## TC-SAL-0099')), '未在登记表登记', '(30) 未登记 TC');
+  // (31) 缺字段（8 行表少一行）
+  has(withCase(GREEN_CASE.replace('| 评审状态 | pending |\n', '')), '恰好 8 行', '(31) 缺字段');
+  // (32) 字段乱序
+  has(withCase(GREEN_CASE.replace('| 角色 | 销售员、审核人 |\n| 前置数据 | O2C 链路已审批出库单 |\n| 入口 | 销售退货单页 |', '| 入口 | 销售退货单页 |\n| 前置数据 | O2C 链路已审批出库单 |\n| 角色 | 销售员、审核人 |')), '顺序错误', '(32) 字段乱序');
+  // (33) 非法评审状态
+  has(withCase(GREEN_CASE.replace('| 评审状态 | pending |', '| 评审状态 | reviewed |')), '评审状态非法', '(33) 非法评审状态');
+  // (34) approved 缺 reviewer/date
+  has(withCase(GREEN_CASE.replace('| 评审状态 | pending |', '| 评审状态 | approved |')), '评审状态非法', '(34) approved 缺 reviewer/date');
+  // (35) approved 日期非法
+  has(withCase(GREEN_CASE.replace('| 评审状态 | pending |', '| 评审状态 | approved（reviewer: alice, date: 2026-02-31） |')), '日期非法', '(35) approved 日期非法');
+  // (36) automated TC 的自动化指针写成 manual
+  has(withCase(GREEN_CASE.replace('| 自动化指针 | a.flux-spec.ts |', '| 自动化指针 | manual |')), '不得为 manual', '(36) automation 与指针不一致（automated→manual）');
+  // (37) 自动化指针 ≠ test-index spec
+  has(withCase(GREEN_CASE.replace('| 自动化指针 | a.flux-spec.ts |', '| 自动化指针 | b.flux-spec.ts |')), '≠ test-index spec', '(37) 自动化指针漂移');
+  // (38) manual TC 的自动化指针必须是 manual
+  has(withCase(GREEN_CASE, { registryText: GREEN_REG.replace('automation: automated', 'automation: manual').replace('    status: active', '    rationale: 人工验收 UI\n    status: active') }), '必须为 manual', '(38) automation manual → 指针 manual');
+  // (39) 录屏指针在 WI11 前必须 pending:WI11
+  has(withCase(GREEN_CASE.replace('| 录屏指针 | pending:WI11 |', '| 录屏指针 | pending:WI12 |')), 'pending:WI11', '(39) 录屏指针非法');
+  // (40) WI14 前关联 issue 必须为空
+  has(withCase(GREEN_CASE.replace('| 关联 issue | [] |', '| 关联 issue | [ISSUE-SAL-0001] |')), '必须为空列表', '(40) 关联 issue 非空');
+  // (41) 缺小节
+  has(withCase(GREEN_CASE.replace('### 清理\n\n- 无需清理：共享库期初重置。\n', '')), '小节顺序/集合错误', '(41) 缺小节');
+  // (42) 复测频率 token 非法
+  has(withCase(GREEN_CASE.replace('| 复测频率 | quarterly（每季复测） |', '| 复测频率 | weekly（每周） |')), '复测频率非法', '(42) 复测频率非法');
+  // (43) 未转义的 | 把一行切成三列
+  has(withCase(GREEN_CASE.replace('| 角色 | 销售员、审核人 |', '| 角色 | 销售员 | 审核人 |')), '元数据行坏', '(43) 未转义 |');
+  // (44) 字段重复
+  has(withCase(GREEN_CASE.replace('| 入口 | 销售退货单页 |', '| 角色 | 销售员 |')), '元数据字段重复', '(44) 字段重复');
+  // (45) TC 非 active（deprecated）
+  has(run({ registryText: GREEN_REG.replace('status: active', 'status: deprecated'), caseDocs: [{ name: 'docs/testing/cases/sal.test-cases.md', text: GREEN_CASE }] }), '不是 active', '(45) deprecated TC 入用例文档');
 
   if (fails.length) {
     for (const f of fails) console.error(`[check-test-registry] self-test FAIL: ${f}`);
     console.error(`[check-test-registry] self-test FAIL (${fails.length})`);
     return 1;
   }
-  console.log('[check-test-registry] self-test OK（绿色 fixture + 26 类故障注入：schema/字段/枚举/唯一性/owner/feature/issue/status/交叉一致性/别名子集）');
+  console.log('[check-test-registry] self-test OK（绿色 fixture + 45 类故障注入：schema/字段/枚举/唯一性/owner/feature/issue/status/交叉一致性/别名子集/用例文档）');
   return 0;
 }
 

@@ -276,8 +276,8 @@
     {
       "file": "state-machines/generated/ErpApsOperationOrderStateMachine.fsm.xml",
       "bean": "ErpApsOperationOrderStateMachine",
-      "states": 7,
-      "transitions": 9,
+      "states": 8,
+      "transitions": 13,
       "checks": [
         {
           "id": "C0s stateValueType 已声明",
@@ -312,8 +312,8 @@
         {
           "id": "P1 可达性",
           "label": "P1 可达性",
-          "status": "FAIL",
-          "detail": "unreachable: [FINISHED,HOLD,IN_PROGRESS,ON_HOLD,PLANNED]"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P2 无死锁",
@@ -480,8 +480,8 @@
     {
       "file": "state-machines/generated/ErpAstAssetStateMachine.fsm.xml",
       "bean": "ErpAstAssetStateMachine",
-      "states": 4,
-      "transitions": 6,
+      "states": 5,
+      "transitions": 13,
       "checks": [
         {
           "id": "C0s stateValueType 已声明",
@@ -528,8 +528,8 @@
         {
           "id": "P3 终态封闭",
           "label": "P3 终态封闭",
-          "status": "PASS",
-          "detail": ""
+          "status": "FAIL",
+          "detail": "leaking: [SCRAPPED,SOLD]"
         },
         {
           "id": "P4 无困局（可终结）",
@@ -549,7 +549,7 @@
       "file": "state-machines/generated/ErpAstDepreciationScheduleStateMachine.fsm.xml",
       "bean": "ErpAstDepreciationScheduleStateMachine",
       "states": 4,
-      "transitions": 4,
+      "transitions": 5,
       "checks": [
         {
           "id": "C0s stateValueType 已声明",
@@ -1433,7 +1433,7 @@
       "file": "state-machines/generated/ErpB2bEdiDocStateMachine.fsm.xml",
       "bean": "ErpB2bEdiDocStateMachine",
       "states": 7,
-      "transitions": 9,
+      "transitions": 11,
       "checks": [
         {
           "id": "C0s stateValueType 已声明",
@@ -1468,8 +1468,8 @@
         {
           "id": "P1 可达性",
           "label": "P1 可达性",
-          "status": "FAIL",
-          "detail": "unreachable: [ARCHIVED,RECEIVED]"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P2 无死锁",
@@ -1493,7 +1493,7 @@
           "id": "P5 确定性（守卫遮蔽）",
           "label": "P5 确定性（守卫遮蔽）",
           "status": "NOT-APPLICABLE",
-          "detail": "no-shadow-candidates"
+          "detail": "multi-target-no-guards"
         }
       ]
     },
@@ -1773,7 +1773,7 @@
       "file": "state-machines/generated/ErpCtContractStateMachine.fsm.xml",
       "bean": "ErpCtContractStateMachine",
       "states": 6,
-      "transitions": 9,
+      "transitions": 10,
       "checks": [
         {
           "id": "C0s stateValueType 已声明",
@@ -2045,7 +2045,7 @@
       "file": "state-machines/generated/ErpDrpLineStateMachine.fsm.xml",
       "bean": "ErpDrpLineStateMachine",
       "states": 4,
-      "transitions": 4,
+      "transitions": 5,
       "checks": [
         {
           "id": "C0s stateValueType 已声明",
@@ -2180,8 +2180,8 @@
     {
       "file": "state-machines/generated/ErpFinAccountingPeriodStateMachine.fsm.xml",
       "bean": "ErpFinAccountingPeriodStateMachine",
-      "states": 4,
-      "transitions": 4,
+      "states": 5,
+      "transitions": 6,
       "checks": [
         {
           "id": "C0s stateValueType 已声明",
@@ -2241,7 +2241,7 @@
           "id": "P5 确定性（守卫遮蔽）",
           "label": "P5 确定性（守卫遮蔽）",
           "status": "NOT-APPLICABLE",
-          "detail": "no-shadow-candidates"
+          "detail": "multi-target-no-guards"
         }
       ]
     },
@@ -2385,7 +2385,7 @@
       "file": "state-machines/generated/ErpFinBudgetScenarioDocumentStateMachine.fsm.xml",
       "bean": "ErpFinBudgetScenarioDocumentStateMachine",
       "states": 6,
-      "transitions": 6,
+      "transitions": 7,
       "checks": [
         {
           "id": "C0s stateValueType 已声明",
@@ -2929,7 +2929,7 @@
       "file": "state-machines/generated/ErpFinVoucherDocumentStateMachine.fsm.xml",
       "bean": "ErpFinVoucherDocumentStateMachine",
       "states": 2,
-      "transitions": 1,
+      "transitions": 2,
       "checks": [
         {
           "id": "C0s stateValueType 已声明",
@@ -3201,7 +3201,7 @@
       "file": "state-machines/generated/ErpHrSalaryPaymentStateMachine.fsm.xml",
       "bean": "ErpHrSalaryPaymentStateMachine",
       "states": 3,
-      "transitions": 2,
+      "transitions": 3,
       "checks": [
         {
           "id": "C0s stateValueType 已声明",
@@ -4357,7 +4357,7 @@
       "file": "state-machines/generated/ErpMfgWorkOrderDocumentStateMachine.fsm.xml",
       "bean": "ErpMfgWorkOrderDocumentStateMachine",
       "states": 10,
-      "transitions": 12,
+      "transitions": 14,
       "checks": [
         {
           "id": "C0s stateValueType 已声明",
@@ -4392,8 +4392,8 @@
         {
           "id": "P1 可达性",
           "label": "P1 可达性",
-          "status": "FAIL",
-          "detail": "unreachable: [CLOSED,COMPLETED,IN_PROCESS,STOCK_PARTIAL,STOCK_RESERVED,STOPPED]"
+          "status": "PASS",
+          "detail": ""
         },
         {
           "id": "P2 无死锁",
@@ -4417,7 +4417,7 @@
           "id": "P5 确定性（守卫遮蔽）",
           "label": "P5 确定性（守卫遮蔽）",
           "status": "NOT-APPLICABLE",
-          "detail": "no-shadow-candidates"
+          "detail": "multi-target-no-guards"
         }
       ]
     },
@@ -6192,8 +6192,8 @@
     {
       "file": "state-machines/generated/ErpQaInspectionResultStateMachine.fsm.xml",
       "bean": "ErpQaInspectionResultStateMachine",
-      "states": 3,
-      "transitions": 2,
+      "states": 4,
+      "transitions": 5,
       "checks": [
         {
           "id": "C0s stateValueType 已声明",
@@ -6253,7 +6253,7 @@
           "id": "P5 确定性（守卫遮蔽）",
           "label": "P5 确定性（守卫遮蔽）",
           "status": "NOT-APPLICABLE",
-          "detail": "no-shadow-candidates"
+          "detail": "multi-target-no-guards"
         }
       ]
     },
@@ -6261,7 +6261,7 @@
       "file": "state-machines/generated/ErpQaNonConformanceStateMachine.fsm.xml",
       "bean": "ErpQaNonConformanceStateMachine",
       "states": 5,
-      "transitions": 5,
+      "transitions": 7,
       "checks": [
         {
           "id": "C0s stateValueType 已声明",
@@ -6308,8 +6308,8 @@
         {
           "id": "P3 终态封闭",
           "label": "P3 终态封闭",
-          "status": "PASS",
-          "detail": ""
+          "status": "FAIL",
+          "detail": "leaking: [RESOLVED]"
         },
         {
           "id": "P4 无困局（可终结）",
@@ -6397,7 +6397,7 @@
       "file": "state-machines/generated/ErpQaRecallStateMachine.fsm.xml",
       "bean": "ErpQaRecallStateMachine",
       "states": 5,
-      "transitions": 6,
+      "transitions": 7,
       "checks": [
         {
           "id": "C0s stateValueType 已声明",
@@ -7280,8 +7280,8 @@
   ],
   "summary": {
     "total": 107,
-    "pass": 787,
-    "fail": 64,
+    "pass": 788,
+    "fail": 63,
     "na": 213,
     "vacuous": 6,
     "loadFailures": 0

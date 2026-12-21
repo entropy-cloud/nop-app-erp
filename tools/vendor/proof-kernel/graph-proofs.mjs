@@ -14,6 +14,7 @@
  * 判定归类（WI4 计划与设计权威 §8 逐条对应）：
  *   P0 迁移 id 全局唯一：零迁移 → NOT-APPLICABLE(no-transitions)；违例 FAIL(safety)
  *   P1 可达性：零迁移 → VACUOUS-BY-CONSTRUCTION(no-transitions, approx=under)；
+ *      仅有 declared-only 不可达 → NOT-APPLICABLE(declared-only)（不阻塞）；
  *      图含守卫边 → may-reachable，PASS/FAIL 均 approx=over（§6 witness/approx 一致化：
  *      witness 声明"守卫按域内任意值处理"即 over，不标 exact）；
  *      无守卫边 → exact（封闭世界：图经 §6 归一化），不可达 → FAIL(reach, witness=不可达清单)

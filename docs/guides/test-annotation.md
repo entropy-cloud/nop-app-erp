@@ -142,6 +142,7 @@ npm run check:test-registry:self-test
 - `status` 枚举与解析规则（§2）；
 - 与 `test-index.json` 的交叉一致性：spec 引用的 TC 必须已登记且为 `active`（`retired` 红、`deprecated` report-only）；有 spec 的条目 `features` 集合 = spec `feat` 集合；无 spec 的 `active` 条目计入 report-only 覆盖缺口（已登记未实现）；无 spec 的 `deprecated`/`retired` 条目只计入生命周期计数；
 - 账本别名 ⊆ 登记表别名（登记表是唯一分配面，账本只能落后）。
+- 用例文档（`docs/testing/cases/*.test-cases.md`，目录不存在或 0 文档合法）：条目 TC 必须已登记且 `active`、全局唯一；元数据表恰好 8 行且字段名/顺序固定；复测频率/评审状态为受控词表（`approved` 必须带 reviewer/date）；自动化指针与登记表 `automation` 一致（`manual` ↔ `manual`，`automated` ↔ test-index 中该 TC 的真实 flux spec 路径）；录屏指针在 WI11 前只能是 `pending:WI11`；WI14 前关联 issue 必须为空。语法权威：`docs/design/test-case-authoring-guide.md`。
 
 退出码：0 = 通过（report-only 计数如实打印）；1 = 结构性违规；2 = 用法错或操作性失败。
 

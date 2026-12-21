@@ -1980,5 +1980,10 @@ documents:
     status: active
     owner: common
     features: []
+  - id: DOC-0370
+    path: docs/design/test-case-authoring-guide.md
+    status: active
+    owner: common
+    features: []
 tombstones: []
 aliases: []
