@@ -72,7 +72,7 @@
               updatable="true" defaultValue="0">
             <schema type="java.lang.Integer"/>
         </prop>
-        <prop name="expectedClosedRevenue" displayName="实际已关闭收入" propId="14"
+        <prop name="expectedClosedRevenue" displayName="预期已成交收入" propId="14"
               i18n-en:displayName="Expected Closed Revenue" queryable="true" sortable="true" insertable="true"
               updatable="true">
             <schema domain="amount" type="java.math.BigDecimal" precision="20" scale="4"/>

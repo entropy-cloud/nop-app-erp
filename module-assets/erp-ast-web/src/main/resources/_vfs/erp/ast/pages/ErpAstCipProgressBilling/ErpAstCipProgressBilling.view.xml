@@ -24,7 +24,7 @@
         <form id="view" size="lg">
             <layout x:override="replace">
 =========>baseInfo[基本信息]======
- lineNo[行号] billingDate[账单日期]
+ lineNo[行号] billingDate[付款日期]
  billingMilestone[账单里程碑] paymentVoucherCode[付款凭证号]
  paidFlag[已付款]
 =========>amount[金额信息]======
@@ -41,7 +41,7 @@
         <form id="edit" size="lg">
             <layout x:override="replace">
 =========>baseInfo[基本信息]======
- lineNo[行号] billingDate[账单日期]
+ lineNo[行号] billingDate[付款日期]
  billingMilestone[账单里程碑] paymentVoucherCode[付款凭证号]
  paidFlag[已付款]
 =========>amount[金额信息]======
@@ -59,7 +59,7 @@
         <form id="query" editMode="query" title="查询条件" i18n-en:title="Query Condition">
             <layout>
  lineNo[行号] cipId[在建工程]
- billingDate[账单日期] paidFlag[已付款]
+ billingDate[付款日期] paidFlag[已付款]
  billingMilestone[账单里程碑]
             </layout>
             <cells>

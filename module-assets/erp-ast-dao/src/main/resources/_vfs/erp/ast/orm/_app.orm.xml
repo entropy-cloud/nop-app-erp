@@ -1396,7 +1396,7 @@
                 <column code="LINE_NO" displayName="行号" name="lineNo" propId="4" stdDataType="int" stdSqlType="INTEGER"
                         i18n-en:displayName="Line No"/>
                 <column code="BILLING_DATE" displayName="付款日期" mandatory="true" name="billingDate" propId="5"
-                        stdDataType="date" stdSqlType="DATE" i18n-en:displayName="Billing Date"/>
+                        stdDataType="date" stdSqlType="DATE" i18n-en:displayName="Payment Date"/>
                 <column code="BILLING_MILESTONE" displayName="里程碑" name="billingMilestone" precision="200" propId="6"
                         stdDataType="string" stdSqlType="VARCHAR" i18n-en:displayName="Billing Milestone"/>
                 <column code="AMOUNT_SOURCE" defaultValue="0" displayName="源币种金额" name="amountSource" precision="20"

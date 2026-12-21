@@ -52,7 +52,7 @@
 | bestCaseAmount | 最佳金额：Σ(expectedRevenue)（全部商机，忽略概率） | 🟢 Salesforce `forecastingitem.bestcase` |
 | opportunityCount | 参与计算的商机总数 | — |
 | commitOpportunityCount | 归属 commit 的商机数 | — |
-| expectedClosedRevenue | 实际已关闭收入（期间内 CONVERTED 的商机 `expectedRevenue` 汇总） | — |
+| expectedClosedRevenue | 预期已成交收入（期间内 CONVERTED 的商机 `expectedRevenue` 汇总） | — |
 | lastCalculatedAt | 最近一次重新计算时间 | — |
 | notes | 预测备注（销售员手写注释） | 🟢 Salesforce 笔记 |
 | 标准审计字段 | | |

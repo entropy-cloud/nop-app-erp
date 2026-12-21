@@ -35,7 +35,7 @@
               insertable="true" updatable="true">
             <schema type="java.lang.Integer"/>
         </prop>
-        <prop name="billingDate" displayName="付款日期" propId="5" i18n-en:displayName="Billing Date" mandatory="true"
+        <prop name="billingDate" displayName="付款日期" propId="5" i18n-en:displayName="Payment Date" mandatory="true"
               queryable="true" sortable="true" insertable="true" updatable="true">
             <schema type="java.time.LocalDate"/>
         </prop>

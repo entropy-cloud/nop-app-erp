@@ -39,7 +39,7 @@ prop:
       additionalProperties: 扩展参数
       apiEndpoint: 接口地址
       apiKey: API密钥
-      apiSecret: API密钥
+      apiSecret: API密钥(Secret)
       carrier: null
       carrierId: 承运商ID
       configCode: 配置编码

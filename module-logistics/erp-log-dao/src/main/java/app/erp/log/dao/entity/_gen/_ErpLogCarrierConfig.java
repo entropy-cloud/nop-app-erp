@@ -49,7 +49,7 @@ public class _ErpLogCarrierConfig extends DynamicOrmEntity{
     public static final String PROP_NAME_apiKey = "apiKey";
     public static final int PROP_ID_apiKey = 7;
     
-    /* API密钥: API_SECRET VARCHAR */
+    /* API密钥(Secret): API_SECRET VARCHAR */
     public static final String PROP_NAME_apiSecret = "apiSecret";
     public static final int PROP_ID_apiSecret = 8;
     
@@ -203,7 +203,7 @@ public class _ErpLogCarrierConfig extends DynamicOrmEntity{
     /* API密钥: API_KEY */
     private java.lang.String _apiKey;
     
-    /* API密钥: API_SECRET */
+    /* API密钥(Secret): API_SECRET */
     private java.lang.String _apiSecret;
     
     /* 完整凭证: CREDENTIALS */
@@ -876,7 +876,7 @@ public class _ErpLogCarrierConfig extends DynamicOrmEntity{
     }
     
     /**
-     * API密钥: API_SECRET
+     * API密钥(Secret): API_SECRET
      */
     public final java.lang.String getApiSecret(){
          onPropGet(PROP_ID_apiSecret);
@@ -884,7 +884,7 @@ public class _ErpLogCarrierConfig extends DynamicOrmEntity{
     }
 
     /**
-     * API密钥: API_SECRET
+     * API密钥(Secret): API_SECRET
      */
     public final void setApiSecret(java.lang.String value){
         if(onPropSet(PROP_ID_apiSecret,value)){

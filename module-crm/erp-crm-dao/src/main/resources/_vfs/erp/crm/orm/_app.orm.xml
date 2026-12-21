@@ -1447,7 +1447,7 @@
                 <column code="COMMIT_OPPORTUNITY_COUNT" defaultValue="0" displayName="承诺商机数"
                         name="commitOpportunityCount" propId="13" stdDataType="int" stdSqlType="INTEGER"
                         i18n-en:displayName="Commit Opportunity Count"/>
-                <column code="EXPECTED_CLOSED_REVENUE" displayName="实际已关闭收入" domain="amount"
+                <column code="EXPECTED_CLOSED_REVENUE" displayName="预期已成交收入" domain="amount"
                         name="expectedClosedRevenue" precision="20" propId="14" scale="4" stdDataType="decimal"
                         stdSqlType="DECIMAL" i18n-en:displayName="Expected Closed Revenue"/>
                 <column code="LAST_CALCULATED_AT" displayName="最近计算时间" name="lastCalculatedAt" propId="15"

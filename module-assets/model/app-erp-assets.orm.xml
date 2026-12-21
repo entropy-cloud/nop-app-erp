@@ -953,7 +953,7 @@
                 <column name="cipId" code="CIP_ID" displayName="在建工程" propId="2" stdSqlType="BIGINT" stdDataType="string" mandatory="true" i18n-en:displayName='CIP' />
                 <column name="orgId" code="ORG_ID" displayName="所属组织" propId="3" stdSqlType="BIGINT" stdDataType="string" i18n-en:displayName='Organization' />
                 <column name="lineNo" code="LINE_NO" displayName="行号" propId="4" stdSqlType="INTEGER" stdDataType="int" i18n-en:displayName='Line No' />
-                <column name="billingDate" code="BILLING_DATE" displayName="付款日期" propId="5" stdSqlType="DATE" mandatory="true" i18n-en:displayName='Billing Date' />
+                <column name="billingDate" code="BILLING_DATE" displayName="付款日期" propId="5" stdSqlType="DATE" mandatory="true" i18n-en:displayName='Payment Date' />
                 <column name="billingMilestone" code="BILLING_MILESTONE" displayName="里程碑" propId="6" stdSqlType="VARCHAR" precision="200" stdDataType="string" i18n-en:displayName='Billing Milestone' />
                 <column name="amountSource" code="AMOUNT_SOURCE" displayName="源币种金额" propId="7" stdSqlType="DECIMAL" precision="20" scale="4" defaultValue="0" i18n-en:displayName='Amt (Source)' />
                 <column name="exchangeRate" code="EXCHANGE_RATE" displayName="汇率" propId="8" stdSqlType="DECIMAL" precision="20" scale="8" defaultValue="1" mandatory="true" i18n-en:displayName='Exchange Rate' />

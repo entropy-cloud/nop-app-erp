@@ -144,7 +144,7 @@
                 <column name="serviceType" displayName="服务类型" stdSqlType="VARCHAR" precision="50" code="SERVICE_TYPE" propId="5" stdDataType="string" i18n-en:displayName='Service Type' />
                 <column name="apiEndpoint" displayName="接口地址" stdSqlType="VARCHAR" precision="500" code="API_ENDPOINT" propId="6" stdDataType="string" i18n-en:displayName='API Endpoint' />
                 <column name="apiKey" displayName="API密钥" stdSqlType="VARCHAR" precision="500" code="API_KEY" propId="7" stdDataType="string" i18n-en:displayName='API Key' />
-                <column name="apiSecret" displayName="API密钥" stdSqlType="VARCHAR" precision="500" code="API_SECRET" propId="8" stdDataType="string" i18n-en:displayName='API Secret' />
+                <column name="apiSecret" displayName="API密钥(Secret)" stdSqlType="VARCHAR" precision="500" code="API_SECRET" propId="8" stdDataType="string" i18n-en:displayName='API Secret' />
                 <column name="credentials" displayName="完整凭证" domain="jsonText" code="CREDENTIALS" propId="9" stdSqlType="VARCHAR" stdDataType="string" i18n-en:displayName='Credentials' />
                 <column name="trackingUrlTemplate" displayName="追踪URL模板" stdSqlType="VARCHAR" precision="500" code="TRACKING_URL_TEMPLATE" propId="10" stdDataType="string" i18n-en:displayName='Tracking URL Template' />
                 <column name="printFormat" displayName="面单打印格式" stdSqlType="VARCHAR" precision="50" code="PRINT_FORMAT" propId="11" stdDataType="string" i18n-en:displayName='Print Format' />

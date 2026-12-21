@@ -860,7 +860,7 @@
                 <column name="bestCaseAmount" displayName="最佳金额" domain="amount" code="BEST_CASE_AMOUNT" propId="11" stdSqlType="DECIMAL" precision="20" scale="4" i18n-en:displayName='Best Case Amount' />
                 <column name="opportunityCount" displayName="商机总数" stdSqlType="INTEGER" defaultValue="0" code="OPPORTUNITY_COUNT" propId="12" stdDataType="int" i18n-en:displayName='Opportunity Count' />
                 <column name="commitOpportunityCount" displayName="承诺商机数" stdSqlType="INTEGER" defaultValue="0" code="COMMIT_OPPORTUNITY_COUNT" propId="13" stdDataType="int" i18n-en:displayName='Commit Opportunity Count' />
-                <column name="expectedClosedRevenue" displayName="实际已关闭收入" domain="amount" code="EXPECTED_CLOSED_REVENUE" propId="14" stdSqlType="DECIMAL" precision="20" scale="4" i18n-en:displayName='Expected Closed Revenue' />
+                <column name="expectedClosedRevenue" displayName="预期已成交收入" domain="amount" code="EXPECTED_CLOSED_REVENUE" propId="14" stdSqlType="DECIMAL" precision="20" scale="4" i18n-en:displayName='Expected Closed Revenue' />
                 <column name="lastCalculatedAt" displayName="最近计算时间" tagSet="clock" stdSqlType="TIMESTAMP" code="LAST_CALCULATED_AT" propId="15" i18n-en:displayName='Last Calculated At' />
                 <column name="notes" displayName="备注" domain="remark" code="NOTES" propId="16" stdSqlType="VARCHAR" stdDataType="string" i18n-en:displayName='Notes' />
                 <column name="delVersion" code="DEL_VERSION" displayName="逻辑删除版本" propId="17" domain="delVersion" stdSqlType="BIGINT" stdDataType="long" mandatory="true" defaultValue="0" i18n-en:displayName='Del Flag'  ui:show="R"/>

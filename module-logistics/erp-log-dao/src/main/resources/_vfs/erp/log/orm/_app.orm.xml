@@ -182,7 +182,7 @@
                         stdDataType="string" stdSqlType="VARCHAR" i18n-en:displayName="API Endpoint"/>
                 <column code="API_KEY" displayName="API密钥" name="apiKey" precision="500" propId="7" stdDataType="string"
                         stdSqlType="VARCHAR" i18n-en:displayName="API Key"/>
-                <column code="API_SECRET" displayName="API密钥" name="apiSecret" precision="500" propId="8"
+                <column code="API_SECRET" displayName="API密钥(Secret)" name="apiSecret" precision="500" propId="8"
                         stdDataType="string" stdSqlType="VARCHAR" i18n-en:displayName="API Secret"/>
                 <column code="CREDENTIALS" displayName="完整凭证" domain="jsonText" name="credentials" propId="9"
                         stdDataType="string" stdSqlType="VARCHAR" i18n-en:displayName="Credentials"/>

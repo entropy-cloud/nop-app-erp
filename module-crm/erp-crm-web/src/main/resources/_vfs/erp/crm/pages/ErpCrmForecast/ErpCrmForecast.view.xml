@@ -34,7 +34,7 @@
  bestCaseAmount[最佳情景金额]
 =========>count[统计]======
  opportunityCount[商机数] commitOpportunityCount[承诺商机数]
- expectedClosedRevenue[预期成交收入] lastCalculatedAt[最后计算时间]
+ expectedClosedRevenue[预期已成交收入] lastCalculatedAt[最后计算时间]
  notes[备注]
 ========^audit[审计信息]=========
  createdBy[创建人] createTime[创建时间]
@@ -53,7 +53,7 @@
  bestCaseAmount[最佳情景金额]
 =========>count[统计]======
  opportunityCount[商机数] commitOpportunityCount[承诺商机数]
- expectedClosedRevenue[预期成交收入] lastCalculatedAt[最后计算时间]
+ expectedClosedRevenue[预期已成交收入] lastCalculatedAt[最后计算时间]
  notes[备注](2)
 ========^audit[审计信息]=========
  createdBy[创建人] createTime[创建时间]

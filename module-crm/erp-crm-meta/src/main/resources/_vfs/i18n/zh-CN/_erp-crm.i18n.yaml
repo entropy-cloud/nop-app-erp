@@ -204,7 +204,7 @@ prop:
       currency.name: null
       currencyId: 币种
       delVersion: 逻辑删除版本
-      expectedClosedRevenue: 实际已关闭收入
+      expectedClosedRevenue: 预期已成交收入
       id: ID
       lastCalculatedAt: 最近计算时间
       notes: 备注

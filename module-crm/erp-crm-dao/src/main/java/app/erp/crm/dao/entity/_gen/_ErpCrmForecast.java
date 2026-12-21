@@ -73,7 +73,7 @@ public class _ErpCrmForecast extends DynamicOrmEntity{
     public static final String PROP_NAME_commitOpportunityCount = "commitOpportunityCount";
     public static final int PROP_ID_commitOpportunityCount = 13;
     
-    /* 实际已关闭收入: EXPECTED_CLOSED_REVENUE DECIMAL */
+    /* 预期已成交收入: EXPECTED_CLOSED_REVENUE DECIMAL */
     public static final String PROP_NAME_expectedClosedRevenue = "expectedClosedRevenue";
     public static final int PROP_ID_expectedClosedRevenue = 14;
     
@@ -244,7 +244,7 @@ public class _ErpCrmForecast extends DynamicOrmEntity{
     /* 承诺商机数: COMMIT_OPPORTUNITY_COUNT */
     private java.lang.Integer _commitOpportunityCount;
     
-    /* 实际已关闭收入: EXPECTED_CLOSED_REVENUE */
+    /* 预期已成交收入: EXPECTED_CLOSED_REVENUE */
     private java.math.BigDecimal _expectedClosedRevenue;
     
     /* 最近计算时间: LAST_CALCULATED_AT */
@@ -1059,7 +1059,7 @@ public class _ErpCrmForecast extends DynamicOrmEntity{
     }
     
     /**
-     * 实际已关闭收入: EXPECTED_CLOSED_REVENUE
+     * 预期已成交收入: EXPECTED_CLOSED_REVENUE
      */
     public final java.math.BigDecimal getExpectedClosedRevenue(){
          onPropGet(PROP_ID_expectedClosedRevenue);
@@ -1067,7 +1067,7 @@ public class _ErpCrmForecast extends DynamicOrmEntity{
     }
 
     /**
-     * 实际已关闭收入: EXPECTED_CLOSED_REVENUE
+     * 预期已成交收入: EXPECTED_CLOSED_REVENUE
      */
     public final void setExpectedClosedRevenue(java.math.BigDecimal value){
         if(onPropSet(PROP_ID_expectedClosedRevenue,value)){
