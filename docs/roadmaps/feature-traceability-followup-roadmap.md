@@ -1,6 +1,6 @@
 # Roadmap：特性追溯 follow-up（traceability follow-ups）
 
-> **Status**: done（2026-12-21 收口：10/10 checkbox 全勾；WI-T2 test-side promotion 与 WI-T9 en-cleanup 均以显式 defer 裁定收口，残余评审数据面由 kms consistency-report 计数器承载）
+> **Status**: done（2026-12-21 收口：10/10 checkbox 全勾；WI-T2 test-side promotion 以显式 defer 裁定收口；WI-T9 en-cleanup 已补执行，残余评审数据面由 kms consistency-report 计数器承载）
 > **来源**：feature-traceability-model-governance-roadmap（done，2026-12-21）收口总结的未修复发现 + 双独立子 agent 裁决残余，经协调会话自动排期登记。
 > **验收权威**：各行 Owner / Deliverable 所指；不在本文件复述业务规则。
 
@@ -16,7 +16,7 @@
 - [x] WI-T3R 残余评审（数据支撑：consistency-report 计数器）：非 substring paraphrase 1360 warn 全分域逐条裁定登记完成（docs/testing/label-paraphrase-review-register.md：111 真实语义漂移 / 19 簇，8.2%；其余 1249 条 ACCEPT-UI-REFINEMENT 批量 disposition 为 wontfix-meta）；view 侧 ≈103 findings label 修复已落地（fin 52 / mfg 28 / ast 7 / crm 5 / qa 1 / hr 1 / inv 3 / sal 3 / pur 3，xmllint + label diff audit vs register 1:1 + check-view-cols 全绿）；add-edit-layout-divergence 1 处已由 erp commit d7b38cd6a 在册外解决（kms consistency-report 已再生 0 divergence）；meta/ORM 侧 3 簇（crm expectedClosedRevenue / log apiSecret / ast billingDate）与 prj/hr meta en 清理转 follow-up（见 M2-WI-T7/T8/T9）。 Owner: `module-*/erp-*-meta|web` Deliverable: 逐条裁定登记（评审批次）+ view 侧 label 修复（plan docs/plans/2026-12-21-2-wi-t3r-label-drift-fixes.md）
 - [x] WI-T7 meta/ORM 标签修正（kms/erp 双独立批准 + tiebreak，2026-12-21）：crm expectedClosedRevenue zh 实际已关闭收入→预期已成交收入（ORM:863 + 生成物重生成 + view×2 + owner doc 同步）；log apiSecret zh API密钥→API密钥(Secret)（ORM:147 + 生成物）。 Owner: `module-{crm,logistics}/model/*.orm.xml` Deliverable: 权威层标签修正 + 生成物重生成 ✅
 - [x] WI-T8 ErpAstCipProgressBilling.billingDate 裁决（tiebreak 2:1：实体为进度付款记录，zh 付款日期正确）：en Billing Date→Payment Date（ORM:956 + 生成物）+ view 账单日期→付款日期 ×3。 Owner: `module-assets/model/app-erp-assets.orm.xml` Deliverable: zh/en 一致 ✅ **后继完成（2026-12-21）**：字段全量改名 billingDate→paymentDate / BILLING_DATE→PAYMENT_DATE / 索引 IDX_…_PAYMENT_DATE（双独立批准：无生产库、迁移成本≈0；31 文件含 deploy SQL ×9、_cases ×4、e2e ×2、种子 CSV；TestErpAstCipTransfer 9/9；src 零残留）。 Owner 追加: nop-refactor rename 面为 GraphQL-only 的工具缺口已登记
-- [x] WI-T9 en-cleanup 裁定 defer（双批准一致 + tiebreak 确认：仅 prj 11-13 处 Subject→Account en 属性，纯次要 locale i18n cosmetic，hr 实测无此缺陷；独立低优先后续批次执行）。 Owner: `module-projects/model/app-erp-projects.orm.xml` Deliverable: 裁定登记（defer）✅
+- [x] WI-T9 en-cleanup 已执行（2026-12-21，用户指令"需要修复的自动修复"：双批准逐行钉死 13 处，全部会计科目语义，subjectClass 经测试种子 ASSET/EXPENSE 证伪"学科"疑虑；ORM en displayName 修正 + prj-meta 生成物重生成；hr 0 确认；master-data 同族 4 处登记为后续 WI）。 Owner: `module-projects/model/app-erp-projects.orm.xml` Deliverable: 裁定登记（defer）✅
 
 - [x] WI-T3 MC-01 label 口径治理（kms mk5c 1d994bb，双 judge 共识 POLICY-ADJUST）：同语言配对修复（跨语言 112 转计数-only 诊断）、substring 1163→info、真实 paraphrase 1360 warn 保留 + 每实体计数器（ErpAstAssetCategory 科目标签族等残余 → 残余评审 backlog 行）。 Owner: `tools/check-model-consistency.mjs`（kms） Deliverable: 口径修复 + 计数器在案
 - [x] WI-T4 unknown-view-field 78 条全量核实：78/78 均带 custom="true"（约定文档 page-structure-patterns.md:243）→ 拆分 custom-view-field@info（36）+ 无标记 unknown-view-field 保持 error（43，当前全为 grid 侧真实信号）。 Owner: `tools/check-model-consistency.mjs`（kms mk5c） Deliverable: 代码拆分 + 计数器
