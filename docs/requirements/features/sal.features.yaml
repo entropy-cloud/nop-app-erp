@@ -34,10 +34,10 @@ features:
     acceptance: 状态机全场景（happy path / 可用量不足 / 退货退款）覆盖
   - id: SAL-USECASE-007
     title: 销售域用例规格
-    status: proposed
+    status: deprecated
     owner-doc: docs/design/sales/use-cases.md
     acceptance: UC-SAL 用例逐条可执行验收
-    adjudication: 裁决 A=ACCEPT/B=HOLD 未达共识——登记语义问题（用例规格文档注册为特性）留待人工/business 确认（adjA/adjB 2026-12-21）
+    adjudication: 裁决采纳 DEPRECATE（judge-2/judge-3 多数，judge-1 少数记录 ACCEPT；2026-12-21 WI-T1）：用例规格为索引文档，UC-SAL-01..12 行为分别由 SAL-ORDER-002/SAL-SHIPMENT-003/SAL-INVOICE-004/SAL-RETURN-005/SAL-STATE-006/SAL-PRICE-009/SAL-DASHBOARD-008 全覆盖（SAL-PRICE-009 owner-doc 即本文档）；按 feature-coverage.md §2 边界警示走 deprecated 豁免通道。id/title/owner-doc/acceptance 不变。
   - id: SAL-DASHBOARD-008
     title: 销售看板
     status: accepted
@@ -50,7 +50,7 @@ features:
     acceptance: 价格策略生效于订单取价
   - id: SAL-WIZARD-010
     title: 引导式销售向导
-    status: proposed
+    status: deprecated
     owner-doc: docs/design/crm/cpq.md
     acceptance: CPQ 向导选品-报价-下单链路可用
-    adjudication: A/B 双 HOLD 共识——功能真实但跨域归属待裁（owner-doc 为 crm/cpq.md，sal 侧零锚点；候选迁移 crm 登记表或明确 sal 边界）（adjA/adjB 2026-12-21）
+    adjudication: 裁决共识（judge-1/judge-2 一致，2026-12-21 WI-T1）：跨域归属迁移——实现面全在 module-crm（ErpCrmProductConfigurator + GenerateQuoteProcessor），owner-doc 为 crm/cpq.md；本行 deprecated 保留，后继行 CRM-CPQ-001 已登记 crm.features.yaml（覆盖工具按行模块扫描 impl，sal 行永远无法 full）。

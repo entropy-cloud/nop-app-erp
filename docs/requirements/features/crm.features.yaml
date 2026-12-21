@@ -1,3 +1,8 @@
 # 机器可读 SSOT，人工编辑须过校验器：node tools/check-feature-registry.mjs
 module: crm
-features: []  # 待 WI-F4 排期盘点
+features:
+  - id: CRM-CPQ-001
+    title: CPQ 配置-定价-报价
+    status: proposed
+    owner-doc: docs/design/crm/cpq.md
+    acceptance: CPQ 配置规则引擎-引导式向导-捆绑/价格规则定价-跨域生成报价单（IErpSalQuotationBiz.save）链路可用  # 待 WI-F4 排期盘点

@@ -304,20 +304,6 @@
             "TC-SAL-0007"
           ],
           "coverage": "full"
-        },
-        {
-          "id": "SAL-USECASE-007",
-          "status": "proposed",
-          "impl": [],
-          "tests": [],
-          "coverage": "none"
-        },
-        {
-          "id": "SAL-WIZARD-010",
-          "status": "proposed",
-          "impl": [],
-          "tests": [],
-          "coverage": "none"
         }
       ],
       "orphanImplIds": [],
@@ -326,18 +312,16 @@
     }
   },
   "gaps": [
-    "INV-AUDIT-007",
-    "SAL-USECASE-007",
-    "SAL-WIZARD-010"
+    "INV-AUDIT-007"
   ],
   "summary": {
     "modules": 3,
-    "features": 26,
+    "features": 24,
     "coverage": {
       "full": 15,
       "impl-only": 3,
       "test-only": 5,
-      "none": 3
+      "none": 1
     },
     "orphanImpl": 0,
     "orphanTest": 0,
