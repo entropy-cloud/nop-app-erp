@@ -16,7 +16,9 @@
 //   - state-machines/generated/coverage-report.json（抽取成功/失败/退化清单与原因）
 //
 // 失败即登记（不静默跳过）：D 缺该 Bean、源文件缺失、initial/terminal 常量无法解析、空边集且非退化。
-// 用法：node tools/extract-state-machines.mjs [--out state-machines/generated] [--d _tmp/guard-table/D.json]
+// 用法：node tools/extract-state-machines.mjs [--out state-machines/generated] [--d _tmp/guard-table/D.json] [--include-declared]
+//   --include-declared：把 transitions() 声明边并入 D 合成边（默认关闭，保持既有模型与基线不变；
+//   开启后新增边在 coverage.declaredAdded 计数）。
 // 退出码：0 全部成功；1 存在失败项。
 
 import { readdirSync, readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
@@ -29,6 +31,7 @@ const OUT_DIR = outIdx >= 0 ? args[outIdx + 1] : 'state-machines/generated';
 const dIdx = args.indexOf('--d');
 const D_PATH = dIdx >= 0 ? args[dIdx + 1] : '_tmp/guard-table/D.json';
 const ROOT = process.cwd();
+const INCLUDE_DECLARED = args.includes('--include-declared');
 
 function* walkJava(dir) {
   for (const e of readdirSync(dir, { withFileTypes: true })) {
@@ -233,6 +236,18 @@ for (const dBean of dDoc.beans) {
     continue;
   }
   const src = readFileSync(srcByBean.get(beanName), 'utf8');
+  let declaredAdded = 0;
+  if (INCLUDE_DECLARED && edges.length) {
+    // 声明边并入：D 守卫表不含无守卫的算法写（如 DRAFT->PLANNED），而 transitions() 是 SM 自己的契约。
+    const seenEdge = new Set(edges.map((e) => `${e.event}|${e.from}|${e.to}`));
+    for (const e of extractDeclaredEdges(src, constIndex)) {
+      const k = `${e.event}|${e.from}|${e.to}`;
+      if (seenEdge.has(k)) continue;
+      seenEdge.add(k);
+      edges.push(e);
+      declaredAdded++;
+    }
+  }
   if (!edges.length) {
     // 显式回退（inferred 打标）：D 合成边集为空（如唯一动作 target-external=data-dependent，
     // 无静态 target 可配对）→ 退化用 transitions() 声明边，登记 edges: inferred 回归护栏。
@@ -257,7 +272,8 @@ for (const dBean of dDoc.beans) {
     transitions: edges.length,
     initial: initials.length ? initials : inferInitial(bean),
     terminals: terminals.length ? terminals : inferTerminal(bean),
-    finalInferred: !terminals.length, initialInferred: !initials.length, edgesInferred });
+    finalInferred: !terminals.length, initialInferred: !initials.length, edgesInferred,
+    ...(INCLUDE_DECLARED ? { declaredAdded } : {}) });
 }
 
 writeFileSync(path.join(OUT_DIR, 'coverage-report.json'),
