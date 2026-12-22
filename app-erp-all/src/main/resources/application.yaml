@@ -25,9 +25,21 @@ nop:
     schema-introspection:
       enabled: false
 
+  # nop-actuator 随应用打包，但默认不启用：仅显式配置才注册端点
+  # （nop.actuator.enabled=true 且 nop.actuator.endpoint.<id>.enabled=true，限 admin 角色）
+  actuator:
+    enabled: false
+
 quarkus:
   devservices:
     enabled: false
+  otel:
+    enabled: true
+    service:
+      name: erp-e2e
+    traces:
+      # 默认 cdi exporter：由 LoggingSpanExporter（@Named("logging")）输出到 stdout
+      sampler: always_on
   datasource:
     devservices:
       enabled: false

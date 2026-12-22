@@ -202,6 +202,18 @@
             <artifactId>nop-batch-dsl</artifactId>
         </dependency>
 
+        <!-- 运行时内省（nop-actuator）：只引入 jar，端点默认全部关闭 -->
+        <dependency>
+            <groupId>io.github.entropy-cloud</groupId>
+            <artifactId>nop-actuator</artifactId>
+        </dependency>
+
+        <!-- OTel trace（WI20 试点）：trace 导出到 stdout 日志（CDI logging exporter） -->
+        <dependency>
+            <groupId>io.quarkus</groupId>
+            <artifactId>quarkus-opentelemetry</artifactId>
+        </dependency>
+
         <!-- 前端站点 -->
         <dependency>
             <groupId>io.github.entropy-cloud</groupId>

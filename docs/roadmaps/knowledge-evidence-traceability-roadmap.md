@@ -53,7 +53,7 @@ audit-rounds: 0
 
 ### M7 — 推导与协同演化
 
-- [ ] WI20 nop-entropy trace 实战接入：在 E2E 后端启用 OTel trace（HTTP→RPC→GraphQL→biz→SQL），把 traceId 写入 RUN/TC 证据，对照静态模型图记录 join mismatch 与已声明盲区；平台侧缺陷回写其 owner doc/roadmap (Owner: `docs/architecture/system-baseline.md`; Deliverable: `docs/analysis/YYYY-MM-DD-HHmm-erp-trace-pilot.md` + E2E trace 接线; deps: WI12)
+- [x] WI20 nop-entropy trace 实战接入：在 E2E 后端启用 OTel trace（HTTP→RPC→GraphQL→biz→SQL），把 traceId 写入 RUN/TC 证据，对照静态模型图记录 join mismatch 与已声明盲区；平台侧缺陷回写其 owner doc/roadmap (Owner: `docs/architecture/system-baseline.md`; Deliverable: `docs/analysis/YYYY-MM-DD-HHmm-erp-trace-pilot.md` + E2E trace 接线; deps: WI12)
 - [x] WI21 flux/表达式/模型联合推导：以导出 flux 页面 + ORM/xmeta/xbiz + 表达式 AST 建类型化中间图，先证一个跨层性质并按 KMS 认识论标注 proved/measured/heuristic/judged，记录假设账本与不可判定项；不承诺全量形式化 (Owner: `docs/architecture/flux-page-export-and-validation.md`; Deliverable: `docs/analysis/YYYY-MM-DD-HHmm-joint-derivation-pilot.md` + `tools/derive-page-contract.mjs` 试点; deps: WI13)
 - [ ] WI22 协同演化闭环试点：选一个真实跨仓案例走完 KMS 发现 → ISSUE → ERP 修复 → 新 TC/证据 → KMS 再分析，度量闭环时间、误报率、重复发现率并裁决是否常态化 (Owner: `docs/design/domain-design-guidelines.md`; Deliverable: `docs/analysis/YYYY-MM-DD-HHmm-co-evolution-pilot.md` + 闭环记录; deps: WI19 WI20 WI21)
 
