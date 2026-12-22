@@ -1,3 +1,5 @@
+// feat: [AST-DEPRECIATION-001]
+// tc: TC-AST-0011
 import { assertReportRenderedWithValue } from './_helper';
 
 assertReportRenderedWithValue({

@@ -1,3 +1,5 @@
+// feat: [PRJ-COST-002]
+// tc: TC-PRJ-0006
 import { runReportSmoke } from './_helper';
 
 runReportSmoke('prj-cost-summary', '/project-cost-summary');

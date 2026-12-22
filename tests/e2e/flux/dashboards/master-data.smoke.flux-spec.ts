@@ -1,3 +1,5 @@
+// feat: [MD-DASHBOARD-001]
+// tc: TC-MD-0001
 import { runDashboardSmoke } from './_helper';
 
 runDashboardSmoke('master-data', '/md-dashboard-main', ["物料","客户","供应商"]);

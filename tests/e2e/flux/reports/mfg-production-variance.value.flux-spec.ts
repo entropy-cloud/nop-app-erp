@@ -1,3 +1,5 @@
+// feat: [MFG-VARIANCE-002]
+// tc: TC-MFG-0016
 import { assertReportRenderedWithValue } from './_helper';
 
 assertReportRenderedWithValue({

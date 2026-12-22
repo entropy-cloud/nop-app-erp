@@ -1,3 +1,5 @@
+// feat: [PRJ-LIFECYCLE-006]
+// tc: TC-PRJ-0005
 import { runCrudListSmoke } from '../../flux/crud-helper';
 
 runCrudListSmoke({

@@ -1,3 +1,5 @@
+// feat: [MNT-EQUIPMENT-001]
+// tc: TC-MNT-0010
 import { assertReportRenderedWithValue } from './_helper';
 
 assertReportRenderedWithValue({

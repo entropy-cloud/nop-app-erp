@@ -1,3 +1,5 @@
+// feat: [HR-PAYROLL_SIM-006]
+// tc: TC-HR-0007
 import { assertReportRenderedWithValue } from './_helper';
 
 assertReportRenderedWithValue({

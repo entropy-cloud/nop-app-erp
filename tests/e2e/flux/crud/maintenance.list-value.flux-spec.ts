@@ -1,3 +1,5 @@
+// feat: [MNT-EQUIPMENT-001]
+// tc: TC-MNT-0004
 import { assertCrudListValues } from '../../flux/crud-helper';
 
 assertCrudListValues({

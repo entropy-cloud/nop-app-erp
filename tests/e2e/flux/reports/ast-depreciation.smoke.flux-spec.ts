@@ -1,3 +1,5 @@
+// feat: [AST-DEPRECIATION-001]
+// tc: TC-AST-0010
 import { runReportSmoke } from './_helper';
 
 runReportSmoke('ast-depreciation', '/asset-depreciation-detail');

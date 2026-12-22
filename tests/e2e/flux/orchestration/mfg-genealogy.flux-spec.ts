@@ -1,3 +1,5 @@
+// feat: [MFG-BATCH_TRACE-004]
+// tc: TC-MFG-0007
 import {
   test,
   expect,

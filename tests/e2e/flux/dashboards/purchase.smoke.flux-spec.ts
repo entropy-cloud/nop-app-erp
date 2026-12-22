@@ -1,3 +1,5 @@
+// feat: [PUR-DASHBOARD-001]
+// tc: TC-PUR-0005
 import { runDashboardSmoke } from './_helper';
 
 runDashboardSmoke('purchase', '/pur-dashboard-main', ["采购","订单","付款"]);

@@ -1,3 +1,5 @@
+// feat: [QA-INSPECTION-002]
+// tc: TC-QA-0005
 import { runCrudListSmoke } from '../../flux/crud-helper';
 
 runCrudListSmoke({

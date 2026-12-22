@@ -1,3 +1,5 @@
+// feat: [CRM-FUNNEL-005]
+// tc: TC-CRM-0007
 import { runReportSmoke } from './_helper';
 
 runReportSmoke('crm-lead-funnel', '/lead-conversion-funnel');

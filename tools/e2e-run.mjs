@@ -404,24 +404,22 @@ async function runWrapper(opts) {
   if (error) { console.error(`[e2e-run] 启动失败: ${error}`); return 2; }
   if (code !== 0) {
     console.error(`[e2e-run] flux-test 退出码 ${code}（透传）`);
+    // WI13：失败也是证据——results.json 已落盘时仍写 manifest/unregistered/report，
+    // 如实记录失败 RUN（不掩盖透传退出码；证据落盘失败不改变退出码语义，仅告警）。
+    try {
+      finalizeEvidence({ runId, runDir, manifest, ctx, opts });
+      console.error(`[e2e-run] 失败 RUN 的 manifest/unregistered/report 已落盘（如实记录失败证据）`);
+    } catch (e) {
+      console.error(`[e2e-run] 失败 RUN 证据落盘失败: ${e.message}`);
+    }
     return code;
   }
 
-  // 成功：消费 results.json，写 manifest + unregistered（results.json 由 CLI reporter 落盘，不复制语义）
-  try {
-    const resultsPath = path.join(runDir, 'results.json');
-    if (!existsSync(resultsPath)) throw new Error('results.json 未产生（CLI reporter 未落盘）');
-    const resultsDoc = JSON.parse(readFileSync(resultsPath, 'utf8'));
-    // WI12：shard/retry 后处理合并（results.json 提示优先于 CLI 提取，均无则 null）+ artifactHashes
-    const cliShardRetry = extractShardRetry(opts.passThrough);
-    manifest.shard = resultsDoc && resultsDoc.shard !== undefined ? resultsDoc.shard : cliShardRetry.shard;
-    manifest.retry = resultsDoc && (resultsDoc.retry ?? resultsDoc.retries) !== undefined ? (resultsDoc.retry ?? resultsDoc.retries) : cliShardRetry.retry;
-    manifest.artifactHashes = buildArtifactHashes(runDir);
-    writeFileSync(path.join(runDir, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n');
-    writeFileSync(path.join(runDir, 'unregistered.json'), JSON.stringify(ctx.unregistered, null, 2) + '\n');
-  } catch (e) {
-    console.error(`[e2e-run] manifest/消费失败: ${e.message}`);
-    return 2;
+  // 成功：消费 results.json，写 manifest + unregistered + report
+  const collected = finalizeEvidence({ runId, runDir, manifest, ctx, opts });
+  if (collected.violations.length) {
+    for (const v of collected.violations) console.error(`[e2e-run] report 结构违规: ${v}`);
+    return 1;
   }
   console.log(`[e2e-run] RUN ${runId} 完成: specMap ${ctx.specMap.length} · unregistered ${ctx.unregistered.length}`);
 
@@ -436,33 +434,36 @@ async function runWrapper(opts) {
     console.log(`[e2e-run] 自动归档完成: ${ar.archived} spec 归档, ${ar.discarded ?? 0} spec 丢弃（keep=${opts.video}）；索引 docs/generated/e2e-recordings/index.html`);
   }
 
-  // WI12：运行后自动生成确定性 report（Decision 3：report 是投影；失败 = 结构违规）
-  try {
-    const runDirRel = path.join(RUNS_ROOT, runId);
-    // 归档改变 artifactHashes 的 videos 面：生成 report 前重算并回写 manifest（report 只透传 hashes）
-    manifest.artifactHashes = buildArtifactHashes(runDir);
-    writeFileSync(path.join(runDir, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n');
-    const collected = collectReportData({
-      runDirName: runId,
-      runDirRel,
-      manifestText: readFileSync(path.join(runDir, 'manifest.json'), 'utf8'),
-      resultsText: readFileSync(path.join(runDir, 'results.json'), 'utf8'),
-      unregisteredText: readFileSync(path.join(runDir, 'unregistered.json'), 'utf8'),
-      archiveText: (() => { try { return readFileSync(path.join(runDir, 'videos', 'archive.json'), 'utf8'); } catch { return null; } })(),
-      tcRegistryText: readFileSync(path.join(rootDir, TEST_CASES), 'utf8'),
-      caseDocs: collectCaseDocs({ readOpt: (f) => { try { return readFileSync(f, 'utf8'); } catch { return null; } }, fileExists: existsSync }),
-    });
-    if (collected.violations.length) {
-      for (const v of collected.violations) console.error(`[e2e-run] report 结构违规: ${v}`);
-      return 1;
-    }
-    generateReportFiles(runDir, runDirRel, collected);
-    console.log(`[e2e-run] report.json/report.md 已生成（TC ${collected.data.summary.total} · failed ${collected.data.summary.failed}）`);
-  } catch (e) {
-    console.error(`[e2e-run] report 生成失败: ${e.message}`);
-    return 2;
-  }
+  console.log(`[e2e-run] report.json/report.md 已生成（TC ${collected.data.summary.total} · failed ${collected.data.summary.failed}）`);
   return 0;
+}
+
+// 消费 results.json → 写 manifest/unregistered → 生成确定性 report（成功与失败 RUN 共用；WI13）。
+// 抛错 = results.json 缺失/坏 JSON 等 IO 语义问题；report 结构违规通过返回值 .violations 上送。
+function finalizeEvidence({ runId, runDir, manifest, ctx, opts }) {
+  const resultsPath = path.join(runDir, 'results.json');
+  if (!existsSync(resultsPath)) throw new Error('results.json 未产生（CLI reporter 未落盘）');
+  const resultsDoc = JSON.parse(readFileSync(resultsPath, 'utf8'));
+  // WI12：shard/retry 后处理合并（results.json 提示优先于 CLI 提取，均无则 null）+ artifactHashes
+  const cliShardRetry = extractShardRetry(opts.passThrough);
+  manifest.shard = resultsDoc && resultsDoc.shard !== undefined ? resultsDoc.shard : cliShardRetry.shard;
+  manifest.retry = resultsDoc && (resultsDoc.retry ?? resultsDoc.retries) !== undefined ? (resultsDoc.retry ?? resultsDoc.retries) : cliShardRetry.retry;
+  manifest.artifactHashes = buildArtifactHashes(runDir);
+  writeFileSync(path.join(runDir, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n');
+  writeFileSync(path.join(runDir, 'unregistered.json'), JSON.stringify(ctx.unregistered, null, 2) + '\n');
+  const runDirRel = path.join(RUNS_ROOT, runId);
+  const collected = collectReportData({
+    runDirName: runId,
+    runDirRel,
+    manifestText: readFileSync(path.join(runDir, 'manifest.json'), 'utf8'),
+    resultsText: readFileSync(resultsPath, 'utf8'),
+    unregisteredText: readFileSync(path.join(runDir, 'unregistered.json'), 'utf8'),
+    archiveText: (() => { try { return readFileSync(path.join(runDir, 'videos', 'archive.json'), 'utf8'); } catch { return null; } })(),
+    tcRegistryText: readFileSync(path.join(rootDir, TEST_CASES), 'utf8'),
+    caseDocs: collectCaseDocs({ readOpt: (f) => { try { return readFileSync(f, 'utf8'); } catch { return null; } }, fileExists: existsSync }),
+  });
+  if (!collected.violations.length) generateReportFiles(runDir, runDirRel, collected);
+  return collected;
 }
 
 function runCheck(opts) {

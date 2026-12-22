@@ -1,3 +1,5 @@
+// feat: [B2B-EDI-003]
+// tc: TC-B2B-0008
 import type { Page } from '../pw-page';
 import { test, expect, loginAndNavigate, createViaSave, callMutationOk, callMutation, verifyState, deleteById } from './_helper';
 

@@ -1,0 +1,126 @@
+[
+  {
+    "spec": "tests/e2e/flux/business-actions/all-module-meta-diagnostic.action.flux-spec.ts",
+    "reason": "no-header"
+  },
+  {
+    "spec": "tests/e2e/flux/crud/placeholder-pages.smoke.flux-spec.ts",
+    "reason": "no-header"
+  },
+  {
+    "spec": "tests/e2e/flux/negative/action-denied.smoke.flux-spec.ts",
+    "reason": "no-header"
+  },
+  {
+    "spec": "tests/e2e/flux/negative/dry-run-impact.smoke.flux-spec.ts",
+    "reason": "no-header"
+  },
+  {
+    "spec": "tests/e2e/flux/negative/e1-2-menu-filter.smoke.flux-spec.ts",
+    "reason": "no-header"
+  },
+  {
+    "spec": "tests/e2e/flux/negative/e1-3-approval-adjacent-auth.smoke.flux-spec.ts",
+    "reason": "no-header"
+  },
+  {
+    "spec": "tests/e2e/flux/negative/p2.4-proof-b.smoke.flux-spec.ts",
+    "reason": "no-header"
+  },
+  {
+    "spec": "tests/e2e/flux/negative/role-login.smoke.flux-spec.ts",
+    "reason": "no-header"
+  },
+  {
+    "spec": "tests/e2e/flux/visual/business-actions.snapshot.flux-spec.ts",
+    "reason": "no-header"
+  },
+  {
+    "spec": "tests/e2e/flux/visual/crud-pages.snapshot.flux-spec.ts",
+    "reason": "no-header"
+  },
+  {
+    "spec": "tests/e2e/flux/visual/dashboards.snapshot.flux-spec.ts",
+    "reason": "no-header"
+  },
+  {
+    "spec": "tests/e2e/flux/visual/dashboards.visual.flux-spec.ts",
+    "reason": "no-header"
+  },
+  {
+    "spec": "tests/e2e/flux/visual/ext-domains-child-table.visual.flux-spec.ts",
+    "reason": "no-header"
+  },
+  {
+    "spec": "tests/e2e/flux/visual/ext-domains-list-filter.visual.flux-spec.ts",
+    "reason": "no-header"
+  },
+  {
+    "spec": "tests/e2e/flux/visual/f12-page-structure.visual.flux-spec.ts",
+    "reason": "no-header"
+  },
+  {
+    "spec": "tests/e2e/flux/visual/f13-non-standard-views.visual.flux-spec.ts",
+    "reason": "no-header"
+  },
+  {
+    "spec": "tests/e2e/flux/visual/f16-complex-pages.visual.flux-spec.ts",
+    "reason": "no-header"
+  },
+  {
+    "spec": "tests/e2e/flux/visual/f16-high-risk.visual.flux-spec.ts",
+    "reason": "no-header"
+  },
+  {
+    "spec": "tests/e2e/flux/visual/f16-p2-complex-pages.visual.flux-spec.ts",
+    "reason": "no-header"
+  },
+  {
+    "spec": "tests/e2e/flux/visual/field-format.value.flux-spec.ts",
+    "reason": "no-header"
+  },
+  {
+    "spec": "tests/e2e/flux/visual/list-query-filter.visual.flux-spec.ts",
+    "reason": "no-header"
+  },
+  {
+    "spec": "tests/e2e/flux/visual/maintenance-visit-wizard.visual.flux-spec.ts",
+    "reason": "no-header"
+  },
+  {
+    "spec": "tests/e2e/flux/visual/material-customs.visual.flux-spec.ts",
+    "reason": "no-header"
+  },
+  {
+    "spec": "tests/e2e/flux/visual/party-search-picker.visual.flux-spec.ts",
+    "reason": "no-header"
+  },
+  {
+    "spec": "tests/e2e/flux/visual/readonly-views.visual.flux-spec.ts",
+    "reason": "no-header"
+  },
+  {
+    "spec": "tests/e2e/flux/visual/reports.snapshot.flux-spec.ts",
+    "reason": "no-header"
+  },
+  {
+    "spec": "tests/e2e/flux/visual/reports.visual.flux-spec.ts",
+    "reason": "no-header"
+  },
+  {
+    "spec": "tests/e2e/flux/visual/sensitive-masking.visual.flux-spec.ts",
+    "reason": "no-header"
+  },
+  {
+    "spec": "tests/e2e/flux/visual/sensitive-operation-confirmations.visual.flux-spec.ts",
+    "reason": "no-header"
+  },
+  {
+    "spec": "tests/e2e/flux/visual/status-tag.visual.flux-spec.ts",
+    "reason": "no-header"
+  },
+  {
+    "spec": "tests/e2e/flux/visual/tree-entity-views.visual.flux-spec.ts",
+    "reason": "no-header"
+  }
+]

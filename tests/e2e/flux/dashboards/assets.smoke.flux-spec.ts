@@ -1,3 +1,5 @@
+// feat: [AST-CARD-005]
+// tc: TC-AST-0003
 import { runDashboardSmoke } from './_helper';
 
 runDashboardSmoke('assets', '/ast-dashboard-main', ["资产","折旧","净值"]);

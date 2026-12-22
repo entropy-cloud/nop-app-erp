@@ -1,3 +1,5 @@
+// feat: [CT-LIFECYCLE-003]
+// tc: TC-CT-0001
 import { runCrudListSmoke } from '../../flux/crud-helper';
 
 runCrudListSmoke({

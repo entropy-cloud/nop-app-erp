@@ -1,3 +1,5 @@
+// feat: [AST-DEPRECIATION-001]
+// tc: TC-AST-0015
 import {
   test,
   expect,

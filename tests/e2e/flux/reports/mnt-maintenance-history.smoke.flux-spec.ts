@@ -1,3 +1,5 @@
+// feat: [MNT-EQUIPMENT-001]
+// tc: TC-MNT-0009
 import { runReportSmoke } from './_helper';
 
 runReportSmoke('mnt-maintenance-history', '/maintenance-history');

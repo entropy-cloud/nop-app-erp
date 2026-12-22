@@ -48,7 +48,7 @@ export const PREFIXES = [
 ];
 const PREFIX_SET = new Set(PREFIXES.map((p) => p.toUpperCase()));
 
-const TC_RE = /^TC-([A-Z]+)-(\d{4})$/;                                   // canonical flux 形式
+const TC_RE = /^TC-([A-Z0-9]+)-(\d{4})$/;  // canonical flux 形式（MOD 与 id-namespaces §TC 族一致：字母开头，允许数字，如 B2B）
 const FEAT_ID_RE = /^([A-Z0-9]+)-([A-Z][A-Z0-9_]*(?:_[A-Z][A-Z0-9_]*)?)-(\d{3})$/;
 const ISSUE_ID_RE = /^ISSUE-([A-Z][A-Z0-9]*)-(\d{4})$/;                    // 语法镜像 docs/context/id-namespaces.md ISSUE 行
 // 文件名中的 _TC_ 标记：`_TC_<MOD>[_<FreeDesc>]_<NNNN>`（描述段自由、不进索引）

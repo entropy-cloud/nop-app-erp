@@ -1,3 +1,5 @@
+// feat: [QA-INSPECTION-002]
+// tc: TC-QA-0008
 import { runReportSmoke } from './_helper';
 
 runReportSmoke('qa-inspection-summary', '/inspection-summary');

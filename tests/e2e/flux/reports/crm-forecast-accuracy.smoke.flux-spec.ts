@@ -1,3 +1,5 @@
+// feat: [CRM-FORECAST-006]
+// tc: TC-CRM-0004
 import { runReportSmoke } from './_helper';
 
 runReportSmoke('crm-forecast-accuracy', '/forecast-accuracy');

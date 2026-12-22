@@ -1,3 +1,5 @@
+// feat: [MNT-EQUIPMENT-001]
+// tc: TC-MNT-0005
 import { runCrudListSmoke } from '../../flux/crud-helper';
 
 runCrudListSmoke({

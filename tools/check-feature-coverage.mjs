@@ -151,13 +151,15 @@ export function reconcile(registries, impl, tests) {
   const orphanImplTotal = { count: 0 };
   const orphanTestTotal = { count: 0 };
 
-  const mods = Object.keys(registries).sort();
+  // 报告投影面保持 impl 四模块（MODULE_DIRS，不改变 WI-F4 范围）；孤儿判定对全登记表面
+  // （WI7 协议：测试可引用任何已登记特性）。
+  const mods = Object.keys(MODULE_DIRS).sort();
   // 全局 id → 模块登记索引（登记 id 全局唯一由 WI-F1 校验器保证；此处按登记模块归属）
   const registeredMods = new Map();
-  for (const mod of mods) for (const id of registries[mod].keys()) registeredMods.set(id, mod);
+  for (const mod of Object.keys(registries).sort()) for (const id of registries[mod].keys()) registeredMods.set(id, mod);
 
   for (const mod of mods) {
-    const reg = registries[mod];
+    const reg = registries[mod] || new Map(); // fixture/self-test 可能只装部分模块
     const implMap = impl[mod] || new Map();
     const orphanImplIds = [];
     const orphanTestIds = [];
@@ -243,9 +245,12 @@ export function diffDisk(computedText, diskText) {
 // ---------------- 模式入口 ----------------
 
 async function loadInputs() {
+  const { readdir } = await import('fs/promises');
+  // 登记表侧读取全部 *.features.yaml（WI7 协议允许测试引用任何已登记特性；
+  // impl 扫描面仍只覆盖 MODULE_DIRS 四模块，不改变 WI-F1/F2 范围）。
   const texts = {};
-  for (const mod of Object.keys(MODULE_DIRS)) {
-    texts[mod] = await readFile(path.join(rootDir, FEATURES_DIR, `${mod}.features.yaml`), 'utf8');
+  for (const name of (await readdir(path.join(rootDir, FEATURES_DIR))).filter((n) => n.endsWith('.features.yaml')).sort()) {
+    texts[name.replace(/\.features\.yaml$/, '')] = await readFile(path.join(rootDir, FEATURES_DIR, name), 'utf8');
   }
   let registries;
   try { registries = parseRegistries(texts); }

@@ -1,3 +1,5 @@
+// feat: [CS-SLA-009]
+// tc: TC-CS-0005
 import { runReportSmoke } from './_helper';
 
 runReportSmoke('cs-ticket-sla', '/ticket-sla-csat-summary');

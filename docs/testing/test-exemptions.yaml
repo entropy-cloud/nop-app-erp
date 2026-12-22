@@ -8,4 +8,128 @@
 #   - expires:          可选 YYYY-MM-DD；过期后不再豁免，文件回到 uncovered（report-only）
 # 豁免是待办，不是基线：命中已注解文件 = 冲突（exit 1）；每文件只能命中一条。
 schema: test-exemption-registry/v1
-exemptions: []
+exemptions:
+  - pattern: tests/e2e/flux/visual/business-actions.snapshot.flux-spec.ts
+    reason: "纯页面结构/快照/渲染层回归 spec（DOM 结构、snapshot、字段格式渲染、脱敏展示、状态标签、树形视图渲染），无业务状态断言"
+    owner: wi13-executor
+    closing-condition: "tests/e2e/flux/visual/ 下任一 spec 改写为含业务状态断言的用例时，为该 spec 分配 TC 并收窄本条 pattern（重审触发：该目录新增业务断言）"
+  - pattern: tests/e2e/flux/visual/crud-pages.snapshot.flux-spec.ts
+    reason: "纯页面结构/快照/渲染层回归 spec（DOM 结构、snapshot、字段格式渲染、脱敏展示、状态标签、树形视图渲染），无业务状态断言"
+    owner: wi13-executor
+    closing-condition: "tests/e2e/flux/visual/ 下任一 spec 改写为含业务状态断言的用例时，为该 spec 分配 TC 并收窄本条 pattern（重审触发：该目录新增业务断言）"
+  - pattern: tests/e2e/flux/visual/dashboards.snapshot.flux-spec.ts
+    reason: "纯页面结构/快照/渲染层回归 spec（DOM 结构、snapshot、字段格式渲染、脱敏展示、状态标签、树形视图渲染），无业务状态断言"
+    owner: wi13-executor
+    closing-condition: "tests/e2e/flux/visual/ 下任一 spec 改写为含业务状态断言的用例时，为该 spec 分配 TC 并收窄本条 pattern（重审触发：该目录新增业务断言）"
+  - pattern: tests/e2e/flux/visual/dashboards.visual.flux-spec.ts
+    reason: "纯页面结构/快照/渲染层回归 spec（DOM 结构、snapshot、字段格式渲染、脱敏展示、状态标签、树形视图渲染），无业务状态断言"
+    owner: wi13-executor
+    closing-condition: "tests/e2e/flux/visual/ 下任一 spec 改写为含业务状态断言的用例时，为该 spec 分配 TC 并收窄本条 pattern（重审触发：该目录新增业务断言）"
+  - pattern: tests/e2e/flux/visual/ext-domains-child-table.visual.flux-spec.ts
+    reason: "纯页面结构/快照/渲染层回归 spec（DOM 结构、snapshot、字段格式渲染、脱敏展示、状态标签、树形视图渲染），无业务状态断言"
+    owner: wi13-executor
+    closing-condition: "tests/e2e/flux/visual/ 下任一 spec 改写为含业务状态断言的用例时，为该 spec 分配 TC 并收窄本条 pattern（重审触发：该目录新增业务断言）"
+  - pattern: tests/e2e/flux/visual/ext-domains-list-filter.visual.flux-spec.ts
+    reason: "纯页面结构/快照/渲染层回归 spec（DOM 结构、snapshot、字段格式渲染、脱敏展示、状态标签、树形视图渲染），无业务状态断言"
+    owner: wi13-executor
+    closing-condition: "tests/e2e/flux/visual/ 下任一 spec 改写为含业务状态断言的用例时，为该 spec 分配 TC 并收窄本条 pattern（重审触发：该目录新增业务断言）"
+  - pattern: tests/e2e/flux/visual/f12-page-structure.visual.flux-spec.ts
+    reason: "纯页面结构/快照/渲染层回归 spec（DOM 结构、snapshot、字段格式渲染、脱敏展示、状态标签、树形视图渲染），无业务状态断言"
+    owner: wi13-executor
+    closing-condition: "tests/e2e/flux/visual/ 下任一 spec 改写为含业务状态断言的用例时，为该 spec 分配 TC 并收窄本条 pattern（重审触发：该目录新增业务断言）"
+  - pattern: tests/e2e/flux/visual/f13-non-standard-views.visual.flux-spec.ts
+    reason: "纯页面结构/快照/渲染层回归 spec（DOM 结构、snapshot、字段格式渲染、脱敏展示、状态标签、树形视图渲染），无业务状态断言"
+    owner: wi13-executor
+    closing-condition: "tests/e2e/flux/visual/ 下任一 spec 改写为含业务状态断言的用例时，为该 spec 分配 TC 并收窄本条 pattern（重审触发：该目录新增业务断言）"
+  - pattern: tests/e2e/flux/visual/f16-complex-pages.visual.flux-spec.ts
+    reason: "纯页面结构/快照/渲染层回归 spec（DOM 结构、snapshot、字段格式渲染、脱敏展示、状态标签、树形视图渲染），无业务状态断言"
+    owner: wi13-executor
+    closing-condition: "tests/e2e/flux/visual/ 下任一 spec 改写为含业务状态断言的用例时，为该 spec 分配 TC 并收窄本条 pattern（重审触发：该目录新增业务断言）"
+  - pattern: tests/e2e/flux/visual/f16-high-risk.visual.flux-spec.ts
+    reason: "纯页面结构/快照/渲染层回归 spec（DOM 结构、snapshot、字段格式渲染、脱敏展示、状态标签、树形视图渲染），无业务状态断言"
+    owner: wi13-executor
+    closing-condition: "tests/e2e/flux/visual/ 下任一 spec 改写为含业务状态断言的用例时，为该 spec 分配 TC 并收窄本条 pattern（重审触发：该目录新增业务断言）"
+  - pattern: tests/e2e/flux/visual/f16-p2-complex-pages.visual.flux-spec.ts
+    reason: "纯页面结构/快照/渲染层回归 spec（DOM 结构、snapshot、字段格式渲染、脱敏展示、状态标签、树形视图渲染），无业务状态断言"
+    owner: wi13-executor
+    closing-condition: "tests/e2e/flux/visual/ 下任一 spec 改写为含业务状态断言的用例时，为该 spec 分配 TC 并收窄本条 pattern（重审触发：该目录新增业务断言）"
+  - pattern: tests/e2e/flux/visual/field-format.value.flux-spec.ts
+    reason: "纯页面结构/快照/渲染层回归 spec（DOM 结构、snapshot、字段格式渲染、脱敏展示、状态标签、树形视图渲染），无业务状态断言"
+    owner: wi13-executor
+    closing-condition: "tests/e2e/flux/visual/ 下任一 spec 改写为含业务状态断言的用例时，为该 spec 分配 TC 并收窄本条 pattern（重审触发：该目录新增业务断言）"
+  - pattern: tests/e2e/flux/visual/list-query-filter.visual.flux-spec.ts
+    reason: "纯页面结构/快照/渲染层回归 spec（DOM 结构、snapshot、字段格式渲染、脱敏展示、状态标签、树形视图渲染），无业务状态断言"
+    owner: wi13-executor
+    closing-condition: "tests/e2e/flux/visual/ 下任一 spec 改写为含业务状态断言的用例时，为该 spec 分配 TC 并收窄本条 pattern（重审触发：该目录新增业务断言）"
+  - pattern: tests/e2e/flux/visual/maintenance-visit-wizard.visual.flux-spec.ts
+    reason: "纯页面结构/快照/渲染层回归 spec（DOM 结构、snapshot、字段格式渲染、脱敏展示、状态标签、树形视图渲染），无业务状态断言"
+    owner: wi13-executor
+    closing-condition: "tests/e2e/flux/visual/ 下任一 spec 改写为含业务状态断言的用例时，为该 spec 分配 TC 并收窄本条 pattern（重审触发：该目录新增业务断言）"
+  - pattern: tests/e2e/flux/visual/material-customs.visual.flux-spec.ts
+    reason: "纯页面结构/快照/渲染层回归 spec（DOM 结构、snapshot、字段格式渲染、脱敏展示、状态标签、树形视图渲染），无业务状态断言"
+    owner: wi13-executor
+    closing-condition: "tests/e2e/flux/visual/ 下任一 spec 改写为含业务状态断言的用例时，为该 spec 分配 TC 并收窄本条 pattern（重审触发：该目录新增业务断言）"
+  - pattern: tests/e2e/flux/visual/party-search-picker.visual.flux-spec.ts
+    reason: "纯页面结构/快照/渲染层回归 spec（DOM 结构、snapshot、字段格式渲染、脱敏展示、状态标签、树形视图渲染），无业务状态断言"
+    owner: wi13-executor
+    closing-condition: "tests/e2e/flux/visual/ 下任一 spec 改写为含业务状态断言的用例时，为该 spec 分配 TC 并收窄本条 pattern（重审触发：该目录新增业务断言）"
+  - pattern: tests/e2e/flux/visual/readonly-views.visual.flux-spec.ts
+    reason: "纯页面结构/快照/渲染层回归 spec（DOM 结构、snapshot、字段格式渲染、脱敏展示、状态标签、树形视图渲染），无业务状态断言"
+    owner: wi13-executor
+    closing-condition: "tests/e2e/flux/visual/ 下任一 spec 改写为含业务状态断言的用例时，为该 spec 分配 TC 并收窄本条 pattern（重审触发：该目录新增业务断言）"
+  - pattern: tests/e2e/flux/visual/reports.snapshot.flux-spec.ts
+    reason: "纯页面结构/快照/渲染层回归 spec（DOM 结构、snapshot、字段格式渲染、脱敏展示、状态标签、树形视图渲染），无业务状态断言"
+    owner: wi13-executor
+    closing-condition: "tests/e2e/flux/visual/ 下任一 spec 改写为含业务状态断言的用例时，为该 spec 分配 TC 并收窄本条 pattern（重审触发：该目录新增业务断言）"
+  - pattern: tests/e2e/flux/visual/reports.visual.flux-spec.ts
+    reason: "纯页面结构/快照/渲染层回归 spec（DOM 结构、snapshot、字段格式渲染、脱敏展示、状态标签、树形视图渲染），无业务状态断言"
+    owner: wi13-executor
+    closing-condition: "tests/e2e/flux/visual/ 下任一 spec 改写为含业务状态断言的用例时，为该 spec 分配 TC 并收窄本条 pattern（重审触发：该目录新增业务断言）"
+  - pattern: tests/e2e/flux/visual/sensitive-masking.visual.flux-spec.ts
+    reason: "纯页面结构/快照/渲染层回归 spec（DOM 结构、snapshot、字段格式渲染、脱敏展示、状态标签、树形视图渲染），无业务状态断言"
+    owner: wi13-executor
+    closing-condition: "tests/e2e/flux/visual/ 下任一 spec 改写为含业务状态断言的用例时，为该 spec 分配 TC 并收窄本条 pattern（重审触发：该目录新增业务断言）"
+  - pattern: tests/e2e/flux/visual/sensitive-operation-confirmations.visual.flux-spec.ts
+    reason: "纯页面结构/快照/渲染层回归 spec（DOM 结构、snapshot、字段格式渲染、脱敏展示、状态标签、树形视图渲染），无业务状态断言"
+    owner: wi13-executor
+    closing-condition: "tests/e2e/flux/visual/ 下任一 spec 改写为含业务状态断言的用例时，为该 spec 分配 TC 并收窄本条 pattern（重审触发：该目录新增业务断言）"
+  - pattern: tests/e2e/flux/visual/status-tag.visual.flux-spec.ts
+    reason: "纯页面结构/快照/渲染层回归 spec（DOM 结构、snapshot、字段格式渲染、脱敏展示、状态标签、树形视图渲染），无业务状态断言"
+    owner: wi13-executor
+    closing-condition: "tests/e2e/flux/visual/ 下任一 spec 改写为含业务状态断言的用例时，为该 spec 分配 TC 并收窄本条 pattern（重审触发：该目录新增业务断言）"
+  - pattern: tests/e2e/flux/visual/tree-entity-views.visual.flux-spec.ts
+    reason: "纯页面结构/快照/渲染层回归 spec（DOM 结构、snapshot、字段格式渲染、脱敏展示、状态标签、树形视图渲染），无业务状态断言"
+    owner: wi13-executor
+    closing-condition: "tests/e2e/flux/visual/ 下任一 spec 改写为含业务状态断言的用例时，为该 spec 分配 TC 并收窄本条 pattern（重审触发：该目录新增业务断言）"
+  - pattern: tests/e2e/flux/crud/placeholder-pages.smoke.flux-spec.ts
+    reason: "占位页渲染冒烟（页面 200 + 内容关键词），无业务状态断言"
+    owner: wi13-executor
+    closing-condition: "占位页被真实业务页替换或该 spec 加入业务断言时，为其分配 TC 并移除本条"
+  - pattern: tests/e2e/flux/negative/action-denied.smoke.flux-spec.ts
+    reason: "权限/认证/菜单基础设施回归（角色登录解析、deny-by-default 菜单过滤、FNPT 探针、审批邻接鉴权、动作拒绝原语演示）；特性登记表（docs/requirements/features/）无 AUTH/PERM 特性族可归属"
+    owner: wi13-executor
+    closing-condition: "特性登记表新增 AUTH/PERM 类特性或由具体域特性承接后，改为分配 TC 并移除本条（重审触发：docs/requirements/features/ 出现 auth/permission 族）"
+  - pattern: tests/e2e/flux/negative/dry-run-impact.smoke.flux-spec.ts
+    reason: "权限/认证/菜单基础设施回归（角色登录解析、deny-by-default 菜单过滤、FNPT 探针、审批邻接鉴权、动作拒绝原语演示）；特性登记表（docs/requirements/features/）无 AUTH/PERM 特性族可归属"
+    owner: wi13-executor
+    closing-condition: "特性登记表新增 AUTH/PERM 类特性或由具体域特性承接后，改为分配 TC 并移除本条（重审触发：docs/requirements/features/ 出现 auth/permission 族）"
+  - pattern: tests/e2e/flux/negative/e1-2-menu-filter.smoke.flux-spec.ts
+    reason: "权限/认证/菜单基础设施回归（角色登录解析、deny-by-default 菜单过滤、FNPT 探针、审批邻接鉴权、动作拒绝原语演示）；特性登记表（docs/requirements/features/）无 AUTH/PERM 特性族可归属"
+    owner: wi13-executor
+    closing-condition: "特性登记表新增 AUTH/PERM 类特性或由具体域特性承接后，改为分配 TC 并移除本条（重审触发：docs/requirements/features/ 出现 auth/permission 族）"
+  - pattern: tests/e2e/flux/negative/e1-3-approval-adjacent-auth.smoke.flux-spec.ts
+    reason: "权限/认证/菜单基础设施回归（角色登录解析、deny-by-default 菜单过滤、FNPT 探针、审批邻接鉴权、动作拒绝原语演示）；特性登记表（docs/requirements/features/）无 AUTH/PERM 特性族可归属"
+    owner: wi13-executor
+    closing-condition: "特性登记表新增 AUTH/PERM 类特性或由具体域特性承接后，改为分配 TC 并移除本条（重审触发：docs/requirements/features/ 出现 auth/permission 族）"
+  - pattern: tests/e2e/flux/negative/p2.4-proof-b.smoke.flux-spec.ts
+    reason: "权限/认证/菜单基础设施回归（角色登录解析、deny-by-default 菜单过滤、FNPT 探针、审批邻接鉴权、动作拒绝原语演示）；特性登记表（docs/requirements/features/）无 AUTH/PERM 特性族可归属"
+    owner: wi13-executor
+    closing-condition: "特性登记表新增 AUTH/PERM 类特性或由具体域特性承接后，改为分配 TC 并移除本条（重审触发：docs/requirements/features/ 出现 auth/permission 族）"
+  - pattern: tests/e2e/flux/negative/role-login.smoke.flux-spec.ts
+    reason: "权限/认证/菜单基础设施回归（角色登录解析、deny-by-default 菜单过滤、FNPT 探针、审批邻接鉴权、动作拒绝原语演示）；特性登记表（docs/requirements/features/）无 AUTH/PERM 特性族可归属"
+    owner: wi13-executor
+    closing-condition: "特性登记表新增 AUTH/PERM 类特性或由具体域特性承接后，改为分配 TC 并移除本条（重审触发：docs/requirements/features/ 出现 auth/permission 族）"
+  - pattern: tests/e2e/flux/business-actions/all-module-meta-diagnostic.action.flux-spec.ts
+    reason: "全模块元数据诊断 spec（页面元/meta 覆盖体检），断言对象是元数据完备性而非业务状态"
+    owner: wi13-executor
+    closing-condition: "若该诊断转化为对已登记特性的业务断言用例，则为其分配 TC 并移除本条"

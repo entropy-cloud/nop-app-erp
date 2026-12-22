@@ -1,3 +1,5 @@
+// feat: [MFG-STATE-003]
+// tc: TC-MFG-0021
 import type { Page } from '../pw-page';
 import { test, expect, loginAndNavigate, createViaSave, callMutationOk, callMutation, verifyState, deleteById } from './_helper';
 

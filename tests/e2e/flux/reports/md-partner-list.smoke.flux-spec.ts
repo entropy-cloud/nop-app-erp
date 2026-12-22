@@ -1,3 +1,5 @@
+// feat: [MD-PARTY-008]
+// tc: TC-MD-0008
 import { runReportSmoke } from './_helper';
 
 runReportSmoke('md-partner-list', '/partner-list');

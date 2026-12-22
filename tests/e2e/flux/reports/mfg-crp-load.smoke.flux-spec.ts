@@ -1,3 +1,5 @@
+// feat: [MFG-STATE-003]
+// tc: TC-MFG-0011
 import { runReportSmoke } from './_helper';
 
 runReportSmoke('mfg-crp-load', '/crp-load-report');

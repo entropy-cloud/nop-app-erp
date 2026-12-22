@@ -1,3 +1,5 @@
+// feat: [NOTIFY-NOTIFICATION-001]
+// tc: TC-NOTIFY-0002
 /**
  * 通知中心菜单可达性回归探针（plan 2026-10-06-1836-1 Phase 1 / roadmap WI-02 / F-R20）。
  *

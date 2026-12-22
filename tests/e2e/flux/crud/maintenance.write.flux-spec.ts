@@ -1,3 +1,5 @@
+// feat: [MNT-EQUIPMENT-001]
+// tc: TC-MNT-0006
 import { runCrudWriteCycle } from '../../flux/crud-helper';
 
 runCrudWriteCycle({

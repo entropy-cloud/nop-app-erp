@@ -1,3 +1,5 @@
+// feat: [QA-INSPECTION-002]
+// tc: TC-QA-0007
 import {
   test,
   expect,

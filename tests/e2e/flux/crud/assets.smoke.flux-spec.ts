@@ -1,3 +1,5 @@
+// feat: [AST-CARD-005]
+// tc: TC-AST-0006
 import { runCrudListSmoke } from '../../flux/crud-helper';
 
 runCrudListSmoke({

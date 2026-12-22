@@ -1,3 +1,5 @@
+// feat: [MNT-EQUIPMENT-001]
+// tc: TC-MNT-0001
 import { test, expect, loginAndNavigate } from '../../flux/runtime';
 import { GraphQLClient } from '../../flux/pages';
 

@@ -1,3 +1,5 @@
+// feat: [QA-INSPECTION-002]
+// tc: TC-QA-0013
 import type { Page } from '../pw-page';
 import { test, expect, loginAndNavigate, createViaSave, verifyState, deleteById, GraphQLClient } from './_helper';
 

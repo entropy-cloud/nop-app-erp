@@ -1,5 +1,461 @@
 schema: test-case-registry/v1
 testCases:
+  - id: TC-APS-0002
+    features:
+      - APS-SCHEDULING-001
+    type: e2e
+    automation: automated
+    owner: aps
+    issue: []
+    status: active
+  - id: TC-APS-0003
+    features:
+      - APS-SCHEDULING-001
+    type: e2e
+    automation: automated
+    owner: aps
+    issue: []
+    status: active
+  - id: TC-APS-0004
+    features:
+      - APS-OPERATION_ORDER-002
+    type: e2e
+    automation: automated
+    owner: aps
+    issue: []
+    status: active
+  - id: TC-APS-0005
+    features:
+      - APS-SCHEDULING-001
+    type: e2e
+    automation: automated
+    owner: aps
+    issue: []
+    status: active
+  - id: TC-APS-0006
+    features:
+      - APS-CONSTRAINT-003
+    type: e2e
+    automation: automated
+    owner: aps
+    issue: []
+    status: active
+  - id: TC-APS-0007
+    features:
+      - APS-SCHEDULING-001
+    type: e2e
+    automation: automated
+    owner: aps
+    issue: []
+    status: active
+  - id: TC-AST-0003
+    features:
+      - AST-CARD-005
+    type: e2e
+    automation: automated
+    owner: ast
+    issue: []
+    status: active
+  - id: TC-AST-0004
+    features:
+      - AST-CARD-005
+    type: e2e
+    automation: automated
+    owner: ast
+    issue: []
+    status: active
+  - id: TC-AST-0005
+    features:
+      - AST-CARD-005
+    type: e2e
+    automation: automated
+    owner: ast
+    issue: []
+    status: active
+  - id: TC-AST-0006
+    features:
+      - AST-CARD-005
+    type: e2e
+    automation: automated
+    owner: ast
+    issue: []
+    status: active
+  - id: TC-AST-0007
+    features:
+      - AST-CARD-005
+    type: e2e
+    automation: automated
+    owner: ast
+    issue: []
+    status: active
+  - id: TC-AST-0008
+    features:
+      - AST-INVENTORY-002
+    type: e2e
+    automation: automated
+    owner: ast
+    issue: []
+    status: active
+  - id: TC-AST-0009
+    features:
+      - AST-CARD-005
+    type: e2e
+    automation: automated
+    owner: ast
+    issue: []
+    status: active
+  - id: TC-AST-0010
+    features:
+      - AST-DEPRECIATION-001
+    type: e2e
+    automation: automated
+    owner: ast
+    issue: []
+    status: active
+  - id: TC-AST-0011
+    features:
+      - AST-DEPRECIATION-001
+    type: e2e
+    automation: automated
+    owner: ast
+    issue: []
+    status: active
+  - id: TC-AST-0012
+    features:
+      - AST-CARD-005
+    type: e2e
+    automation: automated
+    owner: ast
+    issue: []
+    status: active
+  - id: TC-AST-0013
+    features:
+      - AST-CARD-005
+    type: e2e
+    automation: automated
+    owner: ast
+    issue: []
+    status: active
+  - id: TC-AST-0014
+    features:
+      - AST-CARD-005
+    type: e2e
+    automation: automated
+    owner: ast
+    issue: []
+    status: active
+  - id: TC-AST-0015
+    features:
+      - AST-DEPRECIATION-001
+    type: e2e
+    automation: automated
+    owner: ast
+    issue: []
+    status: active
+  - id: TC-AST-0016
+    features:
+      - AST-INVENTORY-002
+    type: e2e
+    automation: automated
+    owner: ast
+    issue: []
+    status: active
+  - id: TC-AST-0017
+    features:
+      - AST-MAINTENANCE-003
+    type: e2e
+    automation: automated
+    owner: ast
+    issue: []
+    status: active
+  - id: TC-AST-0018
+    features:
+      - AST-MAINTENANCE-003
+    type: e2e
+    automation: automated
+    owner: ast
+    issue: []
+    status: active
+  - id: TC-AST-0019
+    features:
+      - AST-STATE-004
+    type: e2e
+    automation: automated
+    owner: ast
+    issue: []
+    status: active
+  - id: TC-B2B-0002
+    features:
+      - B2B-ASN-002
+    type: e2e
+    automation: automated
+    owner: b2b
+    issue: []
+    status: active
+  - id: TC-B2B-0003
+    features:
+      - B2B-EDI-003
+    type: e2e
+    automation: automated
+    owner: b2b
+    issue: []
+    status: active
+  - id: TC-B2B-0004
+    features:
+      - B2B-PARTNER-001
+    type: e2e
+    automation: automated
+    owner: b2b
+    issue: []
+    status: active
+  - id: TC-B2B-0005
+    features:
+      - B2B-PARTNER-001
+    type: e2e
+    automation: automated
+    owner: b2b
+    issue: []
+    status: active
+  - id: TC-B2B-0006
+    features:
+      - B2B-ASN-002
+    type: e2e
+    automation: automated
+    owner: b2b
+    issue: []
+    status: active
+  - id: TC-B2B-0007
+    features:
+      - B2B-ASN-002
+    type: e2e
+    automation: automated
+    owner: b2b
+    issue: []
+    status: active
+  - id: TC-B2B-0008
+    features:
+      - B2B-EDI-003
+    type: e2e
+    automation: automated
+    owner: b2b
+    issue: []
+    status: active
+  - id: TC-CRM-0001
+    features:
+      - CRM-LEAD-003
+    type: e2e
+    automation: automated
+    owner: crm
+    issue: []
+    status: active
+  - id: TC-CRM-0002
+    features:
+      - CRM-LEAD-003
+    type: e2e
+    automation: automated
+    owner: crm
+    issue: []
+    status: active
+  - id: TC-CRM-0003
+    features:
+      - CRM-LEAD-003
+    type: e2e
+    automation: automated
+    owner: crm
+    issue: []
+    status: active
+  - id: TC-CRM-0004
+    features:
+      - CRM-FORECAST-006
+    type: e2e
+    automation: automated
+    owner: crm
+    issue: []
+    status: active
+  - id: TC-CRM-0005
+    features:
+      - CRM-FORECAST-006
+    type: e2e
+    automation: automated
+    owner: crm
+    issue: []
+    status: active
+  - id: TC-CRM-0006
+    features:
+      - CRM-CONVERSION-009
+    type: e2e
+    automation: automated
+    owner: crm
+    issue: []
+    status: active
+  - id: TC-CRM-0007
+    features:
+      - CRM-FUNNEL-005
+    type: e2e
+    automation: automated
+    owner: crm
+    issue: []
+    status: active
+  - id: TC-CRM-0008
+    features:
+      - CRM-LEAD-003
+    type: e2e
+    automation: automated
+    owner: crm
+    issue: []
+    status: active
+  - id: TC-CS-0001
+    features:
+      - CS-KB-007
+    type: e2e
+    automation: automated
+    owner: cs
+    issue: []
+    status: active
+  - id: TC-CS-0002
+    features:
+      - CS-TICKET-005
+    type: e2e
+    automation: automated
+    owner: cs
+    issue: []
+    status: active
+  - id: TC-CS-0003
+    features:
+      - CS-TICKET-005
+    type: e2e
+    automation: automated
+    owner: cs
+    issue: []
+    status: active
+  - id: TC-CS-0004
+    features:
+      - CS-CSAT-002
+    type: e2e
+    automation: automated
+    owner: cs
+    issue: []
+    status: active
+  - id: TC-CS-0005
+    features:
+      - CS-SLA-009
+    type: e2e
+    automation: automated
+    owner: cs
+    issue: []
+    status: active
+  - id: TC-CS-0006
+    features:
+      - CS-CANNED-001
+    type: e2e
+    automation: automated
+    owner: cs
+    issue: []
+    status: active
+  - id: TC-CS-0007
+    features:
+      - CS-TICKET-005
+    type: e2e
+    automation: automated
+    owner: cs
+    issue: []
+    status: active
+  - id: TC-CT-0001
+    features:
+      - CT-LIFECYCLE-003
+    type: e2e
+    automation: automated
+    owner: ct
+    issue: []
+    status: active
+  - id: TC-CT-0002
+    features:
+      - CT-LIFECYCLE-003
+    type: e2e
+    automation: automated
+    owner: ct
+    issue: []
+    status: active
+  - id: TC-CT-0003
+    features:
+      - CT-LIFECYCLE-003
+    type: e2e
+    automation: automated
+    owner: ct
+    issue: []
+    status: active
+  - id: TC-CT-0004
+    features:
+      - CT-LIFECYCLE-003
+    type: e2e
+    automation: automated
+    owner: ct
+    issue: []
+    status: active
+  - id: TC-CT-0005
+    features:
+      - CT-REBATE-005
+    type: e2e
+    automation: automated
+    owner: ct
+    issue: []
+    status: active
+  - id: TC-CT-0006
+    features:
+      - CT-REBATE-005
+    type: e2e
+    automation: automated
+    owner: ct
+    issue: []
+    status: active
+  - id: TC-DRP-0001
+    features:
+      - DRP-PLAN-003
+    type: e2e
+    automation: automated
+    owner: drp
+    issue: []
+    status: active
+  - id: TC-DRP-0002
+    features:
+      - DRP-PLAN-003
+    type: e2e
+    automation: automated
+    owner: drp
+    issue: []
+    status: active
+  - id: TC-DRP-0003
+    features:
+      - DRP-PLAN-003
+    type: e2e
+    automation: automated
+    owner: drp
+    issue: []
+    status: active
+  - id: TC-DRP-0004
+    features:
+      - DRP-PLAN-003
+    type: e2e
+    automation: automated
+    owner: drp
+    issue: []
+    status: active
+  - id: TC-DRP-0005
+    features:
+      - DRP-SAFETY_STOCK-002
+    type: e2e
+    automation: automated
+    owner: drp
+    issue: []
+    status: active
+  - id: TC-DRP-0006
+    features:
+      - DRP-SCENARIO-004
+    type: e2e
+    automation: automated
+    owner: drp
+    issue: []
+    status: active
   - id: TC-FIN-0001
     features:
       - FIN-VOUCHER-001
@@ -194,6 +650,398 @@ testCases:
     owner: fin
     issue: []
     status: active
+  - id: TC-FIN-0025
+    features:
+      - FIN-REPORT-012
+    type: e2e
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+  - id: TC-FIN-0026
+    features:
+      - FIN-REPORT-012
+    type: e2e
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+  - id: TC-FIN-0027
+    features:
+      - FIN-REPORT-012
+    type: e2e
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+  - id: TC-FIN-0028
+    features:
+      - FIN-REPORT-012
+    type: e2e
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+  - id: TC-FIN-0029
+    features:
+      - FIN-REPORT-012
+    type: e2e
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+  - id: TC-FIN-0030
+    features:
+      - FIN-REPORT-012
+    type: e2e
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+  - id: TC-FIN-0031
+    features:
+      - FIN-REPORT-012
+    type: e2e
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+  - id: TC-FIN-0032
+    features:
+      - FIN-REPORT-012
+    type: e2e
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+  - id: TC-FIN-0033
+    features:
+      - FIN-REPORT-012
+    type: e2e
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+  - id: TC-FIN-0034
+    features:
+      - FIN-DASHBOARD-008
+    type: e2e
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+  - id: TC-FIN-0035
+    features:
+      - FIN-BACKLINK-014
+    type: e2e
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+  - id: TC-FIN-0036
+    features:
+      - FIN-POSTING-002
+    type: e2e
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+  - id: TC-FIN-0037
+    features:
+      - FIN-BUDGET-013
+    type: e2e
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+  - id: TC-FIN-0038
+    features:
+      - FIN-BUDGET-013
+    type: e2e
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+  - id: TC-FIN-0039
+    features:
+      - FIN-BUDGET-013
+    type: e2e
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+  - id: TC-FIN-0040
+    features:
+      - FIN-BUDGET-013
+    type: e2e
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+  - id: TC-FIN-0041
+    features:
+      - FIN-TREASURY-007
+    type: e2e
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+  - id: TC-FIN-0042
+    features:
+      - FIN-BUDGET-013
+    type: e2e
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+  - id: TC-FIN-0043
+    features:
+      - FIN-TREASURY-007
+    type: e2e
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+  - id: TC-FIN-0044
+    features:
+      - FIN-TREASURY-007
+    type: e2e
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+  - id: TC-FIN-0045
+    features:
+      - FIN-VOUCHER-001
+    type: e2e
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+  - id: TC-FIN-0046
+    features:
+      - FIN-VOUCHER-001
+    type: e2e
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+  - id: TC-FIN-0047
+    features:
+      - FIN-VOUCHER-001
+    type: e2e
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+  - id: TC-FIN-0048
+    features:
+      - FIN-BUDGET-013
+    type: e2e
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+  - id: TC-FIN-0049
+    features:
+      - FIN-VOUCHER-001
+    type: e2e
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+  - id: TC-FIN-0050
+    features:
+      - FIN-INTERCOMPANY-010
+    type: e2e
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+  - id: TC-FIN-0051
+    features:
+      - FIN-INTERCOMPANY-010
+    type: e2e
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+  - id: TC-FIN-0052
+    features:
+      - FIN-TREASURY-007
+    type: e2e
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+  - id: TC-FIN-0053
+    features:
+      - FIN-TREASURY-007
+    type: e2e
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+  - id: TC-FIN-0054
+    features:
+      - FIN-VOUCHER-001
+    type: e2e
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+  - id: TC-FIN-0055
+    features:
+      - FIN-BACKLINK-014
+    type: e2e
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+  - id: TC-HR-0001
+    features:
+      - HR-LEAVE-007
+    type: e2e
+    automation: automated
+    owner: hr
+    issue: []
+    status: active
+  - id: TC-HR-0002
+    features:
+      - HR-EMPLOYEE-002
+    type: e2e
+    automation: automated
+    owner: hr
+    issue: []
+    status: active
+  - id: TC-HR-0003
+    features:
+      - HR-EMPLOYEE-002
+    type: e2e
+    automation: automated
+    owner: hr
+    issue: []
+    status: active
+  - id: TC-HR-0004
+    features:
+      - HR-EMPLOYEE-002
+    type: e2e
+    automation: automated
+    owner: hr
+    issue: []
+    status: active
+  - id: TC-HR-0005
+    features:
+      - HR-PAYROLL-001
+    type: e2e
+    automation: automated
+    owner: hr
+    issue: []
+    status: active
+  - id: TC-HR-0006
+    features:
+      - HR-PAYROLL-001
+    type: e2e
+    automation: automated
+    owner: hr
+    issue: []
+    status: active
+  - id: TC-HR-0007
+    features:
+      - HR-PAYROLL_SIM-006
+    type: e2e
+    automation: automated
+    owner: hr
+    issue: []
+    status: active
+  - id: TC-HR-0008
+    features:
+      - HR-PAYROLL_SIM-006
+    type: e2e
+    automation: automated
+    owner: hr
+    issue: []
+    status: active
+  - id: TC-HR-0009
+    features:
+      - HR-COMPETENCY-004
+    type: e2e
+    automation: automated
+    owner: hr
+    issue: []
+    status: active
+  - id: TC-HR-0010
+    features:
+      - HR-LEAVE-007
+    type: e2e
+    automation: automated
+    owner: hr
+    issue: []
+    status: active
+  - id: TC-HR-0011
+    features:
+      - HR-LEAVE-007
+    type: e2e
+    automation: automated
+    owner: hr
+    issue: []
+    status: active
+  - id: TC-HR-0012
+    features:
+      - HR-PAYROLL-001
+    type: e2e
+    automation: automated
+    owner: hr
+    issue: []
+    status: active
+  - id: TC-HR-0013
+    features:
+      - HR-RECRUITMENT-009
+    type: e2e
+    automation: automated
+    owner: hr
+    issue: []
+    status: active
+  - id: TC-HR-0014
+    features:
+      - HR-PAYROLL_SIM-006
+    type: e2e
+    automation: automated
+    owner: hr
+    issue: []
+    status: active
+  - id: TC-HR-0015
+    features:
+      - HR-SHIFT-010
+    type: e2e
+    automation: automated
+    owner: hr
+    issue: []
+    status: active
+  - id: TC-HR-0016
+    features:
+      - HR-SHIFT-010
+    type: e2e
+    automation: automated
+    owner: hr
+    issue: []
+    status: active
+  - id: TC-HR-0017
+    features:
+      - HR-SHIFT-010
+    type: e2e
+    automation: automated
+    owner: hr
+    issue: []
+    status: active
+  - id: TC-HR-0018
+    features:
+      - HR-EMPLOYEE-002
+    type: e2e
+    automation: automated
+    owner: hr
+    issue: []
+    status: active
   - id: TC-INV-0001
     features:
       - INV-MOVE-001
@@ -296,6 +1144,630 @@ testCases:
     owner: inv
     issue: []
     status: active
+  - id: TC-INV-0013
+    features:
+      - INV-COUNT-005
+    type: e2e
+    automation: automated
+    owner: inv
+    issue: []
+    status: active
+  - id: TC-INV-0014
+    features:
+      - INV-LANDED_COST-010
+    type: e2e
+    automation: automated
+    owner: inv
+    issue: []
+    status: active
+  - id: TC-INV-0015
+    features:
+      - INV-LANDED_COST-010
+    type: e2e
+    automation: automated
+    owner: inv
+    issue: []
+    status: active
+  - id: TC-INV-0016
+    features:
+      - INV-TRANSFER-004
+    type: e2e
+    automation: automated
+    owner: inv
+    issue: []
+    status: active
+  - id: TC-LOG-0001
+    features:
+      - LOG-SHIPMENT-001
+    type: e2e
+    automation: automated
+    owner: log
+    issue: []
+    status: active
+  - id: TC-LOG-0002
+    features:
+      - LOG-SHIPMENT-001
+    type: e2e
+    automation: automated
+    owner: log
+    issue: []
+    status: active
+  - id: TC-LOG-0003
+    features:
+      - LOG-SHIPMENT-001
+    type: e2e
+    automation: automated
+    owner: log
+    issue: []
+    status: active
+  - id: TC-LOG-0004
+    features:
+      - LOG-SHIPMENT-001
+    type: e2e
+    automation: automated
+    owner: log
+    issue: []
+    status: active
+  - id: TC-MD-0001
+    features:
+      - MD-DASHBOARD-001
+    type: e2e
+    automation: automated
+    owner: md
+    issue: []
+    status: active
+  - id: TC-MD-0002
+    features:
+      - MD-DASHBOARD-001
+    type: e2e
+    automation: automated
+    owner: md
+    issue: []
+    status: active
+  - id: TC-MD-0003
+    features:
+      - MD-MATERIAL-005
+    type: e2e
+    automation: automated
+    owner: md
+    issue: []
+    status: active
+  - id: TC-MD-0004
+    features:
+      - MD-MATERIAL-005
+    type: e2e
+    automation: automated
+    owner: md
+    issue: []
+    status: active
+  - id: TC-MD-0005
+    features:
+      - MD-MATERIAL-005
+    type: e2e
+    automation: automated
+    owner: md
+    issue: []
+    status: active
+  - id: TC-MD-0006
+    features:
+      - MD-MATERIAL-005
+    type: e2e
+    automation: automated
+    owner: md
+    issue: []
+    status: active
+  - id: TC-MD-0007
+    features:
+      - MD-MATERIAL-005
+    type: e2e
+    automation: automated
+    owner: md
+    issue: []
+    status: active
+  - id: TC-MD-0008
+    features:
+      - MD-PARTY-008
+    type: e2e
+    automation: automated
+    owner: md
+    issue: []
+    status: active
+  - id: TC-MD-0009
+    features:
+      - MD-PARTY-008
+    type: e2e
+    automation: automated
+    owner: md
+    issue: []
+    status: active
+  - id: TC-MD-0010
+    features:
+      - MD-CROSS_BORDER-003
+    type: e2e
+    automation: automated
+    owner: md
+    issue: []
+    status: active
+  - id: TC-MD-0011
+    features:
+      - MD-CROSS_BORDER-003
+    type: e2e
+    automation: automated
+    owner: md
+    issue: []
+    status: active
+  - id: TC-MD-0012
+    features:
+      - MD-PARTY-008
+    type: e2e
+    automation: automated
+    owner: md
+    issue: []
+    status: active
+  - id: TC-MD-0013
+    features:
+      - MD-INTERACTION-007
+    type: e2e
+    automation: automated
+    owner: md
+    issue: []
+    status: active
+  - id: TC-MFG-0001
+    features:
+      - MFG-DASHBOARD-001
+    type: e2e
+    automation: automated
+    owner: mfg
+    issue: []
+    status: active
+  - id: TC-MFG-0002
+    features:
+      - MFG-DASHBOARD-001
+    type: e2e
+    automation: automated
+    owner: mfg
+    issue: []
+    status: active
+  - id: TC-MFG-0003
+    features:
+      - MFG-STATE-003
+    type: e2e
+    automation: automated
+    owner: mfg
+    issue: []
+    status: active
+  - id: TC-MFG-0004
+    features:
+      - MFG-STATE-003
+    type: e2e
+    automation: automated
+    owner: mfg
+    issue: []
+    status: active
+  - id: TC-MFG-0005
+    features:
+      - MFG-STATE-003
+    type: e2e
+    automation: automated
+    owner: mfg
+    issue: []
+    status: active
+  - id: TC-MFG-0006
+    features:
+      - MFG-STATE-003
+    type: e2e
+    automation: automated
+    owner: mfg
+    issue: []
+    status: active
+  - id: TC-MFG-0007
+    features:
+      - MFG-BATCH_TRACE-004
+    type: e2e
+    automation: automated
+    owner: mfg
+    issue: []
+    status: active
+  - id: TC-MFG-0008
+    features:
+      - MFG-STATE-003
+    type: e2e
+    automation: automated
+    owner: mfg
+    issue: []
+    status: active
+  - id: TC-MFG-0009
+    features:
+      - MFG-STATE-003
+    type: e2e
+    automation: automated
+    owner: mfg
+    issue: []
+    status: active
+  - id: TC-MFG-0010
+    features:
+      - MFG-VARIANCE-002
+    type: e2e
+    automation: automated
+    owner: mfg
+    issue: []
+    status: active
+  - id: TC-MFG-0011
+    features:
+      - MFG-STATE-003
+    type: e2e
+    automation: automated
+    owner: mfg
+    issue: []
+    status: active
+  - id: TC-MFG-0012
+    features:
+      - MFG-STATE-003
+    type: e2e
+    automation: automated
+    owner: mfg
+    issue: []
+    status: active
+  - id: TC-MFG-0013
+    features:
+      - MFG-VARIANCE-002
+    type: e2e
+    automation: automated
+    owner: mfg
+    issue: []
+    status: active
+  - id: TC-MFG-0014
+    features:
+      - MFG-VARIANCE-002
+    type: e2e
+    automation: automated
+    owner: mfg
+    issue: []
+    status: active
+  - id: TC-MFG-0015
+    features:
+      - MFG-VARIANCE-002
+    type: e2e
+    automation: automated
+    owner: mfg
+    issue: []
+    status: active
+  - id: TC-MFG-0016
+    features:
+      - MFG-VARIANCE-002
+    type: e2e
+    automation: automated
+    owner: mfg
+    issue: []
+    status: active
+  - id: TC-MFG-0017
+    features:
+      - MFG-STATE-003
+    type: e2e
+    automation: automated
+    owner: mfg
+    issue: []
+    status: active
+  - id: TC-MFG-0018
+    features:
+      - MFG-KITTING-006
+    type: e2e
+    automation: automated
+    owner: mfg
+    issue: []
+    status: active
+  - id: TC-MFG-0019
+    features:
+      - MFG-VARIANCE-002
+    type: e2e
+    automation: automated
+    owner: mfg
+    issue: []
+    status: active
+  - id: TC-MFG-0020
+    features:
+      - MFG-STATE-003
+    type: e2e
+    automation: automated
+    owner: mfg
+    issue: []
+    status: active
+  - id: TC-MFG-0021
+    features:
+      - MFG-STATE-003
+    type: e2e
+    automation: automated
+    owner: mfg
+    issue: []
+    status: active
+  - id: TC-MNT-0001
+    features:
+      - MNT-EQUIPMENT-001
+    type: e2e
+    automation: automated
+    owner: mnt
+    issue: []
+    status: active
+  - id: TC-MNT-0002
+    features:
+      - MNT-EQUIPMENT-001
+    type: e2e
+    automation: automated
+    owner: mnt
+    issue: []
+    status: active
+  - id: TC-MNT-0003
+    features:
+      - MNT-EQUIPMENT-001
+    type: e2e
+    automation: automated
+    owner: mnt
+    issue: []
+    status: active
+  - id: TC-MNT-0004
+    features:
+      - MNT-EQUIPMENT-001
+    type: e2e
+    automation: automated
+    owner: mnt
+    issue: []
+    status: active
+  - id: TC-MNT-0005
+    features:
+      - MNT-EQUIPMENT-001
+    type: e2e
+    automation: automated
+    owner: mnt
+    issue: []
+    status: active
+  - id: TC-MNT-0006
+    features:
+      - MNT-EQUIPMENT-001
+    type: e2e
+    automation: automated
+    owner: mnt
+    issue: []
+    status: active
+  - id: TC-MNT-0007
+    features:
+      - MNT-EQUIPMENT-001
+    type: e2e
+    automation: automated
+    owner: mnt
+    issue: []
+    status: active
+  - id: TC-MNT-0008
+    features:
+      - MNT-EQUIPMENT-001
+    type: e2e
+    automation: automated
+    owner: mnt
+    issue: []
+    status: active
+  - id: TC-MNT-0009
+    features:
+      - MNT-EQUIPMENT-001
+    type: e2e
+    automation: automated
+    owner: mnt
+    issue: []
+    status: active
+  - id: TC-MNT-0010
+    features:
+      - MNT-EQUIPMENT-001
+    type: e2e
+    automation: automated
+    owner: mnt
+    issue: []
+    status: active
+  - id: TC-MNT-0011
+    features:
+      - MNT-STATE-002
+    type: e2e
+    automation: automated
+    owner: mnt
+    issue: []
+    status: active
+  - id: TC-MNT-0012
+    features:
+      - MNT-STATE-002
+    type: e2e
+    automation: automated
+    owner: mnt
+    issue: []
+    status: active
+  - id: TC-MNT-0013
+    features:
+      - MNT-EQUIPMENT-001
+    type: e2e
+    automation: automated
+    owner: mnt
+    issue: []
+    status: active
+  - id: TC-MNT-0014
+    features:
+      - MNT-EQUIPMENT-001
+    type: e2e
+    automation: automated
+    owner: mnt
+    issue: []
+    status: active
+  - id: TC-MNT-0015
+    features:
+      - MNT-STATE-002
+    type: e2e
+    automation: automated
+    owner: mnt
+    issue: []
+    status: active
+  - id: TC-MNT-0016
+    features:
+      - MNT-STATE-002
+    type: e2e
+    automation: automated
+    owner: mnt
+    issue: []
+    status: active
+  - id: TC-MNT-0017
+    features:
+      - MNT-EQUIPMENT-001
+    type: e2e
+    automation: automated
+    owner: mnt
+    issue: []
+    status: active
+  - id: TC-MNT-0018
+    features:
+      - MNT-EQUIPMENT-001
+    type: e2e
+    automation: automated
+    owner: mnt
+    issue: []
+    status: active
+  - id: TC-MNT-0019
+    features:
+      - MNT-STATE-002
+    type: e2e
+    automation: automated
+    owner: mnt
+    issue: []
+    status: active
+  - id: TC-NOTIFY-0001
+    features:
+      - NOTIFY-NOTIFICATION-001
+    type: e2e
+    automation: automated
+    owner: notify
+    issue: []
+    status: active
+  - id: TC-NOTIFY-0002
+    features:
+      - NOTIFY-NOTIFICATION-001
+    type: e2e
+    automation: automated
+    owner: notify
+    issue: []
+    status: active
+  - id: TC-PRJ-0001
+    features:
+      - PRJ-DASHBOARD-001
+    type: e2e
+    automation: automated
+    owner: prj
+    issue: []
+    status: active
+  - id: TC-PRJ-0002
+    features:
+      - PRJ-DASHBOARD-001
+    type: e2e
+    automation: automated
+    owner: prj
+    issue: []
+    status: active
+  - id: TC-PRJ-0003
+    features:
+      - PRJ-COST-002
+    type: e2e
+    automation: automated
+    owner: prj
+    issue: []
+    status: active
+  - id: TC-PRJ-0004
+    features:
+      - PRJ-LIFECYCLE-006
+    type: e2e
+    automation: automated
+    owner: prj
+    issue: []
+    status: active
+  - id: TC-PRJ-0005
+    features:
+      - PRJ-LIFECYCLE-006
+    type: e2e
+    automation: automated
+    owner: prj
+    issue: []
+    status: active
+  - id: TC-PRJ-0006
+    features:
+      - PRJ-COST-002
+    type: e2e
+    automation: automated
+    owner: prj
+    issue: []
+    status: active
+  - id: TC-PRJ-0007
+    features:
+      - PRJ-COST-002
+    type: e2e
+    automation: automated
+    owner: prj
+    issue: []
+    status: active
+  - id: TC-PRJ-0008
+    features:
+      - PRJ-TIMESHEET-008
+    type: e2e
+    automation: automated
+    owner: prj
+    issue: []
+    status: active
+  - id: TC-PRJ-0009
+    features:
+      - PRJ-TIMESHEET-008
+    type: e2e
+    automation: automated
+    owner: prj
+    issue: []
+    status: active
+  - id: TC-PRJ-0010
+    features:
+      - PRJ-TASK-009
+    type: e2e
+    automation: automated
+    owner: prj
+    issue: []
+    status: active
+  - id: TC-PRJ-0011
+    features:
+      - PRJ-TASK-009
+    type: e2e
+    automation: automated
+    owner: prj
+    issue: []
+    status: active
+  - id: TC-PRJ-0012
+    features:
+      - PRJ-SETTLEMENT-005
+    type: e2e
+    automation: automated
+    owner: prj
+    issue: []
+    status: active
+  - id: TC-PRJ-0013
+    features:
+      - PRJ-SETTLEMENT-005
+    type: e2e
+    automation: automated
+    owner: prj
+    issue: []
+    status: active
+  - id: TC-PRJ-0014
+    features:
+      - PRJ-TASK-009
+    type: e2e
+    automation: automated
+    owner: prj
+    issue: []
+    status: active
+  - id: TC-PRJ-0015
+    features:
+      - PRJ-TIMESHEET-008
+    type: e2e
+    automation: automated
+    owner: prj
+    issue: []
+    status: active
   - id: TC-PUR-0001
     features:
       - PUR-ORDER-007
@@ -335,6 +1807,254 @@ testCases:
     issue: []
     status: active
     rationale: 该 UC 尚无自动化 spec，归 WI13/WI23-WI25 后续回溯；features 依据：UC-PUR-08 请购审核后转订单对应 PUR-SOURCING-004；订单行继承与已转订单幂等标记对应 PUR-ORDER-007
+  - id: TC-PUR-0005
+    features:
+      - PUR-DASHBOARD-001
+    type: e2e
+    automation: automated
+    owner: pur
+    issue: []
+    status: active
+  - id: TC-PUR-0006
+    features:
+      - PUR-DASHBOARD-001
+    type: e2e
+    automation: automated
+    owner: pur
+    issue: []
+    status: active
+  - id: TC-PUR-0007
+    features:
+      - PUR-ORDER-007
+    type: e2e
+    automation: automated
+    owner: pur
+    issue: []
+    status: active
+  - id: TC-PUR-0008
+    features:
+      - PUR-ORDER-007
+    type: e2e
+    automation: automated
+    owner: pur
+    issue: []
+    status: active
+  - id: TC-PUR-0009
+    features:
+      - PUR-ORDER-007
+    type: e2e
+    automation: automated
+    owner: pur
+    issue: []
+    status: active
+  - id: TC-PUR-0010
+    features:
+      - PUR-STATE-005
+    type: e2e
+    automation: automated
+    owner: pur
+    issue: []
+    status: active
+  - id: TC-PUR-0011
+    features:
+      - PUR-ORDER-007
+    type: e2e
+    automation: automated
+    owner: pur
+    issue: []
+    status: active
+  - id: TC-PUR-0012
+    features:
+      - PUR-INVOICE-008
+    type: e2e
+    automation: automated
+    owner: pur
+    issue: []
+    status: active
+  - id: TC-PUR-0013
+    features:
+      - PUR-INVOICE-008
+    type: e2e
+    automation: automated
+    owner: pur
+    issue: []
+    status: active
+  - id: TC-PUR-0014
+    features:
+      - PUR-ORDER-007
+    type: e2e
+    automation: automated
+    owner: pur
+    issue: []
+    status: active
+  - id: TC-PUR-0015
+    features:
+      - PUR-RETURN-003
+    type: e2e
+    automation: automated
+    owner: pur
+    issue: []
+    status: active
+  - id: TC-QA-0001
+    features:
+      - QA-DASHBOARD-001
+    type: e2e
+    automation: automated
+    owner: qa
+    issue: []
+    status: active
+  - id: TC-QA-0002
+    features:
+      - QA-DASHBOARD-001
+    type: e2e
+    automation: automated
+    owner: qa
+    issue: []
+    status: active
+  - id: TC-QA-0003
+    features:
+      - QA-DASHBOARD-001
+    type: e2e
+    automation: automated
+    owner: qa
+    issue: []
+    status: active
+  - id: TC-QA-0004
+    features:
+      - QA-INSPECTION-002
+    type: e2e
+    automation: automated
+    owner: qa
+    issue: []
+    status: active
+  - id: TC-QA-0005
+    features:
+      - QA-INSPECTION-002
+    type: e2e
+    automation: automated
+    owner: qa
+    issue: []
+    status: active
+  - id: TC-QA-0006
+    features:
+      - QA-INSPECTION-002
+    type: e2e
+    automation: automated
+    owner: qa
+    issue: []
+    status: active
+  - id: TC-QA-0007
+    features:
+      - QA-INSPECTION-002
+    type: e2e
+    automation: automated
+    owner: qa
+    issue: []
+    status: active
+  - id: TC-QA-0008
+    features:
+      - QA-INSPECTION-002
+    type: e2e
+    automation: automated
+    owner: qa
+    issue: []
+    status: active
+  - id: TC-QA-0009
+    features:
+      - QA-INSPECTION-002
+    type: e2e
+    automation: automated
+    owner: qa
+    issue: []
+    status: active
+  - id: TC-QA-0010
+    features:
+      - QA-STATE-003
+    type: e2e
+    automation: automated
+    owner: qa
+    issue: []
+    status: active
+  - id: TC-QA-0011
+    features:
+      - QA-STATE-003
+    type: e2e
+    automation: automated
+    owner: qa
+    issue: []
+    status: active
+  - id: TC-QA-0012
+    features:
+      - QA-STATE-003
+    type: e2e
+    automation: automated
+    owner: qa
+    issue: []
+    status: active
+  - id: TC-QA-0013
+    features:
+      - QA-INSPECTION-002
+    type: e2e
+    automation: automated
+    owner: qa
+    issue: []
+    status: active
+  - id: TC-QA-0014
+    features:
+      - QA-STATE-003
+    type: e2e
+    automation: automated
+    owner: qa
+    issue: []
+    status: active
+  - id: TC-QA-0015
+    features:
+      - QA-STATE-003
+    type: e2e
+    automation: automated
+    owner: qa
+    issue: []
+    status: active
+  - id: TC-QA-0016
+    features:
+      - QA-STATE-003
+    type: e2e
+    automation: automated
+    owner: qa
+    issue: []
+    status: active
+  - id: TC-QA-0017
+    features:
+      - QA-STATE-003
+    type: e2e
+    automation: automated
+    owner: qa
+    issue: []
+    status: active
+  - id: TC-QA-0018
+    features:
+      - QA-STATE-003
+    type: e2e
+    automation: automated
+    owner: qa
+    issue: []
+    status: active
+  - id: TC-QA-0019
+    features:
+      - QA-STATE-003
+    type: e2e
+    automation: automated
+    owner: qa
+    issue: []
+    status: active
+  - id: TC-QA-0020
+    features:
+      - QA-STATE-003
+    type: e2e
+    automation: automated
+    owner: qa
+    issue: []
+    status: active
   - id: TC-SAL-0001
     features:
       - SAL-RETURN-005
@@ -406,6 +2126,38 @@ testCases:
   - id: TC-SAL-0009
     features:
       - SAL-INVOICE-004
+    type: e2e
+    automation: automated
+    owner: sal
+    issue: []
+    status: active
+  - id: TC-SAL-0010
+    features:
+      - SAL-ORDER-002
+    type: e2e
+    automation: automated
+    owner: sal
+    issue: []
+    status: active
+  - id: TC-SAL-0011
+    features:
+      - SAL-STATE-006
+    type: e2e
+    automation: automated
+    owner: sal
+    issue: []
+    status: active
+  - id: TC-SAL-0012
+    features:
+      - SAL-ORDER-002
+    type: e2e
+    automation: automated
+    owner: sal
+    issue: []
+    status: active
+  - id: TC-SAL-0013
+    features:
+      - SAL-WIZARD-010
     type: e2e
     automation: automated
     owner: sal

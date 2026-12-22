@@ -1,3 +1,5 @@
+// feat: [QA-INSPECTION-002]
+// tc: TC-QA-0006
 import { runCrudWriteCycle } from '../../flux/crud-helper';
 
 runCrudWriteCycle({

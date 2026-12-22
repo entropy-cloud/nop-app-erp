@@ -1,3 +1,5 @@
+// feat: [FIN-REPORT-012]
+// tc: TC-FIN-0029
 import { runReportSmoke } from './_helper';
 
 runReportSmoke('fin-income-statement', '/income-statement');

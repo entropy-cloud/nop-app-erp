@@ -1,0 +1,37 @@
+{
+  "engine": "flux-test",
+  "version": 2,
+  "runId": "2026-12-22T02-55-27-913Z-sal-return-action",
+  "runsDir": "/Volumes/data2/app/nop-app-erp/_tmp/flux-runs/2026-12-22T02-55-27-913Z-sal-return-action",
+  "total": 1,
+  "passed": 1,
+  "failed": 0,
+  "exitCode": 0,
+  "results": [
+    {
+      "spec": "sal-return.action.flux-spec.ts",
+      "status": "passed",
+      "durationMs": 17149,
+      "assertions": {
+        "passed": 0,
+        "failed": 0
+      },
+      "tests": [
+        {
+          "title": "sales ErpSalReturn approval axis + posted side-effect › approve path: O2C chain → save Return(deliveryId) → submit → approve(APPROVED, posted=true)",
+          "status": "passed",
+          "durationMs": 1294,
+          "assertions": [],
+          "commands": []
+        },
+        {
+          "title": "sales ErpSalReturn approval axis + posted side-effect › reject + cancel path: save Return → submit(SUBMITTED) → reject(REJECTED); save → cancel(CANCELLED)",
+          "status": "passed",
+          "durationMs": 494.400146484375,
+          "assertions": [],
+          "commands": []
+        }
+      ]
+    }
+  ]
+}

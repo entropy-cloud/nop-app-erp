@@ -1,3 +1,5 @@
+// feat: [MFG-STATE-003]
+// tc: TC-MFG-0020
 import type { Page } from '../pw-page';
 import {
   test,

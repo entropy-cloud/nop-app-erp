@@ -1,3 +1,5 @@
+// feat: [MNT-EQUIPMENT-001]
+// tc: TC-MNT-0007
 import { runReportSmoke } from './_helper';
 
 runReportSmoke('mnt-downtime-summary', '/downtime-summary');

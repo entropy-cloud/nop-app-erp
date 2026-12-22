@@ -1,3 +1,5 @@
+// feat: [MNT-EQUIPMENT-001]
+// tc: TC-MNT-0002
 import { runDashboardSmoke } from './_helper';
 
 runDashboardSmoke('maintenance', '/mnt-dashboard-main', ["设备","维护","故障"]);

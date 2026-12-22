@@ -1,3 +1,5 @@
+// feat: [SAL-WIZARD-010]
+// tc: TC-SAL-0013
 import { test, expect, loginAndNavigate } from './_helper';
 
 /**

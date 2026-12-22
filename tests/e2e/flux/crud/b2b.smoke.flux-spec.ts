@@ -1,3 +1,5 @@
+// feat: [B2B-PARTNER-001]
+// tc: TC-B2B-0004
 import { runCrudListSmoke } from '../../flux/crud-helper';
 
 runCrudListSmoke({

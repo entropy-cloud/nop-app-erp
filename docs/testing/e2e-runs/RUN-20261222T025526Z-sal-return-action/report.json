@@ -1,0 +1,67 @@
+{
+  "schema": "e2e-report/v1",
+  "runId": "RUN-20261222T025526Z-sal-return-action",
+  "commit": "01bf2881eaf935903ba66adcce91b9c2e7e1c992",
+  "dirty": true,
+  "baseUrl": "http://127.0.0.1:8011",
+  "startedAt": "2026-12-22T02:55:26.063Z",
+  "shard": null,
+  "retry": null,
+  "toolVersions": {
+    "node": "v25.3.0",
+    "fluxTestSupport": "nop-flux-test-support 2.0.0-SNAPSHOT（经 scripts/run-flux-test.sh 解包调用）",
+    "wrapper": "tools/e2e-run.mjs (WI10)"
+  },
+  "specCount": 1,
+  "tcResults": [
+    {
+      "tc": "TC-SAL-0001",
+      "spec": "tests/e2e/flux/business-actions/sal-return.action.flux-spec.ts",
+      "status": "passed"
+    }
+  ],
+  "summary": {
+    "total": 1,
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0,
+    "unknown": 0
+  },
+  "featureMatrix": [
+    {
+      "feature": "SAL-RETURN-005",
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "unknown": 0
+    }
+  ],
+  "issues": [],
+  "unregistered": [],
+  "ucLinks": [
+    {
+      "tc": "TC-SAL-0001",
+      "ucs": []
+    }
+  ],
+  "artifacts": {
+    "reportPath": "docs/testing/e2e-runs/RUN-20261222T025526Z-sal-return-action/report.json",
+    "results": "docs/testing/e2e-runs/RUN-20261222T025526Z-sal-return-action/results.json",
+    "junit": "docs/testing/e2e-runs/RUN-20261222T025526Z-sal-return-action/junit.xml",
+    "artifactHashes": {
+      "results.json": {
+        "sha256": "73957b80b46554c262160d6798ce08434048f89aba83a658e111c5d9fdb80817"
+      },
+      "junit.xml": {
+        "sha256": "742d9e4c84571b4cb866c9f8a0c7539530dbc5c6c7eac4fa977d2d02d7b0bb91"
+      },
+      "videos": null
+    },
+    "videos": {
+      "dir": "docs/testing/e2e-runs/RUN-20261222T025526Z-sal-return-action/videos/",
+      "archive": null,
+      "specs": 0
+    }
+  }
+}

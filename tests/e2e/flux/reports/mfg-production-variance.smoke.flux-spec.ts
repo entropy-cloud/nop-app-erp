@@ -1,3 +1,5 @@
+// feat: [MFG-VARIANCE-002]
+// tc: TC-MFG-0015
 import { runReportSmoke } from './_helper';
 
 runReportSmoke('mfg-production-variance', '/production-variance-report');

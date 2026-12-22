@@ -1,3 +1,5 @@
+// feat: [MFG-STATE-003]
+// tc: TC-MFG-0004
 import { runCrudListSmoke } from '../../flux/crud-helper';
 
 runCrudListSmoke({

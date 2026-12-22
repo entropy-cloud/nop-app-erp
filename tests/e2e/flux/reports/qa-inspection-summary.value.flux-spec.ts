@@ -1,3 +1,5 @@
+// feat: [QA-INSPECTION-002]
+// tc: TC-QA-0009
 import { assertReportRenderedWithValue } from './_helper';
 
 assertReportRenderedWithValue({

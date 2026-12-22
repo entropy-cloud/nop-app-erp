@@ -1,3 +1,5 @@
+// feat: [CT-LIFECYCLE-003]
+// tc: TC-CT-0003
 import type { Page } from '../pw-page';
 import { test, expect, loginAndNavigate, createViaSave, callMutationOk, callMutation, verifyState, deleteById } from './_helper';
 

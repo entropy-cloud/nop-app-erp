@@ -1,3 +1,5 @@
+// feat: [QA-DASHBOARD-001]
+// tc: TC-QA-0002
 import { runDashboardSmoke } from './_helper';
 
 runDashboardSmoke('quality', '/qa-dashboard-main', ["检验","不合格","合格"]);

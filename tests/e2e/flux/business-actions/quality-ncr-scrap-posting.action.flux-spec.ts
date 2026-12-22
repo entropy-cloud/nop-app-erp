@@ -1,3 +1,5 @@
+// feat: [QA-STATE-003]
+// tc: TC-QA-0018
 import { test, expect, loginAndNavigate, createViaSave, callMutationOk, verifyState, deleteById } from './_helper';
 import { findVoucherIdByBillCode, assertVoucherLines, cleanupVoucherByBillCode } from '../orchestration/_helper';
 

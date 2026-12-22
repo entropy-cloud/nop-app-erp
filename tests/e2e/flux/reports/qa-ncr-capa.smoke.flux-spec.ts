@@ -1,3 +1,5 @@
+// feat: [QA-STATE-003]
+// tc: TC-QA-0010
 import { runReportSmoke } from './_helper';
 
 runReportSmoke('qa-ncr-capa', '/ncr-capa-summary');

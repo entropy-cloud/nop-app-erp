@@ -1,3 +1,5 @@
+// feat: [PRJ-DASHBOARD-001]
+// tc: TC-PRJ-0001
 import { runDashboardSmoke } from './_helper';
 
 runDashboardSmoke('projects', '/prj-dashboard-main', ["项目","成本","工时"]);

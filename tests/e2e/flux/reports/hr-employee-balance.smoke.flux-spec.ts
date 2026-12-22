@@ -1,3 +1,5 @@
+// feat: [HR-PAYROLL-001]
+// tc: TC-HR-0005
 import { runReportSmoke } from './_helper';
 
 runReportSmoke('hr-employee-balance', '/employee-net-balance');

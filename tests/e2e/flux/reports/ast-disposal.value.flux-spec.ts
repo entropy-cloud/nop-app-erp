@@ -1,3 +1,5 @@
+// feat: [AST-CARD-005]
+// tc: TC-AST-0013
 import { assertReportRenderedWithValue } from './_helper';
 
 // ast-disposal: E2E seeded DB carries 2 frozen disposal rows

@@ -1,3 +1,5 @@
+// feat: [FIN-DASHBOARD-008]
+// tc: TC-FIN-0034
 import type { Page } from '../pw-page';
 import { test, expect, loginAndNavigate } from '../../flux/runtime';
 import { GraphQLClient } from '../../flux/pages';

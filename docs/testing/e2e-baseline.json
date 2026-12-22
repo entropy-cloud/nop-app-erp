@@ -1,0 +1,1813 @@
+{
+  "schema": "e2e-baseline/v1",
+  "mode": "executed",
+  "note": "声明态投影：不作覆盖证据，只作线索（C3 证据阶梯）；有真实 RUN 后由本工具从 registry + results.json 升级为 executed。",
+  "source": {
+    "fluxSpecs": 295,
+    "latestRun": "RUN-20261222T035614Z-flux"
+  },
+  "specs": [
+    {
+      "spec": "tests/e2e/flux/business-actions/ai-interface.value.flux-spec.ts",
+      "registered": "TC-FIN-0034",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/business-actions/all-module-meta-diagnostic.action.flux-spec.ts",
+      "registered": null,
+      "exempt": true,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/business-actions/aps-operation-order.action.flux-spec.ts",
+      "registered": "TC-APS-0004",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/business-actions/aps-rush-order.action.flux-spec.ts",
+      "registered": "TC-APS-0005",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/business-actions/aps-schedule-toc.action.flux-spec.ts",
+      "registered": "TC-APS-0006",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/business-actions/aps-schedule.action.flux-spec.ts",
+      "registered": "TC-APS-0007",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/business-actions/ast-cip-capitalization.action.flux-spec.ts",
+      "registered": "TC-AST-0014",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/business-actions/ast-depreciation.action.flux-spec.ts",
+      "registered": "TC-AST-0015",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/business-actions/ast-inventory-count.action.flux-spec.ts",
+      "registered": "TC-AST-0016",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/business-actions/ast-maintenance-linked-visit-capitalize.action.flux-spec.ts",
+      "registered": "TC-AST-0017",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/business-actions/ast-maintenance.action.flux-spec.ts",
+      "registered": "TC-AST-0018",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/business-actions/ast-value-adjustment.action.flux-spec.ts",
+      "registered": "TC-AST-0019",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/business-actions/b2b-asn-line-level-receive-fill.action.flux-spec.ts",
+      "registered": "TC-B2B-0006",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/business-actions/b2b-asn-match-receive.action.flux-spec.ts",
+      "registered": "TC-B2B-0007",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/business-actions/b2b-edi-doc.action.flux-spec.ts",
+      "registered": "TC-B2B-0008",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/business-actions/crm-lead.action.flux-spec.ts",
+      "registered": "TC-CRM-0008",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/business-actions/cross-doc-navigation.action.flux-spec.ts",
+      "registered": "TC-FIN-0035",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/business-actions/cs-canned-response.action.flux-spec.ts",
+      "registered": "TC-CS-0006",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/business-actions/cs-ticket.action.flux-spec.ts",
+      "registered": "TC-CS-0007",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/business-actions/ct-contract-lifecycle.action.flux-spec.ts",
+      "registered": "TC-CT-0002",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/business-actions/ct-contract-version.action.flux-spec.ts",
+      "registered": "TC-CT-0003",
+      "exempt": false,
+      "lastResult": "known-fail",
+      "knownFailRef": "RUN-20261222T035614Z-flux"
+    },
+    {
+      "spec": "tests/e2e/flux/business-actions/ct-invoice-plan-trigger.action.flux-spec.ts",
+      "registered": "TC-CT-0004",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/business-actions/ct-rebate-accrual.action.flux-spec.ts",
+      "registered": "TC-CT-0005",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/business-actions/ct-rebate-settlement.action.flux-spec.ts",
+      "registered": "TC-CT-0006",
+      "exempt": false,
+      "lastResult": "known-fail",
+      "knownFailRef": "RUN-20261222T035614Z-flux"
+    },
+    {
+      "spec": "tests/e2e/flux/business-actions/drp-plan-engine.action.flux-spec.ts",
+      "registered": "TC-DRP-0002",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/business-actions/drp-release-approved.action.flux-spec.ts",
+      "registered": "TC-DRP-0003",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/business-actions/drp-release-line.action.flux-spec.ts",
+      "registered": "TC-DRP-0004",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/business-actions/drp-safety-stock.action.flux-spec.ts",
+      "registered": "TC-DRP-0005",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/business-actions/drp-simulation.action.flux-spec.ts",
+      "registered": "TC-DRP-0006",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/business-actions/f11-batch-operations.action.flux-spec.ts",
+      "registered": "TC-PUR-0014",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/business-actions/f13-kanban-drag.action.flux-spec.ts",
+      "registered": "TC-PRJ-0010",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/business-actions/f16-template-preview.action.flux-spec.ts",
+      "registered": "TC-FIN-0036",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/business-actions/fin-ap-document.value.flux-spec.ts",
+      "registered": "TC-FIN-0002",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/business-actions/fin-auto-recon.action.flux-spec.ts",
+      "registered": "TC-FIN-0003",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/business-actions/fin-bad-debt-provision-reverse.action.flux-spec.ts",
+      "registered": "TC-FIN-0005",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/business-actions/fin-bad-debt-reverse-approve.action.flux-spec.ts",
+      "registered": "TC-FIN-0006",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/business-actions/fin-bad-debt.action.flux-spec.ts",
+      "registered": "TC-FIN-0004",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/business-actions/fin-bank-recon.action.flux-spec.ts",
+      "registered": "TC-FIN-0007",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/business-actions/fin-budget-control.action.flux-spec.ts",
+      "registered": "TC-FIN-0037",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/business-actions/fin-budget-rollforward-carryforward.action.flux-spec.ts",
+      "registered": "TC-FIN-0038",
+      "exempt": false,
+      "lastResult": "known-fail",
+      "knownFailRef": "RUN-20261222T035614Z-flux"
+    },
+    {
+      "spec": "tests/e2e/flux/business-actions/fin-budget-scenario.action.flux-spec.ts",
+      "registered": "TC-FIN-0039",
+      "exempt": false,
+      "lastResult": "known-fail",
+      "knownFailRef": "RUN-20261222T035614Z-flux"
+    },
+    {
+      "spec": "tests/e2e/flux/business-actions/fin-budget-vs-actual.value.flux-spec.ts",
+      "registered": "TC-FIN-0040",
+      "exempt": false,
+      "lastResult": "known-fail",
+      "knownFailRef": "RUN-20261222T035614Z-flux"
+    },
+    {
+      "spec": "tests/e2e/flux/business-actions/fin-cash-forecast.action.flux-spec.ts",
+      "registered": "TC-FIN-0041",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/business-actions/fin-commitment-accounting.action.flux-spec.ts",
+      "registered": "TC-FIN-0042",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/business-actions/fin-credit-facility-interest.action.flux-spec.ts",
+      "registered": "TC-FIN-0043",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/business-actions/fin-credit-facility.action.flux-spec.ts",
+      "registered": "TC-FIN-0044",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/business-actions/fin-employee-advance-cash-repay-reverse.action.flux-spec.ts",
+      "registered": "TC-FIN-0045",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/business-actions/fin-employee-advance-cash-repay.action.flux-spec.ts",
+      "registered": "TC-FIN-0046",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/business-actions/fin-employee-advance.action.flux-spec.ts",
+      "registered": "TC-FIN-0047",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/business-actions/fin-expense-claim-budget.action.flux-spec.ts",
+      "registered": "TC-FIN-0048",
+      "exempt": false,
+      "lastResult": "known-fail",
+      "knownFailRef": "RUN-20261222T035614Z-flux"
+    },
+    {
+      "spec": "tests/e2e/flux/business-actions/fin-expense-claim.action.flux-spec.ts",
+      "registered": "TC-FIN-0049",
+      "exempt": false,
+      "lastResult": "known-fail",
+      "knownFailRef": "RUN-20261222T035614Z-flux"
+    },
+    {
+      "spec": "tests/e2e/flux/business-actions/fin-gl-mapping-routing.action.flux-spec.ts",
+      "registered": "TC-FIN-0008",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/business-actions/fin-intercompany-cross-company.action.flux-spec.ts",
+      "registered": "TC-FIN-0050",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/business-actions/fin-intercompany-matching-elimination.action.flux-spec.ts",
+      "registered": "TC-FIN-0051",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/business-actions/fin-notes-payable-fx-lifecycle.action.flux-spec.ts",
+      "registered": "TC-FIN-0052",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/business-actions/fin-notes-payable.action.flux-spec.ts",
+      "registered": "TC-FIN-0053",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/business-actions/fin-notes-receivable-fx-discount.action.flux-spec.ts",
+      "registered": "TC-FIN-0010",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/business-actions/fin-notes-receivable-fx-lifecycle.action.flux-spec.ts",
+      "registered": "TC-FIN-0011",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/business-actions/fin-notes-receivable.action.flux-spec.ts",
+      "registered": "TC-FIN-0009",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/business-actions/fin-period-close-wizard.action.flux-spec.ts",
+      "registered": "TC-FIN-0012",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/business-actions/fin-reconciliation.action.flux-spec.ts",
+      "registered": "TC-FIN-0013",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/business-actions/finance-voucher-post.action.flux-spec.ts",
+      "registered": "TC-FIN-0001",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/business-actions/flux-rewired-buttons.smoke.flux-spec.ts",
+      "registered": "TC-INV-0013",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/business-actions/hr-assessment-dev-plan.action.flux-spec.ts",
+      "registered": "TC-HR-0009",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/business-actions/hr-leave-attendance.action.flux-spec.ts",
+      "registered": "TC-HR-0010",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/business-actions/hr-leave-shift-linkage.action.flux-spec.ts",
+      "registered": "TC-HR-0011",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/business-actions/hr-payroll.action.flux-spec.ts",
+      "registered": "TC-HR-0012",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/business-actions/hr-recruitment.action.flux-spec.ts",
+      "registered": "TC-HR-0013",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/business-actions/hr-salary-simulation.action.flux-spec.ts",
+      "registered": "TC-HR-0014",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/business-actions/hr-shift-assignment.action.flux-spec.ts",
+      "registered": "TC-HR-0015",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/business-actions/hr-shift-rotation.action.flux-spec.ts",
+      "registered": "TC-HR-0016",
+      "exempt": false,
+      "lastResult": "known-fail",
+      "knownFailRef": "RUN-20261222T035614Z-flux"
+    },
+    {
+      "spec": "tests/e2e/flux/business-actions/hr-shift-swap.action.flux-spec.ts",
+      "registered": "TC-HR-0017",
+      "exempt": false,
+      "lastResult": "known-fail",
+      "knownFailRef": "RUN-20261222T035614Z-flux"
+    },
+    {
+      "spec": "tests/e2e/flux/business-actions/hr-transfer.action.flux-spec.ts",
+      "registered": "TC-HR-0018",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/business-actions/inv-landed-cost-reversal.action.flux-spec.ts",
+      "registered": "TC-INV-0014",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/business-actions/inv-landed-cost.action.flux-spec.ts",
+      "registered": "TC-INV-0015",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/business-actions/inventory-stock-move-reverse.action.flux-spec.ts",
+      "registered": "TC-INV-0002",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/business-actions/inventory-stock-move.action.flux-spec.ts",
+      "registered": "TC-INV-0001",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/business-actions/kanban-oncardmove-r.action.flux-spec.ts",
+      "registered": "TC-PRJ-0011",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/business-actions/log-delivered-freight-posting.action.flux-spec.ts",
+      "registered": "TC-LOG-0002",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/business-actions/log-path2-landed-cost-auto-create.action.flux-spec.ts",
+      "registered": "TC-LOG-0003",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/business-actions/log-shipment.action.flux-spec.ts",
+      "registered": "TC-LOG-0004",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/business-actions/maintenance-visit-wizard.action.flux-spec.ts",
+      "registered": "TC-MNT-0011",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/business-actions/maintenance-visit.action.flux-spec.ts",
+      "registered": "TC-MNT-0012",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/business-actions/md-exchange-rate-api.action.flux-spec.ts",
+      "registered": "TC-MD-0010",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/business-actions/md-material-customs-validation.action.flux-spec.ts",
+      "registered": "TC-MD-0011",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/business-actions/md-party-query.action.flux-spec.ts",
+      "registered": "TC-MD-0012",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/business-actions/mfg-material-issue-reversal.action.flux-spec.ts",
+      "registered": "TC-MFG-0017",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/business-actions/mfg-mrp-simulation.action.flux-spec.ts",
+      "registered": "TC-MFG-0018",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/business-actions/mfg-variance-recompute-reversal.action.flux-spec.ts",
+      "registered": "TC-MFG-0019",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/business-actions/mfg-work-order-exception.action.flux-spec.ts",
+      "registered": "TC-MFG-0020",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/business-actions/mfg-work-order.action.flux-spec.ts",
+      "registered": "TC-MFG-0021",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/business-actions/mnt-ast-linked-visit-anti-double-deduct.action.flux-spec.ts",
+      "registered": "TC-MNT-0013",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/business-actions/mnt-labor-posting.action.flux-spec.ts",
+      "registered": "TC-MNT-0014",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/business-actions/mnt-request-visit-orchestration.action.flux-spec.ts",
+      "registered": "TC-MNT-0015",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/business-actions/mnt-request.action.flux-spec.ts",
+      "registered": "TC-MNT-0016",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/business-actions/mnt-spare-part-posting.action.flux-spec.ts",
+      "registered": "TC-MNT-0017",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/business-actions/mnt-spare-part-usage-reversal.action.flux-spec.ts",
+      "registered": "TC-MNT-0018",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/business-actions/mnt-visit-cancel-reversal.action.flux-spec.ts",
+      "registered": "TC-MNT-0019",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/business-actions/non-status-visibleon-and-master-data.action.flux-spec.ts",
+      "registered": "TC-MD-0013",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/business-actions/notify-inbox.action.flux-spec.ts",
+      "registered": "TC-NOTIFY-0001",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/business-actions/notify-inbox.reachability.flux-spec.ts",
+      "registered": "TC-NOTIFY-0002",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/business-actions/projects-pnl-settlement.action.flux-spec.ts",
+      "registered": "TC-PRJ-0012",
+      "exempt": false,
+      "lastResult": "known-fail",
+      "knownFailRef": "RUN-20261222T035614Z-flux"
+    },
+    {
+      "spec": "tests/e2e/flux/business-actions/projects-settlement-posting.action.flux-spec.ts",
+      "registered": "TC-PRJ-0013",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/business-actions/projects-task.action.flux-spec.ts",
+      "registered": "TC-PRJ-0014",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/business-actions/projects-timesheet-posting.action.flux-spec.ts",
+      "registered": "TC-PRJ-0015",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/business-actions/pur-return.action.flux-spec.ts",
+      "registered": "TC-PUR-0015",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/business-actions/qa-recall.action.flux-spec.ts",
+      "registered": "TC-QA-0012",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/business-actions/qa-spc-attributes-chart.action.flux-spec.ts",
+      "registered": "TC-QA-0013",
+      "exempt": false,
+      "lastResult": "known-fail",
+      "knownFailRef": "RUN-20261222T035614Z-flux"
+    },
+    {
+      "spec": "tests/e2e/flux/business-actions/quality-capa.action.flux-spec.ts",
+      "registered": "TC-QA-0014",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/business-actions/quality-ncr-resolve-capa-gate.action.flux-spec.ts",
+      "registered": "TC-QA-0015",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/business-actions/quality-ncr-return-disposition.action.flux-spec.ts",
+      "registered": "TC-QA-0016",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/business-actions/quality-ncr-reverse-voucher-line.action.flux-spec.ts",
+      "registered": "TC-QA-0017",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/business-actions/quality-ncr-scrap-posting.action.flux-spec.ts",
+      "registered": "TC-QA-0018",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/business-actions/quality-ncr.action.flux-spec.ts",
+      "registered": "TC-QA-0019",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/business-actions/quality-recall-generate-returns.action.flux-spec.ts",
+      "registered": "TC-QA-0020",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/business-actions/reverse-preview.action.flux-spec.ts",
+      "registered": "TC-FIN-0054",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/business-actions/sal-date-range-validation.action.flux-spec.ts",
+      "registered": "TC-SAL-0012",
+      "exempt": false,
+      "lastResult": "known-fail",
+      "knownFailRef": "RUN-20261222T035614Z-flux"
+    },
+    {
+      "spec": "tests/e2e/flux/business-actions/sal-return-exchange.action.flux-spec.ts",
+      "registered": "TC-SAL-0002",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/business-actions/sal-return.action.flux-spec.ts",
+      "registered": "TC-SAL-0001",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/business-actions/transfer-confirm.action.flux-spec.ts",
+      "registered": "TC-INV-0016",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/business-actions/voucher-back-link.action.flux-spec.ts",
+      "registered": "TC-FIN-0055",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/business-actions/wizard-feedback.flux-spec.ts",
+      "registered": "TC-SAL-0013",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/crud/aps.smoke.flux-spec.ts",
+      "registered": "TC-APS-0003",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/crud/assets.list-value.flux-spec.ts",
+      "registered": "TC-AST-0005",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/crud/assets.smoke.flux-spec.ts",
+      "registered": "TC-AST-0006",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/crud/ast-ext-fields-audit.value.flux-spec.ts",
+      "registered": "TC-AST-0007",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/crud/ast-inventory.write.flux-spec.ts",
+      "registered": "TC-AST-0008",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/crud/b2b.smoke.flux-spec.ts",
+      "registered": "TC-B2B-0004",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/crud/child-table-write.flux-spec.ts",
+      "registered": "TC-PUR-0007",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/crud/contract.smoke.flux-spec.ts",
+      "registered": "TC-CT-0001",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/crud/crm.list-value.flux-spec.ts",
+      "registered": "TC-CRM-0001",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/crud/crm.smoke.flux-spec.ts",
+      "registered": "TC-CRM-0002",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/crud/cs-kb-suggestion.smoke.flux-spec.ts",
+      "registered": "TC-CS-0001",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/crud/cs.list-value.flux-spec.ts",
+      "registered": "TC-CS-0002",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/crud/cs.smoke.flux-spec.ts",
+      "registered": "TC-CS-0003",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/crud/drp.smoke.flux-spec.ts",
+      "registered": "TC-DRP-0001",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/crud/finance.list-value.flux-spec.ts",
+      "registered": "TC-FIN-0015",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/crud/finance.smoke.flux-spec.ts",
+      "registered": "TC-FIN-0014",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/crud/hr.list-value.flux-spec.ts",
+      "registered": "TC-HR-0002",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/crud/hr.smoke.flux-spec.ts",
+      "registered": "TC-HR-0003",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/crud/inventory.list-value.flux-spec.ts",
+      "registered": "TC-INV-0004",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/crud/inventory.smoke.flux-spec.ts",
+      "registered": "TC-INV-0003",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/crud/inventory.write.flux-spec.ts",
+      "registered": "TC-INV-0005",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/crud/logistics.smoke.flux-spec.ts",
+      "registered": "TC-LOG-0001",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/crud/maintenance.list-value.flux-spec.ts",
+      "registered": "TC-MNT-0004",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/crud/maintenance.smoke.flux-spec.ts",
+      "registered": "TC-MNT-0005",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/crud/maintenance.write.flux-spec.ts",
+      "registered": "TC-MNT-0006",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/crud/manufacturing.list-value.flux-spec.ts",
+      "registered": "TC-MFG-0003",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/crud/manufacturing.smoke.flux-spec.ts",
+      "registered": "TC-MFG-0004",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/crud/master-data.list-value.flux-spec.ts",
+      "registered": "TC-MD-0003",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/crud/master-data.smoke.flux-spec.ts",
+      "registered": "TC-MD-0004",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/crud/master-data.write.flux-spec.ts",
+      "registered": "TC-MD-0005",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/crud/placeholder-pages.smoke.flux-spec.ts",
+      "registered": null,
+      "exempt": true,
+      "lastResult": "known-fail",
+      "knownFailRef": "RUN-20261222T035614Z-flux"
+    },
+    {
+      "spec": "tests/e2e/flux/crud/prj-cost-collection.write.flux-spec.ts",
+      "registered": "TC-PRJ-0003",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/crud/projects.list-value.flux-spec.ts",
+      "registered": "TC-PRJ-0004",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/crud/projects.smoke.flux-spec.ts",
+      "registered": "TC-PRJ-0005",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/crud/purchase.list-value.flux-spec.ts",
+      "registered": "TC-PUR-0008",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/crud/purchase.smoke.flux-spec.ts",
+      "registered": "TC-PUR-0009",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/crud/quality.list-value.flux-spec.ts",
+      "registered": "TC-QA-0004",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/crud/quality.smoke.flux-spec.ts",
+      "registered": "TC-QA-0005",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/crud/quality.write.flux-spec.ts",
+      "registered": "TC-QA-0006",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/crud/sales.list-value.flux-spec.ts",
+      "registered": "TC-SAL-0004",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/crud/sales.smoke.flux-spec.ts",
+      "registered": "TC-SAL-0003",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/dashboards/aps-schedule-gantt.value.flux-spec.ts",
+      "registered": "TC-APS-0002",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/dashboards/assets.smoke.flux-spec.ts",
+      "registered": "TC-AST-0003",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/dashboards/assets.value.flux-spec.ts",
+      "registered": "TC-AST-0004",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/dashboards/b2b-asn-flow.value.flux-spec.ts",
+      "registered": "TC-B2B-0002",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/dashboards/b2b-edi-detail.value.flux-spec.ts",
+      "registered": "TC-B2B-0003",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/dashboards/finance.smoke.flux-spec.ts",
+      "registered": "TC-FIN-0016",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/dashboards/finance.value.flux-spec.ts",
+      "registered": "TC-FIN-0017",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/dashboards/inv-snapshot.value.flux-spec.ts",
+      "registered": "TC-INV-0008",
+      "exempt": false,
+      "lastResult": "known-fail",
+      "knownFailRef": "RUN-20261222T035614Z-flux"
+    },
+    {
+      "spec": "tests/e2e/flux/dashboards/inventory.smoke.flux-spec.ts",
+      "registered": "TC-INV-0006",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/dashboards/inventory.value.flux-spec.ts",
+      "registered": "TC-INV-0007",
+      "exempt": false,
+      "lastResult": "known-fail",
+      "knownFailRef": "RUN-20261222T035614Z-flux"
+    },
+    {
+      "spec": "tests/e2e/flux/dashboards/maintenance-oee.value.flux-spec.ts",
+      "registered": "TC-MNT-0001",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/dashboards/maintenance.smoke.flux-spec.ts",
+      "registered": "TC-MNT-0002",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/dashboards/maintenance.value.flux-spec.ts",
+      "registered": "TC-MNT-0003",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/dashboards/manufacturing.smoke.flux-spec.ts",
+      "registered": "TC-MFG-0001",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/dashboards/manufacturing.value.flux-spec.ts",
+      "registered": "TC-MFG-0002",
+      "exempt": false,
+      "lastResult": "known-fail",
+      "knownFailRef": "RUN-20261222T035614Z-flux"
+    },
+    {
+      "spec": "tests/e2e/flux/dashboards/master-data.smoke.flux-spec.ts",
+      "registered": "TC-MD-0001",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/dashboards/master-data.value.flux-spec.ts",
+      "registered": "TC-MD-0002",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/dashboards/projects.smoke.flux-spec.ts",
+      "registered": "TC-PRJ-0001",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/dashboards/projects.value.flux-spec.ts",
+      "registered": "TC-PRJ-0002",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/dashboards/purchase.smoke.flux-spec.ts",
+      "registered": "TC-PUR-0005",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/dashboards/purchase.value.flux-spec.ts",
+      "registered": "TC-PUR-0006",
+      "exempt": false,
+      "lastResult": "known-fail",
+      "knownFailRef": "RUN-20261222T035614Z-flux"
+    },
+    {
+      "spec": "tests/e2e/flux/dashboards/qa-dashboard-spc-attributes.value.flux-spec.ts",
+      "registered": "TC-QA-0001",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/dashboards/quality.smoke.flux-spec.ts",
+      "registered": "TC-QA-0002",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/dashboards/quality.value.flux-spec.ts",
+      "registered": "TC-QA-0003",
+      "exempt": false,
+      "lastResult": "known-fail",
+      "knownFailRef": "RUN-20261222T035614Z-flux"
+    },
+    {
+      "spec": "tests/e2e/flux/dashboards/sales.smoke.flux-spec.ts",
+      "registered": "TC-SAL-0005",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/dashboards/sales.value.flux-spec.ts",
+      "registered": "TC-SAL-0006",
+      "exempt": false,
+      "lastResult": "known-fail",
+      "knownFailRef": "RUN-20261222T035614Z-flux"
+    },
+    {
+      "spec": "tests/e2e/flux/mobile/approval.mobile.flux-spec.ts",
+      "registered": "TC-HR-0001",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/mobile/pda-stock-take.mobile.flux-spec.ts",
+      "registered": "TC-INV-0009",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/negative/action-denied.smoke.flux-spec.ts",
+      "registered": null,
+      "exempt": true,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/negative/dry-run-impact.smoke.flux-spec.ts",
+      "registered": null,
+      "exempt": true,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/negative/e1-1-b2b.smoke.flux-spec.ts",
+      "registered": "TC-B2B-0005",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/negative/e1-1-finance.smoke.flux-spec.ts",
+      "registered": "TC-FIN-0018",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/negative/e1-1-hr.smoke.flux-spec.ts",
+      "registered": "TC-HR-0004",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/negative/e1-1-inventory.smoke.flux-spec.ts",
+      "registered": "TC-INV-0010",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/negative/e1-1-manufacturing.smoke.flux-spec.ts",
+      "registered": "TC-MFG-0005",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/negative/e1-2-assets.smoke.flux-spec.ts",
+      "registered": "TC-AST-0009",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/negative/e1-2-menu-filter.smoke.flux-spec.ts",
+      "registered": null,
+      "exempt": true,
+      "lastResult": "known-fail",
+      "knownFailRef": "RUN-20261222T035614Z-flux"
+    },
+    {
+      "spec": "tests/e2e/flux/negative/e1-2-purchase.smoke.flux-spec.ts",
+      "registered": "TC-PUR-0010",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/negative/e1-2-residual-extended.smoke.flux-spec.ts",
+      "registered": "TC-CRM-0003",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/negative/e1-2-sales.smoke.flux-spec.ts",
+      "registered": "TC-SAL-0007",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/negative/e1-3-approval-adjacent-auth.smoke.flux-spec.ts",
+      "registered": null,
+      "exempt": true,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/negative/e2-1-data-auth-filter-active.smoke.flux-spec.ts",
+      "registered": "TC-SAL-0010",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/negative/e2-2-employee-id-row-filter.smoke.flux-spec.ts",
+      "registered": "TC-QA-0007",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/negative/e2-3-cross-user-row-isolation.flux-spec.ts",
+      "registered": "TC-SAL-0011",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/negative/p2.4-proof-b.smoke.flux-spec.ts",
+      "registered": null,
+      "exempt": true,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/negative/role-login.smoke.flux-spec.ts",
+      "registered": null,
+      "exempt": true,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/orchestration/mfg-chain.flux-spec.ts",
+      "registered": "TC-MFG-0006",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/orchestration/mfg-genealogy.flux-spec.ts",
+      "registered": "TC-MFG-0007",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/orchestration/mfg-inspection-gate.flux-spec.ts",
+      "registered": "TC-MFG-0008",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/orchestration/mfg-subcontract-chain.flux-spec.ts",
+      "registered": "TC-MFG-0009",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/orchestration/mfg-variance.flux-spec.ts",
+      "registered": "TC-MFG-0010",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/orchestration/o2c-chain.flux-spec.ts",
+      "registered": "TC-SAL-0008",
+      "exempt": false,
+      "lastResult": "known-fail",
+      "knownFailRef": "RUN-20261222T035614Z-flux"
+    },
+    {
+      "spec": "tests/e2e/flux/orchestration/o2c-reverse.flux-spec.ts",
+      "registered": "TC-SAL-0009",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/orchestration/p2p-chain.flux-spec.ts",
+      "registered": "TC-PUR-0011",
+      "exempt": false,
+      "lastResult": "known-fail",
+      "knownFailRef": "RUN-20261222T035614Z-flux"
+    },
+    {
+      "spec": "tests/e2e/flux/orchestration/p2p-reverse-approve.flux-spec.ts",
+      "registered": "TC-PUR-0012",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/orchestration/p2p-reverse.flux-spec.ts",
+      "registered": "TC-PUR-0013",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/reports/ast-depreciation.smoke.flux-spec.ts",
+      "registered": "TC-AST-0010",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/reports/ast-depreciation.value.flux-spec.ts",
+      "registered": "TC-AST-0011",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/reports/ast-disposal.smoke.flux-spec.ts",
+      "registered": "TC-AST-0012",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/reports/ast-disposal.value.flux-spec.ts",
+      "registered": "TC-AST-0013",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/reports/crm-forecast-accuracy.smoke.flux-spec.ts",
+      "registered": "TC-CRM-0004",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/reports/crm-forecast-accuracy.value.flux-spec.ts",
+      "registered": "TC-CRM-0005",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/reports/crm-lead-conversion-funnel.value.flux-spec.ts",
+      "registered": "TC-CRM-0006",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/reports/crm-lead-funnel.smoke.flux-spec.ts",
+      "registered": "TC-CRM-0007",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/reports/cs-ticket-sla-csat.value.flux-spec.ts",
+      "registered": "TC-CS-0004",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/reports/cs-ticket-sla.smoke.flux-spec.ts",
+      "registered": "TC-CS-0005",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/reports/fin-ar-ap-aging.smoke.flux-spec.ts",
+      "registered": "TC-FIN-0021",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/reports/fin-ar-ap-aging.value.flux-spec.ts",
+      "registered": "TC-FIN-0022",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/reports/fin-balance-sheet.smoke.flux-spec.ts",
+      "registered": "TC-FIN-0025",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/reports/fin-balance-sheet.value.flux-spec.ts",
+      "registered": "TC-FIN-0026",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/reports/fin-cash-flow.smoke.flux-spec.ts",
+      "registered": "TC-FIN-0027",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/reports/fin-cash-flow.value.flux-spec.ts",
+      "registered": "TC-FIN-0028",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/reports/fin-income-statement.smoke.flux-spec.ts",
+      "registered": "TC-FIN-0029",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/reports/fin-income-statement.value.flux-spec.ts",
+      "registered": "TC-FIN-0030",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/reports/fin-period-close.smoke.flux-spec.ts",
+      "registered": "TC-FIN-0019",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/reports/fin-period-close.value.flux-spec.ts",
+      "registered": "TC-FIN-0020",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/reports/hr-employee-balance.smoke.flux-spec.ts",
+      "registered": "TC-HR-0005",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/reports/hr-employee-net-balance.value.flux-spec.ts",
+      "registered": "TC-HR-0006",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/reports/hr-payroll-simulation-comparison.value.flux-spec.ts",
+      "registered": "TC-HR-0007",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/reports/hr-payroll-simulation.smoke.flux-spec.ts",
+      "registered": "TC-HR-0008",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/reports/inv-inventory-trace.smoke.flux-spec.ts",
+      "registered": "TC-INV-0011",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/reports/inv-inventory-trace.value.flux-spec.ts",
+      "registered": "TC-INV-0012",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/reports/md-material-price-list.smoke.flux-spec.ts",
+      "registered": "TC-MD-0006",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/reports/md-material-price-list.value.flux-spec.ts",
+      "registered": "TC-MD-0007",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/reports/md-partner-list.smoke.flux-spec.ts",
+      "registered": "TC-MD-0008",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/reports/md-partner-list.value.flux-spec.ts",
+      "registered": "TC-MD-0009",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/reports/mfg-crp-load.smoke.flux-spec.ts",
+      "registered": "TC-MFG-0011",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/reports/mfg-crp-load.value.flux-spec.ts",
+      "registered": "TC-MFG-0012",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/reports/mfg-forecast-variance.smoke.flux-spec.ts",
+      "registered": "TC-MFG-0013",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/reports/mfg-forecast-variance.value.flux-spec.ts",
+      "registered": "TC-MFG-0014",
+      "exempt": false,
+      "lastResult": "known-fail",
+      "knownFailRef": "RUN-20261222T035614Z-flux"
+    },
+    {
+      "spec": "tests/e2e/flux/reports/mfg-production-variance.smoke.flux-spec.ts",
+      "registered": "TC-MFG-0015",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/reports/mfg-production-variance.value.flux-spec.ts",
+      "registered": "TC-MFG-0016",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/reports/mnt-downtime-summary.smoke.flux-spec.ts",
+      "registered": "TC-MNT-0007",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/reports/mnt-downtime-summary.value.flux-spec.ts",
+      "registered": "TC-MNT-0008",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/reports/mnt-maintenance-history.smoke.flux-spec.ts",
+      "registered": "TC-MNT-0009",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/reports/mnt-maintenance-history.value.flux-spec.ts",
+      "registered": "TC-MNT-0010",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/reports/prj-cost-summary.smoke.flux-spec.ts",
+      "registered": "TC-PRJ-0006",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/reports/prj-cost-summary.value.flux-spec.ts",
+      "registered": "TC-PRJ-0007",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/reports/prj-timesheet.smoke.flux-spec.ts",
+      "registered": "TC-PRJ-0008",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/reports/prj-timesheet.value.flux-spec.ts",
+      "registered": "TC-PRJ-0009",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/reports/qa-inspection-summary.smoke.flux-spec.ts",
+      "registered": "TC-QA-0008",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/reports/qa-inspection-summary.value.flux-spec.ts",
+      "registered": "TC-QA-0009",
+      "exempt": false,
+      "lastResult": "known-fail",
+      "knownFailRef": "RUN-20261222T035614Z-flux"
+    },
+    {
+      "spec": "tests/e2e/flux/reports/qa-ncr-capa.smoke.flux-spec.ts",
+      "registered": "TC-QA-0010",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/reports/qa-ncr-capa.value.flux-spec.ts",
+      "registered": "TC-QA-0011",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/reports/reports.amis-download.flux-spec.ts",
+      "registered": "TC-FIN-0031",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/reports/reports.download.auth.flux-spec.ts",
+      "registered": "TC-FIN-0032",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/reports/reports.download.flux-spec.ts",
+      "registered": "TC-FIN-0033",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/visual/business-actions.snapshot.flux-spec.ts",
+      "registered": null,
+      "exempt": true,
+      "lastResult": "known-fail",
+      "knownFailRef": "RUN-20261222T035614Z-flux"
+    },
+    {
+      "spec": "tests/e2e/flux/visual/crud-pages.snapshot.flux-spec.ts",
+      "registered": null,
+      "exempt": true,
+      "lastResult": "known-fail",
+      "knownFailRef": "RUN-20261222T035614Z-flux"
+    },
+    {
+      "spec": "tests/e2e/flux/visual/dashboards.snapshot.flux-spec.ts",
+      "registered": null,
+      "exempt": true,
+      "lastResult": "known-fail",
+      "knownFailRef": "RUN-20261222T035614Z-flux"
+    },
+    {
+      "spec": "tests/e2e/flux/visual/dashboards.visual.flux-spec.ts",
+      "registered": null,
+      "exempt": true,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/visual/ext-domains-child-table.visual.flux-spec.ts",
+      "registered": null,
+      "exempt": true,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/visual/ext-domains-list-filter.visual.flux-spec.ts",
+      "registered": null,
+      "exempt": true,
+      "lastResult": "known-fail",
+      "knownFailRef": "RUN-20261222T035614Z-flux"
+    },
+    {
+      "spec": "tests/e2e/flux/visual/f12-page-structure.visual.flux-spec.ts",
+      "registered": null,
+      "exempt": true,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/visual/f13-non-standard-views.visual.flux-spec.ts",
+      "registered": null,
+      "exempt": true,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/visual/f16-complex-pages.visual.flux-spec.ts",
+      "registered": null,
+      "exempt": true,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/visual/f16-high-risk.visual.flux-spec.ts",
+      "registered": null,
+      "exempt": true,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/visual/f16-p2-complex-pages.visual.flux-spec.ts",
+      "registered": null,
+      "exempt": true,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/visual/field-format.value.flux-spec.ts",
+      "registered": null,
+      "exempt": true,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/visual/fin-period-close-wizard.visual.flux-spec.ts",
+      "registered": "TC-FIN-0023",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/visual/gl-mapping-rule.visual.flux-spec.ts",
+      "registered": "TC-FIN-0024",
+      "exempt": false,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/visual/list-query-filter.visual.flux-spec.ts",
+      "registered": null,
+      "exempt": true,
+      "lastResult": "known-fail",
+      "knownFailRef": "RUN-20261222T035614Z-flux"
+    },
+    {
+      "spec": "tests/e2e/flux/visual/maintenance-visit-wizard.visual.flux-spec.ts",
+      "registered": null,
+      "exempt": true,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/visual/material-customs.visual.flux-spec.ts",
+      "registered": null,
+      "exempt": true,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/visual/party-search-picker.visual.flux-spec.ts",
+      "registered": null,
+      "exempt": true,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/visual/readonly-views.visual.flux-spec.ts",
+      "registered": null,
+      "exempt": true,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/visual/reports.snapshot.flux-spec.ts",
+      "registered": null,
+      "exempt": true,
+      "lastResult": "known-fail",
+      "knownFailRef": "RUN-20261222T035614Z-flux"
+    },
+    {
+      "spec": "tests/e2e/flux/visual/reports.visual.flux-spec.ts",
+      "registered": null,
+      "exempt": true,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/visual/sensitive-masking.visual.flux-spec.ts",
+      "registered": null,
+      "exempt": true,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/visual/sensitive-operation-confirmations.visual.flux-spec.ts",
+      "registered": null,
+      "exempt": true,
+      "lastResult": "pass"
+    },
+    {
+      "spec": "tests/e2e/flux/visual/status-tag.visual.flux-spec.ts",
+      "registered": null,
+      "exempt": true,
+      "lastResult": "known-fail",
+      "knownFailRef": "RUN-20261222T035614Z-flux"
+    },
+    {
+      "spec": "tests/e2e/flux/visual/tree-entity-views.visual.flux-spec.ts",
+      "registered": null,
+      "exempt": true,
+      "lastResult": "known-fail",
+      "knownFailRef": "RUN-20261222T035614Z-flux"
+    }
+  ]
+}

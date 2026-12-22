@@ -1,3 +1,5 @@
+// feat: [AST-INVENTORY-002]
+// tc: TC-AST-0008
 import { test, expect, loginAndNavigate } from '../../flux/crud-helper';
 import { GraphQLClient, CrudListPage, getEngine, getEngineType } from '../../flux/pages';
 

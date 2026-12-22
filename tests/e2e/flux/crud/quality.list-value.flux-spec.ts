@@ -1,3 +1,5 @@
+// feat: [QA-INSPECTION-002]
+// tc: TC-QA-0004
 import { assertCrudListValues } from '../../flux/crud-helper';
 
 assertCrudListValues({

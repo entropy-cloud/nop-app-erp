@@ -1,3 +1,5 @@
+// feat: [DRP-SAFETY_STOCK-002]
+// tc: TC-DRP-0005
 import type { Page } from '../pw-page';
 import { test, expect, loginAndNavigate, createViaSave, callMutationOk, verifyState, deleteById } from './_helper';
 

@@ -1,3 +1,5 @@
+// feat: [B2B-ASN-002]
+// tc: TC-B2B-0002
 import { test, expect, loginAndNavigate } from '../../flux/runtime';
 import { GraphQLClient } from '../../flux/pages';
 import { createViaSave, deleteById } from '../business-actions/_helper';

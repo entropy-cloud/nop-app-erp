@@ -1,3 +1,5 @@
+// feat: [AST-CARD-005]
+// tc: TC-AST-0012
 import { runReportSmoke } from './_helper';
 
 runReportSmoke('ast-disposal', '/asset-disposal-detail');

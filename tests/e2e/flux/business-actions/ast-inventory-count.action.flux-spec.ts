@@ -1,3 +1,5 @@
+// feat: [AST-INVENTORY-002]
+// tc: TC-AST-0016
 import type { Page } from '../pw-page';
 import {
   test,

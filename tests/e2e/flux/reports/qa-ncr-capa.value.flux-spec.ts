@@ -1,3 +1,5 @@
+// feat: [QA-STATE-003]
+// tc: TC-QA-0011
 import { assertReportRenderedWithValue } from './_helper';
 
 assertReportRenderedWithValue({

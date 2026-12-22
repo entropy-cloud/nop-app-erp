@@ -1,3 +1,5 @@
+// feat: [MFG-STATE-003]
+// tc: TC-MFG-0003
 import { assertCrudListValues } from '../../flux/crud-helper';
 
 assertCrudListValues({

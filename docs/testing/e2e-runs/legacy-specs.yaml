@@ -1,0 +1,1234 @@
+# Legacy E2E spec 去留登记（WI13 Decision 2）
+# 规范：docs/plans/knowledge-evidence-traceability/2026-12-22-1010-1-wi13-e2e-baseline-full-annotation.md §Decision 2
+# disposition 枚举：superseded-by-flux | retained-nonflux | dead（不删除、不改名、不移动任何文件）
+# 校验：node tools/e2e-gate.mjs（legacy 清单覆盖 find 全集，缺失/多余 exit 1）
+schema: legacy-spec-inventory/v1
+specs:
+  - path: tests/e2e/business-actions/ai-interface.value.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/business-actions/ai-interface.value.flux-spec.ts"
+  - path: tests/e2e/business-actions/all-module-meta-diagnostic.action.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/business-actions/all-module-meta-diagnostic.action.flux-spec.ts"
+  - path: tests/e2e/business-actions/amis-residual-refresh.action.spec.ts
+    disposition: dead
+    reason: "AMIS 时代残留刷新回归用例；flux 重接线（flux-only 运行模式）后未纳入 flux 套件，无对应物且不再运行"
+    evidence: "grep tests/e2e/flux 无 amis-residual-refresh 对应用例；运行入口 scripts/run-flux-test.sh 仅扫描 tests/e2e/flux"
+  - path: tests/e2e/business-actions/aps-operation-order.action.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/business-actions/aps-operation-order.action.flux-spec.ts"
+  - path: tests/e2e/business-actions/aps-rush-order.action.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/business-actions/aps-rush-order.action.flux-spec.ts"
+  - path: tests/e2e/business-actions/aps-schedule-toc.action.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/business-actions/aps-schedule-toc.action.flux-spec.ts"
+  - path: tests/e2e/business-actions/aps-schedule.action.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/business-actions/aps-schedule.action.flux-spec.ts"
+  - path: tests/e2e/business-actions/ast-cip-capitalization.action.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/business-actions/ast-cip-capitalization.action.flux-spec.ts"
+  - path: tests/e2e/business-actions/ast-depreciation.action.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/business-actions/ast-depreciation.action.flux-spec.ts"
+  - path: tests/e2e/business-actions/ast-inventory-count.action.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/business-actions/ast-inventory-count.action.flux-spec.ts"
+  - path: tests/e2e/business-actions/ast-maintenance-linked-visit-capitalize.action.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/business-actions/ast-maintenance-linked-visit-capitalize.action.flux-spec.ts"
+  - path: tests/e2e/business-actions/ast-maintenance.action.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/business-actions/ast-maintenance.action.flux-spec.ts"
+  - path: tests/e2e/business-actions/ast-value-adjustment.action.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/business-actions/ast-value-adjustment.action.flux-spec.ts"
+  - path: tests/e2e/business-actions/b2b-asn-line-level-receive-fill.action.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/business-actions/b2b-asn-line-level-receive-fill.action.flux-spec.ts"
+  - path: tests/e2e/business-actions/b2b-asn-match-receive.action.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/business-actions/b2b-asn-match-receive.action.flux-spec.ts"
+  - path: tests/e2e/business-actions/b2b-edi-doc.action.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/business-actions/b2b-edi-doc.action.flux-spec.ts"
+  - path: tests/e2e/business-actions/crm-lead.action.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/business-actions/crm-lead.action.flux-spec.ts"
+  - path: tests/e2e/business-actions/cross-doc-navigation.action.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/business-actions/cross-doc-navigation.action.flux-spec.ts"
+  - path: tests/e2e/business-actions/cs-canned-response.action.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/business-actions/cs-canned-response.action.flux-spec.ts"
+  - path: tests/e2e/business-actions/cs-ticket.action.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/business-actions/cs-ticket.action.flux-spec.ts"
+  - path: tests/e2e/business-actions/ct-contract-lifecycle.action.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/business-actions/ct-contract-lifecycle.action.flux-spec.ts"
+  - path: tests/e2e/business-actions/ct-contract-version.action.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/business-actions/ct-contract-version.action.flux-spec.ts"
+  - path: tests/e2e/business-actions/ct-invoice-plan-trigger.action.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/business-actions/ct-invoice-plan-trigger.action.flux-spec.ts"
+  - path: tests/e2e/business-actions/ct-rebate-accrual.action.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/business-actions/ct-rebate-accrual.action.flux-spec.ts"
+  - path: tests/e2e/business-actions/ct-rebate-settlement.action.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/business-actions/ct-rebate-settlement.action.flux-spec.ts"
+  - path: tests/e2e/business-actions/drp-plan-engine.action.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/business-actions/drp-plan-engine.action.flux-spec.ts"
+  - path: tests/e2e/business-actions/drp-release-approved.action.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/business-actions/drp-release-approved.action.flux-spec.ts"
+  - path: tests/e2e/business-actions/drp-release-line.action.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/business-actions/drp-release-line.action.flux-spec.ts"
+  - path: tests/e2e/business-actions/drp-safety-stock.action.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/business-actions/drp-safety-stock.action.flux-spec.ts"
+  - path: tests/e2e/business-actions/drp-simulation.action.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/business-actions/drp-simulation.action.flux-spec.ts"
+  - path: tests/e2e/business-actions/f11-batch-operations.action.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/business-actions/f11-batch-operations.action.flux-spec.ts"
+  - path: tests/e2e/business-actions/f13-kanban-drag.action.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/business-actions/f13-kanban-drag.action.flux-spec.ts"
+  - path: tests/e2e/business-actions/f16-template-preview.action.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/business-actions/f16-template-preview.action.flux-spec.ts"
+  - path: tests/e2e/business-actions/fin-ap-document.value.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/business-actions/fin-ap-document.value.flux-spec.ts"
+  - path: tests/e2e/business-actions/fin-auto-recon.action.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/business-actions/fin-auto-recon.action.flux-spec.ts"
+  - path: tests/e2e/business-actions/fin-bad-debt-provision-reverse.action.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/business-actions/fin-bad-debt-provision-reverse.action.flux-spec.ts"
+  - path: tests/e2e/business-actions/fin-bad-debt-reverse-approve.action.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/business-actions/fin-bad-debt-reverse-approve.action.flux-spec.ts"
+  - path: tests/e2e/business-actions/fin-bad-debt.action.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/business-actions/fin-bad-debt.action.flux-spec.ts"
+  - path: tests/e2e/business-actions/fin-bank-recon.action.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/business-actions/fin-bank-recon.action.flux-spec.ts"
+  - path: tests/e2e/business-actions/fin-budget-control.action.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/business-actions/fin-budget-control.action.flux-spec.ts"
+  - path: tests/e2e/business-actions/fin-budget-rollforward-carryforward.action.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/business-actions/fin-budget-rollforward-carryforward.action.flux-spec.ts"
+  - path: tests/e2e/business-actions/fin-budget-scenario.action.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/business-actions/fin-budget-scenario.action.flux-spec.ts"
+  - path: tests/e2e/business-actions/fin-budget-vs-actual.value.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/business-actions/fin-budget-vs-actual.value.flux-spec.ts"
+  - path: tests/e2e/business-actions/fin-cash-forecast.action.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/business-actions/fin-cash-forecast.action.flux-spec.ts"
+  - path: tests/e2e/business-actions/fin-commitment-accounting.action.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/business-actions/fin-commitment-accounting.action.flux-spec.ts"
+  - path: tests/e2e/business-actions/fin-credit-facility-interest.action.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/business-actions/fin-credit-facility-interest.action.flux-spec.ts"
+  - path: tests/e2e/business-actions/fin-credit-facility.action.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/business-actions/fin-credit-facility.action.flux-spec.ts"
+  - path: tests/e2e/business-actions/fin-employee-advance-cash-repay-reverse.action.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/business-actions/fin-employee-advance-cash-repay-reverse.action.flux-spec.ts"
+  - path: tests/e2e/business-actions/fin-employee-advance-cash-repay.action.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/business-actions/fin-employee-advance-cash-repay.action.flux-spec.ts"
+  - path: tests/e2e/business-actions/fin-employee-advance.action.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/business-actions/fin-employee-advance.action.flux-spec.ts"
+  - path: tests/e2e/business-actions/fin-expense-claim-budget.action.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/business-actions/fin-expense-claim-budget.action.flux-spec.ts"
+  - path: tests/e2e/business-actions/fin-expense-claim.action.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/business-actions/fin-expense-claim.action.flux-spec.ts"
+  - path: tests/e2e/business-actions/fin-gl-mapping-routing.action.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/business-actions/fin-gl-mapping-routing.action.flux-spec.ts"
+  - path: tests/e2e/business-actions/fin-intercompany-cross-company.action.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/business-actions/fin-intercompany-cross-company.action.flux-spec.ts"
+  - path: tests/e2e/business-actions/fin-intercompany-matching-elimination.action.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/business-actions/fin-intercompany-matching-elimination.action.flux-spec.ts"
+  - path: tests/e2e/business-actions/fin-notes-payable-fx-lifecycle.action.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/business-actions/fin-notes-payable-fx-lifecycle.action.flux-spec.ts"
+  - path: tests/e2e/business-actions/fin-notes-payable.action.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/business-actions/fin-notes-payable.action.flux-spec.ts"
+  - path: tests/e2e/business-actions/fin-notes-receivable-fx-discount.action.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/business-actions/fin-notes-receivable-fx-discount.action.flux-spec.ts"
+  - path: tests/e2e/business-actions/fin-notes-receivable-fx-lifecycle.action.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/business-actions/fin-notes-receivable-fx-lifecycle.action.flux-spec.ts"
+  - path: tests/e2e/business-actions/fin-notes-receivable.action.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/business-actions/fin-notes-receivable.action.flux-spec.ts"
+  - path: tests/e2e/business-actions/fin-period-close-wizard.action.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/business-actions/fin-period-close-wizard.action.flux-spec.ts"
+  - path: tests/e2e/business-actions/fin-reconciliation.action.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/business-actions/fin-reconciliation.action.flux-spec.ts"
+  - path: tests/e2e/business-actions/finance-voucher-post.action.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/business-actions/finance-voucher-post.action.flux-spec.ts"
+  - path: tests/e2e/business-actions/flux-rewired-buttons.smoke.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/business-actions/flux-rewired-buttons.smoke.flux-spec.ts"
+  - path: tests/e2e/business-actions/hr-assessment-dev-plan.action.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/business-actions/hr-assessment-dev-plan.action.flux-spec.ts"
+  - path: tests/e2e/business-actions/hr-leave-attendance.action.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/business-actions/hr-leave-attendance.action.flux-spec.ts"
+  - path: tests/e2e/business-actions/hr-leave-shift-linkage.action.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/business-actions/hr-leave-shift-linkage.action.flux-spec.ts"
+  - path: tests/e2e/business-actions/hr-payroll.action.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/business-actions/hr-payroll.action.flux-spec.ts"
+  - path: tests/e2e/business-actions/hr-recruitment.action.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/business-actions/hr-recruitment.action.flux-spec.ts"
+  - path: tests/e2e/business-actions/hr-salary-simulation.action.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/business-actions/hr-salary-simulation.action.flux-spec.ts"
+  - path: tests/e2e/business-actions/hr-shift-assignment.action.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/business-actions/hr-shift-assignment.action.flux-spec.ts"
+  - path: tests/e2e/business-actions/hr-shift-rotation.action.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/business-actions/hr-shift-rotation.action.flux-spec.ts"
+  - path: tests/e2e/business-actions/hr-shift-swap.action.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/business-actions/hr-shift-swap.action.flux-spec.ts"
+  - path: tests/e2e/business-actions/hr-transfer.action.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/business-actions/hr-transfer.action.flux-spec.ts"
+  - path: tests/e2e/business-actions/inv-landed-cost-reversal.action.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/business-actions/inv-landed-cost-reversal.action.flux-spec.ts"
+  - path: tests/e2e/business-actions/inv-landed-cost.action.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/business-actions/inv-landed-cost.action.flux-spec.ts"
+  - path: tests/e2e/business-actions/inventory-stock-move-reverse.action.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/business-actions/inventory-stock-move-reverse.action.flux-spec.ts"
+  - path: tests/e2e/business-actions/inventory-stock-move.action.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/business-actions/inventory-stock-move.action.flux-spec.ts"
+  - path: tests/e2e/business-actions/kanban-oncardmove-r.action.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/business-actions/kanban-oncardmove-r.action.flux-spec.ts"
+  - path: tests/e2e/business-actions/log-delivered-freight-posting.action.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/business-actions/log-delivered-freight-posting.action.flux-spec.ts"
+  - path: tests/e2e/business-actions/log-path2-landed-cost-auto-create.action.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/business-actions/log-path2-landed-cost-auto-create.action.flux-spec.ts"
+  - path: tests/e2e/business-actions/log-shipment.action.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/business-actions/log-shipment.action.flux-spec.ts"
+  - path: tests/e2e/business-actions/maintenance-visit-wizard.action.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/business-actions/maintenance-visit-wizard.action.flux-spec.ts"
+  - path: tests/e2e/business-actions/maintenance-visit.action.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/business-actions/maintenance-visit.action.flux-spec.ts"
+  - path: tests/e2e/business-actions/md-exchange-rate-api.action.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/business-actions/md-exchange-rate-api.action.flux-spec.ts"
+  - path: tests/e2e/business-actions/md-material-customs-validation.action.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/business-actions/md-material-customs-validation.action.flux-spec.ts"
+  - path: tests/e2e/business-actions/md-party-query.action.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/business-actions/md-party-query.action.flux-spec.ts"
+  - path: tests/e2e/business-actions/mfg-material-issue-reversal.action.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/business-actions/mfg-material-issue-reversal.action.flux-spec.ts"
+  - path: tests/e2e/business-actions/mfg-mrp-simulation.action.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/business-actions/mfg-mrp-simulation.action.flux-spec.ts"
+  - path: tests/e2e/business-actions/mfg-variance-recompute-reversal.action.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/business-actions/mfg-variance-recompute-reversal.action.flux-spec.ts"
+  - path: tests/e2e/business-actions/mfg-work-order-exception.action.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/business-actions/mfg-work-order-exception.action.flux-spec.ts"
+  - path: tests/e2e/business-actions/mfg-work-order.action.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/business-actions/mfg-work-order.action.flux-spec.ts"
+  - path: tests/e2e/business-actions/mnt-ast-linked-visit-anti-double-deduct.action.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/business-actions/mnt-ast-linked-visit-anti-double-deduct.action.flux-spec.ts"
+  - path: tests/e2e/business-actions/mnt-labor-posting.action.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/business-actions/mnt-labor-posting.action.flux-spec.ts"
+  - path: tests/e2e/business-actions/mnt-request-visit-orchestration.action.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/business-actions/mnt-request-visit-orchestration.action.flux-spec.ts"
+  - path: tests/e2e/business-actions/mnt-request.action.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/business-actions/mnt-request.action.flux-spec.ts"
+  - path: tests/e2e/business-actions/mnt-spare-part-posting.action.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/business-actions/mnt-spare-part-posting.action.flux-spec.ts"
+  - path: tests/e2e/business-actions/mnt-spare-part-usage-reversal.action.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/business-actions/mnt-spare-part-usage-reversal.action.flux-spec.ts"
+  - path: tests/e2e/business-actions/mnt-visit-cancel-reversal.action.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/business-actions/mnt-visit-cancel-reversal.action.flux-spec.ts"
+  - path: tests/e2e/business-actions/non-status-visibleon-and-master-data.action.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/business-actions/non-status-visibleon-and-master-data.action.flux-spec.ts"
+  - path: tests/e2e/business-actions/notify-inbox.action.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/business-actions/notify-inbox.action.flux-spec.ts"
+  - path: tests/e2e/business-actions/notify-inbox.reachability.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/business-actions/notify-inbox.reachability.flux-spec.ts"
+  - path: tests/e2e/business-actions/projects-pnl-settlement.action.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/business-actions/projects-pnl-settlement.action.flux-spec.ts"
+  - path: tests/e2e/business-actions/projects-settlement-posting.action.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/business-actions/projects-settlement-posting.action.flux-spec.ts"
+  - path: tests/e2e/business-actions/projects-task.action.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/business-actions/projects-task.action.flux-spec.ts"
+  - path: tests/e2e/business-actions/projects-timesheet-posting.action.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/business-actions/projects-timesheet-posting.action.flux-spec.ts"
+  - path: tests/e2e/business-actions/pur-return.action.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/business-actions/pur-return.action.flux-spec.ts"
+  - path: tests/e2e/business-actions/qa-recall.action.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/business-actions/qa-recall.action.flux-spec.ts"
+  - path: tests/e2e/business-actions/qa-spc-attributes-chart.action.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/business-actions/qa-spc-attributes-chart.action.flux-spec.ts"
+  - path: tests/e2e/business-actions/quality-capa.action.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/business-actions/quality-capa.action.flux-spec.ts"
+  - path: tests/e2e/business-actions/quality-ncr-resolve-capa-gate.action.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/business-actions/quality-ncr-resolve-capa-gate.action.flux-spec.ts"
+  - path: tests/e2e/business-actions/quality-ncr-return-disposition.action.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/business-actions/quality-ncr-return-disposition.action.flux-spec.ts"
+  - path: tests/e2e/business-actions/quality-ncr-reverse-voucher-line.action.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/business-actions/quality-ncr-reverse-voucher-line.action.flux-spec.ts"
+  - path: tests/e2e/business-actions/quality-ncr-scrap-posting.action.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/business-actions/quality-ncr-scrap-posting.action.flux-spec.ts"
+  - path: tests/e2e/business-actions/quality-ncr.action.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/business-actions/quality-ncr.action.flux-spec.ts"
+  - path: tests/e2e/business-actions/quality-recall-generate-returns.action.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/business-actions/quality-recall-generate-returns.action.flux-spec.ts"
+  - path: tests/e2e/business-actions/reverse-preview.action.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/business-actions/reverse-preview.action.flux-spec.ts"
+  - path: tests/e2e/business-actions/sal-date-range-validation.action.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/business-actions/sal-date-range-validation.action.flux-spec.ts"
+  - path: tests/e2e/business-actions/sal-return-exchange.action.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/business-actions/sal-return-exchange.action.flux-spec.ts"
+  - path: tests/e2e/business-actions/sal-return.action.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/business-actions/sal-return.action.flux-spec.ts"
+  - path: tests/e2e/business-actions/transfer-confirm.action.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/business-actions/transfer-confirm.action.flux-spec.ts"
+  - path: tests/e2e/business-actions/voucher-back-link.action.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/business-actions/voucher-back-link.action.flux-spec.ts"
+  - path: tests/e2e/business-actions/wizard-feedback.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/business-actions/wizard-feedback.flux-spec.ts"
+  - path: tests/e2e/crud/aps.smoke.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/crud/aps.smoke.flux-spec.ts"
+  - path: tests/e2e/crud/assets.list-value.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/crud/assets.list-value.flux-spec.ts"
+  - path: tests/e2e/crud/assets.smoke.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/crud/assets.smoke.flux-spec.ts"
+  - path: tests/e2e/crud/ast-ext-fields-audit.value.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/crud/ast-ext-fields-audit.value.flux-spec.ts"
+  - path: tests/e2e/crud/ast-inventory.write.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/crud/ast-inventory.write.flux-spec.ts"
+  - path: tests/e2e/crud/b2b.smoke.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/crud/b2b.smoke.flux-spec.ts"
+  - path: tests/e2e/crud/child-table-write.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/crud/child-table-write.flux-spec.ts"
+  - path: tests/e2e/crud/contract.smoke.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/crud/contract.smoke.flux-spec.ts"
+  - path: tests/e2e/crud/crm.list-value.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/crud/crm.list-value.flux-spec.ts"
+  - path: tests/e2e/crud/crm.smoke.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/crud/crm.smoke.flux-spec.ts"
+  - path: tests/e2e/crud/cs-kb-suggestion.smoke.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/crud/cs-kb-suggestion.smoke.flux-spec.ts"
+  - path: tests/e2e/crud/cs.list-value.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/crud/cs.list-value.flux-spec.ts"
+  - path: tests/e2e/crud/cs.smoke.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/crud/cs.smoke.flux-spec.ts"
+  - path: tests/e2e/crud/drp.smoke.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/crud/drp.smoke.flux-spec.ts"
+  - path: tests/e2e/crud/finance.list-value.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/crud/finance.list-value.flux-spec.ts"
+  - path: tests/e2e/crud/finance.smoke.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/crud/finance.smoke.flux-spec.ts"
+  - path: tests/e2e/crud/hr.list-value.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/crud/hr.list-value.flux-spec.ts"
+  - path: tests/e2e/crud/hr.smoke.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/crud/hr.smoke.flux-spec.ts"
+  - path: tests/e2e/crud/inventory.list-value.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/crud/inventory.list-value.flux-spec.ts"
+  - path: tests/e2e/crud/inventory.smoke.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/crud/inventory.smoke.flux-spec.ts"
+  - path: tests/e2e/crud/inventory.write.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/crud/inventory.write.flux-spec.ts"
+  - path: tests/e2e/crud/logistics.smoke.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/crud/logistics.smoke.flux-spec.ts"
+  - path: tests/e2e/crud/maintenance.list-value.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/crud/maintenance.list-value.flux-spec.ts"
+  - path: tests/e2e/crud/maintenance.smoke.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/crud/maintenance.smoke.flux-spec.ts"
+  - path: tests/e2e/crud/maintenance.write.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/crud/maintenance.write.flux-spec.ts"
+  - path: tests/e2e/crud/manufacturing.list-value.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/crud/manufacturing.list-value.flux-spec.ts"
+  - path: tests/e2e/crud/manufacturing.smoke.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/crud/manufacturing.smoke.flux-spec.ts"
+  - path: tests/e2e/crud/master-data.list-value.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/crud/master-data.list-value.flux-spec.ts"
+  - path: tests/e2e/crud/master-data.smoke.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/crud/master-data.smoke.flux-spec.ts"
+  - path: tests/e2e/crud/master-data.write.amis.spec.ts
+    disposition: superseded-by-flux
+    reason: "表单 UI 写路径层已由同能力 flux spec 重写承接（runbook「CRUD 写路径验证」记载的对应物）"
+    evidence: "tests/e2e/flux/crud/master-data.write.flux-spec.ts"
+  - path: tests/e2e/crud/master-data.write.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/crud/master-data.write.flux-spec.ts"
+  - path: tests/e2e/crud/placeholder-pages.smoke.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/crud/placeholder-pages.smoke.flux-spec.ts"
+  - path: tests/e2e/crud/prj-cost-collection.write.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/crud/prj-cost-collection.write.flux-spec.ts"
+  - path: tests/e2e/crud/projects.list-value.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/crud/projects.list-value.flux-spec.ts"
+  - path: tests/e2e/crud/projects.smoke.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/crud/projects.smoke.flux-spec.ts"
+  - path: tests/e2e/crud/purchase.list-value.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/crud/purchase.list-value.flux-spec.ts"
+  - path: tests/e2e/crud/purchase.smoke.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/crud/purchase.smoke.flux-spec.ts"
+  - path: tests/e2e/crud/quality.list-value.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/crud/quality.list-value.flux-spec.ts"
+  - path: tests/e2e/crud/quality.smoke.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/crud/quality.smoke.flux-spec.ts"
+  - path: tests/e2e/crud/quality.write.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/crud/quality.write.flux-spec.ts"
+  - path: tests/e2e/crud/sales.list-value.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/crud/sales.list-value.flux-spec.ts"
+  - path: tests/e2e/crud/sales.smoke.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/crud/sales.smoke.flux-spec.ts"
+  - path: tests/e2e/dashboards/aps-schedule-gantt.value.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/dashboards/aps-schedule-gantt.value.flux-spec.ts"
+  - path: tests/e2e/dashboards/assets.smoke.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/crud/assets.smoke.flux-spec.ts"
+  - path: tests/e2e/dashboards/assets.value.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/dashboards/assets.value.flux-spec.ts"
+  - path: tests/e2e/dashboards/b2b-asn-flow.value.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/dashboards/b2b-asn-flow.value.flux-spec.ts"
+  - path: tests/e2e/dashboards/b2b-edi-detail.value.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/dashboards/b2b-edi-detail.value.flux-spec.ts"
+  - path: tests/e2e/dashboards/finance.smoke.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/crud/finance.smoke.flux-spec.ts"
+  - path: tests/e2e/dashboards/finance.value.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/dashboards/finance.value.flux-spec.ts"
+  - path: tests/e2e/dashboards/inv-snapshot.value.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/dashboards/inv-snapshot.value.flux-spec.ts"
+  - path: tests/e2e/dashboards/inventory.smoke.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/crud/inventory.smoke.flux-spec.ts"
+  - path: tests/e2e/dashboards/inventory.value.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/dashboards/inventory.value.flux-spec.ts"
+  - path: tests/e2e/dashboards/maintenance-oee.value.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/dashboards/maintenance-oee.value.flux-spec.ts"
+  - path: tests/e2e/dashboards/maintenance.smoke.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/crud/maintenance.smoke.flux-spec.ts"
+  - path: tests/e2e/dashboards/maintenance.value.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/dashboards/maintenance.value.flux-spec.ts"
+  - path: tests/e2e/dashboards/manufacturing.smoke.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/crud/manufacturing.smoke.flux-spec.ts"
+  - path: tests/e2e/dashboards/manufacturing.value.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/dashboards/manufacturing.value.flux-spec.ts"
+  - path: tests/e2e/dashboards/master-data.smoke.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/crud/master-data.smoke.flux-spec.ts"
+  - path: tests/e2e/dashboards/master-data.value.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/dashboards/master-data.value.flux-spec.ts"
+  - path: tests/e2e/dashboards/projects.smoke.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/crud/projects.smoke.flux-spec.ts"
+  - path: tests/e2e/dashboards/projects.value.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/dashboards/projects.value.flux-spec.ts"
+  - path: tests/e2e/dashboards/purchase.smoke.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/crud/purchase.smoke.flux-spec.ts"
+  - path: tests/e2e/dashboards/purchase.value.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/dashboards/purchase.value.flux-spec.ts"
+  - path: tests/e2e/dashboards/qa-dashboard-spc-attributes.value.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/dashboards/qa-dashboard-spc-attributes.value.flux-spec.ts"
+  - path: tests/e2e/dashboards/quality.smoke.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/crud/quality.smoke.flux-spec.ts"
+  - path: tests/e2e/dashboards/quality.value.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/dashboards/quality.value.flux-spec.ts"
+  - path: tests/e2e/dashboards/sales.smoke.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/crud/sales.smoke.flux-spec.ts"
+  - path: tests/e2e/dashboards/sales.value.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/dashboards/sales.value.flux-spec.ts"
+  - path: tests/e2e/dbg-picker-v3-sampling.spec.ts
+    disposition: dead
+    reason: "临时调试 spec（dbg-*），调试目的已消亡，flux 套件无对应物且不再运行"
+    evidence: "文件名 dbg- 前缀临时诊断脚本；tests/e2e/flux 下无同名/同能力 spec"
+  - path: tests/e2e/dbg-repro.spec.ts
+    disposition: dead
+    reason: "flux 套件无同名对应物且 legacy 套件已无运行入口（唯一运行入口 scripts/run-flux-test.sh 仅扫描 tests/e2e/flux）"
+    evidence: "grep tests/e2e/flux 无同名/同能力用例（stem: dbg-repro）"
+  - path: tests/e2e/diag-all-errors.spec.ts
+    disposition: dead
+    reason: "flux 套件无同名对应物且 legacy 套件已无运行入口（唯一运行入口 scripts/run-flux-test.sh 仅扫描 tests/e2e/flux）"
+    evidence: "grep tests/e2e/flux 无同名/同能力用例（stem: diag-all-errors）"
+  - path: tests/e2e/diag-deep.spec.ts
+    disposition: dead
+    reason: "flux 套件无同名对应物且 legacy 套件已无运行入口（唯一运行入口 scripts/run-flux-test.sh 仅扫描 tests/e2e/flux）"
+    evidence: "grep tests/e2e/flux 无同名/同能力用例（stem: diag-deep）"
+  - path: tests/e2e/diag-deep2.spec.ts
+    disposition: dead
+    reason: "flux 套件无同名对应物且 legacy 套件已无运行入口（唯一运行入口 scripts/run-flux-test.sh 仅扫描 tests/e2e/flux）"
+    evidence: "grep tests/e2e/flux 无同名/同能力用例（stem: diag-deep2）"
+  - path: tests/e2e/diag-smoke.spec.ts
+    disposition: dead
+    reason: "flux 套件无同名对应物且 legacy 套件已无运行入口（唯一运行入口 scripts/run-flux-test.sh 仅扫描 tests/e2e/flux）"
+    evidence: "grep tests/e2e/flux 无同名/同能力用例（stem: diag-smoke）"
+  - path: tests/e2e/examples/crud-smoke.example.spec.ts
+    disposition: dead
+    reason: "examples/ 示例文档型 spec，非运行套件成员，无 flux 对应物"
+    evidence: "tests/e2e/examples/ 为编写范本目录；tests/e2e/flux 下无同名 spec"
+  - path: tests/e2e/mobile/approval.mobile.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/mobile/approval.mobile.flux-spec.ts"
+  - path: tests/e2e/mobile/pda-stock-take.mobile.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/mobile/pda-stock-take.mobile.flux-spec.ts"
+  - path: tests/e2e/negative/action-denied.smoke.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/negative/action-denied.smoke.flux-spec.ts"
+  - path: tests/e2e/negative/dry-run-impact.smoke.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/negative/dry-run-impact.smoke.flux-spec.ts"
+  - path: tests/e2e/negative/e1-1-b2b.smoke.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/negative/e1-1-b2b.smoke.flux-spec.ts"
+  - path: tests/e2e/negative/e1-1-finance.smoke.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/negative/e1-1-finance.smoke.flux-spec.ts"
+  - path: tests/e2e/negative/e1-1-hr.smoke.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/negative/e1-1-hr.smoke.flux-spec.ts"
+  - path: tests/e2e/negative/e1-1-inventory.smoke.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/negative/e1-1-inventory.smoke.flux-spec.ts"
+  - path: tests/e2e/negative/e1-1-manufacturing.smoke.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/negative/e1-1-manufacturing.smoke.flux-spec.ts"
+  - path: tests/e2e/negative/e1-2-assets.smoke.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/negative/e1-2-assets.smoke.flux-spec.ts"
+  - path: tests/e2e/negative/e1-2-menu-filter.smoke.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/negative/e1-2-menu-filter.smoke.flux-spec.ts"
+  - path: tests/e2e/negative/e1-2-purchase.smoke.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/negative/e1-2-purchase.smoke.flux-spec.ts"
+  - path: tests/e2e/negative/e1-2-residual-extended.smoke.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/negative/e1-2-residual-extended.smoke.flux-spec.ts"
+  - path: tests/e2e/negative/e1-2-sales.smoke.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/negative/e1-2-sales.smoke.flux-spec.ts"
+  - path: tests/e2e/negative/e1-3-approval-adjacent-auth.smoke.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/negative/e1-3-approval-adjacent-auth.smoke.flux-spec.ts"
+  - path: tests/e2e/negative/e2-1-data-auth-filter-active.smoke.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/negative/e2-1-data-auth-filter-active.smoke.flux-spec.ts"
+  - path: tests/e2e/negative/e2-2-employee-id-row-filter.smoke.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/negative/e2-2-employee-id-row-filter.smoke.flux-spec.ts"
+  - path: tests/e2e/negative/e2-3-cross-user-row-isolation.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/negative/e2-3-cross-user-row-isolation.flux-spec.ts"
+  - path: tests/e2e/negative/p2.4-proof-b.smoke.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/negative/p2.4-proof-b.smoke.flux-spec.ts"
+  - path: tests/e2e/negative/role-login.smoke.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/negative/role-login.smoke.flux-spec.ts"
+  - path: tests/e2e/orchestration/mfg-chain.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/orchestration/mfg-chain.flux-spec.ts"
+  - path: tests/e2e/orchestration/mfg-genealogy.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/orchestration/mfg-genealogy.flux-spec.ts"
+  - path: tests/e2e/orchestration/mfg-inspection-gate.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/orchestration/mfg-inspection-gate.flux-spec.ts"
+  - path: tests/e2e/orchestration/mfg-subcontract-chain.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/orchestration/mfg-subcontract-chain.flux-spec.ts"
+  - path: tests/e2e/orchestration/mfg-variance.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/orchestration/mfg-variance.flux-spec.ts"
+  - path: tests/e2e/orchestration/o2c-chain.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/orchestration/o2c-chain.flux-spec.ts"
+  - path: tests/e2e/orchestration/o2c-reverse.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/orchestration/o2c-reverse.flux-spec.ts"
+  - path: tests/e2e/orchestration/p2p-chain.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/orchestration/p2p-chain.flux-spec.ts"
+  - path: tests/e2e/orchestration/p2p-reverse-approve.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/orchestration/p2p-reverse-approve.flux-spec.ts"
+  - path: tests/e2e/orchestration/p2p-reverse.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/orchestration/p2p-reverse.flux-spec.ts"
+  - path: tests/e2e/reports/ast-depreciation.smoke.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/reports/ast-depreciation.smoke.flux-spec.ts"
+  - path: tests/e2e/reports/ast-depreciation.value.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/reports/ast-depreciation.value.flux-spec.ts"
+  - path: tests/e2e/reports/ast-disposal.smoke.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/reports/ast-disposal.smoke.flux-spec.ts"
+  - path: tests/e2e/reports/ast-disposal.value.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/reports/ast-disposal.value.flux-spec.ts"
+  - path: tests/e2e/reports/crm-forecast-accuracy.smoke.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/reports/crm-forecast-accuracy.smoke.flux-spec.ts"
+  - path: tests/e2e/reports/crm-forecast-accuracy.value.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/reports/crm-forecast-accuracy.value.flux-spec.ts"
+  - path: tests/e2e/reports/crm-lead-conversion-funnel.value.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/reports/crm-lead-conversion-funnel.value.flux-spec.ts"
+  - path: tests/e2e/reports/crm-lead-funnel.smoke.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/reports/crm-lead-funnel.smoke.flux-spec.ts"
+  - path: tests/e2e/reports/cs-ticket-sla-csat.value.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/reports/cs-ticket-sla-csat.value.flux-spec.ts"
+  - path: tests/e2e/reports/cs-ticket-sla.smoke.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/reports/cs-ticket-sla.smoke.flux-spec.ts"
+  - path: tests/e2e/reports/fin-ar-ap-aging.smoke.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/reports/fin-ar-ap-aging.smoke.flux-spec.ts"
+  - path: tests/e2e/reports/fin-ar-ap-aging.value.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/reports/fin-ar-ap-aging.value.flux-spec.ts"
+  - path: tests/e2e/reports/fin-balance-sheet.smoke.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/reports/fin-balance-sheet.smoke.flux-spec.ts"
+  - path: tests/e2e/reports/fin-balance-sheet.value.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/reports/fin-balance-sheet.value.flux-spec.ts"
+  - path: tests/e2e/reports/fin-cash-flow.smoke.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/reports/fin-cash-flow.smoke.flux-spec.ts"
+  - path: tests/e2e/reports/fin-cash-flow.value.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/reports/fin-cash-flow.value.flux-spec.ts"
+  - path: tests/e2e/reports/fin-income-statement.smoke.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/reports/fin-income-statement.smoke.flux-spec.ts"
+  - path: tests/e2e/reports/fin-income-statement.value.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/reports/fin-income-statement.value.flux-spec.ts"
+  - path: tests/e2e/reports/fin-period-close.smoke.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/reports/fin-period-close.smoke.flux-spec.ts"
+  - path: tests/e2e/reports/fin-period-close.value.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/reports/fin-period-close.value.flux-spec.ts"
+  - path: tests/e2e/reports/hr-employee-balance.smoke.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/reports/hr-employee-balance.smoke.flux-spec.ts"
+  - path: tests/e2e/reports/hr-employee-net-balance.value.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/reports/hr-employee-net-balance.value.flux-spec.ts"
+  - path: tests/e2e/reports/hr-payroll-simulation-comparison.value.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/reports/hr-payroll-simulation-comparison.value.flux-spec.ts"
+  - path: tests/e2e/reports/hr-payroll-simulation.smoke.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/reports/hr-payroll-simulation.smoke.flux-spec.ts"
+  - path: tests/e2e/reports/inv-inventory-trace.smoke.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/reports/inv-inventory-trace.smoke.flux-spec.ts"
+  - path: tests/e2e/reports/inv-inventory-trace.value.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/reports/inv-inventory-trace.value.flux-spec.ts"
+  - path: tests/e2e/reports/md-material-price-list.smoke.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/reports/md-material-price-list.smoke.flux-spec.ts"
+  - path: tests/e2e/reports/md-material-price-list.value.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/reports/md-material-price-list.value.flux-spec.ts"
+  - path: tests/e2e/reports/md-partner-list.smoke.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/reports/md-partner-list.smoke.flux-spec.ts"
+  - path: tests/e2e/reports/md-partner-list.value.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/reports/md-partner-list.value.flux-spec.ts"
+  - path: tests/e2e/reports/mfg-crp-load.smoke.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/reports/mfg-crp-load.smoke.flux-spec.ts"
+  - path: tests/e2e/reports/mfg-crp-load.value.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/reports/mfg-crp-load.value.flux-spec.ts"
+  - path: tests/e2e/reports/mfg-forecast-variance.smoke.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/reports/mfg-forecast-variance.smoke.flux-spec.ts"
+  - path: tests/e2e/reports/mfg-forecast-variance.value.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/reports/mfg-forecast-variance.value.flux-spec.ts"
+  - path: tests/e2e/reports/mfg-production-variance.smoke.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/reports/mfg-production-variance.smoke.flux-spec.ts"
+  - path: tests/e2e/reports/mfg-production-variance.value.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/reports/mfg-production-variance.value.flux-spec.ts"
+  - path: tests/e2e/reports/mnt-downtime-summary.smoke.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/reports/mnt-downtime-summary.smoke.flux-spec.ts"
+  - path: tests/e2e/reports/mnt-downtime-summary.value.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/reports/mnt-downtime-summary.value.flux-spec.ts"
+  - path: tests/e2e/reports/mnt-maintenance-history.smoke.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/reports/mnt-maintenance-history.smoke.flux-spec.ts"
+  - path: tests/e2e/reports/mnt-maintenance-history.value.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/reports/mnt-maintenance-history.value.flux-spec.ts"
+  - path: tests/e2e/reports/prj-cost-summary.smoke.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/reports/prj-cost-summary.smoke.flux-spec.ts"
+  - path: tests/e2e/reports/prj-cost-summary.value.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/reports/prj-cost-summary.value.flux-spec.ts"
+  - path: tests/e2e/reports/prj-timesheet.smoke.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/reports/prj-timesheet.smoke.flux-spec.ts"
+  - path: tests/e2e/reports/prj-timesheet.value.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/reports/prj-timesheet.value.flux-spec.ts"
+  - path: tests/e2e/reports/qa-inspection-summary.smoke.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/reports/qa-inspection-summary.smoke.flux-spec.ts"
+  - path: tests/e2e/reports/qa-inspection-summary.value.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/reports/qa-inspection-summary.value.flux-spec.ts"
+  - path: tests/e2e/reports/qa-ncr-capa.smoke.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/reports/qa-ncr-capa.smoke.flux-spec.ts"
+  - path: tests/e2e/reports/qa-ncr-capa.value.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/reports/qa-ncr-capa.value.flux-spec.ts"
+  - path: tests/e2e/reports/reports.amis-download.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/reports/reports.amis-download.flux-spec.ts"
+  - path: tests/e2e/reports/reports.download.auth.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/reports/reports.download.auth.flux-spec.ts"
+  - path: tests/e2e/reports/reports.download.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/reports/reports.download.flux-spec.ts"
+  - path: tests/e2e/visual/_exploration/complex-pages.snapshot.spec.ts
+    disposition: dead
+    reason: "快照可行性探索期临时 spec，探索结论已沉淀，flux 套件无对应物且不再运行"
+    evidence: "tests/e2e/visual/_exploration/ 探索目录；tests/e2e/flux 下无同名 spec"
+  - path: tests/e2e/visual/_exploration/snapshot-feasibility.exploration.spec.ts
+    disposition: dead
+    reason: "快照可行性探索期临时 spec，探索结论已沉淀，flux 套件无对应物且不再运行"
+    evidence: "tests/e2e/visual/_exploration/ 探索目录；tests/e2e/flux 下无同名 spec"
+  - path: tests/e2e/visual/_exploration/snapshot-feasibility.measure.spec.ts
+    disposition: dead
+    reason: "快照可行性探索期临时 spec，探索结论已沉淀，flux 套件无对应物且不再运行"
+    evidence: "tests/e2e/visual/_exploration/ 探索目录；tests/e2e/flux 下无同名 spec"
+  - path: tests/e2e/visual/business-actions.snapshot.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/visual/business-actions.snapshot.flux-spec.ts"
+  - path: tests/e2e/visual/crud-pages.snapshot.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/visual/crud-pages.snapshot.flux-spec.ts"
+  - path: tests/e2e/visual/dashboards.snapshot.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/visual/dashboards.snapshot.flux-spec.ts"
+  - path: tests/e2e/visual/dashboards.visual.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/visual/dashboards.visual.flux-spec.ts"
+  - path: tests/e2e/visual/ext-domains-child-table.visual.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/visual/ext-domains-child-table.visual.flux-spec.ts"
+  - path: tests/e2e/visual/ext-domains-list-filter.visual.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/visual/ext-domains-list-filter.visual.flux-spec.ts"
+  - path: tests/e2e/visual/f12-page-structure.visual.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/visual/f12-page-structure.visual.flux-spec.ts"
+  - path: tests/e2e/visual/f13-non-standard-views.visual.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/visual/f13-non-standard-views.visual.flux-spec.ts"
+  - path: tests/e2e/visual/f16-complex-pages.visual.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/visual/f16-complex-pages.visual.flux-spec.ts"
+  - path: tests/e2e/visual/f16-high-risk.visual.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/visual/f16-high-risk.visual.flux-spec.ts"
+  - path: tests/e2e/visual/f16-p2-complex-pages.visual.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/visual/f16-p2-complex-pages.visual.flux-spec.ts"
+  - path: tests/e2e/visual/field-format.value.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/visual/field-format.value.flux-spec.ts"
+  - path: tests/e2e/visual/fin-period-close-wizard.visual.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/visual/fin-period-close-wizard.visual.flux-spec.ts"
+  - path: tests/e2e/visual/gl-mapping-rule.visual.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/visual/gl-mapping-rule.visual.flux-spec.ts"
+  - path: tests/e2e/visual/list-query-filter.visual.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/visual/list-query-filter.visual.flux-spec.ts"
+  - path: tests/e2e/visual/maintenance-visit-wizard.visual.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/visual/maintenance-visit-wizard.visual.flux-spec.ts"
+  - path: tests/e2e/visual/material-customs.visual.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/visual/material-customs.visual.flux-spec.ts"
+  - path: tests/e2e/visual/party-search-picker.visual.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/visual/party-search-picker.visual.flux-spec.ts"
+  - path: tests/e2e/visual/readonly-views.visual.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/visual/readonly-views.visual.flux-spec.ts"
+  - path: tests/e2e/visual/reports.snapshot.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/visual/reports.snapshot.flux-spec.ts"
+  - path: tests/e2e/visual/reports.visual.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/visual/reports.visual.flux-spec.ts"
+  - path: tests/e2e/visual/sensitive-masking.visual.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/visual/sensitive-masking.visual.flux-spec.ts"
+  - path: tests/e2e/visual/sensitive-operation-confirmations.visual.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/visual/sensitive-operation-confirmations.visual.flux-spec.ts"
+  - path: tests/e2e/visual/status-tag.visual.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/visual/status-tag.visual.flux-spec.ts"
+  - path: tests/e2e/visual/tree-entity-views.visual.spec.ts
+    disposition: superseded-by-flux
+    reason: "同名 flux spec 重写承接（同 stem，flux-only 运行模式下 legacy 版不再运行）"
+    evidence: "tests/e2e/flux/visual/tree-entity-views.visual.flux-spec.ts"

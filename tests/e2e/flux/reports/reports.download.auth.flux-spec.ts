@@ -1,3 +1,5 @@
+// feat: [FIN-REPORT-012]
+// tc: TC-FIN-0032
 /**
  * 报表下载角色可达性回归（plan 2026-10-06-1900-1 / roadmap WI-01 / F-R19）。
  *

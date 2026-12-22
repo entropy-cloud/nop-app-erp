@@ -1,4 +1,24 @@
 schema: run-registry/v1
-runs: []
+runs:
+  - id: RUN-20261222T025526Z-sal-return-action
+    commit: 01bf2881eaf935903ba66adcce91b9c2e7e1c992
+    startedAt: '2026-12-22T02:55:26.063Z'
+    status: recorded
+    reportPath: docs/testing/e2e-runs/RUN-20261222T025526Z-sal-return-action/report.json
+    summary:
+      total: 1
+      passed: 1
+      failed: 0
+      skipped: 0
+  - id: RUN-20261222T035614Z-flux
+    commit: 01bf2881eaf935903ba66adcce91b9c2e7e1c992
+    startedAt: '2026-12-22T03:56:14.299Z'
+    status: recorded
+    reportPath: docs/testing/e2e-runs/RUN-20261222T035614Z-flux/report.json
+    summary:
+      total: 264
+      passed: 242
+      failed: 22
+      skipped: 0
 tombstones: []
 aliases: []

@@ -1,3 +1,5 @@
+// feat: [FIN-REPORT-012]
+// tc: TC-FIN-0025
 import { runReportSmoke } from './_helper';
 
 runReportSmoke('fin-balance-sheet', '/balance-sheet');

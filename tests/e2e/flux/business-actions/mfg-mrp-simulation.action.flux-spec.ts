@@ -1,3 +1,5 @@
+// feat: [MFG-KITTING-006]
+// tc: TC-MFG-0018
 import type { Page } from '../pw-page';
 import { test, expect, loginAndNavigate, createViaSave, callMutationOk, callMutation, verifyState, findFirst, findItems, deleteByFilter, deleteById, eqFilter, GraphQLClient } from './_helper';
 
