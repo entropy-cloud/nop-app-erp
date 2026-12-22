@@ -2085,5 +2085,10 @@ documents:
     status: active
     owner: common
     features: []
+  - id: DOC-0391
+    path: docs/guides/issue-linkage.md
+    status: active
+    owner: common
+    features: []
 tombstones: []
 aliases: []

@@ -382,7 +382,7 @@ testCases:
     type: e2e
     automation: automated
     owner: ct
-    issue: []
+    issue: [ISSUE-CT-0002]
     status: active
   - id: TC-CT-0004
     features:
@@ -406,7 +406,7 @@ testCases:
     type: e2e
     automation: automated
     owner: ct
-    issue: []
+    issue: [ISSUE-CT-0001]
     status: active
   - id: TC-DRP-0001
     features:
@@ -760,7 +760,7 @@ testCases:
     type: e2e
     automation: automated
     owner: fin
-    issue: []
+    issue: [ISSUE-FIN-0001]
     status: active
   - id: TC-FIN-0039
     features:
@@ -768,7 +768,7 @@ testCases:
     type: e2e
     automation: automated
     owner: fin
-    issue: []
+    issue: [ISSUE-FIN-0002]
     status: active
   - id: TC-FIN-0040
     features:
@@ -776,7 +776,7 @@ testCases:
     type: e2e
     automation: automated
     owner: fin
-    issue: []
+    issue: [ISSUE-FIN-0003]
     status: active
   - id: TC-FIN-0041
     features:
@@ -840,7 +840,7 @@ testCases:
     type: e2e
     automation: automated
     owner: fin
-    issue: []
+    issue: [ISSUE-FIN-0004]
     status: active
   - id: TC-FIN-0049
     features:
@@ -848,7 +848,7 @@ testCases:
     type: e2e
     automation: automated
     owner: fin
-    issue: []
+    issue: [ISSUE-FIN-0005]
     status: active
   - id: TC-FIN-0050
     features:
@@ -1024,7 +1024,7 @@ testCases:
     type: e2e
     automation: automated
     owner: hr
-    issue: []
+    issue: [ISSUE-HR-0001]
     status: active
   - id: TC-HR-0017
     features:
@@ -1032,7 +1032,7 @@ testCases:
     type: e2e
     automation: automated
     owner: hr
-    issue: []
+    issue: [ISSUE-HR-0002]
     status: active
   - id: TC-HR-0018
     features:
@@ -1102,7 +1102,7 @@ testCases:
     type: e2e
     automation: automated
     owner: inv
-    issue: []
+    issue: [ISSUE-INV-0001]
     status: active
   - id: TC-INV-0008
     features:
@@ -1110,7 +1110,7 @@ testCases:
     type: e2e
     automation: automated
     owner: inv
-    issue: []
+    issue: [ISSUE-INV-0002]
     status: active
   - id: TC-INV-0009
     features:
@@ -1326,7 +1326,7 @@ testCases:
     type: e2e
     automation: automated
     owner: mfg
-    issue: []
+    issue: [ISSUE-MFG-0001]
     status: active
   - id: TC-MFG-0003
     features:
@@ -1422,7 +1422,7 @@ testCases:
     type: e2e
     automation: automated
     owner: mfg
-    issue: []
+    issue: [ISSUE-MFG-0002]
     status: active
   - id: TC-MFG-0015
     features:
@@ -1742,7 +1742,7 @@ testCases:
     type: e2e
     automation: automated
     owner: prj
-    issue: []
+    issue: [ISSUE-PRJ-0001]
     status: active
   - id: TC-PRJ-0013
     features:
@@ -1821,7 +1821,7 @@ testCases:
     type: e2e
     automation: automated
     owner: pur
-    issue: []
+    issue: [ISSUE-PUR-0002]
     status: active
   - id: TC-PUR-0007
     features:
@@ -1861,7 +1861,7 @@ testCases:
     type: e2e
     automation: automated
     owner: pur
-    issue: []
+    issue: [ISSUE-PUR-0001]
     status: active
   - id: TC-PUR-0012
     features:
@@ -1917,7 +1917,7 @@ testCases:
     type: e2e
     automation: automated
     owner: qa
-    issue: []
+    issue: [ISSUE-QA-0002]
     status: active
   - id: TC-QA-0004
     features:
@@ -1965,7 +1965,7 @@ testCases:
     type: e2e
     automation: automated
     owner: qa
-    issue: []
+    issue: [ISSUE-QA-0001]
     status: active
   - id: TC-QA-0010
     features:
@@ -1997,7 +1997,7 @@ testCases:
     type: e2e
     automation: automated
     owner: qa
-    issue: []
+    issue: [ISSUE-QA-0003]
     status: active
   - id: TC-QA-0014
     features:
@@ -2103,7 +2103,7 @@ testCases:
     type: e2e
     automation: automated
     owner: sal
-    issue: []
+    issue: [ISSUE-SAL-0002]
     status: active
   - id: TC-SAL-0007
     features:
@@ -2121,7 +2121,7 @@ testCases:
     type: e2e
     automation: automated
     owner: sal
-    issue: []
+    issue: [ISSUE-SAL-0001]
     status: active
   - id: TC-SAL-0009
     features:
@@ -2153,7 +2153,7 @@ testCases:
     type: e2e
     automation: automated
     owner: sal
-    issue: []
+    issue: [ISSUE-SAL-0003]
     status: active
   - id: TC-SAL-0013
     features:

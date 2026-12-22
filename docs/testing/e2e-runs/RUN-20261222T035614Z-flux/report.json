@@ -2040,7 +2040,467 @@
       "unknown": 0
     }
   ],
-  "issues": [],
+  "issues": [
+    {
+      "tc": "TC-CT-0006",
+      "issue": "ISSUE-CT-0001"
+    },
+    {
+      "tc": "TC-CT-0003",
+      "issue": "ISSUE-CT-0002"
+    },
+    {
+      "tc": "TC-FIN-0038",
+      "issue": "ISSUE-FIN-0001"
+    },
+    {
+      "tc": "TC-FIN-0039",
+      "issue": "ISSUE-FIN-0002"
+    },
+    {
+      "tc": "TC-FIN-0040",
+      "issue": "ISSUE-FIN-0003"
+    },
+    {
+      "tc": "TC-FIN-0048",
+      "issue": "ISSUE-FIN-0004"
+    },
+    {
+      "tc": "TC-FIN-0049",
+      "issue": "ISSUE-FIN-0005"
+    },
+    {
+      "tc": "TC-HR-0016",
+      "issue": "ISSUE-HR-0001"
+    },
+    {
+      "tc": "TC-HR-0017",
+      "issue": "ISSUE-HR-0002"
+    },
+    {
+      "tc": "TC-INV-0007",
+      "issue": "ISSUE-INV-0001"
+    },
+    {
+      "tc": "TC-INV-0008",
+      "issue": "ISSUE-INV-0002"
+    },
+    {
+      "tc": "TC-MFG-0002",
+      "issue": "ISSUE-MFG-0001"
+    },
+    {
+      "tc": "TC-MFG-0014",
+      "issue": "ISSUE-MFG-0002"
+    },
+    {
+      "tc": "TC-PRJ-0012",
+      "issue": "ISSUE-PRJ-0001"
+    },
+    {
+      "tc": "TC-PUR-0011",
+      "issue": "ISSUE-PUR-0001"
+    },
+    {
+      "tc": "TC-PUR-0006",
+      "issue": "ISSUE-PUR-0002"
+    },
+    {
+      "tc": "TC-QA-0009",
+      "issue": "ISSUE-QA-0001"
+    },
+    {
+      "tc": "TC-QA-0003",
+      "issue": "ISSUE-QA-0002"
+    },
+    {
+      "tc": "TC-QA-0013",
+      "issue": "ISSUE-QA-0003"
+    },
+    {
+      "tc": "TC-SAL-0008",
+      "issue": "ISSUE-SAL-0001"
+    },
+    {
+      "tc": "TC-SAL-0006",
+      "issue": "ISSUE-SAL-0002"
+    },
+    {
+      "tc": "TC-SAL-0012",
+      "issue": "ISSUE-SAL-0003"
+    }
+  ],
+  "issueLinkage": {
+    "issues": [
+      {
+        "id": "ISSUE-COMMON-0001",
+        "status": "open",
+        "targetedTcs": [],
+        "lastEvidence": null,
+        "regressionTc": null,
+        "regressionExempt": null
+      },
+      {
+        "id": "ISSUE-COMMON-0002",
+        "status": "open",
+        "targetedTcs": [],
+        "lastEvidence": null,
+        "regressionTc": null,
+        "regressionExempt": null
+      },
+      {
+        "id": "ISSUE-COMMON-0003",
+        "status": "open",
+        "targetedTcs": [],
+        "lastEvidence": null,
+        "regressionTc": null,
+        "regressionExempt": null
+      },
+      {
+        "id": "ISSUE-COMMON-0004",
+        "status": "open",
+        "targetedTcs": [],
+        "lastEvidence": null,
+        "regressionTc": null,
+        "regressionExempt": null
+      },
+      {
+        "id": "ISSUE-COMMON-0005",
+        "status": "open",
+        "targetedTcs": [],
+        "lastEvidence": null,
+        "regressionTc": null,
+        "regressionExempt": null
+      },
+      {
+        "id": "ISSUE-COMMON-0006",
+        "status": "open",
+        "targetedTcs": [],
+        "lastEvidence": null,
+        "regressionTc": null,
+        "regressionExempt": null
+      },
+      {
+        "id": "ISSUE-COMMON-0007",
+        "status": "open",
+        "targetedTcs": [],
+        "lastEvidence": null,
+        "regressionTc": null,
+        "regressionExempt": null
+      },
+      {
+        "id": "ISSUE-COMMON-0008",
+        "status": "open",
+        "targetedTcs": [],
+        "lastEvidence": null,
+        "regressionTc": null,
+        "regressionExempt": null
+      },
+      {
+        "id": "ISSUE-COMMON-0009",
+        "status": "open",
+        "targetedTcs": [],
+        "lastEvidence": null,
+        "regressionTc": null,
+        "regressionExempt": null
+      },
+      {
+        "id": "ISSUE-COMMON-0010",
+        "status": "open",
+        "targetedTcs": [],
+        "lastEvidence": null,
+        "regressionTc": null,
+        "regressionExempt": null
+      },
+      {
+        "id": "ISSUE-CT-0001",
+        "status": "open",
+        "targetedTcs": [
+          "TC-CT-0006"
+        ],
+        "lastEvidence": {
+          "runId": "RUN-20261222T035614Z-flux",
+          "verdict": "failed"
+        },
+        "regressionTc": null,
+        "regressionExempt": null
+      },
+      {
+        "id": "ISSUE-CT-0002",
+        "status": "open",
+        "targetedTcs": [
+          "TC-CT-0003"
+        ],
+        "lastEvidence": {
+          "runId": "RUN-20261222T035614Z-flux",
+          "verdict": "failed"
+        },
+        "regressionTc": null,
+        "regressionExempt": null
+      },
+      {
+        "id": "ISSUE-FIN-0001",
+        "status": "open",
+        "targetedTcs": [
+          "TC-FIN-0038"
+        ],
+        "lastEvidence": {
+          "runId": "RUN-20261222T035614Z-flux",
+          "verdict": "failed"
+        },
+        "regressionTc": null,
+        "regressionExempt": null
+      },
+      {
+        "id": "ISSUE-FIN-0002",
+        "status": "open",
+        "targetedTcs": [
+          "TC-FIN-0039"
+        ],
+        "lastEvidence": {
+          "runId": "RUN-20261222T035614Z-flux",
+          "verdict": "failed"
+        },
+        "regressionTc": null,
+        "regressionExempt": null
+      },
+      {
+        "id": "ISSUE-FIN-0003",
+        "status": "open",
+        "targetedTcs": [
+          "TC-FIN-0040"
+        ],
+        "lastEvidence": {
+          "runId": "RUN-20261222T035614Z-flux",
+          "verdict": "failed"
+        },
+        "regressionTc": null,
+        "regressionExempt": null
+      },
+      {
+        "id": "ISSUE-FIN-0004",
+        "status": "open",
+        "targetedTcs": [
+          "TC-FIN-0048"
+        ],
+        "lastEvidence": {
+          "runId": "RUN-20261222T035614Z-flux",
+          "verdict": "failed"
+        },
+        "regressionTc": null,
+        "regressionExempt": null
+      },
+      {
+        "id": "ISSUE-FIN-0005",
+        "status": "open",
+        "targetedTcs": [
+          "TC-FIN-0049"
+        ],
+        "lastEvidence": {
+          "runId": "RUN-20261222T035614Z-flux",
+          "verdict": "failed"
+        },
+        "regressionTc": null,
+        "regressionExempt": null
+      },
+      {
+        "id": "ISSUE-HR-0001",
+        "status": "open",
+        "targetedTcs": [
+          "TC-HR-0016"
+        ],
+        "lastEvidence": {
+          "runId": "RUN-20261222T035614Z-flux",
+          "verdict": "failed"
+        },
+        "regressionTc": null,
+        "regressionExempt": null
+      },
+      {
+        "id": "ISSUE-HR-0002",
+        "status": "open",
+        "targetedTcs": [
+          "TC-HR-0017"
+        ],
+        "lastEvidence": {
+          "runId": "RUN-20261222T035614Z-flux",
+          "verdict": "failed"
+        },
+        "regressionTc": null,
+        "regressionExempt": null
+      },
+      {
+        "id": "ISSUE-INV-0001",
+        "status": "open",
+        "targetedTcs": [
+          "TC-INV-0007"
+        ],
+        "lastEvidence": {
+          "runId": "RUN-20261222T035614Z-flux",
+          "verdict": "failed"
+        },
+        "regressionTc": null,
+        "regressionExempt": null
+      },
+      {
+        "id": "ISSUE-INV-0002",
+        "status": "open",
+        "targetedTcs": [
+          "TC-INV-0008"
+        ],
+        "lastEvidence": {
+          "runId": "RUN-20261222T035614Z-flux",
+          "verdict": "failed"
+        },
+        "regressionTc": null,
+        "regressionExempt": null
+      },
+      {
+        "id": "ISSUE-MFG-0001",
+        "status": "open",
+        "targetedTcs": [
+          "TC-MFG-0002"
+        ],
+        "lastEvidence": {
+          "runId": "RUN-20261222T035614Z-flux",
+          "verdict": "failed"
+        },
+        "regressionTc": null,
+        "regressionExempt": null
+      },
+      {
+        "id": "ISSUE-MFG-0002",
+        "status": "open",
+        "targetedTcs": [
+          "TC-MFG-0014"
+        ],
+        "lastEvidence": {
+          "runId": "RUN-20261222T035614Z-flux",
+          "verdict": "failed"
+        },
+        "regressionTc": null,
+        "regressionExempt": null
+      },
+      {
+        "id": "ISSUE-PRJ-0001",
+        "status": "open",
+        "targetedTcs": [
+          "TC-PRJ-0012"
+        ],
+        "lastEvidence": {
+          "runId": "RUN-20261222T035614Z-flux",
+          "verdict": "failed"
+        },
+        "regressionTc": null,
+        "regressionExempt": null
+      },
+      {
+        "id": "ISSUE-PUR-0001",
+        "status": "open",
+        "targetedTcs": [
+          "TC-PUR-0011"
+        ],
+        "lastEvidence": {
+          "runId": "RUN-20261222T035614Z-flux",
+          "verdict": "failed"
+        },
+        "regressionTc": null,
+        "regressionExempt": null
+      },
+      {
+        "id": "ISSUE-PUR-0002",
+        "status": "open",
+        "targetedTcs": [
+          "TC-PUR-0006"
+        ],
+        "lastEvidence": {
+          "runId": "RUN-20261222T035614Z-flux",
+          "verdict": "failed"
+        },
+        "regressionTc": null,
+        "regressionExempt": null
+      },
+      {
+        "id": "ISSUE-QA-0001",
+        "status": "open",
+        "targetedTcs": [
+          "TC-QA-0009"
+        ],
+        "lastEvidence": {
+          "runId": "RUN-20261222T035614Z-flux",
+          "verdict": "failed"
+        },
+        "regressionTc": null,
+        "regressionExempt": null
+      },
+      {
+        "id": "ISSUE-QA-0002",
+        "status": "open",
+        "targetedTcs": [
+          "TC-QA-0003"
+        ],
+        "lastEvidence": {
+          "runId": "RUN-20261222T035614Z-flux",
+          "verdict": "failed"
+        },
+        "regressionTc": null,
+        "regressionExempt": null
+      },
+      {
+        "id": "ISSUE-QA-0003",
+        "status": "open",
+        "targetedTcs": [
+          "TC-QA-0013"
+        ],
+        "lastEvidence": {
+          "runId": "RUN-20261222T035614Z-flux",
+          "verdict": "failed"
+        },
+        "regressionTc": null,
+        "regressionExempt": null
+      },
+      {
+        "id": "ISSUE-SAL-0001",
+        "status": "open",
+        "targetedTcs": [
+          "TC-SAL-0008"
+        ],
+        "lastEvidence": {
+          "runId": "RUN-20261222T035614Z-flux",
+          "verdict": "failed"
+        },
+        "regressionTc": null,
+        "regressionExempt": null
+      },
+      {
+        "id": "ISSUE-SAL-0002",
+        "status": "open",
+        "targetedTcs": [
+          "TC-SAL-0006"
+        ],
+        "lastEvidence": {
+          "runId": "RUN-20261222T035614Z-flux",
+          "verdict": "failed"
+        },
+        "regressionTc": null,
+        "regressionExempt": null
+      },
+      {
+        "id": "ISSUE-SAL-0003",
+        "status": "open",
+        "targetedTcs": [
+          "TC-SAL-0012"
+        ],
+        "lastEvidence": {
+          "runId": "RUN-20261222T035614Z-flux",
+          "verdict": "failed"
+        },
+        "regressionTc": null,
+        "regressionExempt": null
+      }
+    ],
+    "openWithoutTargetedTc": 10
+  },
   "unregistered": [
     {
       "spec": "tests/e2e/flux/business-actions/all-module-meta-diagnostic.action.flux-spec.ts",

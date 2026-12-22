@@ -80,11 +80,16 @@ export function checkIssues(inputs, cfg) {
   catch (e) { violations.push(`${TEST_CASES}: TC 登记表不可解析: ${e.message}`); }
   const tcIds = new Set();
   const tcIssueRefs = [];
+  const issueTargetedTcs = new Map(); // ISSUE id → Set(TC id)：TC.issue 反向投影（WI15 权威反向投影）
   if (tcReg) {
     for (const t of Array.isArray(tcReg.doc.testCases) ? tcReg.doc.testCases : []) {
       if (!t || typeof t.id !== 'string') continue;
       tcIds.add(t.id);
-      if (Array.isArray(t.issue)) for (const iid of t.issue) if (typeof iid === 'string' && iid) tcIssueRefs.push({ tc: t.id, issue: iid });
+      if (Array.isArray(t.issue)) for (const iid of t.issue) if (typeof iid === 'string' && iid) {
+        tcIssueRefs.push({ tc: t.id, issue: iid });
+        if (!issueTargetedTcs.has(iid)) issueTargetedTcs.set(iid, new Set());
+        issueTargetedTcs.get(iid).add(t.id);
+      }
     }
   }
   counts.tcIssueRefs = tcIssueRefs.length;
@@ -161,6 +166,8 @@ export function checkIssues(inputs, cfg) {
             if (seenLink.has(l)) at(`link 重复: ${l}`);
             seenLink.add(l);
             if (tcRe && tcRe.test(l) && !tcIds.has(l)) at(`link 引用未登记 TC: ${l}`);
+            // WI15 双向一致（ISSUE.links 是人读指针，TC.issue 是权威反向投影）：links 中的 TC id ⊆ 该 ISSUE 的反向投影
+            else if (tcRe && tcRe.test(l) && !(issueTargetedTcs.get(id) || new Set()).has(l)) at(`links 与 TC.issue 反向投影不一致: ${l} 未出现在任何 TC 的 issue 列表中（${id}）`);
           }
         }
       }
@@ -168,6 +175,8 @@ export function checkIssues(inputs, cfg) {
         if (typeof raw.regression !== 'string' || raw.regression.trim() === '') at('regression 必须为非空字符串或省略');
         else if (raw.regression !== 'exempt' && !(tcRe && tcRe.test(raw.regression))) at(`regression 须为 TC id 或 "exempt": ${JSON.stringify(raw.regression)}`);
         else if (raw.regression !== 'exempt' && !tcIds.has(raw.regression)) at(`regression 引用未登记 TC: ${raw.regression}`);
+        // WI15 双向一致：regression TC 的登记条目 issue 必须含本 ISSUE（否则关闭时回归测试与本 ISSUE 脱钩）
+        else if (raw.regression !== 'exempt' && !(issueTargetedTcs.get(id) || new Set()).has(raw.regression)) at(`regression 与 TC.issue 反向投影不一致: ${raw.regression} 的 issue 列表不含 ${id}`);
       }
       if (CLOSED_LIKE.has(raw.status)) {
         if (!('regression' in raw) || typeof raw.regression !== 'string' || raw.regression.trim() === '') at('status resolved/closed 必须带 regression（回归义务）');
@@ -305,7 +314,7 @@ export function selfTest() {
   const FEATURES = [
     { name: 'sal.features.yaml', text: 'schema: feature-registry/v1\nmodule: sal\nfeatures:\n  - id: SAL-ORDER-002\n    status: accepted\ntombstones: []\naliases: []\n' },
   ];
-  const TCS = 'schema: test-case-registry/v1\ntestCases:\n  - id: TC-SAL-0001\n    features:\n      - SAL-ORDER-002\n    type: e2e\n    automation: automated\n    owner: sal\n    issue: []\n    status: active\ntombstones: []\naliases: []\n';
+  const TCS = 'schema: test-case-registry/v1\ntestCases:\n  - id: TC-SAL-0001\n    features:\n      - SAL-ORDER-002\n    type: e2e\n    automation: automated\n    owner: sal\n    issue: [ISSUE-SAL-0001]\n    status: active\ntombstones: []\naliases: []\n';
   const GREEN_ISSUE = [
     '# sal issues',
     'schema: issue-registry/v1',
@@ -392,9 +401,9 @@ export function selfTest() {
     has(withIssue(two), '重复', '(23) 重复 id');
   }
   // (24) TC issue 引用悬空
-  has(run({ testCasesText: TCS.replace('    issue: []', '    issue: [ISSUE-SAL-0099]') }), 'issue 引用未登记 ISSUE', '(24) TC issue 悬空');
-  // (25) TC issue 引用命中（正向不误报）
-  clean(run({ testCasesText: TCS.replace('    issue: []', '    issue: [ISSUE-SAL-0001]') }), '(25) TC issue 命中');
+  has(run({ testCasesText: TCS.replace('issue: [ISSUE-SAL-0001]', 'issue: [ISSUE-SAL-0099]') }), 'issue 引用未登记 ISSUE', '(24) TC issue 悬空');
+  // (25) TC issue 引用命中（正向不误报，绿色 fixture 已含该引用）
+  clean(run(), '(25) TC issue 命中');
   // (26) legacy-map 未知顶层键
   has(run({ legacyMapText: GREEN_MAP.join('\n').replace('schema:', 'extra: 1\nschema:') }), '未知顶层键', '(26) legacy-map 未知键');
   // (27) legacy-map schema 错
@@ -420,7 +429,19 @@ export function selfTest() {
   // (35) question 缺 severity 默认 low（正向不误报）
   {
     const q = GREEN_ISSUE.replace('kind: defect', 'kind: question').replace('    severity: major\n', '').replace('ISSUE-SAL-0001', 'ISSUE-SAL-0003');
-    clean(withIssue(q), '(35) question 默认 severity');
+    clean(run({ issueFiles: [{ name: 'docs/issues/sal.issues.yaml', text: q }], testCasesText: TCS.replace('issue: [ISSUE-SAL-0001]', 'issue: [ISSUE-SAL-0003]') }), '(35) question 默认 severity');
+  }
+  // (36) WI15 links 与 TC.issue 反向投影不一致（TC.issue 清空后 link 悬空于投影）
+  has(run({ testCasesText: TCS.replace('issue: [ISSUE-SAL-0001]', 'issue: []') }), 'links 与 TC.issue 反向投影不一致', '(36) links 投影不一致');
+  // (37) WI15 resolved regression TC 双向不一致（regression TC 的 issue 不含本 ISSUE）
+  {
+    const res = GREEN_ISSUE.replace('status: open', 'status: resolved').replace('severity: major', 'severity: major\n    resolution: 已修复\n    regression: TC-SAL-0001');
+    has(run({ testCasesText: TCS.replace('issue: [ISSUE-SAL-0001]', 'issue: []'), issueFiles: [{ name: 'docs/issues/sal.issues.yaml', text: res }] }), 'regression 与 TC.issue 反向投影不一致', '(37) regression 双向不一致');
+  }
+  // (38) resolved regression 双向一致（正向不误报）
+  {
+    const res = GREEN_ISSUE.replace('status: open', 'status: resolved').replace('severity: major', 'severity: major\n    resolution: 已修复\n    regression: TC-SAL-0001');
+    clean(run({ issueFiles: [{ name: 'docs/issues/sal.issues.yaml', text: res }] }), '(38) regression 双向一致正向');
   }
 
   if (fails.length) {
@@ -428,7 +449,7 @@ export function selfTest() {
     console.error(`[check-issues] self-test FAIL (${fails.length})`);
     return 1;
   }
-  console.log('[check-issues] self-test OK（绿色 fixture + 35 类故障注入：id/枚举/字段/引用/回归义务/alias/互斥/覆盖/信封/排序/TC 引用）');
+  console.log('[check-issues] self-test OK（绿色 fixture + 38 类故障注入：id/枚举/字段/引用/回归义务/双向一致/alias/互斥/覆盖/信封/排序/TC 引用）');
   return 0;
 }
 

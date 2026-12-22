@@ -36,6 +36,7 @@ export const REPORT_SCHEMA = 'e2e-report/v1';
 export const RUN_STATUSES = ['recorded', 'archived', 'retired'];
 const TEST_CASES = 'docs/testing/test-cases.yaml';
 const CASES_DIR = 'docs/testing/cases';
+const ISSUES_DIR = 'docs/issues';
 const STATUS_RE = /^(pass|ok)/i;
 const FAIL_RE = /^(fail|timeout|timedout)/i;
 const SKIP_RE = /^(skip|pending)/i;
@@ -76,6 +77,73 @@ export function buildUcLinks(runTcs, caseDocs) {
   return out;
 }
 
+// ---------------- issueLinkage（WI15）：TC.issue 权威反向投影 → 每-ISSUE 定向 TC 与最近证据 ----------------
+
+// 输入只有 TC 登记表与 ISSUE 登记表（不扫 spec，C2）；输出确定性（按 id 排序、无时钟）。
+// verdict 语义：定向 TC 在本 RUN 的最坏结果（failed > unknown > skipped > passed）；无本 RUN 结果则 null。
+export function buildIssueLinkage(tcById, issueDocs, runId, tcResults) {
+  const violations = [];
+  const byId = new Map();
+  for (const { name, text } of issueDocs || []) {
+    let reg = null;
+    try { reg = parseRegistry(text, { kind: 'issue-registry', file: name }); }
+    catch (e) { violations.push(`ISSUE 登记表不可解析: ${name}: ${e.message}`); continue; }
+    for (const i of Array.isArray(reg.doc.issues) ? reg.doc.issues : []) {
+      if (i && typeof i.id === 'string') byId.set(i.id, i);
+    }
+  }
+  const projection = new Map();
+  for (const [tcId, tc] of tcById) {
+    if (Array.isArray(tc.issue)) for (const iid of tc.issue) {
+      const s = String(iid);
+      if (!projection.has(s)) projection.set(s, []);
+      projection.get(s).push(tcId);
+    }
+  }
+  for (const l of projection.values()) l.sort();
+  const ids = [...new Set([...byId.keys(), ...projection.keys()])].sort();
+  const rank = { failed: 0, unknown: 1, skipped: 2, passed: 3 };
+  const statusByTc = new Map(tcResults.map((t) => [t.tc, t.status]));
+  const issues = [];
+  for (const id of ids) {
+    const entry = byId.get(id) ?? null;
+    const targetedTcs = projection.get(id) ?? [];
+    const statuses = targetedTcs.map((t) => statusByTc.get(t)).filter((s) => s !== undefined);
+    const verdict = statuses.length ? statuses.slice().sort((a, b) => rank[a] - rank[b])[0] : null;
+    const regression = entry && typeof entry.regression === 'string' && entry.regression ? entry.regression : null;
+    issues.push({
+      id,
+      status: entry ? entry.status ?? null : null,
+      targetedTcs,
+      lastEvidence: verdict ? { runId, verdict } : null,
+      regressionTc: regression && regression !== 'exempt' ? regression : null,
+      regressionExempt: regression === 'exempt' ? true : null,
+    });
+  }
+  const openWithoutTargetedTc = issues.filter((i) => (i.status === 'open' || i.status === 'in-progress') && i.targetedTcs.length === 0).length;
+  return { issues, openWithoutTargetedTc, violations };
+}
+
+// --issue-linkage 汇总面（run 无关）：ISSUE.links 中的 TC id ⊆ TC.issue 反向投影（与 check-issues 同一不变量的报告侧对账）
+export function aggregateLinkageViolations(tcById, issueDocs) {
+  const violations = [];
+  const linkage = buildIssueLinkage(tcById, issueDocs, null, []);
+  violations.push(...linkage.violations);
+  for (const { name, text } of issueDocs || []) {
+    let reg = null;
+    try { reg = parseRegistry(text, { kind: 'issue-registry', file: name }); }
+    catch { continue; } // 解析违规已在 buildIssueLinkage 报过
+    for (const i of Array.isArray(reg.doc.issues) ? reg.doc.issues : []) {
+      if (!i || typeof i.id !== 'string' || !Array.isArray(i.links)) continue;
+      const targeted = new Set((linkage.issues.find((x) => x.id === i.id) || { targetedTcs: [] }).targetedTcs);
+      for (const l of i.links) {
+        if (typeof l === 'string' && l.startsWith('TC-') && !targeted.has(l)) violations.push(`${name}: ${i.id}: links 与 TC.issue 反向投影不一致: ${l}`);
+      }
+    }
+  }
+  return violations;
+}
+
 // ---------------- results.json 容忍式提取（不复制 flux-test 语义；只归一 status） ----------------
 
 export function extractSpecResults(resultsDoc) {
@@ -102,7 +170,7 @@ export function extractSpecResults(resultsDoc) {
 // ---------------- 投影（Decision 3）：输入 → report 数据 ----------------
 
 // io = { readOpt(file), fileExists(file) }，路径相对 repo 根（fixture 可注入）。
-export function collectReportData({ runDirName, runDirRel, manifestText, resultsText, unregisteredText, archiveText, tcRegistryText, caseDocs }, io) {
+export function collectReportData({ runDirName, runDirRel, manifestText, resultsText, unregisteredText, archiveText, tcRegistryText, caseDocs, issueDocs }, io) {
   const violations = [];
   if (manifestText === null || manifestText === undefined) violations.push(`manifest.json 缺失: ${runDirName}`);
   if (resultsText === null || resultsText === undefined) violations.push(`results.json 缺失: ${runDirName}`);
@@ -173,6 +241,8 @@ export function collectReportData({ runDirName, runDirRel, manifestText, results
 
   const runTcs = tcResults.map((t) => t.tc);
   const ucLinks = buildUcLinks(runTcs, caseDocs);
+  const linkage = buildIssueLinkage(tcById || new Map(), issueDocs, man.runId ?? runDirName, tcResults);
+  violations.push(...linkage.violations);
 
   const data = {
     schema: REPORT_SCHEMA,
@@ -189,6 +259,7 @@ export function collectReportData({ runDirName, runDirRel, manifestText, results
     summary,
     featureMatrix,
     issues,
+    issueLinkage: { issues: linkage.issues, openWithoutTargetedTc: linkage.openWithoutTargetedTc },
     unregistered,
     ucLinks: runTcs.map((tc) => ({ tc, ucs: ucLinks.get(tc) || [] })),
     artifacts: {
@@ -246,6 +317,16 @@ export function renderReportMd(data) {
   L.push('');
   if (!data.issues.length) L.push('（登记表 issue 字段全空，无关联）');
   for (const i of data.issues) L.push(`- ${i.issue} ← ${i.tc}`);
+  L.push('');
+  L.push('## ISSUE 定向关联（issueLinkage，WI15）');
+  L.push('');
+  L.push(`- open/in-progress 无定向 TC（report-only）: ${data.issueLinkage.openWithoutTargetedTc}`);
+  for (const i of data.issueLinkage.issues) {
+    const ev = i.lastEvidence ? `${i.lastEvidence.runId}/${i.lastEvidence.verdict}` : '（本 RUN 无定向证据）';
+    const reg = i.regressionTc ? ` regression=${i.regressionTc}` : i.regressionExempt ? ' regression=exempt' : '';
+    L.push(`- ${i.id}: status=${i.status ?? 'unregistered'} targetedTcs=[${i.targetedTcs.join(', ')}] lastEvidence=${ev}${reg}`);
+  }
+  if (!data.issueLinkage.issues.length) L.push('（无 ISSUE 关联）');
   L.push('');
   L.push('## UC 关联（cases 文档逐行提取）');
   L.push('');
@@ -373,7 +454,17 @@ export function collectCaseDocs(io) {
   return docs;
 }
 
-export function checkRunsRoot(runsRootAbs, { registryPath = REGISTRY_PATH, registryText = undefined, tcRegistryText = readOpt(path.join(rootDir, TEST_CASES)), caseDocs = collectCaseDocs({ readOpt, fileExists: existsSync }) } = {}) {
+export function collectIssueDocs(io) {
+  const docs = [];
+  const abs = path.join(rootDir, ISSUES_DIR);
+  if (!io || !io.fileExists(abs) || !statSync(abs).isDirectory()) return docs;
+  for (const name of readdirSync(abs).sort()) {
+    if (name.endsWith('.issues.yaml')) docs.push({ name: `${ISSUES_DIR}/${name}`, text: readFileSync(path.join(abs, name), 'utf8') });
+  }
+  return docs;
+}
+
+export function checkRunsRoot(runsRootAbs, { registryPath = REGISTRY_PATH, registryText = undefined, tcRegistryText = readOpt(path.join(rootDir, TEST_CASES)), caseDocs = collectCaseDocs({ readOpt, fileExists: existsSync }), issueDocs = collectIssueDocs({ readOpt, fileExists: existsSync }) } = {}) {
   const violations = [];
   let runs = 0;
   const io = { readOpt, fileExists: existsSync };
@@ -395,6 +486,7 @@ export function checkRunsRoot(runsRootAbs, { registryPath = REGISTRY_PATH, regis
       archiveText: readOpt(path.join(dir, 'videos', 'archive.json')),
       tcRegistryText,
       caseDocs,
+      issueDocs,
       reportJsonText: readOpt(path.join(dir, 'report.json')),
       reportMdText: readOpt(path.join(dir, 'report.md')),
       io,
@@ -460,7 +552,8 @@ const FIX_RESULTS = JSON.stringify({
     { spec: 'tests/e2e/flux/sal-return-query.page.flux-spec.ts', status: 'failed' },
   ],
 });
-const FIX_TC_REGISTRY = 'schema: test-case-registry/v1\ntestCases:\n  - id: TC-SAL-0001\n    features:\n      - SAL-RETURN-005\n    type: e2e\n    automation: automated\n    owner: sal\n    issue: []\n    status: active\n  - id: TC-SAL-0002\n    features:\n      - SAL-RETURN-006\n    type: e2e\n    automation: automated\n    owner: sal\n    issue: []\n    status: active\ntombstones: []\naliases: []\n';
+const FIX_TC_REGISTRY = 'schema: test-case-registry/v1\ntestCases:\n  - id: TC-SAL-0001\n    features:\n      - SAL-RETURN-005\n    type: e2e\n    automation: automated\n    owner: sal\n    issue: []\n    status: active\n  - id: TC-SAL-0002\n    features:\n      - SAL-RETURN-006\n    type: e2e\n    automation: automated\n    owner: sal\n    issue: [ISSUE-SAL-0001]\n    status: active\ntombstones: []\naliases: []\n';
+const FIX_ISSUE_DOC = 'schema: issue-registry/v1\nissues:\n  - id: ISSUE-SAL-0001\n    kind: defect\n    status: open\n    severity: major\n    owner: sal\n    affectedFeatures:\n      - SAL-RETURN-006\n    foundBy: e2e-run:RUN — spec sal-return-query\n    links:\n      - TC-SAL-0002\ntombstones: []\naliases: []\n';
 const FIX_ENTRY = { id: FIX_RUN, commit: 'abc123', startedAt: '2026-12-22T09:00:00Z', status: 'recorded', reportPath: `docs/testing/e2e-runs/${FIX_RUN}/report.json`, summary: { total: 2, passed: 1, failed: 1, skipped: 0 } };
 const FIX_REGISTRY = 'schema: run-registry/v1\nruns:\n  - id: ' + FIX_RUN + '\n    commit: abc123\n    startedAt: \'2026-12-22T09:00:00Z\'\n    status: recorded\n    reportPath: docs/testing/e2e-runs/' + FIX_RUN + '/report.json\n    summary:\n      total: 2\n      passed: 1\n      failed: 1\n      skipped: 0\ntombstones: []\naliases: []\n';
 
@@ -474,6 +567,7 @@ function fixtureInput(overrides = {}) {
     archiveText: null,
     tcRegistryText: FIX_TC_REGISTRY,
     caseDocs: [{ name: 'sales.test-cases.md', text: '## 退货\n见 TC-SAL-0001（UC-SAL-05）。\n' }],
+    issueDocs: [{ name: 'docs/issues/sal.issues.yaml', text: FIX_ISSUE_DOC }],
     reportJsonText: undefined,
     reportMdText: undefined,
     ...overrides,
@@ -555,21 +649,21 @@ export function selfTest() {
     writeFileSync(path.join(runDir, 'unregistered.json'), '[]\n');
     const collected = collectReportData(fixtureInput());
     generateReportFiles(runDir, `_tmp/e2e-report-self-test/${FIX_RUN}`, collected);
-    const r = checkRunsRoot(tmpRoot, { tcRegistryText: FIX_TC_REGISTRY, caseDocs: [], registryText: FIX_REGISTRY.replace(new RegExp(FIX_RUN, 'g'), 'RUN-20261222T090000Z-ghost'), registryPath: 'x' });
+    const r = checkRunsRoot(tmpRoot, { tcRegistryText: FIX_TC_REGISTRY, caseDocs: [], issueDocs: [{ name: "docs/issues/sal.issues.yaml", text: FIX_ISSUE_DOC }], registryText: FIX_REGISTRY.replace(new RegExp(FIX_RUN, 'g'), 'RUN-20261222T090000Z-ghost'), registryPath: 'x' });
     has(r.violations, 'RUN 目录未登记', '(11) 目录存在但未登记');
     // (12) 未 retire 即删目录：条目指向存在过的 RUN，但目录名不同（ghost）→ 条目无目录
-    const r2 = checkRunsRoot(tmpRoot, { tcRegistryText: FIX_TC_REGISTRY, caseDocs: [], registryText: FIX_REGISTRY.replace(new RegExp(FIX_RUN, 'g'), 'RUN-20261222T090000Z-ghost'), registryPath: 'x' });
+    const r2 = checkRunsRoot(tmpRoot, { tcRegistryText: FIX_TC_REGISTRY, caseDocs: [], issueDocs: [{ name: "docs/issues/sal.issues.yaml", text: FIX_ISSUE_DOC }], registryText: FIX_REGISTRY.replace(new RegExp(FIX_RUN, 'g'), 'RUN-20261222T090000Z-ghost'), registryPath: 'x' });
     has(r2.violations, 'RUN 目录未登记', '(12) registry 条目无目录（未 retire）');
     // (13) registry summary 与 report 不符
     const tmpCollected = collectReportData(fixtureInput({ runDirRel: `_tmp/e2e-report-self-test/${FIX_RUN}`, caseDocs: [] }));
     writeFileSync(path.join(runDir, 'report.json'), renderReportJson(tmpCollected.data));
     writeFileSync(path.join(runDir, 'report.md'), renderReportMd(tmpCollected.data));
     const badSummary = FIX_REGISTRY.replace('failed: 1', 'failed: 0');
-    const r3 = checkRunsRoot(tmpRoot, { tcRegistryText: FIX_TC_REGISTRY, caseDocs: [], registryText: badSummary, registryPath: 'x' });
+    const r3 = checkRunsRoot(tmpRoot, { tcRegistryText: FIX_TC_REGISTRY, caseDocs: [], issueDocs: [{ name: "docs/issues/sal.issues.yaml", text: FIX_ISSUE_DOC }], registryText: badSummary, registryPath: 'x' });
     has(r3.violations, 'registry summary 与 report 不一致', '(13) registry summary 漂移');
     // (14) 绿色全流程：临时目录 + 一致 registry → 零违规
     const okReg = FIX_REGISTRY.replace('docs/testing/e2e-runs/', '_tmp/e2e-report-self-test/');
-    const r4 = checkRunsRoot(tmpRoot, { tcRegistryText: FIX_TC_REGISTRY, caseDocs: [], registryText: okReg, registryPath: 'x' });
+    const r4 = checkRunsRoot(tmpRoot, { tcRegistryText: FIX_TC_REGISTRY, caseDocs: [], issueDocs: [{ name: "docs/issues/sal.issues.yaml", text: FIX_ISSUE_DOC }], registryText: okReg, registryPath: 'x' });
     assert(r4.violations.length === 0, `(14) 绿色全流程应零违规: ${JSON.stringify(r4.violations)}`);
     // (15) shard/retry 提取：null 缺省与显式值
     const withShard = collectReportData(fixtureInput({ manifestText: JSON.stringify({ ...FIX_MANIFEST, shard: '2/4', retry: { attempt: 2, of: 3 } }, null, 2) + '\n' }));
@@ -604,12 +698,46 @@ export function selfTest() {
     assert(s1 === s2 && s1.includes('run-registry/v1') && s1.includes('tombstones: []') && s1.includes('aliases: []'), '(20) registry 序列化确定性与信封三键');
   }
 
+  {
+    // (21–27) issueLinkage（WI15）：定向 TC 反向投影 + 最近证据 + 确定性 + 故障注入
+    const il = green.data.issueLinkage;
+    assert(Array.isArray(il.issues) && il.issues.length === 1, `(21) linkage 应含 fixture ISSUE: ${JSON.stringify(il.issues)}`);
+    const it = il.issues[0];
+    assert(it.id === 'ISSUE-SAL-0001' && it.status === 'open' && JSON.stringify(it.targetedTcs) === '["TC-SAL-0002"]', `(21a) 定向 TC 反向投影: ${JSON.stringify(it)}`);
+    assert(it.lastEvidence && it.lastEvidence.runId === FIX_RUN && it.lastEvidence.verdict === 'failed', `(21b) 最近证据取定向 TC 本 RUN 最坏结果: ${JSON.stringify(it.lastEvidence)}`);
+    assert(it.regressionTc === null && it.regressionExempt === null, '(21c) open 态不携带 regression');
+    assert(il.openWithoutTargetedTc === 0, `(21d) 绿色 fixture 无 open 缺定向计数: ${il.openWithoutTargetedTc}`);
+    // (22) 定向 TC 全 pass → verdict=passed（非 failed）
+    const passResults = JSON.stringify({ results: FIX_MANIFEST.specMap.map((m) => ({ spec: m.spec, status: 'passed' })) });
+    const passed = collectReportData(fixtureInput({ resultsText: passResults }));
+    assert(passed.data.issueLinkage.issues[0].lastEvidence.verdict === 'passed', '(22) verdict 随 results 变化');
+    // (23) regressionTc / regressionExempt 投影
+    const withReg = collectReportData(fixtureInput({ issueDocs: [{ name: 'docs/issues/sal.issues.yaml', text: FIX_ISSUE_DOC.replace('status: open', 'status: resolved').replace('foundBy:', 'regression: TC-SAL-0002\n    resolution: 已修复\n    foundBy:') }] }));
+    const wr = withReg.data.issueLinkage.issues[0];
+    assert(wr.regressionTc === 'TC-SAL-0002' && wr.regressionExempt === null, '(23a) regression TC 投影');
+    const withEx = collectReportData(fixtureInput({ issueDocs: [{ name: 'docs/issues/sal.issues.yaml', text: FIX_ISSUE_DOC.replace('foundBy:', 'regression: exempt\n    resolution: 不适用\n    foundBy:') }] }));
+    assert(withEx.data.issueLinkage.issues[0].regressionExempt === true && withEx.data.issueLinkage.issues[0].regressionTc === null, '(23b) exempt 投影');
+    // (24) ISSUE 登记表坏 YAML → 结构违规
+    has(collectReportData(fixtureInput({ issueDocs: [{ name: 'docs/issues/sal.issues.yaml', text: 'schema: issue-registry/v1\nissues: [unclosed\ntombstones: []\naliases: []\n' }] })).violations, 'ISSUE 登记表不可解析', '(24) issue doc 坏 YAML');
+    // (25) open 无定向 TC → report-only 计数（projection 清空）
+    const emptyProj = collectReportData(fixtureInput({ tcRegistryText: FIX_TC_REGISTRY.replace('issue: [ISSUE-SAL-0001]', 'issue: []') }));
+    assert(emptyProj.data.issueLinkage.issues[0].targetedTcs.length === 0 && emptyProj.data.issueLinkage.openWithoutTargetedTc === 1, '(25) open 无定向 TC report-only 计数');
+    // (26) md 含 issueLinkage 区且确定
+    const md2 = renderReportMd(green.data);
+    assert(md2.includes('## ISSUE 定向关联') && md2.includes('ISSUE-SAL-0001'), '(26) md linkage 区');
+    // (27) linkage 汇总校验（--issue-linkage 纯函数面）：links ⊆ 投影 正向；破坏投影 → 违规
+    const agg = aggregateLinkageViolations(loadTcRegistry(FIX_TC_REGISTRY), [{ name: 'docs/issues/sal.issues.yaml', text: FIX_ISSUE_DOC }]);
+    assert(agg.length === 0, `(27a) links ⊆ 投影 正向零违规: ${JSON.stringify(agg)}`);
+    const aggBad = aggregateLinkageViolations(loadTcRegistry(FIX_TC_REGISTRY.replace('issue: [ISSUE-SAL-0001]', 'issue: []')), [{ name: 'docs/issues/sal.issues.yaml', text: FIX_ISSUE_DOC }]);
+    has(aggBad, 'links 与 TC.issue 反向投影不一致', '(27b) links 投影不一致');
+  }
+
   if (fails.length) {
     for (const f of fails) console.error(`[self-test] FAIL: ${f}`);
     console.error(`[e2e-report] self-test FAIL (${fails.length})`);
     return 1;
   }
-  console.log('[e2e-report] self-test OK（绿色零误报 + 确定性双生成 + ≥15 类故障注入：缺 results/坏 JSON/缺 manifest/坏 manifest/runId 不一致/时间戳泄漏/report 漂移/report 缺失/feat 漂移/tc 未登记/目录未登记/条目无目录/registry summary 漂移/register 幂等与拒改/retire 语义/序列化确定性）');
+  console.log('[e2e-report] self-test OK（绿色零误报 + 确定性双生成 + ≥20 类故障注入：缺 results/坏 JSON/缺 manifest/坏 manifest/runId 不一致/时间戳泄漏/report 漂移/report 缺失/feat 漂移/tc 未登记/目录未登记/条目无目录/registry summary 漂移/register 幂等与拒改/retire 语义/序列化确定性/issueLinkage 投影与 verdict/exempt/坏 issue doc/open 缺定向计数/links 投影不一致）');
   return 0;
 }
 
@@ -619,17 +747,19 @@ function usage() {
   console.error(`Usage:
   node tools/e2e-report.mjs --run <runDir>
   node tools/e2e-report.mjs --check [runsRoot] [--registry <path>]
+  node tools/e2e-report.mjs --issue-linkage                   # linkage 汇总校验（links ⊆ TC.issue 反向投影）
   node tools/e2e-report.mjs --register <runDir> [--registry <path>]
   node tools/e2e-report.mjs --retire <runId> --reason <text> [--registry <path>]
   node tools/e2e-report.mjs --self-test`);
 }
 
 function parseArgs(argv) {
-  const out = { run: null, check: null, register: null, retire: null, reason: null, registry: REGISTRY_PATH, selfTest: false };
+  const out = { run: null, check: null, issueLinkage: false, register: null, retire: null, reason: null, registry: REGISTRY_PATH, selfTest: false };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === '--run') out.run = argv[++i];
     else if (a === '--check') out.check = argv[i + 1] && !argv[i + 1].startsWith('--') ? argv[++i] : RUNS_ROOT;
+    else if (a === '--issue-linkage') out.issueLinkage = true;
     else if (a === '--register') out.register = argv[++i];
     else if (a === '--retire') out.retire = argv[++i];
     else if (a === '--reason') out.reason = argv[++i];
@@ -649,7 +779,23 @@ async function main() {
     const tcRegistryText = readOpt(path.join(rootDir, TEST_CASES));
     if (tcRegistryText === null) throw new Error(`${TEST_CASES} 不可读`);
     const caseDocs = collectCaseDocs({ readOpt, fileExists: existsSync });
+    const issueDocs = collectIssueDocs({ readOpt, fileExists: existsSync });
     const registryAbs = resolveTarget(opts.registry);
+
+    if (opts.issueLinkage) {
+      const tcById = loadTcRegistry(tcRegistryText);
+      const agg = aggregateLinkageViolations(tcById, issueDocs);
+      const linkage = buildIssueLinkage(tcById, issueDocs, null, []);
+      console.log(`[e2e-report] issueLinkage 汇总: ${linkage.issues.length} ISSUE · open/in-progress 无定向 TC ${linkage.openWithoutTargetedTc}（report-only）`);
+      for (const i of linkage.issues) console.log(`  - ${i.id}: status=${i.status ?? 'unregistered'} targetedTcs=[${i.targetedTcs.join(', ')}]`);
+      if (agg.length) {
+        for (const v of agg) console.error(`[e2e-report] linkage 违规: ${v}`);
+        console.error('[e2e-report] FAIL');
+        return 1;
+      }
+      console.log('[e2e-report] issueLinkage OK（links ⊆ TC.issue 反向投影）');
+      return 0;
+    }
 
     if (opts.run) {
       const runDirAbs = resolveTarget(opts.run);
@@ -663,6 +809,7 @@ async function main() {
         archiveText: readOpt(path.join(runDirAbs, 'videos', 'archive.json')),
         tcRegistryText,
         caseDocs,
+        issueDocs,
       });
       if (collected.violations.length) {
         for (const v of collected.violations) console.error(`[e2e-report] 结构违规: ${v}`);
@@ -686,6 +833,7 @@ async function main() {
         archiveText: readOpt(path.join(runDirAbs, 'videos', 'archive.json')),
         tcRegistryText,
         caseDocs,
+        issueDocs,
       });
       if (collected.violations.length) {
         for (const v of collected.violations) console.error(`[e2e-report] 结构违规: ${v}`);

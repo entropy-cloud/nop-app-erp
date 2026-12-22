@@ -26,7 +26,7 @@
 | `type` | 是 | `e2e \| unit \| integration` |
 | `automation` | 是 | `automated \| manual`（`manual` 必须有 `rationale`） |
 | `owner` | 是 | MOD token（= TC 的 MOD 段；前缀表 20 token） |
-| `issue` | 是（可为空列表） | ISSUE id 列表；ISSUE 登记表交付前只校验语法 |
+| `issue` | 是（可为空列表） | ISSUE id 列表；**TC.issue 是关联的权威写入面**（反向投影源）；何时必须关联/定向 TC 语义见 `docs/guides/issue-linkage.md` |
 | `status` | 是 | `active \| deprecated \| retired` |
 | `rationale` | `manual` 时必填 | 为什么不能自动化 |
 
@@ -70,7 +70,7 @@ TS 无 frontmatter 机制，用**文件头注释块 YAML 语义**承载：文件
 
 - `feat: [<MOD>-<FEATURE>-<NNN>, ...]`——csv 多值、方括号承载；id 语法对齐 `docs/guides/feature-annotation.md`，**各 id 前缀必须 = `tc` 的 MOD**（跨模块用例引用他模块特性的场景不适用于单 TC 归属；引用 id 的登记表存在性由 `check-test-registry.mjs` 校验）。
 - `tc: TC-<MOD>-<NNNN>`——单值；一个文件 = 一个用例编号。
-- `issue: [ISSUE-<MOD>-<NNNN>, ...]`（可选，WI7）——csv 多值；MOD 必须在前缀表内，但**不要求等于 `tc` 的 MOD**（issue 天然跨模块）。ISSUE 登记表交付前只校验语法。
+- `issue: [ISSUE-<MOD>-<NNNN>, ...]`（可选，WI7）——csv 多值；MOD 必须在前缀表内，但**不要求等于 `tc` 的 MOD**（issue 天然跨模块）。spec 头 issue 集合必须 ⊆ 该 TC 登记条目的 `issue` 集合（子集语义，登记表权威）；规则唯一表述见 `docs/guides/issue-linkage.md`。
 
 ```ts
 // 正例（某 flux spec 首行起）
