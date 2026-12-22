@@ -12,10 +12,13 @@
 
 ```text
 docs/testing/e2e-runs/<RUN-ID>/
-├── results.json      # flux-test CLI reporter 产物（契约以 flux-test 为准，本工具只存在性/可解析校验，不复制语义）
+├── results.json      # flux-test CLI reporter 产物（契约以 flux-test 为准；TC 级消费归 e2e-report.mjs，见 §9）
 ├── junit.xml         # JUnit reporter 产物
 ├── manifest.json     # 本工具写入（见下）
-└── unregistered.json # 本工具写入：[{ spec, reason: "no-header" }]
+├── unregistered.json # 本工具写入：[{ spec, reason: "no-header" }]
+├── report.json       # WI12：确定性报告（e2e-report.mjs，运行后自动生成；见 §9）
+├── report.md         # WI12：确定性报告的人读视图（同输入逐字节一致）
+└── videos/           # WI11 录屏归档（见 §8）
 ```
 
 RUN-ID = `RUN-<UTC yyyyMMddTHHmmssZ>[-slug]`，grammar 与 `docs/context/id-namespaces.md` §2 RUN 行一致（工具内经 `parseSpecDoc` 复用该正则，不内嵌第二份）。
@@ -33,6 +36,8 @@ RUN-ID = `RUN-<UTC yyyyMMddTHHmmssZ>[-slug]`，grammar 与 `docs/context/id-name
 | `unregistered` | 无头 spec 清单（与 `unregistered.json` 同内容） |
 | `artifacts` | 产物指针 `{name, path}` |
 | `video` | WI11 扩展：`{enabled: boolean, keep: "failure"\|"all"\|null}`（`--video` 透传时 `enabled=true`；keep 策略语义见 §8） |
+| `shard` / `retry` | WI12 扩展：CLI 透传参数提取（`--shard=<v>` / `--retries=<n>`，results.json 同名字段优先），无则 `null`（语义：未分片/未重试） |
+| `artifactHashes` | WI12 扩展：`{ "results.json": {sha256}, "junit.xml": {sha256}, videos: { source: "videos/archive.json", archive: {sha256}, files: [{path, sha256}] } | null }`；videos 面与 WI11 `archive.json` 一致时**引用其条目**（不重复计算） |
 
 ## 3. spec 头 = TC 证据入口（Decision 3）
 
@@ -65,6 +70,8 @@ node tools/e2e-run.mjs --self-test               # 故障注入自检（fixture 
 
 npm 别名：`npm run e2e:run`（透传参数）· `npm run check:e2e-evidence`（已接入 `check:traceability`）· `npm run check:e2e-evidence:self-test`；WI11 归档别名 `npm run e2e:archive` / `npm run check:e2e-archive` / `npm run check:e2e-archive:self-test`（均已接入 `check:traceability`）。
 
+WI12 报告与登记别名：`npm run e2e:report -- <runDir>`（补生成报告）· `npm run check:e2e-report` · `npm run check:e2e-report:self-test`（均已接入 `check:traceability`）。
+
 ## 6. results.json 消费边界
 
 本工具对 `results.json` 只做**存在性 + 可解析**校验（TC 级结果的确定性消费——TC 结果矩阵、特性对账、issue 关联——归 WI12 `e2e-report.mjs`；录屏/trace 归档归 WI11）。不复制、不重解释 flux-test 的字段语义。
@@ -72,7 +79,7 @@ npm 别名：`npm run e2e:run`（透传参数）· `npm run check:e2e-evidence`�
 ## 7. 与后续 WI 的边界
 
 - **WI11**：已交付，见 §8（`videos/` 归档 + checksum + 回放索引）。
-- **WI12**：RUN 登记表与确定性 `report.md/report.json`；RUN 目录 SSOT（本目录 vs `test-results/<RUN-ID>/`）须在 WI12 计划中二选一（见计划 Deferred）。
+- **WI12**：已交付，见 §9（RUN 登记表 `registry.yaml` + 确定性 report + manifest `shard`/`retry`/`artifactHashes` 扩展）。SSOT 裁决：**本目录 `docs/testing/e2e-runs/`**；roadmap WI12 的 `test-results/<RUN-ID>/` 为未落地文字预设，`id-namespaces.md` RUN 行已修订（WI12 计划 Decision 1）。
 - **WI13**：250 个无头 spec 回溯补头后，`unregistered.json` 计数自然收敛。
 
 ## 8. 录屏归档与回放（WI11）
@@ -143,3 +150,33 @@ node tools/e2e-archive.mjs --self-test              # fixture 自检（npm run c
 ### 8.6 验收口径（Decision 4）
 
 真实运行需后端；不可达时验收 = fixture 驱动 `--self-test`（截断、checksum 不符、trace missing 状态、prune 归零、索引悬空、空目录等逐类故障注入 + 绿色 fixture 零误报）+ 离线 `--check`。真实录屏证据随后端可用随时可补（`node tools/e2e-run.mjs --spec <spec> --video`）。
+
+## 9. 确定性报告与 RUN 登记表（WI12）
+
+> 工具：`tools/e2e-report.mjs`（本节是 report/registry 契约的唯一表述）。计划：WI12（Decision 1–5）。
+
+### 9.1 report 是投影（Decision 3）
+
+`report.json`/`report.md` 由 RUN 目录（results.json + manifest.json + unregistered.json + videos/archive.json）与登记表面（`docs/testing/test-cases.yaml` TC 登记、`docs/testing/cases/*.test-cases.md` UC 引用）**确定性投影**生成；**不重新扫描 spec 文件**（避免与 test-index 双写）。report 分区：env/commit 区（含 `shard`/`retry` 透传）、TC 结果区（specMap × results.json 容忍式归一 status：passed/failed/skipped/unknown）、特性矩阵（TC 覆盖的特性 × 结果）、issue 区（TC 登记 `issue` 字段聚合，当前全空如实输出空区）、unregistered 区、UC 关联区（cases 文档逐行提取）、录屏/归档指针区。**无生成时间戳**；唯一时间戳是 manifest 的 `startedAt`（透传）。同输入两次生成逐字节一致；`--check` 内存再生成精确 diff（含时间戳泄漏检测：report 中 ISO 时间戳只允许 `startedAt` 一个）。
+
+### 9.2 RUN 登记表 registry.yaml（Decision 2）
+
+`docs/testing/e2e-runs/registry.yaml`，信封 `run-registry/v1`（schema/tombstones/aliases 三键，entry sort key `id`），payload `runs`：`{ id, commit, startedAt, status, reportPath, summary: {total, passed, failed, skipped} }`。**append-only**：`--register` 只增（同内容重复登记幂等 no-op，不同内容拒绝）；目录删除前置 `--retire <runId> --reason <text>`（只翻条目 `status: retired`）。`--check` 一致性：registry 条目（非 retired）必须有对应 RUN 目录；RUN 目录必须已登记；条目 `commit`/`startedAt`/`summary`/`reportPath` 与 manifest/report 对账。
+
+### 9.3 命令与退出码（Decision 5）
+
+```bash
+node tools/e2e-report.mjs --run <runDir>                            # 生成 report.json/report.md（e2e-run.mjs 运行后自动调用）
+node tools/e2e-report.mjs --check [runsRoot] [--registry <path>]    # 离线一致性校验（npm run check:e2e-report）
+node tools/e2e-report.mjs --register <runDir> [--registry <path>]   # 登记（append-only）
+node tools/e2e-report.mjs --retire <runId> --reason <text>          # 退役（翻 status，目录删除前置）
+node tools/e2e-report.mjs --self-test                               # fixture 故障注入自检（≥15 类）
+```
+
+| 场景 | 退出码 |
+| --- | --- |
+| 结构违规（results/manifest 缺失或坏 JSON、runId 不一致、report 漂移/时间戳泄漏、registry 与目录不一致、feat 漂移、tc 未登记） | 1 |
+| 无 RUN 且 registry 无 active 条目 / 成功 | 0 |
+| IO / 用法错 | 2 |
+
+RUN 族登记后 enforcement 升 `enforced`、`--update` 入账本（键 `<id>`），见 `docs/context/id-namespaces.md` §2/§5。验收口径同 Decision 4（fixture 驱动；fixture RUN 目录放 `_tmp/`，经 `--registry` 指向临时登记表，不入交付）。

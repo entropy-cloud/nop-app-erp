@@ -36,7 +36,7 @@ audit-rounds: 0
 
 - [x] WI10 flux-test 结果契约与 spec 元数据：包装 flux-test，强制 JSON/JUnit reporter 并消费 `results.json`；spec 头成为 TC 证据入口，无头 spec 显式列 unregistered (Owner: `docs/testing/e2e-runbook.md`; Deliverable: `docs/guides/e2e-evidence.md` + `tools/e2e-run.mjs`; deps: WI7)
 - [x] WI11 录屏归档与回放：用 flux-test `--video`（JPEG keyframe JSON）与失败 trace `session.json`，按 RUN/TC/spec 归档，生成可回放索引并校验 checksum；默认保留策略与全量证据 run 分离 (Owner: `docs/testing/e2e-runbook.md`; Deliverable: `tools/e2e-archive.mjs` + `docs/generated/e2e-recordings/index.html`; deps: WI10)
-- [ ] WI12 运行清单与自动测试报告：每次运行产 `RUN-*` manifest（commit、dirty、env、工具版本、spec→TC、artifact hash、shard/retry）与确定性 report.md/report.json（TC 结果、特性矩阵、issue 关联、未登记清单） (Owner: `docs/testing/index.md`; Deliverable: `tools/e2e-report.mjs` + `test-results/<RUN-ID>/{manifest.json,report.md,report.json}`; deps: WI10 WI11)
+- [x] WI12 运行清单与自动测试报告：每次运行产 `RUN-*` manifest（commit、dirty、env、工具版本、spec→TC、artifact hash、shard/retry）与确定性 report.md/report.json（TC 结果、特性矩阵、issue 关联、未登记清单） (Owner: `docs/testing/index.md`; Deliverable: `tools/e2e-report.mjs` + `test-results/<RUN-ID>/{manifest.json,report.md,report.json}`; deps: WI10 WI11)
 - [ ] WI13 E2E 基线、全量标注与回归门禁：295 个 flux spec 逐个补 `feat`/`tc` 或显式 unregistered 理由，建立通过基线，一条命令跑全集并落证据；legacy 307 个 `.spec.ts` 登记去留 (Owner: `docs/testing/e2e-runbook.md`; Deliverable: spec 头标注 + 基线 + `npm run e2e:evidence`; deps: WI10 WI6)
 
 ### M5 — Issue 台账与机械推理

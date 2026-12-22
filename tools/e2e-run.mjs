@@ -28,6 +28,8 @@ import { parseSpecDoc } from './check-id-lifecycle.mjs';
 import { parseRegistry } from './lib/registry.mjs';
 import { parseFluxHeader } from './gen-test-index.mjs';
 import { archiveRun } from './e2e-archive.mjs';
+import { generateReportFiles, collectReportData, collectCaseDocs } from './e2e-report.mjs';
+import { createHash } from 'crypto';
 
 const __dirname = fileURLToPath(new URL('.', import.meta.url));
 const rootDir = path.join(__dirname, '..');
@@ -36,7 +38,7 @@ const RUN_SCRIPT = 'scripts/run-flux-test.sh';
 const RUNS_ROOT = 'docs/testing/e2e-runs';
 const SPEC_DOC = 'docs/context/id-namespaces.md';
 const TEST_CASES = 'docs/testing/test-cases.yaml';
-const MANIFEST_REQUIRED = ['runId', 'startedAt', 'commit', 'dirty', 'baseUrl', 'toolVersions', 'specMap', 'unregistered', 'artifacts'];
+const MANIFEST_REQUIRED = ['runId', 'startedAt', 'commit', 'dirty', 'baseUrl', 'toolVersions', 'specMap', 'unregistered', 'artifacts', 'shard', 'retry', 'artifactHashes'];
 const DEFAULT_BASE_URL = 'http://127.0.0.1:8011';
 
 // ---------------- 输入加载（登记表 / RUN grammar，均复用既有实现） ----------------
@@ -212,6 +214,44 @@ function gitInfo() {
 }
 import { execSync as execSyncShim } from 'child_process';
 
+// WI12：shard/retry 从 CLI 透传参数提取（--shard=… / --retries=…），无则 null；results.json 侧提示在后处理合并。
+export function extractShardRetry(args) {
+  let shard = null;
+  let retry = null;
+  for (const a of args) {
+    let m = /^--shard=(.+)$/.exec(a);
+    if (m) { shard = m[1]; continue; }
+    m = /^--re(?:tries|try)=(.+)$/.exec(a);
+    if (m) { const n = Number(m[1]); retry = Number.isFinite(n) ? { attempt: null, of: n } : m[1]; }
+  }
+  return { shard, retry };
+}
+
+// WI12：artifactHashes = results/junit 的 SHA-256 + videos 汇总（archive.json 存在时引用其条目，不重复计算）。
+export function buildArtifactHashes(runDirAbs, { readFile = readFileSync, fileExists = existsSync } = {}) {
+  const sha = (f) => {
+    try { return { sha256: createHash('sha256').update(readFile(f)).digest('hex') }; } catch { return null; }
+  };
+  const out = {};
+  for (const name of ['results.json', 'junit.xml']) out[name] = sha(path.join(runDirAbs, name));
+  const archivePath = path.join(runDirAbs, 'videos', 'archive.json');
+  if (fileExists(archivePath)) {
+    try {
+      const doc = JSON.parse(readFile(archivePath, 'utf8'));
+      const files = [];
+      for (const spec of Array.isArray(doc.specs) ? doc.specs : []) {
+        for (const f of Array.isArray(spec.files) ? spec.files : []) {
+          if (f && typeof f.path === 'string' && typeof f.sha256 === 'string') files.push({ path: f.path, sha256: f.sha256 });
+        }
+      }
+      out.videos = { source: 'videos/archive.json', archive: sha(archivePath), files };
+    } catch { out.videos = { source: 'videos/archive.json', error: 'archive.json 不可解析' }; }
+  } else {
+    out.videos = null;
+  }
+  return out;
+}
+
 function buildManifest({ runId, startedAt, specMap, unregistered, runDir, video = { enabled: false, keep: null } }) {
   const git = gitInfo();
   return {
@@ -371,7 +411,12 @@ async function runWrapper(opts) {
   try {
     const resultsPath = path.join(runDir, 'results.json');
     if (!existsSync(resultsPath)) throw new Error('results.json 未产生（CLI reporter 未落盘）');
-    JSON.parse(readFileSync(resultsPath, 'utf8'));
+    const resultsDoc = JSON.parse(readFileSync(resultsPath, 'utf8'));
+    // WI12：shard/retry 后处理合并（results.json 提示优先于 CLI 提取，均无则 null）+ artifactHashes
+    const cliShardRetry = extractShardRetry(opts.passThrough);
+    manifest.shard = resultsDoc && resultsDoc.shard !== undefined ? resultsDoc.shard : cliShardRetry.shard;
+    manifest.retry = resultsDoc && (resultsDoc.retry ?? resultsDoc.retries) !== undefined ? (resultsDoc.retry ?? resultsDoc.retries) : cliShardRetry.retry;
+    manifest.artifactHashes = buildArtifactHashes(runDir);
     writeFileSync(path.join(runDir, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n');
     writeFileSync(path.join(runDir, 'unregistered.json'), JSON.stringify(ctx.unregistered, null, 2) + '\n');
   } catch (e) {
@@ -389,6 +434,33 @@ async function runWrapper(opts) {
       return ar.code;
     }
     console.log(`[e2e-run] 自动归档完成: ${ar.archived} spec 归档, ${ar.discarded ?? 0} spec 丢弃（keep=${opts.video}）；索引 docs/generated/e2e-recordings/index.html`);
+  }
+
+  // WI12：运行后自动生成确定性 report（Decision 3：report 是投影；失败 = 结构违规）
+  try {
+    const runDirRel = path.join(RUNS_ROOT, runId);
+    // 归档改变 artifactHashes 的 videos 面：生成 report 前重算并回写 manifest（report 只透传 hashes）
+    manifest.artifactHashes = buildArtifactHashes(runDir);
+    writeFileSync(path.join(runDir, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n');
+    const collected = collectReportData({
+      runDirName: runId,
+      runDirRel,
+      manifestText: readFileSync(path.join(runDir, 'manifest.json'), 'utf8'),
+      resultsText: readFileSync(path.join(runDir, 'results.json'), 'utf8'),
+      unregisteredText: readFileSync(path.join(runDir, 'unregistered.json'), 'utf8'),
+      archiveText: (() => { try { return readFileSync(path.join(runDir, 'videos', 'archive.json'), 'utf8'); } catch { return null; } })(),
+      tcRegistryText: readFileSync(path.join(rootDir, TEST_CASES), 'utf8'),
+      caseDocs: collectCaseDocs({ readOpt: (f) => { try { return readFileSync(f, 'utf8'); } catch { return null; } }, fileExists: existsSync }),
+    });
+    if (collected.violations.length) {
+      for (const v of collected.violations) console.error(`[e2e-run] report 结构违规: ${v}`);
+      return 1;
+    }
+    generateReportFiles(runDir, runDirRel, collected);
+    console.log(`[e2e-run] report.json/report.md 已生成（TC ${collected.data.summary.total} · failed ${collected.data.summary.failed}）`);
+  } catch (e) {
+    console.error(`[e2e-run] report 生成失败: ${e.message}`);
+    return 2;
   }
   return 0;
 }
@@ -436,7 +508,7 @@ function selfTest() {
   const greenManifest = {
     runId: 'RUN-20261222T090000Z-sal-return', startedAt: '2026-12-22T09:00:00Z', commit: 'abc', dirty: false,
     baseUrl: DEFAULT_BASE_URL, toolVersions: { node: 'v22' }, specMap: [{ spec: 'tests/e2e/flux/sal-return.action.flux-spec.ts', tc: 'TC-SAL-0001', feat: ['SAL-RETURN-005'] }],
-    unregistered: [], artifacts: [],
+    unregistered: [], artifacts: [], shard: null, retry: null, artifactHashes: { 'results.json': { sha256: 'x' }, 'junit.xml': null, videos: null },
   };
   existsSet.add('spec:tests/e2e/flux/sal-return.action.flux-spec.ts');
   const fe = (f) => String(f).endsWith('sal-return.action.flux-spec.ts');
@@ -521,6 +593,21 @@ function selfTest() {
   cases.push({ label: '--video=keep-all → keep=all', caught: pv2.video === 'all' && pv2.rest.length === 0 });
   cases.push({ label: '--video=keep-failure → keep=failure', caught: pv3.video === 'failure' });
   cases.push({ label: '非 --video 旗不动', caught: pv4.video === null && pv4.rest[0] === '--no-video' });
+
+  // 16) WI12 shard/retry CLI 提取与缺省 null
+  const sr1 = extractShardRetry(['--shard=2/4', '--retries=3']);
+  const sr2 = extractShardRetry(['--headful']);
+  cases.push({ label: 'WI12 --shard/--retries 提取', caught: sr1.shard === '2/4' && sr1.retry && sr1.retry.of === 3 });
+  cases.push({ label: 'WI12 shard/retry 缺省 null', caught: sr2.shard === null && sr2.retry === null });
+
+  // 17) WI12 artifactHashes：results 存在得 sha256，videos 缺失为 null（真实文件系统 _tmp fixture）
+  {
+    const tmpHashDir = path.join(rootDir, '_tmp', 'e2e-run-self-test-hashes');
+    mkdirSync(tmpHashDir, { recursive: true });
+    writeFileSync(path.join(tmpHashDir, 'results.json'), '{}');
+    const hashes = buildArtifactHashes(tmpHashDir);
+    cases.push({ label: 'WI12 artifactHashes results sha256 + videos null', caught: !!hashes['results.json'] && /^([a-f0-9]{64})$/.test(hashes['results.json'].sha256) && hashes['junit.xml'] === null && hashes.videos === null });
+  }
 
   // 同步项先判（含透传的异步项在下一轮判定）
   let failed = 0;

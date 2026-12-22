@@ -1328,3 +1328,7 @@ tests/e2e/
 - `tests/e2e/mobile/pda-stock-take.mobile.spec.ts`（2 tests，双视口 375/1280）：`/pda-stock-take` 表单式页面（barcode+库位输入 → `ErpInvBarcode__resolveBarcode` 解析 → StockTakeLine 保存）可达与表单渲染冒烟——表单式 UI 规避 USC-04 D5(b) 窄屏网格行定位 residual。
 - 解析/门控语义断言由 JUnit 承载：`TestErpInvBarcodeResolve`（inv-service 7/7：单号三类/SKU 委托/双门控/unresolved；第四类 Delivery 在 app-erp-all `TestErpBarcodeDeliveryResolve`）+ `TestErpBarcodeDeliveryResolve`（app-erp-all Delivery 集成断言——inv→sal DAG 违规禁 pom 依赖，反射分支在聚合 classpath 验证）。
 - 边界：xwf submit 轴不可驱动（2330-1）；%prod 业务角色查询 403（菜单壳语义，权限矩阵 successor）。
+
+## WI12 确定性报告与 RUN 登记表（指针）
+
+每次带证据的运行成功后，`tools/e2e-run.mjs` 自动在 RUN 目录生成确定性 `report.json`/`report.md`（TC 结果、特性矩阵、issue 关联、unregistered、录屏指针；无生成时间戳，两次生成逐字节一致），manifest 补 `shard`/`retry`/`artifactHashes` 字段；RUN 经 `tools/e2e-report.mjs --register` 登记（append-only）进 `docs/testing/e2e-runs/registry.yaml`，删目录前须 `--retire`。离线校验 `npm run check:e2e-report`；报告/登记契约的**唯一表述**见 `docs/guides/e2e-evidence.md` §9。本节不复制契约细节。

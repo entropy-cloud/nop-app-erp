@@ -36,6 +36,7 @@ const ROADMAPS_DIR = 'docs/roadmaps';
 const TEST_INDEX = 'docs/testing/test-index.json';
 const TEST_CASES = 'docs/testing/test-cases.yaml';
 const DOC_REGISTRY_DOC = 'docs/context/doc-registry.yaml';
+const RUN_REGISTRY_DOC = 'docs/testing/e2e-runs/registry.yaml';
 const DOCS_DIR = 'docs';
 
 const EXPECTED_FAMILIES = ['FEAT', 'TC', 'ISSUE', 'RUN', 'ANN', 'UC', 'US', 'WI', 'MC', 'GAP', 'DOC'];
@@ -454,6 +455,34 @@ export function validateTestCaseRegistry(text, cfg, violations) {
   return { active, tombstones, present: true };
 }
 
+// RUN 族的输入是 RUN 登记表（docs/testing/e2e-runs/registry.yaml，WI12）：条目即身份（recorded/archived/retired 均可解析），tombstones 区即墓碑。
+export function validateRunRegistry(text, cfg, violations) {
+  const active = new Set();
+  const tombstones = [];
+  const name = RUN_REGISTRY_DOC;
+  if (!text) return { active, tombstones, present: false };
+  let reg;
+  try { reg = parseRegistry(text, { kind: 'run-registry', file: name }); }
+  catch (e) { violations.push(String(e.message).split('\n')[0]); return { active, tombstones, present: true }; }
+  violations.push(...validateRegistry(reg, { kind: 'run-registry', file: name, strict: STRICT }).violations);
+  const records = Array.isArray(reg.doc.runs) ? reg.doc.runs : [];
+  if (Array.isArray(records)) {
+    const seen = new Set();
+    for (const rec of records) {
+      if (!rec || typeof rec.id !== 'string') { violations.push(`${name}: RUN 条目缺字符串 id`); continue; }
+      if (!cfg.families.get('RUN').re.test(rec.id)) violations.push(`${name}: RUN id 语法坏: ${rec.id}`);
+      if (seen.has(rec.id)) violations.push(`${name}: RUN id 重复: ${rec.id}`);
+      seen.add(rec.id);
+      active.add(rec.id); // retired 条目仍可解析（墓碑终态由 registry status 或账本墓碑承载）
+    }
+  }
+  for (const t of reg.tombstones) {
+    if (!t || typeof t !== 'object') continue; // 共享库已报记录 schema
+    tombstones.push({ family: 'RUN', key: t.key, state: t.state, reason: t.reason, successor: t.successor ?? null, date: t.date, owner: t.owner, source: name });
+  }
+  return { active, tombstones, present: true };
+}
+
 // ---------------- 文档引用扫描（declared / external 族） ----------------
 
 const REF_SCAN = {
@@ -701,6 +730,12 @@ export function checkAll(inputs, opts = {}) {
     counts.TC = active.size;
     if (tcReg.tombstones.length) registryTombstones.set('TC', tcReg.tombstones);
   }
+  if (spec.families.has('RUN')) {
+    const runReg = validateRunRegistry(inputs.runRegistryText, cfg, violations);
+    activeByFamily.set('RUN', runReg.active);
+    counts.RUN = runReg.active.size;
+    if (runReg.tombstones.length) registryTombstones.set('RUN', runReg.tombstones);
+  }
 
   const refCounts = scanReferences(inputs.docFiles || [], cfg, violations, reportOnly);
   const planWork = scanPlanWorkItems(inputs.planFiles || []);
@@ -806,8 +841,10 @@ async function loadInputs() {
   const ledgerText = existsSync(ledgerPath) ? await readFile(ledgerPath, 'utf8') : null;
   const docRegistryPath = path.join(rootDir, DOC_REGISTRY_DOC);
   const docRegistryText = existsSync(docRegistryPath) ? await readFile(docRegistryPath, 'utf8') : null;
+  const runRegistryPath = path.join(rootDir, RUN_REGISTRY_DOC);
+  const runRegistryText = existsSync(runRegistryPath) ? await readFile(runRegistryPath, 'utf8') : null;
 
-  return { specText, prefixes, docFiles, featureFiles, annFiles, ucFiles, usText, roadmapFiles, planFiles, testIndexText, testCaseRegistryText, javaFiles, ledgerText, docRegistryText };
+  return { specText, prefixes, docFiles, featureFiles, annFiles, ucFiles, usText, roadmapFiles, planFiles, testIndexText, testCaseRegistryText, javaFiles, ledgerText, docRegistryText, runRegistryText };
 }
 
 // ---------------- 输出 ----------------
@@ -968,11 +1005,11 @@ const FIXTURE_GRAMMARS = {
 export function fixtureSpecText({ families = EXPECTED_FAMILIES, grammarOverrides = {} } = {}) {
   const esc = (s) => s.replace(/\|/g, '\\|');
   const famRows = families.map((fam) => {
-    const enforcement = fam === 'MC' || fam === 'GAP' ? 'external' : fam === 'ISSUE' || fam === 'RUN' ? 'declared' : 'enforced';
+    const enforcement = fam === 'MC' || fam === 'GAP' ? 'external' : fam === 'ISSUE' ? 'declared' : 'enforced'; // RUN enforced 自 WI12（registry.yaml 交付）
     return `| ${fam} | \`${esc(grammarOverrides[fam] ?? FIXTURE_GRAMMARS[fam])}\` | scope | alloc | reg | life | tomb | ${enforcement} | cons |`;
   });
   const ledgerRows = EXPECTED_FAMILIES.map((fam) => {
-    const mode = ['FEAT', 'TC', 'ANN', 'UC', 'US', 'WI', 'DOC'].includes(fam) ? 'yes' : fam === 'ISSUE' || fam === 'RUN' ? 'no' : 'never';
+    const mode = ['FEAT', 'TC', 'ANN', 'UC', 'US', 'WI', 'DOC', 'RUN'].includes(fam) ? 'yes' : fam === 'ISSUE' ? 'no' : 'never'; // RUN yes 自 WI12
     return `| ${fam} | ${mode} | ${mode === 'never' ? '—' : fam === 'WI' ? '<roadmap-stem>:<label>' : '<id>'} |`;
   });
   return [
@@ -1175,6 +1212,24 @@ export function selfTest() {
     assert(retireRegistryGuard({ family: 'TC', key: 'TC-SAL-0001', registryIds: new Set(['TC-SAL-0001']) }) !== null, '--retire 应拒绝登记表内的 TC');
     assert(retireRegistryGuard({ family: 'TC', key: 'TC-SAL-0099', registryIds: new Set(['TC-SAL-0001']) }) === null, '--retire 应允许登记表外的 TC');
     assert(retireRegistryGuard({ family: 'FEAT', key: 'SAL-ORDER-001', registryIds: new Set(['TC-SAL-0001']) }) === null, '--retire 守卫只约束 TC 族');
+  }
+
+  // 附加：RUN 登记表（WI12）绿色样例与坏 id 样例（缺失 = 空集不报错）
+  {
+    const v = [];
+    const missing = validateRunRegistry(null, fixtureCfg(), v);
+    assert(missing.active.size === 0 && v.length === 0 && !missing.present, `RUN 登记表缺失应为空集且零违规: ${JSON.stringify(v)}`);
+    const green = 'schema: run-registry/v1\nruns:\n  - id: RUN-20261222T090000Z-sal-return\n    commit: abc\n    startedAt: "2026-12-22T09:00:00Z"\n    status: recorded\n    reportPath: docs/testing/e2e-runs/RUN-20261222T090000Z-sal-return/report.json\n    summary:\n      total: 1\n      passed: 1\n      failed: 0\n      skipped: 0\ntombstones: []\naliases: []\n';
+    const res = validateRunRegistry(green, fixtureCfg(), v);
+    assert(v.length === 0, `RUN 登记表绿色 fixture 应零违规: ${JSON.stringify(v)}`);
+    assert(res.active.has('RUN-20261222T090000Z-sal-return'), 'RUN 登记表应收集条目 id');
+    const bad = [];
+    validateRunRegistry(green.replace('RUN-20261222T090000Z-sal-return', 'RUN-bad'), fixtureCfg(), bad);
+    has(bad, 'RUN id 语法坏', '附加: RUN 登记表坏 id');
+    const kept = fixtureIdentity({ active: { RUN: [...res.active] }, issued: { RUN: [...res.active] } });
+    assert(kept.length === 0, `RUN 账本绿色应零违规: ${JSON.stringify(kept)}`);
+    const removed = fixtureIdentity({ active: { RUN: [] }, issued: { RUN: ['RUN-20261222T090000Z-sal-return'] } });
+    has(removed, '不可解析', '附加: RUN 登记表清空后账本条目不可解析');
   }
 
   if (fails.length) {

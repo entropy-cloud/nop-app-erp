@@ -12,6 +12,9 @@
     "e2e:archive": "node tools/e2e-archive.mjs",
     "check:e2e-archive": "node tools/e2e-archive.mjs --check",
     "check:e2e-archive:self-test": "node tools/e2e-archive.mjs --self-test",
+    "e2e:report": "node tools/e2e-report.mjs --run",
+    "check:e2e-report": "node tools/e2e-report.mjs --check",
+    "check:e2e-report:self-test": "node tools/e2e-report.mjs --self-test",
     "validate:flux": "bash scripts/validate-flux-pages.sh",
     "validate:flux:fresh": "bash tools/validate-flux-fresh.sh",
     "check:xdsl": "node tools/check-xdsl-invariants.mjs",
@@ -57,7 +60,7 @@
     "alloc-test-case:self-test": "node tools/alloc-test-case.mjs --self-test",
     "check:doc-registry": "node tools/check-doc-registry.mjs",
     "check:doc-registry:self-test": "node tools/check-doc-registry.mjs --self-test",
-    "check:traceability": "npm run check:registry-lib:self-test && npm run check:feature-registry && npm run check:adjudication && npm run check:feat-annotations && npm run check:test-index && npm run check:feature-coverage && npm run check:proof-kernel-sync && npm run check:state-machine-proofs:self-test && npm run check:flow-report && npm run check:ai-annotations:self-test && npm run check:test-registry && npm run check:test-registry:self-test && npm run check:test-metadata && npm run check:test-metadata:self-test && npm run alloc-test-case:self-test && npm run check:id-lifecycle && npm run check:id-lifecycle:self-test && npm run check:doc-registry && npm run check:doc-registry:self-test && npm run check:use-case-refs && npm run check:use-case-refs:self-test && npm run check:e2e-evidence && npm run check:e2e-evidence:self-test && npm run check:e2e-archive && npm run check:e2e-archive:self-test",
+    "check:traceability": "npm run check:registry-lib:self-test && npm run check:feature-registry && npm run check:adjudication && npm run check:feat-annotations && npm run check:test-index && npm run check:feature-coverage && npm run check:proof-kernel-sync && npm run check:state-machine-proofs:self-test && npm run check:flow-report && npm run check:ai-annotations:self-test && npm run check:test-registry && npm run check:test-registry:self-test && npm run check:test-metadata && npm run check:test-metadata:self-test && npm run alloc-test-case:self-test && npm run check:id-lifecycle && npm run check:id-lifecycle:self-test && npm run check:doc-registry && npm run check:doc-registry:self-test && npm run check:use-case-refs && npm run check:use-case-refs:self-test && npm run check:e2e-evidence && npm run check:e2e-evidence:self-test && npm run check:e2e-archive && npm run check:e2e-archive:self-test && npm run check:e2e-report && npm run check:e2e-report:self-test",
     "check:adjudication": "node tools/check-feature-registry.mjs --adjudication",
     "check:adjudication:self-test": "node tools/check-feature-registry.mjs --self-test"
   },

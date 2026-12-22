@@ -20,6 +20,8 @@
 - 回顾编写：`docs/retrospectives/00-retrospective-writing-guide.md`
 
 ## 工程与测试指南
+- 产品配置定制实施指南（erp-impl-guide）：`docs/guides/erp-impl-guide/README.md`
+- 产品开发定制指南（erp-dev-guide）：`docs/guides/erp-dev-guide/README.md`
 - 领域设计准则：`docs/design/domain-design-guidelines.md`
 - 用例编写：`docs/design/use-case-authoring-guide.md`
 - 实现指南：`docs/references/implementation-guide.md`

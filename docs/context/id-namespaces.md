@@ -37,7 +37,7 @@
 | FEAT | `^[A-Z][A-Z0-9]*-(?:[A-Z][A-Z0-9]*)(?:_[A-Z][A-Z0-9]*)?-\d{3}$` | MOD ∈ 前缀表（canonical 大写，比较不区分大小写） | 模块 owner；在 `<mod>.features.yaml` 内顺序分配 | `docs/requirements/features/<mod>.features.yaml`（20 表） | `proposed → accepted → deprecated → retired`（`retired` 为墓碑终态） | `docs/requirements/features/<mod>.features.yaml` 的 `tombstones` 区（优先）；`docs/context/id-ledger.json` 为历史记录（`deprecated` ≠ 墓碑，原行保留） | `enforced` | `check-feature-registry.mjs` · `check-feat-annotations.mjs` · `gen-test-index.mjs` · `check-test-metadata.mjs` · `check-feature-coverage.mjs` · `gen-flow-report.mjs` · kms `ingest-annotations.mjs` |
 | TC | `^TC-[A-Z][A-Z0-9]*-\d{4}$` | MOD ∈ 前缀表；NNNN 恰 4 位 | 测试作者；模块内只增不改，唯一写入口 `tools/alloc-test-case.mjs` | `docs/testing/test-cases.yaml`（SSOT 登记表，信封 `test-case-registry/v1`）；`docs/testing/test-index.json` 为生成投影（flux spec 头 `tc:` + Java `@TestCase` 注解 / `_TC_` 类名），不是身份来源 | `annotated → registered → deprecated → retired`（`retired` 为墓碑终态；`deprecated`/`retired` 条目保留在登记表内且可解析） | `docs/testing/test-cases.yaml` 的 `tombstones` 区（仅撤销错误登记时使用；retired 条目保留在 `testCases`）；`docs/context/id-ledger.json` 为历史记录 | `enforced` | `gen-test-index.mjs` · `check-test-registry.mjs` · `check-test-metadata.mjs` · `alloc-test-case.mjs` · `check-id-lifecycle.mjs` · `check-feature-coverage.mjs` · `e2e-run.mjs`（WI10） |
 | ISSUE | `^ISSUE-[A-Z][A-Z0-9]*-\d{4}$` | MOD ∈ 前缀表 | issue 登记人（WI14 起） | `docs/issues/<mod>.issues.yaml`（WI14 交付，尚未存在；当前引用载体：flux 头 `issue:`、Java `@CoversIssue`，只校验语法） | `open → in-progress → resolved → closed → retired`（`retired` 为墓碑终态） | `docs/context/id-ledger.json`（WI14 登记表墓碑区落地后优先）；登记表交付前不入账本 | `declared` | `gen-test-index.mjs` · `check-test-metadata.mjs` · `check-issues.mjs`（WI14）· `trace-query.mjs`（WI16） |
-| RUN | `^RUN-\d{8}T\d{6}Z(?:-[a-z0-9]+(?:-[a-z0-9]+)*)?$` | 无模块段（运行级 id）；跨仓引用 `<repo>:RUN-…` | 运行工具自动分配（`tools/e2e-run.mjs`，WI10 交付） | `test-results/<RUN-ID>/manifest.json`（WI12 交付） | `recorded → archived → retired`（`retired` 为墓碑终态） | `docs/context/id-ledger.json`（WI12 登记表墓碑区落地后优先）；登记表交付前不入账本 | `declared` | `e2e-run.mjs`（WI10）· `e2e-report.mjs`（WI12）· `trace-query.mjs`（WI16） |
+| RUN | `^RUN-\d{8}T\d{6}Z(?:-[a-z0-9]+(?:-[a-z0-9]+)*)?$` | 无模块段（运行级 id）；跨仓引用 `<repo>:RUN-…` | 运行工具自动分配（`tools/e2e-run.mjs`，WI10 交付） | `docs/testing/e2e-runs/registry.yaml`（信封 `run-registry/v1`，WI12 交付；RUN 目录 SSOT 定为 `docs/testing/e2e-runs/`，roadmap WI12 的 `test-results/` 路径为未落地预设，已修订——见该计划 Decision 1） | `recorded → archived → retired`（`retired` 为墓碑终态；由 `e2e-report.mjs --retire` 翻转登记条目 status） | `docs/context/id-ledger.json`（WI12 起 `--update` 入账本，键 `<id>`） | `enforced`（WI12 起，登记表 registry.yaml） | `e2e-run.mjs`（WI10）· `e2e-report.mjs`（WI12）· `trace-query.mjs`（WI16） |
 | ANN | `^ANN-[A-Z][A-Z0-9]*-\d{3}$` | MOD ∈ 前缀表 | 注解作者（AI/人）；模块内顺序分配 | `docs/annotations/<mod>.annotations.yaml`（4 表） | `pending → approved → retired`（`retired` 为墓碑终态） | `docs/annotations/<mod>.annotations.yaml` 的 `tombstones` 区（优先）；`docs/context/id-ledger.json` 为历史记录（旧顶层 `retired` 区已由信封取代） | `enforced` | `check-ai-annotations.mjs` · kms `ingest-annotations.mjs` |
 | UC | `^UC-[A-Z][A-Z0-9]*-\d{2,3}$` | DOMAIN ∈ 前缀表 token（大写）或已登记 legacy scope token（§3）；canonical 两位，三位为 legacy | 域设计者；在 `docs/design/<domain>/use-cases.md` 顺序分配 | `docs/design/<domain>/use-cases.md` 的 `## UC-…` 定义行（19 份）；关系登记面 = `docs/testing/use-case-crosswalk.yaml`（WI9） | `defined → deprecated → retired`（`retired` 为墓碑终态） | `docs/context/id-ledger.json`（use-cases.md 无墓碑区） | `enforced` | `tools/use-case-map.cjs` · `tools/check-use-case-refs.mjs`（WI9 crosswalk 门禁） · `action-auth.xml` 的 `app:useCases` · 测试注释 |
 | US | `^US-[A-Z][A-Z0-9]*-\d{2}$` | 域缩写（12 个已登记 legacy token，§3）；legacy token（OP/PL）的 MOD 归一由 `use-case-crosswalk.yaml` 的 `domain` 字段承载（WI9 交付，不改 id） | 需求作者；在定义表内顺序分配 | `docs/requirements/2026-09-22-erp-user-stories.md` 定义表；关系登记面 = `docs/testing/use-case-crosswalk.yaml`（WI9） | `defined → deprecated → retired`（`retired` 为墓碑终态） | `docs/context/id-ledger.json` | `enforced` | `tools/check-use-case-refs.mjs`（WI9 crosswalk 门禁） · `docs/analysis/2026-09-22-erp-user-story-gap-analysis.md` · 各域 design/plan 引用 |
@@ -78,7 +78,7 @@
 | ISSUE | carrier | `docs/bugs/YYYY-MM-DD-*.md` | `ISSUE-<MOD>-<NNNN>` | absorbed（WI14） |
 | ISSUE | carrier | `P<n>-MA<n>-<NNN>` 审计 finding id | `ISSUE-<MOD>-<NNNN>` | absorbed（WI14） |
 | ISSUE | carrier | `GAP-<kebab>`（kms） | `ISSUE-<MOD>-<NNNN>` | absorbed（WI14） |
-| RUN | carrier | `_tmp/flux-runs/<runId>/`（时间戳目录） | `RUN-…` manifest | absorbed（WI12） |
+| RUN | carrier | `_tmp/flux-runs/<runId>/`（时间戳目录） | `RUN-…` manifest | absorbed（WI12；实际承载目录为 `docs/testing/e2e-runs/<RUN-ID>/`，登记面 `docs/testing/e2e-runs/registry.yaml`） |
 
 DOC 族无 legacy 别名：文档的前身是路径身份而非旧 ID 形态；路径历史由登记表 `moved-from` 承担（`docs/guides/doc-organization.md`）。
 
@@ -128,8 +128,8 @@ DOC 族无 legacy 别名：文档的前身是路径身份而非旧 ID 形态；�
 
 | 状态 | 含义 | 当前族 |
 |---|---|---|
-| `enforced` | 登记表已存在且本工具校验 | FEAT、TC、ANN、UC、US、WI、DOC |
-| `declared` | 族已登记、登记表由后续 WI 交付；工具只校验已有引用语法，不假装有登记表，也不因"未登记"报红 | ISSUE（WI14）、RUN（WI12） |
+| `enforced` | 登记表已存在且本工具校验 | FEAT、TC、ANN、UC、US、WI、DOC、RUN（WI12） |
+| `declared` | 族已登记、登记表由后续 WI 交付；工具只校验已有引用语法，不假装有登记表，也不因"未登记"报红 | ISSUE（WI14） |
 | `external` | 登记表在 kms 仓；本仓只登记引用语法与跨仓全限定形式，不改 kms | MC、GAP |
 
 判定理由：WI1 不得代勾后续 WI 的交付；未登记引用是合法状态但要如实报告（C5）。
@@ -141,7 +141,7 @@ DOC 族无 legacy 别名：文档的前身是路径身份而非旧 ID 形态；�
 | FEAT | yes | `<id>` |
 | TC | yes | `<id>` |
 | ISSUE | no（WI14 登记表交付后） | `<id>` |
-| RUN | no（WI12 登记表交付后） | `<id>` |
+| RUN | yes（WI12 登记表交付，`--update` 入账本） | `<id>` |
 | ANN | yes | `<id>` |
 | UC | yes | `<id>` |
 | US | yes | `<id>` |

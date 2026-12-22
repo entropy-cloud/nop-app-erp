@@ -1990,5 +1990,100 @@ documents:
     status: active
     owner: common
     features: []
+  - id: DOC-0372
+    path: docs/guides/erp-dev-guide/README.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0373
+    path: docs/guides/erp-dev-guide/decision-matrix.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0374
+    path: docs/guides/erp-dev-guide/delta-customization.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0375
+    path: docs/guides/erp-dev-guide/derived-fields.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0376
+    path: docs/guides/erp-dev-guide/dynamic-models.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0377
+    path: docs/guides/erp-dev-guide/model-first.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0378
+    path: docs/guides/erp-dev-guide/module-assembly.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0379
+    path: docs/guides/erp-dev-guide/processor-extension.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0380
+    path: docs/guides/erp-dev-guide/reserved-layer.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0381
+    path: docs/guides/erp-dev-guide/tenant-overlay.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0382
+    path: docs/guides/erp-dev-guide/verification-checklist.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0383
+    path: docs/guides/erp-impl-guide/README.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0384
+    path: docs/guides/erp-impl-guide/deployment-config.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0385
+    path: docs/guides/erp-impl-guide/dictionaries.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0386
+    path: docs/guides/erp-impl-guide/feature-flags.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0387
+    path: docs/guides/erp-impl-guide/master-data-config.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0388
+    path: docs/guides/erp-impl-guide/permissions-config.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0389
+    path: docs/guides/erp-impl-guide/recipes.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0390
+    path: docs/guides/erp-impl-guide/voucher-templates.md
+    status: active
+    owner: common
+    features: []
 tombstones: []
 aliases: []

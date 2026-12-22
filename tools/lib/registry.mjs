@@ -35,6 +35,7 @@ export const KINDS = {
   'test-case-registry': { schema: 'test-case-registry/v1', payloadKeys: ['testCases'], entryList: 'testCases', entrySortKey: 'id', family: 'TC', status: 'adopted' },
   'use-case-crosswalk': { schema: 'use-case-crosswalk/v1', payloadKeys: ['useCases', 'userStories'], entryList: 'useCases', entrySortKey: 'id', family: null, status: 'adopted' },
   'issue-registry': { schema: 'issue-registry/v1', payloadKeys: ['issues'], entryList: 'issues', entrySortKey: 'id', family: 'ISSUE', status: 'planned' },
+  'run-registry': { schema: 'run-registry/v1', payloadKeys: ['runs'], entryList: 'runs', entrySortKey: 'id', family: 'RUN', status: 'adopted' },
 };
 
 // Excluded / external surfaces（不套信封；理由为必填）。与 docs/guides/registry-schema.md §6 同步。

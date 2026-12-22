@@ -95,6 +95,7 @@ canonical 顶层键序：`schema` → payload 键（保持既有顺序：`module
 | `docs/testing/test-exemptions.yaml`（WI7） | `test-exemption-registry/v1` | `exemptions` | `pattern` | — | YAML | excluded：非 ID 登记表（以文件路径/glob 为键，不引入 `EXEMPT-*` ID 族；schema 归 `docs/guides/test-metadata.md` §5） |
 | UC/US crosswalk（WI9，`docs/testing/use-case-crosswalk.yaml`） | `use-case-crosswalk/v1` | `useCases`, `userStories` | `id` | 登记表 `tombstones` | YAML | adopted |
 | ISSUE 登记表（WI14，`docs/issues/<mod>.issues.yaml`） | `issue-registry/v1` | `issues` | `id` | 登记表 `tombstones` | YAML | planned |
+| RUN 登记表（WI12，`docs/testing/e2e-runs/registry.yaml`） | `run-registry/v1` | `runs` | `id` | 登记表 `tombstones`（retire 走条目 `status: retired`，目录删除前置） | YAML | adopted |
 | `docs/testing/test-index.json` | — | — | — | — | JSON | excluded：生成投影（自有 `_generated` 头，C2 禁止双写） |
 | `docs/context/id-ledger.json` | `id-ledger/v1` | `families` | 每族 `issued` | 每族 `tombstones` / `aliases` | JSON | excluded：治理账本；只参与共享库的**记录级** schema，不套顶层 payload 信封 |
 | `docs/references/xdef-annotations.yaml` | — | `registered`, `unregistered` | `domain` | — | YAML | excluded：登记 xdef 域而非 ID；schema 归 `ai-annotation-protocol.md` §6 |

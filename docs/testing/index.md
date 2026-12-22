@@ -20,7 +20,8 @@ Recommended filename:
 - 复杂业务用例文档（外部视角、人读、引用 TC 身份）：`docs/testing/cases/<mod>.test-cases.md`（规范：`docs/design/test-case-authoring-guide.md`；校验同上 `check-test-registry`）
 - 测试注解豁免登记表（非 ID 登记表，路径/glob 为键）：`docs/testing/test-exemptions.yaml`（schema `test-exemption-registry/v1`；扫描器：`node tools/check-test-metadata.mjs`；协议：`docs/guides/test-metadata.md`）
 - 测试索引投影（生成物，勿手编辑）：`docs/testing/test-index.json`（再生成：`node tools/gen-test-index.mjs`）
-- E2E 运行证据（RUN 目录，运行工具自动写入，勿手编辑）：`docs/testing/e2e-runs/<RUN-ID>/`（`results.json`/`junit.xml`/`manifest.json`/`unregistered.json`；入口：`node tools/e2e-run.mjs` / `npm run e2e:run`；离线校验：`npm run check:e2e-evidence`；契约：`docs/guides/e2e-evidence.md`）
+- E2E 运行证据（RUN 目录，运行工具自动写入，勿手编辑）：`docs/testing/e2e-runs/<RUN-ID>/`（`results.json`/`junit.xml`/`manifest.json`/`unregistered.json` + 确定性 `report.json`/`report.md`（WI12）；入口：`node tools/e2e-run.mjs` / `npm run e2e:run`（运行后自动出报告）；离线校验：`npm run check:e2e-evidence` 与 `npm run check:e2e-report`；契约：`docs/guides/e2e-evidence.md`）
+- RUN 登记表（append-only，WI12，勿手编辑）：`docs/testing/e2e-runs/registry.yaml`（信封 `run-registry/v1`；登记/退役：`node tools/e2e-report.mjs --register/--retire`；规范：`docs/guides/registry-schema.md` §6 + `docs/guides/e2e-evidence.md` §9；校验：`npm run check:e2e-report`）
 - E2E 录屏归档与回放索引（生成物，勿手编辑）：`docs/generated/e2e-recordings/index.html`（由 `tools/e2e-archive.mjs` 归档/prune 时再生成；离线校验 `npm run check:e2e-archive`；契约：`docs/guides/e2e-evidence.md` §8）
 - 特性覆盖对账矩阵（生成物，勿手编辑）：`docs/testing/feature-coverage.json`（再生成：`node tools/check-feature-coverage.mjs`，spec 见 `docs/guides/feature-coverage.md`）
 - 业务流程渲染投影（生成物，勿手编辑）：`docs/generated/flow-report/`（HTML/SVG + md 视图）+ `state-machines/README.md`（再生成：`npm run gen:flow-report`，spec 见 `docs/guides/flow-report.md`）
