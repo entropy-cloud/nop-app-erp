@@ -76,7 +76,7 @@ Exit Criteria:
 ### Phase 2 - 盘点 BizModel + 状态机 + 差异引擎
 
 Status: completed
-Targets: `module-assets/erp-ast-dao/.../IErpAstInventoryBiz.java`、`module-assets/erp-ast-service/.../entity/ErpAstInventoryBizModel.java`、`ErpAstErrors.java`、`ErpAstConstants.java`
+Targets: `module-assets/erp-ast-dao/.../IErpAstInventoryBiz.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->、`module-assets/erp-ast-service/.../entity/ErpAstInventoryBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->、`ErpAstErrors.java`、`ErpAstConstants.java`
 Skill: `nop-backend-dev`
 
 - Item Types: `Add | Decision`
@@ -100,7 +100,7 @@ Exit Criteria:
 ### Phase 3 - 业财过账 Provider + 反向红冲
 
 Status: completed
-Targets: `module-assets/erp-ast-service/.../posting/AssetInventoryAcctDocProvider.java`、`module-assets/erp-ast-service/src/main/resources/_vfs/erp/ast/beans/app-service.beans.xml`
+Targets: `module-assets/erp-ast-service/.../posting/AssetInventoryAcctDocProvider.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->、`module-assets/erp-ast-service/src/main/resources/_vfs/erp/ast/beans/app-service.beans.xml`
 Skill: `nop-backend-dev`
 
 - Item Types: `Add`
@@ -191,7 +191,7 @@ Executor Evidence (2026-07-07):
 Closure Audit Evidence:
 
 - Auditor / Agent: 独立 closure auditor 子代理（新会话，冷重播无执行者上下文，session 与 EXECUTE 不同）
-- Evidence: 实时仓库语义核实通过——(1) Phase 1：`module-assets/model/app-erp-assets.orm.xml:1114` `ErpAstInventory` + `:1199` `ErpAstInventoryLine` 实体落地，`:137`/`:145` `erp-ast/inventory-status` + `erp-ast/variance-type` 字典物化；`module-finance/erp-fin-dao/.../ErpFinBusinessType.java:58` `ASSET_INVENTORY_ADJUSTMENT(460)` + `erp-fin/business-type.dict.yaml:185` + finance ORM `:108` 三处对齐；`docs/design/assets/inventory.md` 存在含状态机/差异处置/科目映射节。(2) Phase 2：`IErpAstInventoryBiz` + `ErpAstInventoryBizModel`(84 行) + `ErpAstInventoryProcessor`(489 行) 落地，protected step `expandAssetsToLines:170`/`calculateVariance:229`/`handleSurplusCreateCard:277`/`handleShortageTriggerDisposal:322` 均真实且运行时调用（`:90`/`:269`/`:271`），非空壳。(3) Phase 3：`AssetInventoryAcctDocProvider`(98 行) `supportedTypes()` 返回 `EnumSet.of(ASSET_INVENTORY_ADJUSTMENT)` 非 null；`AssetInventoryPostingDispatcher` + Provider 经 `app-service.beans.xml:50-53` 注册为 Bean（anti-hollow 通过）；`reverse` 经 dispatcher `:59` 走 `ASSET_INVENTORY_ADJUSTMENT` 红字。(4) Phase 4：`TestErpAstInventory`(359 行) 含 5 `@Test`（全流程盘盈盘亏/非法迁移/cancel/reverse 回退/范围空拒）；`docs/design/assets/use-cases.md:162` UC-AST-09 标实现落位；`docs/backlog/extended-roadmap.md:28` 2.5b `done`；`docs/logs/2026/07-07.md` 含本计划条目。(5) 五点一致性：Plan Status completed / 4 Phase 全 completed / 各 Exit Criteria 全 `[x]` / Closure Gates 全 `[x]` / 日志一致。(6) Deferred honesty：Deferred But Adjudicated 3 项均为 Non-Goal 增强面（自动盘点/扫码/前端深度定制）带触发条件，非范围内缺陷或契约漂移隐藏；Follow-up「盘盈/盘亏处置链完整复用」已在 owner doc `inventory.md` §八公开偏离说明，非隐藏漂移。(7) 反松弛：执行项目 + 退出标准无 `optional`/`if time permits`/`consider`/`maybe` 等模糊词。无 BLOCKER，计划可关闭。
+- Evidence: 实时仓库语义核实通过——(1) Phase 1：`module-assets/model/app-erp-assets.orm.xml:1114` `ErpAstInventory` + `:1199` `ErpAstInventoryLine` 实体落地，`:137`/`:145` `erp-ast/inventory-status` + `erp-ast/variance-type` 字典物化；`module-finance/erp-fin-dao/.../ErpFinBusinessType.java:58` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> `ASSET_INVENTORY_ADJUSTMENT(460)` + `erp-fin/business-type.dict.yaml:185` + finance ORM `:108` 三处对齐；`docs/design/assets/inventory.md` 存在含状态机/差异处置/科目映射节。(2) Phase 2：`IErpAstInventoryBiz` + `ErpAstInventoryBizModel`(84 行) + `ErpAstInventoryProcessor`(489 行) 落地，protected step `expandAssetsToLines:170`/`calculateVariance:229`/`handleSurplusCreateCard:277`/`handleShortageTriggerDisposal:322` 均真实且运行时调用（`:90`/`:269`/`:271`），非空壳。(3) Phase 3：`AssetInventoryAcctDocProvider`(98 行) `supportedTypes()` 返回 `EnumSet.of(ASSET_INVENTORY_ADJUSTMENT)` 非 null；`AssetInventoryPostingDispatcher` + Provider 经 `app-service.beans.xml:50-53` 注册为 Bean（anti-hollow 通过）；`reverse` 经 dispatcher `:59` 走 `ASSET_INVENTORY_ADJUSTMENT` 红字。(4) Phase 4：`TestErpAstInventory`(359 行) 含 5 `@Test`（全流程盘盈盘亏/非法迁移/cancel/reverse 回退/范围空拒）；`docs/design/assets/use-cases.md:162` UC-AST-09 标实现落位；`docs/backlog/extended-roadmap.md:28` 2.5b `done`；`docs/logs/2026/07-07.md` 含本计划条目。(5) 五点一致性：Plan Status completed / 4 Phase 全 completed / 各 Exit Criteria 全 `[x]` / Closure Gates 全 `[x]` / 日志一致。(6) Deferred honesty：Deferred But Adjudicated 3 项均为 Non-Goal 增强面（自动盘点/扫码/前端深度定制）带触发条件，非范围内缺陷或契约漂移隐藏；Follow-up「盘盈/盘亏处置链完整复用」已在 owner doc `inventory.md` §八公开偏离说明，非隐藏漂移。(7) 反松弛：执行项目 + 退出标准无 `optional`/`if time permits`/`consider`/`maybe` 等模糊词。无 BLOCKER，计划可关闭。
 
 Follow-up:
 

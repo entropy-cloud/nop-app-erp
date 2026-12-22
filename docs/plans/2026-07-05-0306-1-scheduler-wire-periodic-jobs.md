@@ -10,8 +10,8 @@
 
 实时仓库逐项核实（`grep`/`read`，非采信旧记忆）：
 
-- **调度框架已就绪、作业注册几乎为零**：`nop-job-local` 已接入 `app-erp-all/pom.xml`（`BeanMethodJobInvoker`，本地反射，无 RPC，证据 `docs/architecture/job-scheduling.md:73`）。`app-erp-all/src/main/resources/_vfs/nop/job/conf/scheduler.yaml` 仅 **1 条**作业注册（`erp-fin-ar-ap-auto-recon`，由计划 `0115-1` Phase 2 落地）。`job-scheduling.md:74` 自述"无任何 job bean 实现"——该陈述早于 `0115-1`；当前全仓真实 job bean 仅 `module-finance/erp-fin-service/.../job/ErpFinAutoReconJob.java` 一个（`rg "class Erp.*Job"` 其余命中均为制造域 `ErpMfgJobCard` 工单卡片，非调度作业）。
-- **参考接线模式已验证（三件套）**：(1) job bean 类（无参 `execute()`，`@Inject` 域 `I*Biz`，`AppConfig.var` 读 cron 配置空值跳过）；(2) 域 `app-service.beans.xml` 显式 `<bean id="erpFinAutoReconJob" class="..."/>`（证据 `module-finance/erp-fin-service/.../beans/app-service.beans.xml:74-75`）；(3) `app-erp-all/.../scheduler.yaml` 条目（`jobName`/`trigger.cronExpr`/`invoker.bean`+`method`，证据 `scheduler.yaml:3-10`）。
+- **调度框架已就绪、作业注册几乎为零**：`nop-job-local` 已接入 `app-erp-all/pom.xml`（`BeanMethodJobInvoker`，本地反射，无 RPC，证据 `docs/architecture/job-scheduling.md:73`）。`app-erp-all/src/main/resources/_vfs/nop/job/conf/scheduler.yaml` 仅 **1 条**作业注册（`erp-fin-ar-ap-auto-recon`，由计划 `0115-1` Phase 2 落地）。`job-scheduling.md:74` 自述"无任何 job bean 实现"——该陈述早于 `0115-1`；当前全仓真实 job bean 仅 `module-finance/erp-fin-service/.../job/ErpFinAutoReconJob.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> 一个（`rg "class Erp.*Job"` 其余命中均为制造域 `ErpMfgJobCard` 工单卡片，非调度作业）。
+- **参考接线模式已验证（三件套）**：(1) job bean 类（无参 `execute()`，`@Inject` 域 `I*Biz`，`AppConfig.var` 读 cron 配置空值跳过）；(2) 域 `app-service.beans.xml` 显式 `<bean id="erpFinAutoReconJob" class="..."/>`（证据 `module-finance/erp-fin-service/.../beans/app-service.beans.xml:74-75` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->）；(3) `app-erp-all/.../scheduler.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> 条目（`jobName`/`trigger.cronExpr`/`invoker.bean`+`method`，证据 `scheduler.yaml:3-10`）。
 - **目标作业的 BizModel 入口方法均已交付**（可被 GraphQL/测试调用），仅缺 job bean + scheduler 注册。逐方法核实签名（`rg` 实时仓库）：
   | 作业 | 入口方法（已交付） | 实证 file:line | 入参派生方式 |
   |------|-------------------|----------------|--------------|

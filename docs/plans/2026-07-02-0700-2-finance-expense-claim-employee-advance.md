@@ -16,7 +16,7 @@
 - **员工/组织主数据**：`ErpMdEmployee` 存在（`module-master-data/model/app-erp-master-data.orm.xml:645`，职员），claimantId/employeeId 可 FK。**`ErpMdDepartment` 不存在**（全仓零命中）；部门维度须复用 `ErpMdOrganization`（组织实体兼作部门，:409 已被多处 to-one 引用）——与 `expense-claim.md` 假设的「部门实体」存在 owner-doc 偏离（见 Task Route Decision）。
 - **员工→往来单位解析（关键，不可兼容模式）**：`ErpMdEmployee.partnerId`（`master-data.orm.xml:659`，「对应内部往来单位」）**可空**（无 mandatory），FK → `ErpMdPartner`（:672）；而 `ErpFinArApItem.partnerId`(`finance.orm.xml:379`) 与 `ErpFinReconciliation.partnerId`(:425) 均 **`mandatory=true`** FK → `ErpMdPartner`。故员工辅助账/核销单的 partnerId 必须 = **已解析的 `employee.partnerId`**（即 ErpMdPartner.id），**非 employee.id**（员工与 partner 是不同 id 空间——与 supplierId/customerId 本身即 partnerId 的现有模式不同）；员工无 partner 记录时辅助账生成必失败（mandatory FK 违约），须审核前置校验（见 Phase 2 + Task Route Decision）。
 - **无通用 finance 付款实体**：全仓 `rg "ErpFinPayment"` 零命中；付款为域级（purchase 域 `ErpPurPayment`、sales 域 `ErpSalReceipt`，见 0300-1/0300-2）。故 `expense-claim.md`「还款复用 `ErpFinPayment(partyType=EMPLOYEE)`」的前提不成立——现金还款借款无现成通用付款单可复用（见 Non-Goal）。
-- **业财业务类型枚举**：`ErpFinBusinessType`（`erp-fin-dao/.../ErpFinBusinessType.java`）现 15 常量，max=`SALES_RETURN(150)`。新增 `EXPENSE_CLAIM(160)`/`EMPLOYEE_ADVANCE(170)`/`EMPLOYEE_ADVANCE_SETTLE(180)`（码段连续无冲突）。
+- **业财业务类型枚举**：`ErpFinBusinessType`（`erp-fin-dao/.../ErpFinBusinessType.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->）现 15 常量，max=`SALES_RETURN(150)`。新增 `EXPENSE_CLAIM(160)`/`EMPLOYEE_ADVANCE(170)`/`EMPLOYEE_ADVANCE_SETTLE(180)`（码段连续无冲突）。
 - **过账基础设施**（0811-1/2030-1/0300-2 已落地，逐一核实）：入口 facade `IErpFinVoucherBiz.post`/`reverse`；`IErpFinAcctDocProvider` SPI + `ErpFinAcctDocRegistry`；共享执行器模式（executor 无 `@Transactional`，如 `SalPostingExecutor`）。新 Provider 注册 `app-service.beans.xml`，产 facts 调 `IErpFinVoucherBiz.post`。PostingEvent.billData 为契约载体。
 - **辅助账/核销**（0300-3 已落地，机制逐行核实）：`ErpFinArApItem`（应收应付明细账）+ `ErpFinReconciliation`(+Line)（核销单，create/post/reverse + 5 项约束）存在；`ErpFinArApItemGenerator.resolveProfile`（switch on businessType）当前识别 AP_INVOICE/AR_INVOICE/PAYMENT/RECEIPT/PURCHASE_RETURN/SALES_RETURN，**default→null**；方向常量 `DIRECTION_RECEIVABLE=10`/`DIRECTION_PAYABLE=20`；`resolvePartnerId` 读 `SUPPLIER_ID`/`CUSTOMER_ID` billData 键（**不识别 EMPLOYEE_ID**）；`PartnerBalanceUpdater.sumOpen` 按 `direction` 过滤 SUM openAmountFunctional。sourceBillType 常量 `SOURCE_BILL_*` 现含 SAL_RETURN/PUR_RETURN 等。
 - **预算控制不存在**：全仓 `rg "IErpFinBudgetControlBiz"` 零命中；`ErpFinBudget*` 实体在 ORM 零命中。`budget.md` 的预算控制为设计未落地。故 `expense-claim.md`「APPROVED 前同步调 `IErpFinBudgetControlBiz.check`」的前提不成立（见 Non-Goal，配置门控预留钩子不实现）。
@@ -65,7 +65,7 @@
 ### Phase 1 — ORM 实体增量（报销单/行 + 借款单）+ 字典 + 枚举 + 重新 codegen + 回归
 
 Status: completed
-Targets: `module-finance/model/app-erp-finance.orm.xml`（新增 3 实体 + 新字典 `<dict>`）、`erp-fin-dao/.../ErpFinBusinessType.java`（扩 160/170/180）、经 codegen 重新生成 dao entity/meta/`_app.orm.xml`
+Targets: `module-finance/model/app-erp-finance.orm.xml`（新增 3 实体 + 新字典 `<dict>`）、`erp-fin-dao/.../ErpFinBusinessType.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（扩 160/170/180）、经 codegen 重新生成 dao entity/meta/`_app.orm.xml`
 Skill: `nop-backend-dev`
 
 - Item Types: `Add | Decision | Proof`
@@ -95,7 +95,7 @@ Exit Criteria:
 ### Phase 2 — 报销单/借款单三轴审批状态机 + 报销抵扣借款核销 + 配置
 
 Status: completed
-Targets: `module-finance/erp-fin-service/.../entity/ErpFinExpenseClaimBizModel.java`(新)、`.../entity/ErpFinEmployeeAdvanceBizModel.java`(新)、`.../biz/IErpFinExpenseClaimBiz.java`/`IErpFinEmployeeAdvanceBiz.java`(新)、`.../ErpFinErrors.java`(扩)、`.../ErpFinConstants.java`(扩 SOURCE_BILL_* + EMPLOYEE_ID 键)、`app-service.beans.xml`
+Targets: `module-finance/erp-fin-service/.../entity/ErpFinExpenseClaimBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->(新)、`.../entity/ErpFinEmployeeAdvanceBizModel.java`(新)、`.../biz/IErpFinExpenseClaimBiz.java`/`IErpFinEmployeeAdvanceBiz.java`(新)、`.../ErpFinErrors.java`(扩)、`.../ErpFinConstants.java`(扩 SOURCE_BILL_* + EMPLOYEE_ID 键)、`app-service.beans.xml`
 Skill: `nop-backend-dev`
 
 - Item Types: `Add | Decision | Proof`
@@ -127,7 +127,7 @@ Exit Criteria:
 ### Phase 3 — 过账（3 业务类型 + Provider + 派发器）+ 辅助账扩展（员工方双方向）+ 端到端
 
 Status: completed
-Targets: `module-finance/erp-fin-service/.../posting/ExpenseClaimAcctDocProvider.java`(新)、`.../posting/EmployeeAdvanceAcctDocProvider.java`(新)、`.../posting/ExpenseClaimPostingDispatcher.java`(新)/`EmployeeAdvancePostingDispatcher.java`(新)（复用共享 executor）、`.../ErpFinArApItemGenerator.java`(扩 resolveProfile + resolvePartnerId EMPLOYEE_ID)、`erp-fin-service/.../_vfs/erp/fin/beans/app-service.beans.xml`、`ErpFinConstants.java`(扩 SOURCE_BILL_EXPENSE_CLAIM/SOURCE_BILL_EMPLOYEE_ADVANCE)
+Targets: `module-finance/erp-fin-service/.../posting/ExpenseClaimAcctDocProvider.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->(新)、`.../posting/EmployeeAdvanceAcctDocProvider.java`(新)、`.../posting/ExpenseClaimPostingDispatcher.java`(新)/`EmployeeAdvancePostingDispatcher.java`(新)（复用共享 executor）、`.../ErpFinArApItemGenerator.java`(扩 resolveProfile + resolvePartnerId EMPLOYEE_ID)、`erp-fin-service/.../_vfs/erp/fin/beans/app-service.beans.xml`、`ErpFinConstants.java`(扩 SOURCE_BILL_EXPENSE_CLAIM/SOURCE_BILL_EMPLOYEE_ADVANCE)
 Skill: `nop-backend-dev`
 
 - Item Types: `Add | Decision | Proof`

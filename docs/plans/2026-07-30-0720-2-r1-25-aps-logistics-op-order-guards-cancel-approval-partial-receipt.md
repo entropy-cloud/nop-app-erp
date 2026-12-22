@@ -72,7 +72,7 @@ Exit Criteria:
 ### Phase 2 - aps OperationOrder 状态守卫实现（P1-MA2-077）
 
 Status: completed
-Targets: `module-aps/erp-aps-service/.../entity/ErpApsOperationOrderBizModel.java`、`IErpApsOperationOrderBiz`、`ErpApsErrors.java`、`docs/design/aps/state-machine.md`
+Targets: `module-aps/erp-aps-service/.../entity/ErpApsOperationOrderBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->、`IErpApsOperationOrderBiz`、`ErpApsErrors.java`、`docs/design/aps/state-machine.md`
 Skill: `nop-backend-dev`
 
 - Item Types: `Fix | Add`

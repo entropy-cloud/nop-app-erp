@@ -91,7 +91,7 @@ Exit Criteria:
 ### Phase 2 - maintenance + quality 域报表渲染入口
 
 Status: completed
-Targets: `module-maintenance/erp-mnt-service/.../report/ErpMntReportBizModel.java`；`module-quality/erp-qa-service/.../report/ErpQaReportBizModel.java`；两域 `Erp{Mnt|Qa}Errors.java`（扩展）；`_vfs/nop/main/report/{mnt|qa}/*.xpt.xml`；两域 `app-service.beans.xml`
+Targets: `module-maintenance/erp-mnt-service/.../report/ErpMntReportBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->；`module-quality/erp-qa-service/.../report/ErpQaReportBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->；两域 `Erp{Mnt|Qa}Errors.java`（扩展）；`_vfs/nop/main/report/{mnt|qa}/*.xpt.xml`；两域 `app-service.beans.xml`
 Skill: `nop-backend-dev`
 
 - Item Types: `Decision | Add | Proof`
@@ -117,7 +117,7 @@ Exit Criteria:
 ### Phase 3 - master-data + crm + customer-service 域报表渲染入口
 
 Status: completed
-Targets: `module-master-data/erp-md-service/.../report/ErpMdReportBizModel.java`；`module-crm/erp-crm-service/.../report/ErpCrmReportBizModel.java`；`module-cs/erp-cs-service/.../report/ErpCsReportBizModel.java`；三域 `Erp{Md|Crm|Cs}Errors.java`（扩展）；`_vfs/nop/main/report/{md|crm|cs}/*.xpt.xml`；三域 `app-service.beans.xml`
+Targets: `module-master-data/erp-md-service/.../report/ErpMdReportBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->；`module-crm/erp-crm-service/.../report/ErpCrmReportBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->；`module-cs/erp-cs-service/.../report/ErpCsReportBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->；三域 `Erp{Md|Crm|Cs}Errors.java`（扩展）；`_vfs/nop/main/report/{md|crm|cs}/*.xpt.xml`；三域 `app-service.beans.xml`
 Skill: `nop-backend-dev`
 
 - Item Types: `Decision | Add | Proof`

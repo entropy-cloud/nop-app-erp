@@ -158,14 +158,14 @@ Closure Audit Evidence:
 - Auditor / Agent: 独立结束审计子代理（新会话，不重用执行者上下文）。审计结论：approved。
 - Audit scope: 计划全文重读；6 项语义校验（Phase status/items 一致性、Exit Criteria vs live repo、Anti-Hollow、五点一致性、Deferred honesty、Docs sync）。
 - Live repo verification: 4 spec 文件均存在且非空壳（`tests/e2e/business-actions/ct-contract-lifecycle.action.spec.ts` 4 测试 / `ct-contract-version.action.spec.ts` 2 测试 / `drp-plan-engine.action.spec.ts` 2 测试 / `drp-safety-stock.action.spec.ts` 1 测试）；全部含 `verifyState` `__get` 独立断言 + 测试末 cleanup（deleteById/deleteByFilter），无 `{}`/`return null`/吞异常占位。
-- Engine fix landed: `module-drp/erp-drp-service/.../safetystock/SafetyStockEngine.java:211-216` `monthlyDemands()` 无历史出库 `moves.isEmpty()` 分支返回 `[BigDecimal.ZERO]`（对齐既有 line 238-240 `result.isEmpty()→add(ZERO)` 语义），非 workaround——种子 stock_move 全 posted=false 且 `__save` 强制 posted=false（过账须经 complete 派发链），引擎除零修复是使 calculate 浏览器层可达的正确路径。
+- Engine fix landed: `module-drp/erp-drp-service/.../safetystock/SafetyStockEngine.java:211-216` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> `monthlyDemands()` 无历史出库 `moves.isEmpty()` 分支返回 `[BigDecimal.ZERO]`（对齐既有 line 238-240 `result.isEmpty()→add(ZERO)` 语义），非 workaround——种子 stock_move 全 posted=false 且 `__save` 强制 posted=false（过账须经 complete 派发链），引擎除零修复是使 calculate 浏览器层可达的正确路径。
 - Anti-Hollow: 4 spec 均经 `callMutationOk`/`callMutation` 触发真实 @BizMutation，断言 status/字段翻转（toBe/toBeGreaterThan/toContain），运行时可达。
 - Five-point consistency: Plan Status completed ↔ Phase 1/2 Status completed ↔ 各 Phase Exit Criteria 全 `[x]` ↔ Closure Gates 全 `[x]`（含本审计 gate）↔ Closure evidence 非占位。
 - Deferred honesty: 4 Deferred 项（rebate runAccrual / triggerDuePlans / drp releaseLine / aps-b2b-logistics）均 `out-of-scope improvement` + `Successor Required: yes` + 触发条件；唯一执行期缺陷（SafetyStockEngine 除零）已修复落地，未隐藏于 Deferred。
 - Docs sync: `docs/logs/2026/07-14.md` lines 3-14 详细条目；`docs/backlog/README.md` line 58 ✅ done 行；`docs/testing/e2e-runbook.md` lines 251-254 业务动作表 4 行 + line 113 套件计数 260→269 / 22→26 业务动作 spec。
 - Phases: Phase 1 `Status: completed`（4 items `[x]` + 2 exit criteria `[x]`）；Phase 2 `Status: completed`（2 items `[x]` + 2 exit criteria `[x]`）。
 - Verification: `SKIP_WEBSERVER=1 PLAYWRIGHT_PORT=8011 npx playwright test tests/e2e/business-actions/ct-contract-lifecycle.action.spec.ts tests/e2e/business-actions/ct-contract-version.action.spec.ts tests/e2e/business-actions/drp-plan-engine.action.spec.ts tests/e2e/business-actions/drp-safety-stock.action.spec.ts --workers=1` → 9 passed (1.1m)。`mvn test -pl module-drp/erp-drp-service` → 30 passed (BUILD SUCCESS)。
-- Engine fix: `module-drp/erp-drp-service/.../safetystock/SafetyStockEngine.java` `monthlyDemands()` 无历史 `moves.isEmpty()` 分支返回 `[BigDecimal.ZERO]`（对齐既有空集语义）。
+- Engine fix: `module-drp/erp-drp-service/.../safetystock/SafetyStockEngine.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> `monthlyDemands()` 无历史 `moves.isEmpty()` 分支返回 `[BigDecimal.ZERO]`（对齐既有空集语义）。
 - Docs aligned: `docs/backlog/README.md`（+2026-07-14-0215-2 ✅ done 行）；`docs/testing/e2e-runbook.md`（业务动作表 +4 contract/drp 行 + line 113 套件计数 260→269、26 业务动作 spec）。
 - Source Audits: 无（本计划 front matter 无 `> Source Audits:` 行，roadmap-sourced successor plan，跳过审计关闭步骤）。
 

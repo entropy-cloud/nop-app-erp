@@ -10,10 +10,10 @@
 
 实时仓库核实：
 
-- **CRP 负荷来源当前 = WorkOrder 计划日期（fallback，无 APS）**：`CrpLoadCalculator.findWorkOrdersInWindow` 按 `WorkOrder.plannedStartDate ≤ periodTo AND plannedEndDate ≥ periodFrom` 过滤（`module-manufacturing/erp-mfg-service/.../crp/CrpLoadCalculator.java:211-212`）；`woStart`/`woEnd` 取 `WorkOrder.plannedStartDate/plannedEndDate`（:230,241），按 RoutingOperation 分派 standardTime→loadHours、setupTime→首日 setupHours。类注释 `:43` 自述"负荷来源（fallback，无 APS）"，`:51` 列"APS 工序级排产（写 OperationOrder）"为 Non-Goal——即本计划要解除的 Deferred。
+- **CRP 负荷来源当前 = WorkOrder 计划日期（fallback，无 APS）**：`CrpLoadCalculator.findWorkOrdersInWindow` 按 `WorkOrder.plannedStartDate ≤ periodTo AND plannedEndDate ≥ periodFrom` 过滤（`module-manufacturing/erp-mfg-service/.../crp/CrpLoadCalculator.java:211-212` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->）；`woStart`/`woEnd` 取 `WorkOrder.plannedStartDate/plannedEndDate`（:230,241），按 RoutingOperation 分派 standardTime→loadHours、setupTime→首日 setupHours。类注释 `:43` 自述"负荷来源（fallback，无 APS）"，`:51` 列"APS 工序级排产（写 OperationOrder）"为 Non-Goal——即本计划要解除的 Deferred。
 - **APS 排程时间的承载实体已确认（粒度可达），引擎是否回填待 Phase 1 核实**：`module-aps/model/app-erp-aps.orm.xml` 中 **`ErpApsOperationOrder`**（`:55-91`）即工序级排产单元，携带 `workOrderId`（propId 3，关联 WorkOrder）+ `sequence`（5，工序顺序）+ `machineId`（6，工作中心/设备）+ `plannedStartDateT`/`plannedEndDateT`（8/9，计划开工/完工时间）+ `setupTime`（12）+ `earliestStartDateT`/`latestEndDateT`（27/28）——**这恰好是 CRP 所需的 RoutingOperation×workCenter×time 粒度**。注意区分：`ErpApsSchedule`（`:94-118`）是排产方案/场景（仅 `horizonStart`/`horizonEnd` 展望期窗口 + `status`，**非**工序时间）；`ErpApsConstraint`（`:121-138`）的 `startTime`/`endTime`（propId 4/5）是维护/可用性约束窗口，**非**排程工序时间。**开放问题（Phase 1）**：APS 引擎（计划 `0831-1`）在 PUBLISH 时是否实际回填 `OperationOrder.plannedStartDateT/plannedEndDateT`（实体有字段，但引擎写入路径须核实——若引擎只产出内部排程而不回填 OperationOrder，则 CRP 无可读数据）。
 - **模块依赖方向（关键约束）**：`erp-mfg-service` 当前**不依赖** `erp-aps`（`rg erp-aps module-manufacturing/erp-mfg-service/pom.xml` 零命中）；反向 `erp-aps-service` **已** compile 依赖 `app-erp-manufacturing-dao`（`module-aps/erp-aps-service/pom.xml:38-42`），`erp-aps-dao` 不依赖 mfg。既有方向为 aps→mfg-dao（R）。因此 mfg-service 直接 compile 依赖 aps-dao 虽不单独成环（aps-dao 不反向依赖 mfg），但仍把 APS ORM 实体耦合进 mfg——SPI 反转可避免。
-- **既有可复用模式（机制属实，放置层需个案裁决）**：跨域解耦 SPI 经 `ioc:collect-beans by-type` 收集在本仓已成文——`IErpFinAcctDocProvider`/`IErpFinVoucherReversedListener` **声明于 `module-finance/erp-fin-service/.../posting/`**（非 fin-dao），跨域实现散布 inv/sal/pur/ast/hr/prj/log 各 service（`module-finance/erp-fin-service/.../beans/app-service.beans.xml:16,31` 收集）；承运商网关 SPI 为 `IErpLogCarrierGatewayClient`/`IErpLogCarrierGatewayClientFactory`（`module-logistics/erp-log-service/.../spi/`）。故"接口放哪个模块"无固定规则——本案因 aps-service 已依赖 mfg-dao，放 mfg-dao 可让 aps 零新 compile 依赖实现；最终放置由 Phase 1 Explore 裁决（见 Task Route Decision）。
+- **既有可复用模式（机制属实，放置层需个案裁决）**：跨域解耦 SPI 经 `ioc:collect-beans by-type` 收集在本仓已成文——`IErpFinAcctDocProvider`/`IErpFinVoucherReversedListener` **声明于 `module-finance/erp-fin-service/.../posting/`**（非 fin-dao），跨域实现散布 inv/sal/pur/ast/hr/prj/log 各 service（`module-finance/erp-fin-service/.../beans/app-service.beans.xml:16,31` 收集）；承运商网关 SPI 为 `IErpLogCarrierGatewayClient`/`IErpLogCarrierGatewayClientFactory`（`module-logistics/erp-log-service/.../spi/` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->）。故"接口放哪个模块"无固定规则——本案因 aps-service 已依赖 mfg-dao，放 mfg-dao 可让 aps 零新 compile 依赖实现；最终放置由 Phase 1 Explore 裁决（见 Task Route Decision）。
 
 ### 剩余差距
 
@@ -95,7 +95,7 @@ Exit Criteria:
 ### Phase 2 - SPI 契约 + APS 实现 + CRP 负荷来源分支
 
 Status: completed
-Targets: `IErpApsLoadSourceProvider`（放置层按 Phase 1 裁决）+ 排程时段 DTO、`module-aps/erp-aps-service/.../ApsLoadSourceProvider.java`、`CrpLoadCalculator.java`、`ErpMfgConstants`、beans.xml
+Targets: `IErpApsLoadSourceProvider`（放置层按 Phase 1 裁决）+ 排程时段 DTO、`module-aps/erp-aps-service/.../ApsLoadSourceProvider.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->、`CrpLoadCalculator.java`、`ErpMfgConstants`、beans.xml
 Skill: `nop-backend-dev`
 
 - Item Types: `Add`
@@ -103,7 +103,7 @@ Skill: `nop-backend-dev`
 
 - [x] `Add`：按裁决落契约（SPI 反转则：mfg 侧声明 `IErpApsLoadSourceProvider` + 排程时段 DTO；aps-service 实现，读 `ErpApsOperationOrder` 按 `workOrderId` 聚合 `sequence`×`machineId`×`plannedStartDateT/plannedEndDateT`×`setupTime` 时段）。
   - Skill: `nop-backend-dev`
-  - **落地**：`module-manufacturing/erp-mfg-dao/.../app/erp/mfg/biz/IErpApsLoadSourceProvider.java`（SPI 接口，`findScheduledSlots(workOrderIds, periodFrom, periodTo)`）+ `ApsLoadSlot.java`（`@DataBean` DTO，workOrderId/sequence/workcenterId/plannedStartT/plannedEndT/setupTime）；`module-aps/erp-aps-service/.../loadsource/ApsLoadSourceProvider.java`（实现，`@Inject IDaoProvider` 读 `ErpApsOperationOrder` 仅取 `status=PLANNED` 且排程时段与窗口相交）；`module-aps/erp-aps-service/.../beans/app-service.beans.xml` 注册 `ApsLoadSourceProvider` Bean（供 mfg 跨模块收集）。
+  - **落地**：`module-manufacturing/erp-mfg-dao/.../app/erp/mfg/biz/IErpApsLoadSourceProvider.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（SPI 接口，`findScheduledSlots(workOrderIds, periodFrom, periodTo)`）+ `ApsLoadSlot.java`（`@DataBean` DTO，workOrderId/sequence/workcenterId/plannedStartT/plannedEndT/setupTime）；`module-aps/erp-aps-service/.../loadsource/ApsLoadSourceProvider.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（实现，`@Inject IDaoProvider` 读 `ErpApsOperationOrder` 仅取 `status=PLANNED` 且排程时段与窗口相交）；`module-aps/erp-aps-service/.../beans/app-service.beans.xml` 注册 `ApsLoadSourceProvider` Bean（供 mfg 跨模块收集）。
 - [x] `Add`：`CrpLoadCalculator` 增负荷来源分支——读 `erp-mfg.crp-load-source`：APS 且 provider 存在 → 按 APS 排程时段分派 loadHours/setupHours 到工作中心×日；否则回退 WorkOrder 计划日期（既有 `woStart/woEnd` 逻辑不动）。无排程时段的工单回退 WorkOrder 日期并日志记录来源。
   - Skill: `nop-backend-dev`
   - **落地**：`CrpLoadCalculator` 字段 `List<IErpApsLoadSourceProvider> apsLoadSourceProviders`（默认 emptyList，setter 注入）；`calculateLoad` 改为先决策 `apsMode = isApsLoadSourceEnabled()`（config=APS 且 providers 非空），aps 模式批量查 `indexApsSlotsByWorkOrder`，逐工单：有 slots → `distributeByApsSlots`（按 slot 跨日逐日累加 loadHours=mins/60、setupHours 计入时段首日，截断到 CRP 窗口），无 slots → `distributeByWorkOrder`（既有逻辑，重命名自 distributeWorkOrder，行为不变）；aps 模式汇总后 `LOG.info` 输出"aps 命中/WorkOrder 回退"工单计数。
@@ -119,7 +119,7 @@ Exit Criteria:
 ### Phase 3 - 行为测试
 
 Status: completed
-Targets: `module-manufacturing/erp-mfg-service/src/test/.../TestErpMfgCrpLoadSource.java`
+Targets: `module-manufacturing/erp-mfg-service/src/test/.../TestErpMfgCrpLoadSource.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->
 Skill: `nop-backend-dev`
 
 - Item Types: `Proof`

@@ -98,7 +98,7 @@ Exit Criteria:
 ### Phase 2 - ORM 落地 + 升级链实现（Add | Fix）
 
 Status: completed
-Targets: `module-cs/model/app-erp-cs.orm.xml`（5 列）；`module-cs/erp-cs-service/.../processor/ErpCsTicketScanOverdueTicketsProcessor.java`（多级化）；`ErpCsTicketBizModel.java`（notifySlaOverdue ctx 修正 :313-329）；`ErpCsConstants.java`/`ErpCsConfigs.java`（config 三键）；`module-notify/deploy/sql/{mysql,oracle,postgresql}/_seed_erp-notify.sql`（7101 行 RECIPIENT_CONFIG 或新行，D4 定稿）；生成产物
+Targets: `module-cs/model/app-erp-cs.orm.xml`（5 列）；`module-cs/erp-cs-service/.../processor/ErpCsTicketScanOverdueTicketsProcessor.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（多级化）；`ErpCsTicketBizModel.java`（notifySlaOverdue ctx 修正 :313-329）；`ErpCsConstants.java`/`ErpCsConfigs.java`（config 三键）；`module-notify/deploy/sql/{mysql,oracle,postgresql}/_seed_erp-notify.sql`（7101 行 RECIPIENT_CONFIG 或新行，D4 定稿）；生成产物
 Skill: `nop-backend-dev`
 
 - Item Types: `Add | Fix`

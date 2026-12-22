@@ -45,7 +45,7 @@
 ### Phase 1 - delegation 类 + no-source cancel per-mutation 填充（沿用 R5.1 配方）
 
 Status: completed
-Targets: `module-sales/erp-sal-service/.../processor/ErpSal*{Approve,Reject,Cancel,SubmitForApproval,ReverseApprove,WithdrawApproval}Processor.java`
+Targets: `module-sales/erp-sal-service/.../processor/ErpSal*{Approve,Reject,Cancel,SubmitForApproval,ReverseApprove,WithdrawApproval}Processor.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->
 Skill: `nop-backend-dev`
 
 - Item Types: `Add`
@@ -71,7 +71,7 @@ Exit Criteria:
 ### Phase 2 - inline-script withdrawApproval 提取
 
 Status: completed
-Targets: `module-sales/erp-sal-service/.../processor/ErpSal*WithdrawApprovalProcessor.java`（Order/Quotation/Delivery/**Receipt**/Return/Invoice——全 6 实体）、`module-sales/erp-sal-service/.../resources/_vfs/erp/sal/model/ErpSal*/ErpSal*.xbiz`
+Targets: `module-sales/erp-sal-service/.../processor/ErpSal*WithdrawApprovalProcessor.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（Order/Quotation/Delivery/**Receipt**/Return/Invoice——全 6 实体）、`module-sales/erp-sal-service/.../resources/_vfs/erp/sal/model/ErpSal*/ErpSal*.xbiz`
 Skill: `nop-backend-dev`
 
 - Item Types: `Add | Proof`

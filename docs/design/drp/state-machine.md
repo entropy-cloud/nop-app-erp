@@ -116,7 +116,7 @@
 
 ### 10. 与设计文档一致性
 
-- 状态定义见 `drp/README.md` §ErpDrpPlan 和 §ErpDrpLine。
+- 状态定义见 `docs/design/drp/README.md` §ErpDrpPlan 和 §ErpDrpLine。
 - 状态码归 `model/app-erp-drp.orm.xml` dict `erp-drp/drp-plan-status` 和 `erp-drp/drp-line-status`。
 
 ---

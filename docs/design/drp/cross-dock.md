@@ -293,7 +293,7 @@ ErpMdMaterial 无物料级「需质检」列（禁新增 master-data 列）。�
 
 ## 参考
 
-- `drp/README.md`（DRP 模块总述）
-- `drp/use-cases.md`（DRP 计划创建与执行）
+- `docs/design/drp/README.md`（DRP 模块总述）
+- `docs/design/drp/use-cases.md`（DRP 计划创建与执行）
 - `docs/design/inventory/README.md`（库存移动模型）
 - `docs/design/b2b/asn-processing.md`（ASN 入站处理）

@@ -59,7 +59,7 @@
 ### Phase 1 - 查询模式核实 + 索引无冲突确认
 
 Status: completed
-Targets: `module-finance/erp-fin-service/.../ErpFinPostingProcessor.java`；`module-finance/model/app-erp-finance.orm.xml:643-647`
+Targets: `module-finance/erp-fin-service/.../ErpFinPostingProcessor.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->；`module-finance/model/app-erp-finance.orm.xml:643-647`
 Skill: `nop-backend-dev`
 
 - Item Types: `Proof | Decision`

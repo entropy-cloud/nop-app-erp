@@ -1,6 +1,6 @@
 # 配置面：业务开关参数（feature-flags）
 
-> 归属：`erp-impl-guide/README.md`。机制权威：各域 `ErpXxxConstants.java`（参数名、默认值、出处注释）与消费它的 Processor。配套开发手段见 `../../erp-dev-guide/README.md`。
+> 归属：[erp-impl-guide/README.md](README.md)。机制权威：各域 `ErpXxxConstants.java`（参数名、默认值、出处注释）与消费它的 Processor。配套开发手段见 `../erp-dev-guide/README.md`。
 
 ## 机制
 
@@ -17,7 +17,7 @@
 
 ## 库存域（erp-inv）
 
-出处：`module-inventory/erp-inv-service/.../service/ErpInvConstants.java`
+出处：`module-inventory/erp-inv-service/.../service/ErpInvConstants.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->
 
 | 参数 | 作用 | 默认 | 典型场景 | 验证 |
 |---|---|---|---|---|

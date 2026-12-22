@@ -22,7 +22,7 @@
 
 ## 1. 状态定义（审核轴）
 
-与采购域相同（UNSUBMITTED/SUBMITTED/APPROVED/REJECTED），每个状态表达"等待什么"。详见 `purchase/state-machine.md` 第 1 节，此处不重复。
+与采购域相同（UNSUBMITTED/SUBMITTED/APPROVED/REJECTED），每个状态表达"等待什么"。详见 `docs/design/purchase/state-machine.md` 第 1 节，此处不重复。
 
 ## 2. 迁移完整性（审批轴）
 
@@ -85,7 +85,7 @@
 
 ## 5. 可达性
 
-与采购域相同：从 UNSUBMITTED 可达所有状态；驳回→重提是合法循环（退出条件为 APPROVED）；无死锁。详见 `purchase/state-machine.md` 第 5 节。
+与采购域相同：从 UNSUBMITTED 可达所有状态；驳回→重提是合法循环（退出条件为 APPROVED）；无死锁。详见 `docs/design/purchase/state-machine.md` 第 5 节。
 
 ## 6. 角色与权限
 
@@ -154,10 +154,10 @@
 
 ## 10. 与设计文档一致性
 
-- 销售域与采购域的对称性见 `sales/README.md`。
+- 销售域与采购域的对称性见 `docs/design/sales/README.md`。
 - 状态码持久化值归 `module-sales/model/app-erp-sales.orm.xml`。
-- 业财打通见 `finance/posting.md`。
-- 可用量校验规则见 `inventory/cross-domain.md`。
+- 业财打通见 `docs/design/finance/posting.md`。
+- 可用量校验规则见 `docs/design/inventory/cross-domain.md`。
 
 ## 实现模式与守卫边界
 

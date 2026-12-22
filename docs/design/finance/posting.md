@@ -1,3 +1,4 @@
+<!-- timeliness: allow reason="规范性机制文档内嵌 gotcha/演进时间线，与机制正文强耦合；历史条目经 WI17 盘点豁免，时间线正文不可迁移（迁移会断开机制上下文）" -->
 # 业财打通机制（过账）
 
 ## 目的
@@ -88,20 +89,20 @@
 
 | 业务单据 | businessType | 借贷方向（典型） | 触发域 | 设计文档 |
 |----------|--------------|------------------|--------|---------|
-| 采购入库 | PURCHASE_INPUT | 借：存货 / 贷：暂估应付 | purchase | `purchase/README.md` |
-| 销售出库 | SALES_OUTPUT | 借：结转成本 / 贷：存货 | sales | `sales/README.md` |
-| 采购发票 | AP_INVOICE | 借：费用/采购 / 借：进项税 / 贷：应付 | purchase | `purchase/README.md` |
+| 采购入库 | PURCHASE_INPUT | 借：存货 / 贷：暂估应付 | purchase | `docs/design/purchase/README.md` |
+| 销售出库 | SALES_OUTPUT | 借：结转成本 / 贷：存货 | sales | `docs/design/sales/README.md` |
+| 采购发票 | AP_INVOICE | 借：费用/采购 / 借：进项税 / 贷：应付 | purchase | `docs/design/purchase/README.md` |
 
 > **GRNI 暂估冲回 documented simplification**：「先入库后开票」黄金路径下，`PURCHASE_INPUT`（receive）与 `AP_INVOICE`（invoice）各自独立过账——`PURCHASE_INPUT` 凭证 `billHeadCode = 库存移动单号`，`AP_INVOICE` 凭证 `billHeadCode = 发票号`，两者经不同 billHeadCode 落业财回链，**无自动冲回**（GL 2202 暂估应付双计 + 1403/1401 存货双计）。辅助账层（`ErpFinArApItem`）不受影响（辅助账生成器不处理 `PURCHASE_INPUT`）。**裁决为 documented simplification（非降级 deferred）**：完整自动冲回需双向钩子（approve 红冲 + reverseApprove 反冲回，后者需 inventory 域 `repostPurchaseInput` SPI）+ 部分开票覆盖判定（`reverse()` 仅全额红冲）+ 跨期语义，对参考应用不成比例；期末试算平衡可发现并手工清理。详见 `docs/design/purchase/returns.md §暂估应付冲减「正向 receive→invoice 暂估冲回」`。
-| 销售发票 | AR_INVOICE | 借：应收 / 贷：收入 / 贷：销项税 | sales | `sales/README.md` |
-| 付款 | PAYMENT | 借：应付 / 贷：银行存款 | purchase | `purchase/README.md` |
-| 收款 | RECEIPT | 借：银行存款 / 贷：应收 | sales | `sales/README.md` |
+| 销售发票 | AR_INVOICE | 借：应收 / 贷：收入 / 贷：销项税 | sales | `docs/design/sales/README.md` |
+| 付款 | PAYMENT | 借：应付 / 贷：银行存款 | purchase | `docs/design/purchase/README.md` |
+| 收款 | RECEIPT | 借：银行存款 / 贷：应收 | sales | `docs/design/sales/README.md` |
 
 ### 资产业务类型
 
 | 业务单据 | businessType | 借贷方向（典型） | 触发域 | 设计文档 |
 |----------|--------------|------------------|--------|---------|
-| 资产折旧 | DEPRECIATION | 借：折旧费用 / 贷：累计折旧 | assets | `flow-overview.md` / `assets/state-machine.md` |
+| 资产折旧 | DEPRECIATION | 借：折旧费用 / 贷：累计折旧 | assets | `flow-overview.md` / `docs/design/assets/state-machine.md` |
 | 资产资本化 | CAPITALIZATION | 借：固定资产 / 贷：在建工程或存货 | assets | `flow-overview.md` |
 | 资产处置 | DISPOSAL | 借：累计折旧 / 借：清理损益 / 贷：固定资产 | assets | `flow-overview.md` |
 
@@ -124,27 +125,27 @@
 
 | 业务单据 | businessType | 借贷方向（典型） | 触发域 | 设计文档 |
 |----------|--------------|------------------|--------|---------|
-| 制造完工入库 | MANUFACTURING_FINISHED_INPUT | 借：产成品存货 / 贷：生产成本-结转 | manufacturing | `manufacturing/state-machine.md` |
-| 制造成本结转 | MANUFACTURING_COST_CLOSE | 借：主营业务成本 / 贷：产成品存货 | manufacturing | `manufacturing/bom-and-routing.md` |
-| 委外发料 | SUBCONTRACT_ISSUE | 借：委外加工物资 / 贷：原材料 | manufacturing | `manufacturing/subcontracting.md` |
-| 委外收货 | SUBCONTRACT_RECEIPT | 借：半成品/产成品 / 贷：委外加工物资 + 应付加工费 | manufacturing | `manufacturing/subcontracting.md` |
-| 销售运费 | FREIGHT | 借：销售费用-运费 / 贷：应付或银行存款 | logistics | `logistics/state-machine.md` |
+| 制造完工入库 | MANUFACTURING_FINISHED_INPUT | 借：产成品存货 / 贷：生产成本-结转 | manufacturing | `docs/design/manufacturing/state-machine.md` |
+| 制造成本结转 | MANUFACTURING_COST_CLOSE | 借：主营业务成本 / 贷：产成品存货 | manufacturing | `docs/design/manufacturing/bom-and-routing.md` |
+| 委外发料 | SUBCONTRACT_ISSUE | 借：委外加工物资 / 贷：原材料 | manufacturing | `docs/design/manufacturing/subcontracting.md` |
+| 委外收货 | SUBCONTRACT_RECEIPT | 借：半成品/产成品 / 贷：委外加工物资 + 应付加工费 | manufacturing | `docs/design/manufacturing/subcontracting.md` |
+| 销售运费 | FREIGHT | 借：销售费用-运费 / 贷：应付或银行存款 | logistics | `docs/design/logistics/state-machine.md` |
 
 ### 质量与异常业务类型
 
 | 业务单据 | businessType | 借贷方向（典型） | 触发域 | 设计文档 |
 |----------|--------------|------------------|--------|---------|
-| NCR 报废损失 | NCR_SCRAP | 借：营业外支出 / 贷：存货 | quality | `quality/state-machine.md` |
+| NCR 报废损失 | NCR_SCRAP | 借：营业外支出 / 贷：存货 | quality | `docs/design/quality/state-machine.md` |
 | 所有权转移 | OWNERSHIP_TRANSFER | 借：存货(自有) / 贷：应付-供应商 | inventory | `consignment.md` |
-| 内部调拨 | INTER_TRANSFER | 借：存货-调入方 / 贷：存货-调出方（内部交易） | inventory | `inventory/README.md` |
+| 内部调拨 | INTER_TRANSFER | 借：存货-调入方 / 贷：存货-调出方（内部交易） | inventory | `docs/design/inventory/README.md` |
 
 ### 人力资源业务类型
 
 | 业务单据 | businessType | 借贷方向（典型） | 触发域 | 设计文档 |
 |----------|--------------|------------------|--------|---------|
-| 薪酬计提 | SALARY | 借：管理费用-工资 / 贷：应付职工薪酬 | hr | `human-resource/README.md` |
-| 薪酬发放 | SALARY_PAYMENT | 借：应付职工薪酬 / 贷：银行存款 | hr | `human-resource/README.md` |
-| 社保缴纳 | SOCIAL_INSURANCE | 借：管理费用-社保 / 贷：银行存款（+个人部分挂其他应收款） | hr | `human-resource/README.md` |
+| 薪酬计提 | SALARY | 借：管理费用-工资 / 贷：应付职工薪酬 | hr | `docs/design/human-resource/README.md` |
+| 薪酬发放 | SALARY_PAYMENT | 借：应付职工薪酬 / 贷：银行存款 | hr | `docs/design/human-resource/README.md` |
+| 社保缴纳 | SOCIAL_INSURANCE | 借：管理费用-社保 / 贷：银行存款（+个人部分挂其他应收款） | hr | `docs/design/human-resource/README.md` |
 
 > 具体借贷科目取决于科目映射配置（见下文"科目映射"），上表是典型场景。新增业务类型时，必须在本表追加一行并更新对应设计文档。
 
@@ -554,7 +555,7 @@ VoucherBillR（业财回链）
 
 ## 跨法人内部交易凭证（A3）
 
-> A3 实现 [`multi-company.md §跨公司交易生命周期状态机`](../architecture/multi-company.md) 既定义的跨法人调拨凭证生成逻辑。跨法人调拨 `ErpInvTransferOrder.confirm` 后置经 finance SPI 生成配对内部销售/采购凭证；同法人保持现状（仅库存移动）。
+> A3 实现 [`multi-company.md §跨公司交易生命周期状态机`](../../architecture/multi-company.md) 既定义的跨法人调拨凭证生成逻辑。跨法人调拨 `ErpInvTransferOrder.confirm` 后置经 finance SPI 生成配对内部销售/采购凭证；同法人保持现状（仅库存移动）。
 
 ### 凭证生成路径（与 COMMITMENT 同型，不走 Provider 路由）
 
@@ -574,7 +575,7 @@ VoucherBillR（业财回链）
 
 ### PO/SO 触发路径扩展
 
-> 将 intercompany 凭证生成从单一 inventory transfer confirm 扩展至跨公司 PO/SO approve/reverseApprove。完整生命周期设计与决策记录见 [`multi-company.md §跨公司 PO/SO 触发路径`](../architecture/multi-company.md#跨公司-poso-触发路径-expand)。
+> 将 intercompany 凭证生成从单一 inventory transfer confirm 扩展至跨公司 PO/SO approve/reverseApprove。完整生命周期设计与决策记录见 [`multi-company.md §跨公司 PO/SO 触发路径`](../../architecture/multi-company.md#跨公司-poso-触发路径-expand)。
 
 **PO/SO 接入点表**：
 
@@ -610,7 +611,7 @@ VoucherBillR（业财回链）
 | 6 | 账户树显式定义（§3 #3：科目树 + 每交易引用账户） | **已覆盖** | `ErpMdSubject` 科目体系（master-data 域 ORM）+ 凭证模板机制（§凭证模板机制）+ 多套科目表并行（§多套科目表并行；跨账套科目转换 `translateFactsForSchema` `ErpFinPostingProcessor.java:701-756`）。 |
 | 7 | 查询引擎（§2 core 的类 SQL 账本查询；§3 #4） | **不适用（已归类）** | Nop EQL/BizQuery 平台能力已覆盖；roadmap §4.1「查询引擎（类 SQL 账本查询）｜beancount」行已裁决「对照确认不立项」，本节仅引用，不重复裁决。 |
 | 8 | 插件系统（§2 plugins：自动转账识别、汇率补全） | **已覆盖（形态不同）** | 扩展点为写库前校验/改写/拒绝管线 `IErpFinFactsValidator` + Provider SPI（§过账引擎）；「汇率补全」在本项目为有意裁决的**拒绝**语义——外币过账汇率缺失抛 `ERR_EXCHANGE_RATE_REQUIRED` 拒绝而非静默补默认值（RC-R1.42 守卫，见 §多币种处理），审计性强于自动补全。 |
-| 9 | 可审计性（§2 全文即账本；「GL 不可变 + 强制借贷平衡 + 全文即账本」定位） | **已覆盖（载体不同）** | 数据库账本 + 全程留痕：凭证 + 业财回链 `ErpFinVoucherBillR`（`erp-fin-dao/.../entity/ErpFinVoucherBillR.java`）+ posted 翻转（§稳定约束 vs 可配置策略「可审计」行，不可配）；过账/红冲失败经 `ErpFinPostingExceptionRecorder`（`posting/ErpFinPostingExceptionRecorder.java:43`）落异常工作台（owner doc `posting-log.md §过账异常处置`）；监听者派发失败 try/catch 隔离并记录（`dispatchReversalEvent`/`recordListenerFailures`，`ErpFinPostingProcessor.java:379-434`）；traceId 端到端追踪 + `timeStage` 各阶段结构化日志（`posting-log.md §运行监控指标`）。 |
+| 9 | 可审计性（§2 全文即账本；「GL 不可变 + 强制借贷平衡 + 全文即账本」定位） | **已覆盖（载体不同）** | 数据库账本 + 全程留痕：凭证 + 业财回链 `ErpFinVoucherBillR`（`erp-fin-dao/.../entity/ErpFinVoucherBillR.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->）+ posted 翻转（§稳定约束 vs 可配置策略「可审计」行，不可配）；过账/红冲失败经 `ErpFinPostingExceptionRecorder`（`posting/ErpFinPostingExceptionRecorder.java:43`）落异常工作台（owner doc `posting-log.md §过账异常处置`）；监听者派发失败 try/catch 隔离并记录（`dispatchReversalEvent`/`recordListenerFailures`，`ErpFinPostingProcessor.java:379-434`）；traceId 端到端追踪 + `timeStage` 各阶段结构化日志（`posting-log.md §运行监控指标`）。 |
 
 ### 对照结论
 

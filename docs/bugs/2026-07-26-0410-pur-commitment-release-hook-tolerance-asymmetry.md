@@ -11,7 +11,7 @@
 
 ## 根因
 
-`ErpPurOrderProcessor.runCommitmentReleaseHook`（`module-purchase/erp-pur-service/.../processor/ErpPurOrderProcessor.java` 原行 239-245）直接调 `budgetCommitmentBiz.release(...)` 无 try-catch，与销售侧 `ErpSalOrderProcessor.runCommitmentReleaseHook:359-370`（有 try-catch）不对称。
+`ErpPurOrderProcessor.runCommitmentReleaseHook`（`module-purchase/erp-pur-service/.../processor/ErpPurOrderProcessor.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> 原行 239-245）直接调 `budgetCommitmentBiz.release(...)` 无 try-catch，与销售侧 `ErpSalOrderProcessor.runCommitmentReleaseHook:359-370`（有 try-catch）不对称。
 
 不对称的来源：A2 承付落地（plan 2026-07-21-1206-2）的 release-on-cancel hook 设计本意是"无原凭证静默跳过（容错路径）"，但采购 hook 实现遗漏了 try-catch；销售扩展（plan 2026-07-24-1351-3）落地时正确镜像了"容错路径"语义。两域同时存在 latent defect，但因 config 默认关闭 + 既有 e2e 套件无 `runP2pChain` 后 `ErpPurOrder__reverseApprove` 的 spec（grep 全无命中），缺陷在全量门控下未暴露。
 

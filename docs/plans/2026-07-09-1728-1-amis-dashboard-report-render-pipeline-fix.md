@@ -34,7 +34,7 @@
 **缺陷 B — 报表渲染容器接线缺失（P1，已确认）**
 
 - 根因：24 张报表 page.yaml 的「渲染报表」button 仅 `actionType: ajax` 触发 `ErpXxxReport__renderHtml` GraphQL 调用（后端正确计算返回 HTML），但**缺少响应管线**将 ajax 响应的 `reportHtml` 经 `setVariable` → `setValue target reportContainer` 注入 html 容器；响应被丢弃，容器 `html: ""` 静态空。
-- 接线范式（正确）：`module-finance/erp-fin-web/.../report/balance-sheet.page.yaml` 渲染 button 含 `onEvent.click.actions`（`setVariable reportHtml=${event.data.result}` → `setValue target reportContainer value.html=${reportHtml}`）。接线标记为 `onEvent`：`rg -l 'onEvent' module-*/erp-*-web/src/main/resources/_vfs/**/report/*.page.yaml` 仅 1 命中（balance-sheet）；等价核实 `rg -l 'target:.*"reportContainer"|reportHtml'` 同样仅 1 命中（注意：仅按 `reportContainer|reportHtml` 字面搜索会命中全部 24 文件，因每张报表均定义 `id: reportContainer` 容器，非接线证据）。
+- 接线范式（正确）：`module-finance/erp-fin-web/.../report/balance-sheet.page.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> 渲染 button 含 `onEvent.click.actions`（`setVariable reportHtml=${event.data.result}` → `setValue target reportContainer value.html=${reportHtml}`）。接线标记为 `onEvent`：`rg -l 'onEvent' module-*/erp-*-web/src/main/resources/_vfs/**/report/*.page.yaml` 仅 1 命中（balance-sheet）；等价核实 `rg -l 'target:.*"reportContainer"|reportHtml'` 同样仅 1 命中（注意：仅按 `reportContainer|reportHtml` 字面搜索会命中全部 24 文件，因每张报表均定义 `id: reportContainer` 容器，非接线证据）。
 - 受影响：23/24 报表 page.yaml（finance income-statement/cash-flow/period-close/ar-ap-aging + 全域其余 ast/inv/prj/mfg/mnt/qa/crm/cs/hr/md 域报表）。
 
 **现有验证资产**
@@ -130,7 +130,7 @@ Exit Criteria:
 ### Phase 2 - 修复看板 `$var` 损坏并升级数值断言
 
 Status: completed
-Targets: 8 参数化看板 `module-*/erp-*-web/.../pages/dashboard/main.page.yaml`（finance/sales/purchase/inventory/assets/manufacturing/maintenance/quality）+ projects 看板 `grossMarginService`（`module-projects/erp-prj-web/.../pages/dashboard/main.page.yaml`）；`tests/e2e/visual/dashboards.visual.spec.ts`
+Targets: 8 参数化看板 `module-*/erp-*-web/.../pages/dashboard/main.page.yaml`（finance/sales/purchase/inventory/assets/manufacturing/maintenance/quality）+ projects 看板 `grossMarginService`（`module-projects/erp-prj-web/.../pages/dashboard/main.page.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->）；`tests/e2e/visual/dashboards.visual.spec.ts`
 Skill: `nop-frontend-dev`
 
 - Item Types: `Fix | Add`

@@ -67,7 +67,7 @@ Exit Criteria:
 ### Phase 2 - NEGOTIATION→TERMINATED 迁移实现（P1-MA2-072）
 
 Status: completed
-Targets: `module-contract/erp-ct-service/.../entity/ErpCtContractBizModel.java`、`IErpCtContractBiz`、`docs/design/contract/state-machine.md`
+Targets: `module-contract/erp-ct-service/.../entity/ErpCtContractBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->、`IErpCtContractBiz`、`docs/design/contract/state-machine.md`
 Skill: `nop-backend-dev`
 
 - Item Types: `Fix | Add`

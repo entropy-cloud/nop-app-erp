@@ -107,10 +107,10 @@ docs/audits/check/<YYYY-MM-DD-HHmm>-<mission-name>/<mission-name>-index.md
 ```
 
 **示例**：
-- `docs/audits/check/2026-08-28-0930-ai-check-r2/ck-finance-posting.md`
-- `docs/audits/check/2026-08-28-0930-ai-check-r2/ck-mfg-workorder.md`
-- `docs/audits/check/2026-08-28-0930-ai-check-r2/ai-check-r2-index.md`
-- `docs/audits/check/2026-09-15-1400-ai-check-r3/ck-finance-posting.md`（同一 mission 第三轮，**绝不**覆盖 08-28 的目录）
+- `docs/audits/check/2026-08-28-0930-ai-check-r2/ck-finance-posting.md` <!-- doc-ref: example reason="历史/示例路径，目标已不存在" -->
+- `docs/audits/check/2026-08-28-0930-ai-check-r2/ck-mfg-workorder.md` <!-- doc-ref: example reason="历史/示例路径，目标已不存在" -->
+- `docs/audits/check/2026-08-28-0930-ai-check-r2/ai-check-r2-index.md` <!-- doc-ref: example reason="历史/示例路径，目标已不存在" -->
+- `docs/audits/check/2026-09-15-1400-ai-check-r3/ck-finance-posting.md` <!-- doc-ref: example reason="历史/示例路径，目标已不存在" -->（同一 mission 第三轮，**绝不**覆盖 08-28 的目录）
 
 **纪要要求**：
 
@@ -285,7 +285,7 @@ docs/audits/check/<YYYY-MM-DD-HHmm>-<mission-name>/<mission-name>-index.md
 如果项目**没有运行** ai-check mission：
 
 - 本 skill 产出的 finding 仍登记到 ai-check-index（这是项目通用索引）
-- 但修复需要新建一个 roadmap + mission（如 `docs/backlog/audit-remediation-round-N-roadmap.md` + `missions/audit-remediation-round-N.json`），使用 `audit-remediation-roadmap-authoring-prompt` 设计
+- 但修复需要新建一个 roadmap + mission（如 `docs/backlog/audit-remediation-round-N-roadmap.md` <!-- doc-ref: example reason="历史/示例路径，目标已不存在" --> + `missions/audit-remediation-round-N.json` <!-- doc-ref: example reason="上游模板/引擎路径，非本仓文件" -->），使用 `audit-remediation-roadmap-authoring-prompt` 设计
 - 或纳入下一个 mission 的 backlog（参考项目具体 mission driver 配置）
 
 ## 步骤 6 — 自检（产出前强制）

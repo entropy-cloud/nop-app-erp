@@ -23,7 +23,7 @@
 ## 按严重性排序的发现（本审计新增，全部 P2）
 
 - **[P2] `job-scheduling.md` 漏登记生产 nop-job `erp-fin-ap-doc-processing`**——owner-doc 注册面缺口，同批两作业注册纪律不一致。
-  `docs/architecture/job-scheduling.md` 全文 grep「ap-doc / ap-document / 摄取 / 文档管道」零命中，而 E3.5 已落地生产作业三件套（`app-erp-all/.../job/conf/erp-fin-ap-doc-processing.job.yaml`（cron 每 5 分钟，`@cfg:...|false` 默认关）+ `fin/ap-document.batch.xml`）。同批 E3.2 的 `erp-inv-stock-check` 已按规矩登记 §3.3 REGISTERED→WIRED（job-scheduling.md:131），E3.5 作业却未登记——job-scheduling.md 是调度真相源 owner doc，缺行将使后续调度审计/去重决策失去事实基础（含 `nop.job.erp-fin-ap-doc-processing.enabled/.cron-expr` 两个部署键无处可查）。E3 计划 Phase 6/Phase 8 的文档对齐清单均未列 job-scheduling.md，属计划自身遗漏。（维度：owner-doc 对齐）
+  `docs/architecture/job-scheduling.md` 全文 grep「ap-doc / ap-document / 摄取 / 文档管道」零命中，而 E3.5 已落地生产作业三件套（`app-erp-all/.../job/conf/erp-fin-ap-doc-processing.job.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（cron 每 5 分钟，`@cfg:...|false` 默认关）+ `fin/ap-document.batch.xml`）。同批 E3.2 的 `erp-inv-stock-check` 已按规矩登记 §3.3 REGISTERED→WIRED（job-scheduling.md:131），E3.5 作业却未登记——job-scheduling.md 是调度真相源 owner doc，缺行将使后续调度审计/去重决策失去事实基础（含 `nop.job.erp-fin-ap-doc-processing.enabled/.cron-expr` 两个部署键无处可查）。E3 计划 Phase 6/Phase 8 的文档对齐清单均未列 job-scheduling.md，属计划自身遗漏。（维度：owner-doc 对齐）
 
 - **[P2] 设计路由层 README「暂不编码」标注陈旧 ×6**——E1 七份设计文档中五份已随 E3 实现，README 索引仍标「暂不编码」。
   `docs/design/README.md:40-41`（ai-native-interface / dashboard-semantic-layer）、`docs/design/finance/README.md:116`（document-driven-ap-automation）、`docs/design/aps/README.md:91`（constraint-based-planning）、`docs/design/inventory/README.md:131`（audit-snapshot-cycle-count）、`docs/design/assets/README.md:80`（audit-trail-and-custom-fieldsets）均停留在「2026-08-12 批次，暂不编码」，而对应落地策略表/roadmap 已 done（2026-08-26/27）。E3 Phase 8 更新了 6 份 owner doc 正文 + roadmap + mission JSON，却漏掉路由层 README——`docs/design/README.md §业务域设计文档` 是 index.md 点名的权威域表，读者按它路由会得出「设计-only」错误结论（lesson 13「owner doc 表述过时未随实现更新」同族）。（维度：owner-doc 对齐 / 路由）
@@ -42,7 +42,7 @@
 
 ### Watch-only（已由多面审计 P2-16 登记，本审计复核仍在，不重复计数）
 
-- 工作树遗留：`module-projects/erp-prj-service/_cases/.../TestErpPrjDummyProbe/` + `cases-retention.bak/` 未跟踪脚手架；5 个 ai-check docs 修改未提交（属另一 mission 流）。
+- 工作树遗留：`module-projects/erp-prj-service/_cases/.../TestErpPrjDummyProbe/` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> + `cases-retention.bak/` 未跟踪脚手架；5 个 ai-check docs 修改未提交（属另一 mission 流）。
 
 ## 已知失败模式 13 项针对性扫描结论
 

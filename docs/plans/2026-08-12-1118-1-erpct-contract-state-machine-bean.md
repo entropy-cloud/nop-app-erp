@@ -59,7 +59,7 @@
 ### Phase 1 - ErpCtContractStateMachine Bean + 注册 + 层 1 矩阵完备性测试
 
 Status: completed
-Targets: `module-contract/erp-ct-service/src/main/java/app/erp/ct/service/statemachine/ErpCtContractStateMachine.java`（新）；`module-contract/erp-ct-service/src/main/resources/_vfs/erp/ct/beans/app-service.beans.xml`（追加 Bean 注册）；`module-contract/erp-ct-service/src/test/java/.../statemachine/TestErpCtContractStateMachineMatrix.java`（新，层 1）
+Targets: `module-contract/erp-ct-service/src/main/java/app/erp/ct/service/statemachine/ErpCtContractStateMachine.java`（新）；`module-contract/erp-ct-service/src/main/resources/_vfs/erp/ct/beans/app-service.beans.xml`（追加 Bean 注册）；`module-contract/erp-ct-service/src/test/java/.../statemachine/TestErpCtContractStateMachineMatrix.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（新，层 1）
 Skill: `nop-backend-dev`（Bean 形状/注册）+ `nop-testing`（层 1 表驱动测试）
 
 - Item Types: `Add | Decision | Proof`

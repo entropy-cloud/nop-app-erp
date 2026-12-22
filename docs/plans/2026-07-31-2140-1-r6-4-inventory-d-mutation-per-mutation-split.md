@@ -64,7 +64,7 @@
 ### Phase 1 - 类别 A facade D-mutation 拆分（4 facade → 10 per-mutation Processor）+ BizModel 重配线
 
 Status: completed
-Targets: `module-inventory/erp-inv-service/.../processor/ErpInv{CostAdjust,LandedCost,OwnershipTransfer,StockMove}*Processor.java`（新建 10 文件）；4 facade 瘦身/保留-helper；4 BizModel @BizMutation D-mutation 重配线；`.../_vfs/erp/inv/beans/app-service.beans.xml` 注册新 bean
+Targets: `module-inventory/erp-inv-service/.../processor/ErpInv{CostAdjust,LandedCost,OwnershipTransfer,StockMove}*Processor.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（新建 10 文件）；4 facade 瘦身/保留-helper；4 BizModel @BizMutation D-mutation 重配线；`.../_vfs/erp/inv/beans/app-service.beans.xml` 注册新 bean
 Skill: `nop-backend-dev`
 
 - Item Types: `Add | Decision | Proof`
@@ -99,7 +99,7 @@ Exit Criteria:
 ### Phase 2 - 类别 B BizModel 内联 mutation 拆分（1 BizModel → 1 per-mutation Processor）+ 域回归
 
 Status: completed
-Targets: `module-inventory/erp-inv-service/.../processor/ErpInvTransferOrderConfirmProcessor.java`（新建）；`.../service/entity/ErpInvTransferOrderBizModel.java` 改单行委托
+Targets: `module-inventory/erp-inv-service/.../processor/ErpInvTransferOrderConfirmProcessor.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（新建）；`.../service/entity/ErpInvTransferOrderBizModel.java` 改单行委托
 Skill: `nop-backend-dev`
 
 - Item Types: `Add | Proof`

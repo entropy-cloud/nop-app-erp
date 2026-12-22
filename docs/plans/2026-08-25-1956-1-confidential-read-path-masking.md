@@ -52,7 +52,7 @@ Targets: `ErpHrReportBizModel.java`、`ErpMdReportBizModel.java`、`ErpMfgCostRo
 ## Phase 2 — 三站点 masking + E4.2 披露审计落地
 
 Skill: nop-backend-dev
-Targets: `module-hr/erp-hr-service/.../report/ErpHrReportBizModel.java`、`module-master-data/erp-md-service/.../report/ErpMdReportBizModel.java`、`module-manufacturing/erp-mfg-service/.../entity/ErpMfgCostRollupBizModel.java`
+Targets: `module-hr/erp-hr-service/.../report/ErpHrReportBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->、`module-master-data/erp-md-service/.../report/ErpMdReportBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->、`module-manufacturing/erp-mfg-service/.../entity/ErpMfgCostRollupBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->
 
 - Item Types: `Fix | Add`
 

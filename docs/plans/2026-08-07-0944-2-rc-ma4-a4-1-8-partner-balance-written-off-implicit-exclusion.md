@@ -21,8 +21,8 @@
 - **需求契约（L1 权威）**：`docs/design/finance/use-cases.md:147` UC-FIN-08 断言③——「往来单位.应收余额 = Σ发票 − Σ核销 − Σ红字」。状态轴 `use-cases.md:11` 含 WRITTEN_OFF（已坏账核销）。隐含契约：已坏账核销项（openAmount=0）不应再计入应收余额。L2（`ar-ap-reconciliation.md §余额计算`）Σ openAmount 实现该恒等式。
 
 - **实现现状（L3，实测锚点，本计划起草时核实）**：
-  - 往来余额刷新：`module-finance/erp-fin-service/.../service/reconciliation/PartnerBalanceUpdater.java` `refresh:33-44`（partner.receivableBalance = sumOpen(RECEIVABLE) / payableBalance = sumOpen(PAYABLE)）/ `sumOpen:46-62`（`q.addFilter(notIn("status", [SETTLED, CANCELLED])):51-52`，Σ openAmountFunctional）——**未显式排除 WRITTEN_OFF**。
-  - 坏账核销生效：`module-finance/erp-fin-service/.../service/processor/ErpFinBadDebtProcessor.java` `executeWriteOff:163-182`（validateAmount :165 → settled+=amount :166-167 → **open-=amount :168-169** → **status=WRITTEN_OFF :170** → 凭证 :173-181）。
+  - 往来余额刷新：`module-finance/erp-fin-service/.../service/reconciliation/PartnerBalanceUpdater.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> `refresh:33-44`（partner.receivableBalance = sumOpen(RECEIVABLE) / payableBalance = sumOpen(PAYABLE)）/ `sumOpen:46-62`（`q.addFilter(notIn("status", [SETTLED, CANCELLED])):51-52`，Σ openAmountFunctional）——**未显式排除 WRITTEN_OFF**。
+  - 坏账核销生效：`module-finance/erp-fin-service/.../service/processor/ErpFinBadDebtProcessor.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> `executeWriteOff:163-182`（validateAmount :165 → settled+=amount :166-167 → **open-=amount :168-169** → **status=WRITTEN_OFF :170** → 凭证 :173-181）。
   - 金额守卫：`ErpFinBadDebtProcessor.validateAmount:285-294`——`amount.signum() <= 0` 抛 `ERR_BAD_DEBT_AMOUNT_INVALID` :287；`amount > openAmountFunctional` 抛 `ERR_BAD_DEBT_AMOUNT_OVER_OPEN` :289-292。
   - **边界场景（本验证对象）**：PARTIAL 辅助账项（settled < total，open > 0）执行 writeOff(amount=剩余 open) → executeWriteOff:168 open-=amount 使 open 归零 → status=WRITTEN_OFF。此时 sumOpen 查询含该 WRITTEN_OFF 项但贡献 0 → 余额正确。**静态推理成立**（validateAmount 守卫 amount ≤ open + open-=amount 归零），但运行时边界（PARTIAL→WRITTEN_OFF）未单独测试覆盖。
 

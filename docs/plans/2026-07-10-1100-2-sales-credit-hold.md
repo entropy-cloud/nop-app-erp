@@ -10,8 +10,8 @@
 
 ### 已实现
 
-- **信用额度校验 `CreditLimitChecker`**（271 行）：三级策略（SOFT_WARNING/HARD_BLOCK/SPECIAL_APPROVAL）+ 多币种本位币折算 + AR 未核销余额纳入 + 超额度通知。`module-sales/erp-sal-service/.../entity/CreditLimitChecker.java`
-- **唯一调用点**：`ErpSalOrderProcessor.validateBusinessRulesForApprove`（L158），订单审核 SUBMITTED→APPROVED 时调用。`module-sales/erp-sal-service/.../processor/ErpSalOrderProcessor.java`
+- **信用额度校验 `CreditLimitChecker`**（271 行）：三级策略（SOFT_WARNING/HARD_BLOCK/SPECIAL_APPROVAL）+ 多币种本位币折算 + AR 未核销余额纳入 + 超额度通知。`module-sales/erp-sal-service/.../entity/CreditLimitChecker.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->
+- **唯一调用点**：`ErpSalOrderProcessor.validateBusinessRulesForApprove`（L158），订单审核 SUBMITTED→APPROVED 时调用。`module-sales/erp-sal-service/.../processor/ErpSalOrderProcessor.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->
 - **配置项**：`erp-sal.credit-check-level`（默认 SOFT_WARNING）、`erp-sal.credit-check-include-ar`（默认 true）、`erp-sal.credit-check-ar-fallback`（默认 true）、`erp-sal.credit-notify-enabled`（默认 true）。`ErpSalConstants.java:44-62`
 - **错误码**：`ERR_CREDIT_LIMIT_EXCEEDED`、`ERR_CREDIT_SPECIAL_APPROVAL_REQUIRED`。`ErpSalErrors.java:86-92`
 - **测试覆盖**：`TestErpSalOrderApproval`（三级策略）、`TestErpSalQuotationToOrder`（信用校验）、`TestErpSalCreditNotify`（通知）

@@ -37,7 +37,7 @@
 
 1. **paymentMode 决定对方科目**：`own_account`（员工垫付）→ 应付-员工；`company_account`（公司直付）→ 银行待结算（🟢 Odoo `hr_expense.py:1780-1805` `_get_expense_account_destination`，`hr_expense.py:244-253`）。
 2. **价税分离三件套**：每行 untaxed/tax/total 分列，便于进项税抵扣（🟢 Odoo `hr_expense.py:154-187`）。
-3. **项目/成本中心作为报销行原生维度**：直接挂 `projectId`/`costCenterId`（🟢 Odoo `_inherit=['analytic.mixin']`），作为成本归集来源（消除与 `projects/cost-collection.md` 的不一致）。
+3. **项目/成本中心作为报销行原生维度**：直接挂 `projectId`/`costCenterId`（🟢 Odoo `_inherit=['analytic.mixin']`），作为成本归集来源（消除与 `docs/design/projects/cost-collection.md` 的不一致）。
 4. **借款科目方向 = 其他应收款-员工预支**（**非应付**，方向相反）——预付款单独科目，不污染应收应付余额（🟢 ERPNext `payment_entry.py:235-274` `book_advance_payments_in_separate_party_account`）。
 5. **还款用凭证承载**（原"复用 `ErpFinPayment`"已演进）：借款还款不建独立还款单，现金还款直接生成 `ErpFinVoucher`（`EMPLOYEE_ADVANCE_SETTLE`）凭证，经业财回链关联源借款单（🟢 frappe/hrms `employee_advance.py:328-394` `make_return_entry` 凭证承载模式）。原 ERPNext `payment_entry.py:548` 复用 Payment Entry 的前提（通用 finance 付款实体）在本仓不成立。
 
@@ -174,7 +174,7 @@
 
 | 对端 | 协作内容 |
 |---|---|
-| projects | 报销行 `projectId` 归集项目成本（消除 `projects/cost-collection.md` 的悬空引用） |
+| projects | 报销行 `projectId` 归集项目成本（消除 `docs/design/projects/cost-collection.md` 的悬空引用） |
 | finance/budget | APPROVED 前同步调 `IErpFinBudgetControlBiz.check(subjectId, costCenterId, periodId, amount, sourceBill)`（见 `budget.md:74`），BLOCKED 则阻断审核 |
 | finance/reconciliation | 借款还款通过 `ErpFinReconciliation`（`sourceBillType=EMPLOYEE_ADVANCE`）核销，复用 AR/AP 核销机制 |
 | master-data | 员工/部门主数据 |

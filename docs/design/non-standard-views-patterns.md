@@ -1,3 +1,4 @@
+<!-- timeliness: allow reason="规范性机制文档内嵌 gotcha/演进时间线，与机制正文强耦合；历史条目经 WI17 盘点豁免，时间线正文不可迁移（迁移会断开机制上下文）" -->
 # F13 非标准视图模式（看板 / 时间线 / 日历）
 
 > 设计 owner doc。**稳定产品基线**，非迁移历史或执行状态。
@@ -29,13 +30,13 @@
 
 | # | 域 | 页面 | 类型 | 文件 |
 |---|---|------|------|------|
-| 1 | crm | 商机看板 | 看板（动态列） | `module-crm/erp-crm-web/.../pages/ErpCrmLead/opportunity-kanban.page.yaml` |
-| 2 | cs | 工单看板 | 看板（固定 6 列） | `module-cs/erp-cs-web/.../pages/ErpCsTicket/kanban.page.yaml` |
-| 3 | projects | 任务看板 | 看板（固定 4 列） | `module-projects/erp-prj-web/.../pages/ErpPrjTask/kanban.page.yaml` |
-| 4 | crm | 活动时间线 | 时间线（原生） | `module-crm/erp-crm-web/.../pages/ErpCrmActivity/timeline.page.yaml` |
-| 5 | cs | 工单操作时间线 | 时间线（原生） | `module-cs/erp-cs-web/.../pages/ErpCsTicketAction/timeline.page.yaml` |
-| 6 | crm | 活动日历 | 日历（原生） | `module-crm/erp-crm-web/.../pages/ErpCrmActivity/calendar.page.yaml` |
-| 7 | hr | 团队休假日历 | 日历矩阵（custom table） | `module-hr/erp-hr-web/.../pages/ErpHrLeaveRequest/team-vacation-calendar.page.yaml` |
+| 1 | crm | 商机看板 | 看板（动态列） | `module-crm/erp-crm-web/.../pages/ErpCrmLead/opportunity-kanban.page.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> |
+| 2 | cs | 工单看板 | 看板（固定 6 列） | `module-cs/erp-cs-web/.../pages/ErpCsTicket/kanban.page.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> |
+| 3 | projects | 任务看板 | 看板（固定 4 列） | `module-projects/erp-prj-web/.../pages/ErpPrjTask/kanban.page.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> |
+| 4 | crm | 活动时间线 | 时间线（原生） | `module-crm/erp-crm-web/.../pages/ErpCrmActivity/timeline.page.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> |
+| 5 | cs | 工单操作时间线 | 时间线（原生） | `module-cs/erp-cs-web/.../pages/ErpCsTicketAction/timeline.page.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> |
+| 6 | crm | 活动日历 | 日历（原生） | `module-crm/erp-crm-web/.../pages/ErpCrmActivity/calendar.page.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> |
+| 7 | hr | 团队休假日历 | 日历矩阵（custom table） | `module-hr/erp-hr-web/.../pages/ErpHrLeaveRequest/team-vacation-calendar.page.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> |
 
 **Non-Goals**：
 - 经营看板（dashboard）类视图——见 `docs/design/page-structure-patterns.md` §3

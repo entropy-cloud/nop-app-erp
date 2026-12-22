@@ -48,7 +48,7 @@
 ### P3-CK-common-004（D10）defaultNotFoundException 只绑 bizObjId 不绑 bizObjName——67 站点错误消息渲染字面量 `{bizObjName}` 占位符
 
 - **控制点**：`app/erp/common/service/AbstractProcessor.java#defaultNotFoundException` L87-90（`new NopException(ErpCommonErrors.ERR_ENTITY_NOT_FOUND).param(ErpCommonErrors.ARG_BIZ_OBJ_ID, id);`——模板 `"实体不存在：{bizObjName}#{bizObjId}"` 的 `ARG_BIZ_OBJ_NAME`（ErpCommonErrors L12）从未赋值）
-- **证据**：平台源码实证 `ErrorMessageManager.resolveDescription`（nop-entropy `nop-kernel/nop-core/.../ErrorMessageManager.java` L144-156）：`if (!params.containsKey(name)) return "{" + name + "}"`——缺参渲染为**字面量花括号**。消费面 grep：`defaultNotFoundException(id)` 共 **67 处**（assets 30 / finance 20 / inventory 7 / quality 5 / projects 4 / crm 1），这些域的「实体不存在」报错全部呈现为 `实体不存在：{bizObjName}#123`——实体类型信息丢失 + 模板泄漏到客户端。
+- **证据**：平台源码实证 `ErrorMessageManager.resolveDescription`（nop-entropy `nop-kernel/nop-core/.../ErrorMessageManager.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> L144-156）：`if (!params.containsKey(name)) return "{" + name + "}"`——缺参渲染为**字面量花括号**。消费面 grep：`defaultNotFoundException(id)` 共 **67 处**（assets 30 / finance 20 / inventory 7 / quality 5 / projects 4 / crm 1），这些域的「实体不存在」报错全部呈现为 `实体不存在：{bizObjName}#123`——实体类型信息丢失 + 模板泄漏到客户端。
 - **问题**：D10 错误信息质量（无数据损坏；排错面退化）。
 - **建议修复方向**：`defaultNotFoundException` 增 `bizObjName` 参数（子类可从 `bizObjName` 字段/实体类名传入），或模板去掉 `{bizObjName}` 段。
 - **arm-index 裁决**：新增（arm-index「bizObjName/ERR_ENTITY_NOT_FOUND」零命中）。
@@ -79,8 +79,8 @@
 
 ### P3-CK-common-008（D3）9 个文件残留「共享骨架 reverseApprove→SUBMITTED 为已确认 live 缺陷」陈旧 javadoc——骨架已于 2026-08-14 修复为 REJECTED，注释反向误导修复阶段
 
-- **控制点 A**：`module-purchase/.../statemachine/ErpPurOrderApprovalStateMachine.java` L29 与 `module-sales/.../statemachine/ErpSalOrderApprovalStateMachine.java` L29（「共享骨架 `AbstractReverseApproveProcessor.doReverseApprove`→SUBMITTED 为已确认 live 缺陷……移交显式 successor」）+ `ErpPurOrderReverseApproveProcessor.java` L21 / `ErpSalOrderReverseApproveProcessor.java` L21（「骨架→SUBMITTED 对 Order 为经覆写绕过的死路径」）——同型文本另见 pur `ErpPurReceiveApprovalStateMachine`/`ErpPurRequisitionApprovalStateMachine`/`ErpPurRequisitionReverseApproveProcessor`、sal `ErpSalDeliveryApprovalStateMachine`/`ErpSalQuotationReverseApproveProcessor`，共 **9 文件**
-- **控制点 B（事实）**：`module-common-service/.../AbstractReverseApproveProcessor.java` L38-42/L64-66——`doReverseApprove` 写 `rejectedStatus()`，默认 `return "REJECTED"`，**已合规 `domain-design-guidelines.md §16.4`**；grep 实证无任何子类 override `rejectedStatus()` 返回 SUBMITTED。git 实证：commit `4dab22be3`（2026-08-14，「反审核共享骨架 §16.4 合规化修复」）已落地，但 9 处 javadoc 未随修更新。
+- **控制点 A**：`module-purchase/.../statemachine/ErpPurOrderApprovalStateMachine.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> L29 与 `module-sales/.../statemachine/ErpSalOrderApprovalStateMachine.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> L29（「共享骨架 `AbstractReverseApproveProcessor.doReverseApprove`→SUBMITTED 为已确认 live 缺陷……移交显式 successor」）+ `ErpPurOrderReverseApproveProcessor.java` L21 / `ErpSalOrderReverseApproveProcessor.java` L21（「骨架→SUBMITTED 对 Order 为经覆写绕过的死路径」）——同型文本另见 pur `ErpPurReceiveApprovalStateMachine`/`ErpPurRequisitionApprovalStateMachine`/`ErpPurRequisitionReverseApproveProcessor`、sal `ErpSalDeliveryApprovalStateMachine`/`ErpSalQuotationReverseApproveProcessor`，共 **9 文件**
+- **控制点 B（事实）**：`module-common-service/.../AbstractReverseApproveProcessor.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> L38-42/L64-66——`doReverseApprove` 写 `rejectedStatus()`，默认 `return "REJECTED"`，**已合规 `domain-design-guidelines.md §16.4`**；grep 实证无任何子类 override `rejectedStatus()` 返回 SUBMITTED。git 实证：commit `4dab22be3`（2026-08-14，「反审核共享骨架 §16.4 合规化修复」）已落地，但 9 处 javadoc 未随修更新。
 - **证据**：影响面在修复阶段：按注释检索会得出「骨架仍有 live 缺陷 + Order/Requisition 靠覆写绕过」的错误结论（实际骨架与覆写现已同为 REJECTED，覆写变为冗余但无害）；审计/复审者会被误导。
 - **问题**：D3 状态机契约的代码内文档漂移（代码本身正确——见「验证为正确」节）。
 - **建议修复方向**：9 处 javadoc 更新为「骨架已合规 §16.4（commit 4dab22be3）」；可顺带裁决是否回收各子类冗余覆写。

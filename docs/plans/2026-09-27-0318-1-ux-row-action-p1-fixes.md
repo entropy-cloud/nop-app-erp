@@ -121,7 +121,7 @@ Exit Criteria:
 
 - [x] 范围内行为完成（7 处 Fix 全落地）
 - [x] 相关文档对齐（`docs/logs/2026/09-27.md` 登记；分析报告 §3.1 表回填修复状态）
-- [x] 已运行验证：5 文件 xmllint + `npm run validate:flux` 重跑后按 `_tmp/flux-page-validation-report.json` 对照 **error 零新增（325 基线口径，`docs/architecture/flux-page-export-and-validation.md` §7）** + `mvn clean install -DskipTests` BUILD SUCCESS + `bash docs/audits/nop-compliance-checker.sh` 无基线漂移
+- [x] 已运行验证：5 文件 xmllint + `npm run validate:flux` 重跑后按 `_tmp/flux-page-validation-report.json` <!-- doc-ref: example reason="运行期产物，不入仓库" --> 对照 **error 零新增（325 基线口径，`docs/architecture/flux-page-export-and-validation.md` §7）** + `mvn clean install -DskipTests` BUILD SUCCESS + `bash docs/audits/nop-compliance-checker.sh` 无基线漂移
 - [x] 无范围内项目降级为 deferred/follow-up
 - [x] 独立草案审查已完成并记录
 - [x] 文本一致性已验证：状态、阶段、门控和日志都一致

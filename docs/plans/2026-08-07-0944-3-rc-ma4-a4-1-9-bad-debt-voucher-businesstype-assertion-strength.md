@@ -22,8 +22,8 @@
 - **需求契约（L1 权威）**：`docs/design/finance/use-cases.md` 状态轴 `use-cases.md:11` WRITTEN_OFF + UC-FIN-08（核销不直接产 GL 凭证）。坏账核销凭证经 owner doc `bad-debt.md §步骤3` 描述（借Allowance/贷AR，不进 P&L）。**L1 未显式要求凭证 businessType 枚举断言**（businessType 是过账引擎路由维度，非 L1 验收标准）。L2（`bad-debt.md §步骤3`）描述凭证科目结构，未规定 businessType 枚举契约。
 
 - **实现现状（L3，实测锚点，本计划起草时核实）**：
-  - 凭证 businessType 写入点：`module-finance/erp-fin-service/.../service/processor/ErpFinBadDebtProcessor.java` `executeWriteOff:163-182` → `writeBadDebtVoucher(debt, item, ErpFinBusinessType.BAD_DEBT_WRITE_OFF, "坏账核销", lines):180`（businessType 显式传 `BAD_DEBT_WRITE_OFF`）。
-  - 测试断言点：`module-finance/erp-fin-service/src/test/java/.../entity/TestErpFinBadDebt.java` `testWriteOffSetsStatusAndVoucherNoPL:140-174`——断言 approvalStatus / voucherId / status==WRITTEN_OFF / openAmount==0 / settledAmount==500 / 凭证行 借Allowance(DEBIT)/贷AR(CREDIT) / 无 6701；**未断言 voucher.businessType==BAD_DEBT_WRITE_OFF**。
+  - 凭证 businessType 写入点：`module-finance/erp-fin-service/.../service/processor/ErpFinBadDebtProcessor.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> `executeWriteOff:163-182` → `writeBadDebtVoucher(debt, item, ErpFinBusinessType.BAD_DEBT_WRITE_OFF, "坏账核销", lines):180`（businessType 显式传 `BAD_DEBT_WRITE_OFF`）。
+  - 测试断言点：`module-finance/erp-fin-service/src/test/java/.../entity/TestErpFinBadDebt.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> `testWriteOffSetsStatusAndVoucherNoPL:140-174`——断言 approvalStatus / voucherId / status==WRITTEN_OFF / openAmount==0 / settledAmount==500 / 凭证行 借Allowance(DEBIT)/贷AR(CREDIT) / 无 6701；**未断言 voucher.businessType==BAD_DEBT_WRITE_OFF**。
   - businessType 枚举：`ErpFinBusinessType.BAD_DEBT_WRITE_OFF`（坏账核销专用 businessType，过账引擎路由用）。
 
 - **既有证据（复用输入）**：

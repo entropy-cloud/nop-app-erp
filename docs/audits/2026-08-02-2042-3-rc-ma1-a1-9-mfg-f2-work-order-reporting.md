@@ -126,10 +126,10 @@ STOCK_PARTIAL → 可迁移到 IN_PROCESS(强制开工)                [断言�
 | 工单 Facade | `module-manufacturing/erp-mfg-service/.../entity/ErpMfgWorkOrderBizModel.java:64-124`（@BizMutation 委托 5 per-mutation Processor + `checkAvailability:65`/`cancel:95` 保留 facade） | Facade（R6.2 thin Facade） |
 | 工单编排基线 | `module-manufacturing/erp-mfg-service/.../processor/ErpMfgWorkOrderProcessor.java:111-138`（checkAvailability + cancel + 5 审批 validateTransition\*/do\*）+ `:140-167`（差异失败告警 helper）+ `:256-267`（validateTransitionForStart 部分齐套守卫）+ `:271-277`（doStart）+ `:279-316`（generateCompletionMove 完工入库移动单）+ `:329-338`（isInspectionGated）+ `:340-347`（recomputeTotals）+ `:360-365`（requireStatus） | 共享 protected step 单一真相源 |
 | 完工 per-mutation | `module-manufacturing/erp-mfg-service/.../processor/ErpMfgWorkOrderReportCompletionProcessor.java:31-104`（reportCompletion 全链：requireWorkOrder→requireStatus IN_PROCESS→超量守卫→质检门控→generateCompletionMove→writeBatchGenealogy→recompute→COMPLETED→差异自动触发） | R6.2 拆出 |
-| 开工 per-mutation | `module-manufacturing/erp-mfg-service/.../processor/ErpMfgWorkOrderStartProcessor.java` | R6.2 拆出（doStart 委托 facade） |
+| 开工 per-mutation | `module-manufacturing/erp-mfg-service/.../processor/ErpMfgWorkOrderStartProcessor.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> | R6.2 拆出（doStart 委托 facade） |
 | 审批 5 Processor | `ErpMfgWorkOrder{SubmitForApproval,Approve,Reject,ReverseApprove,WithdrawApproval}Processor.java` | R5.5 per-mutation；SoD 守卫 `doApprove` 委托 `SoDGuard.assertApproverNotCreator:234`（plan 2026-07-31-1023-2 R3.3） |
 | 齐套校验 | `module-manufacturing/erp-mfg-service/.../workorder/KitAvailabilityChecker.java:62-89`（check）+ `:102-114`（loadAvailableByMaterial）+ `:38-37`（Javadoc 显式「只读校验，不写预留」） | 决定 STOCK_RESERVED/STOCK_PARTIAL |
-| 齐套结果 | `module-manufacturing/erp-mfg-service/.../workorder/KitAvailabilityResult.java`（reserved()/partial() + shortages） | docStatus 写入载体 |
+| 齐套结果 | `module-manufacturing/erp-mfg-service/.../workorder/KitAvailabilityResult.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（reserved()/partial() + shortages） | docStatus 写入载体 |
 
 ### 2.2 领料扣减 + 完工成本结转 + 差异过账链（UC-MFG-06/07）
 
@@ -138,7 +138,7 @@ STOCK_PARTIAL → 可迁移到 IN_PROCESS(强制开工)                [断言�
 | 领料 Facade | `module-manufacturing/erp-mfg-service/.../entity/ErpMfgMaterialIssueBizModel.java:37-44`（confirm + reverseConfirm 委托） | R6.2 thin Facade（46 行） |
 | 领料确认 Processor | `module-manufacturing/erp-mfg-service/.../processor/ErpMfgMaterialIssueConfirmProcessor.java:33-73`（DRAFT→CONFIRMED→stockMoveBiz.generateMove→DONE + WorkOrderLine.actualQuantity 回写 + aggregateIssueMaterialCost + applyMaterialCostToWorkOrder + dispatchIfApplicable） | R6.2 拆出（共享 helper 在 AbstractErpMfgMaterialIssueProcessor） |
 | 领料移动单构造器 | `module-manufacturing/erp-mfg-service/.../entity/MaterialIssueStockMoveBuilder.java:29-47`（OUTGOING_ISSUE moveType + 幂等键 `(ERP_MFG_ISSUE, issue.code)`） | 经 `IErpMdAcctSchemaBiz` I\*Biz 解析账套 |
-| 领料过账 Dispatcher | `module-manufacturing/erp-mfg-service/.../posting/ManufacturingIssuePostingDispatcher.java`（dispatchIfApplicable try/catch + reverse） | MANUFACTURING_ISSUE 凭证（Dr WIP 1411 / Cr 原材料 1401） |
+| 领料过账 Dispatcher | `module-manufacturing/erp-mfg-service/.../posting/ManufacturingIssuePostingDispatcher.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（dispatchIfApplicable try/catch + reverse） | MANUFACTURING_ISSUE 凭证（Dr WIP 1411 / Cr 原材料 1401） |
 | 完工入库移动单构造 | `ErpMfgWorkOrderProcessor.java:279-316`（generateCompletionMove，MANUFACTURING moveType + line.unitCost = wo.unitCost） | 经 `IErpInvStockMoveBiz.generateMove` Facade |
 | 完工成本三要素回写 | `ErpMfgJobCardProcessor.recordWork` laborCost = durationMins/60×hourlyRate + `applyLaborCostToWorkOrder`（A4.2a 已评级）+ `applyMaterialCostToWorkOrder:113-124`（材料）+ overheadCost 经 config-gated 分配率（state-machine.md:176） | recomputeTotals 重算 total/unit |
 | 完工差异过账 | `module-manufacturing/erp-mfg-service/.../posting/ProductionVarianceDispatcher.java:70-118`（dispatchIfApplicable + try/catch LOG.warn）+ `:133-154`（reverseIfExists 红冲幂等） | PRODUCTION_VARIANCE 凭证 |

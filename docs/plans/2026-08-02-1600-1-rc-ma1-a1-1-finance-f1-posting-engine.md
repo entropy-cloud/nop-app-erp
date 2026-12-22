@@ -82,7 +82,7 @@ Skill: `docs/skills/multi-dimensional-audit-prompt.md`
 - Item Types: `Proof | Decision`
 - Prereqs: M0.1 + M0.2 done（方法论契约 + UC 锚点就绪）
 
-- [x] `Proof` 对 UC-FIN-01/02/03/04/12/15 **逐 UC 一矩阵行**填 L1-L5（§1 格式）：L1 逐字引用 `use-cases.md:line` 验收标准原文（禁止转述）；L2 引用 `posting.md`/`cost-center.md` 对应 section（标注"设计参考，冲突以 L1 为准"）；L3 引用 `module-finance/erp-fin-service/.../<file>:line`（含 `ErpFinPostingProcessor`/`ErpFinAcctDocRegistry`/`ErpFinVoucherBizModel`/`persistVoucher`/`markOriginalVoucherReversed`/`SchemaPropagator` 跨域调用链列全）；L4 引用 `Test*.java#method` / E2E spec（注明断言强度，引用 MA5 评级）；L5 复用 MA2/E2E 已证实行为 + 本切片差异。
+- [x] `Proof` 对 UC-FIN-01/02/03/04/12/15 **逐 UC 一矩阵行**填 L1-L5（§1 格式）：L1 逐字引用 `use-cases.md:line` 验收标准原文（禁止转述）；L2 引用 `posting.md`/`cost-center.md` 对应 section（标注"设计参考，冲突以 L1 为准"）；L3 引用 `module-finance/erp-fin-service/.../<file>:line` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（含 `ErpFinPostingProcessor`/`ErpFinAcctDocRegistry`/`ErpFinVoucherBizModel`/`persistVoucher`/`markOriginalVoucherReversed`/`SchemaPropagator` 跨域调用链列全）；L4 引用 `Test*.java#method` / E2E spec（注明断言强度，引用 MA5 评级）；L5 复用 MA2/E2E 已证实行为 + 本切片差异。
       - Skill: `docs/skills/multi-dimensional-audit-prompt.md`
 - [x] `Proof` 重点核验**已知缺口**（逐条验收标准对照）：①UC-FIN-04/15 科目分摊（`ErpFinGlDistributionValidator` 是否存在、`Σ percent != 100 拒绝过账`、拆行平衡）；②UC-FIN-12 汇率缺失（实现是回退 rate=1 还是拒绝过账）；UC-FIN-01 业财回链/VoucherBillR 双向；UC-FIN-02 红字冲销 `isReversed` + `posted=false`；UC-FIN-03 可插拔 Provider 零改核心（注册新 businessType 是否被自动路由）。
       - Skill: `docs/skills/multi-dimensional-audit-prompt.md`

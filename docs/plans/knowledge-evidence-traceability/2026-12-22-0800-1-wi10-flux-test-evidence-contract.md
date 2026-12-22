@@ -64,7 +64,7 @@ verify: [e2e-run-dry, e2e-evidence, traceability, plan-status]
 
 ## Infrastructure And Config Prereqs
 
-- Node.js + `tools/vendor/js-yaml.mjs`；flux-test CLI 面实读 `../nop-chaos-flux/packages/flux-test-server/dist/cli.js`（只读参照，不改该仓）。
+- Node.js + `tools/vendor/js-yaml.mjs`；flux-test CLI 面实读 ../nop-chaos-flux/packages/flux-test-server/dist/cli.js（只读参照，不改该仓）。
 - 真实运行需后端 `BASE_URL`（默认 8011）；不可用时以 `--dry-run` + `--self-test` 为证并如实记录（Decision 4）。
 - 回滚：`git checkout -- package.json docs/testing/e2e-runbook.md docs/testing/index.md docs/logs/2026/12-22.md` 并删除 `tools/e2e-run.mjs`、`docs/guides/e2e-evidence.md`、`docs/testing/e2e-runs/`。
 

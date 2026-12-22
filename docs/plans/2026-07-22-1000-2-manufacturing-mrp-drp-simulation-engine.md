@@ -24,7 +24,7 @@
 - **DRP 无对应场景**：DRP 单次计算同样无仿真包装。
 
 **`MrpEngine` 代码形状（关键约束，经仓库核实）**：仿真"参数注入不改主数据"的可行性取决于单次引擎是否暴露每调用覆盖钩子，实际**不暴露**：
-- 唯一公共入口 `MrpEngine.runMrp(Long planId, List<ErpMfgMrpDemand> demands)`（`module-manufacturing/erp-mfg-service/.../mrp/MrpEngine.java:77`）—— 签名**无覆盖上下文参数**。
+- 唯一公共入口 `MrpEngine.runMrp(Long planId, List<ErpMfgMrpDemand> demands)`（`module-manufacturing/erp-mfg-service/.../mrp/MrpEngine.java:77` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->）—— 签名**无覆盖上下文参数**。
 - lot size 读全局 `AppConfig.var(ErpMfgConstants.CONFIG_MRP_DEFAULT_LOT_SIZE)`（`lotSize():159-163`）；制造提前期读全局 `AppConfig.var(CONFIG_MFG_LEADTIME_DAYS_PER_ROUTING_HOUR)`（`mfgLeadDays():173-185`）；采购提前期读主数据 `ErpMdMaterial.getLeadTimeDays()`（`purLeadDays():191-196`）—— 三者均绑定私有方法内部的全局配置/主数据，非经入参线程化。
 - safety stock **不在 MrpEngine**，而在上游 `DemandAggregator.aggregate` 整合独立需求行（mrp.md:19 + MrpEngine.java:37 类注释）—— 即"safety stock 场景级覆盖"目标是 `DemandAggregator` 而非 MrpEngine。
 
@@ -77,7 +77,7 @@ Skill: `none`
 
 - [x] Proof（Explore，规则 9 Decision 前置）：核实 `ErpMfgForecast` 行作为场景需求输入的复用路径（`MrpEngine` 入参契约已在本计划 Current Baseline 经仓库证据确认无覆盖钩子，此处仅补 Forecast 输入复用证据）
   - Skill: `none`
-  - **证据**：`DemandAggregator.collectForecastDemands:160-230`（`module-manufacturing/erp-mfg-service/.../mrp/DemandAggregator.java`）已消费 APPROVED `ErpMfgForecast` 头下预测行，按物料聚合 forecastQty → `ErpMfgMrpDemand`（demandSource=FORECAST）。仿真场景经基线 `baseMrpPlanId` 引用既有 plan，间接复用此通路，**不重新触发 Forecast 消费**（避免 CONSUMED 状态漂移）。仿真 owner doc `simulation-engine.md §与既有 Forecast 输入边界` 已落地回链。
+  - **证据**：`DemandAggregator.collectForecastDemands:160-230`（`module-manufacturing/erp-mfg-service/.../mrp/DemandAggregator.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->）已消费 APPROVED `ErpMfgForecast` 头下预测行，按物料聚合 forecastQty → `ErpMfgMrpDemand`（demandSource=FORECAST）。仿真场景经基线 `baseMrpPlanId` 引用既有 plan，间接复用此通路，**不重新触发 Forecast 消费**（避免 CONSUMED 状态漂移）。仿真 owner doc `simulation-engine.md §与既有 Forecast 输入边界` 已落地回链。
 - [x] Decision A — 场景与版本关系模型：裁决「场景（Scenario）1:N 版本（Version），版本承载一次计算快照」vs「扁平场景每次计算即一版本」。考虑 successor 可追溯性与对比基线稳定性
   - Skill: `none`
   - **裁决**：选「场景 1:N 版本」。理由 4 点（successor 可追溯性 / 对比基线稳定性 / DRP 同构性 / 扁平场景丢分组语义）见 `simulation-engine.md §场景-版本模型`。

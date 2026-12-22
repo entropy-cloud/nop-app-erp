@@ -13,7 +13,7 @@
   - 时间线 2：`crm/ErpCrmActivity/timeline.page.yaml`（83 行，**原生 timeline prop 绑定失败 → each+tpl 降级**）、`cs/ErpCsTicketAction/timeline.page.yaml`（同降级，文件头注释「同 crm activity-timeline」）
   - 日历 2：`crm/ErpCrmActivity/calendar.page.yaml`（103 行，**原生 calendar React #130 → 按日分组卡片网格降级**）、`hr/ErpHrLeaveRequest/team-vacation-calendar.page.yaml`（矩阵 table）
   - hr 组织架构图 `hr/dashboard/org-chart.page.yaml`（145 行，AMIS tree → each+tpl 缩进降级）——**归本计划或 P3？本计划纳入**（tree 是 flux 原生强项，与 F13 同批处理）
-- **Flux 原生能力（`flux-guide/design-patterns/` 实测）**：
+- **Flux 原生能力（../nop-chaos-flux/flux-guide/design-patterns/ 实测）**：
   - `kanban`：data 扁平图结构（root/column/card/divider 节点）、draggable/columnDraggable/wipStrict、onCardMove/onColumnReorder/onCardClick、filterText/filterCard/filterTags、columnWidth
   - `timeline`：items（time/title/detail/icon/level）、mode（left/right/alternate）、orientation（horizontal/vertical）、reverse
   - `calendar`：view（month/week/day）、events（id/title/start/end/status/color）、resources（嵌套+open）、firstDayOfWeek/showWeekends/locale、onEventChange/onEventCreate/onEventClick、loadAction
@@ -157,7 +157,7 @@ Exit Criteria:
 ### Phase 4 - org-chart 与收口
 
 Status: completed
-Targets: `module-hr/.../dashboard/org-chart.page.yaml`、`tests/e2e/visual/f13-non-standard-views.visual.spec.ts`
+Targets: `module-hr/.../dashboard/org-chart.page.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->、`tests/e2e/visual/f13-non-standard-views.visual.spec.ts`
 Skill: `nop-frontend-dev`
 
 - Item Types: `Fix`（缩进降级消除）+ `Fix`（E2E 选择器重写）+ `Proof`
@@ -165,7 +165,7 @@ Skill: `nop-frontend-dev`
 
 - [x] hr 组织架构图：flux `tree`（data 绑定 ErpHrDepartment 树 + labelField/keyField）+ 搜索
       - Skill: `nop-frontend-dev`
-- [x] **重写 F13 visual spec**：`f13-non-standard-views.visual.spec.ts` 的 `.cxd-Crud/.cxd-Service/.cxd-Table` 原始 AMIS 选择器改为 flux 契约选择器（按 `flux-guide/13-testing.md` selector 速查）
+- [x] **重写 F13 visual spec**：`f13-non-standard-views.visual.spec.ts` 的 `.cxd-Crud/.cxd-Service/.cxd-Table` 原始 AMIS 选择器改为 flux 契约选择器（按 ../nop-chaos-flux/flux-guide/13-testing.md selector 速查）
       - Skill: `nop-testing`
 - [x] Proof: org-chart 渲染 E2E（flux 引擎）——树层级展开/折叠断言；全部 8 页 F13 spec（flux 引擎）全绿
       - Skill: `nop-testing`

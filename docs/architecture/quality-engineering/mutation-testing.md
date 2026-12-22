@@ -332,7 +332,7 @@ pitest-maven 插件配置（在 erp-*-service 模块的 pom，或经 profile 激
 - 新建 `.github/workflows/mutation.yml`（或加 job 到 `compliance.yml`）：
   - `schedule: cron: '0 4 * * *'`（nightly，错开 Q6 clock-rollover nightly 的 `0 3 * * *`）+ `workflow_dispatch`
   - 步骤：`setup-java 21` → `mvn -Pmutation -pl module-finance/erp-fin-service -am test-compile org.pitest:pitest-maven:mutationCoverage`（三域分 job 或串行）→ 解析 XML 报告 mutation score → 与基线对比（单向收紧：score 退化 → fail）
-  - **门控逻辑放 CI（对齐 F8 option (b) 架构，非字面复用 F8 解析器）**：python 解析 pitest **XML** 报告提取 per-domain mutation score，与 `docs/testing/mutation-baseline.md`（或本目录）的 YAML 基线块对比，actual < baseline → exit 1。pitest 本身不判 pass/fail。**注**：F8（`compliance.yml`）解析的是 checker **文本输出**（`checker-output.txt`），与本设计的 pitest **XML** 解析器不同——对齐的是「checker=pure reporter + gate 逻辑在 CI + 单向收紧」**架构模式**，非字面复用 F8 的 python 解析器。Phase 2 须新写 pitest XML 解析逻辑。
+  - **门控逻辑放 CI（对齐 F8 option (b) 架构，非字面复用 F8 解析器）**：python 解析 pitest **XML** 报告提取 per-domain mutation score，与 `docs/testing/mutation-testing-baseline.md` <!-- doc-ref: example reason="规划中文档，尚未创建" -->（或本目录）的 YAML 基线块对比，actual < baseline → exit 1。pitest 本身不判 pass/fail。**注**：F8（`compliance.yml`）解析的是 checker **文本输出**（`checker-output.txt`），与本设计的 pitest **XML** 解析器不同——对齐的是「checker=pure reporter + gate 逻辑在 CI + 单向收紧」**架构模式**，非字面复用 F8 的 python 解析器。Phase 2 须新写 pitest XML 解析逻辑。
   - 失败即红，通知机制对齐现有 workflow
 - Phase 2 plan 须给出该 workflow 实际接线 + 首次 nightly 绿基线 + 初始阈值裁决（R7）
 

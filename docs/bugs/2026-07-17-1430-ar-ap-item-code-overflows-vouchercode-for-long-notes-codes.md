@@ -20,7 +20,7 @@
 
 ## 根本原因
 
-- `ErpFinArApItemGenerator.buildCode`（`module-finance/erp-fin-service/.../posting/ErpFinArApItemGenerator.java:192-195`）拼接辅助账 `code` 时未约束总长，未参考目标列 `voucherCode` precision=50。
+- `ErpFinArApItemGenerator.buildCode`（`module-finance/erp-fin-service/.../posting/ErpFinArApItemGenerator.java:192-195` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->）拼接辅助账 `code` 时未约束总长，未参考目标列 `voucherCode` precision=50。
 - 长业务类型名（`NOTES_RECEIVABLE`=17 / `NOTES_ENDORSED`=14 / `OWNERSHIP_TRANSFER`=18）+ 长源单据号组合时溢出。短业务类型（`AP_INVOICE`/`AR_INVOICE`=10）+ 短码不触发。
 - `ArApItem.code` 列绑 `domain="voucherCode"`（`module-finance/model/app-erp-finance.orm.xml:617`，precision=50），无应用层长度校验。
 

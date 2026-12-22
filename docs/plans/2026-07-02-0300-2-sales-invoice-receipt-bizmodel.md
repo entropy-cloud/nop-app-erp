@@ -57,7 +57,7 @@
 ### Phase 1 — 销售发票审批状态机 + AR_INVOICE 过账
 
 Status: completed
-Targets: `module-sales/erp-sal-dao/.../biz/IErpSalInvoiceBiz.java`、`module-sales/erp-sal-service/.../entity/ErpSalInvoiceBizModel.java`、新增 `.../posting/SalAcctDocProvider.java`（AR_INVOICE）、`.../posting/SalInvoicePostingDispatcher.java`+`SalInvoicePostingExecutor.java`、`.../ErpSalErrors.java`(扩)、`.../ErpSalConstants.java`(扩)、`erp-sal-service/.../_vfs/erp/sal/beans/app-service.beans.xml`、`erp-sal-service/pom.xml`
+Targets: `module-sales/erp-sal-dao/.../biz/IErpSalInvoiceBiz.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->、`module-sales/erp-sal-service/.../entity/ErpSalInvoiceBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->、新增 `.../posting/SalAcctDocProvider.java`（AR_INVOICE）、`.../posting/SalInvoicePostingDispatcher.java`+`SalInvoicePostingExecutor.java`、`.../ErpSalErrors.java`(扩)、`.../ErpSalConstants.java`(扩)、`erp-sal-service/.../_vfs/erp/sal/beans/app-service.beans.xml`、`erp-sal-service/pom.xml`
 Skill: `nop-backend-dev`
 
 - Item Types: `Add | Proof`

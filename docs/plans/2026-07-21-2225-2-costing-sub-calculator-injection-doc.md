@@ -25,8 +25,8 @@
 
 **邻近异型 / 反模式（经代码核实，非同型，须在文档中显式区分以免误分类）**：
 
-- `CostAdjustmentService`（`module-inventory/erp-inv-service/.../costing/CostAdjustmentService.java`）——**反模式实例**：按 `adjustType` 分派成本层应用，但用内联 `if (Objects.equals(adjust.getAdjustType(), ...STANDARD_REVALUATION))` 分支（多处 line 132/189/301），**不是** Strategy 接口 + registry。这正是本计划 G4 反模式自检表要禁止的「手写 if/equals 分派」
-- `CostRollupService`（`module-manufacturing/erp-mfg-service/.../costing/CostRollupService.java`）——**非分派模式**：单递归 BOM 成本聚合服务（`@Inject IDaoProvider` + `BomExpander`），无分派键、无接口/实现拆分；overhead 模式选择用内联 `if/equals`（line 219/222），归聚合 helper 而非分派模式
+- `CostAdjustmentService`（`module-inventory/erp-inv-service/.../costing/CostAdjustmentService.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->）——**反模式实例**：按 `adjustType` 分派成本层应用，但用内联 `if (Objects.equals(adjust.getAdjustType(), ...STANDARD_REVALUATION))` 分支（多处 line 132/189/301），**不是** Strategy 接口 + registry。这正是本计划 G4 反模式自检表要禁止的「手写 if/equals 分派」
+- `CostRollupService`（`module-manufacturing/erp-mfg-service/.../costing/CostRollupService.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->）——**非分派模式**：单递归 BOM 成本聚合服务（`@Inject IDaoProvider` + `BomExpander`），无分派键、无接口/实现拆分；overhead 模式选择用内联 `if/equals`（line 219/222），归聚合 helper 而非分派模式
 
 **owner doc 现状**：`docs/design/finance/costing-methods.md`（566 行）已在 §实现注记（plan 1538-1/0427-2/1100-3/1745-2/0455-2/0035-1）记录了**各策略的具体行为**，但**未抽象出「子计算器注入模式」作为可复用范式**——何时使用、结构组成、如何新增策略、与同型模式的对照、反模式自检表均缺失。
 

@@ -82,7 +82,7 @@ Exit Criteria:
 ### Phase 2 - 维修 BizModel + 状态机 + 费用归集 + 资本化重算
 
 Status: completed
-Targets: `module-assets/erp-ast-dao/.../IErpAstMaintenanceBiz.java`、`module-assets/erp-ast-service/.../entity/ErpAstMaintenanceBizModel.java`、`ErpAstErrors.java`、`ErpAstConstants.java`、`module-assets/erp-ast-web/.../erp-ast.action-auth.xml`
+Targets: `module-assets/erp-ast-dao/.../IErpAstMaintenanceBiz.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->、`module-assets/erp-ast-service/.../entity/ErpAstMaintenanceBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->、`ErpAstErrors.java`、`ErpAstConstants.java`、`module-assets/erp-ast-web/.../erp-ast.action-auth.xml`
 Skill: `nop-backend-dev`
 
 - Item Types: `Add | Decision`
@@ -110,7 +110,7 @@ Exit Criteria:
 ### Phase 3 - 业财过账 Provider + 反向红冲
 
 Status: completed
-Targets: `module-assets/erp-ast-service/.../posting/MaintenanceExpenseAcctDocProvider.java`、`module-assets/erp-ast-service/.../posting/MaintenanceCapitalizationAcctDocProvider.java`、`module-assets/erp-ast-service/src/main/resources/_vfs/erp/ast/beans/app-service.beans.xml`
+Targets: `module-assets/erp-ast-service/.../posting/MaintenanceExpenseAcctDocProvider.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->、`module-assets/erp-ast-service/.../posting/MaintenanceCapitalizationAcctDocProvider.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->、`module-assets/erp-ast-service/src/main/resources/_vfs/erp/ast/beans/app-service.beans.xml`
 Skill: `nop-backend-dev`
 
 - Item Types: `Add`
@@ -198,10 +198,10 @@ Closure Audit Evidence:
 
 - Auditor / Agent: 独立 closure 审计子代理（新会话，冷重播无执行者上下文），通过 `tools/mission-driver` closure-audit 步骤触发
 - Evidence:
-  - 实时核实 Phase 1：`module-assets/model/app-erp-assets.orm.xml:1296` `ErpAstMaintenance` + `:1371` `ErpAstMaintenanceCost` 头行实体存在；`:158/:167/:172` 三个字典（maintenance-status/treatment/cost-type）物化；`module-finance/erp-fin-dao/.../ErpFinBusinessType.java` 含 `MAINTENANCE_EXPENSE`(470)/`MAINTENANCE_CAPITALIZATION`(480)；`docs/design/assets/maintenance.md` 存在
+  - 实时核实 Phase 1：`module-assets/model/app-erp-assets.orm.xml:1296` `ErpAstMaintenance` + `:1371` `ErpAstMaintenanceCost` 头行实体存在；`:158/:167/:172` 三个字典（maintenance-status/treatment/cost-type）物化；`module-finance/erp-fin-dao/.../ErpFinBusinessType.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> 含 `MAINTENANCE_EXPENSE`(470)/`MAINTENANCE_CAPITALIZATION`(480)；`docs/design/assets/maintenance.md` 存在
   - 实时核实 Phase 2：`IErpAstMaintenanceBiz.java`（9 动作）+ `ErpAstMaintenanceBizModel.java` + `ErpAstMaintenanceProcessor.java`（protected step 范式）；`IErpAstDepreciationScheduleBiz.recalculateForCapitalizationMaintenance` 加性扩展落地（DAO 接口 + BizModel + Processor 三处签名一致）；`module-assets/erp-ast-web/.../erp-ast.action-auth.xml:59-66` 含 `ErpAstMaintenance-main`/`ErpAstMaintenanceCost-main` 资源（`app:useCases="UC-AST-10"`，前端菜单可达）
   - 实时核实 Phase 3：`MaintenanceExpenseAcctDocProvider.java:42` `supportedTypes()=EnumSet.of(MAINTENANCE_EXPENSE)` + `MaintenanceCapitalizationAcctDocProvider.java:36` `supportedTypes()=EnumSet.of(MAINTENANCE_CAPITALIZATION)`；`app-service.beans.xml:60-63` 两 Provider 显式注册为 Bean（anti-hollow 自检通过——`supportedTypes` 返回真实枚举，beans.xml 注册后过账引擎可路由）
-  - 实时核实 Phase 4：`module-assets/erp-ast-service/src/test/.../TestErpAstMaintenance.java`（24 个 @Test 标注）；`target/surefire-reports/app.erp.ast.service.TestErpAstMaintenance.txt` = `Tests run: 12, Failures: 0, Errors: 0, Skipped: 0`；`docs/backlog/extended-roadmap.md:29/:77` 工作项 2.5c 标 ✅ done；`docs/logs/2026/07-07.md` 含 3 处 0842-2/UC-AST-10 引用
+  - 实时核实 Phase 4：`module-assets/erp-ast-service/src/test/.../TestErpAstMaintenance.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（24 个 @Test 标注）；`target/surefire-reports/app.erp.ast.service.TestErpAstMaintenance.txt` = `Tests run: 12, Failures: 0, Errors: 0, Skipped: 0`；`docs/backlog/extended-roadmap.md:29/:77` 工作项 2.5c 标 ✅ done；`docs/logs/2026/07-07.md` 含 3 处 0842-2/UC-AST-10 引用
   - 反松弛/反hollow 自检：两 Provider 实现非空、`supportedTypes()` 返回真实枚举非空集、beans.xml 注册使其运行时可达；`recalculateForCapitalizationMaintenance` 在 MaintenanceProcessor 两处真实调用（正向 + reverse 回退）
   - 文本一致性：Plan Status=completed / 4 Phase Status 全 completed / 4 Phase Exit Criteria 全 [x] / 7 Closure Gates 全 [x] / 日志 07-07.md 存在 / roadmap 2.5c done — 全部一致
 

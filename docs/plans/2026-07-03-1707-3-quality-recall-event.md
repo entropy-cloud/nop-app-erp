@@ -13,7 +13,7 @@
 实时仓库逐项核实的事实：
 
 - **召回实体不存在、但 NCR 升级字典值已就位**：quality 实体清单（Action/Calibration/Inspection/InspectionLine/InspectionTemplate/InspectionTemplateLine/NonConformance/QualityGoal/Review/RiskRegister/SamplingPlan）**无 `ErpQaRecall`/`ErpQaRecallTarget`**，二者新建。但 `erp-qa/ncr-status` 字典**已含 `ESCALATED_TO_RECALL`（value 35，`module-quality/model/app-erp-quality.orm.xml:50`）**——裁决 D2「给 NCR 加升级标记状态值」的字典部分已落地，NCR→召回升级无须再加字典值。`ErpQaNonConformance.status`（`:273` ext:dict=`erp-qa/ncr-status`）可承载该值。
-- **追溯链定位能力就绪**：`IErpInvStockMoveBiz` 提供 `forwardTrace`/`backwardTrace`/`returnTrace`/`batchTrace` 返回 `TraceChainResult`（`module-inventory/erp-inv-dao/.../biz/IErpInvStockMoveBiz.java:71-91`，done 1.11）。召回目标定位（批次→销售出库→客户）经 `batchTrace(batchNo)` 聚合查询。
+- **追溯链定位能力就绪**：`IErpInvStockMoveBiz` 提供 `forwardTrace`/`backwardTrace`/`returnTrace`/`batchTrace` 返回 `TraceChainResult`（`module-inventory/erp-inv-dao/.../biz/IErpInvStockMoveBiz.java:71-91` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->，done 1.11）。召回目标定位（批次→销售出库→客户）经 `batchTrace(batchNo)` 聚合查询。
 - **销售退货触发能力就绪**：`IErpSalReturnBiz` + `ErpSalReturnBizModel`（done 1.10，三轴审批 + 反向入库 + 红字过账）。召回批量退货经此标准退货流程编排（召回只登记不直接改库存）。
 - **quality 当前无跨域调用（首次引入 quality→inventory + quality→sales）**：`module-quality/erp-qa-service` 下**无 `IErpInv*Biz`/`IErpSal*Biz` 引用**（已核实零命中）。召回定位 + 批量退货须新增 quality-service→erp-inv-dao + erp-sal-dao compile 依赖（真实新增依赖，infra prereq，类比 maintenance→inventory 既定模式）。
 - **`ErpQaNonConformance` 关联广度已就绪**：含 `supplierId`（`:274`→ErpMdPartner 关系 `:297`）。NCR 升级召回可关联来源 NCR。（注：本项目 `ErpQaNonConformance` **仅有 supplierId，无 customerId 列**；受影响客户在新增 `ErpQaRecallTarget.partnerId` 上捕获，不由 NCR 承载——Carbon 源模型的 customerId 关联不适用于本仓实体。）

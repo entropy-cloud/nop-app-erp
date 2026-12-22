@@ -45,7 +45,7 @@
 ### Phase 1 - 运行时可达 per-mutation 填充（EmployeeAdvance + ExpenseClaim source-backed）
 
 Status: completed
-Targets: `module-finance/erp-fin-service/.../processor/ErpFin{EmployeeAdvance,ExpenseClaim}*{SubmitForApproval,Approve,Reject,ReverseApprove,WithdrawApproval}Processor.java`
+Targets: `module-finance/erp-fin-service/.../processor/ErpFin{EmployeeAdvance,ExpenseClaim}*{SubmitForApproval,Approve,Reject,ReverseApprove,WithdrawApproval}Processor.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->
 Skill: `nop-backend-dev`
 
 - Item Types: `Add`
@@ -64,7 +64,7 @@ Exit Criteria:
 ### Phase 2 - 运行时休眠 per-mutation 填充（BadDebt + BudgetScenario + 2 cancel）
 
 Status: completed
-Targets: `module-finance/erp-fin-service/.../processor/ErpFinBadDebt*{SubmitForApproval,Approve,Reject,ReverseApprove}Processor.java`、`ErpFinBudgetScenario*{SubmitForApproval,Approve,Reject,Cancel}Processor.java`、`ErpFin{EmployeeAdvance,ExpenseClaim}CancelProcessor.java`
+Targets: `module-finance/erp-fin-service/.../processor/ErpFinBadDebt*{SubmitForApproval,Approve,Reject,ReverseApprove}Processor.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->、`ErpFinBudgetScenario*{SubmitForApproval,Approve,Reject,Cancel}Processor.java`、`ErpFin{EmployeeAdvance,ExpenseClaim}CancelProcessor.java`
 Skill: `nop-backend-dev`
 
 - Item Types: `Add | Decision | Proof`

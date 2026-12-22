@@ -91,7 +91,7 @@ Exit Criteria:
 ### Phase 3 - 行为测试 + 日志 + 文档对齐
 
 Status: completed
-Targets: `module-quality/erp-qa-service/src/test/.../TestErpQaDashboardSpc.java`、`module-projects/erp-prj-service/src/test/.../TestErpPrjDashboardGrossMargin.java`、`docs/logs/2026/{执行当日}.md`
+Targets: `module-quality/erp-qa-service/src/test/.../TestErpQaDashboardSpc.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->、`module-projects/erp-prj-service/src/test/.../TestErpPrjDashboardGrossMargin.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->、`docs/logs/2026/{执行当日}.md`
 Skill: `nop-testing`
 
 - Item Types: `Add | Proof`
@@ -151,7 +151,7 @@ Closure Audit Evidence:
 
 - Auditor / Agent: 独立结束审计子代理（新会话，不重用执行者上下文），2026-07-07
 - Evidence:
-  - 实时仓库核对：`ErpQaDashboardBizModel.getSpcOutOfControlWarning`（`module-quality/erp-qa-service/.../dashboard/ErpQaDashboardBizModel.java`）+ `ErpPrjDashboardBizModel.getProjectGrossMargin`（`module-projects/erp-prj-service/.../dashboard/ErpPrjDashboardBizModel.java`）均为实质 `@BizQuery` 实现（`ormTemplate.runInSession` + `IDaoProvider` + `QueryBean` 聚合，空数据返回零值 LinkedHashMap 非 null）；两处 Non-Goal Javadoc 已移除并替换为 SPC/毛利率口径 Javadoc。
+  - 实时仓库核对：`ErpQaDashboardBizModel.getSpcOutOfControlWarning`（`module-quality/erp-qa-service/.../dashboard/ErpQaDashboardBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->）+ `ErpPrjDashboardBizModel.getProjectGrossMargin`（`module-projects/erp-prj-service/.../dashboard/ErpPrjDashboardBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->）均为实质 `@BizQuery` 实现（`ormTemplate.runInSession` + `IDaoProvider` + `QueryBean` 聚合，空数据返回零值 LinkedHashMap 非 null）；两处 Non-Goal Javadoc 已移除并替换为 SPC/毛利率口径 Javadoc。
   - 配置：`ErpQaConstants.CONFIG_DASH_QA_SPC_INCLUDE_INADEQUATE`/`CONFIG_DASH_QA_SPC_INCLUDE_NCR` 声明 + `ErpQaConfigs.isDashQaSpcIncludeInadequate()`/`isDashQaSpcIncludeNcr()` reader（默认 true）。
   - 前端：quality `dashboard/main.page.yaml` `spcWarningService`（消费 `ErpQaDashboard__getSpcOutOfControlWarning`）+ projects `dashboard/main.page.yaml` `grossMarginService`（消费 `ErpPrjDashboard__getProjectGrossMargin`），refresh target 已含新 service；两 YAML `yaml.safe_load` 可解析。
   - 测试：`TestErpQaDashboardSpc`（5 @Test：空数据/INADEQUATE 计数去重/失控图数 distinct/NCR 开关状态+来源排除/config-gated 关闭）+ `TestErpPrjDashboardGrossMargin`（4 @Test：空数据/单项目/多项目加权 0.3333/projectId 过滤）。

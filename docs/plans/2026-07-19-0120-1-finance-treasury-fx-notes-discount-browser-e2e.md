@@ -20,7 +20,7 @@
 - **`NotesPostingDispatcher.buildReceivableEvent`**（`module-finance/erp-fin-service/src/main/java/app/erp/fin/service/posting/NotesPostingDispatcher.java:71-98`）：
   - `:78` `event.setExchangeRate(note.getExchangeRate() != null ? note.getExchangeRate() : BigDecimal.ONE);` 透传非本位币汇率至 PostingEvent；
   - `:92` `billData.put(ErpFinConstants.BILL_DATA_EXCHANGE_GAIN_LOSS, nz(discount.getExchangeGainLoss()));` 注入外币贴现汇兑损益字段到 billData。
-- **`NotesReceivableAcctDocProvider.createFacts`**（`module-finance/erp-fin-service/.../posting/NotesReceivableAcctDocProvider.java`）：
+- **`NotesReceivableAcctDocProvider.createFacts`**（`module-finance/erp-fin-service/.../posting/NotesReceivableAcctDocProvider.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->）：
   - `SUBJECT_EXCHANGE_GAIN_LOSS = "6051"` 常量（`:40`）；
   - DISCOUNTED 路径 `if (fx.signum() != 0)` 分支（`:69-78`，其中 `:72` 判定）才发 6051（汇兑损益）行——单币种 `signum=0` 抑制（1430-1 §Phase 1 Decision 已核实并落地单币种三件套）。
 - **`ErpFinBusinessType.EXCHANGE_GAIN_LOSS(130)` 已存在**并被 `TestErpFinAnnualClose:132/158`/`TestErpFinExchangeRevaluation:37`/`TestErpFinPeriodCloseEndToEnd:41`/`ProfitLossClosingService:90`/`ExchangeRevaluationService` 经实证使用。

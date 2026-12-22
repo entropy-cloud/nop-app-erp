@@ -385,7 +385,7 @@ AMIS CRUD + `list` / `cards` 模式，或自定义 Kanban 插件。状态变更�
  - `docs/design/human-resource/recruitment.md`
  - 🟢 Axelor Human Resource 前端（React 组件 + 网格/日历/甘特图）
  - 🟢 Odoo `hr_recruitment` Kanban 视图实现
- - Nop AMIS 组件库 `../nop-entropy/docs-for-ai/02-core-guides/amislite.md`
+ - Nop AMIS 组件库 `../nop-entropy/docs-for-ai/02-core-guides/amislite.md` <!-- doc-ref: example reason="上游模板/引擎路径，非本仓文件" -->
 
 ## 树形 CRUD 范式（Department）
 
@@ -407,7 +407,7 @@ AMIS CRUD + `list` / `cards` 模式，或自定义 Kanban 插件。状态变更�
 
 ### 与组织架构图复杂页面的边界
 
-F10 仅做标准 tree CRUD（tree 表格 + tree-select + add-child）。组织架构图复杂页面（`hr/dashboard/org-chart.page.yaml`，节点嵌入员工缩略、搜索高亮、点击跳转员工详情）已以 flux 原生 `tree` 落地（`2026-08-03-1232-2` P2 Phase 4），见 `docs/design/non-standard-views-patterns.md`。
+F10 仅做标准 tree CRUD（tree 表格 + tree-select + add-child）。组织架构图复杂页面（`module-hr/erp-hr-web/src/main/resources/_vfs/erp/hr/pages/dashboard/org-chart.page.yaml`，节点嵌入员工缩略、搜索高亮、点击跳转员工详情）已以 flux 原生 `tree` 落地（`2026-08-03-1232-2` P2 Phase 4），见 `docs/design/non-standard-views-patterns.md`。
 
 详细配置模板与反模式自检见 `docs/design/tree-entity-patterns.md`。
 

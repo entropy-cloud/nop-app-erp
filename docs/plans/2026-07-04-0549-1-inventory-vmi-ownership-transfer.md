@@ -11,7 +11,7 @@
 - `ErpInvStockBalance`（`module-inventory/model/app-erp-inventory.orm.xml:238`）按 物料×SKU×仓库×库位×批次 汇总，**无 ownerId/ownershipType 维度**——`consignment.md` 标记的 P1 缺口。`StockMoveBookkeeper.findBalance(orgId, materialId, skuId, warehouseId, locationId, batchNo)`（`erp-inv-service/.../stock/StockMoveBookkeeper.java:178`）的余额键不含 owner。
 - `ErpInvStockLedger`（orm.xml:193）不可变流水，同样无 owner 维度。
 - 物理库存移动经 `ErpInvStockMove` 三层模型（移动单/流水/余额，见 `state-machine.md` + `trace-chain.md`），物理移动 `sourceLocId≠destLocId`。
-- 业财过账机制就绪：`IErpFinAcctDocProvider`（`module-finance/erp-fin-dao`）+ 各域 Provider/Dispatcher 范式（`InvAcctDocProvider`/`InvPostingDispatcher` inventory 域内已有）。`ErpFinBusinessType`（`module-finance/erp-fin-dao/.../ErpFinBusinessType.java`）当前最大 code=250（CREDIT_FACILITY_INTEREST），下一个空闲 code=260。
+- 业财过账机制就绪：`IErpFinAcctDocProvider`（`module-finance/erp-fin-dao`）+ 各域 Provider/Dispatcher 范式（`InvAcctDocProvider`/`InvPostingDispatcher` inventory 域内已有）。`ErpFinBusinessType`（`module-finance/erp-fin-dao/.../ErpFinBusinessType.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->）当前最大 code=250（CREDIT_FACILITY_INTEREST），下一个空闲 code=260。
 - `ErpInvStockMove` 移动单本身**不携带 ownerId**——VMI 货物的「入库即供应商寄售」不在本计划范围（见 Non-Goals）。
 - CRUD 全 18 域 done；inventory 既有测试套件（costing/trace/stockmove）全绿。
 
@@ -103,7 +103,7 @@ Exit Criteria:
 ### Phase 3 - OWNERSHIP_TRANSFER 业财过账 + AP 联动 + 端到端
 
 Status: completed
-Targets: `module-finance/erp-fin-dao/.../ErpFinBusinessType.java`；`erp-fin/business-type` 字典；`InvOwnershipTransferProvider.java`；`OwnershipTransferPostingDispatcher.java`；端到端测试；`consignment.md`；`extended-roadmap.md`
+Targets: `module-finance/erp-fin-dao/.../ErpFinBusinessType.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->；`erp-fin/business-type` 字典；`InvOwnershipTransferProvider.java`；`OwnershipTransferPostingDispatcher.java`；端到端测试；`consignment.md`；`extended-roadmap.md`
 Skill: `nop-backend-dev`
 
 - Item Types: `Add | Decision | Proof`

@@ -67,7 +67,7 @@ Exit Criteria:
 ### Phase 2 - 销售 + 库存看板页面（replicate pattern）
 
 Status: completed
-Targets: `module-sales/erp-sal-web/.../pages/dashboard/main.page.yaml`；`module-inventory/erp-inv-web/.../pages/dashboard/main.page.yaml`
+Targets: `module-sales/erp-sal-web/.../pages/dashboard/main.page.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->；`module-inventory/erp-inv-web/.../pages/dashboard/main.page.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->
 Skill: `nop-frontend-dev`
 
 - Item Types: `Add | Proof`

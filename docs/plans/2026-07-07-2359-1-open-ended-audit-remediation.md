@@ -241,7 +241,7 @@ Skill: `nop-testing`
 
 #### O-10: 补充过账端到端测试
 
-- [x] Add: `test/.../TestErpPurToInvToFinPostingEnd.java` — 完整流程：采购发票审批 → 库存入库 → 库存估值过账 → 财务总账凭证验证
+- [x] Add: `test/.../TestErpPurToInvToFinPostingEnd.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> — 完整流程：采购发票审批 → 库存入库 → 库存估值过账 → 财务总账凭证验证
 - [x] Proof: 测试通过，验证过账链各环节实体状态正确
 
 #### O-12: 提升低覆盖模块测试

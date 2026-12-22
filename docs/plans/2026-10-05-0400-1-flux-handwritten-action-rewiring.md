@@ -10,7 +10,7 @@
 
 - 7 个手写复杂页（page.yaml 整页直写、无 `x:gen-extends`）使用 AMIS 风格按钮接线 `actionType: ajax` + `api`。flux 静态+产物级六环证据链判定该写法运行期惰性（button renderer 仅声明 `onClick` 事件字段；唯一 AMIS→flux 转换点 `page_simple.xpl` 只服务 view.xml GenPage 路径；导出 JSON 原样携带；E2E `callMutationOk` 范式从不点击按钮故零暴露）。分析报告 §2。
 - 本计划范围（6 存量页，pda 页归 plan 2）：disposal-wizard(ast)、lead-conversion(crm)、period-close-wizard(fin)、stock-take-flow(inv)、visit-wizard(mnt)、ErpSysNotification/inbox(notify)。**惰性接线计数（草案审查 round1 实核修正）：14 个 `actionType: ajax` 按钮 + 12 处 `onEvent: after-success` 刷新链（period-close 3 / stock-take-flow 3 / visit-wizard 4 / inbox 2）+ 6 个 `actionType: dialog` 按钮（period-close 3 / inbox 3）**。表单级 `api` 实际仅存在于 pda 页（2 处，归 plan 2）；6 存量页为 0（初稿误记 inbox 1 处，已修正）。
-- flux 原生正确范式（`flux-guide/09-amis-migration.md` 转换表 + `flux-core/src/types/actions.ts` 类型实核）：
+- flux 原生正确范式（../nop-chaos-flux/flux-guide/09-amis-migration.md 转换表 + `flux-core/src/types/actions.ts` 类型实核）：
   - ajax：`onClick: {action: 'ajax', confirmText?, messages?, args: {url, method, data}}` —— **confirmText/messages 是 args 的兄弟键**（`AjaxActionSchema extends ActionShapeFields`；运行时 `flux-runtime/src/runtime-action-helpers.ts:135-136` 只读 `action.source?.confirmText/messages`，放 args 内被静默忽略）。
   - 刷新链：`onEvent: after-success` → ActionSchema `then: [{action: 'refreshSource', targetId…}]`（AMIS onEvent 属迁移表「被删除的属性」，flux 用 action `then` 链承载）。
   - dialog：`actionType: dialog` → `{action: 'openDialog', args: {…}}`。
@@ -82,7 +82,7 @@ Skill: flux-rendering-conformance-audit-prompt（转换表核对）
 Exit Criteria:
 
 - [x] 6 页 14 按钮 + 12 刷新链 + 6 dialog 按钮全部改写（+范围增补 19 处条件 prop：visibleOn 14 + disabledOn 5），grep `actionType|onEvent:|visibleOn|disabledOn` 在 6 页零命中（pda 页除外——归 plan 2）
-- [x] flux 门禁对新接线编译验证：errors=0、unknown-property 为 i18nEn 及 select level 等既有 prop 表缺口误报族（`_tmp/flux-page-validation-report.json` 当轮留证；「触碰页计数持平」的初期归因已被 B-1 整改记录取代——真因系孪生旧内容被门禁验证，见 Phase 3 B-1 note）
+- [x] flux 门禁对新接线编译验证：errors=0、unknown-property 为 i18nEn 及 select level 等既有 prop 表缺口误报族（`_tmp/flux-page-validation-report.json` <!-- doc-ref: example reason="运行期产物，不入仓库" --> 当轮留证；「触碰页计数持平」的初期归因已被 B-1 整改记录取代——真因系孪生旧内容被门禁验证，见 Phase 3 B-1 note）
 
 ### Phase 3 - 运行时复验 + 陷阱登记 + 门禁
 
@@ -156,7 +156,7 @@ Status Note: 独立结束审计三轮收敛（round1 NEEDS REVISION〔1 BLOCKER�
 Closure Audit Evidence:
 
 - Auditor / Agent: 独立子代理 round1 agent_21adb14b（NEEDS REVISION）/ round2 agent_cb632860（NEEDS REVISION）/ round3 agent_c5917237（ACCEPT）
-- Evidence: `_tmp/2026-10-05-0400-1-probe/`（probe-verdict + 截图 + runner2/3/4 日志 + full-build4.log + gate-final*.log）；`_tmp/flux-page-validation-report.json`（errors=325 零新增/两孪生惰性族清零）；Playwright `flux-rewired-buttons.smoke.spec.ts` 1/1 绿（审计方独立复跑 7.7s 吻合）
+- Evidence: `_tmp/2026-10-05-0400-1-probe/`（probe-verdict + 截图 + runner2/3/4 日志 + full-build4.log + gate-final*.log）；`_tmp/flux-page-validation-report.json` <!-- doc-ref: example reason="运行期产物，不入仓库" -->（errors=325 零新增/两孪生惰性族清零）；Playwright `flux-rewired-buttons.smoke.spec.ts` 1/1 绿（审计方独立复跑 7.7s 吻合）
 
 Follow-up:
 

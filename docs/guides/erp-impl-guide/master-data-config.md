@@ -1,6 +1,6 @@
 # 配置面：基础数据（master-data-config）
 
-> 归属：`erp-impl-guide/README.md`。域权威：`docs/design/master-data/`、`docs/design/finance/costing-methods.md`、`docs/architecture/multi-company.md`。
+> 归属：[erp-impl-guide/README.md](README.md)。域权威：`docs/design/master-data/`、`docs/design/finance/costing-methods.md`、`docs/architecture/multi-company.md`。
 
 ## 机制
 

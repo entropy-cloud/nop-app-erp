@@ -54,7 +54,7 @@
 ### Phase 1 — P1-RC-083 重复发运防护守卫
 
 Status: completed
-Targets: `module-logistics/erp-log-service/src/main/java/.../ErpLogShipmentBizModel.java`（+ `ErpLogErrors`/常量）
+Targets: `module-logistics/erp-log-service/src/main/java/.../ErpLogShipmentBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（+ `ErpLogErrors`/常量）
 Skill: `nop-backend-dev`
 
 - Item Types: `Add | Proof`
@@ -105,7 +105,7 @@ Exit Criteria:
 ### Phase 3 — P1-RC-087 交付状态回写 sales
 
 Status: completed
-Targets: `module-logistics/erp-log-service/.../AbstractErpLogShipmentDeliveredProcessor.java`（+ sales Facade 注入）+ `docs/architecture/data-dependency-matrix.md`
+Targets: `module-logistics/erp-log-service/.../AbstractErpLogShipmentDeliveredProcessor.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（+ sales Facade 注入）+ `docs/architecture/data-dependency-matrix.md`
 Skill: `nop-backend-dev`
 
 - Item Types: `Add | Decision | Proof`

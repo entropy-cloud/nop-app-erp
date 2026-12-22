@@ -85,7 +85,7 @@
 | 工序级排产（APS） | aps | `aps/README.md` | OperationOrder 工序工单 + 有限产能排产 + 前向/后向排产 |
 | 合同全生命周期 | contract | `contract/README.md` | 合同版本、开票计划、用量计费、到期提醒 |
 | 分销需求计划（DRP） | drp | `drp/README.md` | 多仓库净需求计算、补货建议（仓间调拨/采购） |
-| B2B 集成（EDI/ASN） | b2b | `b2b/README.md`（业务语义）+ 辅助 `architecture/b2b-integration.md`（集成契约） | EDI 格式 SPI + 信封状态机 + ASN 入站 |
+| B2B 集成（EDI/ASN） | b2b | `b2b/README.md`（业务语义）+ 辅助 `docs/architecture/b2b-integration.md`（集成契约） | EDI 格式 SPI + 信封状态机 + ASN 入站 |
 | 条码/PDA 扫描 | inventory | `inventory/barcode-integration.md` | PDA 收发货/盘点/领料/质检扫码，条码规则配置 |
 | 客户/供应商门户 | portal | `portal/README.md`（**future extension**，非当前基线） | 客户自助查订单/发票/工单；供应商确认PO/提交ASN/发票 |
 

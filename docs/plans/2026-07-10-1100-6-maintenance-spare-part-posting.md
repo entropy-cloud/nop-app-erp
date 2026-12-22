@@ -66,7 +66,7 @@
 ### Phase 1 - 业务类型 + Provider + Dispatcher + 集成
 
 Status: completed
-Targets: `module-finance/erp-fin-dao/.../ErpFinBusinessType.java`、`module-maintenance/erp-mnt-service/.../posting/`、`module-maintenance/erp-mnt-service/.../SparePartIssueService.java`
+Targets: `module-finance/erp-fin-dao/.../ErpFinBusinessType.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->、`module-maintenance/erp-mnt-service/.../posting/`、`module-maintenance/erp-mnt-service/.../SparePartIssueService.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->
 Skill: nop-backend-dev
 
 - Item Types: `Decision | Add | Proof`

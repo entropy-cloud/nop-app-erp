@@ -18,7 +18,7 @@
 **P1-MA2-033（NEVER_OPENED→OPEN 迁移路径缺失）— 确认：**
 - `ErpFinAccountingPeriodProcessor.generateNextYearPeriods:267-269` 次年 2-12 月置 `PERIOD_STATUS_NEVER_OPENED`；全仓库 grep **无 `openPeriod` BizMutation**。
 - `IErpFinPeriodCloseBiz.java:47-58` javadoc 承诺「其余月份设为 NEVER_OPENED（待自然月到达时由运营开启）」，但接口仅声明 preCheck/closePeriod/finalizePeriod/reverseClose/generateNextYearPeriods，**无 openPeriod**——契约承诺无实现。
-- period-status dict（`erp-fin-meta/.../dict/erp-fin/period-status.dict.yaml`）5 值含 NEVER_OPENED；`ErpFinConstants.java:139-143` 5 常量齐备。
+- period-status dict（`erp-fin-meta/.../dict/erp-fin/period-status.dict.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->）5 值含 NEVER_OPENED；`ErpFinConstants.java:139-143` 5 常量齐备。
 
 **P1-MA2-031（凭证 DRAFT→CANCELLED 不可达 + 红字凭证终态归属未定义）— 确认：**
 - `ErpFinVoucherBizModel.java:87-116` 仅有 postVoucher（DRAFT→POSTED）+ reverseVoucher（POSTED + `setIsReversed(true):113`，无状态迁移），**无 cancelVoucher**。

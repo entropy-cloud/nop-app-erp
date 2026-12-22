@@ -31,7 +31,7 @@
 
 0. **开源功能对标（新增维度—此前多轮审计遗漏的根本原因）**
    > 此前多轮审计聚焦于已有文档间的内部一致性，未系统性地对照开源 ERP 功能清单做缺失检测。这导致"多次审计仍有大量遗漏"。本维度强制补上这一环。
-   - 遍历 `erp-survey/survey-index.md` 的速查导航表、对比矩阵和选型决策建议，提取每个开源项目（Odoo/ERPNext/Metasfresh/iDempiere/Axelor 等）的**关键差异化功能**。
+   - 遍历 `erp-survey/survey-index.md` <!-- doc-ref: example reason="上游模板路径，本仓无该文件" --> 的速查导航表、对比矩阵和选型决策建议，提取每个开源项目（Odoo/ERPNext/Metasfresh/iDempiere/Axelor 等）的**关键差异化功能**。
    - 对于提取出的每个功能，检查 `docs/design/` 下是否有对应的 owner doc。
    - 如果功能在 `feature-coverage-matrix.md` 中已被标记为 ✅ 已覆盖，仅做交叉验证（快速抽查设计文档确实包含此功能）。
    - 如果功能在矩阵中标记为 ❌ 未覆盖或 🕒 待设计，标记为 blocker/major（取决于该功能在产品定位中的核心程度）。

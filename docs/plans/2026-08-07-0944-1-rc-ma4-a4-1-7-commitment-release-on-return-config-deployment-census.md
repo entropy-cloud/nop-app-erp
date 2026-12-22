@@ -22,10 +22,10 @@
 
 - **实现现状（L3，实测锚点，本计划起草时核实）**：
   - config key 常量：`module-finance/erp-fin-service/.../service/ErpFinConstants.java:426` `CONFIG_BUDGET_COMMITMENT_RELEASE_ON_RETURN = "erp-fin.commitment-release-on-return"`。
-  - 消费点：`module-purchase/erp-pur-service/.../service/processor/ErpPurReturnProcessor.java` `runCommitmentReleaseOnReturnHook:281-297`——`AppConfig.var(CONFIG_BUDGET_COMMITMENT_RELEASE_ON_RETURN, Boolean.FALSE):282-283` 默认 false 短路 `return:284`；启用后 `resolvePurchaseOrderCode:286-289` → `budgetCommitmentBiz.releaseIfPresent(...):291-292`（全额红冲，容错 catch NopException :293-296）。
+  - 消费点：`module-purchase/erp-pur-service/.../service/processor/ErpPurReturnProcessor.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> `runCommitmentReleaseOnReturnHook:281-297`——`AppConfig.var(CONFIG_BUDGET_COMMITMENT_RELEASE_ON_RETURN, Boolean.FALSE):282-283` 默认 false 短路 `return:284`；启用后 `resolvePurchaseOrderCode:286-289` → `budgetCommitmentBiz.releaseIfPresent(...):291-292`（全额红冲，容错 catch NopException :293-296）。
   - **依赖链**：该钩子还需承付总开关 `budget-commitment-enabled` 为 true（`releaseIfPresent` 经 `ErpFinBudgetCommitmentBizModel.isCommitmentEnabled:117-119` 总开关 gate）；即「release-on-return 启用」需**两个** config 同时 true。
   - owner doc：`docs/design/finance/budget.md §3 接入点 #4`（config-gated 默认 false + 全额释放语义 + 部分释放 successor 与 P1-MA2-081 同 successor）。
-  - 既有测试：`module-purchase/erp-pur-service/src/test/java/.../TestErpPurReturnCommitmentRelease.java`（`commitment-release-on-return=true` 场景1 退货审核红冲原 PO COMMITMENT 凭证——测试 profile 显式启用，佐证「启用后行为正确」）。
+  - 既有测试：`module-purchase/erp-pur-service/src/test/java/.../TestErpPurReturnCommitmentRelease.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（`commitment-release-on-return=true` 场景1 退货审核红冲原 PO COMMITMENT 凭证——测试 profile 显式启用，佐证「启用后行为正确」）。
 
 - **既有证据（复用输入）**：
   - A4.1.4 done：已证实「开箱即用预算控制/承付」部署契约全集零命中（真相源 + 全 20 生产 application.yaml + seed + README + 部署运维文档）。本验证复用其「总开关 deployment 契约」结论，**只补 release-on-return 子开关的 deployment 普查**（A4.1.4 未单列该子开关）。

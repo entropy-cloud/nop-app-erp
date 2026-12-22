@@ -30,7 +30,7 @@
 
 | 组件 | 文件 | 行号 | 审计状态 |
 |---|---|---|---|
-| 过账编排 Processor | `module-finance/erp-fin-service/.../posting/ErpFinPostingProcessor.java` | process:126-203 / reverseProcess:209-257 / alreadyPosted:472-484 / resolveOpenPeriod:495-512 / persistVoucher:764-846 / buildReversalDraft:725-755 / markOriginalVoucherReversed:909-923 / dispatchReversalEvent:363-388 / recordPostFailure:305-329 / translateFactsForSchema:648-701 / resolveSubjects:562-618 | ✅ |
+| 过账编排 Processor | `module-finance/erp-fin-service/.../posting/ErpFinPostingProcessor.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> | process:126-203 / reverseProcess:209-257 / alreadyPosted:472-484 / resolveOpenPeriod:495-512 / persistVoucher:764-846 / buildReversalDraft:725-755 / markOriginalVoucherReversed:909-923 / dispatchReversalEvent:363-388 / recordPostFailure:305-329 / translateFactsForSchema:648-701 / resolveSubjects:562-618 | ✅ |
 | 凭证聚合 Facade | `.../service/entity/ErpFinVoucherBizModel.java` | post:67-74（REQUIRES_NEW）/ reverse:76-84（REQUIRES_NEW）/ postVoucher:86-100 / reverseVoucher:102-114 | ✅ |
 | Provider SPI | `.../posting/IErpFinAcctDocProvider.java`（getSupportedBusinessTypes / createFacts / isFallback） | 全文 35 行 | ✅ |
 | Provider 注册表 | `.../posting/ErpFinAcctDocRegistry.java`（init:45-79 fail-fast / getProvider:81-83） | — | ✅ |

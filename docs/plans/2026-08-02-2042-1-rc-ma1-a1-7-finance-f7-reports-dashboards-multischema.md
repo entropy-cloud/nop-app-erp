@@ -23,9 +23,9 @@
 - **L2 owner doc 设计参考**：`docs/design/finance/multiple-accounting-schemas.md`（§并行核算机制 `:60` / §科目映射规则 `:85` / §账套查询与报表 `:149` / §账套对账 `:171` / §数据隔离 `:243`）、`docs/design/dashboards.md`（§4 财务看板 `:105`，KPI 指标可追溯到实体；§实现约定 `:236`）、`docs/design/finance/posting.md`（§多套科目表，被 UC-FIN-05 引用）。**注意**：L2 为设计参考，与 L1 冲突时按 §4 Q1 以 L1 为准。
 
 - **L3 代码实现现状（执行时实测核验）**——功能**已实现**（报表/看板/多账套传播均为已落地查询面）：
-  - **报表**：`module-finance/erp-fin-service/.../report/ErpFinReportBizModel.java`（`renderHtml:92` / `download:107` 通用渲染 + 数据集查询 `balanceSheetData:238` / `incomeStatementData:244` / `cashFlowStatementData:250` / `arApAgingData:256` / `periodCloseReportData:263` + `buildBudgetVsActualDataset:230`）。三大报表数据来自 ErpFinGlBalance 聚合（执行时核验恒等式实现 + CLOSED 期间门控是否强制）。
-  - **看板**：`module-finance/erp-fin-service/.../dashboard/ErpFinDashboardBizModel.java`（`getDashboardKpi:57` 返回 revenue/expense/netProfit/bankBalance/arBalance/apBalance + 收支趋势/预算执行率；执行时核验 KPI 是否硬编码 vs 实时聚合、预警阈值来源、行级权限过滤）。
-  - **多账套传播**：`module-finance/erp-fin-service/.../posting/SchemaPropagator.java`（多 AcctSchema 凭证生成传播）+ 各 PostingDispatcher 经其展开；GlBalance 按 acctSchemaId 隔离（执行时核验隔离边界 + 每账套独立三表）。
+  - **报表**：`module-finance/erp-fin-service/.../report/ErpFinReportBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（`renderHtml:92` / `download:107` 通用渲染 + 数据集查询 `balanceSheetData:238` / `incomeStatementData:244` / `cashFlowStatementData:250` / `arApAgingData:256` / `periodCloseReportData:263` + `buildBudgetVsActualDataset:230`）。三大报表数据来自 ErpFinGlBalance 聚合（执行时核验恒等式实现 + CLOSED 期间门控是否强制）。
+  - **看板**：`module-finance/erp-fin-service/.../dashboard/ErpFinDashboardBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（`getDashboardKpi:57` 返回 revenue/expense/netProfit/bankBalance/arBalance/apBalance + 收支趋势/预算执行率；执行时核验 KPI 是否硬编码 vs 实时聚合、预警阈值来源、行级权限过滤）。
+  - **多账套传播**：`module-finance/erp-fin-service/.../posting/SchemaPropagator.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（多 AcctSchema 凭证生成传播）+ 各 PostingDispatcher 经其展开；GlBalance 按 acctSchemaId 隔离（执行时核验隔离边界 + 每账套独立三表）。
 
 - **L4 测试证据现状**：`TestErpFinReportRendering`（五张报表渲染）、`TestErpFinDashboard`（看板 KPI）、`TestErpFinMultiSchemaPosting`（多账套并行过账）、`TestErpFinMultiSchemaReportIsolation`（多账套报表隔离）、`TestErpFinReportRenderPerf`（渲染性能）。**执行时逐项核验断言强度**：UC-FIN-05 隔离（ acctSchemaId 余额独立）、UC-FIN-16 恒等式（资产==负债+权益）+ CLOSED 期间门控、UC-FIN-17 KPI 非硬编码 + 阈值配置化 + 行级权限。**历史信号**：`2026-07-06-use-case-implementation-audit.md:112` 曾标 UC-FIN-05 🔶（"无凭证/余额隔离测试"）——执行时核验 `TestErpFinMultiSchemaPosting`/`TestErpFinMultiSchemaReportIsolation` 是否已闭环该 🔶（HEAD 复核）。
 
@@ -76,7 +76,7 @@ Skill: `docs/skills/multi-dimensional-audit-prompt.md`
 - Item Types: `Proof | Decision`
 - Prereqs: M0.1 + M0.2 done（方法论契约 + UC 锚点就绪）
 
-- [x] `Proof` 对 UC-FIN-05/16/17 **逐 UC 一矩阵行**填 L1-L5（§1 格式）：L1 逐字引用 `use-cases.md:93/:318/:350` 验收标准原文（禁止转述）；L2 引用 `multiple-accounting-schemas.md`（§并行核算/§数据隔离）/`dashboards.md`（§4 财务看板）/`posting.md`（§多套科目表）对应 section（标注"设计参考，冲突以 L1 为准"）；L3 引用 `module-finance/erp-fin-service/.../report/ErpFinReportBizModel.java:line` + `.../dashboard/ErpFinDashboardBizModel.java:line` + `.../posting/SchemaPropagator.java:line`（调用链列全）；L4 引用 `Test*.java#method`（注明断言强度）；L5 复用 2026-07-06 use-case audit + 本切片差异。
+- [x] `Proof` 对 UC-FIN-05/16/17 **逐 UC 一矩阵行**填 L1-L5（§1 格式）：L1 逐字引用 `use-cases.md:93/:318/:350` 验收标准原文（禁止转述）；L2 引用 `multiple-accounting-schemas.md`（§并行核算/§数据隔离）/`dashboards.md`（§4 财务看板）/`posting.md`（§多套科目表）对应 section（标注"设计参考，冲突以 L1 为准"）；L3 引用 `module-finance/erp-fin-service/.../report/ErpFinReportBizModel.java:line` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> + `.../dashboard/ErpFinDashboardBizModel.java:line` + `.../posting/SchemaPropagator.java:line`（调用链列全）；L4 引用 `Test*.java#method`（注明断言强度）；L5 复用 2026-07-06 use-case audit + 本切片差异。
       - Skill: `docs/skills/multi-dimensional-audit-prompt.md`
 - [x] `Proof` 重点核验**候选缺口/偏离**（逐条验收标准对照）：UC-FIN-05——①每 AcctSchema 一组凭证（SchemaPropagator 展开）；②acctSchemaId 隔离（GlBalance 独立）；③科目映射不同；④全部 posted；UC-FIN-16——⑤三表基于 GlBalance；⑥资产负债恒等式（资产==负债+权益）；⑦利润表结转未分配利润；⑧现金流量分类 + CLOSED 期间门控是否强制；**⑨三表是否过滤 BUDGET/COMMITMENT 影子凭证（A1.2 caveat ③ 交叉复核）**；UC-FIN-17——⑩KPI 实时聚合非硬编码；⑪预警阈值配置化非硬编码；⑫行级权限约束看板数据。
       - Skill: `docs/skills/multi-dimensional-audit-prompt.md`

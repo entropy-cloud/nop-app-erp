@@ -17,7 +17,7 @@
 - **库存流水 `ErpInvStockLedger`**(:189+)：含 moveId/moveLineId/batchNo/serialNo（不可变流水，按移动单反查）。
 - **无批次主数据实体**：全仓 `rg "ErpMdBatch"` 零命中；`batchNo` 为自由文本（master-data 域无 Batch 主表）。故批次追溯 = 按 `batchNo` 字符串跨移动单/行查询，非按批次 FK。
 - **跨域库存契约**（0811-2 已落地，逐一核实）：`IErpInvStockMoveBiz.generateMove(StockMoveRequest, IServiceContext)`（幂等键 `(relatedBillType, relatedBillCode)`，DRAFT→DONE 自动推进）、`reverse(Long moveId, IServiceContext)`（DONE 纠错，生成反向冲销移动单）、`findByRelatedBill(relatedBillType, relatedBillCode, ctx)`（只读反查）。
-- **`StockMoveRequest`**（`module-inventory/erp-inv-dao/.../biz/StockMoveRequest.java`）：字段 moveType/businessDate/orgId/sourceWarehouseId/sourceLocationId/destWarehouseId/destLocationId/relatedBillType/relatedBillCode/acctSchemaId/currencyId/code/remark + lines(StockMoveLineRequest)。**无 `originMoveId`、无 `originReturnedMoveId`**。`StockMoveLineRequest` 含 materialId/skuId/uoMId/quantity/unitCost/currencyId/batchNo/serialNo（行级无 origin 字段）。
+- **`StockMoveRequest`**（`module-inventory/erp-inv-dao/.../biz/StockMoveRequest.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->）：字段 moveType/businessDate/orgId/sourceWarehouseId/sourceLocationId/destWarehouseId/destLocationId/relatedBillType/relatedBillCode/acctSchemaId/currencyId/code/remark + lines(StockMoveLineRequest)。**无 `originMoveId`、无 `originReturnedMoveId`**。`StockMoveLineRequest` 含 materialId/skuId/uoMId/quantity/unitCost/currencyId/batchNo/serialNo（行级无 origin 字段）。
 - **退货移动单当前生成路径**（0456-1/0456-2 已落地）：purchase/sales return 审核 → 组装 `StockMoveRequest`(`relatedBillType`=PUR_RETURN/SAL_RETURN) → `generateMove` 生成反向移动单。生成的移动单**未挂 originReturnedMoveId**（StockMoveRequest 无此字段，无法透传源出/入库移动单 id）。退货反查当前仅靠 `relatedBillType/relatedBillCode` 反查退货单，无法跨到「原出/入库移动单」。
 - **过账/库存余额**（0811-2）：移动单 DONE → 估值过账 + 流水 + 余额更新。本计划不动过账/余额逻辑。
 - **剩余差距**：(1) 移动单无追溯上链列；(2) generateMove 不持久化 origin 链；(3) reverse 不挂 originReturnedMoveId；(4) 无正向/反向/退货递归追溯查询；(5) 无按 batchNo 的批次追溯查询；(6) 退货移动单无法追溯到源出/入库移动单。
@@ -83,7 +83,7 @@ Exit Criteria:
 ### Phase 2 — generateMove/reverse 挂链 + 追溯查询 BizModel 方法 + 取消清理
 
 Status: completed
-Targets: `module-inventory/erp-inv-service/.../entity/ErpInvStockMoveBizModel.java`（扩）、`.../biz/IErpInvStockMoveBiz.java`（扩查询契约）、`.../biz/TraceChainQuery.java`(新增查询助手)、`.../ErpInvConstants.java`(扩深度配置键)、`app-service.beans.xml`
+Targets: `module-inventory/erp-inv-service/.../entity/ErpInvStockMoveBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（扩）、`.../biz/IErpInvStockMoveBiz.java`（扩查询契约）、`.../biz/TraceChainQuery.java`(新增查询助手)、`.../ErpInvConstants.java`(扩深度配置键)、`app-service.beans.xml`
 Skill: `nop-backend-dev`
 
 - Item Types: `Add | Decision | Proof`
@@ -113,7 +113,7 @@ Exit Criteria:
 ### Phase 3 — 退货移动单透传挂链（purchase/sales return 接入）+ 解除 Deferred
 
 Status: completed
-Targets: `module-purchase/erp-pur-service/.../entity/ErpPurReturnBizModel.java`（退货触发段）、`module-sales/erp-sal-service/.../entity/ErpSalReturnBizModel.java`（退货触发段）
+Targets: `module-purchase/erp-pur-service/.../entity/ErpPurReturnBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（退货触发段）、`module-sales/erp-sal-service/.../entity/ErpSalReturnBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（退货触发段）
 Skill: `nop-backend-dev`
 
 - Item Types: `Add | Proof`

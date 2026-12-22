@@ -15,7 +15,7 @@ verify: [test, compliance]
   - `module-master-data/erp-md-web/.../erp/md/auth/erp-md.action-auth.xml:12,16,34,56,...`（如 :12 `roles="采购员/销售员/库管员/财务员/资产管理员/项目经理/生产计划员/生产主管/作业员/质检员/质量主管/维护主管/维护人员"`，13 业务角色）
   - 同型：`module-contract/.../erp-ct.action-auth.xml`、`module-b2b/.../erp-b2b.action-auth.xml`、`module-manufacturing/.../erp-mfg.action-auth.xml`、`module-quality/.../erp-qa.action-auth.xml`、`module-hr/.../erp-hr.action-auth.xml`、`module-maintenance/.../erp-mnt.action-auth.xml`。
 - **失效机理（E1.2 已固化的平台契约）**：csv-set 解析器仅识别逗号——斜杠整串解析为单一无效 roleId → 永不匹配 → 菜单组种子语义性失效，enforcement ON（%test）下目标业务角色菜单被 deny-by-default 隐藏。
-- **正确格式先例**：`module-assets/erp-ast-web/.../erp-ast.action-auth.xml:47` `roles="资产管理员,管理员"`（逗号多角色）；`erp-fin.action-auth.xml` 单角色字面。E1.2 修 ast FNPT 时已实证该契约。
+- **正确格式先例**：`module-assets/erp-ast-web/.../erp-ast.action-auth.xml:47` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> `roles="资产管理员,管理员"`（逗号多角色）；`erp-fin.action-auth.xml` 单角色字面。E1.2 修 ast FNPT 时已实证该契约。
 - **影响面**：erp-md 全域仅斜杠种子、无 FNPT cascade-up 补救 → 13 业务角色全部不可见主数据菜单；`tests/e2e/negative/e1-2-menu-filter.smoke.spec.ts` 仅断言负向（describe「deny-by-default role filtering」），套件对该缺陷不可见。
 - **owner doc 漂移**：`roles-and-permissions.md` P1.5a 注记「14 角色域 TOPM/SUBM 已全部挂载 roles= 种子」与运行时实际（斜杠 = 未挂载）漂移，须随修复更正。
 - **前置（排位第 2 的原因）**：R2 联动风险——种子修复将 `ErpMd*:query` 族权限授予业务角色，会静默打开 md 原始价格报表路径；本批计划 1（保密读取面 masking，`2026-08-25-1956-1`）须先落地，本计划在其后执行。

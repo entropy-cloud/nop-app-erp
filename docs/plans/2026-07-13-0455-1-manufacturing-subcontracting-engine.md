@@ -10,7 +10,7 @@
 
 经实时仓库核实（HEAD=6d34e665 范围）：
 
-- **委外 BizModel 为 15 行 CRUD 空壳**：`module-manufacturing/erp-mfg-service/.../entity/ErpMfgSubcontractOrderBizModel.java`（及 `ErpMfgSubcontractOrderLineBizModel.java`）仅 `extends CrudBizModel` 构造器，零自定义方法，`IErpMfgSubcontractOrderBiz` 接口空。`competitive-comparison.md` 杠杆 F 声明"委外"未兑现（审计 `docs/audits/2026-07-12-1504-...` §五 M-1）。
+- **委外 BizModel 为 15 行 CRUD 空壳**：`module-manufacturing/erp-mfg-service/.../entity/ErpMfgSubcontractOrderBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（及 `ErpMfgSubcontractOrderLineBizModel.java`）仅 `extends CrudBizModel` 构造器，零自定义方法，`IErpMfgSubcontractOrderBiz` 接口空。`competitive-comparison.md` 杠杆 F 声明"委外"未兑现（审计 `docs/audits/2026-07-12-1504-...` §五 M-1）。
 - **MRP 委外释放明示不支持**：`MrpReleaseService.java:49` 注释「SUBCONTRACT_REQUEST（委外）释放——委外流程独立面，本期不支持」；`releasePurchaseRequest`/`releaseWorkRequest` 之外无 `releaseSubcontractRequest`；`requireReleasable`（:91）仅接受 PURCHASE_REQUEST/WORK_ORDER_REQUEST，`ErpMfgConstants.MRP_ORDER_TYPE_SUBCONTRACT_REQUEST="SUBCONTRACT_REQUEST"`（:100）+ ORM 字典 `erp-mfg/mrp-order-type`（app-erp-manufacturing.orm.xml:83）SUBCONTRACT_REQUEST 选项均已就位待用。
 - **委外订单实体骨架已就位**：`app-erp-manufacturing.orm.xml` `ErpMfgSubcontractOrder`（:1088-1169）头含 supplierId/productId/businessDate/currencyId/exchangeRate/processingFee/totalAmount/docStatus/approveStatus + **posted/postedStatus/postedAt/postedBy 过账四件套**（:1110-1113）+ `tagSet="use-approval"`；`ErpMfgSubcontractOrderLine`（:1172-1208）含 materialId/quantity/unitProcessingFee/amount。**但 `erp-mfg/subcontract-status` 字典（:97-101）仅 3 态 DRAFT/ACTIVE/CANCELLED**，设计文档 `docs/design/manufacturing/subcontracting.md:82-93` 定义 10 态——字典 materially 不完整。
 - **缺设计文档所述的 Issue/Receipt/Invoice 三个业务对象**：`subcontracting.md:54-60` 列出委外发料单/收货单/发票，ORM 中均无对应实体。
@@ -55,7 +55,7 @@
 ### Phase 1 — 字典 / 过账类型 / COA 契约（保护区域 ask-first + plan-first）
 
 Status: completed
-Targets: `module-manufacturing/model/app-erp-manufacturing.orm.xml`（`erp-mfg/subcontract-status` 字典）；`module-finance/erp-fin-dao/.../ErpFinBusinessType.java` + `erp-fin/business-type` 字典；`_vfs/_init-data/erp_md_subject.csv`
+Targets: `module-manufacturing/model/app-erp-manufacturing.orm.xml`（`erp-mfg/subcontract-status` 字典）；`module-finance/erp-fin-dao/.../ErpFinBusinessType.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> + `erp-fin/business-type` 字典；`_vfs/_init-data/erp_md_subject.csv`
 Skill: `nop-backend-dev`
 
 - Item Types: `Add | Decision`
@@ -77,7 +77,7 @@ Exit Criteria:
 ### Phase 2 — 委外 BizModel + Processor 生命周期编排
 
 Status: completed
-Targets: `module-manufacturing/erp-mfg-service/.../entity/ErpMfgSubcontractOrderBizModel.java`（新 Processor `ErpMfgSubcontractOrderProcessor.java`）；xbiz delta 接审批/状态动作
+Targets: `module-manufacturing/erp-mfg-service/.../entity/ErpMfgSubcontractOrderBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（新 Processor `ErpMfgSubcontractOrderProcessor.java`）；xbiz delta 接审批/状态动作
 Skill: `nop-backend-dev`
 
 - Item Types: `Add`
@@ -115,7 +115,7 @@ Exit Criteria:
 ### Phase 4 — MRP 委外释放
 
 Status: completed
-Targets: `module-manufacturing/erp-mfg-service/.../mrp/MrpReleaseService.java`
+Targets: `module-manufacturing/erp-mfg-service/.../mrp/MrpReleaseService.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->
 Skill: `nop-backend-dev`
 
 - Item Types: `Add`

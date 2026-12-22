@@ -12,9 +12,9 @@
 
 ### A2 已落地的基础设施（本计划复用）
 
-- **SPI**：`IErpFinBudgetCommitmentBiz`（`erp-fin-dao/.../biz/IErpFinBudgetCommitmentBiz.java`）— `commit(sourceBillType, sourceBillCode, subjectId, costCenterId, periodId, amount, context)` + `release(sourceBillType, sourceBillCode, context)`。泛型，按 sourceBillType + sourceBillCode 索引。
-- **实现**：`ErpFinBudgetCommitmentBizModel`（`erp-fin-service/.../budget/ErpFinBudgetCommitmentBizModel.java`）— config-gate（`isCommitmentEnabled()` L116）+ 委托 `CommitmentVoucherGenerator`。
-- **凭证生成器**：`CommitmentVoucherGenerator`（`erp-fin-service/.../budget/CommitmentVoucherGenerator.java`）— `generateCommitment` 写 postingType=COMMITMENT 凭证 + 1 行 Dr/Cr + ErpFinVoucherBillR（billType = `"PURCHASE_ORDER_COMMITMENT"` ErpFinConstants:434）。该 billType 常量在 7 处使用：`generateCommitment`（L150/157/159）+ `reverseCommitment`（L222/230/232）+ `findCommitmentVouchers`（L242/265）按 billCode + billType 查找。新增场景的 billType 必须同时贯穿 commit/reverse/find 三路径以保持占用/释放对称性。
+- **SPI**：`IErpFinBudgetCommitmentBiz`（`erp-fin-dao/.../biz/IErpFinBudgetCommitmentBiz.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->）— `commit(sourceBillType, sourceBillCode, subjectId, costCenterId, periodId, amount, context)` + `release(sourceBillType, sourceBillCode, context)`。泛型，按 sourceBillType + sourceBillCode 索引。
+- **实现**：`ErpFinBudgetCommitmentBizModel`（`erp-fin-service/.../budget/ErpFinBudgetCommitmentBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->）— config-gate（`isCommitmentEnabled()` L116）+ 委托 `CommitmentVoucherGenerator`。
+- **凭证生成器**：`CommitmentVoucherGenerator`（`erp-fin-service/.../budget/CommitmentVoucherGenerator.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->）— `generateCommitment` 写 postingType=COMMITMENT 凭证 + 1 行 Dr/Cr + ErpFinVoucherBillR（billType = `"PURCHASE_ORDER_COMMITMENT"` ErpFinConstants:434）。该 billType 常量在 7 处使用：`generateCommitment`（L150/157/159）+ `reverseCommitment`（L222/230/232）+ `findCommitmentVouchers`（L242/265）按 billCode + billType 查找。新增场景的 billType 必须同时贯穿 commit/reverse/find 三路径以保持占用/释放对称性。
 - **dormant Provider**：`CommitmentAcctDocProvider`（getSupportedBusinessTypes 返回空集，文档化 stub）。
 - **config-gate**：`erp-fin.budget-commitment-enabled`（`ErpFinConstants.java:412`）默认 false。配套必配 `erp-fin.budget-commitment-subject-code`（L414）。
 - **既有采购钩子（3 接入点）**：

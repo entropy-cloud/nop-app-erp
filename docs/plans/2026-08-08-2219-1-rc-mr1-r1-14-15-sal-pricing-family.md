@@ -21,7 +21,7 @@
   - **跨域注入载体**：`IErpMdMaterialSkuBiz`（master-data BizModel 接口，含 `validatePrice(@Name("skuId") Long, @Name("finalPrice") BigDecimal, @Optional @Name("materialCategoryId") Long, IServiceContext)` @BizQuery + `PriceValidationResult`（passed/warning/minPrice/level 四字段——实仓 `module-master-data/erp-md-dao/.../dao/dto/PriceValidationResult.java:14-17`，字段为 `warning` 非 belowMin；HARD 抛 `ERR_PRICE_BELOW_MIN`）；级别判定经 `resolvePriceValidationLevel` 按物料分类 dict（OFF/WARN/HARD，孤儿值"20"归 WARN）。sales 侧注入 `IErpMdMaterialSkuBiz` 调 validatePrice（复用 master-data 三级语义）或经 `ErpSalPriceListLine`/SKU 直接比对——**Decision 项**。
   - **测试基线**：`TestErpSalPricingRuleEngine`（促销引擎单测强覆盖）+ `TestErpSalPricingEndToEnd`（7 场景冒烟）+ `TestErpSalOrderApproval`——新增校验/重算后既有测试须零回归。
 - **预授权判据**（第一批纯预授权）：纯 BizModel 代码逻辑修复 + config key（如需），**不触 ORM 结构/会计过账核心路径（VoucherFact/PostingProcessor）/删除**；**无 ask-first checkbox**。roadmap RC-R1.14/RC-R1.15 行 `todo`，Deps（R1.0 done）已满足。
-- **涉及文件**：`module-sales/erp-sal-service/.../entity/ErpSalOrderBizModel.java`；`ErpSalConstants.java`/`ErpSalErrors.java`（仅当 Phase 1 Decision 选 B 时变更，否则不动）；测试类 1 个新增 + `_cases/` 快照。
+- **涉及文件**：`module-sales/erp-sal-service/.../entity/ErpSalOrderBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->；`ErpSalConstants.java`/`ErpSalErrors.java`（仅当 Phase 1 Decision 选 B 时变更，否则不动）；测试类 1 个新增 + `_cases/` 快照。
 
 ## Goals
 

@@ -1,3 +1,4 @@
+<!-- timeliness: allow reason="规范性机制文档内嵌 gotcha/演进时间线，与机制正文强耦合；历史条目经 WI17 盘点豁免，时间线正文不可迁移（迁移会断开机制上下文）" -->
 # 页面结构增强范式（Page Structure Patterns）
 
 > Owner docs: `docs/backlog/frontend-ui-roadmap.md` §F12（页面结构增强）、`docs/architecture/view-and-page-strategy.md`（页面策略）、`docs/design/child-table-editor-patterns.md`（F4 子表编辑范式，与本范式正交）
@@ -63,7 +64,7 @@ Nop view.xml 提供两条 tabs 实现路径，按场景选择。
 =========>amount[金额信息]======
  @totalAmount[合计金额] @totalTaxAmount[合计税额]
 =========>lines[明细行]======
- lines[明细行](2)
+ `lines[明细行]（2）`
 =========>audit[审计信息]======
  createdBy[创建人] createTime[创建时间]
     </layout>
@@ -230,9 +231,9 @@ AMIS `form` 的 `mode="inline"` + `<layout>` 中每行 2 cell（默认 `defaultC
 
 | 头实体 | drawer tabs | ref-*.page.yaml |
 |--------|------------|-----------------|
-| ErpHrEmployee | 基本信息 / 合同（ErpHrEmploymentContract filter_employeeId）/ 考勤（ErpHrAttendance）/ 休假（ErpHrLeaveRequest）/ 工时（ErpHrTimesheet） | `module-hr/erp-hr-web/.../ErpHrEmployee/ref-employee.page.yaml` |
-| ErpAstAsset | 基本信息 / 折旧时间线（ErpAstDepreciationSchedule filter_assetId） | `module-assets/erp-ast-web/.../ErpAstAsset/ref-asset.page.yaml` |
-| ErpMntEquipment | 基本信息（含 status 色块 gen-control）/ 维护时间线（ErpMntVisit filter_equipmentId）/ 备件消耗（ErpMntSparePartUsage filter_equipmentId） | `module-maintenance/erp-mnt-web/.../ErpMntEquipment/ref-equipment.page.yaml` |
+| ErpHrEmployee | 基本信息 / 合同（ErpHrEmploymentContract filter_employeeId）/ 考勤（ErpHrAttendance）/ 休假（ErpHrLeaveRequest）/ 工时（ErpHrTimesheet） | `module-hr/erp-hr-web/.../ErpHrEmployee/ref-employee.page.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> |
+| ErpAstAsset | 基本信息 / 折旧时间线（ErpAstDepreciationSchedule filter_assetId） | `module-assets/erp-ast-web/.../ErpAstAsset/ref-asset.page.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> |
+| ErpMntEquipment | 基本信息（含 status 色块 gen-control）/ 维护时间线（ErpMntVisit filter_equipmentId）/ 备件消耗（ErpMntSparePartUsage filter_equipmentId） | `module-maintenance/erp-mnt-web/.../ErpMntEquipment/ref-equipment.page.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> |
 
 **最小写法**（以 ErpAstAsset 为例）：
 
@@ -459,7 +460,7 @@ wizard = step + 顺序约束 + 状态守卫的 tabs。区别：
 | 嵌套子表展示 | 无 | Step 2 只读展示 SparePartUsage（嵌套文档，Phase 0 Decision 候选 a 经 service findPage 渲染） |
 | cancel 语义 | reverseClose 回退（CLOSED→OPEN） | validateNotTerminal 允许 IN_PROGRESS→CANCELLED（向导内中途放弃，扩展标准列表页 cancel 的 visibleOn） |
 
-**落地范式**（`module-maintenance/.../visit-wizard/main.page.yaml`）：
+**落地范式**（`module-maintenance/.../visit-wizard/main.page.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->）：
 - 复用 §5 全部结构决策：select 置于 page body 共享 scope、预渲染 HTML 单 tpl 步骤指示器、各步 button `actionType:ajax` + `reload: wizardService`、adaptor 探测 `payload.data.errors`
 - step 状态机由 `visit.status` 推导：DRAFT/SCHEDULED→Step1 current；IN_PROGRESS→Step1 done + Step2-4 current；COMPLETED→全 done；CANCELLED→skip
 - Step 3 结果录入用 `type:form` + `api`（`__save` mutation，保存 result/remark，非状态翻转）
@@ -496,7 +497,7 @@ wizard = step + 顺序约束 + 状态守卫的 tabs。区别：
 - `nop-entropy/docs-for-ai/02-core-guides/view-and-page-customization.md` — view.xml 三层模型与 `<pages>` 结构
 - `nop-entropy/docs-for-ai/02-core-guides/page-dsl-pattern-catalog.md` — AMIS tabs / wizard / dashboard DSL 模式目录
 - `nop-entropy/docs-for-ai/03-runbooks/build-tabs-workspace-page.md` — `<pages><tabs>` 工作台页面构建 runbook
-- `nop-entropy/nop-job/.../NopJobSchedule.view.xml` — 真实样例（机制 B `<tabs>` + `<simple>` + `<crud>`）
+- `nop-entropy/nop-job/.../NopJobSchedule.view.xml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> — 真实样例（机制 B `<tabs>` + `<simple>` + `<crud>`）
 - `docs/design/child-table-editor-patterns.md` — F4 子表编辑范式（与本范式正交）
 - `docs/design/cross-doc-navigation-patterns.md` — F9 关联单据 drawer 范式（与本范式正交）
 - `docs/design/notify/inbox-patterns.md` — page.yaml + AMIS tabs 真实样例（跨实体 drawer）

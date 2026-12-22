@@ -359,7 +359,7 @@ dispatcher.tryPost() 内 try { voucherBiz.post(...) } catch (Exception e) { /* �
 ### 7.2 候选
 
 - **C-1：依赖 `maven.yml` 自动包含（无单独 job）**：故障注入测试是普通 JUnit 测试，`mvn test` 自动跑。残留：无显式「故障注入覆盖率」门控（如 6 域是否全覆盖无 CI 检查）。
-- **C-2：新建 `.github/workflows/fault-injection.yml` 显式 job**：独立 job 跑故障注入测试 + 报告覆盖率（6 域覆盖矩阵）。残留：与 `maven.yml` 重复跑同样的测试，CI 资源浪费。
+- **C-2：新建 `.github/workflows/fault-injection.yml` <!-- doc-ref: example reason="上游模板工作流，未随项目实例化" --> 显式 job**：独立 job 跑故障注入测试 + 报告覆盖率（6 域覆盖矩阵）。残留：与 `maven.yml` 重复跑同样的测试，CI 资源浪费。
 - **C-3：加 job 到 `compliance.yml`**：在 compliance workflow 增 fault-injection 覆盖率检查（grep 6 域测试存在性），对齐 compliance-baseline 单向收紧模式。
 
 ### 7.3 裁决（Decision）

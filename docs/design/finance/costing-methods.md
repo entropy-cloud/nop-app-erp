@@ -4,7 +4,7 @@
 
 说明 ERP 系统中存货成本核算的多种方法、成本计算逻辑、成本调整机制。参考 iDempiere 的 CostingMethod 设计，为 nop-app-erp 提供灵活的成本核算能力。
 
-本文件是 `idempiere.md` 调研结论的落地设计，是 `finance/period-close.md` 的详细展开。
+本文件是 `idempiere.md` 调研结论的落地设计，是 `docs/design/finance/period-close.md` 的详细展开。
 
 ## 设计背景
 
@@ -706,12 +706,12 @@ public BigDecimal findIncomingCost(Long moveId) {
 
 | 步骤 | 动作 | 文件位置 | 关键约束 |
 |------|------|---------|---------|
-| 1 | **实现 Strategy 接口** | `module-inventory/erp-inv-service/.../costing/XxxCostingStrategy.java` | `@Override costMethod()` 返回新码值常量；`onIncoming`/`onOutgoing` 经 `ctx.upsertBalance`/`ctx.writeLedger`/`ctx.updateBalanceWithRetry` 访问基础设施；**不要在策略内直接 `new ErpInvStockLedger()` 或 `daoProvider().daoFor(...)` 写库**——必须经 ctx，以保证乐观锁/审计/COGS 通道统一 |
+| 1 | **实现 Strategy 接口** | `module-inventory/erp-inv-service/.../costing/XxxCostingStrategy.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> | `@Override costMethod()` 返回新码值常量；`onIncoming`/`onOutgoing` 经 `ctx.upsertBalance`/`ctx.writeLedger`/`ctx.updateBalanceWithRetry` 访问基础设施；**不要在策略内直接 `new ErpInvStockLedger()` 或 `daoProvider().daoFor(...)` 写库**——必须经 ctx，以保证乐观锁/审计/COGS 通道统一 |
 | 2 | **声明常量** | `ErpInvConstants.java` | `String COST_METHOD_XXX = "XXX";` —— 字面量必须与字典 `erp-md/cost-method` 的 code 完全一致 |
 | 3 | **字典扩码值** | `module-master-data/model/app-erp-master-data.orm.xml` 的 `<dict name="erp-md/cost-method">` | 追加 `<option value="XXX" label="..."/>`；ORM 变更触发 `mvn clean install -DskipTests` 增量重新生成 dict.yaml + DaoConstants |
 | 4 | **Bean 注册（注入器）** | `module-inventory/erp-inv-service/.../beans/app-service.beans.xml` | `<bean id="...XxxCostingStrategy" class="...XxxCostingStrategy"/>`；同时在 `StockMoveBookkeeper` 增 `@Inject XxxCostingStrategy` 字段 + `initStrategyRegistry()` 内调 `register(xxxCostingStrategy)` |
 | 5 | **Resolver 识别** | `CostMethodResolver.isSupported`（`:47-55`）| 增 `Objects.equals(method, ErpInvConstants.COST_METHOD_XXX)` 分支；未加则 resolver 走默认回退，策略永不分派（**静默失败**，详见反模式自检表 AP-04）|
-| 6 | **测试范式（7 类 costMethod 各一）** | `module-inventory/erp-inv-service/src/test/.../TestErpInvXxxCosting.java` | 继承 `JunitAutoTestCase`；`@NopTestConfig(localDb=true, initDatabaseSchema=TRUE, enableActionAuth=FALSE)`；经 `IGraphQLExecutor` 触发移动单 DONE → 断言 `ErpInvStockLedger.unitCost/totalCost` + `ErpInvStockBalance.avgCost/totalCost` + `ErpInvCostLayer`（如适用）；至少覆盖正路径（入库+出库）+ 边界（余额 0 拒绝 / 红冲不变量）|
+| 6 | **测试范式（7 类 costMethod 各一）** | `module-inventory/erp-inv-service/src/test/.../TestErpInvXxxCosting.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> | 继承 `JunitAutoTestCase`；`@NopTestConfig(localDb=true, initDatabaseSchema=TRUE, enableActionAuth=FALSE)`；经 `IGraphQLExecutor` 触发移动单 DONE → 断言 `ErpInvStockLedger.unitCost/totalCost` + `ErpInvStockBalance.avgCost/totalCost` + `ErpInvCostLayer`（如适用）；至少覆盖正路径（入库+出库）+ 边界（余额 0 拒绝 / 红冲不变量）|
 | 7 | **跨域解析验证（如适用）** | 若策略依赖其他域（如 STANDARD 依赖 mfg `CostRollupLine`）| 注入跨域 dao（经 `erp-mfg-dao` 编译期依赖）；config-gated 默认关，单域测试不依赖跨域 service 启动 |
 
 > **新增策略的反模式自检**（执行步骤 1-7 后逐项确认，详见 §6）：
@@ -738,13 +738,13 @@ public BigDecimal findIncomingCost(Long moveId) {
 
 | 实例 | 现状（代码证据）| 为什么是反模式 | 重构方向 |
 |------|----------------|---------------|---------|
-| `CostAdjustmentService`（`module-inventory/erp-inv-service/.../costing/CostAdjustmentService.java`，320 行）| 内联 `if (Objects.equals(costMethod, COST_METHOD_FIFO))` 分派成本层应用（`:108-112` 调 `applyFifo`/`applyAverageLike`）；内联 `if (Objects.equals(adjust.getAdjustType(), ADJUST_TYPE_STANDARD_REVALUATION))` 分派 rollup 发布（`:132`/`:189`/`:301`，3 处重复同表达式）| 用手写 `if/Objects.equals` 链做键分派，而非「接口 + registry」——新增 `adjustType` 或 `costMethod` 码值需多处改 `if` 链，扩展点散落；同表达式在 apply/reverse/resolveOldUnitCost 三处复制，违反 DRY | 抽 `CostAdjustApplier` 接口（`appliesTo(costMethod, adjustType)` + `apply`/`reverse`），各类型实现注册为 bean，`CostAdjustmentService` 持 `Map<Key, Applier>` registry。触发条件：业务方新增第 3 种 adjustType 或非 FIFO/AVERAGE 的 costMethod 调整路径 |
+| `CostAdjustmentService`（`module-inventory/erp-inv-service/.../costing/CostAdjustmentService.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->，320 行）| 内联 `if (Objects.equals(costMethod, COST_METHOD_FIFO))` 分派成本层应用（`:108-112` 调 `applyFifo`/`applyAverageLike`）；内联 `if (Objects.equals(adjust.getAdjustType(), ADJUST_TYPE_STANDARD_REVALUATION))` 分派 rollup 发布（`:132`/`:189`/`:301`，3 处重复同表达式）| 用手写 `if/Objects.equals` 链做键分派，而非「接口 + registry」——新增 `adjustType` 或 `costMethod` 码值需多处改 `if` 链，扩展点散落；同表达式在 apply/reverse/resolveOldUnitCost 三处复制，违反 DRY | 抽 `CostAdjustApplier` 接口（`appliesTo(costMethod, adjustType)` + `apply`/`reverse`），各类型实现注册为 bean，`CostAdjustmentService` 持 `Map<Key, Applier>` registry。触发条件：业务方新增第 3 种 adjustType 或非 FIFO/AVERAGE 的 costMethod 调整路径 |
 
 **非分派 helper（1 个，必须与分派模式区分）**：
 
 | 实例 | 现状（代码证据）| 为什么不是分派模式 | 文档化目的 |
 |------|----------------|---------------|-----------|
-| `CostRollupService`（`module-manufacturing/erp-mfg-service/.../costing/CostRollupService.java`，379 行）| 单一递归 BOM 成本聚合服务（`rollup(bomId)` `:85-95` → `computeUnit` `:130-180` 记忆化递归）；`@Inject IDaoProvider` + `BomExpander`（`:69-72`），无接口/多实现拆分；overhead 模式选择用内联 `if/equals`（`:219` MACHINE_HOUR / `:222` LABOR_RATIO），仅是 helper 内部算法分支 | 无分派键（单一入口 `rollup(bomId)`）、无接口/多实现拆分、无 registry；`if/equals` 是聚合算法内部的策略选择（且仅 2 个 mode，config-gated 默认关），不是「按数据/配置选择算法」的多实现分派 | 防止后续维护者看到 `if/equals` 模式标签误分类为「分派模式反例」，浪费重构成本。这是聚合 helper，其 `if/equals` 是合法的内部算法选择 |
+| `CostRollupService`（`module-manufacturing/erp-mfg-service/.../costing/CostRollupService.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->，379 行）| 单一递归 BOM 成本聚合服务（`rollup(bomId)` `:85-95` → `computeUnit` `:130-180` 记忆化递归）；`@Inject IDaoProvider` + `BomExpander`（`:69-72`），无接口/多实现拆分；overhead 模式选择用内联 `if/equals`（`:219` MACHINE_HOUR / `:222` LABOR_RATIO），仅是 helper 内部算法分支 | 无分派键（单一入口 `rollup(bomId)`）、无接口/多实现拆分、无 registry；`if/equals` 是聚合算法内部的策略选择（且仅 2 个 mode，config-gated 默认关），不是「按数据/配置选择算法」的多实现分派 | 防止后续维护者看到 `if/equals` 模式标签误分类为「分派模式反例」，浪费重构成本。这是聚合 helper，其 `if/equals` 是合法的内部算法选择 |
 
 **对 owner doc 对照表的影响**：
 - 同型表（§5）仅含 2 实例：`CostingStrategy` vs `IErpFinAcctDocProvider`。
@@ -761,7 +761,7 @@ public BigDecimal findIncomingCost(Long moveId) {
 | **AP-03** | 调用方绕过 resolver 硬编码 `costMethod`（如 `if (material.isFifo()) strategy.onOutgoing(...)`） | 让 `CostMethodResolver.resolve(line, acctSchemaId)` 唯一决定分派键；调用方只持有 resolver 返回的 String | ✅ **正例**：`StockMoveBookkeeper.bookCompletion:111` 只调 `costMethodResolver.resolve(line, acctSchemaId)`，不读 `material.costMethod`；移动单状态机/过账分派器均不感知 costMethod |
 | **AP-04** | 新增策略后漏改 `CostMethodResolver.isSupported`（`:47-55`） | 同步在 `isSupported` 增 `Objects.equals(method, COST_METHOD_NEW)` 分支 | ⚠️ **静默失败风险**：漏改时 resolver 走 `defaultCostMethod()`（`:40-43`），策略永不被分派——`bookCompletion` 不抛异常但 ledger 用错成本法。这是本模式唯一的「编译期不报错、运行期静默走默认」陷阱，单测必须覆盖（见 AP-05）|
 | **AP-05** | 新增策略后不补单测 | 至少 1 个集成测试（`JunitAutoTestCase` + `IGraphQLExecutor` 触发 DONE → 断言 ledger/balance/layer），覆盖正路径 + 边界（余额 0 拒绝 / 红冲不变量） | ✅ **正例**：7 类 costMethod 均有独立测试类（`TestErpInvWeightedAverageCosting` / `TestErpInvFifoCosting` + `TestErpInvFifoCostingEndToEnd` / `TestErpInvLifoCosting` / `TestErpInvStandardCosting` / `TestErpInvSpecificCosting` / `TestErpInvBatchCosting`，外加 `TestErpInvCostingDispatch` 验证 resolver 分派链 + 总开关兜底）|
-| **AP-06** | 把**聚合 helper**（单一入口、无分派键、无接口/多实现拆分）误分类为分派模式并强行重构 | 区分「分派模式」（多算法 + 数据驱动 + 统一通道，C1+C2+C3 全满足）vs「聚合 helper」（单一算法、内部含 if/equals 仅是算法分支）；聚合 helper 的内联 `if/equals` 合法，不适用本模式 | ❌ **误分类反例**：`CostRollupService`（`module-manufacturing/erp-mfg-service/.../costing/CostRollupService.java`，379 行）—— 单一入口 `rollup(bomId)`（`:85`），无 Strategy 接口，`if/equals`（`:219`/`:222`）仅是 overhead 分配 mode 选择（且仅 2 个 mode，config-gated 默认关），**不是**分派模式。强行重构为 Strategy+registry 会增加 4 类无业务价值的样板代码 |
+| **AP-06** | 把**聚合 helper**（单一入口、无分派键、无接口/多实现拆分）误分类为分派模式并强行重构 | 区分「分派模式」（多算法 + 数据驱动 + 统一通道，C1+C2+C3 全满足）vs「聚合 helper」（单一算法、内部含 if/equals 仅是算法分支）；聚合 helper 的内联 `if/equals` 合法，不适用本模式 | ❌ **误分类反例**：`CostRollupService`（`module-manufacturing/erp-mfg-service/.../costing/CostRollupService.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->，379 行）—— 单一入口 `rollup(bomId)`（`:85`），无 Strategy 接口，`if/equals`（`:219`/`:222`）仅是 overhead 分配 mode 选择（且仅 2 个 mode，config-gated 默认关），**不是**分派模式。强行重构为 Strategy+registry 会增加 4 类无业务价值的样板代码 |
 
 > **反模式自检纪律**：每新增/修改 1 个策略、分派器或 resolver 方法后，必须立即逐项核对 AP-01 至 AP-06，不能批量写完所有代码后统一自检（与 `nop-backend-dev` skill 的「自检纪律」一致）。
 

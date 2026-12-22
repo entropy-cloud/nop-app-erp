@@ -32,7 +32,7 @@
 - 待落地动作：
   - `docs/design/finance/security-matrix.md` 新建，定义财务凭证/分录金额字段的角色可见性矩阵（财务岗位可见，其他岗位脱敏或拒查）
   - codegen 后在 `module-finance/erp-finance-meta/.../*.xmeta` 中给 `drAmount/crAmount/amount` 增加 `auth` 规则（如 `<auth permissions="fin:voucher:readAmount"/>`）
-  - 在 `module-finance/erp-finance-service/.../ErpFinVoucherBizModel.java` 中给查询方法增加角色校验（或用 XMeta auth 替代）
+  - 在 `module-finance/erp-finance-service/.../ErpFinVoucherBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> 中给查询方法增加角色校验（或用 XMeta auth 替代）
 
 ## 测试
 

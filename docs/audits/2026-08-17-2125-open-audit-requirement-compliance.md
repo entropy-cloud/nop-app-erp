@@ -120,7 +120,7 @@
 
 **needs revision** —— 无 P0；2 项 P1（F1：P1-RC-092 虚假闭包 + 状态回填缺失；F2：架构矩阵 cs→crm 边漂移）须经修订收口后方可接受 mission「全路线图闭合」声明。需修订对象与路径：
 
-1. **F1**：`docs/backlog/requirement-compliance-roadmap.md:439` + `:52`（闭包理由失真措辞）、`docs/audits/arm-index.md:298`（状态回填）、`module-inventory/.../ErpInvLandedCostProcessor.java`（MySQL-RR TOCTOU 实际处置，§5 数据安全类双批准门控）——执行计划 `docs/plans/2026-08-20-2052-1`（Phase 3 捆绑 arm-index P1-RC-015 规范化）。
+1. **F1**：`docs/backlog/requirement-compliance-roadmap.md:439` + `:52`（闭包理由失真措辞）、`docs/audits/arm-index.md:298`（状态回填）、`module-inventory/.../ErpInvLandedCostProcessor.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（MySQL-RR TOCTOU 实际处置，§5 数据安全类双批准门控）——执行计划 `docs/plans/2026-08-20-2052-1`（Phase 3 捆绑 arm-index P1-RC-015 规范化）。
 2. **F2**：`docs/architecture/data-dependency-matrix.md §2.4` cs→crm 边登记——执行计划 `docs/plans/2026-08-20-2052-2`。
 
 P2 项（F3/F4/F5）登记不强制，已归 roadmap `## Follow-up Backlog`（F3 另捆绑入 plan 2052-1 Phase 3）。

@@ -17,7 +17,7 @@
 - **需求契约（L1 权威）**：`docs/design/finance/use-cases.md:42` UC-FIN-02 断言④逐字「业务单据.posted = false」（业务单据作废触发红字冲销后，源单据 posted 标志回写为 false）。
 
 - **实现现状（L3，实测锚点）**：
-  - 引擎派发：`module-finance/erp-fin-service/.../service/posting/ErpFinPostingProcessor.java` `dispatchReversalEvent:376-401`（SYNC 默认 / ASYNC afterCommit :388-394 派发 `VoucherReversedEvent`）；引擎自身**不直接回写各域单据 posted**——回写责任在**各域监听 `VoucherReversedEvent` 的 listener**（per-domain writeback 模式，`posting.md §反写契约` + 引擎 javadoc:59-60 明示）。
+  - 引擎派发：`module-finance/erp-fin-service/.../service/posting/ErpFinPostingProcessor.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> `dispatchReversalEvent:376-401`（SYNC 默认 / ASYNC afterCommit :388-394 派发 `VoucherReversedEvent`）；引擎自身**不直接回写各域单据 posted**——回写责任在**各域监听 `VoucherReversedEvent` 的 listener**（per-domain writeback 模式，`posting.md §反写契约` + 引擎 javadoc:59-60 明示）。
   - 「8 域」= MA2 §5.9 场景D 所述业财回链覆盖域的上界口径（purchase / sales / inventory / assets / manufacturing / projects / finance[expense-claim/notes 等] / quality 或 maintenance 等）。**注意（独立草案审查实测）**：实仓 grep `IErpFinVoucherReversedListener` 目前仅命中约 4 个域 listener（inventory / manufacturing / purchase / sales）——「8 域」是 MA2 的回链设计口径，**实际 listener 实现数以 Phase 1 grep 全集为准**：实际数 < 8 不是异常，**缺失 listener 的域本身就是本验证要捕获的 P1 finding（UC-FIN-02 断言④ posted=false 回写未覆盖）**；执行者须按实际 grep 结果逐域矩阵化，**禁止凑足 8**。确切清单以 `docs/design/flow-overview.md` 业财回链图 + 实仓 grep `VoucherReversedEvent`/`IErpFinVoucherReversedListener` 监听点为准。
 
 - **既有证据（复用输入，方法论 §去重协议）**：

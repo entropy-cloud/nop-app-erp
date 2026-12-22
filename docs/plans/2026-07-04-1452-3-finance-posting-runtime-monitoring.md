@@ -9,7 +9,7 @@
 ## Current Baseline
 
 - 四指标已在 `posting-log.md:88-99` 设计：自动化记账率（自动凭证数÷总凭证数，目标≥95%）、凭证生成时延（业务事件触发到过账耗时 P99，<30s）、过账异常率（失败/未命中占比，<1%）、业财闭环成功率（源单 `posted` 翻转成功数÷过账成功数，≥99.5%）。
-- **关键缺口——平台无监控 API**：核实 nop-platform **无任何 metrics 埋点设施**——`CoreMetrics` 仅为时钟（`currentTimeMillis`/`nanoTime`/`nanoTimeDiff`，`../nop-entropy/docs-for-ai/04-reference/common-java-helpers.md:17-48`），无 Micrometer/Prometheus/Actuator 依赖（grep 全平台 + 本仓 pom 无 `micrometer|prometheus|actuator|MeterRegistry`）。可用"监控面"仅 `/q/health*`、`/q/metrics*` 平台信息端点（`02-core-guides/auth-and-permissions.md:36`），非业务指标埋点 API。
+- **关键缺口——平台无监控 API**：核实 nop-platform **无任何 metrics 埋点设施**——`CoreMetrics` 仅为时钟（`currentTimeMillis`/`nanoTime`/`nanoTimeDiff`，`../nop-entropy/docs-for-ai/04-reference/common-java-helpers.md:17-48`），无 Micrometer/Prometheus/Actuator 依赖（grep 全平台 + 本仓 pom 无 `micrometer|prometheus|actuator|MeterRegistry`）。可用"监控面"仅 `/q/health*`、`/q/metrics*` 平台信息端点（`../nop-entropy/docs-for-ai/02-core-guides/auth-and-permissions.md:36`），非业务指标埋点 API。
 - **owner-doc 漂移**：`posting-log.md` §运行监控 与 §实现策略 4 写"接入 nop-platform 监控（计数器/计时器/仪表盘）"与"接入 nop-platform 监控大盘"——该大盘/计数器 API **不存在**。本计划须在 Phase 1 裁定真实落地路径并修正 owner doc。
 - 5.1（前置）在 `ErpFinPostingProcessor` 各 step 埋了结构化日志（含各阶段 `nanoTime` 耗时与成功/失败 + ErrorCode）与异常记录载体——是本计划指标计算的**数据源**。
 - 仅有的"秒表"模式：`long begin = CoreMetrics.nanoTime(); … CoreMetrics.nanoTimeDiff(begin)`（`common-java-helpers.md:29,31`）。

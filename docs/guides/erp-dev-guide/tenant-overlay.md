@@ -1,6 +1,6 @@
 # 手段 H：租户级覆盖（tenant-overlay）
 
-> 归属：`erp-dev-guide/README.md`。机制出处：nop-entropy `DeltaResourceStore.java`（`useTenantStore`）。
+> 归属：[[erp-dev-guide/README.md](README.md)](README.md)。机制出处：nop-entropy `DeltaResourceStore.java`（`useTenantStore`）。
 
 ## 机制
 

@@ -61,7 +61,7 @@
 ### Phase 1 - CostAdjust source-backed 可达 per-mutation 填充（5 文件）
 
 Status: completed
-Targets: `module-inventory/erp-inv-service/.../processor/ErpInvCostAdjust*{SubmitForApproval,Approve,Reject,ReverseApprove,WithdrawApproval}Processor.java`、`ErpInvCostAdjustProcessor.java`（facade，读不改）
+Targets: `module-inventory/erp-inv-service/.../processor/ErpInvCostAdjust*{SubmitForApproval,Approve,Reject,ReverseApprove,WithdrawApproval}Processor.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->、`ErpInvCostAdjustProcessor.java`（facade，读不改）
 Skill: `nop-backend-dev`
 
 - Item Types: `Add | Proof`
@@ -87,7 +87,7 @@ Exit Criteria:
 ### Phase 2 - LandedCost 休眠 per-mutation 填充（2 文件，会计保护区域）
 
 Status: completed
-Targets: `module-inventory/erp-inv-service/.../processor/ErpInvLandedCost{Approve,ReverseApprove}Processor.java`、`ErpInvLandedCostProcessor.java`（facade，读不改）
+Targets: `module-inventory/erp-inv-service/.../processor/ErpInvLandedCost{Approve,ReverseApprove}Processor.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->、`ErpInvLandedCostProcessor.java`（facade，读不改）
 Skill: `nop-backend-dev`
 
 - Item Types: `Add | Proof`

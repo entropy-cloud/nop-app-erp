@@ -114,8 +114,8 @@ getOrder() 较高, 确保在其他 Validator 之后
 
 | 组件 | 文件:行 | 审计状态 |
 |---|---|---|
-| 凭证聚合根 Facade | `module-finance/erp-fin-service/.../service/entity/ErpFinVoucherBizModel.java` post:67-74 / reverse:76-84 / postVoucher:86-101 / reverseVoucher:103-116 / previewReverseVoucher:122-151 / assertPeriodNotLocked:177-195 | ✅ |
-| 正向过账编排 | `module-finance/erp-fin-service/.../service/posting/ErpFinPostingProcessor.java` process:126-212（幂等前置 :136-140 → Provider 路由 :143-146 → createFacts :153-155 → FactsValidator 链 :563-565 → resolveSubjects :156 → balanceTotals :158-159 → assertBalanced :160 → 多账套循环 persistVoucher :164-191） | ✅ |
+| 凭证聚合根 Facade | `module-finance/erp-fin-service/.../service/entity/ErpFinVoucherBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> post:67-74 / reverse:76-84 / postVoucher:86-101 / reverseVoucher:103-116 / previewReverseVoucher:122-151 / assertPeriodNotLocked:177-195 | ✅ |
+| 正向过账编排 | `module-finance/erp-fin-service/.../service/posting/ErpFinPostingProcessor.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> process:126-212（幂等前置 :136-140 → Provider 路由 :143-146 → createFacts :153-155 → FactsValidator 链 :563-565 → resolveSubjects :156 → balanceTotals :158-159 → assertBalanced :160 → 多账套循环 persistVoucher :164-191） | ✅ |
 | 红字冲销编排 | `ErpFinPostingProcessor.java` reverseProcess:217-270（findAllPostedVouchers :223-224 → buildReversalDraft :239 → persistVoucher REVERSAL :241-242 → markOriginalVoucherReversed :252 → dispatchReversalEvent :253-254） | ✅ |
 | 幂等前置 | `ErpFinPostingProcessor.java` alreadyPosted:485-497（billR 反查 + POSTED + !isReversed + acctSchemaId 四重过滤） | ✅ |
 | 期间门控 | `ErpFinPostingProcessor.java` resolveOpenPeriod:508-529（仅 OPEN 放行，否则 `ERR_PERIOD_CLOSED`） | ✅ |

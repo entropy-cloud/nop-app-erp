@@ -17,7 +17,7 @@
   - §3 `:49`（P1-MA2-077）：illegal-transition 守卫已落地——start 仅 PLANNED、complete 仅 IN_PROGRESS、cancel 仅 DRAFT/PLANNED/IN_PROGRESS。**已实现**（见下 writer）。
   - §4 `:58`（末句，DEFERRED）：PLANNED→IN_PROGRESS/FINISHED/CANCELLED 状态翻转的**容量预留释放归 P1-MA2-077 MR1**——即 start/complete/cancel 当前**不释放**预留，仅 PLANNED→DRAFT 重排回退路径今日释放。本计划**不得新增**预留释放逻辑。
   - §6 `:77-79`（P1-MA2-078 DEFERRED）：IN_PROGRESS cancel 的审批工作流（需生产主管审批）未落地，今日 cancel 仅经 entry-permission overlay 门控。
-- **dict 实况（无死状态）**：`module-aps/model/app-erp-aps.orm.xml:8-14` inline dict `erp-aps/operation-order-status` = 5 值 DRAFT/PLANNED/IN_PROGRESS/FINISHED/CANCELLED（镜像 `module-aps/erp-aps-meta/.../_vfs/dict/erp-aps/operation-order-status.dict.yaml:8-25`）；绑定 `ErpApsOperationOrder.status`（`app-erp-aps.orm.xml:78 ext:dict`）。5 值全部有生产 writer（无死状态）。常量 `ErpApsConstants.OP_STATUS_*`（5 个）。
+- **dict 实况（无死状态）**：`module-aps/model/app-erp-aps.orm.xml:8-14` inline dict `erp-aps/operation-order-status` = 5 值 DRAFT/PLANNED/IN_PROGRESS/FINISHED/CANCELLED（镜像 `module-aps/erp-aps-meta/.../_vfs/dict/erp-aps/operation-order-status.dict.yaml:8-25` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->）；绑定 `ErpApsOperationOrder.status`（`app-erp-aps.orm.xml:78 ext:dict`）。5 值全部有生产 writer（无死状态）。常量 `ErpApsConstants.OP_STATUS_*`（5 个）。
 - **生产 writer 实况（固定迁移判断散布，已核实）—— 三条写路径**：
   - **(A) INLINE BizModel 用户命名 mutation**（`module-aps/erp-aps-service/src/main/java/app/erp/aps/service/entity/ErpApsOperationOrderBizModel.java`）：start `:124-137`（守卫 `Objects.equals(status, PLANNED) :128`→IN_PROGRESS `:134`）、complete `:139-152`（守卫 `Objects.equals(status, IN_PROGRESS) :143`→FINISHED `:149`）、cancel `:154-173`（三源守卫 `:159-161` status∈{DRAFT,PLANNED,IN_PROGRESS}→CANCELLED `:170`）；三处内联抛 `ERR_APS_OP_ILLEGAL_TRANSITION`（`:129,:144,:162`）。**无私有 `illegalTransition` helper、无共享 abstract Processor 骨架**。`updateSchedule :239-257` 不写 status（仅 plannedStart/End）。
   - **(B) 排产引擎算法路径**（`ErpApsSchedulingEngine.java`，纯 POJO 无 Spring/DB，javadoc `:18-34`）：scheduleForward `:85`(不可行→DRAFT)/`:93`(成功→PLANNED)、scheduleBackward `:122/:132/:140`(失败→DRAFT)/`:149`(成功→PLANNED)。**无 status 守卫**——算法按可行性写状态。调用链：BizModel.scheduleForward → ScheduleForwardProcessor → SchedulingProcessor.run（filter status=DRAFT `:79`）→ Engine 写实体 status → SchedulingProcessor.persist `:126`（`acquireReservation :131-133` 仅 PLANNED+machineId+timestamps + `dao.saveOrUpdateEntity :135`）。引擎写 status 是**算法内部状态**，非用户命名 mutation 的 status 守卫——**不在 Bean 治理范围**（Decision，见 Phase 3）。
@@ -183,7 +183,7 @@ Status Note: 执行完成（Bean + 接线 + 层 1 矩阵 + 层 3 回归 + 层 2 
 
 #### 维度 1 — dict ↔ 元数据（无死状态）
 
-- **dict 5 值**（`module-aps/model/app-erp-aps.orm.xml:8-14` inline dict `erp-aps/operation-order-status`，镜像 `module-aps/erp-aps-meta/.../_vfs/dict/erp-aps/operation-order-status.dict.yaml`）：DRAFT/PLANNED/IN_PROGRESS/FINISHED/CANCELLED。
+- **dict 5 值**（`module-aps/model/app-erp-aps.orm.xml:8-14` inline dict `erp-aps/operation-order-status`，镜像 `module-aps/erp-aps-meta/.../_vfs/dict/erp-aps/operation-order-status.dict.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->）：DRAFT/PLANNED/IN_PROGRESS/FINISHED/CANCELLED。
 - **Bean `transitions()` 7 边覆盖全部 5 dict 值为节点**：
   - DRAFT = schedule 源 + cancel 源；
   - PLANNED = schedule 目标 + start 源 + cancel 源 + revertToDraft 源；

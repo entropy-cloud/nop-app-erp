@@ -24,18 +24,18 @@
 - **6 报表 BizModel 的 `asLong` helper 字节级相同且有空串同类漏洞（B1 BLOCKER 来源）**：`asLong(Map<String,Object> data, String k)` 在同 6 个 BizModel 中逐字相同，实现 `Object v = data.get(k); return v == null ? null : Long.valueOf(v.toString());`——对空串 `""` 抛 `NumberFormatException`（`Long.valueOf("")`）。9/12 日期参数报表在 `prepareDataset` 中调 `asLong` 取 `input-number` 字段（workcenterId/workOrderId/materialId/equipmentId/projectId/categoryId）。**测试层 workaround 归一化 `data` map 中所有 `""→null`（非仅日期键）**，故当前 `asLong` 空串漏洞被 workaround 掩盖——移除 workaround 后 `asLong` 同样需宽容解析。
 - **日期参数经 `Map<String,Object> data` 透传（无 GraphQL coercion）**：`renderHtml` / `download` 均接收 `@Optional @Name("data") Map<String,Object> data`，日期字段作为 map value 透传至 `asDate`。GraphQL 不对 `Map<String,Object>` 内部值做类型 coercion（untyped bag），故无平台级 `LocalDate` coercion 可用——修复须在 `asDate` helper 内。
 - **12 报表 page.yaml 的 `input-date` 均无 `valueFormat`/`format` 属性**：经 `rg "valueFormat|inputFormat|format:" --glob "**/pages/report/*.page.yaml"` 确认零匹配。AMIS `input-date` 默认序列化为裸 Unix 时间戳（秒），未填字段为 `""`。12 报表路径：
-  1. `module-finance/erp-fin-web/.../pages/report/ar-ap-aging.page.yaml`（asOfDate，`value: "${NOW()}"` 默认=时间戳）
-  2. `module-manufacturing/erp-mfg-web/.../pages/report/crp-load-report.page.yaml`（startDate/endDate）
-  3. `module-manufacturing/erp-mfg-web/.../pages/report/production-variance-report.page.yaml`（startDate/endDate）
-  4. `module-manufacturing/erp-mfg-web/.../pages/report/forecast-variance-report.page.yaml`（periodStart/periodEnd）
-  5. `module-assets/erp-ast-web/.../pages/report/asset-depreciation-detail.page.yaml`（日期区间）
-  6. `module-assets/erp-ast-web/.../pages/report/asset-disposal-detail.page.yaml`（日期区间）
-  7. `module-maintenance/erp-mnt-web/.../pages/report/downtime-summary.page.yaml`（日期区间）
-  8. `module-maintenance/erp-mnt-web/.../pages/report/maintenance-history.page.yaml`（日期区间）
-  9. `module-projects/erp-prj-web/.../pages/report/project-cost-summary.page.yaml`（日期区间）
-  10. `module-projects/erp-prj-web/.../pages/report/timesheet-detail.page.yaml`（日期区间）
-  11. `module-quality/erp-qa-web/.../pages/report/inspection-summary.page.yaml`（日期区间）
-  12. `module-quality/erp-qa-web/.../pages/report/ncr-capa-summary.page.yaml`（日期区间）
+  1. `module-finance/erp-fin-web/.../pages/report/ar-ap-aging.page.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（asOfDate，`value: "${NOW()}"` 默认=时间戳）
+  2. `module-manufacturing/erp-mfg-web/.../pages/report/crp-load-report.page.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（startDate/endDate）
+  3. `module-manufacturing/erp-mfg-web/.../pages/report/production-variance-report.page.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（startDate/endDate）
+  4. `module-manufacturing/erp-mfg-web/.../pages/report/forecast-variance-report.page.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（periodStart/periodEnd）
+  5. `module-assets/erp-ast-web/.../pages/report/asset-depreciation-detail.page.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（日期区间）
+  6. `module-assets/erp-ast-web/.../pages/report/asset-disposal-detail.page.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（日期区间）
+  7. `module-maintenance/erp-mnt-web/.../pages/report/downtime-summary.page.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（日期区间）
+  8. `module-maintenance/erp-mnt-web/.../pages/report/maintenance-history.page.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（日期区间）
+  9. `module-projects/erp-prj-web/.../pages/report/project-cost-summary.page.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（日期区间）
+  10. `module-projects/erp-prj-web/.../pages/report/timesheet-detail.page.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（日期区间）
+  11. `module-quality/erp-qa-web/.../pages/report/inspection-summary.page.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（日期区间）
+  12. `module-quality/erp-qa-web/.../pages/report/ncr-capa-summary.page.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（日期区间）
 - **测试层 workaround 经 `page.route` 归一化所有空串/时间戳（非产品变更，应移除）**：`tests/e2e/reports/_helper.ts:396-418`（`assertAmisDownloadButton`，拦截 `**/p/*`，归一化 `data` map 中**所有** `""→null` + `/^\d{10}$/→ISO`，非仅日期键——注释 :388-395 明示「AMIS sends empty-string for unfilled optional form fields」泛指所有字段）+ `tests/e2e/visual/_helper.ts:148-170`（`assertReportRendered`，拦截 `**/graphql`，同归一化作用于 variables）。两处注释明示「测试层 AMIS 序列化 workaround，非产品变更」。生产修复后应移除以验证真实 AMIS 行为——**移除后 `asDate` + `asLong` 均需宽容解析**（Phase 1 同步修复两者）。
 - **0413-1 下载按钮 URL 修复已落地（`/graphql`→`/p/`）**：全 24 报表 page.yaml 下载按钮 `api.url` 已修复为 `/p/{ErpXxxReport__download}`（0413-1 completed）。本计划修复的是日期参数序列化缺陷，与 URL 修复正交——URL 修复后日期参数报表仍因 `DateTimeParseException` 失效。
 
@@ -75,7 +75,7 @@
 ### Phase 1 - 后端 `asDate` + `asLong` 宽容解析修复
 
 Status: completed
-Targets: `module-finance/erp-fin-service/.../report/ErpFinReportBizModel.java`、`module-manufacturing/erp-mfg-service/.../report/ErpMfgReportBizModel.java`、`module-assets/erp-ast-service/.../report/ErpAstReportBizModel.java`、`module-maintenance/erp-mnt-service/.../report/ErpMntReportBizModel.java`、`module-projects/erp-prj-service/.../report/ErpPrjReportBizModel.java`、`module-quality/erp-qa-service/.../report/ErpQaReportBizModel.java`（6 文件 `asDate` + `asLong` helper）
+Targets: `module-finance/erp-fin-service/.../report/ErpFinReportBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->、`module-manufacturing/erp-mfg-service/.../report/ErpMfgReportBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->、`module-assets/erp-ast-service/.../report/ErpAstReportBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->、`module-maintenance/erp-mnt-service/.../report/ErpMntReportBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->、`module-projects/erp-prj-service/.../report/ErpPrjReportBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->、`module-quality/erp-qa-service/.../report/ErpQaReportBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（6 文件 `asDate` + `asLong` helper）
 Skill: `nop-backend-dev`
 
 - Item Types: `Fix | Proof`

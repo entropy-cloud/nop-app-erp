@@ -31,15 +31,15 @@
 
 | 子类 | 数量 | 代表文件 |
 |---|---|---|
-| **经营 dashboards** | 10 + 1 | `*/dashboard/main.page.yaml`（10 域）+ `module-cs/.../ErpCsQualityDashboard/main.page.yaml` |
+| **经营 dashboards** | 10 + 1 | `*/dashboard/main.page.yaml`（10 域）+ `module-cs/.../ErpCsQualityDashboard/main.page.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> |
 | **报表** | 25 | `*/report/*.page.yaml`（inv 1 + fin 6 + hr 2 + mfg 3 + md 2 + prj 2 + qa 2 + cs 1 + crm 3 + mnt 2 + ast 1） |
-| **SPC 三件套** | 3 | `module-quality/.../spc-{chart,capability,sample}/main.page.yaml` |
+| **SPC 三件套** | 3 | `module-quality/.../spc-{chart,capability,sample}/main.page.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> |
 | **复杂页 AMIS 历史版**（已有同名 `.flux.yaml`） | 13 | schedule-gantt/three-way-match/bom-tree/net-requirement/team-vacation-calendar/payroll-approval/org-chart/shipment-tracking/version-diff/asn-flow/edi-detail/prj-cs-crm kanban×3/timeline×2/calendar×2 = 13（注：与 1232-2/3/4 实施的 20 个 flux.yaml 子集重合；以下按"已有 .flux.yaml"对账） |
-| **非 dashboards 非报表向导/单页** | 9 | `module-crm/.../lead-conversion/main.page.yaml`、`module-prj/.../project-settlement/main.page.yaml`、`module-prj/.../project-pnl/main.page.yaml`、`module-fin/.../expense-claim/main.page.yaml`、`module-fin/.../bank-statement/main.page.yaml`、`module-fin/.../bank-reconciliation/main.page.yaml`、`module-fin/.../budget-scenario/main.page.yaml`、`module-fin/.../budget-control-log/main.page.yaml`、`module-inv/.../stock-take-flow/main.page.yaml` |
-| **资产相关** | 2 | `module-ast/.../disposal-wizard/main.page.yaml`、`module-ast/.../asset-stocktake/main.page.yaml` |
-| **通知收件箱** | 1 | `module-notify/.../ErpSysNotification/inbox.page.yaml`（329 行 AMIS tabs + 客户端 JS） |
-| **页面级 picker** | 1 | `module-md/.../party-search/main.picker.page.yaml`（126 行 AMIS picker + onSelect 回填） |
-| **maintenance 向导** | 1 | `module-mnt/.../visit-wizard/main.page.yaml`（已有 flux.yaml；本计划删除 AMIS 版） |
+| **非 dashboards 非报表向导/单页** | 9 | `module-crm/.../lead-conversion/main.page.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->、`module-prj/.../project-settlement/main.page.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->、`module-prj/.../project-pnl/main.page.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->、`module-fin/.../expense-claim/main.page.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->、`module-fin/.../bank-statement/main.page.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->、`module-fin/.../bank-reconciliation/main.page.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->、`module-fin/.../budget-scenario/main.page.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->、`module-fin/.../budget-control-log/main.page.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->、`module-inv/.../stock-take-flow/main.page.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> |
+| **资产相关** | 2 | `module-ast/.../disposal-wizard/main.page.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->、`module-ast/.../asset-stocktake/main.page.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> |
+| **通知收件箱** | 1 | `module-notify/.../ErpSysNotification/inbox.page.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（329 行 AMIS tabs + 客户端 JS） |
+| **页面级 picker** | 1 | `module-md/.../party-search/main.picker.page.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（126 行 AMIS picker + onSelect 回填） |
+| **maintenance 向导** | 1 | `module-mnt/.../visit-wizard/main.page.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（已有 flux.yaml；本计划删除 AMIS 版） |
 
 > 注：上述合计为 74（10+1+25+3+13+9+2+1+1+1 = 66；差额 8 在"复杂页 AMIS 历史版"内部与计划 1232-2/3/4 落地计数有偏移——计划落地 20 个 flux.yaml，但其中若干 dashboards 与报表也存在 AMIS 历史版需一并处理；以"AMIS DSL 页面"=74 为权威基线）。
 
@@ -134,7 +134,7 @@ Exit Criteria:
 ### Phase 1 - dashboards 全量改写（11 页）
 
 Status: planned
-Targets: `module-{aps,ast,b2b,ct,crm,cs,drp,fin,hr,inv,mfg,md,mnt,prj,qa,sal}/.../dashboard/main.page.yaml`（10 域）+ `module-cs/.../ErpCsQualityDashboard/main.page.yaml`（1 个 cs 绩效 dashboard）；菜单 url 同步更新 11 处
+Targets: `module-{aps,ast,b2b,ct,crm,cs,drp,fin,hr,inv,mfg,md,mnt,prj,qa,sal}/.../dashboard/main.page.yaml`（10 域）+ `module-cs/.../ErpCsQualityDashboard/main.page.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（1 个 cs 绩效 dashboard）；菜单 url 同步更新 11 处
 Skill: `nop-frontend-dev`
 
 - Item Types: `Fix | Add | Proof`（页类型直方 = 全部含 form/service/chart/crud）
@@ -189,7 +189,7 @@ Exit Criteria:
 ### Phase 3 - SPC 三件套改写（3 页）
 
 Status: planned
-Targets: `module-quality/.../spc-{chart,capability,sample}/main.page.yaml`；菜单 url 同步 3 处
+Targets: `module-quality/.../spc-{chart,capability,sample}/main.page.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->；菜单 url 同步 3 处
 Skill: `nop-frontend-dev`
 
 - Item Types: `Fix | Add | Proof`（页类型直方 = form + service + chart + crud）

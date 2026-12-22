@@ -4,7 +4,7 @@
 
 ## 适用对象
 
-本状态机适用于**库存移动单**（StockMove）。盘点单状态机见文末「盘点单状态机（独立）」一节；调拨单/所有权转移单/成本调整单/到岸成本单四个独立 docStatus 状态机见「调拨单状态机（独立）」「所有权转移单状态机（独立）」「成本调整单状态机（独立）」「到岸成本单状态机（独立）」四节。主数据实体（物料/仓库等）的"启用/停用"不是状态机，见 `master-data/README.md`。
+本状态机适用于**库存移动单**（StockMove）。盘点单状态机见文末「盘点单状态机（独立）」一节；调拨单/所有权转移单/成本调整单/到岸成本单四个独立 docStatus 状态机见「调拨单状态机（独立）」「所有权转移单状态机（独立）」「成本调整单状态机（独立）」「到岸成本单状态机（独立）」四节。主数据实体（物料/仓库等）的"启用/停用"不是状态机，见 `docs/design/master-data/README.md`。
 
 > **实体级状态机 Bean 注记**：各节迁移矩阵的权威代码载体为 `erp-inv-service` statemachine 包下的实体级 StateMachine Bean（StockMove=`ErpInvStockMoveStateMachine`、StockTake=`ErpInvStockTakeStateMachine`、TransferOrder=`ErpInvTransferOrderStateMachine`、OwnershipTransfer=`ErpInvOwnershipTransferStateMachine`、CostAdjust=`ErpInvCostAdjustStateMachine`、LandedCost=`ErpInvLandedCostStateMachine`）。固定来源/目标态判断由 Bean 唯一治理（契约 `docs/architecture/entity-state-machine-bean.md`）；本节描述业务语义，持久化状态码字典以 `model/app-erp-inventory.orm.xml` 为准。
 
@@ -150,9 +150,9 @@
 
 ## 10. 与设计文档一致性
 
-- 每个状态在 `inventory/README.md` 三层模型中有对应业务含义。
+- 每个状态在 `docs/design/inventory/README.md` 三层模型中有对应业务含义。
 - 状态码（DRAFT/CONFIRMED/DONE/CANCELLED）的持久化值归 `model/app-erp-inventory.orm.xml`，本文不重复。
-- 跨域协作规则（业务单据触发、过账事件）见 `inventory/cross-domain.md`。
+- 跨域协作规则（业务单据触发、过账事件）见 `docs/design/inventory/cross-domain.md`。
 - 全局流程编排见 `flow-overview.md` L2 状态映射。
 
 ## 盘点单状态机（独立）

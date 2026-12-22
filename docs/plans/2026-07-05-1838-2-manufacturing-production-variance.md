@@ -12,7 +12,7 @@
 
 - **`ErpMfgCostVariance` 实体已落地**（`module-manufacturing/model/app-erp-manufacturing.orm.xml:1049-1085`）：25 列齐全（workOrderId/lineNo/varianceType/costElement/materialId/operationId/standardAmount/actualAmount/varianceAmount/variancePercent/standardQty/actualQty/standardPrice/actualPrice/workcenterId/businessDate/posted/remark + 标准审计列）+ 4 to-one（workOrder/material/workcenter/operation）。**注**：`variance-analysis.md:81` 自述"ErpMfgCostVariance 模型尚未落地"——该陈述已过时，实体在本计划执行前已存在。
 - **`varianceType`/`costElement` 列无字典绑定**（`:1056-1057`，plain VARCHAR(50) 无 `dict`/`stdDataType` 字典）。需新增 `erp-mfg/variance-type`（5 码值：MATERIAL_USAGE/LABOR_EFFICIENCY/LABOR_RATE/OVERHEAD/VOLUME）+ `erp-mfg/cost-element`（4 码值：MATERIAL/LABOR/OVERHEAD/SUBCONTRACT）字典——ORM 模型变更（ask-first 保护区域）。
-- **`ErpMfgCostVarianceBizModel` 仅为生成骨架**（`module-manufacturing/erp-mfg-service/.../entity/ErpMfgCostVarianceBizModel.java`， CrudBizModel 无自定义方法）——无差异计算引擎、无完工触发、无过账。
+- **`ErpMfgCostVarianceBizModel` 仅为生成骨架**（`module-manufacturing/erp-mfg-service/.../entity/ErpMfgCostVarianceBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->， CrudBizModel 无自定义方法）——无差异计算引擎、无完工触发、无过账。
 - **工单完工触发点已就绪**（`ErpMfgWorkOrderProcessor.reportCompletion` :159-200）：累加 completedQuantity → recomputeTotals → generateCompletionMove → `willFinish` 时置 COMPLETED（:195）。差异计算 hook 点 = `willFinish` 分支。
 - **工单实际成本四要素已累加**（`ErpMfgWorkOrder` ORM :491-495）：`materialCost`/`laborCost`/`overheadCost`/`subcontractCost`/`totalCost`/`plannedQuantity`/`completedQuantity`。`recomputeTotals` 在完工时重算 totalCost = 四要素之和，unitCost = total/completed。
 - **标准成本来源已就绪**（plan `1538-2` + `0427-2`）：`CostRollupService.rollup(bomId)` → `ErpMfgCostRollupLine`（每物料 materialCost/laborCost/overheadCost/unitCost）；`StandardCostResolver` 读最近 FIRMED rollup 行 unitCost（plan `0427-2`）。BOM 行提供标准物料用量，工艺行提供标准工时/费率。
@@ -91,7 +91,7 @@ Exit Criteria:
 ### Phase 2 - 差异计算引擎 + 完工触发
 
 Status: completed
-Targets: `module-manufacturing/erp-mfg-service/.../costing/ProductionVarianceCalculator.java`（新 service-helper）、`ErpMfgWorkOrderProcessor.reportCompletion`（hook）、`IErpMfgCostVarianceBiz`/`ErpMfgCostVarianceBizModel`（手动入口 + 查询）、`ErpMfgConstants`/`ErpMfgErrors`
+Targets: `module-manufacturing/erp-mfg-service/.../costing/ProductionVarianceCalculator.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（新 service-helper）、`ErpMfgWorkOrderProcessor.reportCompletion`（hook）、`IErpMfgCostVarianceBiz`/`ErpMfgCostVarianceBizModel`（手动入口 + 查询）、`ErpMfgConstants`/`ErpMfgErrors`
 Skill: `nop-backend-dev`
 
 - Item Types: `Add`
@@ -115,7 +115,7 @@ Exit Criteria:
 ### Phase 3 - 差异过账 Provider
 
 Status: completed
-Targets: `module-manufacturing/erp-mfg-service/.../posting/ProductionVarianceAcctDocProvider.java`（新）、`ProductionVarianceDispatcher`（新，manufacturing 域侧独立 dispatcher）、`app-service.beans.xml` 注册
+Targets: `module-manufacturing/erp-mfg-service/.../posting/ProductionVarianceAcctDocProvider.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（新）、`ProductionVarianceDispatcher`（新，manufacturing 域侧独立 dispatcher）、`app-service.beans.xml` 注册
 Skill: `nop-backend-dev`
 
 - Item Types: `Add | Decision`
@@ -138,7 +138,7 @@ Exit Criteria:
 ### Phase 4 - 行为测试
 
 Status: completed
-Targets: `module-manufacturing/erp-mfg-service/src/test/.../TestErpMfgProductionVariance.java`
+Targets: `module-manufacturing/erp-mfg-service/src/test/.../TestErpMfgProductionVariance.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->
 Skill: `nop-backend-dev`
 
 - Item Types: `Proof`

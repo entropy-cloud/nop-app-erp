@@ -85,7 +85,7 @@
 | `APPROVED` | `label label-success` | #52c41a 绿 |
 | `REJECTED` | `label label-danger` | #ff4d4f 红 |
 
-### 3.3 master-data active-status (`erp-md/active-status.dict.yaml`)
+### 3.3 master-data active-status (`module-master-data/erp-md-meta/src/main/resources/_vfs/dict/erp-md/active-status.dict.yaml`)
 
 | 值 | CSS class | 颜色 |
 | --- | --- | --- |

@@ -79,7 +79,7 @@ Skill: `nop-backend-dev`
   - Skill: `nop-backend-dev`
 - [x] **Decision D — 读取器归属模块**：裁决运行时读取器实现位置。候选：(a) `app-erp-all`（聚合 app，已知全部模块）；(b) 新建 `module-sys` 风格基础设施模块；(c) `nop-entropy` 平台层。**预期裁决=a**（应用层元数据归应用，避免改平台），记录理由
   - Skill: `nop-backend-dev`
-- [x] **Add**：NEW `docs/architecture/business-module-metadata.md`，含 8 节：目的与范围（与 Maven POM/平台 module-meta.json 的边界）/ schema 字段表（Decision A）+ 版本号约定（Decision B）/ 生成管线扩展（Decision C，含 meta 模块 `precompile/module-meta.yaml` 手写源 + `gen-meta.xgen` 叠加读取改造点）/ 运行时读取器契约（Decision D）/ 与 ERP5 BT5 对照（dependency_list / version / BusinessTemplate 机制）/ 与 D4 插件热管理的关系（D2 提供元数据信息输入，D4 提供生命周期，**非硬依赖**——D4 仅由 D1 解锁，见 roadmap §7 mermaid）/ 反模式自检表 / 落地证据
+- [x] **Add**：NEW `docs/architecture/business-module-metadata.md`，含 8 节：目的与范围（与 Maven POM/平台 module-meta.json 的边界）/ schema 字段表（Decision A）+ 版本号约定（Decision B）/ 生成管线扩展（Decision C，含 meta 模块 `precompile/module-meta.yaml` <!-- doc-ref: example reason="构建期产物，按需生成" --> 手写源 + `gen-meta.xgen` 叠加读取改造点）/ 运行时读取器契约（Decision D）/ 与 ERP5 BT5 对照（dependency_list / version / BusinessTemplate 机制）/ 与 D4 插件热管理的关系（D2 提供元数据信息输入，D4 提供生命周期，**非硬依赖**——D4 仅由 D1 解锁，见 roadmap §7 mermaid）/ 反模式自检表 / 落地证据
   - Skill: `none`
 
 Exit Criteria:
@@ -88,7 +88,7 @@ Exit Criteria:
 
 - [x] `docs/architecture/business-module-metadata.md` 存在且含 8 节骨架
 - [x] 4 项 Decision（A/B/C/D）均在 owner doc 内记录选择 + 替代方案 + 残留风险
-- [x] meta 模块 `precompile/module-meta.yaml` 手写源约定 + `gen-meta.xgen` 叠加读取改造点已显式列出（**不**触 ORM 源模型）
+- [x] meta 模块 `precompile/module-meta.yaml` <!-- doc-ref: example reason="构建期产物，按需生成" --> 手写源约定 + `gen-meta.xgen` 叠加读取改造点已显式列出（**不**触 ORM 源模型）
 
 ### Phase 2 - 生成管线扩展 + 运行时读取器
 
@@ -99,7 +99,7 @@ Skill: `nop-backend-dev`
 - Item Types: `Add | Proof`
 - Prereqs: Phase 1 Decision A/C/D 裁决完成
 
-- [x] **Add**：扩展 `gen-meta.xgen` 模板在读完 ORM 根后**叠加读取** meta 模块内手写源 `precompile/module-meta.yaml`（若存在），合并到 `_module-meta.json` 输出（向后兼容：yaml 缺失时生成结果与现状一致，不输出新 JSON key）；模板内置一致性校验：yaml 中 moduleId 须与 ORM 根一致，否则 codegen 期报错
+- [x] **Add**：扩展 `gen-meta.xgen` 模板在读完 ORM 根后**叠加读取** meta 模块内手写源 `precompile/module-meta.yaml` <!-- doc-ref: example reason="构建期产物，按需生成" -->（若存在），合并到 `_module-meta.json` 输出（向后兼容：yaml 缺失时生成结果与现状一致，不输出新 JSON key）；模板内置一致性校验：yaml 中 moduleId 须与 ORM 根一致，否则 codegen 期报错
   - Skill: `nop-backend-dev`
 - [x] **Add**：运行时读取器（按 Decision D 归属，预期 `app-erp-all`）：扫描 classpath 全部 `_module-meta.json` → 反序列化 → 提供查询 API（`listModules` / `getModule(moduleId)` / `checkDependencyIntegrity` / `listOptionalFeatures`）；`checkDependencyIntegrity` 校验 `businessDependencies` 引用的 moduleId 存在 + 精确版本匹配（首版不做范围求解，归 successor）
   - Skill: `nop-backend-dev`
@@ -125,7 +125,7 @@ Skill: `nop-backend-dev`
 - Item Types: `Add | Proof`
 - Prereqs: Phase 2 生成管线 + 读取器落地
 
-- [x] **Add**：为全 18+1 域 meta 模块新建 `precompile/module-meta.yaml` 手写源，填入：(1) `version`（初始业务版本，如 `1.0.0`）；(2) `businessDependencies`——**有跨域调用的模块声明**（按 `docs/architecture/domain-module-split-analysis.md` 真实跨域关系，如 finance→[master-data, inventory]、manufacturing→[master-data, inventory, finance]），**无跨域调用的独立模块省略此字段**（如 master-data 不声明）；(3) `optionalFeatures`——从各域 `Erp*Configs.java` 的 config-gated 特性清单抽取（如 finance 的 budget-commitment/roll-forward/cost-adjust-approval/landed-cost-enabled 4 开关）。owner doc 枚举「声明 vs 省略」两类模块清单
+- [x] **Add**：为全 18+1 域 meta 模块新建 `precompile/module-meta.yaml` <!-- doc-ref: example reason="构建期产物，按需生成" --> 手写源，填入：(1) `version`（初始业务版本，如 `1.0.0`）；(2) `businessDependencies`——**有跨域调用的模块声明**（按 `docs/architecture/domain-module-split-analysis.md` 真实跨域关系，如 finance→[master-data, inventory]、manufacturing→[master-data, inventory, finance]），**无跨域调用的独立模块省略此字段**（如 master-data 不声明）；(3) `optionalFeatures`——从各域 `Erp*Configs.java` 的 config-gated 特性清单抽取（如 finance 的 budget-commitment/roll-forward/cost-adjust-approval/landed-cost-enabled 4 开关）。owner doc 枚举「声明 vs 省略」两类模块清单
   - Skill: `nop-backend-dev`
 - [x] **Add**：触发 `mvn clean install -DskipTests` 增量再生全部 `_module-meta.json`，确认 19 个文件均含新字段且 JSON well-formed；全 workspace BUILD SUCCESS（codegen 管线扩展 + 19 yaml 源不破坏既有 154 模块基线）
   - Skill: `nop-backend-dev`
@@ -138,7 +138,7 @@ Skill: `nop-backend-dev`
 
 Exit Criteria:
 
-- [x] 全 18+1 域 meta 模块含新 `precompile/module-meta.yaml` 手写源（**不**触 ORM 源模型）+ 19 个 `_module-meta.json` 再生含新字段且 well-formed
+- [x] 全 18+1 域 meta 模块含新 `precompile/module-meta.yaml` <!-- doc-ref: example reason="构建期产物，按需生成" --> 手写源（**不**触 ORM 源模型）+ 19 个 `_module-meta.json` 再生含新字段且 well-formed
 - [x] 全 workspace `mvn clean install -DskipTests` BUILD SUCCESS（验证 codegen 管线扩展不破坏 154 模块基线）
 - [x] 读取器依赖完整性校验全绿 + 跨域依赖矩阵抽样与架构文档一致
 - [x] owner doc 落地证据段 + README 回链 + roadmap §8.x 落盘

@@ -48,7 +48,7 @@ GL Mapping 解析器 `IErpFinGlMappingResolver`（`erp-fin-dao`）+ `ErpFinGlMap
 ### Phase 1 - Explore（规则字段 + 解析链 + 断言基准核实）
 
 Status: completed
-Targets: `module-finance/model/app-erp-finance.orm.xml`（ErpFinGlMappingRule 字段）+ `module-finance/erp-fin-service/.../posting/ErpFinGlMappingResolver.java` + `module-finance/erp-fin-service/.../posting/ErpFinPostingProcessor.java:562-585`
+Targets: `module-finance/model/app-erp-finance.orm.xml`（ErpFinGlMappingRule 字段）+ `module-finance/erp-fin-service/.../posting/ErpFinGlMappingResolver.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> + `module-finance/erp-fin-service/.../posting/ErpFinPostingProcessor.java:562-585`
 Skill: `nop-testing`
 
 - Item Types: `Proof`

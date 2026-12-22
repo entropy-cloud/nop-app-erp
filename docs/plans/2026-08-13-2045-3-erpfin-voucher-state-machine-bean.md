@@ -231,7 +231,7 @@ Closure Audit Evidence:
 
 - Auditor / Agent: 独立结束审计子代理（新会话 `ses_003ea9048ffeRZobUN2TTZFNXN`，零信任 read-only，2026-08-14）
 - Verdict: **PASS**（无 P0/P1/P2 发现）。8 维度（A Bean 无状态/单边矩阵/CANCELLED 死状态/isReversed 非边 + B Bean 注册 FQN id + C BizModel 接线无内联矩阵/动态守卫保留/错误码映射 + D 7 生成路径未接线 + E writer全集=1 命名动作+7 生成路径无第8 writer/CANCELLED 零 writer + F 层 1 矩阵不经 BizModel + G owner doc §7.1 与代码一致 + H plan/roadmap 一致性）全部经 live grep/read 实证确认。
-- Execution Evidence: Bean `module-finance/erp-fin-service/.../statemachine/ErpFinVoucherDocumentStateMachine.java`（新建）+ `app-service.beans.xml`（注册）+ `ErpFinVoucherBizModel`（postVoucher/reverseVoucher/previewReverseVoucher 接线）+ `TestErpFinVoucherDocumentStateMachineMatrix`（层 1，8 项 green）+ owner doc `docs/design/finance/state-machine.md §7.1`（补注）。验证：`mvn test -pl module-finance/erp-fin-service -o`（层 3 全套 359 项 0 failures/errors BUILD SUCCESS）+ Closure `mvn clean install -DskipTests`（全 reactor BUILD SUCCESS）+ `bash docs/audits/nop-compliance-checker.sh`（R5=0/R11=0 基线维持）。
+- Execution Evidence: Bean `module-finance/erp-fin-service/.../statemachine/ErpFinVoucherDocumentStateMachine.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（新建）+ `app-service.beans.xml`（注册）+ `ErpFinVoucherBizModel`（postVoucher/reverseVoucher/previewReverseVoucher 接线）+ `TestErpFinVoucherDocumentStateMachineMatrix`（层 1，8 项 green）+ owner doc `docs/design/finance/state-machine.md §7.1`（补注）。验证：`mvn test -pl module-finance/erp-fin-service -o`（层 3 全套 359 项 0 failures/errors BUILD SUCCESS）+ Closure `mvn clean install -DskipTests`（全 reactor BUILD SUCCESS）+ `bash docs/audits/nop-compliance-checker.sh`（R5=0/R11=0 基线维持）。
 
 Follow-up:
 

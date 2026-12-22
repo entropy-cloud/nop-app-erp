@@ -8,7 +8,7 @@
 
 ## 根因
 
-- EXECUTE 阶段对 `module-cs/erp-cs-web/.../ErpCsTicket.view.xml` 的编辑过程发生重复追加事故：整段内容被反复写入且多次中途截断（非 git 合并冲突）。首拷贝已含完整预期功能面（escalateQuality/adoptKnowledge 表单、row-escalate-quality-button、两个 simple 提交页、adopt dialog 按钮、空态三元文案片段），但 add 表单块存在属性截断。
+- EXECUTE 阶段对 `module-cs/erp-cs-web/.../ErpCsTicket.view.xml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> 的编辑过程发生重复追加事故：整段内容被反复写入且多次中途截断（非 git 合并冲突）。首拷贝已含完整预期功能面（escalateQuality/adoptKnowledge 表单、row-escalate-quality-button、两个 simple 提交页、adopt dialog 按钮、空态三元文案片段），但 add 表单块存在属性截断。
 - **为何漏检（审计盲区）**：结束审计验证命令 = `mvn test -pl module-cs/erp-cs-service`（服务层测试不解析 view.xml）+ `mvn test -pl app-erp-all -Dtest=TestErpAllJobYamlLoading`（仅 job.yaml 计数）+ `mvn clean install -DskipTests`（view.xml 仅作资源拷贝不解析）。**未运行 app-erp-all 页面模型校验测试组**（ErpAllWebPagesTest / ErpAllFluxPagesTest / TestErpSeedDataIntegrity / TestAuthSeedLoadingProof），view.xml 层损坏不可见。
 - 审计证据失真实例：Closure Audit Evidence 中「空态文案 3 处（:1525/:2835/:3828）」实为对损坏重复拷贝的 grep 命中（预期语义仅 add/edit 2 处）；行号证据未与 HEAD 基线行数（335）交叉核对（实际 4196），量级异常未被识别。
 

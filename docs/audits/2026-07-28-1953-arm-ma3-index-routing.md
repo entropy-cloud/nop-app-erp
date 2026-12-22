@@ -73,9 +73,9 @@
 | 引用 | exists | notes |
 |------|--------|-------|
 | `INDEX.md` | Y | 路由表可达 |
-| `00-start-here/ai-defaults.md` | Y | — |
-| `02-core-guides/model-first-development.md` | Y | — |
-| `02-core-guides/service-layer.md` | Y | — |
+| `../nop-entropy/docs-for-ai/00-start-here/ai-defaults.md` | Y | — |
+| `../nop-entropy/docs-for-ai/02-core-guides/model-first-development.md` | Y | — |
+| `../nop-entropy/docs-for-ai/02-core-guides/service-layer.md` | Y | — |
 | `03-runbooks/` | Y | — |
 
 跨仓引用全部可达（非本仓所有权，仅核验可达性）。

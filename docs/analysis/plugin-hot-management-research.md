@@ -391,13 +391,13 @@ Nop GraphQL schema 在启动期定型，运行时**无动态增删 action 的标
 
 | 断言 | 平台文档佐证 | 状态 |
 |------|-------------|------|
-| Nop 应用侧 bean 发现是文件驱动、启动期一次性，非 Java classpath scanning、非运行时动态注册 | `02-core-guides/ioc-and-config.md` §模块与 bean 发现规则 1-4（"基于文件，不是基于 Java classpath scanning"；`/{moduleId}/_module` 标记 + `app.beans.xml`/`app-*.beans.xml` 装配） | ✅ 佐证 |
-| GraphQL schema 由 BizModel 反射 + XMeta 在启动期装配定型，运行时无动态增删 action 的标准 API | `02-core-guides/api-and-graphql.md` §统一请求分发模型（`IGraphQLEngine` 按 operationName 路由到 `@BizQuery`/`@BizMutation`，action 随 bean 装配注册）；`model-first-development.md` §模块级生成链（XMeta 经 `{app}-meta` 生成） | ✅ 佐证 |
-| 代码生成 `_gen/`/`_app.orm.xml`/`_service.beans.xml` 是构建期产物，手改会被 `mvn install` 覆盖 | `02-core-guides/model-first-development.md` §模块级生成链 + `architecture-principles.md`（不跳过模型直接改生成物）；`ioc-and-config.md` 规则 8 | ✅ 佐证 |
+| Nop 应用侧 bean 发现是文件驱动、启动期一次性，非 Java classpath scanning、非运行时动态注册 | `../nop-entropy/docs-for-ai/02-core-guides/ioc-and-config.md` §模块与 bean 发现规则 1-4（"基于文件，不是基于 Java classpath scanning"；`/{moduleId}/_module` 标记 + `app.beans.xml`/`app-*.beans.xml` 装配） | ✅ 佐证 |
+| GraphQL schema 由 BizModel 反射 + XMeta 在启动期装配定型，运行时无动态增删 action 的标准 API | `../nop-entropy/docs-for-ai/02-core-guides/api-and-graphql.md` §统一请求分发模型（`IGraphQLEngine` 按 operationName 路由到 `@BizQuery`/`@BizMutation`，action 随 bean 装配注册）；`model-first-development.md` §模块级生成链（XMeta 经 `{app}-meta` 生成） | ✅ 佐证 |
+| 代码生成 `_gen/`/`_app.orm.xml`/`_service.beans.xml` 是构建期产物，手改会被 `mvn install` 覆盖 | `../nop-entropy/docs-for-ai/02-core-guides/model-first-development.md` §模块级生成链 + `architecture-principles.md`（不跳过模型直接改生成物）；`ioc-and-config.md` 规则 8 | ✅ 佐证 |
 | **修正**：本研究初稿曾写"Quarkus CDI 编译期发现" | 平台实际使用 **Nop 自有 IoC**（非 Quarkus CDI），bean 发现是**启动期文件驱动**而非编译期；Quarkus 仅作为运行时 + build-time 强化。`ioc-and-config.md` 全文以 Nop IoC 为准，未提及 CDI bean discovery。 | ✏️ 已在 §1.4/§2.2.2/§3.2.1 修正为"Nop IoC 启动期文件驱动发现" |
 | **修正**：本研究初稿曾写"GraphQL schema 编译期生成" | 平台实际在**运行时启动期**从 BizModel 反射装配 schema（非编译期生成 schema 文件）；BizModel 类本身是编译产物，但 schema 装配是启动期行为。 | ✏️ 已在 §1.4/§2.2.3/§4.2.3 修正为"启动期装配定型" |
-| 跨模块 ORM `refEntityName` 要求被引用实体类在 classpath 可达（dao 层 Maven 依赖） | `02-core-guides/cross-module-entity-reference.md` §dao 层依赖 | ✅ 佐证（支撑路径 2 DAG 裁剪正确性 + 路径 1 OSGi classloader 隔离冲突） |
-| `ioc:collect-beans` 按 type/annotation 收集 bean 要求候选在同一可见集合 | `02-core-guides/ioc-and-config.md` §`<ioc:collect-beans>` | ✅ 佐证（支撑 §2.2.1 OSGi per-bundle classloader 破坏收集假设） |
+| 跨模块 ORM `refEntityName` 要求被引用实体类在 classpath 可达（dao 层 Maven 依赖） | `../nop-entropy/docs-for-ai/02-core-guides/cross-module-entity-reference.md` §dao 层依赖 | ✅ 佐证（支撑路径 2 DAG 裁剪正确性 + 路径 1 OSGi classloader 隔离冲突） |
+| `ioc:collect-beans` 按 type/annotation 收集 bean 要求候选在同一可见集合 | `../nop-entropy/docs-for-ai/02-core-guides/ioc-and-config.md` §`<ioc:collect-beans>` | ✅ 佐证（支撑 §2.2.1 OSGi per-bundle classloader 破坏收集假设） |
 
 **结论**：本研究 §2-§4 的可行性断言经平台文档复核，2 处初稿表述（"CDI 编译期"/"schema 编译期生成"）已在正文修正为精确表述，其余断言均有平台文档佐证。可行性结论（路径 1 不可行/路径 2 高可行/路径 3 中高可行）不受修正影响——修正反而强化了路径 2/3 的"零平台侵入"判断（因为 Nop IoC 启动期文件发现机制天然支持 classpath 内容裁剪）。
 
@@ -450,7 +450,7 @@ Nop GraphQL schema 在启动期定型，运行时**无动态增删 action 的标
 2. **佐证「路径 2 默认 + 路径 3 补充」的组合覆盖**：Fleetbase 的能力谱系恰好横跨 D-Select（安装/升级=部署期裁剪，对应路径 2 的 Maven 依赖集合控制）+ D-Switch（停用=入口开关，对应路径 3）；InvenTree registry 为纯 D-Switch。两形态均落在 §1.2 已拆定的 D-Select/D-Switch 两维度内，无 D-Load 刚需场景——§6.2 推荐理由 1（需求维度匹配）获外部佐证。
 3. **与 Delta+SPI 既有扩展范式非互斥**：本项目既有扩展范式（Delta 定制 + SPI 注入，roadmap §4.1 行缩写「Delta+SPI」即指此，裁决见本文 §6.1：**路径 2（Maven module isolation）为默认采用路径；路径 3（NocoBase-style）为运行时启停需求的补充；路径 1（OSGi）不采用；当前阶段不实施任何路径、维持 `app-erp-all` 全量聚合**）覆盖「同一部署内的行为定制」；InvenTree/Fleetbase/NocoBase 的「插件管理」覆盖「域/特性的装载与开关」——两者正交，互不替代，也互不排斥。§6.1「当前阶段维持全量聚合」不受对照影响。
 4. **签名分发能力对齐既有归类**：Fleetbase 经 extensions indexer 分发第三方扩展的形态，对齐 roadmap §4.1「模块注册表/ed25519 签名｜erpclaw：Maven 模块制 + `module-meta.json`（D2）已覆盖；签名机制触发条件=插件分发需求」行——插件签名/分发能力已有触发条件登记，无需新增工作项。
-5. **钩子形态在既有范式中已有充分表达**：InvenTree「registry + 钩子」与本项目既有 SPI 聚合范式同型——`IErpFinAcctDocProvider`（注册中心按 businessType O(1) 路由）、`IErpFinFactsValidator`（`@Inject List` 聚合 + `getOrder()` 排序）、`IErpFinVoucherReversedListener`（启动期收集 + `ErpFinReversalListenerRegistry` 派发，`module-finance/erp-fin-service/.../posting/ErpFinReversalListenerRegistry.java`）。佐证 roadmap §4.1「插件注册/生命周期｜inventree：D4 已裁决 Delta+SPI，不立项」。
+5. **钩子形态在既有范式中已有充分表达**：InvenTree「registry + 钩子」与本项目既有 SPI 聚合范式同型——`IErpFinAcctDocProvider`（注册中心按 businessType O(1) 路由）、`IErpFinFactsValidator`（`@Inject List` 聚合 + `getOrder()` 排序）、`IErpFinVoucherReversedListener`（启动期收集 + `ErpFinReversalListenerRegistry` 派发，`module-finance/erp-fin-service/.../posting/ErpFinReversalListenerRegistry.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->）。佐证 roadmap §4.1「插件注册/生命周期｜inventree：D4 已裁决 Delta+SPI，不立项」。
 
 ### 11.3 分歧登记
 

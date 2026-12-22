@@ -44,7 +44,7 @@
 
 - Type: `verification or audit work`（既有门禁测试的口径强化 + 评估记录产出；无生产代码变更）
 - Owner Docs: `docs/architecture/seed-data.md`（计数修正 + 门禁语义段对齐）+ `app-erp-all/src/test/java/io/nop/app/all/seed/TestErpSeedDataIntegrity.java`（roadmap M0.2 行 Owner Doc 列指明）
-- Skill Selection Basis: `Skill: nop-testing`——roadmap M0.2 行指定；本计划为 JUnit 测试扩展（`BaseTestCase` + `CoreInitialization` 手动初始化范式已在既有测试类确立，扩展遵循同范式），技能路由的 `02-core-guides/testing.md` 与 `03-runbooks/write-tests.md` 为执行期必读。
+- Skill Selection Basis: `Skill: nop-testing`——roadmap M0.2 行指定；本计划为 JUnit 测试扩展（`BaseTestCase` + `CoreInitialization` 手动初始化范式已在既有测试类确立，扩展遵循同范式），技能路由的 `../nop-entropy/docs-for-ai/02-core-guides/testing.md` 与 `../nop-entropy/docs-for-ai/03-runbooks/write-tests.md` 为执行期必读。
 
 ## Infrastructure And Config Prereqs
 

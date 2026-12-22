@@ -76,7 +76,7 @@
 ### Phase 1 - 生产执行实体 FK 名称解析（WorkOrder/MaterialIssue/JobCard/Bom/BomLine/RoutingOperation）
 
 Status: completed
-Targets: `module-manufacturing/erp-mfg-meta/.../ErpMfg{WorkOrder,MaterialIssue,JobCard,Bom,BomLine,RoutingOperation}/ErpMfg*.xmeta`；`module-manufacturing/erp-mfg-service/.../entity/ErpMfg*BizModel.java`；`module-manufacturing/erp-mfg-web/.../ErpMfg*/ErpMfg*.view.xml`
+Targets: `module-manufacturing/erp-mfg-meta/.../ErpMfg{WorkOrder,MaterialIssue,JobCard,Bom,BomLine,RoutingOperation}/ErpMfg*.xmeta`；`module-manufacturing/erp-mfg-service/.../entity/ErpMfg*BizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->；`module-manufacturing/erp-mfg-web/.../ErpMfg*/ErpMfg*.view.xml`
 Skill: `nop-frontend-dev`、`nop-backend-dev`
 
 - Item Types: `Decision | Add | Proof`

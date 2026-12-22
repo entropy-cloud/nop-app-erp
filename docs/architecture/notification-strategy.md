@@ -1,3 +1,4 @@
+<!-- timeliness: allow reason="规范性机制文档内嵌 gotcha/演进时间线，与机制正文强耦合；历史条目经 WI17 盘点豁免，时间线正文不可迁移（迁移会断开机制上下文）" -->
 # 通知策略
 
 ## 目的
@@ -66,8 +67,8 @@
 落地计划：`docs/plans/2026-07-19-2200-3-notify-inbox-page.md`（已完成）。
 范式权威：`docs/design/notify/inbox-patterns.md`（首个 notify 域设计文档）。
 
-- **页面**：`module-notify/erp-notify-web/.../pages/ErpSysNotification/inbox.page.yaml`（手写 AMIS，不经 codegen）—— 三 tab 切换（未读 / 已读 / 全部）+ 顶部未读计数（`__countUnread` 实时拉取）+ 「全部标记已读」批量操作 + 行内 markRead + 详情 drawer。
-- **菜单**：`module-notify/erp-notify-web/.../auth/_erp-notify.action-auth.xml` —— `ErpSysNotification-inbox` user-facing TOPM（permissions=`ErpSysNotification:query` 所有登录用户）vs `test-orm-erp-notify` admin TOPM（permissions 含 `mutation` 仅管理员）。
+- **页面**：`module-notify/erp-notify-web/.../pages/ErpSysNotification/inbox.page.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（手写 AMIS，不经 codegen）—— 三 tab 切换（未读 / 已读 / 全部）+ 顶部未读计数（`__countUnread` 实时拉取）+ 「全部标记已读」批量操作 + 行内 markRead + 详情 drawer。
+- **菜单**：`module-notify/erp-notify-web/.../auth/_erp-notify.action-auth.xml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> —— `ErpSysNotification-inbox` user-facing TOPM（permissions=`ErpSysNotification:query` 所有登录用户）vs `test-orm-erp-notify` admin TOPM（permissions 含 `mutation` 仅管理员）。
 - **后端适配**：`ErpSysNotificationBizModel.findUnread/countUnread/markAllRead` 三方法 `userId` 参数扩展为 `@Optional`，留空时回退 `ctx.getUserId()`（与既有 `markRead` 内部「优先 `recipientUserId`，回退 `ctx.getUserId()`」模式一致）；新增对称端点 `findRead(ctx)` 供已读 tab 直接接入，避免 GraphQL sub-query / 客户端拼接的复杂性。
 - **关键约束**：`status` 字段是通知 lifecycle（SENT/MERGED/FAILED），非已读状态；已读状态派生自 `ErpSysNotificationRead` 关联，**禁用** `<filter><eq name="status" value="READ"/></filter>`。
 - **Successor（Deferred）**：全局 header 未读角标（需修改全局 layout delta + WebSocket 推送）；通知偏好设置页（需新 ORM 实体）；partnerId/deptId 维度 inbox；markUnread 反向操作；批量删除/归档 + 数据保留策略；审批类通知专用渲染（含「去审批」跳转，依赖 xwf 浏览器层可达性突破）；i18n（F15 覆盖）。

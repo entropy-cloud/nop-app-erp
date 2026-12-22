@@ -21,7 +21,7 @@
 - logistics：`GatewayDispatcher` 网关异常重试耗尽 + DELIVERED 运费过账 catch-swallow，**无 DeferredPostingSweepJob 兜底**（比 peer dispatcher 更严重）。
 - inventory：到岸成本 reverse 方向过账悬挂——DeferredPostingSweepJob 不覆盖 reverse 方向（P1-MA4-020）。
 
-**告警通道（已可用）：** `IErpSysNotificationBiz`（`module-notify/erp-notify-dao/.../IErpSysNotificationBiz.java`，已在 cs 域 `ErpCsEntitlementBizModel:57` 注入并 `notify` 派发）。
+**告警通道（已可用）：** `IErpSysNotificationBiz`（`module-notify/erp-notify-dao/.../IErpSysNotificationBiz.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->，已在 cs 域 `ErpCsEntitlementBizModel:57` 注入并 `notify` 派发）。
 
 **保护区域：** 12 项修复均触及**会计保护区域**（业财过账失败恢复 + 期末结账前置检查 + posted 终态语义）。每项修复须独立 plan-audit + closure-audit；期末前置检查扩展 / MANUAL 终态 / catch 收窄须在 owner doc posting-log.md 文档化错误传播分级。
 

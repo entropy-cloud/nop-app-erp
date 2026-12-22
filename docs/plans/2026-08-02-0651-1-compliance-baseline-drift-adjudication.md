@@ -111,7 +111,7 @@ Skill: `nop-debugging` + `nop-backend-dev`
 
 **(c) R2b −11 — BizModel 侧被移除的 `daoFor(Erp*)` 站点**
 
-11 处全部位于 `module-inventory/.../costing/ErpInvCostingBizModel.java`，全部为 `ErpInv*` 同域实体（ErpInvStockLedger ×3 / ErpInvStockBalance ×2 / ErpInvStockMove / ErpInvStockMoveLine / ErpInvCostLayer ×4），随 `reclosePeriodCosts` D-mutation 下移到 `ErpInvCostingReclosePeriodCostsProcessor`（R6.9 inventory 补拆，commit `99c42f6da`）。BizModel→Processor 下移是 per-mutation 架构的合法重构（对齐 R6.8 MR6 大规模 BizModel→Processor 下移先例，那次下移产生 R2b 325→240 的 −85 改善）。全部为合法下移，无 B 类「应回提 BizModel」候选。
+11 处全部位于 `module-inventory/.../costing/ErpInvCostingBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->，全部为 `ErpInv*` 同域实体（ErpInvStockLedger ×3 / ErpInvStockBalance ×2 / ErpInvStockMove / ErpInvStockMoveLine / ErpInvCostLayer ×4），随 `reclosePeriodCosts` D-mutation 下移到 `ErpInvCostingReclosePeriodCostsProcessor`（R6.9 inventory 补拆，commit `99c42f6da`）。BizModel→Processor 下移是 per-mutation 架构的合法重构（对齐 R6.8 MR6 大规模 BizModel→Processor 下移先例，那次下移产生 R2b 325→240 的 −85 改善）。全部为合法下移，无 B 类「应回提 BizModel」候选。
 
 **Fix-vs-raise 裁决（每个 net-new daoFor 站点）**
 

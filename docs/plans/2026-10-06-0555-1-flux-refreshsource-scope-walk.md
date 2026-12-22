@@ -41,7 +41,7 @@
 ### Phase 1 - 修复与单测（nop-chaos-flux）
 
 Status: completed
-Targets: `nop-chaos-flux/packages/flux-runtime/src/async-data/source-registry.ts` + `runtime-sources-dedup.test.ts` + `flux-guide/design-patterns/data-source.md`
+Targets: `nop-chaos-flux/packages/flux-runtime/src/async-data/source-registry.ts` + `runtime-sources-dedup.test.ts` + ../nop-chaos-flux/flux-guide/design-patterns/data-source.md
 Skill: none
 
 - Item Types: `Fix | Proof`
@@ -87,7 +87,7 @@ Exit Criteria:
 ## 双独立子代理批准记录（保护区义务）
 
 - Approval A (plan-audit 标准): **APPROVED**（agent_01496b5b，2026-10-06，fresh session）——缺陷/文档缺口/方案正确性（逐既有用例核对不变量）/波及面（全仓恰 3 调用方）/范围最小性逐项实证通过；非阻塞 R1（过时注释+JSDoc）/R2（gotchas 以 G-003 新条目，不覆写 G-002）/R3（flux 工作树有无关在途脏文件，提交严格限定路径）均已落实
-- Approval B (独立复核): **APPROVED（有条件 C1/C2，均已落实后生效）**（agent_8f3ef7f3，2026-10-06，fresh session）——独立复验全链通过；**C1**=flux-guide/design-patterns/data-source.md:120-131 在案限制文档（plan 513 L4.10）须同步改写为新语义（已改写，component:refresh 保留为等价替代姿势）；**C2**=isolate 语义二选一→选 (a)：walk 在 isolate 边界截断 + 抑制 nameIndex 兜底 + 用例钉死（已实现）；**C3**=补 nameIndex 兜底正路径用例（已补）
+<!-- doc-ref: external reason="amis 时代模板路径，目标已不存在" --> - Approval B (独立复核): **APPROVED（有条件 C1/C2，均已落实后生效）**（agent_8f3ef7f3，2026-10-06，fresh session）——独立复验全链通过；**C1**=flux-guide/design-patterns/data-source.md:120-131 在案限制文档（plan 513 L4.10）须同步改写为新语义（已改写，component:refresh 保留为等价替代姿势）；**C2**=isolate 语义二选一→选 (a)：walk 在 isolate 边界截断 + 抑制 nameIndex 兜底 + 用例钉死（已实现）；**C3**=补 nameIndex 兜底正路径用例（已补）
 
 ## Draft Review Record
 

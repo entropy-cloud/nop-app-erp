@@ -50,7 +50,7 @@
 ### Phase 1 - 既有证据复核（Proof）
 
 Status: completed
-Targets: `module-projects/erp-prj-service/src/test/java/app/erp/prj/service/TestErpPrjMaterialAggregation.java`（只读复核）、`module-purchase/erp-pur-service/src/test/.../TestErpPurReceiveMaterialCostAggregation.java`（只读复核）、生产代码守卫链（只读）
+Targets: `module-projects/erp-prj-service/src/test/java/app/erp/prj/service/TestErpPrjMaterialAggregation.java`（只读复核）、`module-purchase/erp-pur-service/src/test/.../TestErpPurReceiveMaterialCostAggregation.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（只读复核）、生产代码守卫链（只读）
 Skill: `nop-testing`
 Item Types: `Proof`
 Prereqs: 无

@@ -54,7 +54,7 @@ A2.17 并发与乐观锁审计发现 **P0-MA2-018**：`erp_fin_voucher_bill_r(bi
 
 Status: deferred（原始 execution items 已 adjudicate 至 §Deferred But Adjudicated；不可机械勾选 `[x]`，因字面 scope 经独立 plan-audit 裁定为不可实施）
 
-Targets: `module-finance/model/app-erp-finance.orm.xml`（ErpFinVoucherBillR 实体）；`module-finance/erp-fin-service/.../posting/ErpFinPostingProcessor.java`（alreadyPublished + ConstraintViolation 兜底）；数据 cleanup 脚本（如需）
+Targets: `module-finance/model/app-erp-finance.orm.xml`（ErpFinVoucherBillR 实体）；`module-finance/erp-fin-service/.../posting/ErpFinPostingProcessor.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（alreadyPublished + ConstraintViolation 兜底）；数据 cleanup 脚本（如需）
 Skill: `nop-backend-dev`
 
 - Item Types: `Fix`

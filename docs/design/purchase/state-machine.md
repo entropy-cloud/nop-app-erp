@@ -93,7 +93,7 @@
 |----------|------|
 | 入库时可用量不足（负库存场景） | 采购入库是增加库存，通常不触发可用量不足；但若启用"入库校验"（如序列号重复），拒绝审核 |
 | 三单匹配失败（发票审核时） | 发票数量/金额超容差 → 拒绝审核并提示差异；详见 `three-way-match.md` |
-| 财务过账失败 | 业务单据已审核 + `posted=false`；异步重试 + 兜底扫描；详见 `finance/posting.md` |
+| 财务过账失败 | 业务单据已审核 + `posted=false`；异步重试 + 兜底扫描；详见 `docs/design/finance/posting.md` |
 | 并发审核同一单据 | 乐观锁，后审核者失败重试 |
 | 重复审核（幂等） | 已审核单据再次审核为空操作 |
 | 付款核销时发票已作废 | 拒绝核销，提示发票状态异常 |
@@ -180,10 +180,10 @@
 
 ## 10. 与设计文档一致性
 
-- 三轴状态分离在 `purchase/README.md` 单据关系中有概述。
-- 三单匹配规则见 `purchase/three-way-match.md`。
+- 三轴状态分离在 `docs/design/purchase/README.md` 单据关系中有概述。
+- 三单匹配规则见 `docs/design/purchase/three-way-match.md`。
 - 状态码（UNSUBMITTED/SUBMITTED/APPROVED/REJECTED/CANCELLED）的持久化值归 `model/app-erp-purchase.orm.xml`。
-- 业财打通的凭证生成见 `finance/posting.md`。
+- 业财打通的凭证生成见 `docs/design/finance/posting.md`。
 - 全局流程编排见 `flow-overview.md` L2 状态映射。
 
 ## 实现模式与守卫边界

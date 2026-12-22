@@ -1659,7 +1659,7 @@ Q77-Q83 全部已确认（Q77/Q79 按用户意见修正）。下一步：分析�
 - 🟡 **部分复用**：平台提供基础能力，但决议的关键语义需应用层扩展或组合。
 - 🔴 **纯应用层自建**：平台无对应能力，需在 BizModel / 自定义实体中实现。
 
-> 一条贯穿原则（来自 `00-start-here/ai-defaults.md`）：**Model → Delta → Java**。能配置解决的不写 Java，平台已有的不重造。
+> 一条贯穿原则（来自 `../nop-entropy/docs-for-ai/00-start-here/ai-defaults.md`）：**Model → Delta → Java**。能配置解决的不写 Java，平台已有的不重造。
 
 ### 总览矩阵
 
@@ -1678,9 +1678,9 @@ Q77-Q83 全部已确认（Q77/Q79 按用户意见修正）。下一步：分析�
 ### Q77：金额精度与舍入（业务可配）— 🟡 部分复用
 
 **平台已有**：
-- 配置注入 `@InjectValue("@cfg:erp-fin.amount-scale|2")`（`02-core-guides/ioc-and-config.md`）——适合**全局技术默认值**。
+- 配置注入 `@InjectValue("@cfg:erp-fin.amount-scale|2")`（`../nop-entropy/docs-for-ai/02-core-guides/ioc-and-config.md`）——适合**全局技术默认值**。
 - ORM DECIMAL 列宽 `precision/scale`（`orm-model-design.md`），存储列宽按最大配置值（scale=8）预留即可。
-- 无平台级会计舍入 helper（`04-reference/common-java-helpers.md` 仅含时间/字符串/JSON helper，无 BigDecimal 舍入封装）。
+- 无平台级会计舍入 helper（`../nop-entropy/docs-for-ai/04-reference/common-java-helpers.md` 仅含时间/字符串/JSON helper，无 BigDecimal 舍入封装）。
 
 **应用层需做**：
 - **精度与舍入模式按业务可配**——Q41 已决议"业务配置独立建表关联业务实体"。精度属业务配置（与公司/账套关联），应入 `ErpMdOrganization`/`ErpMdAcctSchema` 配置字段或业务配置表，**不走 nop-config**（nop-config 是全局技术配置，与 orgId 解耦）。
@@ -1712,7 +1712,7 @@ Q77-Q83 全部已确认（Q77/Q79 按用户意见修正）。下一步：分析�
 
 **平台已有**：
 - ORM 类型约定（`orm-model-design.md`）：**DATETIME（LocalDateTime，不带时区）** 用于"单据创建时间/审核时间/业务发生时间"；TIMESTAMP（带时区）用于系统日志/审计。**DATETIME 默认即契合"按公司墙钟时间存"的决议**。
-- `CoreMetrics`（`04-reference/common-java-helpers.md`）——所有取当前时间的唯一入口，autotest 可注入 TestClock。
+- `CoreMetrics`（`../nop-entropy/docs-for-ai/04-reference/common-java-helpers.md`）——所有取当前时间的唯一入口，autotest 可注入 TestClock。
 - `DateHelper`（含 `toUTC` 等时区转换）；RPC 头 `nop-timezone` 在分布式调用间传播时区（`rpc-and-distributed-rpc.md`）。
 
 **关键约束（必须应用层处理）**：
@@ -1725,7 +1725,7 @@ Q77-Q83 全部已确认（Q77/Q79 按用户意见修正）。下一步：分析�
 
 ### Q80：审批委派 — 🟢 直接复用（强）
 
-**平台已有**（`03-modules/nop-wf.md` 功能概览）：
+**平台已有**（`../nop-entropy/docs-for-ai/03-modules/nop-wf.md` 功能概览）：
 - nop-wf **原生支持**：**委托**（将待办委托给他人）、**转办**（转交他人处理）、**加签**（动态增加审批人）、**会签/顺序签/投票**、超时升级、子工作流。
 - 完整状态生命周期（`NopWfWork` 待办工作项 + `NopWfStatusHistory` 状态变更历史）。
 
@@ -1756,7 +1756,7 @@ Q77-Q83 全部已确认（Q77/Q79 按用户意见修正）。下一步：分析�
 ### Q82：存货-总账跨账对账 — 🟡 部分复用
 
 **平台已有**：
-- nop-report（`03-modules/nop-report.md` + `03-runbooks/generate-report.md`）：XPT 模板渲染对账差异报表（xlsx/pdf/html），支持原生 SQL 数据集——直接用于对账报告输出。
+- nop-report（`../nop-entropy/docs-for-ai/03-modules/nop-report.md` + `../nop-entropy/docs-for-ai/03-runbooks/generate-report.md`）：XPT 模板渲染对账差异报表（xlsx/pdf/html），支持原生 SQL 数据集——直接用于对账报告输出。
 - nop-job：月末触发对账作业。
 - nop-batch：大批量对账数据分片处理（可选）。
 
@@ -1770,7 +1770,7 @@ Q77-Q83 全部已确认（Q77/Q79 按用户意见修正）。下一步：分析�
 
 ### Q83：凭证号连续性 — 🟢 直接复用（强，含两个关键约束）
 
-**平台已有**（`03-modules/nop-sys.md` + `03-runbooks/generate-business-code.md`）：
+**平台已有**（`../nop-entropy/docs-for-ai/03-modules/nop-sys.md` + `../nop-entropy/docs-for-ai/03-runbooks/generate-business-code.md`）：
 - nop-sys **CodeRule（模式 `D{@year}{@month}{@seq:5}`）+ Sequence（`NopSysSequence`）**，正是为此设计。
 - **`cacheSize` 决定连续性**（`generate-business-code.md` "Sequence 并发模型"节）：
   - `cacheSize > 0`：进程缓存号段，**吞吐高、崩溃会跳号** → **业务单据号**（Q83 决议"业务号允许断号"）。

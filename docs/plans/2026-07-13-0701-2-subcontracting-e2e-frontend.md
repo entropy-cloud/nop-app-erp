@@ -29,7 +29,7 @@
 
 ### 前端 AMIS 定制层空白
 
-- **ErpMfgSubcontractOrder.view.xml 定制层空**：`module-manufacturing/erp-mfg-web/.../ErpMfgSubcontractOrder/ErpMfgSubcontractOrder.view.xml`（20 行）仅声明空 grids/forms/pages，零动作按钮。生成层 `_gen/_ErpMfgSubcontractOrder.view.xml`（213 行）仅含标准 CRUD 按钮（view/update/delete/more）。
+- **ErpMfgSubcontractOrder.view.xml 定制层空**：`module-manufacturing/erp-mfg-web/.../ErpMfgSubcontractOrder/ErpMfgSubcontractOrder.view.xml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（20 行）仅声明空 grids/forms/pages，零动作按钮。生成层 `_gen/_ErpMfgSubcontractOrder.view.xml`（213 行）仅含标准 CRUD 按钮（view/update/delete/more）。
 - **审批按钮范式**：`ErpMfgWorkOrder.view.xml`（126 行）`<rowActions x:override="bounded-merge">` 含 5 审批按钮（submit/withdraw/approve/reject/reverseApprove），每按钮 `@mutation:ErpMfgXxx__<action>?id=$id` + `confirmText` + `visibleOn` 条件 + `messages/success`。
 - **生命周期按钮无先例**：WorkOrder.view.xml 不含 start/checkAvailability/reportCompletion 等 lifecycle 按钮——委外 issueMaterials/receiveFinished/postProcessingFee 将**建立首个生命周期动作按钮范式**（issueMaterials/receiveFinished 需参数收集 dialog）。
 - **菜单已接线**：`erp-mfg.action-auth.xml:68–77` `mfg-subcontract` SUBM + `ErpMfgSubcontractOrder-main` 页面资源已存在（orderNo=400），无需新增菜单。

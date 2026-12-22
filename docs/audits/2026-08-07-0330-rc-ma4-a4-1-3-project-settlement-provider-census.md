@@ -127,7 +127,7 @@ rg -l "implements IErpFinAcctDocProvider" --glob '!*/test/*' --glob '*.java'
 
 - **Provider 类**：`app.erp.prj.service.posting.ProjectSettlementAcctDocProvider`（`module-projects/erp-prj-service/src/main/java/app/erp/prj/service/posting/ProjectSettlementAcctDocProvider.java:31`）
 - **注册声明**：`getSupportedBusinessTypes()` `:52-54` → `return Collections.singleton(ErpFinBusinessType.PROJECT_SETTLEMENT);`
-- **枚举常量**：`ErpFinBusinessType.PROJECT_SETTLEMENT(430)`（`module-finance/erp-fin-dao/.../ErpFinBusinessType.java:56`）
+- **枚举常量**：`ErpFinBusinessType.PROJECT_SETTLEMENT(430)`（`module-finance/erp-fin-dao/.../ErpFinBusinessType.java:56` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->）
 - **字典对齐**：`erp-fin/business-type.dict.yaml:173` `value: PROJECT_SETTLEMENT`（保护区域契约三件套齐：枚举 + 字典 + codegen 常量 `_ErpFinDaoConstants.BUSINESS_TYPE_PROJECT_SETTLEMENT` `:289`）
 - **Bean 注册**：`module-projects/erp-prj-service/src/main/resources/_vfs/erp/prj/beans/app-service.beans.xml:22-23` 显式 `<bean id="app.erp.prj.service.posting.ProjectSettlementAcctDocProvider" class="..."/>`（plan `2026-07-07-0305-1` Phase 3 落地）；容器 collect-by-type 自动收录入 `ErpFinAcctDocRegistry.providers`。
 - **优先级**：非默认（`isFallback()` 默认 `false`）→ Registry 中 `PROJECT_SETTLEMENT` key 路由到此 Provider（优先于任何默认 fallback；与默认 Provider `ErpFinTemplateAcctDocProvider` 的 SUPPORTED 集无重叠，无冲突）。
@@ -306,7 +306,7 @@ $ bash docs/audits/nop-compliance-checker.sh    # EXIT=1（R3 段已知行为，
 
 - `docs/design/finance/use-cases.md`（L1 需求契约）——只读引用
 - `docs/design/finance/posting.md`、`docs/design/projects/profitability.md`、`docs/design/projects/use-cases.md`（L2 设计参考）——只读引用
-- `module-finance/erp-fin-dao/.../ErpFinBusinessType.java`、`module-finance/erp-fin-service/.../posting/ErpFinAcctDocRegistry.java`、`module-projects/erp-prj-service/.../posting/ProjectSettlement*.java`（L3 实现）——只读普查
+- `module-finance/erp-fin-dao/.../ErpFinBusinessType.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->、`module-finance/erp-fin-service/.../posting/ErpFinAcctDocRegistry.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->、`module-projects/erp-prj-service/.../posting/ProjectSettlement*.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（L3 实现）——只读普查
 - `docs/audits/2026-08-02-1645-rc-ma1-a1-1-finance-f1-posting.md`（A1.1 报告，含 §7 存疑点 3）——只读引用
 
 ---

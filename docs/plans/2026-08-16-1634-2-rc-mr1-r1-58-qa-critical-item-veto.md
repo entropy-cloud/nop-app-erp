@@ -86,7 +86,7 @@ Exit Criteria:
 ### Phase 2 - ORM 落地 + 评估器/复制链实现（Add|Fix）
 
 Status: completed
-Targets: `module-quality/model/app-erp-quality.orm.xml`（isCritical 列）；`module-quality/erp-qa-service/.../entity/InspectionResultEvaluator.java`（aggregate 否决分支）；`module-quality/erp-qa-service/.../entity/TemplateLineSpec.java` + `InspectionTemplateMatcher.java` + `processor/ErpQaInspectionCreateForBusinessBillProcessor.java`（复制链）；生成产物
+Targets: `module-quality/model/app-erp-quality.orm.xml`（isCritical 列）；`module-quality/erp-qa-service/.../entity/InspectionResultEvaluator.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（aggregate 否决分支）；`module-quality/erp-qa-service/.../entity/TemplateLineSpec.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> + `InspectionTemplateMatcher.java` + `processor/ErpQaInspectionCreateForBusinessBillProcessor.java`（复制链）；生成产物
 Skill: `nop-backend-dev`
 
 - Item Types: `Add | Fix`

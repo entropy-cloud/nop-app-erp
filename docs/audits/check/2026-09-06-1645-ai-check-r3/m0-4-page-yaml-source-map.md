@@ -10,7 +10,7 @@
 
 1. **stub 内容核查**：剥离 `#` 注释行后，文件正文含 `x:gen-extends:` 且引用 `web:GenPage`（即 `x:gen-extends: | <web:GenPage view="X.view.xml" page="P" .../>`）→ 判定 **codegen 产物**；否则判定 **手写页**。命令：`grep -v "^\s*#" <file> | grep -c "web:GenPage"`（>0 = codegen）。
 2. **引用完整性核查**（codegen 判定的复核）：codegen 产物引用的 `view="X.view.xml"` 必须与文件同目录实际存在（生成链 = `<Entity>.view.xml`（手写/delta 层）× `precompile/gen-page.xgen`（`withTplDir('/nop/templates/orm-web')`）→ `<Entity>/*.page.yaml` shell）；全部 19 个 `erp-*-web` 模块均存在 `precompile/gen-page.xgen`（实测 19/19）。命令：`test -f $(dirname <file>)/<view引用>`。
-3. **注释误匹配排除**（本程序自身校验）：步骤 1 必须先剥注释再匹配——反例 `module-master-data/.../party-search/main.picker.page.yaml` 注释中提到 GenPage 模板但正文为手写 AMIS 节点（owner 先例：plan `2026-07-21-0827-2` / `2026-08-29-1913-1` 手写非实体 picker.page.yaml）。
+3. **注释误匹配排除**（本程序自身校验）：步骤 1 必须先剥注释再匹配——反例 `module-master-data/.../party-search/main.picker.page.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> 注释中提到 GenPage 模板但正文为手写 AMIS 节点（owner 先例：plan `2026-07-21-0827-2` / `2026-08-29-1913-1` 手写非实体 picker.page.yaml）。
 
 **理由**：Nop 的 `gen-page.xgen` 是单向变换（view.xml + xmeta → page.yaml shell），stub 正文仅含 `GenPage` 引用、无任何页面节点；页面实际文案在运行时由 view.xml 渲染。故 stub 文件的文案修改唯一正确位置是 `<Entity>.view.xml` 的 `i18n-en:label/title/displayName` 属性（或 xmeta 模型源），改 stub 必被下一次 codegen 覆盖（lesson 06 三轮审计教训）。手写页（dashboard/report/wizard/Deferred stub/非实体 picker 等）无生成链，文案直接落在 yaml 节点，唯一修复路径是补 `i18nEn` 属性。
 

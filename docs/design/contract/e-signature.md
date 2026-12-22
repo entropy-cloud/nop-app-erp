@@ -221,9 +221,9 @@ PENDING_SIGNATURE ──(首签完成)──→ PARTIALLY_SIGNED ──(全部�
 
 ## 参考
 
-- `contract/README.md`（合同域概览）
-- `contract/approval-workflow.md`（审批流与签署的衔接）
-- `contract/use-cases.md` §UC-CT-09 电子签章
-- `contract/state-machine.md`（合同版本状态机）
+- `docs/design/contract/README.md`（合同域概览）
+- `docs/design/contract/approval-workflow.md`（审批流与签署的衔接）
+- `docs/design/contract/use-cases.md` §UC-CT-09 电子签章
+- `docs/design/contract/state-machine.md`（合同版本状态机）
 - `model/app-erp-contract.orm.xml`（ORM 模型）
-- `b2b/README.md`（Webhook 复用模式）
+- `docs/design/b2b/README.md`（Webhook 复用模式）

@@ -114,7 +114,7 @@ Exit Criteria:
 ### Phase 3 — F2.4-3 P1-CK-fin4-003 跨法人调拨凭证金额 unitPrice × 数量
 
 Status: completed（接口扩展 + 修复 commit `ae74a8613`；dual-agent-approval 两独立子代理 ACCEPT + doc 同步 2026-08-31）
-Targets: `ErpFinIntercompanyTransferBizModel.java` + `IntercompanyVoucherGenerator.java` + `module-inventory/.../ErpInvTransferOrderConfirmProcessor.java`
+Targets: `ErpFinIntercompanyTransferBizModel.java` + `IntercompanyVoucherGenerator.java` + `module-inventory/.../ErpInvTransferOrderConfirmProcessor.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->
 Skill: `bug-diagnosis-prompt`
 
 - Item Types: `Fix | Add | Proof | Decision`

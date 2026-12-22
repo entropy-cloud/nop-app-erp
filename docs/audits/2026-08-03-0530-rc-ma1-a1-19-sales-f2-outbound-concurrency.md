@@ -98,14 +98,14 @@
 
 **订单审核侧（L1 字面控制点；L3 不触发库存校验）**：
 
-- `module-sales/erp-sal-service/.../processor/ErpSalOrderApproveProcessor.java:48-51`
+- `module-sales/erp-sal-service/.../processor/ErpSalOrderApproveProcessor.java:48-51` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->
   ```java
   @Override
   protected void validateBusinessRules(ErpSalOrder entity, IServiceContext context) {
       processor.validateBusinessRulesForApprove(entity, context);
   }
   ```
-- `module-sales/erp-sal-service/.../processor/ErpSalOrderProcessor.java:166-170`（订单审核业务规则仅客户激活 + 信用额度）
+- `module-sales/erp-sal-service/.../processor/ErpSalOrderProcessor.java:166-170` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（订单审核业务规则仅客户激活 + 信用额度）
   ```java
   protected void validateBusinessRulesForApprove(ErpSalOrder order, IServiceContext context) {
       requireCustomerActive(order, context);
@@ -117,11 +117,11 @@
 
 **出库审核侧（L3 实际控制点；L2 state-machine.md:52 一致）**：
 
-- `module-sales/erp-sal-service/.../processor/ErpSalDeliveryApproveProcessor.java:37`
+- `module-sales/erp-sal-service/.../processor/ErpSalDeliveryApproveProcessor.java:37` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->
   ```java
   ErpInvStockMove move = processor.triggerOutgoingMove(delivery, context);
   ```
-- `module-sales/erp-sal-service/.../processor/ErpSalDeliveryProcessor.java:241-245`（出库审核触发跨域库存移动单生成）
+- `module-sales/erp-sal-service/.../processor/ErpSalDeliveryProcessor.java:241-245` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（出库审核触发跨域库存移动单生成）
   ```java
   protected ErpInvStockMove triggerOutgoingMove(ErpSalDelivery delivery, IServiceContext context) {
       List<ErpSalDeliveryLine> lines = loadLines(delivery.getId());
@@ -156,7 +156,7 @@
               || Objects.equals(moveType, ErpInvConstants.MOVE_TYPE_INTERNAL_TRANSFER);
   }
   ```
-- `module-inventory/erp-inv-service/.../ErpInvErrors.java:49`：`ERR_AVAILABLE_INSUFFICIENT = ErrorCode.define("erp.err.inv.available-insufficient", "可用量不足...")` — 裸抛（无 try/catch）→ `@BizMutation` 事务回滚 → 出库单保持 SUBMITTED + 无 DONE 移动单 + 余额不变（与 UC-SAL-02 断言②③④ 字面一致，但控制点在出库审核而非订单审核）。
+- `module-inventory/erp-inv-service/.../ErpInvErrors.java:49` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->：`ERR_AVAILABLE_INSUFFICIENT = ErrorCode.define("erp.err.inv.available-insufficient", "可用量不足...")` — 裸抛（无 try/catch）→ `@BizMutation` 事务回滚 → 出库单保持 SUBMITTED + 无 DONE 移动单 + 余额不变（与 UC-SAL-02 断言②③④ 字面一致，但控制点在出库审核而非订单审核）。
 - 负库存配置 `erp-inv.allow-negative-stock`（默认 false）：`validateAvailable:117` `if (isNegativeStockAllowed()) return;` 跳过校验。
 
 ### 2.2 UC-SAL-03 分批出库派生（G2 关键缺口 + 头级/发票侧正确）
@@ -178,7 +178,7 @@
 
 **头级 `deliveryStatus` rollup（正确派生）**：
 
-- `module-sales/erp-sal-service/.../processor/ErpSalDeliveryProcessor.java:270-310` `rollupOrderDeliveryStatus` 内部聚合 `Σ approved DeliveryLine.qty by orderLineId`（:280-287）→ 3 态字符串（:301-308）→ 调 `orderBiz.updateDeliveryStatus(orderId, rolled, context)`（:309）。
+- `module-sales/erp-sal-service/.../processor/ErpSalDeliveryProcessor.java:270-310` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> `rollupOrderDeliveryStatus` 内部聚合 `Σ approved DeliveryLine.qty by orderLineId`（:280-287）→ 3 态字符串（:301-308）→ 调 `orderBiz.updateDeliveryStatus(orderId, rolled, context)`（:309）。
   ```java
   // 关键节选 :301-309
   String rolled;
@@ -191,7 +191,7 @@
   }
   orderBiz.updateDeliveryStatus(orderId, rolled, context);
   ```
-- `module-sales/erp-sal-service/.../entity/ErpSalOrderBizModel.java:240-254` `updateDeliveryStatus` 仅写订单头 `deliveryStatus`（不写 orderLine.deliveredQuantity）：
+- `module-sales/erp-sal-service/.../entity/ErpSalOrderBizModel.java:240-254` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> `updateDeliveryStatus` 仅写订单头 `deliveryStatus`（不写 orderLine.deliveredQuantity）：
   ```java
   @Override
   @BizAction
@@ -208,7 +208,7 @@
 
 **发票/收款侧 `receivedStatus` 派生（UC-SAL-03 后半，正确）**：
 
-- `module-sales/erp-sal-service/.../entity/ReceiptSettler.java:161-177` `recomputeInvoiceReceived` 3 态派生：
+- `module-sales/erp-sal-service/.../entity/ReceiptSettler.java:161-177` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> `recomputeInvoiceReceived` 3 态派生：
   ```java
   private void recomputeInvoiceReceived(Long invoiceId) {
       ormTemplate.flushSession();
@@ -283,12 +283,12 @@ public ErpInvStockBalance updateBalanceWithRetry(ErpInvStockBalance initialBasel
 ```
 
 **配置 + 错误码**：
-- `module-inventory/erp-inv-service/.../ErpInvConstants.java:18-19`
+- `module-inventory/erp-inv-service/.../ErpInvConstants.java:18-19` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->
   ```java
   String CONFIG_CONCURRENT_DEDUCT_MAX_RETRY = "erp-inv.concurrent-deduct-max-retry";
   int CONCURRENT_DEDUCT_MAX_RETRY_DEFAULT = 5;
   ```
-- `module-inventory/erp-inv-service/.../ErpInvErrors.java:49,54,61`：`ERR_AVAILABLE_INSUFFICIENT` / `ERR_INV_CONCURRENT_DEDUCT_CONFLICT` / `ERR_INV_BALANCE_INSERT_CONFLICT`
+- `module-inventory/erp-inv-service/.../ErpInvErrors.java:49,54,61` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->：`ERR_AVAILABLE_INSUFFICIENT` / `ERR_INV_CONCURRENT_DEDUCT_CONFLICT` / `ERR_INV_BALANCE_INSERT_CONFLICT`
 
 销售出库侧无独立锁，完全委托库存域 `updateBalanceWithRetry`（同一 `@BizMutation` 事务，无 REQUIRES_NEW 隔离）。
 
@@ -298,14 +298,14 @@ public ErpInvStockBalance updateBalanceWithRetry(ErpInvStockBalance initialBasel
 
 ### 3.1 UC-SAL-02 测试证据
 
-**`module-sales/erp-sal-service/src/test/.../TestErpSalDeliveryStockMove.java`**（出库级强覆盖）：
+**`module-sales/erp-sal-service/src/test/.../TestErpSalDeliveryStockMove.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->**（出库级强覆盖）：
 
 | 方法 | 行号 | 断言强度 | 关键断言 |
 |---|---|---|---|
 | `testApproveInsufficientAvailableRollsBack` | :121-155 | **强** | `assertEquals(ERR_AVAILABLE_INSUFFICIENT, ...)` (:140) + `approveStatus=SUBMITTED` (:145) + `posted=false` (:147) + 无 DONE 移动单 (:150) + 余额不变 = 5 (:153) |
 | `testNegativeStockConfigAllowsShortage` | :179-210 | **强** | `erp-inv.allow-negative-stock=true` + 审核 APPROVED (:197) + DONE 移动单 (:201) + 余额 = -5 (:205) — 负库存配置分支 |
 
-**`module-sales/erp-sal-service/src/test/.../TestErpSalOrderApproval.java`**（订单级零覆盖）：
+**`module-sales/erp-sal-service/src/test/.../TestErpSalOrderApproval.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->**（订单级零覆盖）：
 
 - 类 Javadoc（:33-42）逐字：「Phase 1 服务层集成测试：销售订单三轴审批状态机（**仅状态推进，不触发库存/凭证**）+ 客户启用校验 + 客户信用额度校验（SOFT_WARNING 放行 / HARD_BLOCK 拒绝 / outstanding 口径）」。
 - 11 `@Test` 方法全为状态迁移 / 客户激活 / 信用额度（SOFT/HARD/SPECIAL_APPROVAL），**零库存可用量断言**。
@@ -323,7 +323,7 @@ public ErpInvStockBalance updateBalanceWithRetry(ErpInvStockBalance initialBasel
 
 ### 3.3 UC-SAL-10 测试证据
 
-**`module-inventory/erp-inv-service/src/test/.../TestErpInvConcurrentDeduct.java`**（库存域 6 测试，3 真实多线程 + 3 单线程模拟）：
+**`module-inventory/erp-inv-service/src/test/.../TestErpInvConcurrentDeduct.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->**（库存域 6 测试，3 真实多线程 + 3 单线程模拟）：
 
 | # | 方法 | 行号 | 机制 | 断言强度 |
 |---|---|---|---|---|

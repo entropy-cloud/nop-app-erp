@@ -113,7 +113,7 @@ Exit Criteria:
 ### Phase 3 - 行为测试
 
 Status: completed
-Targets: `module-sales/erp-sal-service/src/test/.../TestErpSalCreditLimitChecker.java`（既有测试扩展）
+Targets: `module-sales/erp-sal-service/src/test/.../TestErpSalCreditLimitChecker.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（既有测试扩展）
 Skill: `nop-backend-dev`
 
 - Item Types: `Proof`

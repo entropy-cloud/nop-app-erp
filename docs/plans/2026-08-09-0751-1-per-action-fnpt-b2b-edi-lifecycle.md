@@ -14,7 +14,7 @@ P1.3 已裁决映射收敛粒度 = 角色×SUBM + **敏感动作 per-action FNPT
 
 **b2b 现状**（实测生成文件 + delta + BizModel）：
 
-- 生成文件 `_erp-b2b.action-auth.xml`（`module-b2b/erp-b2b-web/.../_vfs/erp/b2b/auth/_erp-b2b.action-auth.xml`）：13 实体每实体仅 `:query`/`:mutation` 两 FNPT 点（坍缩桶），无 per-action 点、无 `roles` 种子。
+- 生成文件 `_erp-b2b.action-auth.xml`（`module-b2b/erp-b2b-web/.../_vfs/erp/b2b/auth/_erp-b2b.action-auth.xml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->）：13 实体每实体仅 `:query`/`:mutation` 两 FNPT 点（坍缩桶），无 per-action 点、无 `roles` 种子。
 - delta `erp-b2b.action-auth.xml`（同目录非生成文件）：已声明 **3 个 per-action FNPT** + `roles` 种子——`ErpB2bEdiDoc:markSent`→B2B 对账员（L21-24）、`ErpB2bEdiDoc:cancel`→B2B 管理员（L25-28）、`ErpB2bAsn:handleInboundWebhook`→B2B 管理员（L45-48）。其余实体（EdiFormat/AsnLine/PartnerProfile/MftConfig/MftCertificate/MftLog/CodeMapping/EdiLog）为 bare SUBM 自闭合 resource，**无 `<children>` FNPT 块**。
 
 **b2b BizModel 非 CRUD 敏感 mutation 实测**（3 实体共 15 个 `@BizMutation` 生命周期动作，`module-b2b/erp-b2b-service`）：

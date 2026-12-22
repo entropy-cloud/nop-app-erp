@@ -62,7 +62,7 @@
 
 **P3-CK-mfg-023-r3**（DIM-F；新立，r1 明示未审 web 面、r2 无同型）
 
-- **控制点**：`erp-mfg-web/.../pages/dashboard/main.page.yaml` L190-192（CRP 负荷图 data-source 参数 `dateFrom: "${filterForm?.dateFrom || null}"` / `dateTo: "${filterForm?.dateTo || null}"`）对照同文件 filterForm 表单字段（仅 `startDate`/`endDate`，L17-34）——参数名错配，日期区间过滤在该文件恒 null。
+- **控制点**：`erp-mfg-web/.../pages/dashboard/main.page.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> L190-192（CRP 负荷图 data-source 参数 `dateFrom: "${filterForm?.dateFrom || null}"` / `dateTo: "${filterForm?.dateTo || null}"`）对照同文件 filterForm 表单字段（仅 `startDate`/`endDate`，L17-34）——参数名错配，日期区间过滤在该文件恒 null。
 - **证据**：运行时面为孪生文件 `main.flux.yaml`（view-and-page-strategy L58「`*.flux.yaml` 双文件回退优先于 `*.page.yaml`」，其 L170-171 已正确绑定 `startDate`/`endDate`），故**当前零运行时影响**；但 `.page.yaml` 为 M0.4 登记手写页（row 76，MI.8 维护面），后续维护者按其结构改日期过滤将落空，且两文件已实际漂移。
 - **问题**：遮蔽文件潜伏缺陷 + 孪生手写双文件无一致性校验通道。P3 定级（无即时行为影响）。
 - **建议修复方向**：对齐 `main.page.yaml` 参数名为 `startDate`/`endDate`（随 M2.x 前端批顺带修）；或在 view-and-page-strategy 登记孪生文件「flux.yaml 为唯一权威、page.yaml 冻结」的维护裁决，防持续漂移。

@@ -170,9 +170,9 @@ RECEIVED ──(解析处理)──→ ARCHIVED(终态)
 
 ### 10. 与设计文档一致性
 
-- 状态定义见 `b2b/README.md`。
+- 状态定义见 `docs/design/b2b/README.md`。
 - ORM 模型见 `module-b2b/model/app-erp-b2b.orm.xml`。
-- 使用场景见 `b2b/use-cases.md`。
+- 使用场景见 `docs/design/b2b/use-cases.md`。
 
 ### 实现约定
 
@@ -180,7 +180,7 @@ RECEIVED ──(解析处理)──→ ARCHIVED(终态)
 >
 > **bean comment vs 代码不一致（文档内部不一致收敛）**：`app-service.beans.xml:47-48` bean comment 称「被 EdiDocBizModel 出站发送委托调用」与代码不匹配（BizModel 不注入 TransportManager）。生产 beans 配置属 app 层打包，非本域 owner doc 范畴——本注记在此标注不一致以收敛，实际 bean comment 修正随 successor（TransportManager 出站接线时）收敛。
 >
-> **README/MFT transport 文档一致性**：`b2b/README.md`（`erp-b2b.async-send-cron` 占位）+ `managed-file-transfer.md §Non-Goal`（真实 AS2/SFTP/FTPS = follow-up）已显式 Deferred transport 层；本文件原自动化承诺（§L-8/§4/§6/§8）经本次 Deferred 标注后与之**对齐一致**——owner doc 内部不再矛盾。
+> **README/MFT transport 文档一致性**：`docs/design/b2b/README.md`（`erp-b2b.async-send-cron` 占位）+ `managed-file-transfer.md §Non-Goal`（真实 AS2/SFTP/FTPS = follow-up）已显式 Deferred transport 层；本文件原自动化承诺（§L-8/§4/§6/§8）经本次 Deferred 标注后与之**对齐一致**——owner doc 内部不再矛盾。
 
 ### 残留风险
 

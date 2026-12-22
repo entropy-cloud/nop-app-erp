@@ -30,7 +30,7 @@
 
 | 组件 | 文件 | 行号 | 审计状态 |
 |---|---|---|---|
-| 工单编排 Processor | `module-manufacturing/erp-mfg-service/.../processor/ErpMfgWorkOrderProcessor.java` | submitForApproval:72-78 / approve:87-93 / checkAvailability:109-116 / start:118-123 / reportCompletion:173-241 / generateCompletionMove:352-389 / recomputeTotals:413-420 / validateTransitionFor*:245-340 / isInspectionGated:402-411 | ✅ |
+| 工单编排 Processor | `module-manufacturing/erp-mfg-service/.../processor/ErpMfgWorkOrderProcessor.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> | submitForApproval:72-78 / approve:87-93 / checkAvailability:109-116 / start:118-123 / reportCompletion:173-241 / generateCompletionMove:352-389 / recomputeTotals:413-420 / validateTransitionFor*:245-340 / isInspectionGated:402-411 | ✅ |
 | 工单 Facade | `.../service/entity/ErpMfgWorkOrderBizModel.java` | 全文 106 行（@BizMutation 委托 Processor） | ✅ |
 | 审批轴 6 Processor | `ErpMfgWorkOrder{SubmitForApproval,Approve,Reject,ReverseApprove,WithdrawApproval}Processor` + `ErpMfgScheduleToJobCardProcessor` | （extends AbstractApproveProcessor，主方法委托 monolithic Processor，抽象方法 no-op "not reached"） | ✅ |
 | 作业卡编排 Processor | `.../processor/ErpMfgJobCardProcessor.java` | startJob:37-43 / recordWork:45-71（laborCost=duration/60×rate）/ applyLaborCostToWorkOrder:158-170 / 状态机守卫 | ✅ |
@@ -196,7 +196,7 @@
 |---|---|
 | 严重性 | **P1**（major——测试空洞致既有业财悬挂/多币种 bug 不可见 + 无回归防护） |
 | 目标 MR | **MR2**（测试质量，MA4「测试有效性」维度；与 A5.1 测试覆盖深度统计互补不重叠——本项审异常路径+断言强度，A5.1 审覆盖深度数值） |
-| 文件 / 行 | `test/.../TestErpMfgWorkOrderEndToEnd.java`（缺完工入库 GL voucher 行级断言 + 多币种）+ 全文件（缺 dispatcher 过账失败悬挂测试）+ `TestErpMfgMaterialIssue.java`（缺过账失败悬挂） |
+| 文件 / 行 | `test/.../TestErpMfgWorkOrderEndToEnd.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（缺完工入库 GL voucher 行级断言 + 多币种）+ 全文件（缺 dispatcher 过账失败悬挂测试）+ `TestErpMfgMaterialIssue.java`（缺过账失败悬挂） |
 | 缺陷描述 | (a) 过账失败悬挂零覆盖：ManufacturingIssuePostingDispatcher/ProductionVarianceDispatcher 的 try/catch 吞咽路径（posted=false 悬挂，P1-MA4-007 / MA2-known）无测试触发。(b) 完工入库 GL voucher 行级多币种断言缺失：TestErpMfgWorkOrderEndToEnd 断言产成品余额 + cost 数值，但未校验 MANUFACTURING_RECEIPT 凭证行级 amountSource/amountFunctional/exchangeRate/debitAmount/creditAmount，多币种 bug（P1-MA3-039 同型）对 mfg 完工入库测试不可见（所有测试单币种 CURRENCY_ID 固定）。(c) 报工超量 ERR_OVER_REPORT + (d) 齐套不足 STOCK_PARTIAL 强制开工负向覆盖薄。 |
 | 影响 | P1-MA4-007 完工差异吞咽 + dispatcher tryPost 悬挂（MA2-known）+ 多币种完工入库 bug 三类缺陷均无测试门控；未来结构性变更（如差异 dispatcher 异常工作台接入、PostingEvent 多币种折算）无回归保护。 |
 | 修复方向 | MR2——补：(1) dispatcher 过账失败悬挂测试（mock IErpFinVoucherBiz.post 抛异常 → 断言 posted=false + 领料单/工单终态不受影响 + LOG 可观测，闭合 P1-MA4-007 测试可见性）；(2) 完工入库多币种 E2E（exchangeRate≠ONE + 凭证行级 amountSource≠amountFunctional 断言，闭合 P1-MA3-039 mfg 投影）；(3) 报工超量 assertThrows ERR_OVER_REPORT；(4) 齐套不足 STOCK_PARTIAL + config 强制开工 E2E。与 A5.1 互补不重叠。 |

@@ -13,23 +13,23 @@
 实时仓库逐项核实（`rg`/`read`，非采信旧记忆）：
 
 - **Deferred 触发条件已满足**：2200-1 Deferred「测试代码 LocalDateTime.now() 修复」明示触发条件「当本计划 Phase 4 M-5 生产代码修复完成后，下一轮计划化周期自动承接测试代码修复；或当某个测试文件因 LocalDateTime.now() 导致 CI 不稳定时立即修复」。2200-1 Plan Status=completed，Phase 4 M-5 生产代码 `LocalDateTime.now()`→`CoreMetrics.current*()` 已落地（`docs/bugs/2026-07-07-1915-localdatetime-now-in-12-domains.md` 关联 H-2）。故「下一轮计划化周期自动承接测试代码修复」触发条件已满足。
-- **生产代码基线（镜像基准）**：生产代码 `LocalDateTime.now()` 已统一替换为平台 API（`CoreMetrics.currentDateTime()`——`LocalDateTime`、`CoreMetrics.currentDate()`——`LocalDate`、`CoreMetrics.currentTimeMillis()`——`long`），实时 `rg 'LocalDateTime\.now\(\)' --glob '**/src/main/**/*.java'` = 0 命中（M-5 已由 2200-1/1915-1 修复）。实证：`module-hr/erp-hr-service/.../ErpHrDevelopmentPlanBizModel.java:70` `CoreMetrics.currentDate()`、`ErpHrSalarySimulationBizModel.java:122` `CoreMetrics.currentDateTime()`、`competency/GapAnalysisCalculator.java:50` `CoreMetrics.currentDateTime()`。既有测试已存在对齐范式：`module-sales/erp-sal-service/src/test/.../TestErpSalQuotationToOrder.java:100` `assertEquals(CoreMetrics.currentDate(), order.getBusinessDate(), ...)`。
+- **生产代码基线（镜像基准）**：生产代码 `LocalDateTime.now()` 已统一替换为平台 API（`CoreMetrics.currentDateTime()`——`LocalDateTime`、`CoreMetrics.currentDate()`——`LocalDate`、`CoreMetrics.currentTimeMillis()`——`long`），实时 `rg 'LocalDateTime\.now\(\)' --glob '**/src/main/**/*.java'` = 0 命中（M-5 已由 2200-1/1915-1 修复）。实证：`module-hr/erp-hr-service/.../ErpHrDevelopmentPlanBizModel.java:70` `CoreMetrics.currentDate()`、`ErpHrSalarySimulationBizModel.java:122` `CoreMetrics.currentDateTime()`、`competency/GapAnalysisCalculator.java:50` `CoreMetrics.currentDateTime()`。既有测试已存在对齐范式：`module-sales/erp-sal-service/src/test/.../TestErpSalQuotationToOrder.java:100` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> `assertEquals(CoreMetrics.currentDate(), order.getBusinessDate(), ...)`。
 - **`LocalDate.now()` 残留（非本期范围）**：实时 `rg 'LocalDate\.now\(\)' --glob '**/src/main/**/*.java'` 仍命中 4 处生产代码（`module-crm/.../PriceRuleEngine.java:47`、`module-hr/.../ErpHrGapAnalysisBizModel.java:156`、`module-hr/.../ErpHrDevelopmentPlanBizModel.java:173,174`）；测试代码另有 ~19 个**仅含 `LocalDate.now()`**（无 `LocalDateTime.now()`）的文件（如 `TestErpPurDashboard`/`TestErpCsEntitlement`/`TestErpSalDashboard` 等共 ~96 处）。这些 `LocalDate.now()` 残留**不在本期范围**（本期严格承接 2200-1 Deferred「测试代码 `LocalDateTime.now()` 修复（32 处）」），归 Deferred（见下）。
 - **测试代码残留缺口（实时 grep，本期范围）**：14 个测试文件含 `LocalDateTime.now()`，共 32 处：
-  - `module-contract/erp-ct-service/src/test/.../TestErpCtESignature.java`（1）
-  - `module-crm/erp-crm-service/src/test/.../TestErpCrmEventReminderTimeline.java`（1）
-  - `module-crm/erp-crm-service/src/test/.../TestErpCrmSequenceAndFunnel.java`（5）
-  - `module-cs/erp-cs-service/src/test/.../TestErpCsSlaNotification.java`（3）
-  - `module-cs/erp-cs-service/src/test/.../TestErpCsTicketSlaCsat.java`（8）
-  - `module-inventory/erp-inv-service/src/test/.../TestErpInvFinanceReversalWriteback.java`（2）
-  - `module-maintenance/erp-mnt-service/src/test/.../TestErpMntDashboard.java`（2）
-  - `module-maintenance/erp-mnt-service/src/test/.../TestErpMntDowntimeAndE2E.java`（2）
-  - `module-notify/erp-notify-service/src/test/.../TestErpSysNotificationDispatch.java`（1）
-  - `module-purchase/erp-pur-service/src/test/.../TestErpPurFinanceReversalWriteback.java`（2）
-  - `module-quality/erp-qa-service/src/test/.../dashboard/TestErpQaDashboardSpc.java`（1）
-  - `module-quality/erp-qa-service/src/test/.../spc/TestErpQaSpcCapability.java`（1）
-  - `module-quality/erp-qa-service/src/test/.../spc/TestErpQaSpcOutOfControl.java`（1）
-  - `module-sales/erp-sal-service/src/test/.../TestErpSalFinanceReversalWriteback.java`（2）
+  - `module-contract/erp-ct-service/src/test/.../TestErpCtESignature.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（1）
+  - `module-crm/erp-crm-service/src/test/.../TestErpCrmEventReminderTimeline.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（1）
+  - `module-crm/erp-crm-service/src/test/.../TestErpCrmSequenceAndFunnel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（5）
+  - `module-cs/erp-cs-service/src/test/.../TestErpCsSlaNotification.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（3）
+  - `module-cs/erp-cs-service/src/test/.../TestErpCsTicketSlaCsat.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（8）
+  - `module-inventory/erp-inv-service/src/test/.../TestErpInvFinanceReversalWriteback.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（2）
+  - `module-maintenance/erp-mnt-service/src/test/.../TestErpMntDashboard.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（2）
+  - `module-maintenance/erp-mnt-service/src/test/.../TestErpMntDowntimeAndE2E.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（2）
+  - `module-notify/erp-notify-service/src/test/.../TestErpSysNotificationDispatch.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（1）
+  - `module-purchase/erp-pur-service/src/test/.../TestErpPurFinanceReversalWriteback.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（2）
+  - `module-quality/erp-qa-service/src/test/.../dashboard/TestErpQaDashboardSpc.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（1）
+  - `module-quality/erp-qa-service/src/test/.../spc/TestErpQaSpcCapability.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（1）
+  - `module-quality/erp-qa-service/src/test/.../spc/TestErpQaSpcOutOfControl.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（1）
+  - `module-sales/erp-sal-service/src/test/.../TestErpSalFinanceReversalWriteback.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（2）
 - **使用模式（两类）**：(a) 测试夹具构造——`LocalDateTime.now().plusHours(8)` 作为相对当前时刻的输入（如 SLA deadline、通知触发时间）；(b) 断言边界——`LocalDateTime before = LocalDateTime.now(); ... assertTrue(x.isAfter(LocalDateTime.now()))`。两类均应替换为 `CoreMetrics.currentDateTime()`，使测试与生产代码共享同一 `CoreClock` 时间源。
 - **conventions 缺口**：`docs/context/conventions.md` 无「时间 API 使用约定」段（bug 文档 :受影响的工件 明示需增补「禁止直接 `LocalDateTime.now()`」规则）。
 - **保护区域**：纯测试代码 + conventions 文档，**无 ORM/契约/认证变更**，非 `ask-first`。属 `plan-first`（跨 7+ 模块、>5 文件、>200 行机械替换）。

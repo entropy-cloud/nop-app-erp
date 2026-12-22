@@ -132,7 +132,7 @@
 | B | 行动作≥10 页 16 个（ErpCsTicket/ErpMfgWorkOrder 各 16） | 各域 view.xml | 「更多」下拉归并属交互设计决策，与 P1 参数 dialog 修复不同面；随 UX 批次对峰值 2 页示范 |
 | C | 无自动刷新（全 855 page.yaml interval 类零命中）；最重看板 qa（3 chart/6 ds/6 api）与 ErpCsTicket kanban（6 ds/11 api） | — | 取数合并属后端接口决策，Deferred（触发：看板首屏耗时实测超标） |
 | D | 子表 >10 列 6 实体：ErpFinVoucherLine 17 列 list-edit 最重 | `ErpFinVoucherLine.view.xml:39,:240` | 子表列裁剪与 A 同面，随批次 5 处理代表页 |
-| E | flux 门禁报告过期：报告 09-11 vs 导出 09-21（pageCount=999）；325 error 全部为已裁决 `variant="primary"` 基线族（`flux-page-export-and-validation.md:244-246`）；warning 18494（conflicting-field-definition 11044 + unknown-property 6349 两族） | `_tmp/flux-page-validation-report.json`、`manifest.json` | **本轮重跑 `npm run validate:flux` 对账（零新增 error 即 pass）**；warning 模板级收敛属生成层（nop-entropy/_gen 链），app 仓不可达，Deferred 登记 |
+| E | flux 门禁报告过期：报告 09-11 vs 导出 09-21（pageCount=999）；325 error 全部为已裁决 `variant="primary"` 基线族（`flux-page-export-and-validation.md:244-246`）；warning 18494（conflicting-field-definition 11044 + unknown-property 6349 两族） | `_tmp/flux-page-validation-report.json` <!-- doc-ref: example reason="运行期产物，不入仓库" -->、`manifest.json` | **本轮重跑 `npm run validate:flux` 对账（零新增 error 即 pass）**；warning 模板级收敛属生成层（nop-entropy/_gen 链），app 仓不可达，Deferred 登记 |
 | F | 无 base64/图片内联；手写 HTML badge 仅 1 处（`ErpFinVoucher.view.xml:97` gen-control 拼 HTML） | — | badge 换组件随批次 1（fin 文件）顺带评估；若 flux 组件能力不足则维持（F5.5 已知降级先例） |
 | G | duplicate-schema-id warning 7 条 | 同报告 | flux 层 id 生成规则问题，Deferred |
 

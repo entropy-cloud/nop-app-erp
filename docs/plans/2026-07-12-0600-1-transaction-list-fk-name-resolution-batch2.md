@@ -10,7 +10,7 @@
 
 批次 1（计划 1643-1）已为 4 头实体（ErpPurOrder / ErpSalOrder / ErpPurInvoice / ErpSalInvoice）落地机制 D（xmeta `*Name` 派生 prop + `@BizLoader(forType=...)` 批量加载防 N+1 + view.xml grid `bounded-merge` 列替换原始 `*Id`）。范式范本：
 
-- xmeta：`module-purchase/erp-pur-meta/.../ErpPurOrder/ErpPurOrder.xmeta` — 4 个 `*Name` prop（`queryable="false" sortable="false"` + `<schema type="java.lang.String"/>`）
+- xmeta：`module-purchase/erp-pur-meta/.../ErpPurOrder/ErpPurOrder.xmeta` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> — 4 个 `*Name` prop（`queryable="false" sortable="false"` + `<schema type="java.lang.String"/>`）
 - BizLoader：`ErpPurOrderBizModel.java:107-145` — `@BizLoader(forType=ErpPurOrder.class)` + `@ContextSource List<ErpPurOrder>` + `orm().batchLoadProps(orders, Collections.singleton("{relation}"))` + 逐行读 `order.get{Relation}().getName()`
 - view grid：`ErpPurOrder.view.xml:6-20` — `<cols x:override="bounded-merge">` 含 `<col id="supplierName" label="供应商"/>` 等（`*Name` 列位于 :9-12）
 

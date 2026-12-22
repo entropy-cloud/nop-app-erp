@@ -12,21 +12,21 @@
 
 ### L-1 — 多套账"1 事件→N 凭证"集成测试缺失（杠杆 B）
 
-- **SchemaPropagator 已实现**：`module-finance/erp-fin-service/.../posting/SchemaPropagator.java`（134 行），`resolveTargetSchemas(orgId, primarySchemaId)`（:44）读 `ErpMdAcctSchema.isPropagate` 收集同 org 全部启用账套按 nature 优先级排序，受 `erp-fin.multi-schema-enabled` 配置门控（:86，默认 `false`）。
+- **SchemaPropagator 已实现**：`module-finance/erp-fin-service/.../posting/SchemaPropagator.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（134 行），`resolveTargetSchemas(orgId, primarySchemaId)`（:44）读 `ErpMdAcctSchema.isPropagate` 收集同 org 全部启用账套按 nature 优先级排序，受 `erp-fin.multi-schema-enabled` 配置门控（:86，默认 `false`）。
 - **ErpFinPostingProcessor 已迭代多账套**：`ErpFinPostingProcessor.java`（873 行）`process()` 在 :121 调 `resolveTargetSchemas`，:151–178 `for (Long schemaId : targetSchemas)` 循环为每个目标账套生成独立凭证（非主账套经 `translateFactsForSchema` :578 科目翻译）。
 - **ErpMdAcctSchema 模型完备**：`module-master-data/model/app-erp-master-data.orm.xml:867–910`，含 `nature`（字典 `erp-md/acct-schema-nature` FINANCIAL/MANAGEMENT/TAX/CONSOLIDATION/BUDGET）+ `isPropagate`（布尔默认 false）+ `costingMethod` + `functionalCurrencyId` + `(code, orgId)` 唯一键。
 - **零测试**：`SchemaPropagator` 在全部 test 源中零引用；grep `multi-schema|multiSchema|propagat|isPropagate` 跨 module-finance 测试源零命中。
 
 ### L-2 — LIFO/Batch/Specific/WAM 成本策略独立测试缺失（杠杆 E）
 
-- **7 策略类全部存在**（`module-inventory/erp-inv-service/.../costing/`）：`MovingAverageCostingStrategy`(92)、`WeightedAverageCostingStrategy`(104,WAM)、`FifoCostingStrategy`(207)、`LifoCostingStrategy`(194)、`StandardCostingStrategy`(90)、`SpecificCostingStrategy`(190)、`BatchCostingStrategy`(198)。
+- **7 策略类全部存在**（`module-inventory/erp-inv-service/.../costing/` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->）：`MovingAverageCostingStrategy`(92)、`WeightedAverageCostingStrategy`(104,WAM)、`FifoCostingStrategy`(207)、`LifoCostingStrategy`(194)、`StandardCostingStrategy`(90)、`SpecificCostingStrategy`(190)、`BatchCostingStrategy`(198)。
 - **StockMoveBookkeeper 注册 7 策略**：`StockMoveBookkeeper.java:65–97` `@Inject` 全部 7 策略 + `@PostConstruct initStrategyRegistry()` 逐一 `register()`；`bookCompletion`（:107）经 `CostMethodResolver.resolve()` → `resolveStrategy()` 分派。
 - **已有测试仅覆盖 3 策略**：`TestErpInvFifoCosting.java`（FIFO，6 方法）、`TestErpInvFifoCostingEndToEnd.java`（FIFO E2E）、`TestErpInvStandardCosting.java`（STANDARD）、`TestErpInvCostingDispatch.java`（仅 MOVING_AVERAGE 行为 + 全 7 常量名断言）。LIFO/Batch/Specific/WAM 四策略**零行为测试**（grep `LifoCostingStrategy|BatchCostingStrategy|SpecificCostingStrategy|WeightedAverageCostingStrategy` 跨全部 test 源零命中）。
 - **FIFO 测试为镜像模板**：`TestErpInvFifoCosting.java` extends `JunitAutoTestCase`，6 `@Test` 方法覆盖 onIncoming 追加层 / onOutgoing 单层消耗 / onOutgoing 跨层加权 / 无成本层拒绝 / 红冲不变式 / ledger totalCost 流向 dispatcher。
 
 ### L-3 — DeferredPostingSweepJob 单测缺失（杠杆 D）
 
-- **DeferredPostingSweepJob 已实现**：`module-finance/erp-fin-service/.../job/DeferredPostingSweepJob.java`（218 行），`execute()`（:68）读 cron 配置 → `findPendingExceptions()`（:99，扫 `ErpFinPostingException` status=PENDING AND retryCount<3 AND occurrenceTime>=now-24h，limit 100）→ 逐条 `retryOne()`（:118，REQUIRES_NEW 事务）→ 成功 `markRetried`（:174）/ 失败 `incrementRetryAndRethrow`（:183，retryCount+1，达 MAX_RETRY=3 标 RETRYING）。
+- **DeferredPostingSweepJob 已实现**：`module-finance/erp-fin-service/.../job/DeferredPostingSweepJob.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（218 行），`execute()`（:68）读 cron 配置 → `findPendingExceptions()`（:99，扫 `ErpFinPostingException` status=PENDING AND retryCount<3 AND occurrenceTime>=now-24h，limit 100）→ 逐条 `retryOne()`（:118，REQUIRES_NEW 事务）→ 成功 `markRetried`（:174）/ 失败 `incrementRetryAndRethrow`（:183，retryCount+1，达 MAX_RETRY=3 标 RETRYING）。
 - **scheduler.yaml 已接线**：`app-erp-all/.../scheduler.yaml:156–163` `erp-fin-deferred-posting-sweep` cron `0 0/5 * * * ?`，调 `erpFinDeferredPostingSweepJob.execute`。双重门控：execute() 内部也读 `erp-fin.deferred-posting-sweep-cron`（默认空→跳过）。
 - **ErpFinPostingException 模型完备**：`module-finance/model/app-erp-finance.orm.xml:1488–1539`，含 status（PENDING/RETRYING/RETRIED/IGNORED/MANUAL）+ retryCount + eventData（JSON VARCHAR(4000)）+ postingType（NORMAL/REVERSAL）+ businessType + voucherDate。
 - **零测试**：`Test*DeferredPosting*` / `Test*PostingSweep*` 零命中。`TestErpFinPostingExceptionWorkbench.java`（292 行）仅测 BizModel 手工 retry（:138），Job 自动扫描重试路径未覆盖。

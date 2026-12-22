@@ -11,7 +11,7 @@
 ## Current Baseline
 
 - **finding P1-RC-049（arm-index:220，UC-PRJ-03）**：L1（`use-cases.md:55-58`）逐字「采购订单行.项目 == P → 入库时成本归集到 P(物料类) / 领料单.项目 == P → 归集(物料) / 各来源按成本分类(人工/物料/费用/分包)汇总到 ProjectPnl」——要求**四分类**（人工/物料/费用/分包）。L3 实仓（HEAD 核查）：
-  - **(a) MATERIAL（采购入库→项目）❌**：inventory 模块对 `ErpPrjCostCollection/ErpPrjProject/projectId/PROJECT_COST` **零引用**（grep 实证：`module-inventory` 无 `projectId` 列、无 PROJECT_COST 常量）；`InvPostingDispatcher.resolveBusinessType:152-184`（`module-inventory/erp-inv-service/.../posting/InvPostingDispatcher.java`）仅 emit PURCHASE_INPUT/SALES_OUTPUT/MANUFACTURING_RECEIPT + 跳过集（PUR_RETURN/SAL_RETURN/MNT_SPARE_PART/MFG_ISSUE/STOCK_TAKE），**无 PROJECT_COST 分支**；`ErpPurOrderLine.projectId`（`module-purchase/model/app-erp-purchase.orm.xml:639`，propId 17 + `IDX_PUR_ORDER_LINE_PROJECT_ID` 索引）存在但**无聚合器消费**；`ErpPurReceiveLine.orderLineId`（:760，propId 3 + 索引）→ `ErpPurOrderLine.projectId` 追溯链存在。
+  - **(a) MATERIAL（采购入库→项目）❌**：inventory 模块对 `ErpPrjCostCollection/ErpPrjProject/projectId/PROJECT_COST` **零引用**（grep 实证：`module-inventory` 无 `projectId` 列、无 PROJECT_COST 常量）；`InvPostingDispatcher.resolveBusinessType:152-184`（`module-inventory/erp-inv-service/.../posting/InvPostingDispatcher.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->）仅 emit PURCHASE_INPUT/SALES_OUTPUT/MANUFACTURING_RECEIPT + 跳过集（PUR_RETURN/SAL_RETURN/MNT_SPARE_PART/MFG_ISSUE/STOCK_TAKE），**无 PROJECT_COST 分支**；`ErpPurOrderLine.projectId`（`module-purchase/model/app-erp-purchase.orm.xml:639`，propId 17 + `IDX_PUR_ORDER_LINE_PROJECT_ID` 索引）存在但**无聚合器消费**；`ErpPurReceiveLine.orderLineId`（:760，propId 3 + 索引）→ `ErpPurOrderLine.projectId` 追溯链存在。
   - **(b) MATERIAL（领料→项目）❌**：本仓「领料」为制造专用（`ErpMfgMaterialIssue`/MFG_ISSUE），`ManufacturingIssueAcctDocProvider` 写 Dr WIP 1411/Cr Inventory 1401 从不写项目成本；projects 域无项目领料单实体。
   - **(c) SUBCONTRACT ❌**：常量 `ErpPrjConstants:95 COST_CATEGORY_SUBCONTRACT` + `ProjectPnlCalculator:187` 读侧存在，但生产代码零 `setCostCategory(SUBCONTRACT)` writer（仅测试手工 seed）。
   - 分类机制：`ErpPrjCostCollection`/`ErpPrjCostCollectionLine`（costCategory/sourceBillType/sourceBillCode/amount/subjectId/taskId 列齐备）+ `ProjectPnlCalculator.sumCostByCategory:163-194` 读侧支持 4 类；生产 writer 仅 2/4（LABOR `ProjectCostAggregator:59` + EXPENSE `ExpenseCostAggregator:189`）。
@@ -61,7 +61,7 @@
 ### Phase 1 - Explore 接线方向 + 领料/分包载体 + 预算检查 merge 裁决（Decision）
 
 Status: completed
-Targets: `module-inventory/erp-inv-service/.../posting/InvPostingDispatcher.java`、`module-projects/erp-prj-service/.../cost/`、`module-purchase/erp-pur-service/.../processor/ErpPurReceiveProcessor.java`、`module-manufacturing`（分包发料证据）、`module-purchase/model/app-erp-purchase.orm.xml`（只读）、`docs/design/projects/cost-collection.md`、`docs/design/projects/use-cases.md`、`docs/architecture/data-dependency-matrix.md`、`docs/architecture/module-boundaries.md`
+Targets: `module-inventory/erp-inv-service/.../posting/InvPostingDispatcher.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->、`module-projects/erp-prj-service/.../cost/`、`module-purchase/erp-pur-service/.../processor/ErpPurReceiveProcessor.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->、`module-manufacturing`（分包发料证据）、`module-purchase/model/app-erp-purchase.orm.xml`（只读）、`docs/design/projects/cost-collection.md`、`docs/design/projects/use-cases.md`、`docs/architecture/data-dependency-matrix.md`、`docs/architecture/module-boundaries.md`
 Skill: `nop-backend-dev`
 Item Types: `Decision`
 
@@ -97,7 +97,7 @@ Exit Criteria:
 ### Phase 2 - 物料/分包归集实现（Add）
 
 Status: completed
-Targets: `module-projects/erp-prj-service/.../cost/`（新聚合器 + 既有聚合器扩展）、`module-inventory/erp-inv-service/.../posting/InvPostingDispatcher.java`（仅 Phase 1 方向 A 才触）、`module-purchase/erp-pur-service/.../processor/ErpPurReceiveProcessor.java`（仅 Phase 1 方向 C 才触）、`module-projects/erp-prj-dao/.../biz/IErpPrjCostCollectionBiz.java`（Facade 契约扩展）
+Targets: `module-projects/erp-prj-service/.../cost/`（新聚合器 + 既有聚合器扩展）、`module-inventory/erp-inv-service/.../posting/InvPostingDispatcher.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（仅 Phase 1 方向 A 才触）、`module-purchase/erp-pur-service/.../processor/ErpPurReceiveProcessor.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（仅 Phase 1 方向 C 才触）、`module-projects/erp-prj-dao/.../biz/IErpPrjCostCollectionBiz.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（Facade 契约扩展）
 Skill: `nop-backend-dev`
 Item Types: `Add`
 

@@ -12,7 +12,7 @@
 
 **UC-INV-08 并发扣减乐观锁（❌ 真实缺口）**：
 - `ErpInvStockBalance` **已有 `version` 列**（`module-inventory/model/app-erp-inventory.orm.xml:381`，versionProp="version"，INTEGER mandatory defaultValue=0）——乐观锁基础设施齐备。
-- 但 `StockMoveBookkeeper.findBalance()`（`module-inventory/erp-inv-service/.../stock/StockMoveBookkeeper.java:194-213`）以 `dao.findAllByQuery(q)` 无锁加载余额，行内修改后**依赖 session flush 落盘**——**未调用**平台 `IOrmEntityDao.tryUpdateWithVersionCheck(entity)` / `tryUpdateManyWithVersionCheck(entities)`，**无 `orm_unload()` 重试循环**。
+- 但 `StockMoveBookkeeper.findBalance()`（`module-inventory/erp-inv-service/.../stock/StockMoveBookkeeper.java:194-213` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->）以 `dao.findAllByQuery(q)` 无锁加载余额，行内修改后**依赖 session flush 落盘**——**未调用**平台 `IOrmEntityDao.tryUpdateWithVersionCheck(entity)` / `tryUpdateManyWithVersionCheck(entities)`，**无 `orm_unload()` 重试循环**。
 - 平台权威（`concurrency-and-transactions.md` §默认规则 3 + §模式一/三/四）：乐观锁是默认并发控制机制，须经 `tryUpdateWithVersionCheck()` 显式启用（`UPDATE ... WHERE version=?`，只返回成功实体），冲突后须 `entity.orm_unload()` 刷新 baseline 再重试。当前实现未采纳此模式 → 并发 DONE 扣减同一余额行时，in-memory 修改 + flush **不保证** version-check 保护扣减（须 Explore 核实 session flush 是否隐式带 version；无论结论如何，显式 tryLock 模式缺失）。
 - **无并发测试**（审计 §4：UC-INV-08 ❌ 无并发测试框架）。
 
@@ -57,7 +57,7 @@
 ### Phase 1 - UC-INV-08 乐观锁 tryLock 模式 + 并发测试框架
 
 Status: completed
-Targets: `module-inventory/erp-inv-service/src/main/java/app/erp/inv/service/stock/StockMoveBookkeeper.java`、`.../costing/*.java`（策略余额 load+update 注入点）、`module-inventory/erp-inv-service/.../ErpInvConstants.java`、`module-inventory/erp-inv-service/src/test/.../`
+Targets: `module-inventory/erp-inv-service/src/main/java/app/erp/inv/service/stock/StockMoveBookkeeper.java`、`.../costing/*.java`（策略余额 load+update 注入点）、`module-inventory/erp-inv-service/.../ErpInvConstants.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->、`module-inventory/erp-inv-service/src/test/.../`
 Skill: nop-backend-dev
 
 - Item Types: `Explore | Decision | Fix | Add | Proof`
@@ -90,7 +90,7 @@ Exit Criteria:
 ### Phase 2 - UC-INV-09 三量交互验证 + 收尾
 
 Status: completed
-Targets: `module-inventory/erp-inv-service/src/test/.../TestErpInvStockMoveBookkeeping.java`（补全）、`docs/logs/2026/07-07.md`
+Targets: `module-inventory/erp-inv-service/src/test/.../TestErpInvStockMoveBookkeeping.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（补全）、`docs/logs/2026/07-07.md`
 Skill: nop-testing
 
 - Item Types: `Proof | Add`

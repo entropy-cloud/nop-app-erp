@@ -52,7 +52,7 @@
 ### Phase 1 - 裁决：方案 A vs 方案 B
 
 Status: completed
-Targets: `module-finance/erp-fin-dao/.../ErpFinBusinessType.java` + `module-finance/model/app-erp-finance.orm.xml` dict `erp-fin/business-type`
+Targets: `module-finance/erp-fin-dao/.../ErpFinBusinessType.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> + `module-finance/model/app-erp-finance.orm.xml` dict `erp-fin/business-type`
 Skill: `nop-backend-dev`
 
 - Item Types: `Decision | Explore`

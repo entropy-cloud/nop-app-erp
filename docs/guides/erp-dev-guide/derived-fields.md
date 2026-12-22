@@ -1,6 +1,6 @@
 # 手段 E：BizLoader / GraphQL 扩展（derived-fields）
 
-> 归属：`erp-dev-guide/README.md`。实证注记：`customization-capabilities.md` §能力六；平台 runbook：`../nop-entropy/docs-for-ai/03-runbooks/add-bizloader-field.md`、`extend-api-with-delta-bizloader.md`。
+> 归属：[[erp-dev-guide/README.md](README.md)](README.md)。实证注记：`customization-capabilities.md` §能力六；平台 runbook：`../nop-entropy/docs-for-ai/03-runbooks/add-bizloader-field.md`、`extend-api-with-delta-bizloader.md`。
 
 ## 适用
 

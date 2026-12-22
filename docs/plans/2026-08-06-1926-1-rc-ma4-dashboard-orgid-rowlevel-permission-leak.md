@@ -24,17 +24,17 @@
 
 - **实现现状（L3，实测锚点，本计划起草时 live repo 核实）**：
   - **DashboardBizModel 全集**（11 文件，跨 11 域）：
-    - `module-finance/erp-fin-service/.../dashboard/ErpFinDashboardBizModel.java`
-    - `module-manufacturing/erp-mfg-service/.../dashboard/ErpMfgDashboardBizModel.java`
-    - `module-sales/erp-sal-service/.../dashboard/ErpSalDashboardBizModel.java`
-    - `module-assets/erp-ast-service/.../dashboard/ErpAstDashboardBizModel.java`
-    - `module-inventory/erp-inv-service/.../dashboard/ErpInvDashboardBizModel.java`
-    - `module-quality/erp-qa-service/.../dashboard/ErpQaDashboardBizModel.java`
-    - `module-projects/erp-prj-service/.../dashboard/ErpPrjDashboardBizModel.java`
-    - `module-master-data/erp-md-service/.../dashboard/ErpMdDashboardBizModel.java`
-    - `module-maintenance/erp-mnt-service/.../dashboard/ErpMntDashboardBizModel.java`
-    - `module-cs/erp-cs-service/.../dashboard/ErpCsQualityDashboardBizModel.java`
-    - `module-purchase/erp-pur-service/.../dashboard/ErpPurDashboardBizModel.java`
+    - `module-finance/erp-fin-service/.../dashboard/ErpFinDashboardBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->
+    - `module-manufacturing/erp-mfg-service/.../dashboard/ErpMfgDashboardBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->
+    - `module-sales/erp-sal-service/.../dashboard/ErpSalDashboardBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->
+    - `module-assets/erp-ast-service/.../dashboard/ErpAstDashboardBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->
+    - `module-inventory/erp-inv-service/.../dashboard/ErpInvDashboardBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->
+    - `module-quality/erp-qa-service/.../dashboard/ErpQaDashboardBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->
+    - `module-projects/erp-prj-service/.../dashboard/ErpPrjDashboardBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->
+    - `module-master-data/erp-md-service/.../dashboard/ErpMdDashboardBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->
+    - `module-maintenance/erp-mnt-service/.../dashboard/ErpMntDashboardBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->
+    - `module-cs/erp-cs-service/.../dashboard/ErpCsQualityDashboardBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->
+    - `module-purchase/erp-pur-service/.../dashboard/ErpPurDashboardBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->
   - **关键缺口（静态推断，待运行时确认）**：各 DashboardBizModel 的聚合查询路径（KPI 计数、余额汇总、预警扫描）是否经标准 QueryTransformer（ErpOrgIsolationQueryTransformer 自动注入 orgId scope）还是经 IDaoProvider/IOrmTemplate/SqlLib 直访（绕过 orgId scope）。A1.7 §2.4 已证实 finance ErpFinDashboardBizModel 消费 AcctSchemaResolver（R12c baseline）；A1.24 报告已记录 `ErpAstDashboardBizModel.loadInServiceAssets` 仅 `eq("status", IN_SERVICE)` **无 orgId scope**（IServiceContext 收而不用）。
 
 - **既有证据（复用输入）**：

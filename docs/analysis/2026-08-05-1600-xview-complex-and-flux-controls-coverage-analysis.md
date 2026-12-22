@@ -243,14 +243,14 @@ wizard 是标准容器类型，基础向导理论可达；但全库最复杂的 
 
 ## 7. 参考文档索引
 
-- `nop-kernel/nop-xdefs/.../schema/xui/xview.xdef`（`<embed>` 第七子类型 :218-237 & `<pages>` 页面级 embed；complex :248-253 / UiContainerModel :61-238 / `<simple>` beforeForm:afterForm :144-145 / `<crud>` beforeTable:afterTable）
-- `nop-frontend-support/nop-web/.../xlib/flux-web.xlib`（GenContainerModel :31-65 / cell genControl :421 / col genControl :512 / GenDispView :534-598）
-- `nop-frontend-support/nop-web/.../xlib/web.xlib`（GenDispView :527-591）
-- `nop-frontend-support/nop-web/.../java/io/nop/web/page/WebPageHelper.java`（`applyViewOverride` :70，javadoc 明示承载「view/embed 配置的 override」JsonMerger delta 合并）
+- `nop-kernel/nop-xdefs/.../schema/xui/xview.xdef` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（`<embed>` 第七子类型 :218-237 & `<pages>` 页面级 embed；complex :248-253 / UiContainerModel :61-238 / `<simple>` beforeForm:afterForm :144-145 / `<crud>` beforeTable:afterTable）
+- `nop-frontend-support/nop-web/.../xlib/flux-web.xlib` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（GenContainerModel :31-65 / cell genControl :421 / col genControl :512 / GenDispView :534-598）
+- `nop-frontend-support/nop-web/.../xlib/web.xlib` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（GenDispView :527-591）
+- `nop-frontend-support/nop-web/.../java/io/nop/web/page/WebPageHelper.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（`applyViewOverride` :70，javadoc 明示承载「view/embed 配置的 override」JsonMerger delta 合并）
 - `nop-entropy/ai-dev/plans/331-xview-embed-page-type-and-view-override.md`（embed / cell override 的渲染接线计划）
 - `flux-web/{impl_GenPage,page_complex,container_simple,container_crud,container_tabs,container_wizard,container_group}.xpl`
-- `nop-web/.../test/java/io/nop/web/page/TestFluxWebGen.java`（complex 用例 :363）+ 夹具 `test-flux-complex.view.xml`
-- `~/app/nop-chaos-flux/packages/`（20+ 渲染器包）+ `flux-guide/design-patterns/`（36+ cookbook）
+- `nop-web/.../test/java/io/nop/web/page/TestFluxWebGen.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（complex 用例 :363）+ 夹具 `test-flux-complex.view.xml`
+- `~/app/nop-chaos-flux/packages/`（20+ 渲染器包）+ ../nop-chaos-flux/flux-guide/design-patterns/（36+ cookbook）
 - 本项目：20 个 `.flux.yaml`（§4 表内路径）、24 报表 `pages/report/*.page.yaml`、44 非标准 page.yaml、`ErpAllFluxPagesTest`、`docs/design/flux-complex-pages.md`、`docs/analysis/2026-08-03-1000-frontend-complex-page-deep-analysis.md`、`docs/backlog/frontend-ui-roadmap.md`
 
 ---

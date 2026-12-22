@@ -55,7 +55,7 @@
 ### Phase 1 - ErpAstMovementApprovalStateMachine + ErpAstMovementDocumentStateMachine Bean + 注册 + 层 1 矩阵完备性测试
 
 Status: completed
-Targets: `module-assets/erp-ast-service/src/main/java/app/erp/ast/service/statemachine/ErpAstMovementApprovalStateMachine.java`、`.../ErpAstMovementDocumentStateMachine.java`（新建）、`module-assets/erp-ast-service/src/main/resources/_vfs/erp/ast/beans/app-service.beans.xml`（注册）、`module-assets/erp-ast-service/src/test/.../statemachine/TestErpAstMovementStateMachines.java`（新建）
+Targets: `module-assets/erp-ast-service/src/main/java/app/erp/ast/service/statemachine/ErpAstMovementApprovalStateMachine.java`、`.../ErpAstMovementDocumentStateMachine.java`（新建）、`module-assets/erp-ast-service/src/main/resources/_vfs/erp/ast/beans/app-service.beans.xml`（注册）、`module-assets/erp-ast-service/src/test/.../statemachine/TestErpAstMovementStateMachines.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（新建）
 Skill: `nop-backend-dev`
 
 - Item Types: `Add | Decision | Proof`

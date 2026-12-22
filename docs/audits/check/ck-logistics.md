@@ -95,7 +95,7 @@
 
 ### P3-CK-log-011（D3/D10）杂项：posted 列零 writer 但列表页展示（恒 false）+ freightSettlementStatus 创建无 PENDING 初始化（NULL）+ not-found 误用非法迁移错误码 + parsePayload 无类型防御
 
-- **控制点 A**：`module-logistics/erp-log-web/.../ErpLogShipment.view.xml`（L70 `<col id="posted" sortable="true"/>`）对照 grep `setPosted` 生产代码零命中——`ErpLogShipment.posted`（orm propId 41, defaultValue=false）永不写 true（状态机 Bean javadoc 自认「本实体无独立 setPosted writer，运费结算经 freightSettlementStatus 独立轴」），列表页「已过账」恒 false 展示误导用户；
+- **控制点 A**：`module-logistics/erp-log-web/.../ErpLogShipment.view.xml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（L70 `<col id="posted" sortable="true"/>`）对照 grep `setPosted` 生产代码零命中——`ErpLogShipment.posted`（orm propId 41, defaultValue=false）永不写 true（状态机 Bean javadoc 自认「本实体无独立 setPosted writer，运费结算经 freightSettlementStatus 独立轴」），列表页「已过账」恒 false 展示误导用户；
 - **控制点 B**：`freightSettlementStatus`（orm propId 14 无 mandatory/defaultValue，xmeta 无 defaultValue，defaultPrepareSave 不设）——CRUD 建单落 **NULL** 而非 PENDING：`onDelivered` 的 SETTLED 判等对 NULL 兼容（`SETTLED.equals(null)=false` 通过），但按 PENDING 过滤的查询/看板漏 NULL 行，README「运费结算状态：PENDING → SETTLED」初始态缺位；
 - **控制点 C**：`GatewayDispatcher#loadShipment`（L296-299 not-found 抛 `ERR_LOG_SHIPMENT_ILLEGAL_TRANSITION`——`ERR_LOG_SHIPMENT_NOT_FOUND`（Errors L65-66）定义未用，同 b2b P3-CK-b2b-012 族）+ `handleTrackingWebhook`（L53-55 shipment==null **静默 return null**，`ERR_LOG_SHIPMENT_NOT_FOUND_BY_TRACKING` 定义未用——调用方无法区分"未找到"与"签名外拒绝"）；
 - **控制点 D**：`ErpLogShipmentHandleTrackingWebhookProcessor#parsePayload`（L91-93 `(Map<String, Object>) JsonTool.parseNonStrict(payload)` 无 instanceof 检查——payload 为 JSON 数组/标量时 ClassCastException、`"null"` 时 NPE，外部输入直达 500 而非友好错误码；`ERR_LOG_WEBHOOK_EVENT_UNSUPPORTED` 定义未用）。

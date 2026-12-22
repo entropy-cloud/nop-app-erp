@@ -120,7 +120,7 @@
 
 ### 10. 与设计文档一致性
 
-- 状态定义见 `human-resource/README.md` §LeaveRequest。
+- 状态定义见 `docs/design/human-resource/README.md` §LeaveRequest。
 - 状态码归 `model/app-erp-hr.orm.xml` dict `erp-hr/leave-status`。
 
 ---

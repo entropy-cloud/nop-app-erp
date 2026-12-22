@@ -25,7 +25,7 @@
 **行实体列表页可达性**：5 行实体均有独立 `_gen/_<Entity>.view.xml`（含 `<grid id="list">` + `<cols>`）。批次 3 已为这些行实体的定制层 `<Entity>.view.xml` 增 `<cols x:override="bounded-merge">`（含 `materialName` 列）——本计划在其既有 `<cols>` 内追加 `warehouseName` 列（已存在 bounded-merge override，仅追加列，非新增 override）。行实体亦在父单据 drawer 子表中以 grid 渲染——`warehouseName` 派生 prop 经 xmeta 暴露后，drawer 子表经同一 xmeta 也可显示名称（xmeta 为实体级，grid/drawer 共享）。
 
 **范本范式**（批次 1/2/3 已验证）：
-- xmeta：`module-purchase/erp-pur-meta/.../ErpPurOrder/ErpPurOrder.xmeta` — `warehouseName` prop（`queryable="false" sortable="false"` + `<schema type="java.lang.String"/>`）
+- xmeta：`module-purchase/erp-pur-meta/.../ErpPurOrder/ErpPurOrder.xmeta` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> — `warehouseName` prop（`queryable="false" sortable="false"` + `<schema type="java.lang.String"/>`）
 - BizLoader：`ErpPurOrderBizModel.java:107-145` — `@BizLoader(forType=...)` + `orm().batchLoadProps(...)` + 逐行 `getWarehouse().getName()`
 - 双仓库命名（头实体先例）：批次 2 ErpInvStockMove 落地 `sourceWarehouseName` / `destWarehouseName`
 - view grid：`ErpPurOrder.view.xml:6-20` — `<cols x:override="bounded-merge">` 含 `warehouseName` 列

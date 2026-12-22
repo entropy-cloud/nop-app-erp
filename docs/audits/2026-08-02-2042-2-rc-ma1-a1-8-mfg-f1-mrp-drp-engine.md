@@ -67,9 +67,9 @@
 | 组件 | 文件:行 | 作用 |
 |------|---------|------|
 | MRP 运算入口 | `module-manufacturing/erp-mfg-service/.../entity/ErpMfgMrpPlanBizModel.java:29`（`runMrp` @BizMutation，R6.2 per-mutation 拆分后委托 Processor） | 净需求/低层码递归运算，事务包裹 |
-| 运算 Processor | `module-manufacturing/erp-mfg-service/.../processor/ErpMfgMrpPlanRunMrpProcessor.java` | runMrp 实际执行（R6.2 拆分） |
-| 净需求引擎 | `module-manufacturing/erp-mfg-service/.../mrp/MrpEngine.java` | BOM 多级展开 + 净需求计算 |
-| 需求整合 | `module-manufacturing/erp-mfg-service/.../mrp/DemandAggregator.java` | 销售/安全库存/预测需求整合 |
+| 运算 Processor | `module-manufacturing/erp-mfg-service/.../processor/ErpMfgMrpPlanRunMrpProcessor.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> | runMrp 实际执行（R6.2 拆分） |
+| 净需求引擎 | `module-manufacturing/erp-mfg-service/.../mrp/MrpEngine.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> | BOM 多级展开 + 净需求计算 |
+| 需求整合 | `module-manufacturing/erp-mfg-service/.../mrp/DemandAggregator.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> | 销售/安全库存/预测需求整合 |
 | 建议单释放 | `module-manufacturing/erp-mfg-service/.../mrp/MrpReleaseService.java:69,85,112`（releasePurchaseRequest/releaseWorkRequest/releaseToSubcontractOrder）+ `markFirmed:131` + `advancePlanToFirmedIfComplete:223` | 三路径释放（采购/工单/委外）+ isFirmed + 计划头 FIRMED |
 
 ### 2.2 物料预留写路径（UC-MFG-05/08 核心 — 实测核验）
@@ -77,12 +77,12 @@
 | 组件 | 文件:行 | 实测结论 |
 |------|---------|---------|
 | 齐套校验（只读） | `module-manufacturing/erp-mfg-service/.../workorder/KitAvailabilityChecker.java:62-89` | **只读校验**：`loadAvailableByMaterial:102-114` 读 `ErpInvStockBalance.availableQuantity`（:111），对比需求量，返回 `KitAvailabilityResult.reserved()/partial()`（决定 docStatus STOCK_RESERVED/STOCK_PARTIAL）。**Javadoc:31-33 显式声明「只读校验，不写预留（实际预留由工单开工后的领料出库移动单扣减）」** |
-| 工单审核 Processor | `module-manufacturing/erp-mfg-service/.../processor/ErpMfgWorkOrderProcessor.java` | `rg "reservation\|Reservation\|reservedQty\|reservationStatus"` 全文 **0 命中** — 审核路径无预留创建调用 |
+| 工单审核 Processor | `module-manufacturing/erp-mfg-service/.../processor/ErpMfgWorkOrderProcessor.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> | `rg "reservation\|Reservation\|reservedQty\|reservationStatus"` 全文 **0 命中** — 审核路径无预留创建调用 |
 | 制造域预留实体 | —（`rg "ErpMfgMaterialReservation" module-manufacturing` 仅命中 `ErpMfgDashboardBizModel` 代码注释 Non-Goal 引用） | `ErpMfgMaterialReservation` 实体**未物化**（仅业务语义说明） |
 | `ErpMfgWorkOrder.reservationStatus` 字段 | —（`rg "reservationStatus" module-manufacturing/model/*.orm.xml` **0 命中**） | **无该字段**（齐套现以工单 docStatus STOCK_RESERVED/STOCK_PARTIAL 承载，owner doc `material-reservation.md:67` 显式标注 Deferred） |
 | `erp-mfg.reservation-*` config key | —（`rg "reservation" module-manufacturing/erp-mfg-service/.../ErpMfgConstants.java` **0 命中**） | 5 个 config key（reservation-enabled/reservation-on-approve/over-pick-warning/auto-release-on-complete）**均未落地** |
 | 库存域预留实体（跨域真相源） | `module-inventory/model/app-erp-inventory.orm.xml` ErpInvReservation/ErpInvReservationLine（实体存在） | 持久化真相源 = 库存域（material-reservation.md:11 声明），**非制造域独立 ErpMfgMaterialReservation** |
-| 库存域预留写接口 | `module-inventory/erp-inv-service/.../entity/ErpInvReservationBizModel.java`（15 行 CRUD 桩）+ `ErpInvReservationLineBizModel.java`（同） | `extends CrudBizModel<ErpInvReservation>` 通用 CRUD，**无 purpose-built 预留写方法**（无 createReservation/releaseReservation/consumeReservation）— 制造域无可调用的预留写接口 |
+| 库存域预留写接口 | `module-inventory/erp-inv-service/.../entity/ErpInvReservationBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（15 行 CRUD 桩）+ `ErpInvReservationLineBizModel.java`（同） | `extends CrudBizModel<ErpInvReservation>` 通用 CRUD，**无 purpose-built 预留写方法**（无 createReservation/releaseReservation/consumeReservation）— 制造域无可调用的预留写接口 |
 | 库存余额预留量字段 | `module-inventory/.../ErpInvStockBalance`（`availableQuantity` = onHand − reserved − locked） | 字段存在，但**无任何 mfg 域 writer**（reserved 恒为 0 from mfg 侧） |
 
 **核心裁决事实**：UC-MFG-05/08 字面要求的预留写路径在制造域**完全未实现**（owner doc `material-reservation.md:9-16` 文首 Deferred 实现说明已显式声明，执行时复核 HEAD 仍成立）。仅 `KitAvailabilityChecker` 做只读齐套校验。

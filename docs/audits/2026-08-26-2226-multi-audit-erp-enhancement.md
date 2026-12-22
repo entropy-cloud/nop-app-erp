@@ -57,7 +57,7 @@
 - **[P2-13] `data-dependency-matrix.md` 登记漂移 ×2**——E3.5 fin→md `ErpMdPartner` 代码级只读（`ErpFinApDocRuleClassifier.java:99`）与 E3.4 aps→mfg `IErpMfgCapacityProvider` SPI 边均未登记 §2.4 矩阵行（表级 R 引用 :157 / 设计文档 / javadoc / beans.xml 注释已存在，仅缺矩阵行；aps 行 :90 仍「待深化」）。（架构边界）
 - **[P2-14] 测试充分性缺口**——无 FAILED 持久化路径用例（本可暴露 P1-1）；`ap-document.batch.xml` + job yaml 接线零覆盖；MAINTENANCE/DISPOSAL 审计事件零 JUnit 覆盖（recorder 调用点 `ErpAstMaintenanceCompleteWorkProcessor:40`/`ErpAstDisposalProcessor:126` 无测试）；TOC 阈值等值边界（`==` 不应触发）未测；`TestErpInvSnapshotAndStockCheck.java:162-164`「零值等价不报」断言空转（`>= 3` 未断言零值行不出现）；`TestErpFinApDocumentPipeline` `enableActionAuth=FALSE` 使新 mutation 鉴权面仅靠 E2E 单负路径覆盖。（验证充分性）
 - **[P2-15] `ErpFinBankReconAutoReverseHelper.java:117` 生产代码 `LocalDate.now()`**——违反 CoreMetrics 强制约定（E3 diff 外、`./` 范围内相邻发现；checker R7 不覆盖 LocalDate.now）。（回归风险）
-- **[P2-16] 工作树遗留**——`module-projects/erp-prj-service/_cases/.../TestErpPrjDummyProbe/` 与 `cases-retention.bak/` 未跟踪脚手架仍在工作树（08-27 日志 :30 已登记为故意遗留）；另有 5 个 ai-check 相关 docs 修改未提交（属另一 mission 流）。watch-only。（自主权策略）
+- **[P2-16] 工作树遗留**——`module-projects/erp-prj-service/_cases/.../TestErpPrjDummyProbe/` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> 与 `cases-retention.bak/` 未跟踪脚手架仍在工作树（08-27 日志 :30 已登记为故意遗留）；另有 5 个 ai-check 相关 docs 修改未提交（属另一 mission 流）。watch-only。（自主权策略）
 
 ## 按维度裁决（反窄化自检：每维度至少一句）
 

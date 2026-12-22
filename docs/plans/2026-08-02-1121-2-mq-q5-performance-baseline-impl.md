@@ -81,7 +81,7 @@ Exit Criteria:
 ### Phase 2 - 路径 1 凭证过账首基线
 
 Status: completed
-Targets: `module-finance/erp-fin-service/src/test/.../TestErpFinVoucherPostingPerf.java`（新建）
+Targets: `module-finance/erp-fin-service/src/test/.../TestErpFinVoucherPostingPerf.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（新建）
 Skill: nop-testing
 
 - Item Types: `Add | Proof`
@@ -104,7 +104,7 @@ Exit Criteria:
 ### Phase 3 - 路径 4 报表渲染首基线
 
 Status: completed
-Targets: `module-finance/erp-fin-service/src/test/.../TestErpFinReportRenderPerf.java`（新建）
+Targets: `module-finance/erp-fin-service/src/test/.../TestErpFinReportRenderPerf.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（新建）
 Skill: nop-testing
 
 - Item Types: `Add | Proof`
@@ -126,7 +126,7 @@ Exit Criteria:
 ### Phase 4 - 路径 3 库存核算 reclose 首基线（路径 C 升级候选）
 
 Status: completed
-Targets: `module-inventory/erp-inv-service/src/test/.../TestErpInvCostingReclosePerf.java`（新建）
+Targets: `module-inventory/erp-inv-service/src/test/.../TestErpInvCostingReclosePerf.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（新建）
 Skill: nop-testing
 
 - Item Types: `Add | Proof | Decision`
@@ -152,7 +152,7 @@ Exit Criteria:
 ### Phase 5 - 路径 2 期间结账首基线
 
 Status: completed
-Targets: `module-finance/erp-fin-service/src/test/.../TestErpFinPeriodClosePerf.java`（新建）
+Targets: `module-finance/erp-fin-service/src/test/.../TestErpFinPeriodClosePerf.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（新建）
 Skill: nop-testing
 
 - Item Types: `Add | Proof`

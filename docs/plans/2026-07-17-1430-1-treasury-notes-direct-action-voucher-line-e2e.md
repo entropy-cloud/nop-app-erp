@@ -14,7 +14,7 @@
 
 ### 后端 DIRECT 业务动作已落地（`@BizMutation`，浏览器层 `/graphql` 可达，无 use-approval/use-workflow）
 
-- **应收票据 `ErpFinNotesReceivableBizModel`**（`module-finance/erp-fin-service/.../entity/ErpFinNotesReceivableBizModel.java`）：7 个 DIRECT `@BizMutation`，委派 `ErpFinNotesReceivableProcessor`。ORM `tagSet="gid,erp.finance"`（核实 `module-finance/model/app-erp-finance.orm.xml:1316-1317`）——**无 use-approval / use-workflow**，DIRECT 可达。
+- **应收票据 `ErpFinNotesReceivableBizModel`**（`module-finance/erp-fin-service/.../entity/ErpFinNotesReceivableBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->）：7 个 DIRECT `@BizMutation`，委派 `ErpFinNotesReceivableProcessor`。ORM `tagSet="gid,erp.finance"`（核实 `module-finance/model/app-erp-finance.orm.xml:1316-1317`）——**无 use-approval / use-workflow**，DIRECT 可达。
   | 动作 | 入参 | 状态迁移（dict `erp-fin/notes-receivable-status`） | 业财过账 businessType |
   |---|---|---|---|
   | `receive(notesId)` | notesId | 任何非终态 → RECEIVED | NOTES_RECEIVABLE_RECEIVED |
@@ -115,7 +115,7 @@
 ### Phase 1 - Explore：后端可达性 + setup 工程化 + 种子 COA 核实
 
 Status: completed
-Targets: `module-finance/erp-fin-service/.../entity/ErpFinNotesReceivableBizModel.java`、`module-finance/erp-fin-service/.../processor/ErpFinNotesReceivableProcessor.java`、`module-finance/erp-fin-service/.../posting/provider/NotesReceivableAcctDocProvider.java`、`module-finance/erp-fin-service/.../posting/provider/NotesPayableAcctDocProvider.java`、`module-finance/erp-fin-service/.../entity/ErpFinNotesPayableBizModel.java`、`module-finance/erp-fin-service/.../processor/ErpFinNotesPayableProcessor.java`、`app-erp-all/src/main/resources/_vfs/_init-data/erp_md_subject.csv`
+Targets: `module-finance/erp-fin-service/.../entity/ErpFinNotesReceivableBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->、`module-finance/erp-fin-service/.../processor/ErpFinNotesReceivableProcessor.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->、`module-finance/erp-fin-service/.../posting/provider/NotesReceivableAcctDocProvider.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->、`module-finance/erp-fin-service/.../posting/provider/NotesPayableAcctDocProvider.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->、`module-finance/erp-fin-service/.../entity/ErpFinNotesPayableBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->、`module-finance/erp-fin-service/.../processor/ErpFinNotesPayableProcessor.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->、`app-erp-all/src/main/resources/_vfs/_init-data/erp_md_subject.csv`
 Skill: `nop-debugging`
 
 - Item Types: `Decision | Proof`

@@ -1,3 +1,4 @@
+<!-- timeliness: allow reason="规范性机制文档内嵌 gotcha/演进时间线，与机制正文强耦合；历史条目经 WI17 盘点豁免，时间线正文不可迁移（迁移会断开机制上下文）" -->
 # Processor per-mutation 拆分 — 合法豁免登记
 
 > 真相源：`docs/architecture/processor-extension-pattern.md`（:7 任何 ≥3 步方法须拆 Processor / :29 每 mutation 一个 Processor / :42 禁多 mutation 共用 Processor / :44-47 例外清单）。

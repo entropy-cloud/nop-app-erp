@@ -13,7 +13,7 @@
 E3.2 是 Q4 裁决（plan `2026-08-09-1314-3` / P1.2）的**取值豁免侧落地**：固化「CostRollupService / StandardCostResolver 始终为非 BizModel 直 DAO 消费者、无 user-context 注入」这一**架构不变量**，使 E4.1 字段级可见性 + E2.1 data-auth 翻启后，服务端跨域取值不会被误阻断。Q4 已裁决取值豁免是**事实**（非配置）——服务端 DAO 直读不经 BizModel/GraphQL 边界拦截器，故 E3.2 **不改成本业务逻辑**，仅固化不变量 + 防回归守卫。
 
 **Q4 裁决冻结输入（`docs/discussions/2026-08-05-1800-...md §裁决记录.Q4` + `costing-methods.md §成本卷算取值豁免边界`）**：
-- **Proof（架构性豁免事实）**：`CostRollupService`（`module-manufacturing/erp-mfg-service/.../costing/CostRollupService.java:61-72,294-304`）注入仅 `@Inject IDaoProvider daoProvider` + `@Inject BomExpander bomExpander`，**无 IContext/user-context 注入**；`defaultSkuPurchasePrice(materialId)` 经 `daoProvider.daoFor(ErpMdMaterialSku.class).findAllByQuery(q)` 直读 `purchasePrice`，不遍历用户角色查询路径。`StandardCostResolver`（`module-inventory/erp-inv-service/.../costing/StandardCostResolver.java:37-52,73-96`）同构——注入仅 `@Inject IDaoProvider` + `@Inject IOrmTemplate`，无 user-context；`resolveFromRollup` 直查 `ErpMfgCostRollup`/`ErpMfgCostRollupLine.unitCost`。Nop 字段级可见性（meta `published`/`queryable`）+ 行级 data-auth（`nopDataAuthChecker`）仅在 BizModel/GraphQL 边界强制，DAO 层直读不经这些拦截器。
+- **Proof（架构性豁免事实）**：`CostRollupService`（`module-manufacturing/erp-mfg-service/.../costing/CostRollupService.java:61-72,294-304`）注入仅 `@Inject IDaoProvider daoProvider` + `@Inject BomExpander bomExpander`，**无 IContext/user-context 注入**；`defaultSkuPurchasePrice(materialId)` 经 `daoProvider.daoFor(ErpMdMaterialSku.class).findAllByQuery(q)` 直读 `purchasePrice`，不遍历用户角色查询路径。`StandardCostResolver`（`module-inventory/erp-inv-service/.../costing/StandardCostResolver.java:37-52,73-96` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->）同构——注入仅 `@Inject IDaoProvider` + `@Inject IOrmTemplate`，无 user-context；`resolveFromRollup` 直查 `ErpMfgCostRollup`/`ErpMfgCostRollupLine.unitCost`。Nop 字段级可见性（meta `published`/`queryable`）+ 行级 data-auth（`nopDataAuthChecker`）仅在 BizModel/GraphQL 边界强制，DAO 层直读不经这些拦截器。
 - **Decision (c) 混合**：服务端取值豁免（事实，无需配置）+ 研发侧代理视图消费聚合值（归 E4.x）。
 - **R1 残留风险**：取值豁免依赖「二者始终为非 BizModel 直 DAO 消费者」**架构不变量**——若后续重构引入 `IContext`/user-scoped DAO 查询，豁免前提被破坏。**E3.2 须在代码注释/契约文档固化此不变量**（costing-methods.md §成本卷算取值豁免边界 E3.2 冻结输入明示）。
 
@@ -55,7 +55,7 @@ E3.2 是 Q4 裁决（plan `2026-08-09-1314-3` / P1.2）的**取值豁免侧落�
 ### Phase 1 - 架构不变量代码固化 + 防回归守卫
 
 Status: completed
-Targets: `module-manufacturing/erp-mfg-service/.../costing/CostRollupService.java`（类 Javadoc）；`module-inventory/erp-inv-service/.../costing/StandardCostResolver.java`（类 Javadoc）；新增守卫测试（mfg-service 或跨模块测试位）
+Targets: `module-manufacturing/erp-mfg-service/.../costing/CostRollupService.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（类 Javadoc）；`module-inventory/erp-inv-service/.../costing/StandardCostResolver.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（类 Javadoc）；新增守卫测试（mfg-service 或跨模块测试位）
 Skill: `nop-backend-dev`
 
 - Item Types: `Add | Proof`

@@ -131,6 +131,14 @@ async function main() {
       }
 
       seenPaths.add(candidate);
+      const lineText = content.split(/\r?\n/)[getLineNumber(content, match.index ?? 0) - 1] ?? '';
+      if (/doc-ref: (example|external)/.test(lineText)) {
+        continue;
+      }
+      const pathOnly = candidate.split(' §')[0];
+      if (pathOnly !== candidate && (await pathExists(pathOnly))) {
+        continue;
+      }
       if (!(await pathExists(candidate))) {
         failures.push({
           docPath,

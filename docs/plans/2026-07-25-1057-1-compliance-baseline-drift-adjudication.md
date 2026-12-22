@@ -30,13 +30,13 @@
 
 **漂移源计划溯源**（按 daoFor 增量贡献；下列站点数为各计划新增的 daoFor 毛数，净漂移 +14 R2c 是毛新增减去同计划内重构/移除后的余量，逐站点精确对应在 Phase 1 Proof 落盘）：
 
-- `2026-07-24-1351-2`（intercompany 跨公司 PO/SO 生命周期）：`module-finance/erp-fin-service/.../intercompany/` 新增 ~16 处 daoFor（`IntercompanyVoucherGenerator` / `ErpFinIntercompanyTransferBizModel` / `ErpFinIntercompanyMatchBizModel` / `ErpFinConsolidationEliminationBizModel`）—— 含 BizModel 跨域 daoFor（R2b +1 来源）+ Processor/Service 同域 daoFor
-- `2026-07-24-1351-3`（承付款销售域扩展）：`module-finance/erp-fin-service/.../budget/commitment/` + `module-sales/erp-sal-service/.../processor/` 新增 ~15 处 daoFor（`CommitmentVoucherGenerator` / `ErpFinBudgetCommitmentBizModel` / sales `ErpSalOrderProcessor` commitment 钩子）—— 含 Processor daoFor(ErpMd*)（R2d +1 来源）
-- `2026-07-24-1351-1`（GL Mapping 全域接入）：`module-finance/erp-fin-service/.../gl-mapping/` + 4 试点 Provider 接入（pur/sal/inv/mnt `*AcctDocProvider`），新增 daoFor 若干
+- `2026-07-24-1351-2`（intercompany 跨公司 PO/SO 生命周期）：`module-finance/erp-fin-service/.../intercompany/` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> 新增 ~16 处 daoFor（`IntercompanyVoucherGenerator` / `ErpFinIntercompanyTransferBizModel` / `ErpFinIntercompanyMatchBizModel` / `ErpFinConsolidationEliminationBizModel`）—— 含 BizModel 跨域 daoFor（R2b +1 来源）+ Processor/Service 同域 daoFor
+- `2026-07-24-1351-3`（承付款销售域扩展）：`module-finance/erp-fin-service/.../budget/commitment/` + `module-sales/erp-sal-service/.../processor/` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> 新增 ~15 处 daoFor（`CommitmentVoucherGenerator` / `ErpFinBudgetCommitmentBizModel` / sales `ErpSalOrderProcessor` commitment 钩子）—— 含 Processor daoFor(ErpMd*)（R2d +1 来源）
+- `2026-07-24-1351-1`（GL Mapping 全域接入）：`module-finance/erp-fin-service/.../gl-mapping/` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> + 4 试点 Provider 接入（pur/sal/inv/mnt `*AcctDocProvider`），新增 daoFor 若干
 - `2026-07-25-1016-2`（GL Mapping orgId 维度激活）：`ErpFinGlMappingResolver` + `ErpFinPostingProcessor` 维度透传，新增 daoFor 若干
 - `2026-07-24-2200-1`（跨域代码抽象 Phase 1）：`module-common-service/` 新增 7 个抽象基类文件（`AbstractProcessor` / `AbstractApproveProcessor` / `AbstractRejectProcessor` / `AbstractSubmitForApprovalProcessor` / `AbstractReverseApproveProcessor` / `AbstractWithdrawApprovalProcessor` / `AbstractCancelProcessor`）—— checker R8 regex 按文件名 `*Processor.java` 匹配，**将抽象基类误报为「Processor 无 xbiz」**（R8 +7 来源，false positive）
 
-**R8 +7 性质判定**：checker R8 段实测输出列出全部 49 个命中文件，其中末尾 7 个为 `module-common-service/.../Abstract*Processor.java`。这些是 2200-1 Phase 1 创建的抽象基类（非领域 Processor，不经 xbiz 路由，由具体子类继承并经 BizModel `@Inject` 消费）。R8 原始语义为「领域 Processor 缺少 xbiz 接线」，抽象基类不在此语义范围内 → **7 处为 false positive，需 checker 校准排除**（对齐 `2026-07-24-0941-2` R3 校准先例：checker 运行时交叉引用 orm.xml 实体声明排除非实体类）。
+**R8 +7 性质判定**：checker R8 段实测输出列出全部 49 个命中文件，其中末尾 7 个为 `module-common-service/.../Abstract*Processor.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->。这些是 2200-1 Phase 1 创建的抽象基类（非领域 Processor，不经 xbiz 路由，由具体子类继承并经 BizModel `@Inject` 消费）。R8 原始语义为「领域 Processor 缺少 xbiz 接线」，抽象基类不在此语义范围内 → **7 处为 false positive，需 checker 校准排除**（对齐 `2026-07-24-0941-2` R3 校准先例：checker 运行时交叉引用 orm.xml 实体声明排除非实体类）。
 
 **R2b/R2c/R2d 漂移性质判定**：新增 daoFor 站点全部来自已经独立草案审查 + 结束审计的计划（1351-1/1351-2/1351-3/1016-2），这些计划的生产代码变更已经过审计验证为合法跨域访问（intercompany 跨公司凭证 / commitment 承付款过账 / GL Mapping 全域接入均为设计既定的跨域编排）。基线规则要求「逐项人工确认新增命中的合理性（合理偏离 / 已登记豁免 / 需重构）」—— 本计划执行此确认并据此更新基线。
 
@@ -72,13 +72,13 @@
 ### Phase 1 — 漂移源逐项核实 + R8 抽象基类 false positive 确认
 
 Status: completed
-Targets: 漂移源计划生产代码（`module-finance/erp-fin-service/.../intercompany/`、`.../budget/commitment/`、`.../gl-mapping/`、`module-sales/erp-sal-service/.../processor/`、`module-purchase/erp-pur-service/.../processor/`）、`module-common-service/.../Abstract*Processor.java`、`docs/audits/nop-compliance-checker.sh`（R8 段）
+Targets: 漂移源计划生产代码（`module-finance/erp-fin-service/.../intercompany/`、`.../budget/commitment/`、`.../gl-mapping/`、`module-sales/erp-sal-service/.../processor/`、`module-purchase/erp-pur-service/.../processor/`）、`module-common-service/.../Abstract*Processor.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->、`docs/audits/nop-compliance-checker.sh`（R8 段）
 Skill: `nop-backend-dev`
 
 - Item Types: `Proof | Decision`
 - Prereqs: 无（基线门控已上线，漂移已实测确认）
 
-- [x] `Proof`：逐域 grep 核实漂移源计划的 daoFor 新增站点清单——对 `module-finance/erp-fin-service/.../intercompany/` + `.../budget/commitment/` + `.../gl-mapping/` + sales/purchase commitment 钩子，运行 `rg -n 'daoFor\(' <path>` 产出完整 file:line 清单；与基线 1065 的差值（+14）逐站点对应，确认无遗漏、无虚报。
+- [x] `Proof`：逐域 grep 核实漂移源计划的 daoFor 新增站点清单——对 `module-finance/erp-fin-service/.../intercompany/` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> + `.../budget/commitment/` + `.../gl-mapping/` + sales/purchase commitment 钩子，运行 `rg -n 'daoFor\(' <path>` 产出完整 file:line 清单；与基线 1065 的差值（+14）逐站点对应，确认无遗漏、无虚报。
   - Skill: `nop-backend-dev`
 - [x] `Proof`：核实 R8 +7 为 `module-common-service` 抽象基类 false positive——checker R8 段输出末尾 7 行（`AbstractProcessor.java` / `AbstractApproveProcessor.java` / `AbstractRejectProcessor.java` / `AbstractSubmitForApprovalProcessor.java` / `AbstractReverseApproveProcessor.java` / `AbstractWithdrawApprovalProcessor.java` / `AbstractCancelProcessor.java`）全部位于 `module-common-service/`，均非领域 Processor（不经 xbiz 路由，由具体子类继承）。确认 R8 +7 = 7 处抽象基类，非真实漂移。
   - Skill: `nop-backend-dev`
@@ -111,15 +111,15 @@ Exit Criteria:
 
 | 源计划 | 文件 | 毛新增 daoFor | 域分布 | 合法性分类 |
 |--------|------|--------------|--------|-----------|
-| **1351-2** | `module-finance/.../intercompany/IntercompanyVoucherGenerator.java` | 12（lines 134/153/167/174/197/198/199/254/287/288/289/372） | 全 ErpFin* 同域（Voucher/VoucherLine/VoucherBillR）+ 1 ErpMdSubject（line 372，跨域合法：intercompany 凭证生成需读取 master-data subject） | ✅ 合法跨域编排（intercompany 跨公司 AR/AP 配对/抵消，已审计 1351-2） |
-| **1351-2** | `module-finance/.../intercompany/ErpFinIntercompanyTransferBizModel.java` | 4（lines 176/199/210/244） | ErpFinIntercompanyTransferPrice（同域）/ ErpMdWarehouse（line 199 跨域）/ ErpMdOrganization（line 210 跨域）/ ErpFinAccountingPeriod（同域） | ✅ 合法跨域编排（转移定价需读取 master-data warehouse/organization） |
-| **1351-3** | `module-finance/.../budget/CommitmentVoucherGenerator.java` | 11（lines 89/128/129/130/200/201/202/258/274/281/293） | 全 ErpFin* 同域（Voucher/VoucherLine/VoucherBillR） | ✅ 合法跨域编排（承付款凭证生成，已审计 1351-3） |
-| **1351-3** | `module-finance/.../budget/ErpFinBudgetCommitmentBizModel.java` | 5（lines 120/129/142/155/166） | ErpMdSubject ×2（跨域）/ ErpFinAccountingPeriod ×3（同域） | ✅ 合法跨域编排（承付款过账需读取 master-data subject 解析科目） |
-| **1351-3** | `module-sales/.../processor/ErpSalOrderProcessor.java`（commitment 钩子） | +2（line 377 ErpMdSubject / line 389 ErpFinAccountingPeriod） | 1 跨域（ErpMdSubject）+ 1 跨域（ErpFin，sales→finance） | ✅ 合法跨域编排（销售订单审核后置 commitment 释放，config-gated `erp-fin.budget-commitment-enabled`） |
-| **1351-3** | `module-sales/.../processor/ErpSalInvoiceProcessor.java`（commitment 钩子） | +3（ErpSalDeliveryLine/ErpSalDelivery/ErpSalOrder） | 全 ErpSal* 同域 | ✅ 合法（同域 sales commitment 钩子） |
-| **1351-1** | `module-finance/.../posting/ErpFinGlMappingResolver.java` + `ErpFinGlMappingRuleBizModel.java` | 3（Resolver lines 219/258/269） | ErpMdMaterial（line 219 跨域）/ ErpFinGlMappingRule ×2（同域） | ✅ 合法跨域编排（GL Mapping 全域接入，已审计 1351-1） |
+| **1351-2** | `module-finance/.../intercompany/IntercompanyVoucherGenerator.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> | 12（lines 134/153/167/174/197/198/199/254/287/288/289/372） | 全 ErpFin* 同域（Voucher/VoucherLine/VoucherBillR）+ 1 ErpMdSubject（line 372，跨域合法：intercompany 凭证生成需读取 master-data subject） | ✅ 合法跨域编排（intercompany 跨公司 AR/AP 配对/抵消，已审计 1351-2） |
+| **1351-2** | `module-finance/.../intercompany/ErpFinIntercompanyTransferBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> | 4（lines 176/199/210/244） | ErpFinIntercompanyTransferPrice（同域）/ ErpMdWarehouse（line 199 跨域）/ ErpMdOrganization（line 210 跨域）/ ErpFinAccountingPeriod（同域） | ✅ 合法跨域编排（转移定价需读取 master-data warehouse/organization） |
+| **1351-3** | `module-finance/.../budget/CommitmentVoucherGenerator.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> | 11（lines 89/128/129/130/200/201/202/258/274/281/293） | 全 ErpFin* 同域（Voucher/VoucherLine/VoucherBillR） | ✅ 合法跨域编排（承付款凭证生成，已审计 1351-3） |
+| **1351-3** | `module-finance/.../budget/ErpFinBudgetCommitmentBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> | 5（lines 120/129/142/155/166） | ErpMdSubject ×2（跨域）/ ErpFinAccountingPeriod ×3（同域） | ✅ 合法跨域编排（承付款过账需读取 master-data subject 解析科目） |
+| **1351-3** | `module-sales/.../processor/ErpSalOrderProcessor.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（commitment 钩子） | +2（line 377 ErpMdSubject / line 389 ErpFinAccountingPeriod） | 1 跨域（ErpMdSubject）+ 1 跨域（ErpFin，sales→finance） | ✅ 合法跨域编排（销售订单审核后置 commitment 释放，config-gated `erp-fin.budget-commitment-enabled`） |
+| **1351-3** | `module-sales/.../processor/ErpSalInvoiceProcessor.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（commitment 钩子） | +3（ErpSalDeliveryLine/ErpSalDelivery/ErpSalOrder） | 全 ErpSal* 同域 | ✅ 合法（同域 sales commitment 钩子） |
+| **1351-1** | `module-finance/.../posting/ErpFinGlMappingResolver.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> + `ErpFinGlMappingRuleBizModel.java` | 3（Resolver lines 219/258/269） | ErpMdMaterial（line 219 跨域）/ ErpFinGlMappingRule ×2（同域） | ✅ 合法跨域编排（GL Mapping 全域接入，已审计 1351-1） |
 | **1016-2** | （config-gated plumbing，无新 daoFor） | 0 | — | ✅ 不贡献漂移 |
-| **2200-1** | `module-common-service/.../Abstract*Processor.java`（7 文件） | 0 daoFor（纯抽象基类，不访问 daoFor） | — | ✅ 不贡献 R2c；贡献 R8 +7 false positive（见下） |
+| **2200-1** | `module-common-service/.../Abstract*Processor.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（7 文件） | 0 daoFor（纯抽象基类，不访问 daoFor） | — | ✅ 不贡献 R2c；贡献 R8 +7 false positive（见下） |
 
 **R2b +1（BizModel daoFor(Erp*) 跨域）漂移源**：1351-3 `ErpFinBudgetCommitmentBizModel` 新增跨域 BizModel daoFor（ErpMdSubject 承付款科目解析 + ErpSalDelivery/ErpSalOrder 销域读取用于 sales commitment release 钩子）。net +1 = 毛新增 − 同提交内 1351-3 重构 ErpSalInvoiceProcessor 同域 daoFor 整合。新基线 **315**。
 
@@ -129,13 +129,13 @@ Exit Criteria:
 
 | # | file | 类声明证据（`public abstract class ... extends AbstractProcessor<T>`） | 判定 |
 |---|------|------------------------------------------------------------------------|------|
-| 1 | `module-common-service/.../AbstractProcessor.java` | `public abstract class AbstractProcessor<T extends OrmEntity>` | ✅ false positive（抽象基类，非领域 Processor，不经 xbiz 路由） |
-| 2 | `module-common-service/.../AbstractApproveProcessor.java` | `public abstract class AbstractApproveProcessor<T extends OrmEntity> extends AbstractProcessor<T>` | ✅ false positive |
-| 3 | `module-common-service/.../AbstractRejectProcessor.java` | `public abstract class AbstractRejectProcessor<T extends OrmEntity> extends AbstractProcessor<T>` | ✅ false positive |
-| 4 | `module-common-service/.../AbstractSubmitForApprovalProcessor.java` | `public abstract class AbstractSubmitForApprovalProcessor<T extends OrmEntity> extends AbstractProcessor<T>` | ✅ false positive |
-| 5 | `module-common-service/.../AbstractReverseApproveProcessor.java` | `public abstract class AbstractReverseApproveProcessor<T extends OrmEntity> extends AbstractProcessor<T>` | ✅ false positive |
-| 6 | `module-common-service/.../AbstractWithdrawApprovalProcessor.java` | `public abstract class AbstractWithdrawApprovalProcessor<T extends OrmEntity> extends AbstractProcessor<T>` | ✅ false positive |
-| 7 | `module-common-service/.../AbstractCancelProcessor.java` | `public abstract class AbstractCancelProcessor<T extends OrmEntity> extends AbstractProcessor<T>` | ✅ false positive |
+| 1 | `module-common-service/.../AbstractProcessor.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> | `public abstract class AbstractProcessor<T extends OrmEntity>` | ✅ false positive（抽象基类，非领域 Processor，不经 xbiz 路由） |
+| 2 | `module-common-service/.../AbstractApproveProcessor.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> | `public abstract class AbstractApproveProcessor<T extends OrmEntity> extends AbstractProcessor<T>` | ✅ false positive |
+| 3 | `module-common-service/.../AbstractRejectProcessor.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> | `public abstract class AbstractRejectProcessor<T extends OrmEntity> extends AbstractProcessor<T>` | ✅ false positive |
+| 4 | `module-common-service/.../AbstractSubmitForApprovalProcessor.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> | `public abstract class AbstractSubmitForApprovalProcessor<T extends OrmEntity> extends AbstractProcessor<T>` | ✅ false positive |
+| 5 | `module-common-service/.../AbstractReverseApproveProcessor.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> | `public abstract class AbstractReverseApproveProcessor<T extends OrmEntity> extends AbstractProcessor<T>` | ✅ false positive |
+| 6 | `module-common-service/.../AbstractWithdrawApprovalProcessor.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> | `public abstract class AbstractWithdrawApprovalProcessor<T extends OrmEntity> extends AbstractProcessor<T>` | ✅ false positive |
+| 7 | `module-common-service/.../AbstractCancelProcessor.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> | `public abstract class AbstractCancelProcessor<T extends OrmEntity> extends AbstractProcessor<T>` | ✅ false positive |
 
 7 文件均为 `public abstract class`，由 2200-1 Phase 1 创建，供具体领域 Processor（`ErpPurOrderProcessor` / `ErpSalOrderProcessor` 等）继承。R8 原始语义「领域 Processor 缺少 xbiz 接线」不覆盖抽象基类（抽象基类不经 xbiz 路由，由具体子类继承后经 BizModel `@Inject` 消费）→ **7 处确认为 false positive**，需 checker 校准排除。
 
@@ -270,7 +270,7 @@ Closure Audit Evidence:
 
 - Auditor / Agent: 独立结束审计子代理（新会话，冷重播无执行者上下文，2026-07-25）；本审计会话 ID 由 mission-driver 调度器分配，非执行者自审
 - Scope Verified: Phase 1 漂移源 daoFor 站点清单（`IntercompanyVoucherGenerator.java` 12 处 daoFor 实测匹配 plan claim lines 134/153/167/174/197/198/199/254/287/288/289/372；`ErpSalOrderProcessor.java:377` `daoFor(ErpMdSubject.class)` 实测匹配 R2d +1 claim）+ R8 +7 抽象基类全部 `public abstract class ... extends AbstractProcessor<T>`（实仓 grep 7/7 文件精确匹配）+ 基线 machine-readable 块（R2b=315 / R2c=1079 / R2d=28 / R8=42 与 plan claim 精确匹配）
-- Live Repo Evidence: (a) `docs/audits/nop-compliance-checker.sh:271` R8 段含 `-type d -name module-common-service -prune` 校准（实测 R8=42）；(b) `docs/audits/compliance-baseline.md:116-132` 含 R2b/R2c/R2d 基线裁决注记 + §纪律强化段 + machine-readable 块 R2b/R2c/R2d/R8 值更新；(c) `docs/analysis/governed-path-cost-evaluation.md:115-129` §3.7 基线漂移复发防护段（引用本计划为先例）；(d) `module-common-service/.../Abstract*Processor.java` 7 文件全部存在且均为 `public abstract class`
+- Live Repo Evidence: (a) `docs/audits/nop-compliance-checker.sh:271` R8 段含 `-type d -name module-common-service -prune` 校准（实测 R8=42）；(b) `docs/audits/compliance-baseline.md:116-132` 含 R2b/R2c/R2d 基线裁决注记 + §纪律强化段 + machine-readable 块 R2b/R2c/R2d/R8 值更新；(c) `docs/analysis/governed-path-cost-evaluation.md:115-129` §3.7 基线漂移复发防护段（引用本计划为先例）；(d) `module-common-service/.../Abstract*Processor.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> 7 文件全部存在且均为 `public abstract class`
 - Verification Replayed: `bash docs/audits/nop-compliance-checker.sh` 复跑全 19 可计数规则 actual ≤ baseline（R2b=315≤315 / R2c=1079≤1079 / R2d=28≤28 / R8=42≤42 / 其余 15 规则均 ≤ baseline），CI green 恢复
 - Anti-Hollow Check: checker R8 校准为 `find ... -prune` 排除逻辑（非注释/死代码），实仓运行后输出 `命中: 42 个 Processor 缺少 xbiz（已排除 module-common-service 抽象基类）`；baseline machine-readable 块为 CI gate python 解析器唯一数据源（`.github/workflows/compliance.yml` 解析此块）
 - Five-Point Consistency: Plan Status=completed / Phase 1-3 Status=completed / 全 Exit Criteria=[x] / 全 Closure Gates=[x] / Closure Evidence 已落盘 — 五点一致

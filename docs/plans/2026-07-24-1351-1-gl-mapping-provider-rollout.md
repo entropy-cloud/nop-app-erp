@@ -13,10 +13,10 @@
 ### A1 已落地的基础设施（本计划复用，不改契约）
 
 - **实体**：`ErpFinGlMappingRule`（`module-finance/model/app-erp-finance.orm.xml:1980`，22 字段 + UK + idx），表 `erp_fin_gl_mapping_rule`。6 通配维度（acctSchemaId/partnerGroupId/materialCategoryId/warehouseId/departmentId/projectId）+ `targetSubjectCode` + `priority`。
-- **解析器**：`IErpFinGlMappingResolver`（`erp-fin-dao/.../api/IErpFinGlMappingResolver.java`）+ `ErpFinGlMappingResolver`（`erp-fin-service/.../posting/ErpFinGlMappingResolver.java`）。优先级链 `(priority DESC, specificity DESC)` + 进程内 `ConcurrentHashMap` 缓存（默认 TTL 3600s）+ `invalidateCache()`。
+- **解析器**：`IErpFinGlMappingResolver`（`erp-fin-dao/.../api/IErpFinGlMappingResolver.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->）+ `ErpFinGlMappingResolver`（`erp-fin-service/.../posting/ErpFinGlMappingResolver.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->）。优先级链 `(priority DESC, specificity DESC)` + 进程内 `ConcurrentHashMap` 缓存（默认 TTL 3600s）+ `invalidateCache()`。
 - **过账钩子**：`ErpFinPostingProcessor.resolveSubjects`（`erp-fin-service/.../posting/ErpFinPostingProcessor.java:552`）。opt-in 契约 = Provider 在其 `createFacts` 产出的 `VoucherFact` 上调用 `fact.setAccountKey(...)`（非 null 时解析器尝试覆盖 subjectCode；null 时跳过 = 向后兼容 no-op）。strict-mode 配置 `erp-fin.gl-mapping.strict-mode`（默认 false）控制未命中时抛 `ERR_GL_MAPPING_NOT_FOUND` 还是保留 fallback subjectCode。
-- **字典**：`erp-fin/account-key`（`erp-fin-meta/.../dict/erp-fin/account-key.dict.yaml`），当前 26 键，覆盖采购/销售/库存/资产/薪酬/银行/intercompany 通用语义。
-- **试点 Provider**：`PurAcctDocProvider`（`erp-pur-service/.../posting/PurAcctDocProvider.java`）AP_INVOICE 分支设 3 键（`PURCHASE`/`INPUT_VAT`/`ACCOUNTS_PAYABLE`），既有 `SUBJECT_*` 数字编码保留为 fallback。
+- **字典**：`erp-fin/account-key`（`erp-fin-meta/.../dict/erp-fin/account-key.dict.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->），当前 26 键，覆盖采购/销售/库存/资产/薪酬/银行/intercompany 通用语义。
+- **试点 Provider**：`PurAcctDocProvider`（`erp-pur-service/.../posting/PurAcctDocProvider.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->）AP_INVOICE 分支设 3 键（`PURCHASE`/`INPUT_VAT`/`ACCOUNTS_PAYABLE`），既有 `SUBJECT_*` 数字编码保留为 fallback。
 
 ### 33 个 Provider 实现的 accountKey 现状（全量扫描）
 
@@ -64,7 +64,7 @@ Provider 接入仅需：在其 `createFacts` 的每个 `fact(...)` 构造调用�
 ### Phase 1 - 字典键补全 + 接入策略裁决 + 试点扩展
 
 Status: completed
-Targets: `erp-fin-meta/.../dict/erp-fin/account-key.dict.yaml`、`PurAcctDocProvider`（扩展 PAYMENT/PURCHASE_RETURN 分支）
+Targets: `erp-fin-meta/.../dict/erp-fin/account-key.dict.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->、`PurAcctDocProvider`（扩展 PAYMENT/PURCHASE_RETURN 分支）
 Skill: `nop-backend-dev`
 
 - Item Types: `Decision | Add`

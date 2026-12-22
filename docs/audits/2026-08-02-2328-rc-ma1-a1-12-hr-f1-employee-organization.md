@@ -128,7 +128,7 @@
 
 ### UC-HR-01 员工入职
 
-- 员工主数据 CRUD：`module-hr/erp-hr-service/.../entity/ErpHrEmployeeBizModel.java:57`（`extends CrudBizModel<ErpHrEmployee>`——入职建档经标准 GraphQL `save` mutation；HR 经前端表单填写姓名/性别/出生日期/证件/联系方式/银行账户/社保号/个税档案号/入职日期/试用期截止日期 + 选择部门(departmentId)/职位(positionId)/直属上级(superiorId) + 设置 employmentStatus=PROBATION/ACTIVE + 关联合同 ErpHrEmploymentContract）。
+- 员工主数据 CRUD：`module-hr/erp-hr-service/.../entity/ErpHrEmployeeBizModel.java:57` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（`extends CrudBizModel<ErpHrEmployee>`——入职建档经标准 GraphQL `save` mutation；HR 经前端表单填写姓名/性别/出生日期/证件/联系方式/银行账户/社保号/个税档案号/入职日期/试用期截止日期 + 选择部门(departmentId)/职位(positionId)/直属上级(superiorId) + 设置 employmentStatus=PROBATION/ACTIVE + 关联合同 ErpHrEmploymentContract）。
 - 招聘 hire 副路径创建员工：`ErpHrRecruitmentBizModel.java:139-166`（`createEmployeeFromRecruitment` 设 code/firstName/lastName/fullName/gender=MALE/hireDate/`setEmploymentStatus(EMPLOYMENT_ACTIVE):149`/employeeType=FULL_TIME/departmentId/positionId/email/mobilePhone/orgId → `employeeBiz.saveEntity:160`）。
 - 跨实体校验：部门 `IErpHrDepartmentBiz` / 职位 `IErpHrPositionBiz` / 合同 `IErpHrEmploymentContractBiz`（`ErpHrEmployeeBizModel.java:76-82` 注入）。
 - 合同创建联动（hire 副路径）：`ErpHrRecruitmentBizModel.createContractForNewEmployee:168-183`（新建 ACTIVE 合同 + monthlySalary 承袭 offerSalary）。
@@ -148,7 +148,7 @@
 
 ### UC-HR-07 合同到期提醒
 
-- 定时扫描 Job：`module-hr/erp-hr-service/.../job/ErpHrContractExpiryJob.java:34`（`execute():54` 无参 public 方法适配 BeanMethodJobInvoker 反射调用；cron config-gated `resolveCronConfig:108-110` 读取 `erp-hr.contract-expiry-cron`，空值跳过 `:56-58`）。
+- 定时扫描 Job：`module-hr/erp-hr-service/.../job/ErpHrContractExpiryJob.java:34` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（`execute():54` 无参 public 方法适配 BeanMethodJobInvoker 反射调用；cron config-gated `resolveCronConfig:108-110` 读取 `erp-hr.contract-expiry-cron`，空值跳过 `:56-58`）。
 - 两步执行：`runExpiryWarnings:71-87`（调 `contractBiz.scanExpiringContracts` 扫描提醒窗口内 ACTIVE 合同 → 经 `IErpSysNotificationBiz.notify:105` 派发 `hr.contract-expiry-warning` 跨域通知 + 单条失败隔离 `:81-84`）+ `runExpirations:90-93`（调 `contractBiz.expireOverdueContracts` 推进过期 ACTIVE→EXPIRED）。
 - 到期扫描 BizModel：`ErpHrEmploymentContractBizModel.java:42`。
   - `scanExpiringContracts:64-74`（ACTIVE + `dateBetween(endDate, now, now+window)`；window 经 `ErpHrConfigs.contractExpiryWarningDays():67` 默认 30 天，参数 `warningDays` 可覆盖）。

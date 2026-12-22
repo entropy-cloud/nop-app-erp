@@ -70,14 +70,14 @@ Skill: none
 - Item Types: `Fix`（修复产品化设计声明与实际代码的不一致——Javadoc 声称 "protected step 方法"，实际有 private）
 - Prereqs: 无
 
-- [x] `Fix`: `ErpFinPostingProcessor`（`module-finance/erp-fin-service/.../posting/ErpFinPostingProcessor.java`）——5 个 `private` 方法改为 `protected`：
+- [x] `Fix`: `ErpFinPostingProcessor`（`module-finance/erp-fin-service/.../posting/ErpFinPostingProcessor.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->）——5 个 `private` 方法改为 `protected`：
   - L258 `private <T> T timeStage(...)` → `protected`
   - L271 `private void timeStageVoid(...)` → `protected`
   - L283 `private void logFailure(...)` → `protected`
   - L295 `private void recordPostFailure(...)` → `protected`
   - L321 `private void recordReverseFailure(...)` → `protected`
   - 不改 `PostingRun` 的 private 构造器（Non-Goal，有意工厂约束）
-- [x] `Fix`: `ErpFinAccountingPeriodProcessor`（`module-finance/erp-fin-service/.../processor/ErpFinAccountingPeriodProcessor.java`）——10 个 `private` 方法改为 `protected` + 1 个内部类改为 `protected`：
+- [x] `Fix`: `ErpFinAccountingPeriodProcessor`（`module-finance/erp-fin-service/.../processor/ErpFinAccountingPeriodProcessor.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->）——10 个 `private` 方法改为 `protected` + 1 个内部类改为 `protected`：
   - L269 `resolveDefaultOrgId()` / L419 `moduleStatusOf(...)` / L436 `setModuleStatus(...)` / L518 `findPostedVoucherIds(...)` / L529 `resolveAcctSchemaId(Long)` / L565 `findUnpostedVoucherCodes(...)` / L575 `findUnsettledArApCodes(...)` / L589 `findUnresolvedPostingExceptionKeys(...)` / L606 `reverseCloseVoucher(...)` / L659 `resolveAcctSchemaId(ErpFinAccountingPeriod)` → 全部 `protected`
   - L549 `private static final class TbAgg` → `protected static final class TbAgg`
 - [x] `Fix`: `ErpFinBudgetScenarioProcessor`——3 个 `private` 方法改为 `protected`：`requireScenario` / `save` / `join`

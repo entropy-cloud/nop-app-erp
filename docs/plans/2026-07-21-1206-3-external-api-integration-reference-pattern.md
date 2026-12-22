@@ -122,7 +122,7 @@ Skill: `nop-backend-dev`
   - 核实范围：`../nop-entropy/docs-for-ai/04-reference/common-java-helpers.md` 的 HTTP 客户端辅助工具；`xpl` 标签库的 HTTP 封装；GraphQL driver 第三方 API 接入；IoC `@Inject Map<String, IExternalApiAuthProvider>` 多实现注入；安全层 auth token 处理；`nop-dict` 运行时 dict 覆盖能力（是否支持运行时配置变更无需重启）。
   - 输出：平台能力清单 + 何时用平台 vs 何时用应用层封装的决策树，入 owner doc §平台能力边界。
   - Skill: `nop-backend-dev`
-  - **结论（2026-07-21）**：核实 `nop-commons` 提供 `io.nop.commons.concurrent.ratelimit.IRateLimiter` + `DefaultRateLimiter`（令牌桶），**取代 plan 早期版本提到的 Guava RateLimiter**（platform-first 规则）。`AppConfig.var(...)` 提供 yaml + 运行时 dict 合并读取能力。IoC `ioc:collect-beans` + Registry 是项目既有范式（logistics/b2b），优于 `@Inject Map<String,T>`。GraphQL driver / xpl HTTP 封装 / 安全层 token 处理经 `docs-for-ai/INDEX.md` 路由确认存在。owner doc §2 已落地决策树。
+  - **结论（2026-07-21）**：核实 `nop-commons` 提供 `io.nop.commons.concurrent.ratelimit.IRateLimiter` + `DefaultRateLimiter`（令牌桶），**取代 plan 早期版本提到的 Guava RateLimiter**（platform-first 规则）。`AppConfig.var(...)` 提供 yaml + 运行时 dict 合并读取能力。IoC `ioc:collect-beans` + Registry 是项目既有范式（logistics/b2b），优于 `@Inject Map<String,T>`。GraphQL driver / xpl HTTP 封装 / 安全层 token 处理经 `../nop-entropy/docs-for-ai/INDEX.md` 路由确认存在。owner doc §2 已落地决策树。
 - [x] `Explore` (b)：endpoint 配置方案裁决候选评估（**全部不建实体**）。
   - 候选 A：新建 `ErpSysExternalSystem` 实体（**deepening-roadmap.md §6 line 89 显式禁止 ORM 变更 → 排除**）。
   - 候选 B：扩展 notify 域 webhook 表（**该表本身未实体化 → 排除**）。
@@ -207,7 +207,7 @@ Skill: `nop-backend-dev`
   - Skill: `nop-backend-dev`
   - **结论（2026-07-21）**：Factory 落地。**限流改用 Nop `IRateLimiter`/`DefaultRateLimiter`**（取代 plan 早期 Guava RateLimiter 建议，platform-first），缓存用 ConcurrentHashMap（响应小 + TTL 短，避免分布式缓存 successor 评估开销）。配置经 `AppConfig.var(...)` 合并 yaml + 运行时 dict。
 - [x] `Add`：`ErpMdCurrencyBizModel.refreshRatesFromApi` mutation（service 模块）
-  - 路径：`module-master-data/erp-md-service/.../entity/ErpMdCurrencyBizModel.java` delta（既有扩展）
+  - 路径：`module-master-data/erp-md-service/.../entity/ErpMdCurrencyBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> delta（既有扩展）
   - 实现：`refreshRatesFromApi(String baseCurrency)` —— 调 `IErpMdExchangeRateApiClient.fetchRates` + 写入 `ErpMdExchangeRate` 表；config-gated（`erp-md.exchange-rate-api-enabled` 默认 false）
   - Skill: `nop-backend-dev`
   - **结论（2026-07-21）**：BizModel + IBiz 接口同步扩展。`@BizMutation` 注解需同时在 IBiz + BizModel 实现（关键修正：仅 IBiz 注解不生效，BizObjectImpl.requireAction 报 object-not-support-action）。同域 ErpMdExchangeRate 写入经 `daoProvider().daoFor(...)`（父类 CrudBizModel 方法，非自声 @Inject 字段，避免字段 shadowing 注入失败）。

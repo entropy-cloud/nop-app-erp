@@ -1,3 +1,4 @@
+<!-- timeliness: allow reason="规范性机制文档内嵌 gotcha/演进时间线，与机制正文强耦合；历史条目经 WI17 盘点豁免，时间线正文不可迁移（迁移会断开机制上下文）" -->
 # 树形实体 CRUD 范式（Tree Entity Patterns）
 
 > Owner docs: `docs/backlog/frontend-ui-roadmap.md` §F10、`docs/design/<domain>/ui-patterns.md`（每域业务语义）、`docs/architecture/view-and-page-strategy.md`（view.xml grid 与 page 层结构）

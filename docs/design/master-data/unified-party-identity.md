@@ -9,7 +9,7 @@
 - 三实体联合检索：`ErpMdPartner`（往来单位）/ `ErpMdEmployee`（职员）/ `ErpMdOrganization`（组织）。
 - 统一 DTO：`PartyRef`（含 partyType + partyId + 公共字段 + extension 容器）。
 - 跨域查询接口：`IErpPartyBiz`（首例"非实体 + 跨域 `@Inject`"组合，§4 详述约定）。
-- 联合 picker：`party-search/main.picker.page.yaml`（全仓库首例手写 picker.page.yaml）。
+- 联合 picker：`module-master-data/erp-md-web/src/main/resources/_vfs/erp/md/pages/party-search/main.picker.page.yaml`（全仓库首例手写 picker.page.yaml）。
 - F7 删除引用预览 SPI 模式扩展：跨 Party 类型引用扫描。
 
 **显式边界**：
@@ -117,7 +117,7 @@
 
 | 触发条件 | 实现路径 |
 |---------|---------|
-| BizModel 非实体 + 需要 AMIS picker 交互 | **手写 `main.picker.page.yaml`**（与 `dashboard/main.page.yaml` 既有手写非实体 page.yaml 同构） |
+| BizModel 非实体 + 需要 AMIS picker 交互 | **手写 `main.picker.page.yaml`**（与 `dashboard/main.page.yaml`<!-- doc-ref: example reason="页面范式名，非仓库路径" --> 既有手写非实体 page.yaml 同构） |
 
 **为什么手写**：codegen `picker.page.yaml` 模板（`<web:GenPage view="XxxView.view.xml" page="picker"/>`）要求绑定实体 view.xml；Party 非实体无对应 view.xml，必须手写。
 
@@ -209,4 +209,4 @@ ErpPartyBizModel（service 模块，非实体 BizModel）
 | 在 union SQL 里硬编码 NULL 投影处理 Organization 无 phone/email | **Java 内 merge** —— 各实体 findPage 后逐行投影到 `PartyRef`，缺失字段默认 null |
 | keyword < 2 字符仍执行 LIKE 全表扫描 | **keyword < 2 返回空 List**（避免全表扫描） |
 | 在 master-data 直接 `import` 业务域实体做引用扫描 | **改 SPI 端口** —— `IErpMdEmployeeReferenceChecker` / `IErpMdOrganizationReferenceChecker` |
-| 手写 picker.page.yaml 复制 codegen 模板的 `<web:GenPage>` 结构 | **手写 AMIS `crud + picker` + GraphQL `@query`** —— 与 `dashboard/main.page.yaml` 既有手写非实体 page.yaml 同构 |
+| 手写 picker.page.yaml 复制 codegen 模板的 `<web:GenPage>` 结构 | **手写 AMIS `crud + picker` + GraphQL `@query`** —— 与 `dashboard/main.page.yaml`<!-- doc-ref: example reason="页面范式名，非仓库路径" --> 既有手写非实体 page.yaml 同构 |

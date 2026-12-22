@@ -10,7 +10,7 @@
 
 C3 日期范围有效性模式已落地（plan `2026-07-21-2225-1` completed）：
 
-- **可复用组件**（`module-master-data/erp-md-{dao,service}/.../daterange/`，纯 Java 无 IoC 依赖，跨域经 `app-erp-master-data-service` 依赖可达）：
+- **可复用组件**（`module-master-data/erp-md-{dao,service}/.../daterange/` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->，纯 Java 无 IoC 依赖，跨域经 `app-erp-master-data-service` 依赖可达）：
   - `IDateRange` 接口（dao 层）— 2 getter 归一化 `validFrom/validTo` 与 `effectiveFrom/effectiveTo` 历史变体
   - `ErpDateRanges` 纯函数工具类 — 4 原语：`contains(range, date)` 含 `Date` 重载 / `overlaps(r1, r2)` / `effectiveOn(ranges, date)` / `longestOverlap(ranges)`（sweep line）
   - `ErpDateRangeOverlapValidator` 互斥校验器 — `enforceMutex(candidate, existing, errorCode, selfId)`

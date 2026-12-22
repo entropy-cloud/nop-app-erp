@@ -1,3 +1,4 @@
+<!-- timeliness: allow reason="规范性机制文档内嵌 gotcha/演进时间线，与机制正文强耦合；历史条目经 WI17 盘点豁免，时间线正文不可迁移（迁移会断开机制上下文）" -->
 # Flux 复杂页面实现设计：nop-chaos-flux 控件落地方案
 
 > 状态：**已实施**（P1-P4 全部落地，`2026-08-03-1232-1/2/3/4`；本节为实施后一致版本，`2026-08-03-1232-5` Phase 3 回填）
@@ -86,7 +87,7 @@ nop-app-erp 前端原全部由 AMIS 渲染。深度分析（`2026-08-03-1000`）
 
 - `menu-config.json` 菜单项带 `pageType` 字段（`builtin`/`amis`/`flux` 等），路由层按 pageType 分发到不同渲染器
 - `RouteRenderer` 已按 `pageType === 'amis'` 走 AmisRouteRenderer；flux 分支加载 `*.flux.yaml` 产物交给 flux SchemaRenderer
-- 宿主契约 `RendererEnv`：`fetcher`（ajax 统一出口）、`notify`/`confirm`/`alert`、`loadDict`/`loadPage`、`hasRole`、`functions`/`filters`（表达式扩展）、`importLoader` 等（`flux-guide/11-host-integration.md`）
+- 宿主契约 `RendererEnv`：`fetcher`（ajax 统一出口）、`notify`/`confirm`/`alert`、`loadDict`/`loadPage`、`hasRole`、`functions`/`filters`（表达式扩展）、`importLoader` 等（../nop-chaos-flux/flux-guide/11-host-integration.md）
 
 ### 2.4 三种页面编写路径（决策矩阵）
 
@@ -136,7 +137,7 @@ nop-app-erp 前端原全部由 AMIS 渲染。深度分析（`2026-08-03-1000`）
 
 ## 3. 复杂页面 → Flux 控件映射总表
 
-> 控件能力摘要来自 `flux-guide/design-patterns/`。数据契约统一 `{items, total}`；取数统一 `data-source`（name 发布）或 `loadAction`。
+> 控件能力摘要来自 ../nop-chaos-flux/flux-guide/design-patterns/。数据契约统一 `{items, total}`；取数统一 `data-source`（name 发布）或 `loadAction`。
 
 ### 3.1 A. 经营看板 Dashboard（10 + 1）
 
@@ -193,7 +194,7 @@ nop-app-erp 前端原全部由 AMIS 渲染。深度分析（`2026-08-03-1000`）
 | 形态 | Flux 控件 | 说明 |
 |------|----------|------|
 | tabs 视图 15（单据/档案） | **`tabs`**（items 数组，valueOwnership=scope 持久化） | view.xml 层 `<pages><tabs>` 或 `<layoutControl="tabs">` 经 flux-web.xlib 生成 |
-| 头行单据子表 60 对 | **`input-table`**（columns + item 行内模板 + 行公式）或 **`combo`** | 行内公式见 `examples/business-document-formula.md`（`$Arr` 需宿主注册） |
+| 头行单据子表 60 对 | **`input-table`**（columns + item 行内模板 + 行公式）或 **`combo`** | 行内公式见 `examples/business-document-formula.md`<!-- doc-ref: external reason="amis 时代模板，目标已随 AMIS 下线移除" -->（`$Arr` 需宿主注册） |
 | 树形主数据 4 | **`tree`** / **`tree-select`** | labelField/keyField/childrenKey 可配置 |
 
 ---
@@ -227,7 +228,7 @@ nop-app-erp 前端原全部由 AMIS 渲染。深度分析（`2026-08-03-1000`）
 ```
 
 - **KPI 卡**：`card` + `text`（数据绑定 `${kpi.xxx}`，缺失兜底 `?? "-"`）
-- **多指标并行**：多个 `data-source` 互不阻塞；`dependsOn: ["mdFilter"]` + `sendOn` 实现筛选联动（`examples/master-detail.md` 模式）
+<!-- doc-ref: external reason="amis 时代模板路径，目标已不存在" --> - **多指标并行**：多个 `data-source` 互不阻塞；`dependsOn: ["mdFilter"]` + `sendOn` 实现筛选联动（`examples/master-detail.md`<!-- doc-ref: external reason="amis 时代模板，目标已随 AMIS 下线移除" --> 模式）
 - **预警列表**：`crud` + `status`/`mapping` 列（替代 gen-control 字典色块）
 - **轮询**：`data-source.interval` + `stopWhen`（替代 AMIS 手动 refresh）
 
@@ -292,7 +293,7 @@ nop-app-erp 前端原全部由 AMIS 渲染。深度分析（`2026-08-03-1000`）
 
 ### 4.5 向导模式（wizard）
 
-**关键机制**（`design-patterns/wizard.md` + `examples/wizard-values-path.md`）：
+**关键机制**（`design-patterns/wizard.md`<!-- doc-ref: external reason="amis 时代模板，目标已随 AMIS 下线移除" --> + `examples/wizard-values-path.md`<!-- doc-ref: external reason="amis 时代模板，目标已随 AMIS 下线移除" -->）：
 
 - 每步 body 内 form 声明 `valuesPath: "wizardData.stepN"` 分区，互不覆盖
 - 步骤校验：step 上 `formId` 指向 body 内 form 的 id，校验通过才放行 Next
@@ -338,7 +339,7 @@ nop-app-erp 前端原全部由 AMIS 渲染。深度分析（`2026-08-03-1000`）
 
 - 未读计数：`data-source` + `interval` 轮询 countUnread → 徽标（`badge`）
 - markAllRead：toolbar 按钮 ajax mutation + `refreshSource`
-- 凭证快速模板：`dialog` + `input-table`（模板行）+ 行内公式（`examples/business-document-formula.md` 的 `$Arr`/`$Math` 模式）
+<!-- doc-ref: external reason="amis 时代模板路径，目标已不存在" --> - 凭证快速模板：`dialog` + `input-table`（模板行）+ 行内公式（`examples/business-document-formula.md`<!-- doc-ref: external reason="amis 时代模板，目标已随 AMIS 下线移除" --> 的 `$Arr`/`$Math` 模式）
 
 ### 4.7 头行单据（A2，60 对子表）
 
@@ -438,10 +439,10 @@ nop-app-erp 前端原全部由 AMIS 渲染。深度分析（`2026-08-03-1000`）
 
 ### Flux 平台侧
 - `~/app/nop-chaos-flux/flux-guide/README.md` — 入口 + 文件索引 + 渲染器注册
-- `flux-guide/design-patterns/{gantt,kanban,calendar,wizard,steps-timeline,diff-view,chart,tree,tabs,crud,combo-input-table,data-source,conditional,content-display,page-dialog-drawer}.md`
-- `flux-guide/examples/{master-detail,wizard-values-path,business-document-formula}.md`
-- `flux-guide/11-host-integration.md` — RendererEnv 宿主契约
-- `flux-guide/12-i18n.md`、`13-testing.md`、`15-error-handling.md`
+- ../nop-chaos-flux/flux-guide/design-patterns/{gantt,kanban,calendar,wizard,steps-timeline,diff-view,chart,tree,tabs,crud,combo-input-table,data-source,conditional,content-display,page-dialog-drawer}.md <!-- doc-ref: external reason="nop-chaos-flux 历史路径" -->
+- ../nop-chaos-flux/flux-guide/examples/{master-detail,wizard-values-path,business-document-formula}.md <!-- doc-ref: external reason="nop-chaos-flux 历史路径" -->
+- ../nop-chaos-flux/flux-guide/11-host-integration.md — RendererEnv 宿主契约
+- ../nop-chaos-flux/flux-guide/12-i18n.md、`13-testing.md`、`15-error-handling.md`
 - nop-entropy：`nop-web/.../xlib/flux-web.xlib`、`flux-control.xlib`、`WebConfigs.java`（render-mode）、`PageModelLoaderFactory.java`（flux.yaml 回退）、`page.register-model.xml`
 
 ### 项目侧

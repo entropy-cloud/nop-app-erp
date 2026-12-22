@@ -55,7 +55,7 @@
 ### Phase 1 - 类别 A facade D-mutation 拆分（4 facade → 22 per-mutation Processor）+ BizModel 重配线
 
 Status: completed
-Targets: `module-assets/erp-ast-service/.../processor/ErpAst{Cip,DepreciationSchedule,Inventory,Maintenance}*Processor.java`（新建 22 文件）；4 facade 瘦身/删除；4 BizModel 重配线
+Targets: `module-assets/erp-ast-service/.../processor/ErpAst{Cip,DepreciationSchedule,Inventory,Maintenance}*Processor.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（新建 22 文件）；4 facade 瘦身/删除；4 BizModel 重配线
 Skill: `nop-backend-dev`
 
 - Item Types: `Add | Decision | Proof`

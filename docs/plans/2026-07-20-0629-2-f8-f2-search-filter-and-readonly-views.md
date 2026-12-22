@@ -10,7 +10,7 @@
 
 基于实时仓库核实（2026-07-20）：
 
-- **F8 范围**：每域列表页 query form 从 codegen 默认空 stub 扩展到域专用多维筛选。抽样核实（`module-inventory/erp-inv-web/.../ErpInvStockLedger/_gen/_ErpInvStockLedger.view.xml:140-141`）：codegen 默认 `<form id="query" editMode="query" x:abstract="true"/>` + `<form id="asideFilter" editMode="query" x:abstract="true" submitOnChange="true"/>` 均为空 abstract stub，由各实体手写层 bounded-merge 补字段。
+- **F8 范围**：每域列表页 query form 从 codegen 默认空 stub 扩展到域专用多维筛选。抽样核实（`module-inventory/erp-inv-web/.../ErpInvStockLedger/_gen/_ErpInvStockLedger.view.xml:140-141` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->）：codegen 默认 `<form id="query" editMode="query" x:abstract="true"/>` + `<form id="asideFilter" editMode="query" x:abstract="true" submitOnChange="true"/>` 均为空 abstract stub，由各实体手写层 bounded-merge 补字段。
 - **codegen 默认 crud 双筛选面**（`_gen:146,151,186`）：`<crud asideFilterForm="asideFilter" filterForm="query">`——sidebar（asideFilter）+ 顶部（query）两个独立筛选面，本计划两面对应域业务需求落地。
 - **F3 P0 plan（`2026-07-19-1818-2`）已为 39 头实体 query form cells 落地 `filterOp`**（`eq`/`like`/`date-between`/`ge`/`le`），但这仅设置 filter 操作符，未补齐业务筛选字段集（部分实体如 `ErpInvStockBalance.view.xml:44-52` 已手写 4 字段 materialId+warehouseId+batchNo+orgId；多数实体仍空 stub）。
 - **F2 范围**：约 13+ 只读实体（库存流水/余额/批次台账/序列号、GL 余额/试算平衡表等），需要：
@@ -294,7 +294,7 @@ Status Note: 全 4 phase 全绿（2026-07-20）。inventory 4 只读 + finance 2
 Closure Audit Evidence:
 
 - Auditor / Agent: 独立 closure-audit 子代理（独立会话，非执行者上下文）
-- Evidence: 独立审计会话核对 (a) 全 4 phase Status: completed + 全 Exit Criteria `[x]`；(b) live repo 抽样核实 — `module-inventory/erp-inv-web/.../ErpInv{StockLedger,StockBalance,Batch,SerialNumber}/ErpInv*.view.xml` 均含 `<form id="edit" x:abstract="true"/>`（4/4 实体切断 _gen 继承），`ErpInvStockLedger.view.xml:13` + `ErpPurOrder.view.xml:162` 含 `<form id="asideFilter">` 业务字段；(c) `docs/design/query-filter-patterns.md`（286 行）+ `tests/e2e/visual/{readonly-views,list-query-filter}.visual.spec.ts` + `docs/logs/2026/07-20.md` 聚合日志条目均存在；(d) Closure Gates 全 `[x]`；(e) 五点一致性（Plan Status / Phase Status / Exit Criteria / Closure Gates / Closure evidence）一致；(f) Deferred 项均带 successor 触发条件，无范围内缺陷降级。任务执行证据已在 plan 全 4 phase `Proof` items（mvn BUILD SUCCESS / PAGE_ERROR_COUNT=0 / playwright 28/28）中嵌入。
+- Evidence: 独立审计会话核对 (a) 全 4 phase Status: completed + 全 Exit Criteria `[x]`；(b) live repo 抽样核实 — `module-inventory/erp-inv-web/.../ErpInv{StockLedger,StockBalance,Batch,SerialNumber}/ErpInv*.view.xml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> 均含 `<form id="edit" x:abstract="true"/>`（4/4 实体切断 _gen 继承），`ErpInvStockLedger.view.xml:13` + `ErpPurOrder.view.xml:162` 含 `<form id="asideFilter">` 业务字段；(c) `docs/design/query-filter-patterns.md`（286 行）+ `tests/e2e/visual/{readonly-views,list-query-filter}.visual.spec.ts` + `docs/logs/2026/07-20.md` 聚合日志条目均存在；(d) Closure Gates 全 `[x]`；(e) 五点一致性（Plan Status / Phase Status / Exit Criteria / Closure Gates / Closure evidence）一致；(f) Deferred 项均带 successor 触发条件，无范围内缺陷降级。任务执行证据已在 plan 全 4 phase `Proof` items（mvn BUILD SUCCESS / PAGE_ERROR_COUNT=0 / playwright 28/28）中嵌入。
 
 Follow-up:
 

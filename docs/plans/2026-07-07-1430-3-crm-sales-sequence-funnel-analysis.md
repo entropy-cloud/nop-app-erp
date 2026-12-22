@@ -71,7 +71,7 @@ Skill: `nop-backend-dev`
   - Skill: `nop-backend-dev`
 - [x] `Decision`：`activityType` 字典口径 —— `ErpCrmSequenceStep.activityType` 设计列 TASK，但 ORM 字典 `erp-crm/activity-type` 仅含 NOTE/CALL/EMAIL/MEETING。**选择**在 `SequenceStepAdvancer` 将 TASK 步骤映射到 `erp-crm/event-type`（TASK 存在于该字典），不在 activity-type 字典补值（避免触动字典保护区域）；记入 `sales-sequence.md` 实现注记。**替代**：activity-type 字典补 TASK —— 触及字典保护区域，rejected。
   - Skill: `nop-backend-dev`
-- [x] `Add`：`SequenceAssignmentEngine`（`module-crm/erp-crm-service/.../sequence/`）—— 纯函数式 + 注入加载函数便于单测：`assign(lead, rules, defaultRule)` 按 `priority` 遍历 isActive 规则，`ConditionMatcher` 按 conditionType 解析 conditionValue JSON 匹配 lead 字段（LEAD_SOURCE→sourceId、TERRITORY→territoryId、PRODUCT_LINE→产品线、CUSTOM_FIELD→任意字段），命中分配 Sequence + 建 LeadSequenceProgress(IN_PROGRESS, stepIndex=0)；`autoCreateEvent` 首步建 ErpCrmEvent。
+- [x] `Add`：`SequenceAssignmentEngine`（`module-crm/erp-crm-service/.../sequence/` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->）—— 纯函数式 + 注入加载函数便于单测：`assign(lead, rules, defaultRule)` 按 `priority` 遍历 isActive 规则，`ConditionMatcher` 按 conditionType 解析 conditionValue JSON 匹配 lead 字段（LEAD_SOURCE→sourceId、TERRITORY→territoryId、PRODUCT_LINE→产品线、CUSTOM_FIELD→任意字段），命中分配 Sequence + 建 LeadSequenceProgress(IN_PROGRESS, stepIndex=0)；`autoCreateEvent` 首步建 ErpCrmEvent。
   - Skill: `nop-backend-dev`
 - [x] `Add`：`SequenceStepAdvancer`（纯函数式 + 注入加载函数便于单测）：`advance(progress, completedEvent, steps)` 校验 Event.status=COMPLETED + eventType 匹配 step.activityType + completionCondition 满足（CALL_COMPLETED/EMAIL_OPENED/EMAIL_REPLIED/MEETING_HELD/TASK_DONE，EMAIL_* 本期降级为 eventType 匹配，TASK 按 activityType 字典口径 Decision 映射）→ currentStepIndex+1，末步完成则 status=COMPLETED + `completedAt`；推进时 `autoCreateEvent` 建下一步 Event。
   - Skill: `nop-backend-dev`
@@ -96,7 +96,7 @@ Skill: `nop-backend-dev`
 - Item Types: `Add`
 - Prereqs: Phase 1（序列推进产生 ConvLog 数据，但漏斗聚合读既有 ConvLog，不强依赖 Phase 1；并行安全）
 
-- [x] `Add`：`FunnelAggregationEngine`（`module-crm/erp-crm-service/.../funnel/`）—— 纯函数式 + 注入加载函数便于单测：`aggregate(periodStart, periodEnd, dimensions, convLogs, leads, stages, ctx)` 计算 LeadFunnel 头（totalLeadsAtTop/totalOpportunities/totalWon/totalLost/totalRevenue/lostRevenue/weightedRevenue/avgDealSize/avgSalesCycleDays）+ FunnelStageMetrics 明细（leadCountIn/Out/Remaining、conversionRate、dropOffRate、avgDaysInStage、lostCount/lostAmount、lostReasonTop TOP N JSON 聚合）；`stageName` 快照防阶段定义变更。
+- [x] `Add`：`FunnelAggregationEngine`（`module-crm/erp-crm-service/.../funnel/` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->）—— 纯函数式 + 注入加载函数便于单测：`aggregate(periodStart, periodEnd, dimensions, convLogs, leads, stages, ctx)` 计算 LeadFunnel 头（totalLeadsAtTop/totalOpportunities/totalWon/totalLost/totalRevenue/lostRevenue/weightedRevenue/avgDealSize/avgSalesCycleDays）+ FunnelStageMetrics 明细（leadCountIn/Out/Remaining、conversionRate、dropOffRate、avgDaysInStage、lostCount/lostAmount、lostReasonTop TOP N JSON 聚合）；`stageName` 快照防阶段定义变更。
   - Skill: `nop-backend-dev`
 - [x] `Add`：`IErpCrmLeadFunnelBiz.refreshFunnel(periodStart, periodEnd, territoryId?, teamId?, sourceId?, ctx)` @BizMutation —— 清旧重建快照范式（对齐 0700-1 forecast），调 FunnelAggregationEngine 持久化 LeadFunnel + FunnelStageMetrics（upsert by funnelId+stageId）；`@BizQuery getFunnelView(funnelId, ctx)` 返回漏斗可视化数据结构（stages 数组 + conversionRate + lostReasonTop，对齐 lead-waterfall.md §4）；`IErpCrmFunnelStageMetricsBiz.@BizQuery getStageMetrics(funnelId, ctx)`。
   - Skill: `nop-backend-dev`
@@ -111,7 +111,7 @@ Exit Criteria:
 ### Phase 3 - 行为测试 + 日志 + 文档对齐
 
 Status: completed
-Targets: `module-crm/erp-crm-service/src/test/.../TestErpCrmSequence*.java`、`TestErpCrmFunnel*.java`、`docs/logs/2026/{执行当日}.md`、`docs/backlog/extended-roadmap.md`
+Targets: `module-crm/erp-crm-service/src/test/.../TestErpCrmSequence*.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->、`TestErpCrmFunnel*.java`、`docs/logs/2026/{执行当日}.md`、`docs/backlog/extended-roadmap.md`
 Skill: `nop-testing`
 
 - Item Types: `Add | Proof`
@@ -195,7 +195,7 @@ Closure Audit Evidence:
 - Audit Method: 逐项核对 SCRIPT_CHECK_DETAILS → 实时仓库 `glob`/`grep`/`read` 验证（非采信计划自述）：
   - 引擎三件套实存且非空壳：`SequenceAssignmentEngine`(254 行，real `assign()` 实现 priority+conditionType 匹配) / `SequenceStepAdvancer`(210 行) / `FunnelAggregationEngine`(453 行) — anti-hollow 通过
   - BizModel 行为落地：`ErpCrmLeadSequenceProgressBizModel` 五动作 (`assignSequence`/`advanceStep`/`switchSequence`/`scanOverdueSteps`/`getSequencePerformance`) + `ErpCrmLeadFunnelBizModel` 双动作 (`refreshFunnel`/`getFunnelView`) + `ErpCrmFunnelStageMetricsBizModel.getStageMetrics` grep 命中
-  - 两 Job 注册：`ErpCrmSequenceOverdueJob`(132 行) + `ErpCrmFunnelAggregationJob`(58 行) 在 `app-erp-all/.../scheduler.yaml` L99/L108 双层门控 bean 注册
+  - 两 Job 注册：`ErpCrmSequenceOverdueJob`(132 行) + `ErpCrmFunnelAggregationJob`(58 行) 在 `app-erp-all/.../scheduler.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> L99/L108 双层门控 bean 注册
   - 测试覆盖：4 测试类共 39 `@Test`（11+11+8+9，与计划自述一致）
   - 文档对齐：`docs/logs/2026/07-07.md` L25-29 本计划条目 + `extended-roadmap.md` L52 UC-CRM-08/09 ✅ done + `sales-sequence.md` §实现注记 L226-231（关联表既定方案 / activityType TASK 字典口径 / EMAIL_* 降级）+ `lead-waterfall.md` §实现注记 L234-240（增量实时更新 / AMIS 可视化归 successor）
   - 五点一致性：Plan Status=completed ↔ 三 Phase Status=completed ↔ 全 Exit Criteria `[x]` ↔ Closure Gates 全 `[x]` ↔ Closure 证据在位 — 全部一致

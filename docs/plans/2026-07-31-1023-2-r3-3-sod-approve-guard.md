@@ -12,7 +12,7 @@
 
 **MR5 后 approve 实现模式按实体（非按域）分三类（关键，影响修复位置；实测 grep `public.*approve(String id` 全 4 域 *ApproveProcessor 核实）：**
 
-- **Pattern A（基类单点）**：per-mutation Processor **不** override `public approve()`，委托共享基类 `module-common-service/.../AbstractApproveProcessor.java`，`setApprovedBy(currentUserId())` 在基类 `doApprove:43-47` 单点发生。基类类型界 `<T extends OrmEntity>` 无法泛型读 `getCreatedBy()`，但 `AbstractProcessor` 已有 `readStatus`/`entity.orm_propValueByName(...)` 反射读字段能力（`:64-67`）。
+- **Pattern A（基类单点）**：per-mutation Processor **不** override `public approve()`，委托共享基类 `module-common-service/.../AbstractApproveProcessor.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->，`setApprovedBy(currentUserId())` 在基类 `doApprove:43-47` 单点发生。基类类型界 `<T extends OrmEntity>` 无法泛型读 `getCreatedBy()`，但 `AbstractProcessor` 已有 `readStatus`/`entity.orm_propValueByName(...)` 反射读字段能力（`:64-67`）。
   - 实体：`ErpPurOrder`、`ErpPurRequisition`（purchase）、`ErpSalOrder`、`ErpSalQuotation`（sales）。
 - **Pattern B（facade doApprove 委托）**：per-mutation Processor override `public approve()` 并委托 facade `processor.doApprove(...)`，setter 在 facade。
   - 实体：`ErpPurInvoice`/`ErpPurPayment`/`ErpPurReceive`/`ErpPurReturn`（purchase，如 `ErpPurInvoiceApproveProcessor.approve` → `processor.doApprove`）、finance（`ErpFinExpenseClaimProcessor.doApprove:254`、`ErpFinEmployeeAdvanceProcessor.doApprove:162`）、manufacturing（`ErpMfgWorkOrderProcessor.doApprove:347`、`ErpMfgSubcontractOrderProcessor`）。
@@ -71,7 +71,7 @@
 ### Phase 1 - 守卫位置 Decision + 接口契约（Explore|Decision）
 
 Status: completed
-Targets: `module-common-service/.../AbstractApproveProcessor.java`；各域 facade Processor
+Targets: `module-common-service/.../AbstractApproveProcessor.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->；各域 facade Processor
 Skill: `nop-backend-dev`
 
 **Phase 1 决策记录（EXECUTE 填充）：**
@@ -112,7 +112,7 @@ Exit Criteria:
 ### Phase 2 - 守卫 + ErrorCode 落地（4 域，三模式）
 
 Status: completed
-Targets: `module-common-service/.../AbstractProcessor.java` + `AbstractApproveProcessor.java`；各域 `Erp*ApproveProcessor.java` + facade `Erp*Processor.java` + `ErpXxxErrors.java`
+Targets: `module-common-service/.../AbstractProcessor.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> + `AbstractApproveProcessor.java`；各域 `Erp*ApproveProcessor.java` + facade `Erp*Processor.java` + `ErpXxxErrors.java`
 Skill: `nop-backend-dev`
 
 - Item Types: `Add | Fix`
@@ -120,7 +120,7 @@ Skill: `nop-backend-dev`
 
 - [x] Add: 共享 helper `assertApproverNotCreator` + 非抽象默认 `getCreatedBy`（反射读 createdBy）上提至 `AbstractProcessor`。
   - Skill: `nop-backend-dev`
-  - 落地：新增静态工具 `module-common-service/.../SoDGuard.java`（Pattern B facade 独立类无法继承共享，故静态入口）+ `AbstractProcessor.getCreatedBy(T)` 反射默认。
+  - 落地：新增静态工具 `module-common-service/.../SoDGuard.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（Pattern B facade 独立类无法继承共享，故静态入口）+ `AbstractProcessor.getCreatedBy(T)` 反射默认。
 - [x] Add: Pattern A——基类 `AbstractApproveProcessor.doApprove` setter 前调 helper（pur Order/Requisition + sal Order/Quotation 命中）。
   - Skill: `nop-backend-dev`
   - 落地：基类 `doApprove` 单点守卫（`sodErrorCode()` 非 null 时调 `SoDGuard`）；4 个 Pattern A processor 各 override `sodErrorCode()` 返回域码。
@@ -232,7 +232,7 @@ Closure Audit Evidence:
 - Auditor / Agent: 独立结束审计子代理（closure-audit 新会话，非执行者会话）
 - Audit Method: 逐项 grep/read live repo 核实 Exit Criteria 与 Closure Gates
 - Evidence:
-  - 守卫落地：`module-common-service/.../SoDGuard.java`（assertApproverNotCreator 真实逻辑，createdBy==approver 且均非 null 则抛 NopException）+ `AbstractProcessor.getCreatedBy(T)` 反射默认（line 69）+ `AbstractApproveProcessor.doApprove` 在 `sodErrorCode()` 非 null 时调守卫（lines 44-52）
+  - 守卫落地：`module-common-service/.../SoDGuard.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（assertApproverNotCreator 真实逻辑，createdBy==approver 且均非 null 则抛 NopException）+ `AbstractProcessor.getCreatedBy(T)` 反射默认（line 69）+ `AbstractApproveProcessor.doApprove` 在 `sodErrorCode()` 非 null 时调守卫（lines 44-52）
   - 三模式覆盖：Pattern A 4 子类（PurOrder/Requisition + SalOrder/Quotation ApproveProcessor）override `sodErrorCode()`；Pattern B 6 facade（PurInvoice/Payment + FinExpenseClaim/EmployeeAdvance + MfgWorkOrder/SubcontractOrder）doApprove 首行直接调 SoDGuard；Pattern C 6 per-mutation（PurReceive/Return + SalInvoice/Receipt/Return/Delivery）approve() inline 调 SoDGuard
   - 全覆盖 grep：4 域 16 处 `setApprovedBy(currentUserId())` 前均有 `SoDGuard.assertApproverNotCreator`（0 unguarded）
   - ErrorCode：4 域 `ERR_PUR/SAL/FIN/MFG_APPROVER_IS_CREATOR`（`erp.err.<domain>.approver-is-creator`）落地

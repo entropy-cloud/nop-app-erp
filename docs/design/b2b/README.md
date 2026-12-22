@@ -1,3 +1,4 @@
+<!-- timeliness: allow reason="规范性机制文档内嵌 gotcha/演进时间线，与机制正文强耦合；历史条目经 WI17 盘点豁免，时间线正文不可迁移（迁移会断开机制上下文）" -->
 # B2B 集成 / EDI / ASN（b2b）
 
 ## 目的
@@ -8,7 +9,7 @@
 
 ## 模块定位（Decision：独立扩展工程）
 
-- **决策**：独立扩展工程 `module-b2b`（逻辑工程名 `app-erp-b2b`），是 `../requirements/product-scope.md` 18 域正式基线之一（第二批扩展域）。
+- **决策**：独立扩展工程 `module-b2b`（逻辑工程名 `app-erp-b2b`），是 `../../requirements/product-scope.md` 18 域正式基线之一（第二批扩展域）。
 - **核心零污染**：全程弱指针反查 purchase/sales/inventory，核心域零字段新增（凭证指针模式）。
 - **双层分工**：本文拥有**业务语义**（状态机、用例、页面）；`docs/architecture/b2b-integration.md` 拥有**集成契约**（EDI SPI、Webhook、技术边界）。两者相互引用。
 
@@ -94,7 +95,7 @@
 2. **信封状态机事务跟踪**：每条 EDI 事务在 `ErpB2bEdiDoc` 有独立状态机，失败可重试，状态可查。
 3. **blocking_level 阻断流转**：EDI 发送/接收的严重错误设 blocking_level=ERROR，可阻断业务单据继续流转（视配置 `erp-b2b.error-blocks-flow`）。
 4. **ASN 必须挂来源 EDI**：每条 ASN 可追溯到来源 EDI 报文（审计追溯）。
-5. **Webhook 出站复用**：复用 `ErpSysWebhookConfig`/`ErpSysWebhookLog`（见 `architecture/integration-pattern.md`），不另造 webhook 表。
+5. **Webhook 出站复用**：复用 `ErpSysWebhookConfig`/`ErpSysWebhookLog`（见 `docs/architecture/integration-pattern.md`），不另造 webhook 表。
 6. **核心零污染**：全程弱指针反查 purchase/sales/inventory，核心域零字段新增。凭证指针模式指本模块持有 `relatedBillType` + `relatedBillCode` 但不持有外键。
 7. **ASN 不直接写库存**：ASN 只是"通知"，库存写入由 purchase 域的采购入库单决定（可部分收货、质检、拒收）。ASN 与采购入库单是 1:N 弱关联。
 8. **SPI 适用性派发**：EDI 格式按业务单据类型（relatedBillType）判断是否处理。新增 EDI 格式 = 1 个 Provider 实现 + 对应 ErpB2bEdiFormat 配置记录，零改核心。

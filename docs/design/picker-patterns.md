@@ -2,7 +2,7 @@
 
 > Status: stable
 > Owner docs: `docs/backlog/frontend-ui-roadmap.md` §F4 Phase 1、`docs/architecture/view-and-page-strategy.md` §文件层次结构 / §picker.page.yaml 范式
-> 平台参考: `../nop-entropy/docs-for-ai/02-core-guides/view-and-page-customization.md`、`../nop-entropy/docs-for-ai/03-runbooks/customize-view.md`、`../nop-entropy/docs-for-ai/04-reference/safe-api-reference.md`（`__findList` / `__findPage` 端点）
+> 平台参考: `../nop-entropy/docs-for-ai/02-core-guides/view-and-page-customization.md`、`../nop-entropy/docs-for-ai/03-runbooks/customize-view.md` <!-- doc-ref: example reason="上游模板/引擎路径，非本仓文件" -->、`../nop-entropy/docs-for-ai/04-reference/safe-api-reference.md`（`__findList` / `__findPage` 端点）
 
 > **Flux 控件映射**（2026-08-03 全量迁移后；2026-08-24 修复 picker 字段级契约）：
 > - **表单字段级 picker 经 `_vfs/_delta/default/nop/web/xlib/flux-control.xlib`**（delta 覆盖 nop-entropy `flux-control.xlib` 同名基线文件，仅重写 `edit-relation` / `edit-roleId` / `edit-userId` / `edit-ref-id` / `edit-ref-ids` 五个 picker tag 的 `<source>` 输出）输出 flux `picker`（`pickerDialog` + `loadAction` + `columns` + `valueKey` + `labelKey` + `multiple`——注意 flux PickerSchema 契约是 valueKey/labelKey 非 AMIS 的 valueField/labelField，见 picker-renderer.tsx:56-57），匹配 nop-chaos-flux `PickerSchema` 契约（`composite-schemas.ts:168-181`）。**修复机制**：依赖平台 `view-gen.xlib:DefaultViewPostExtends` 在 flux 模式下自动重写 `<controlLib>` 子节点为 `flux-control.xlib`（`docs-for-ai/02-core-guides/flux-rendering.md §自动切换机制`）。
@@ -41,7 +41,7 @@
 </pages>
 ```
 
-`picker.page.yaml` 仅是 `<web:GenPage view="..." page="picker"/>` 的展开入口（见 `module-purchase/erp-pur-web/.../ErpPurOrder/picker.page.yaml`），运行时由 `page_picker.xpl` + `grid_crud.xpl`（nop-entropy）展开为完整 AMIS JSON：
+`picker.page.yaml` 仅是 `<web:GenPage view="..." page="picker"/>` 的展开入口（见 `module-purchase/erp-pur-web/.../ErpPurOrder/picker.page.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->），运行时由 `page_picker.xpl` + `grid_crud.xpl`（nop-entropy）展开为完整 AMIS JSON：
 
 - grid 列集 → AMIS `columns`
 - `filterForm`（默认 `query`）→ 顶部筛选表单

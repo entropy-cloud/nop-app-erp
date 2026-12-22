@@ -1,3 +1,4 @@
+<!-- timeliness: allow reason="规范性机制文档内嵌 gotcha/演进时间线，与机制正文强耦合；历史条目经 WI17 盘点豁免，时间线正文不可迁移（迁移会断开机制上下文）" -->
 # B2B 集成 / EDI / ASN（集成层）
 
 ## 目的
@@ -246,7 +247,7 @@ IErpB2bEdiProvider.parsePayload() 解析报文 → ParsedPayload
 | EDI 双向（builder+decoder） | 🟢 | Odoo `sale_edi_ubl/models/sale_order.py:7-30` 源码实测 |
 | 异步发送 | 🟢 | Odoo `account_edi_format.py:40-42` 源码实测 |
 | ERPNext edi 非引擎（仅映射） | 🟢 | `erpnext/edi/doctype/` 仅 code_list/common_code，源码实测 |
-| Webhook 复用 integration-pattern | 🟢 | 本项目 `architecture/integration-pattern.md` ErpSysWebhookConfig/Log |
+| Webhook 复用 integration-pattern | 🟢 | 本项目 `docs/architecture/integration-pattern.md` ErpSysWebhookConfig/Log |
 | X12/EDIFACT 标准细节 | ⚪ | 领域常识，延迟到客户需求 |
 
 ## 参考

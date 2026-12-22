@@ -12,7 +12,7 @@
 
 - **finding P1-MA1-010（arm-index:503，audit-remediation MA1 A 级）**：projects 多币种四件套 propId 缺失——**ORM 元数据层已 fixed**（2026-07-29-2005-1 Phase 1 propId 重编号为连续序列）。**R1.0 展开归属 RC-R1.64**：本项目复用重开的是**业务逻辑层缺口**——A4.2.116 投影确认的 `TimesheetPostingDispatcher.buildEvent` 汇率硬编码（同根因多币种维度，ORM 载体已就绪）。
 - **A4.2.116 运行时确认（2026-08-07，维持 P1-MA1-010 投影）**（live code 实测）：
-  - `TimesheetPostingDispatcher.buildEvent:130`（`module-projects/erp-prj-service/.../posting/TimesheetPostingDispatcher.java`）：**`event.setExchangeRate(BigDecimal.ONE)` 硬编码**——不解析 timesheet.currencyId 与项目本位币（或法人本位账套）的汇率。
+  - `TimesheetPostingDispatcher.buildEvent:130`（`module-projects/erp-prj-service/.../posting/TimesheetPostingDispatcher.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->）：**`event.setExchangeRate(BigDecimal.ONE)` 硬编码**——不解析 timesheet.currencyId 与项目本位币（或法人本位账套）的汇率。
   - `:129` `event.setCurrencyId(timesheet.getCurrencyId())`——currencyId 传入但 exchangeRate 固定 ONE；`:128` `event.setAcctSchemaId(resolveAcctSchemaId(timesheet.getOrgId()))`——经 `AcctSchemaResolver.resolvePrimarySchemaId` 按法人解析本位账套，但汇率仍 ONE。
   - **`ProjectCostCollectionProvider.createFacts:66-72`（`.../posting/ProjectCostCollectionProvider.java`）只设 `fact.setAmount(amount)`（:94）——不设 amountSource/amountFunctional**：finance 引擎 `ErpFinPostingProcessor.persistVoucher:862-864` 未设置时回退 `source==functional==amount`（P1-MA3-039 方案 A 语义，posting.md:450-452），GL 借贷按 amountFunctional 记账（:874-875）→ **仅 buildEvent 传真实 rate 仍不折算**，须 Provider 显式填双字段（镜像 `PurAcctDocProvider:129-131`：`setAmount(functional)` + `setAmountSource(sourceAmount)` + `setAmountFunctional(functional)`——**`amount` 保持本位币（功能金额）语义**，posting.md 实现契约 + `VoucherFact` javadoc 要求 `assertBalanced`/试算平衡以 `fact.getAmount()` 为准）。
   - **`tryPost` 结构**：`TimesheetPostingDispatcher.tryPost:60-74`——`buildEvent(timesheet)` 在 :61 **try/catch 之外**（try :62 起）。**buildEvent 抛错（含汇率缺失）→ 传播出 tryPost → `ErpPrjTimesheetApproveProcessor.approve:49` → @BizMutation 事务回滚 → 单据保持 SUBMITTED（无告警派发）**——与既有 buildEvent 校验错误先例一致（`ERR_PROJECT_DEBIT_SUBJECT_NOT_RESOLVED`/`ERR_PAYROLL_SUBJECT_NOT_CONFIGURED` :113-122 同样中止审批）；过账引擎内部抛错（executor.postEvent 在 try 内）才走告警+posted=false 分支。**汇率缺失错误路径语义在 D1 显式裁决**（见 Phase 1）。
@@ -60,7 +60,7 @@
 ### Phase 1 - Explore + Decision（汇率解析载体）
 
 Status: completed
-Targets: `module-projects/erp-prj-service/src/main/java/app/erp/prj/service/posting/TimesheetPostingDispatcher.java`（只读核查）、`module-master-data/erp-md-dao/.../biz/IErpMdExchangeRateBiz.java`（只读核查）、`docs/design/finance/posting.md`（只读复核）
+Targets: `module-projects/erp-prj-service/src/main/java/app/erp/prj/service/posting/TimesheetPostingDispatcher.java`（只读核查）、`module-master-data/erp-md-dao/.../biz/IErpMdExchangeRateBiz.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（只读核查）、`docs/design/finance/posting.md`（只读复核）
 Skill: `nop-backend-dev`
 Item Types: `Decision`
 Prereqs: 无
@@ -99,7 +99,7 @@ Exit Criteria:
 ### Phase 2 - 工时过账汇率解析 + Provider 双字段实现（Add）
 
 Status: completed
-Targets: `module-projects/erp-prj-service/.../posting/TimesheetPostingDispatcher.java`（buildEvent 改造）、`module-projects/erp-prj-service/.../posting/ProjectCostCollectionProvider.java`（双字段迁移）、`ErpPrjConstants`/`ErpPrjErrors`（按需）
+Targets: `module-projects/erp-prj-service/.../posting/TimesheetPostingDispatcher.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（buildEvent 改造）、`module-projects/erp-prj-service/.../posting/ProjectCostCollectionProvider.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（双字段迁移）、`ErpPrjConstants`/`ErpPrjErrors`（按需）
 Skill: `nop-backend-dev`
 Item Types: `Add`
 Prereqs: Phase 1

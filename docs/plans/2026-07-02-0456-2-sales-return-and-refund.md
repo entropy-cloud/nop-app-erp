@@ -63,7 +63,7 @@
 ### Phase 1 — 销售退货单审批状态机 + 退货数量约束 + 库存反向入库移动
 
 Status: completed
-Targets: `module-sales/erp-sal-dao/.../biz/IErpSalReturnBiz.java`、`module-sales/erp-sal-service/.../entity/ErpSalReturnBizModel.java`、新增 `.../entity/ReturnQtyValidator.java`、`.../ErpSalErrors.java`(扩)、`.../ErpSalConstants.java`(扩)、`erp-sal-service/.../_vfs/erp/sal/beans/app-service.beans.xml`
+Targets: `module-sales/erp-sal-dao/.../biz/IErpSalReturnBiz.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->、`module-sales/erp-sal-service/.../entity/ErpSalReturnBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->、新增 `.../entity/ReturnQtyValidator.java`、`.../ErpSalErrors.java`(扩)、`.../ErpSalConstants.java`(扩)、`erp-sal-service/.../_vfs/erp/sal/beans/app-service.beans.xml`
 Skill: `nop-backend-dev`
 
 - Item Types: `Add | Decision`
@@ -95,7 +95,7 @@ Exit Criteria:
 ### Phase 2 — SALES_RETURN 过账 + 红字冲减应收 + 客户余额回减 + 退款编排 + 端到端
 
 Status: completed
-Targets: `module-finance/erp-fin-dao/.../ErpFinBusinessType.java`(扩 `SALES_RETURN`)、`module-finance/erp-fin-meta/.../_vfs/dict/erp-fin/business-type.dict.yaml`(扩)、`module-sales/erp-sal-service/.../posting/SalAcctDocProvider.java`(扩 SALES_RETURN) 或新增 `SalReturnAcctDocProvider.java`、新增 `.../posting/SalReturnPostingDispatcher.java`(复用 `SalPostingExecutor`)、`module-finance/erp-fin-service/.../ErpFinArApItemGenerator.java`(核实/扩展 SALES_RETURN 方向)、`erp-sal-service/.../_vfs/erp/sal/beans/app-service.beans.xml`
+Targets: `module-finance/erp-fin-dao/.../ErpFinBusinessType.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->(扩 `SALES_RETURN`)、`module-finance/erp-fin-meta/.../_vfs/dict/erp-fin/business-type.dict.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->(扩)、`module-sales/erp-sal-service/.../posting/SalAcctDocProvider.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->(扩 SALES_RETURN) 或新增 `SalReturnAcctDocProvider.java`、新增 `.../posting/SalReturnPostingDispatcher.java`(复用 `SalPostingExecutor`)、`module-finance/erp-fin-service/.../ErpFinArApItemGenerator.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->(核实/扩展 SALES_RETURN 方向)、`erp-sal-service/.../_vfs/erp/sal/beans/app-service.beans.xml`
 Skill: `nop-backend-dev`
 
 - Item Types: `Add | Decision | Proof`

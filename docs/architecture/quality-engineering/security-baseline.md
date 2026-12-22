@@ -1,3 +1,4 @@
+<!-- timeliness: allow reason="规范性机制文档内嵌 gotcha/演进时间线，与机制正文强耦合；历史条目经 WI17 盘点豁免，时间线正文不可迁移（迁移会断开机制上下文）" -->
 # 安全扫描基线（MQ Q2）—— Dependency-Check CVE + SpotBugs/FindSecBugs 静态规则
 
 > Owner Doc: `docs/architecture/quality-engineering/security-scanning.md`（收敛实施契约）

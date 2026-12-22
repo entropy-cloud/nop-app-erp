@@ -63,7 +63,7 @@ C3 日期范围有效性模式已落地（plan 2026-07-21-2225-1 基础设施 + 
 ### Phase 1 - Explore（3 实体 __save 最小字段集 + 区间字段 + 错误响应结构核实）
 
 Status: completed
-Targets: `module-sales/model/app-erp-sales.orm.xml`（3 实体字段）、`module-sales/erp-sal-service/.../entity/ErpSalPriceListBizModel.java`、`ErpSalPriceListLineBizModel.java`、`ErpSalPricingRuleBizModel.java`
+Targets: `module-sales/model/app-erp-sales.orm.xml`（3 实体字段）、`module-sales/erp-sal-service/.../entity/ErpSalPriceListBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->、`ErpSalPriceListLineBizModel.java`、`ErpSalPricingRuleBizModel.java`
 Skill: `nop-testing`
 
 - Item Types: `Proof`

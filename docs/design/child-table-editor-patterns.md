@@ -1,3 +1,4 @@
+<!-- timeliness: allow reason="规范性机制文档内嵌 gotcha/演进时间线，与机制正文强耦合；历史条目经 WI17 盘点豁免，时间线正文不可迁移（迁移会断开机制上下文）" -->
 # 子表行内编辑范式（Child Table Editor Patterns）
 
 > Owner docs: `docs/backlog/frontend-ui-roadmap.md` §F4 Phase 2、`docs/design/picker-patterns.md`（F4 Phase 1 picker 接线）、`docs/architecture/view-and-page-strategy.md`（view.xml 嵌套层次）
@@ -12,7 +13,7 @@
 |------|----------|
 | schema 骨架 | `{type:"input-table", name:"lines", columns, addable, removable, reorderable, item:[列模板]}` |
 | 头行提交 | `submitScope:"surface"` + `includeScope:"*"` 整表单（聚合根 `__save`） |
-| 行内公式 | 列模板 `item` 内 `${(qty ?? 0) * (price ?? 0)}`（flux 表达式）；`$Arr.sumField`/`$Arr.sumProducts`/`$Math` 需宿主注册（`flux-guide/11-host-integration.md`） |
+| 行内公式 | 列模板 `item` 内 `${(qty ?? 0) * (price ?? 0)}`（flux 表达式）；`$Arr.sumField`/`$Arr.sumProducts`/`$Math` 需宿主注册（../nop-chaos-flux/flux-guide/11-host-integration.md） |
 | 行内 picker | 表单字段级 `picker`（pickerPage 引用）；页面级 picker 渲染器缺口归 nop-chaos-flux successor |
 | 头合计刷新 | 独立按钮 `onSubmitSuccess → refreshNearest`（沿 scope.parent 找 CRUD/data-source） |
 
@@ -43,7 +44,7 @@
 
 **机制（方案 A：view.xml `<view path=... grid=.../>`）**：
 
-1. 头实体 `<form id="view">` 与 `<form id="edit">` 的 `<layout>` 末尾追加 `lines[明细行](2)`（占整行 width=2）
+1. 头实体 `<form id="view">` 与 `<form id="edit">` 的 `<layout>` 末尾追加 `lines[明细行]（2）`（占整行 width=2）
 2. 同 form 的 `<cells>` 内追加 `<cell id="lines"><view path="/erp/{short}/pages/{LineEntity}/{LineEntity}.view.xml" grid="sub-grid-edit"/></cell>`
 3. 行实体的 `XxxLine.view.xml` 内**手写**新增 `<grid id="sub-grid-edit" x:prototype="list" editMode="list-edit">`，列集采用 `bounded-merge` 仅保留子表所需列
 4. 同样手写 `<grid id="sub-grid-view" x:prototype="list" editMode="list-view">` 供头 form `view` 模式使用（只读）
@@ -55,8 +56,8 @@
 
 **裁决依据**：
 - `_dump/nop-app/nop/web/xlib/web.xlib:535-555`（GenInputTable）+ `475-534`（GenDispView 分发）
-- `nop-entropy/nop-wf/nop-wf-web/.../NopWfDefinitionAuth/_gen/_NopWfDefinitionAuth.view.xml:59-72`（codegen 自动生成 sub-grid-edit/sub-grid-view 模式，但仅当实体被反向引用为子表时生成；ERP Line 实体需手写新增）
-- `nop-entropy/nop-rule/nop-rule-web/.../NopRuleDefinition.view.xml:148-150`（消费方 cell 嵌套 `<view path=... grid="sub-grid-view"/>`）
+- `nop-entropy/nop-wf/nop-wf-web/.../NopWfDefinitionAuth/_gen/_NopWfDefinitionAuth.view.xml:59-72` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（codegen 自动生成 sub-grid-edit/sub-grid-view 模式，但仅当实体被反向引用为子表时生成；ERP Line 实体需手写新增）
+- `nop-entropy/nop-rule/nop-rule-web/.../NopRuleDefinition.view.xml:148-150` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（消费方 cell 嵌套 `<view path=... grid="sub-grid-view"/>`）
 
 **方案 B（被否决）**：直接 delta `picker.page.yaml`/`*.page.yaml` 手写 AMIS `input-table` JSON — 绕过 view.xml 抽象，定制散落难维护。
 

@@ -12,8 +12,8 @@
 
 ### A3 已落地的基础设施（本计划复用，不改 ORM）
 
-- **SPI**：`IErpFinIntercompanyTransferBiz`（`erp-fin-dao/.../biz/IErpFinIntercompanyTransferBiz.java`）单方法 `onTransferConfirmed(transferOrderId, fromWarehouseId, toWarehouseId, businessDate, context)` 返回配对凭证 ID 列表。SYNC 同事务。
-- **实现**：`ErpFinIntercompanyTransferBizModel`（`erp-fin-service/.../intercompany/ErpFinIntercompanyTransferBizModel.java`）— config-gate → 解析 warehouse orgId → `resolveLegalEntityRoot(orgId)` 沿 `ErpMdOrganization.parentId` 链向上找首个 `orgType=COMPANY`（含环检测）→ 同法人 skip → 解析转移定价 → 调 generator。
+- **SPI**：`IErpFinIntercompanyTransferBiz`（`erp-fin-dao/.../biz/IErpFinIntercompanyTransferBiz.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->）单方法 `onTransferConfirmed(transferOrderId, fromWarehouseId, toWarehouseId, businessDate, context)` 返回配对凭证 ID 列表。SYNC 同事务。
+- **实现**：`ErpFinIntercompanyTransferBizModel`（`erp-fin-service/.../intercompany/ErpFinIntercompanyTransferBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->）— config-gate → 解析 warehouse orgId → `resolveLegalEntityRoot(orgId)` 沿 `ErpMdOrganization.parentId` 链向上找首个 `orgType=COMPANY`（含环检测）→ 同法人 skip → 解析转移定价 → 调 generator。
 - **配对凭证生成器**：`IntercompanyVoucherGenerator.generatePairedVouchers`（`erp-fin-service/.../intercompany/IntercompanyVoucherGenerator.java:69-112`）— 一笔跨法人交易产 2 凭证（AR 侧 Dr INTERCOMPANY_AR/Cr INTERCOMPANY_REVENUE + AP 侧 Dr INTERCOMPANY_COST/Cr INTERCOMPANY_AP）。经 `GlMappingDimensions.fromOrgId/toOrgId` 调 glMappingResolver 解析科目（fallback 硬编码 1131/5001/1401/2202）。billType = INTERCOMPANY_SALE/INTERCOMPANY_PURCHASE。
 - **转移定价解析器**：`IErpFinTransferPriceResolver`（`erp-fin-dao/.../api/`）+ `ErpFinTransferPriceResolver`（`erp-fin-service/.../posting/`）— 3 策略 COST_PLUS/MARKET/NEGOTIATED + 精确→materialCategoryId→通配 default 优先级链 + 缓存 + validity 窗口。
 - **GL Mapping 维度**：`GlMappingDimensions`（`erp-fin-dao/.../dto/GlMappingDimensions.java:24/26`）含 `fromOrgId`/`toOrgId`；4 INTERCOMPANY_* accountKey 在 `erp-fin/account-key` 字典（L97/101/105/109）。

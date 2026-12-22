@@ -21,7 +21,7 @@
 ## Goals
 
 - 新增 config key：`erp-hr.leave-approver-timeout-hours`（超时阈值，默认 72h）+ `erp-hr.leave-approver-timeout-cron`（调度 cron，空=不调度，对齐 contract-expiry 范式）。
-- 注册调度作业：`erp-hr-leave-approver-timeout.job.yaml`（enabled 默认 false opt-in + cronExpr 默认每日 01:00）+ Job bean `ErpHrLeaveApproverTimeoutJob`（`module-hr/erp-hr-service/.../job/`，镜像 `ErpHrContractExpiryJob`）。
+- 注册调度作业：`erp-hr-leave-approver-timeout.job.yaml`（enabled 默认 false opt-in + cronExpr 默认每日 01:00）+ Job bean `ErpHrLeaveApproverTimeoutJob`（`module-hr/erp-hr-service/.../job/` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->，镜像 `ErpHrContractExpiryJob`）。
 - Job 逻辑（对齐 L2「超时自动转上级或代班人（可配置）」）：扫描 `status=SUBMITTED` 且 `updateTime < now - timeoutHours` 的休假单 → 解析申请员工直接上级（`ErpHrEmployee.superiorId`）→ 更新 `approverId`（转派记录）+ 派发 notify `hr.leave-approver-timeout`（USER_LIST `${superiorUserId}` 插值，context 含休假单/员工/上级信息）→ 幂等（approverId 已 == 上级则跳过，防重复派发）。
 - 兜底裁决：superiorId 为 null → 兜底部门负责人（`ErpHrDepartment.managerId`）或跳过并 LOG.warn（Decision，见 Execution Plan）。
 - 新增 dedicated 测试（job 扫描 + 转派 + notify 落库断言 + 幂等 + config 门控）。

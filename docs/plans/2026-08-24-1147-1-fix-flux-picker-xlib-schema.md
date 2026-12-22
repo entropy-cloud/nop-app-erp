@@ -45,7 +45,7 @@ const openDialog = React.useCallback(() => {
        }
      </c:script>
    ```
-   **关键事实**：无论 view.xml 里写的是什么（`/erp/xlib/control.xlib` 或 `/nop/web/xlib/control.xlib` 或 `/nop/web/xlib/flux-control.xlib`），`nop.web.render-mode=flux` 时 `<controlLib>` 子节点会被强制重写为 `/nop/web/xlib/flux-control.xlib`。文档依据：`docs-for-ai/02-core-guides/flux-rendering.md` line 36「view 模型级别的 post-extends：在 XDSL view 模型加载期，检测到 `renderMode == 'flux'` 后...将其内容从 `/nop/web/xlib/control.xlib` 重写为 `/nop/web/xlib/flux-control.xlib`」。
+   **关键事实**：无论 view.xml 里写的是什么（`/erp/xlib/control.xlib` 或 `/nop/web/xlib/control.xlib` 或 `/nop/web/xlib/flux-control.xlib`），`nop.web.render-mode=flux` 时 `<controlLib>` 子节点会被强制重写为 `/nop/web/xlib/flux-control.xlib`。文档依据：`../nop-entropy/docs-for-ai/02-core-guides/flux-rendering.md` line 36「view 模型级别的 post-extends：在 XDSL view 模型加载期，检测到 `renderMode == 'flux'` 后...将其内容从 `/nop/web/xlib/control.xlib` 重写为 `/nop/web/xlib/flux-control.xlib`」。
 3. **`/Users/abc/app/nop-entropy/nop-frontend-support/nop-web/src/main/resources/_vfs/nop/web/xlib/flux-web/impl_GenForm.xpl:14`**：加载 `viewModel.controlLib || '/nop/web/xlib/flux-control.xlib'`——前一步的自动重写保证了这里**永远是 `flux-control.xlib`**。
 4. **`flux-control.xlib`**：75 个 tag（含 edit-relation / edit-roleId / edit-userId / edit-ref-id / edit-ref-ids 等 picker tag），定义在 `/Users/abc/app/nop-entropy/nop-frontend-support/nop-web/src/main/resources/_vfs/nop/web/xlib/flux-control.xlib:854-1013`。
 5. **`flux-control.xlib` 当前的 picker tag 输出**：抽样 JSON（`/var/folders/lv/yfm8thx903d6bnjjz9c4m_mm0000gn/T/erp-md-material.flux.json`，来自 `ErpFluxDiffDemoTest.dumpErpMdMaterialAmisVsFlux`）证实 picker schema 含 AMIS 关键字 `source` / `joinValues` / `extractValue` / `pickerSchema`——这是 flux-control.xlib 的当前实现输出（`/Users/abc/app/nop-entropy/nop-frontend-support/nop-web/src/main/resources/_vfs/nop/web/xlib/flux-control.xlib:854-878` 的 `edit-relation`）。
@@ -122,7 +122,7 @@ Phase 1 `ErpPickerSchemaContractTest` 对 5 个不同域页面（master-data / p
 - Owner Docs:
   - `docs/design/picker-patterns.md`（应用层 picker 设计真相）
   - `docs/architecture/view-and-page-strategy.md`（flux-only 决策）
-  - `docs-for-ai/02-core-guides/flux-rendering.md`（**平台机制权威**：x:post-extends 自动重写 controlLib）
+  - `../nop-entropy/docs-for-ai/02-core-guides/flux-rendering.md`（**平台机制权威**：x:post-extends 自动重写 controlLib）
   - `docs-for-ai/06-extensibility/how-to-use-extensibility-in-business-implementation.md`（**delta 路径权威**：`_vfs/_delta/...` + `x:extends="super"`）
   - `docs/analysis/2026-08-03-1232-flux-crud-validation-evidence.md §5 picker 归属裁决`（先例裁决）
   - `docs/plans/2026-08-03-1232-1-flux-crud-migration.md §111`（controlLib 路由事实）

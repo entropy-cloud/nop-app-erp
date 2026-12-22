@@ -1,3 +1,4 @@
+<!-- timeliness: allow reason="规范性机制文档内嵌 gotcha/演进时间线，与机制正文强耦合；历史条目经 WI17 盘点豁免，时间线正文不可迁移（迁移会断开机制上下文）" -->
 # 预算管理(Budget)
 
 > 基线：ORM 3 实体 + postingType=BUDGET 影子凭证范式 + HARD/WARN/NONE 三级预算控制 SPI + 预算对比报表。

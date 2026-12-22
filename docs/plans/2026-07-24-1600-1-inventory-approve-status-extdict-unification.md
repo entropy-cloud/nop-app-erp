@@ -34,7 +34,7 @@
 
 1. **Inventory 列 ext:dict 统一**：5 列 `ext:dict="erp-inv/approve-status"` → `ext:dict="wf/approve-status"`
 2. **ORML 内联 dict 移除**：删除 `<dict name="erp-inv/approve-status">`（不再维护独立 dict 真相源）
-3. **YAML 文件清理**：删除 `erp-inv-meta/.../dict/erp-inv/approve-status.dict.yaml`
+3. **YAML 文件清理**：删除 `erp-inv-meta/.../dict/erp-inv/approve-status.dict.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->
 4. **Java 常量兼容**：补 `ErpInvDaoConstants extends ErpInvDocStatus` 使现有 2 处 `ErpInvDaoConstants.APPROVE_STATUS_*` 引用不中断
 5. **验证**：代码重新生成 + 全仓库构建通过 + checker 基线无回归
 
@@ -60,7 +60,7 @@
 ### Phase 1 — ORM ext:dict 统一 + YAML 文件清理 + Java 常量兼容
 
 Status: completed
-Targets: `module-inventory/model/app-erp-inventory.orm.xml`（1 dict + 5 column ext:dict）、`erp-inv-meta/.../dict/erp-inv/approve-status.dict.yaml`、`ErpInvDaoConstants.java`
+Targets: `module-inventory/model/app-erp-inventory.orm.xml`（1 dict + 5 column ext:dict）、`erp-inv-meta/.../dict/erp-inv/approve-status.dict.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->、`ErpInvDaoConstants.java`
 Skill: `nop-backend-dev`
 
 - Item Types: `Fix`
@@ -148,7 +148,7 @@ Exit Criteria:
 
 ## Closure
 
-Status Note: 两阶段执行完成（2026-07-24）。Phase 1：ORM 内联 dict `erp-inv/approve-status` 移除（`app-erp-inventory.orm.xml`）+ 5 列 `ext:dict` 统一到 `wf/approve-status`（ErpInvStockMove/TransferReq/StockTake/StockAdjust/LandedCost）+ `erp-inv-meta/.../erp-inv/approve-status.dict.yaml` 删除 + `ErpInvDaoConstants extends _ErpInvDaoConstants, ErpInvDocStatus` 兼容（dict 常量移除后 2 处 `ErpInvDaoConstants.APPROVE_STATUS_*` 引用经继承链解析）。Phase 2：`mvn clean install -DskipTests` 全 154 模块 BUILD SUCCESS（codegen 增量重新生成 `_app.orm.xml` 0 处 `erp-inv/approve-status` + 5 处 `wf/approve-status`；`_ErpInvDaoConstants.java` APPROVE_STATUS_* 常量已消失）；`mvn test -pl module-inventory/erp-inv-service` Tests run: 114, Failures: 0, Errors: 0, Skipped: 0（含 `TestErpInvConcurrentDeduct:303` 常量引用通过继承链解析）；`bash docs/audits/nop-compliance-checker.sh` 全 16 规则无回归（本次改动仅触及 ORM 元数据/YAML/常量接口 extends 子句，对 Java 反模式命中零增量；实测 R3=5、R2b=314、R2d=27、R2c=1065）。文档对齐：父计划 0930-2 §Deferred「ORM ext:dict 引用统一」inventory 子项标 RELEASED by 本计划；审计 §F2 解决状态 + 闭包项 #3 更新（inventory approve-status 闭合，doc-status 7 域合并仍 Deferred）。`find module-* -name approve-status.dict.yaml`=0（inventory per-domain 已彻底删除）。独立结束审计已运行并通过（2026-07-24，独立冷重播子代理，逐项语义复核见 §Closure Audit Evidence）。
+Status Note: 两阶段执行完成（2026-07-24）。Phase 1：ORM 内联 dict `erp-inv/approve-status` 移除（`app-erp-inventory.orm.xml`）+ 5 列 `ext:dict` 统一到 `wf/approve-status`（ErpInvStockMove/TransferReq/StockTake/StockAdjust/LandedCost）+ `erp-inv-meta/.../erp-inv/approve-status.dict.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> 删除 + `ErpInvDaoConstants extends _ErpInvDaoConstants, ErpInvDocStatus` 兼容（dict 常量移除后 2 处 `ErpInvDaoConstants.APPROVE_STATUS_*` 引用经继承链解析）。Phase 2：`mvn clean install -DskipTests` 全 154 模块 BUILD SUCCESS（codegen 增量重新生成 `_app.orm.xml` 0 处 `erp-inv/approve-status` + 5 处 `wf/approve-status`；`_ErpInvDaoConstants.java` APPROVE_STATUS_* 常量已消失）；`mvn test -pl module-inventory/erp-inv-service` Tests run: 114, Failures: 0, Errors: 0, Skipped: 0（含 `TestErpInvConcurrentDeduct:303` 常量引用通过继承链解析）；`bash docs/audits/nop-compliance-checker.sh` 全 16 规则无回归（本次改动仅触及 ORM 元数据/YAML/常量接口 extends 子句，对 Java 反模式命中零增量；实测 R3=5、R2b=314、R2d=27、R2c=1065）。文档对齐：父计划 0930-2 §Deferred「ORM ext:dict 引用统一」inventory 子项标 RELEASED by 本计划；审计 §F2 解决状态 + 闭包项 #3 更新（inventory approve-status 闭合，doc-status 7 域合并仍 Deferred）。`find module-* -name approve-status.dict.yaml`=0（inventory per-domain 已彻底删除）。独立结束审计已运行并通过（2026-07-24，独立冷重播子代理，逐项语义复核见 §Closure Audit Evidence）。
 
 Closure Audit Evidence:
 

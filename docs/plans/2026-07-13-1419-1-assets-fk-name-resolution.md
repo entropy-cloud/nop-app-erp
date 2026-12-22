@@ -86,7 +86,7 @@ No infra prereqs beyond existing baseline。零端口/环境变量/密钥/外部
 ### Phase 1 - 核心资产实体 FK 名称解析（Asset/AssetCategory/Disposal/DepreciationSchedule/ValueAdjustment/Capitalization）
 
 Status: completed
-Targets: `module-assets/erp-ast-meta/.../ErpAst{Asset,AssetCategory,Disposal,DepreciationSchedule,ValueAdjustment,AssetCapitalization}/ErpAst*.xmeta`；`module-assets/erp-ast-service/.../entity/ErpAst*BizModel.java`；`module-assets/erp-ast-web/.../ErpAst*/ErpAst*.view.xml`
+Targets: `module-assets/erp-ast-meta/.../ErpAst{Asset,AssetCategory,Disposal,DepreciationSchedule,ValueAdjustment,AssetCapitalization}/ErpAst*.xmeta`；`module-assets/erp-ast-service/.../entity/ErpAst*BizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->；`module-assets/erp-ast-web/.../ErpAst*/ErpAst*.view.xml`
 Skill: `nop-frontend-dev`、`nop-backend-dev`
 
 - Item Types: `Decision | Add`

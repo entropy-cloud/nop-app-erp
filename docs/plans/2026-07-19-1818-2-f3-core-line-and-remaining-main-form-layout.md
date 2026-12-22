@@ -192,7 +192,7 @@ Exit Criteria:
 
 Status: completed
 Targets:
-- Line（8）: `module-purchase/erp-pur-web/.../pages/ErpPur{Order,Receive,Invoice,Payment,Return,Requisition,Quotation,Rfq}Line/ErpPur*Line.view.xml`
+- Line（8）: `module-purchase/erp-pur-web/.../pages/ErpPur{Order,Receive,Invoice,Payment,Return,Requisition,Quotation,Rfq}Line/ErpPur*Line.view.xml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->
 - 主实体（3）: `ErpPurRfq.view.xml` / `ErpPurQuotation.view.xml` / `ErpPurSupplierPriceList.view.xml`
 
 Skill: `nop-frontend-dev`

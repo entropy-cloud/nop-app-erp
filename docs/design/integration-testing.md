@@ -1,3 +1,4 @@
+<!-- timeliness: allow reason="规范性机制文档内嵌 gotcha/演进时间线，与机制正文强耦合；历史条目经 WI17 盘点豁免，时间线正文不可迁移（迁移会断开机制上下文）" -->
 # 集成测试用例设计（系统级黄金路径回归套件）
 
 > **来源**：`docs/backlog/integration-test-roadmap.md` M0.1 工作项规格（v3）
@@ -153,7 +154,7 @@
 
 1. **①勘误落盘**（既有义务）：在本文档对应用例的「实施期勘误登记」块记录实仓行为与差距。
 2. **②bugs/backlog 路由**（新增）：判定差距性质——
-   - **设计为准的实现缺口**（owner doc 语义正确、实仓缺失/错误）→ `docs/bugs/YYYY-MM-DD-slug.md` 登记（机制/证据/影响面/修复/successor 触发条件）或路由修复 plan；不能立即修复的须具名 successor 触发条件，禁止匿名延迟；
+   - **设计为准的实现缺口**（owner doc 语义正确、实仓缺失/错误）→ `docs/bugs/YYYY-MM-DD-slug.md` 登记（机制/证据/影响面/修复/successor 触发条件）或路由修复 plan；不能立即修复的须具名 successor 触发条件，禁止匿名延迟； <!-- doc-ref: example reason="命名示例，非现存文件" -->
    - **实现为准的设计漂移**（实仓行为合理/既定架构裁决、owner doc 需修正确认）→ owner doc 修正或显式确认注记，勘误条目升级为正式裁决记录（含证据回链）。
 3. **③测试遮蔽处 `workaround-for` 标注**（新增）：当用例以 fixture/断言/自包含建数**吸收了生产缺口**才能通过（即移除后测试将暴露生产行为差异）时，该遮蔽处必须标注 `workaround-for: <缺陷/差距标识>`（bugs 文件名或裁决记录指针），说明遮蔽仅为快照/流程稳定性、非生产必需。零标注的遮蔽 = 把生产缺陷钉死为期望行为（禁止）。
 
@@ -503,7 +504,7 @@
 
 #### C18 合同生命周期与返利计提结算
 
-> **实施期勘误登记（2026-08-24，B9）**：(1) **返利动作宿主漂移**——runAccrual/postSettlement 宿主 = `ErpCtRebateAgreement__runAccrual`/`ErpCtRebateSettlement__postSettlement`（设计原文写 ErpCtContract__runAccrual/postSettlement；合同实体无此两动作）。(2) **terminate 两阶段**——terminate 不改合同状态（生成 PENDING 法务记录，RC-R1.34），TERMINATED 由 `approveTermination(recordId)` 达成；recordId 须按 `TestErpCtContractRebate.pendingTerminationRecordId` 先例查询（approvalMatrixId=null + PENDING 判别）；法务守卫 approverId = seed `role-ct-approver`（nop_auth_user id 19 / role 合同审批人），须以该身份驱动。(3) **六动作连续序列不可执行**——amend（ACTIVE→DRAFT）后 suspend 守卫要求 ACTIVE，实施期以 `rejectAmend`（DRAFT→ACTIVE 恢复，v1 SIGNED 重挂 current）补全 amend 回路后再 suspend/resume/terminate；设计「submit→activate→amend→suspend/resume/terminate」为无回路单序列假设勘误。(4) **结算 credit memo 口径**——postSettlement 生成跨域负额 AR 发票（`CT-REBATE-{settlementId}`，totalAmount=-2000、DRAFT/UNSUBMITTED，O-4 豁免直接持久化不经审批管道）**非已过账凭证**；计提翻转 = 未结算计提行标记 isSettled=true + settledDate，**无红字反向分录**——设计「负额发票/凭证生成 + 计提行翻转红字同向取负」以实仓行为为准勘误。**分诊裁决（2026-08-25，plan 0330-3 Phase 3）：实现为准的设计漂移（owner doc 修正确认），非实现缺口**——owner doc `contract/volume-discount.md` §结算流程本就记载「负额发票**经 IDaoProvider 直接持久化** + 贷项发票**后续**走 purchase/sales 域标准审核过账流程（红字凭证） + Settlement→POSTED + isSettled→true」，实仓逐项一致（发票 orgId 透传 agreement、结算状态机 DRAFT→POSTED 与 owner doc status dict 一致）；「凭证生成 + 红字同向取负」为**本用例层 1 期望的过度表述**（owner doc 从未承诺结算时点产凭证或在计提行上取负——红字凭证来自贷项发票**后续**标准审批过账，该路径可达且无负额阻断守卫，负额先例 = SALES_RETURN 负 AR 辅助账/ReceiptSettler negate）；架构层裁决已在位 = `architecture/posting-exemptions.md` §ErpCtRebateSettlementBizModel（风险「DRAFT/UNSUBMITTED 直接生成」+ 补偿「须人工审核后提交审批」+ 具名 successor 收敛条件「purchase/sales 提供 purpose-built createCreditMemo 时收敛为 I*Biz 调用」）。无 bugs 登记义务（无生产缺陷）；测试断言为文档化既定行为、无遮蔽，无 workaround-for 义务。(5) **config 门控**——`ErpCtConfigs` 的 erp-ct.rebate-enabled/auto-settle/accrual-method/settlement-mode 四键在 runAccrual/postSettlement 路径零消费（声明未接线），运行门控 = 协议实体 status=ACTIVE，用例无需 @NopTestProperty。(6) **计提金额口径**——PERIOD_END 聚合协议期间（startDate..asOfDate）已过账 AR 发票 totalAmountWithTax（含税口径）只读求和，按累计命中阶梯整额 × rebatePercent（RebateEngine scale=2 HALF_UP）；seed 客户 1 已含过账发票 SINV-2026-001（2026-07-06，1130）——用例协议 startDate 取 2026-07-07 隔离聚合窗口（自包含）。B9 实施证据：`TestErpC18CtLifecycleRebate`。
+> **实施期勘误登记（2026-08-24，B9）**：(1) **返利动作宿主漂移**——runAccrual/postSettlement 宿主 = `ErpCtRebateAgreement__runAccrual`/`ErpCtRebateSettlement__postSettlement`（设计原文写 ErpCtContract__runAccrual/postSettlement；合同实体无此两动作）。(2) **terminate 两阶段**——terminate 不改合同状态（生成 PENDING 法务记录，RC-R1.34），TERMINATED 由 `approveTermination(recordId)` 达成；recordId 须按 `TestErpCtContractRebate.pendingTerminationRecordId` 先例查询（approvalMatrixId=null + PENDING 判别）；法务守卫 approverId = seed `role-ct-approver`（nop_auth_user id 19 / role 合同审批人），须以该身份驱动。(3) **六动作连续序列不可执行**——amend（ACTIVE→DRAFT）后 suspend 守卫要求 ACTIVE，实施期以 `rejectAmend`（DRAFT→ACTIVE 恢复，v1 SIGNED 重挂 current）补全 amend 回路后再 suspend/resume/terminate；设计「submit→activate→amend→suspend/resume/terminate」为无回路单序列假设勘误。(4) **结算 credit memo 口径**——postSettlement 生成跨域负额 AR 发票（`CT-REBATE-{settlementId}`，totalAmount=-2000、DRAFT/UNSUBMITTED，O-4 豁免直接持久化不经审批管道）**非已过账凭证**；计提翻转 = 未结算计提行标记 isSettled=true + settledDate，**无红字反向分录**——设计「负额发票/凭证生成 + 计提行翻转红字同向取负」以实仓行为为准勘误。**分诊裁决（2026-08-25，plan 0330-3 Phase 3）：实现为准的设计漂移（owner doc 修正确认），非实现缺口**——owner doc `contract/volume-discount.md` §结算流程本就记载「负额发票**经 IDaoProvider 直接持久化** + 贷项发票**后续**走 purchase/sales 域标准审核过账流程（红字凭证） + Settlement→POSTED + isSettled→true」，实仓逐项一致（发票 orgId 透传 agreement、结算状态机 DRAFT→POSTED 与 owner doc status dict 一致）；「凭证生成 + 红字同向取负」为**本用例层 1 期望的过度表述**（owner doc 从未承诺结算时点产凭证或在计提行上取负——红字凭证来自贷项发票**后续**标准审批过账，该路径可达且无负额阻断守卫，负额先例 = SALES_RETURN 负 AR 辅助账/ReceiptSettler negate）；架构层裁决已在位 = `docs/architecture/posting-exemptions.md` §ErpCtRebateSettlementBizModel（风险「DRAFT/UNSUBMITTED 直接生成」+ 补偿「须人工审核后提交审批」+ 具名 successor 收敛条件「purchase/sales 提供 purpose-built createCreditMemo 时收敛为 I*Biz 调用」）。无 bugs 登记义务（无生产缺陷）；测试断言为文档化既定行为、无遮蔽，无 workaround-for 义务。(5) **config 门控**——`ErpCtConfigs` 的 erp-ct.rebate-enabled/auto-settle/accrual-method/settlement-mode 四键在 runAccrual/postSettlement 路径零消费（声明未接线），运行门控 = 协议实体 status=ACTIVE，用例无需 @NopTestProperty。(6) **计提金额口径**——PERIOD_END 聚合协议期间（startDate..asOfDate）已过账 AR 发票 totalAmountWithTax（含税口径）只读求和，按累计命中阶梯整额 × rebatePercent（RebateEngine scale=2 HALF_UP）；seed 客户 1 已含过账发票 SINV-2026-001（2026-07-06，1130）——用例协议 startDate 取 2026-07-07 隔离聚合窗口（自包含）。B9 实施证据：`TestErpC18CtLifecycleRebate`。
 
 - **业务目标**：合同闭环——合同生命周期 6 动作 → 版本/签署 → 返利计提 → 返利结算（跨域负额 credit memo + 计提翻转）。复杂度判据：跨 3 域 + 状态机 + 过账 ✓。
 - **前置**：`[seed]` 客户/物料 + `[自包含]` 合同（含返利条款）+ 销售发票。
@@ -665,11 +666,11 @@
 
 | 锚点 | 文件 | 行号 |
 |------|------|------|
-| JunitAutoTestCase 硬编码 @ExtendWith | `nop-entropy/nop-autotest/nop-autotest-junit/.../JunitAutoTestCase.java` | :29 |
+| JunitAutoTestCase 硬编码 @ExtendWith | `nop-entropy/nop-autotest/nop-autotest-junit/.../JunitAutoTestCase.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> | :29 |
 | 缺 @NopTestConfig 抛异常 | 同上 | :83-85 |
 | RECORDING 分支（setLocalDb(testConfig.localDb()) + tableInit=false） | 同上 | :110-116 |
 | CHECKING 分支（硬编码 localDb=true + tableInit=true） | 同上 | :117-126 |
-| configLocalDb（in-memory H2 + 随机 UUID） | `nop-entropy/nop-autotest/nop-autotest-core/.../AutoTestCase.java` | :190-197 |
+| configLocalDb（in-memory H2 + 随机 UUID） | `nop-entropy/nop-autotest/nop-autotest-core/.../AutoTestCase.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> | :190-197 |
 | per-method container.restart() | 同上 | :211-225 |
 | createTables 只建 input/output 涉及表 | `.../execute/AutoTestCaseDataBaseInitializer.java` | :90-109 |
 | 宿主模式（手动初始化 + 文件 H2 fresh 清理） | `app-erp-all/src/test/java/io/nop/app/all/auth/TestAuthSeedLoadingProof.java` | :37-56 |

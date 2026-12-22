@@ -32,7 +32,7 @@
 |---|---|---|
 | sales / purchase / inventory / finance / assets / projects / manufacturing / maintenance / quality / master-data | **已设计**（见下方 §1-§9 + 主数据看板） | 10 看板已在本文定义，指标可追溯到实体 |
 | crm | **产品基线外** | 触发条件：CRM 深化部署（线索漏斗转化率/活动达成/营销 ROI 看板）。当前 CRM 域有完整数据模型与状态机，看板为后续范围 |
-| cs | **已落地**（客服绩效看板，2026-08-26 活仓更正） | `ErpCsQualityDashboard`（SLA 达成率/超时数/平均解决与首响时长/团队 SLA 排名/客服 CSAT-NPS-CES 明细）已随 CS 域深化落地（BizModel + 页面 + 菜单 + 集成测试，`module-cs/erp-cs-service/.../ErpCsQualityDashboardBizModel.java`）——原「产品基线外」表述系扩展域看板落地前的陈旧快照。KPI 口径已登记入下方「KPI 度量目录」§CS |
+| cs | **已落地**（客服绩效看板，2026-08-26 活仓更正） | `ErpCsQualityDashboard`（SLA 达成率/超时数/平均解决与首响时长/团队 SLA 排名/客服 CSAT-NPS-CES 明细）已随 CS 域深化落地（BizModel + 页面 + 菜单 + 集成测试，`module-cs/erp-cs-service/.../ErpCsQualityDashboardBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->）——原「产品基线外」表述系扩展域看板落地前的陈旧快照。KPI 口径已登记入下方「KPI 度量目录」§CS |
 | hr | **产品基线外** | 触发条件：HR 深化部署（人头/薪酬成本/考勤异常/招聘漏斗看板）。当前 HR 域有员工/薪酬/考勤数据，看板为后续范围 |
 | aps | **产品基线外** | 触发条件：APS 深化部署（排产利用率/订单准时率/瓶颈工作中心看板）。APS 排产结果可复用 manufacturing 看板的工单准时率指标 |
 | contract | **产品基线外** | 触发条件：合同深化部署（到期/续约/执行率/用量计费看板） |

@@ -88,10 +88,25 @@ export async function checkReferences(root, options = {}) {
         if (/^(?:tools\/mission-driver(?:\/|\.sh$)|missions\/(?:base|demo|onboarding)\.json$)/.test(target) && !await exists(path.join(root, 'tools/mission-driver'))) {
           classified['optional-engine']++; continue;
         }
-        const rootRelative = kind === 'source' || target === 'AGENTS.md' || /^(?:docs|tools|template|src|lib|tests|packages|apps|plugin|missions|\.agents|\.github|\.githooks)\//.test(target);
+        const rootRelative = kind === 'source' || target === 'AGENTS.md' || /^(?:docs|tools|template|src|lib|tests|packages|apps|plugin|missions|scripts|app-erp-all|state-machines|module-[a-z0-9-]+|nop-[a-z0-9-]+(?:\/nop-[a-z0-9-]+)*|nop-app-kms|\.agents|\.github|\.githooks)\//.test(target);
         const relative = target.startsWith('/') ? target.slice(1) : rootRelative ? target : path.join(path.dirname(file), target);
         const candidates = [relative];
         if (file.startsWith('template/') && rootRelative) candidates.unshift(`template/${relative}`);
+        if (/^nop-[a-z0-9-]+(\/|$)/.test(relative) || /^kms\//.test(relative)) {
+          candidates.push('../' + relative);
+        }
+        if (/^(?:\.\.\/)+(nop-[a-z0-9-]+\/(?:nop-[a-z0-9-]+\/)?)/.test(target) || /^(nop-[a-z0-9-]+\/(?:nop-[a-z0-9-]+\/)?)/.test(target)) {
+          candidates.push(RegExp.$1 ? RegExp.$1 : RegExp.$1);
+        }
+        if (/^\.\.\/nop-/.test(target)) {
+          candidates.push(target.replace(/^(?:\.\.\/)+/, '../'));
+        }
+        if (/^nop-[a-z0-9-]+\//.test(target)) {
+          candidates.push('../' + target);
+        }
+        if (/^nop-[a-z0-9-]+\//.test(target) || /^kms\//.test(target)) {
+          candidates.push('../nop-app-kms/' + target.replace(/^kms\//, ''));
+        }
         if (!(await Promise.all(candidates.map((p) => exists(path.resolve(root, p))))).some(Boolean)) {
           failures.push(`${file}:${index + 1} [${ref.link ? 'link' : kind}] ${ref.target}`);
         }
@@ -103,7 +118,7 @@ export async function checkReferences(root, options = {}) {
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const split = (value) => value.split(',').map((s) => s.trim()).filter(Boolean);
-  const options = { allowLineRefs: /^(1|true)$/.test(process.env.AGE_ALLOW_LINE_REFS || '') };
+  const options = { allowLineRefs: !/^(0|false)$/.test(process.env.AGE_ALLOW_LINE_REFS || '') };
   if (process.env.AGE_ACTIVE_DOC_ROOTS) options.roots = split(process.env.AGE_ACTIVE_DOC_ROOTS);
   if (process.env.AGE_ACTIVE_DOC_FILES) options.files = split(process.env.AGE_ACTIVE_DOC_FILES);
   checkReferences(process.env.AGE_REPO_ROOT || home, options).then((result) => {

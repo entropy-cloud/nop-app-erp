@@ -12,7 +12,7 @@
 - 25 个 `report/*.page.yaml`（无 flux 孪生，活页）× 各 2 个 `actionType: download` + `api:` 惰性下载按钮（XLSX/PDF），flux 模式下全部种子报表下载不可用。flux 内置 `download` 动作（`flux-core/src/constants.ts:54`）Form 1（`{api:{...}}`，responseType 强制 blob；实现于 `packages/flux-runtime/src/runtime-action-helpers.ts:337-388`，Form 1 分发 :373-388）与页面现有 `api:{url,method,data}` 形状直接同构。
 - 手写页活面 `level: primary/danger` 为 flux button 不存在的死 prop（flux 用 `variant`，danger→destructive）：危险按钮无红色、主按钮无强调（grep `level: danger|level: primary` 命中 16 文件，含部分死文件须剔除）。
 - select `labelField`/`valueField` 死 prop 3 处活面（disposal-wizard :38-43、lead-conversion :43-47,:89-90），富标签意图未实现。
-- `_tmp/flux-page-validation-report.json`（2026-10-05 新鲜）：上述接线面每按钮 3 条 actionType/action/args unknown-property 交叉印证。
+- `_tmp/flux-page-validation-report.json` <!-- doc-ref: example reason="运行期产物，不入仓库" -->（2026-10-05 新鲜）：上述接线面每按钮 3 条 actionType/action/args unknown-property 交叉印证。
 
 ## Goals
 

@@ -1,6 +1,6 @@
 # 定制需求 → 定制点决策矩阵（decision-matrix）
 
-> 归属：`erp-dev-guide/README.md`。需求先经 `../../erp-impl-guide/recipes.md` 排除纯配置答案，再查本表。手段编号对应 README 索引表。
+> 归属：[[erp-dev-guide/README.md](README.md)](README.md)。需求先经 `../erp-impl-guide/recipes.md` 排除纯配置答案，再查本表。手段编号对应 README 索引表。
 
 | 定制需求 | 首选手段 | 备选 | 关键约束 |
 |---|---|---|---|
@@ -18,7 +18,7 @@
 | 裁剪/引入业务域 | G 模块化组装 | — | DAG 依赖方向不可反向 |
 | 行业差异化能力包 | G 垂直扩展工程 + B Delta | — | 独立 Maven 工程，不污染基线 |
 | 多租户页面/配置差异 | H 租户层 | B 多 deltaDir | — |
-| 字典选项值、参数开关、科目映射、编码规则 | **回退到配置** | `../../erp-impl-guide/` | 最低成本手段优先 |
+| 字典选项值、参数开关、科目映射、编码规则 | **回退到配置** | `../erp-impl-guide/` | 最低成本手段优先 |
 
 ## 使用纪律
 

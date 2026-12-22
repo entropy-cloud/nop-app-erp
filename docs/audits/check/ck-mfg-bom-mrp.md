@@ -37,7 +37,7 @@
 
 ### P2-CK-mfg2-004（D6）MRP 消费预测行不过滤 warehouseId——仓级预测行被 MRP 与 DRP 双引擎重复计入需求，MRP 毛需求虚高
 
-- **控制点**：`app/erp/mfg/service/mrp/DemandAggregator.java#collectForecastDemands`（L189-195：行查询仅 `in("forecastId", headIds)` + 区间相交两过滤，**无 `eq("warehouseId", null)` 产品级行过滤**；L198-228 全量按物料聚合 forecastQty）对照契约两源——ORM `app-erp-manufacturing.orm.xml` L1075 列注释「仓库（可选，**空=产品级 MRP 消费，填=仓级 DRP 消费**）」+ `module-drp/erp-drp-service/.../DrpDemandAggregator.java#indexForecastByMaterialWarehouse`（L146-147：`lq.addFilter(ne("warehouseId", null));` 注释「仅消费仓级预测（warehouseId 非空），**产品级（warehouseId 为 null）由 MRP 消费**」——`ne(name,null)`=IS NOT NULL 平台语义实证）
+- **控制点**：`app/erp/mfg/service/mrp/DemandAggregator.java#collectForecastDemands`（L189-195：行查询仅 `in("forecastId", headIds)` + 区间相交两过滤，**无 `eq("warehouseId", null)` 产品级行过滤**；L198-228 全量按物料聚合 forecastQty）对照契约两源——ORM `app-erp-manufacturing.orm.xml` L1075 列注释「仓库（可选，**空=产品级 MRP 消费，填=仓级 DRP 消费**）」+ `module-drp/erp-drp-service/.../DrpDemandAggregator.java#indexForecastByMaterialWarehouse` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（L146-147：`lq.addFilter(ne("warehouseId", null));` 注释「仅消费仓级预测（warehouseId 非空），**产品级（warehouseId 为 null）由 MRP 消费**」——`ne(name,null)`=IS NOT NULL 平台语义实证）
 - **证据**：一条 `warehouseId=W1, forecastQty=100` 的预测行：DRP 聚合器按 (material,W1) 消费 → W1 补货 ~100；MRP 聚合器同样消费（产品级聚合含仓级行）→ 同物料毛需求 +100 → 净需求 → 采购/工单建议。两计划均释放时**同一预测被补两次**。仅产品级行（warehouseId=null）时无问题；混合使用（列设计明确支持「同时服务 MRP/DRP」）即触发。
 - **问题**：模型真相源（ORM 列注释）与 DRP 侧实现均声明「填=仓级 DRP 消费」，MRP 侧违反分工；owner doc `mrp.md` L43「warehouseId 留空（MRP 为产品级需求）」仅描述自身输出行、未裁决输入过滤——按 §检查纪律记为「确认问题 + 需求分歧注记」（若业务意图是 MRP 聚合一切预测行，则需修订 ORM 列注释与 DRP javadoc 的分工声明）。
 - **建议修复方向**：`collectForecastDemands` 行查询补 `eq("warehouseId", null)`（与 DRP 的 `ne` 对偶）；或三处契约（ORM 注释/DRP javadoc/mrp.md）统一裁决「MRP 全量聚合」并改其余两处。

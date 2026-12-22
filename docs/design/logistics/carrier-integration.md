@@ -2,7 +2,7 @@
 
 ## 目的
 
-详细说明承运商网关（Carrier Gateway）的 SPI 三层架构、承运商接入流程、异步派发与重试机制、追踪回调与比价（Rate Shopping）设计。本设计是 `logistics/README.md` §SPI 契约的实施级深化。
+详细说明承运商网关（Carrier Gateway）的 SPI 三层架构、承运商接入流程、异步派发与重试机制、追踪回调与比价（Rate Shopping）设计。本设计是 `docs/design/logistics/README.md` §SPI 契约的实施级深化。
 
 ---
 
@@ -488,9 +488,9 @@ Registry 遍历所有激活且有 Client 的承运商
 
 ## 参考
 
-- `logistics/README.md` §SPI 契约（三层 SPI 总述）
-- `logistics/state-machine.md`（发运单状态机，含网关异常处理）
-- `logistics/use-cases.md`（用例说明）
+- `docs/design/logistics/README.md` §SPI 契约（三层 SPI 总述）
+- `docs/design/logistics/state-machine.md`（发运单状态机，含网关异常处理）
+- `docs/design/logistics/use-cases.md`（用例说明）
 - `model/app-erp-logistics.orm.xml`（权威 ORM 模型）
-- `architecture/integration-pattern.md`（Webhook 入站签名验证）
+- `docs/architecture/integration-pattern.md`（Webhook 入站签名验证）
 - `docs/analysis/2026-06-30-0001-advanced-scenario-design-comparison.md` §3.2（设计依据）

@@ -87,7 +87,7 @@
 
 | 组件 | 文件:行 | 审计状态 |
 |---|---|---|
-| 控制入口 `IErpFinBudgetControlBiz.check` | `module-finance/erp-fin-service/.../service/budget/ErpFinBudgetControlBiz.java` check:62-104 | ✅ |
+| 控制入口 `IErpFinBudgetControlBiz.check` | `module-finance/erp-fin-service/.../service/budget/ErpFinBudgetControlBiz.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> check:62-104 | ✅ |
 | 三通道余量公式 `available = budgetBalance − actualBalance − commitmentBalance` | `ErpFinBudgetControlBiz.java` :78-81（budgetBalance=BUDGET 通道 :78 / actualBalance=非 BUDGET 非 COMMITMENT 通道 :79 / commitmentBalance=COMMITMENT 通道 :80 / available 三项式 :81） | ✅ 显式三通道分离（P1-MA2-084 已 fix） |
 | 通道过滤 `applyPostingTypeFilter` | `ErpFinBudgetControlBiz.java` :151-167（BUDGET `eq` :154 / COMMITMENT `eq` :157 / ACTUAL=`isNull OR notIn(BUDGET,COMMITMENT)` :162-164） | ✅ actual 通道排除 COMMITMENT |
 | HARD 拦截（抛异常） | `ErpFinBudgetControlBiz.java` :88-95（`ERR_BUDGET_EXCEEDED` NopException + writeControlLog BLOCKED） | ✅ |
@@ -101,7 +101,7 @@
 
 | 组件 | 文件:行 | 审计状态 |
 |---|---|---|
-| 审批→生成 BUDGET 凭证 | `module-finance/erp-fin-service/.../service/budget/BudgetVoucherGenerator.java` generate:53-73（按 periodId 分组每组一凭证 :58-64） | ✅ |
+| 审批→生成 BUDGET 凭证 | `module-finance/erp-fin-service/.../service/budget/BudgetVoucherGenerator.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> generate:53-73（按 periodId 分组每组一凭证 :58-64） | ✅ |
 | 凭证写库（postingType=BUDGET） | `BudgetVoucherGenerator.java` writeBudgetVoucher:97-180（`setPostingType(POSTING_TYPE_BUDGET)` :126 / 借贷按 subject.direction resolveDcDirection :207-210 / DrCr 行 :151-153 / 业财回链 billType=BUDGET_VOUCHER_BILL_TYPE billCode=scenario.code :172-177） | ✅ |
 | 作废→红冲 BUDGET 凭证 | `BudgetVoucherGenerator.java` reverse:79-95（按 billCode=scenario.code 反查 :80 / 逐张红字冲销 :82-93 / 原凭证 isReversed=true :89） | ✅ |
 | 红字行金额取负 | `BudgetVoucherGenerator.java` toFact（VoucherLine 分支）:193-202（`amount.negate()` :200） | ✅ |
@@ -111,8 +111,8 @@
 
 | 组件 | 文件:行 | 审计状态 |
 |---|---|---|
-| 承付门面 SPI `IErpFinBudgetCommitmentBiz` | `module-finance/erp-fin-service/.../service/budget/ErpFinBudgetCommitmentBizModel.java` commit:55-78 / release:81-99 / releaseIfPresent:104-115 / isCommitmentEnabled:117-119 | ✅ |
-| commit→生成 COMMITMENT 凭证 | `module-finance/erp-fin-service/.../service/budget/CommitmentVoucherGenerator.java` generateCommitment:61-68 | ✅ |
+| 承付门面 SPI `IErpFinBudgetCommitmentBiz` | `module-finance/erp-fin-service/.../service/budget/ErpFinBudgetCommitmentBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> commit:55-78 / release:81-99 / releaseIfPresent:104-115 / isCommitmentEnabled:117-119 | ✅ |
+| commit→生成 COMMITMENT 凭证 | `module-finance/erp-fin-service/.../service/budget/CommitmentVoucherGenerator.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> generateCommitment:61-68 | ✅ |
 | release→红冲 COMMITMENT 凭证 | `CommitmentVoucherGenerator.java` reverseCommitment:77-94（按 billType+billCode 反查 :79 / 逐张红冲 :81-93 / 原凭证 isReversed=true :88） | ✅ |
 | 重复 release 守卫 | `ErpFinBudgetCommitmentBizModel.java` release:88-92（`hasUnreversedCommitment=false` → `ERR_BUDGET_COMMITMENT_ALREADY_RELEASED`）+ `CommitmentVoucherGenerator.hasUnreversedCommitment`:97-105 | ✅ |
 | billType 派发（PO/SO 隔离） | `CommitmentVoucherGenerator.java` resolveCommitmentBillType:112-117（PURCHASE_ORDER→PURCHASE_ORDER_COMMITMENT / SALES_ORDER→SALES_ORDER_COMMITMENT / 未知回退采购） | ✅ |
@@ -123,10 +123,10 @@
 
 | 钩子 | 文件:行 | 审计状态 |
 |---|---|---|
-| #1 commit（PO approve 后置） | `module-purchase/erp-pur-service/.../service/processor/ErpPurOrderProcessor.java` runCommitmentCommitHook:197-211（config-gate :198 / `budgetCommitmentBiz.commit(PURCHASE_ORDER, code, …)` :208-210） | ✅ |
+| #1 commit（PO approve 后置） | `module-purchase/erp-pur-service/.../service/processor/ErpPurOrderProcessor.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> runCommitmentCommitHook:197-211（config-gate :198 / `budgetCommitmentBiz.commit(PURCHASE_ORDER, code, …)` :208-210） | ✅ |
 | #2 release-on-cancel（PO reverseApprove/cancel） | `ErpPurOrderProcessor.java` runCommitmentReleaseHook:222-233（try-catch `ERR_BUDGET_COMMITMENT_ALREADY_RELEASED` 容错 :226-232）+ `ErpPurOrderReverseApproveProcessor.java` beforeStateChange:42（`processor.runCommitmentReleaseHook`） | ✅ |
-| #3 release-on-invoice-approve（AP 发票过账释放） | `module-purchase/erp-pur-service/.../service/processor/ErpPurInvoiceProcessor.java` runCommitmentReleaseOnInvoiceApproveHook:273-292（invoiceLine→receiveLine→receive→order.code 反查 :301 / 对每个 order.code release + 容错 :281-291） | ✅ |
-| #4 release-on-return（config-gated） | `module-purchase/erp-pur-service/.../service/processor/ErpPurReturnProcessor.java` runCommitmentReleaseOnReturnHook:281-297（`CONFIG_BUDGET_COMMITMENT_RELEASE_ON_RETURN` 默认 false :282-284 / `releaseIfPresent` 容错 :290-296） | ✅ |
+| #3 release-on-invoice-approve（AP 发票过账释放） | `module-purchase/erp-pur-service/.../service/processor/ErpPurInvoiceProcessor.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> runCommitmentReleaseOnInvoiceApproveHook:273-292（invoiceLine→receiveLine→receive→order.code 反查 :301 / 对每个 order.code release + 容错 :281-291） | ✅ |
+| #4 release-on-return（config-gated） | `module-purchase/erp-pur-service/.../service/processor/ErpPurReturnProcessor.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> runCommitmentReleaseOnReturnHook:281-297（`CONFIG_BUDGET_COMMITMENT_RELEASE_ON_RETURN` 默认 false :282-284 / `releaseIfPresent` 容错 :290-296） | ✅ |
 | 预算 check 钩子（PO approve） | `ErpPurOrderProcessor.java` runBudgetCheckHook:177-189（config-gate :178 / `budgetControlBiz.check(PURCHASE_ORDER, code, amount)` :188） | ✅ |
 | **reject release-on-receive**（入库路径） | `ErpPurReceiveProcessor` 427 行零 commitment SPI 接入（per MA2 A2.16 §证实） | ✅ 入库不释放（正确） |
 
@@ -134,7 +134,7 @@
 
 | 期望组件 | 实仓核实结果 | 证据 |
 |---|---|---|
-| 报表查询 `getBudgetVsActual` | **存在但仅两列** | `module-finance/erp-fin-service/.../service/entity/ErpFinBudgetLineBizModel.java` getBudgetVsActual:48-108 |
+| 报表查询 `getBudgetVsActual` | **存在但仅两列** | `module-finance/erp-fin-service/.../service/entity/ErpFinBudgetLineBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> getBudgetVsActual:48-108 |
 | voucher 过滤 | **`BUDGET OR NOT BUDGET`**（COMMITMENT 计入 actual） | `ErpFinBudgetLineBizModel.java` :64-65（`or(eq("postingType",BUDGET), or(isNull, ne(BUDGET)))`） |
 | 行聚合分通道 | **仅 budget/actual 两通道**（`isBudget` flag :72-73 / budgetAmount 累加 :98-99 / else actualAmount 累加 :100-102） | `ErpFinBudgetLineBizModel.java` :70-102 |
 | Commitment 列 | **不存在** | DTO `BudgetVsActualRow` 仅有 `budgetAmount`/`actualAmount`/`availableAmount` 三字段（`module-finance/erp-fin-dao/.../dto/BudgetVsActualRow.java:24-26`），**无 `commitmentAmount` 字段** |

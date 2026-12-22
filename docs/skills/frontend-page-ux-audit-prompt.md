@@ -174,7 +174,7 @@ grep -o "type: '[a-z-]*'\|<input-[a-z]*\|<select\|<picker\|<tree-select\|<checkb
 |---|--------|----------|-----------|
 | O1 | **行级动作硬编码/空参数** | `@mutation` URL 携带 `=0` / `=""` 占位 → **P1 必查**：追查 BizModel 签名确认后端语义（`@Optional` 容忍则 P1 确认缺陷；后端有 fallback 仍要确认占位值非空绕过 fallback） | ErpCsTicket assign?assignedToId=0（真 bug：非空 "0" 绕过空值回落，分派给不存在用户）；resolve?resolution=；ErpMfgWorkOrder reportCompletion?completedQty=0；ErpQaNonConformance resolve；ErpApsOperationOrder scheduleForward?scheduleId=0 |
 | O2 | 死按钮 | confirmText/文案提示"去别处操作"但仍调 mutation → P1 或 P2（改 link 跳转或删除） | ErpApsOperationOrder.view.xml:144-145 |
-| O3 | **行按钮分组与过载** | 行动作 ≥ 10 → P3（高频平铺 + 低频进 `dropdown-button`"更多"；参考 flux `design-patterns/button-group.md` 的 button-group/dropdown-button 组织方式） | ErpCsTicket 16、ErpMfgWorkOrder 15 |
+| O3 | **行按钮分组与过载** | 行动作 ≥ 10 → P3（高频平铺 + 低频进 `dropdown-button`"更多"；参考 flux `design-patterns/button-group.md` <!-- doc-ref: example reason="上游模板路径，本仓无该文件" --> 的 button-group/dropdown-button 组织方式） | ErpCsTicket 16、ErpMfgWorkOrder 15 |
 | O4 | 动作频率与层级 | 高频状态流转（提交/审批/开工）埋在详情页而非列表行、或低频动作（关联查看）占据主按钮位 → P2/P3（主次颠倒） | 正例：全库行级 action 已覆盖主要流转 |
 | O5 | 批量操作覆盖 | 有批量审批/启停但缺同族批量（驳回/撤回/作废）→ P3 | ErpPurOrder 仅 batch-approve |
 | O6 | 跨页跳转创建 | 创建下游单据用 `link` 跳列表而非参数化生成 → P3 可选优化（若后端已有 createFrom* mutation 优先 drawer） | ErpPurOrder.view.xml:228-232 |
@@ -277,7 +277,7 @@ grep -o "type: '[a-z-]*'\|<input-[a-z]*\|<select\|<picker\|<tree-select\|<checkb
 - flux 渲染/样式/组件/运行时合规（本技能范围之外）→ `docs/skills/flux-rendering-conformance-audit-prompt.md`
 - 首轮审计证据与已确认问题基线：`docs/analysis/2026-09-14-complex-page-ux-review.md`
 - 页面资产全景（避免重复盘点）：`docs/analysis/2026-08-03-1000-frontend-complex-page-deep-analysis.md`
-- 前端开发范式（写页面时用）：`.opencode/skills/nop-frontend-dev/SKILL.md`
+- 前端开发范式（写页面时用）：`.opencode/skills/nop-frontend-dev/SKILL.md` <!-- doc-ref: example reason="上游模板 skill 路径，本仓未实例化该 skill" -->
 - 复杂页形式与控件映射：`docs/design/flux-complex-pages.md`
 - 域级交互范式：`docs/design/<domain>/ui-patterns.md`、`docs/design/visible-on-patterns.md`、`docs/design/child-table-editor-patterns.md`
 - i18n 合规唯一权威：`docs/architecture/i18n-compliance.md`

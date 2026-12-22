@@ -80,7 +80,7 @@ No infra prereqs beyond existing baseline。
 ### Phase 1 - 核心项目管理实体 FK 名称解析（Project/ProjectType/ProjectUser/Task/Milestone/ActivityType）
 
 Status: completed
-Targets: `module-projects/erp-prj-meta/.../ErpPrj{Project,ProjectType,ProjectUser,Task,Milestone,ActivityType}/ErpPrj*.xmeta`；`module-projects/erp-prj-service/.../entity/ErpPrj*BizModel.java`；`module-projects/erp-prj-web/.../ErpPrj*/ErpPrj*.view.xml`
+Targets: `module-projects/erp-prj-meta/.../ErpPrj{Project,ProjectType,ProjectUser,Task,Milestone,ActivityType}/ErpPrj*.xmeta`；`module-projects/erp-prj-service/.../entity/ErpPrj*BizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->；`module-projects/erp-prj-web/.../ErpPrj*/ErpPrj*.view.xml`
 Skill: `nop-frontend-dev`、`nop-backend-dev`
 
 - Item Types: `Decision | Add`

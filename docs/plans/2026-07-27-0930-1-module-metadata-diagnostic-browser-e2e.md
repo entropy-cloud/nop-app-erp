@@ -34,7 +34,7 @@ D2（Business Module Metadata BT5-style）后端已落地（plan 2026-07-21-2225
 
 ## Non-Goals
 
-- **不新增/修改 `_module-meta.json` 或 `precompile/module-meta.yaml` 内容**——本计划仅验证既有产物经 GraphQL 全栈可达，不改变模块元数据真相源（D2 后端已落地，source-of-truth 不动）
+- **不新增/修改 `_module-meta.json` 或 `precompile/module-meta.yaml` <!-- doc-ref: example reason="构建期产物，按需生成" --> 内容**——本计划仅验证既有产物经 GraphQL 全栈可达，不改变模块元数据真相源（D2 后端已落地，source-of-truth 不动）
 - **不实现版本范围求解器（SemVer range resolution）**——D2 Deferred successor，触发条件「模块业务版本数 > 3 + 不兼容升级场景」未满足
 - **不实现 SaaS 多租户版本管理编排**——D2 Deferred successor，触发条件「SaaS 多租户部署 + tenant-model 集成授权」未满足
 - **不做 D4 插件热管理**——D4 仅由 D1 解锁，纯可行性研究已 done，无代码可验证
@@ -58,7 +58,7 @@ D2（Business Module Metadata BT5-style）后端已落地（plan 2026-07-21-2225
 ### Phase 1 - Explore（GraphQL selection set + seed 派生期望值表）
 
 Status: completed
-Targets: `app-erp-all/src/main/java/app/erp/all/meta/ErpModuleMetaBizModel.java`（4 `@BizQuery` 签名核实）、`app-erp-all/src/main/java/app/erp/all/meta/ModuleMetaBean.java` + `DependencyIntegrityResult.java`（返回字段集核实）、全 19 域 `precompile/module-meta.yaml`（seed 派生期望值表）、`business-actions/_helper.ts`（`callQuery`/`GraphQLClient.raw` 读路径范式）
+Targets: `app-erp-all/src/main/java/app/erp/all/meta/ErpModuleMetaBizModel.java`（4 `@BizQuery` 签名核实）、`app-erp-all/src/main/java/app/erp/all/meta/ModuleMetaBean.java` + `DependencyIntegrityResult.java`（返回字段集核实）、全 19 域 `precompile/module-meta.yaml` <!-- doc-ref: example reason="构建期产物，按需生成" -->（seed 派生期望值表）、`business-actions/_helper.ts`（`callQuery`/`GraphQLClient.raw` 读路径范式）
 Skill: `nop-testing`
 
 - Item Types: `Proof | Decision`
@@ -68,14 +68,14 @@ Skill: `nop-testing`
       - Skill: `nop-testing`
 - [x] `Proof`：核实 seed 派生确定性期望值表（fresh-DB 启动后运行时可观测）：
       - `erp/*` 前缀模块数 = 19（核心 11 + 第一批扩展 5 + 第二批扩展 3，对齐 AGENTS.md §当前项目阶段域列表）。注意 `listModules()` 返回 classpath 全部启用模块（含平台 nop/* 模块），JUnit `TestModuleMetaReader.testListModulesScansAllDomains:35` 按 `erp/*` 前缀过滤断言 `>= 19`；浏览器层断言采用同前缀过滤 + 精确 `== 19`（收紧 JUnit 的 `>=`，对齐 seed 派生确定性断言范式）
-      - 全部模块 `version="1.0.0"`（19 域 `precompile/module-meta.yaml` 统一声明）
+      - 全部模块 `version="1.0.0"`（19 域 `precompile/module-meta.yaml` <!-- doc-ref: example reason="构建期产物，按需生成" --> 统一声明）
       - `checkDependencyIntegrity.ok=true` + `missing=[]` + `mismatches=[]`（fresh-DB 19 域 `_module-meta.json` 一致版本 1.0.0 + DAG 闭合无缺失）
       - `listModules` 含 master-data（DAG 根，businessDependencies=null 向后兼容验证点）+ purchase（6 businessDependencies + 1 optionalFeature 样本）
       - `listOptionalFeatures` 至少含 purchase `supplier-scorecard-red-gate`（configKey=`erp-pur.scorecard-prevent-on-red`，defaultValue=true）+ 其他域 config-gated 特性（镜像 `Erp*Constants` `*_ENABLED` 常量）
       - Skill: `nop-testing`
 - [x] `Decision`：`getModule(moduleId)` 测试用例 moduleId 选取裁决。候选：(a) 种子域 moduleId 如 `"erp/md"`（master-data DAG 根，businessDependencies=null 验证向后兼容）；(b) `"erp/pur"`（purchase，businessDependencies 非空样本）；(c) 不存在 moduleId 如 `"erp/nonexistent"`（返回 null 验证容忍）。推荐裁决 = (a)+(b)+(c) 三路径覆盖（正路径非空 + 向后兼容 null 字段 + 不存在 null 返回），对齐 1500-2 `getParty` 三类型覆盖范式
       - 考虑的替代方案：仅 (a) 单路径——拒绝，覆盖不足（向后兼容 null 字段 + 不存在 null 返回为关键边界）
-      - 残留风险：moduleId 字面量经 codegen 从 `precompile/module-meta.yaml` 派生（如 `erp/md`），若未来重命名 moduleId 则 spec 需同步——经 owner doc §4.1 moduleId 一致性校验（gen-meta.xgen `IllegalArgumentException`）缓解
+      - 残留风险：moduleId 字面量经 codegen 从 `precompile/module-meta.yaml` <!-- doc-ref: example reason="构建期产物，按需生成" --> 派生（如 `erp/md`），若未来重命名 moduleId 则 spec 需同步——经 owner doc §4.1 moduleId 一致性校验（gen-meta.xgen `IllegalArgumentException`）缓解
       - Skill: `nop-testing`
 
 Exit Criteria:
@@ -103,7 +103,7 @@ Exit Criteria:
 | 断言点 | 期望值 | seed 依据 |
 |---|---|---|
 | `listModules` 返回 `erp/*` 前缀模块数 | == 19 | AGENTS.md §当前项目阶段域列表（核心 11 + 第一批扩展 5 + 第二批扩展 3）；`listModules()` 经 `ModuleManager.getEnabledModules(true)` 返回 classpath 全部启用模块（含平台 nop/* 模块），spec 经 `erp/` 前缀过滤后精确 == 19（收紧 JUnit `testListModulesScansAllDomains:36` 的 `>= 19`） |
-| 全部 `erp/*` 模块 `version` | `"1.0.0"` | 全 19 域 `precompile/module-meta.yaml` 统一 `version: "1.0.0"` |
+| 全部 `erp/*` 模块 `version` | `"1.0.0"` | 全 19 域 `precompile/module-meta.yaml` <!-- doc-ref: example reason="构建期产物，按需生成" --> 统一 `version: "1.0.0"` |
 | `checkDependencyIntegrity.ok` | `true` | 19 域 `_module-meta.json` 一致版本 1.0.0 + DAG 闭合无缺失（owner doc §8.3） |
 | `checkDependencyIntegrity.missing` / `mismatches` | `[]` / `[]` | 同上 |
 | `listModules` 含 `erp/md`（master-data） | businessDependencies=null（DAG 根向后兼容） | `module-master-data/erp-md-meta/precompile/module-meta.yaml` 仅声明 version + optionalFeatures，省 businessDependencies |

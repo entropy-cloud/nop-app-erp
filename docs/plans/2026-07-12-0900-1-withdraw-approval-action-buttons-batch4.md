@@ -10,7 +10,7 @@
 
 审批按钮接线经三个前置计划已覆盖 submit / approve / reject / reverseApprove（+ 批次 1 的 cancel），构成 23 实体的完整审批生命周期——**除提交人侧的「撤回提交」（withdrawApproval）外**：
 
-- **批次 1**（计划 1643-1 Phase 1）：ErpPurOrder / ErpSalOrder 2 核心订单，4 按钮（submit / approve / reject / cancel），范本 `module-purchase/erp-pur-web/.../ErpPurOrder/ErpPurOrder.view.xml:33-69`。
+- **批次 1**（计划 1643-1 Phase 1）：ErpPurOrder / ErpSalOrder 2 核心订单，4 按钮（submit / approve / reject / cancel），范本 `module-purchase/erp-pur-web/.../ErpPurOrder/ErpPurOrder.view.xml:33-69` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->。
 - **批次 2**（计划 0600-2）：21 跨域实体（purchase 5 + sales 5 + assets 5 + finance 2 + manufacturing 1 + quality 1 + inventory 1 + hr 1），3 按钮（submit / approve / reject）。
 - **批次 3**（计划 0800-1）：23 实体 reverseApprove（反审批）按钮。
 

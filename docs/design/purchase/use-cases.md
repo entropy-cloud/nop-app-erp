@@ -248,7 +248,7 @@ KPI.在途订单金额 == Σ(未关闭订单.未入库金额)
 // 趋势/TOP10 与明细单据聚合一致(同期间过滤条件)
 ```
 
-**涉及机制**:three-way-match.md、`erp-pur/pages/dashboard/main.page.yaml`(页面载体)
+**涉及机制**:three-way-match.md、`module-purchase/erp-pur-web/src/main/resources/_vfs/erp/pur/pages/dashboard/main.page.yaml`(页面载体)
 
 ---
 

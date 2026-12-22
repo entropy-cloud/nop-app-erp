@@ -27,9 +27,9 @@
 
 ### 后端编排动作已落地（DIRECT `@BizMutation`，浏览器层 `/graphql` 可达）
 
-- **b2b ASN→PO 匹配**：`module-b2b/erp-b2b-service/.../entity/ErpB2bAsnBizModel.java:123 matchPurchaseOrder(@Name("asnId"), context)`——RECEIVED 态 ASN 跨域只读 `ErpPurOrder`/`ErpPurOrderLine`（按 `relatedBillCode` + 逐行 `materialId` 匹配）→ MATCHED；`:235 retryMatch` 幂等重试委派回 `matchPurchaseOrder`（0508-1 已核实方法签名与跨域依赖方向 b2b→purchase 只读）。
+- **b2b ASN→PO 匹配**：`module-b2b/erp-b2b-service/.../entity/ErpB2bAsnBizModel.java:123 matchPurchaseOrder(@Name("asnId"), context)` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->——RECEIVED 态 ASN 跨域只读 `ErpPurOrder`/`ErpPurOrderLine`（按 `relatedBillCode` + 逐行 `materialId` 匹配）→ MATCHED；`:235 retryMatch` 幂等重试委派回 `matchPurchaseOrder`（0508-1 已核实方法签名与跨域依赖方向 b2b→purchase 只读）。
 - **b2b 跨域建入库草稿**：`:188 createReceiveFromAsn(@Name("asnId"), context)`——config-gated（`erp-b2b.asn-auto-create-receive`，0508-1 webServer JVM arg 已启用），MATCHED→RECEIVED_TO_STOCK + 跨域建 `ErpPurReceive` 草稿（仅头无行，0941-2 范式）。
-- **aps 插单区间重排**：`module-aps/erp-aps-service/.../entity/ErpApsOperationOrderBizModel.java:59 insertRushOrder(@Name("operationOrderId"), context)` → `ErpApsSchedulingProcessor.insertRushOrder`（0508-1 Explore 裁定：`ErpApsOperationOrder.workOrderId/machineId` 无 FK 约束 + `ErpApsSchedulingEngine` 纯算法 POJO capacity=1 无工作中心日历/产能配置依赖，自包含 setup 可达）。
+- **aps 插单区间重排**：`module-aps/erp-aps-service/.../entity/ErpApsOperationOrderBizModel.java:59 insertRushOrder(@Name("operationOrderId"), context)` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> → `ErpApsSchedulingProcessor.insertRushOrder`（0508-1 Explore 裁定：`ErpApsOperationOrder.workOrderId/machineId` 无 FK 约束 + `ErpApsSchedulingEngine` 纯算法 POJO capacity=1 无工作中心日历/产能配置依赖，自包含 setup 可达）。
 
 ### 浏览器层覆盖缺口（本计划对象）
 
@@ -80,7 +80,7 @@ b2b 入站编排链（匹配/重试/跨域建单）+ aps 插单区间重排为 0
 ### Phase 1 - Explore：后端可达性 + 0941-2 重叠面核实
 
 Status: planned
-Targets: `module-b2b/erp-b2b-service/.../ErpB2bAsnBizModel.java`、`module-aps/erp-aps-service/.../ErpApsOperationOrderBizModel.java`、`tests/e2e/business-actions/b2b-asn-match-receive.action.spec.ts`（0941-2 产物）
+Targets: `module-b2b/erp-b2b-service/.../ErpB2bAsnBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->、`module-aps/erp-aps-service/.../ErpApsOperationOrderBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->、`tests/e2e/business-actions/b2b-asn-match-receive.action.spec.ts`（0941-2 产物）
 Skill: `nop-debugging`
 
 - Item Types: `Decision | Proof`

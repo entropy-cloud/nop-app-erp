@@ -36,7 +36,7 @@
 
 - `tests/e2e/business-actions/hr-shift-rotation.action.spec.ts:207-229` - regenerate 后 CANCELLED 反查断言（陈旧契约）
 - `module-hr/erp-hr-service/src/main/java/app/erp/hr/service/processor/ErpHrShiftRotationPatternGenerateRotationProcessor.java:183-199` - `deleteExistingAssignments` 逻辑删除（当前行为）
-- `module-hr/erp-hr-service/_cases/.../erp_hr_shift_assignment.csv` - R1.28 快照（逻辑删除行 delVersion>0）
+- `module-hr/erp-hr-service/_cases/.../erp_hr_shift_assignment.csv` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> - R1.28 快照（逻辑删除行 delVersion>0）
 
 ## 未来重构注意事项
 

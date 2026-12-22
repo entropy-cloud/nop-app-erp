@@ -23,7 +23,7 @@
 - **需求契约（L1 权威）**：`docs/design/manufacturing/use-cases.md` UC-MFG-10 BOM 与工艺路线。L1 要求 BOM 快照（审核时锁定 BOM 内容，后续编辑不影响已审核工单的物料需求/成本计算）。
 
 - **实现现状（L3，实测锚点，本计划起草时 live repo 核实）**：
-  - **BomExpander**（`module-manufacturing/erp-mfg-service/.../bom/BomExpander.java`）：`explode(bomId, requestedQty, useMultiLevel)` → `loadLines` 实时查 `ErpMfgBomLine`，无版本/快照门控。
+  - **BomExpander**（`module-manufacturing/erp-mfg-service/.../bom/BomExpander.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->）：`explode(bomId, requestedQty, useMultiLevel)` → `loadLines` 实时查 `ErpMfgBomLine`，无版本/快照门控。
   - **调用方全集**（BomExpander.explode 消费方，待运行时 census）：
     - `KitAvailabilityChecker`（齐套校验：`bomExpander.explode(bomId, plannedQty, true)` + resolveBomId wo.bomId 优先）
     - `MrpEngine`（MRP 净需求：`bomExpander.explode(bom.getId(), planned, false)`）

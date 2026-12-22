@@ -8,7 +8,7 @@
 
 ## Current Baseline
 
-- **待办/收件箱现状（实仓盘点 2026-10-01）**：inbox 页面（`module-notify/erp-notify-web/.../inbox.page.yaml`，flux 手写 316 行）为纯通知收件箱（countUnread/findUnread/findRead/markRead/markAllRead + 查看 drawer），无审批跳转语义、无「我发起的」视图；审批类通知仅覆盖 4 个 xwf 实体（wf.*.task-assigned 模板），DIRECT 实体审批不产生通知；`ErpSysNotification` 无 link/bizRef 结构化锚点（业务上下文仅 payloadJson 自由 JSON）。跨域审批待办聚合页与「我发起的」均为 **0→1 全新面**（无既有聚合查询）。
+- **待办/收件箱现状（实仓盘点 2026-10-01）**：inbox 页面（`module-notify/erp-notify-web/.../inbox.page.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->，flux 手写 316 行）为纯通知收件箱（countUnread/findUnread/findRead/markRead/markAllRead + 查看 drawer），无审批跳转语义、无「我发起的」视图；审批类通知仅覆盖 4 个 xwf 实体（wf.*.task-assigned 模板），DIRECT 实体审批不产生通知；`ErpSysNotification` 无 link/bizRef 结构化锚点（业务上下文仅 payloadJson 自由 JSON）。跨域审批待办聚合页与「我发起的」均为 **0→1 全新面**（无既有聚合查询）。
 - **审批动作面**：审批按钮 = 31 个实体 view.xml 的 `rowActions` 内联行按钮（row-approve-button → `@mutation:ErpXxx__approve?id=$id`；典型 28/31 带 visibleOn approveStatus==SUBMITTED，例外含载体 ErpHrLeaveRequest/ErpFinBudgetScenario/ErpInvLandedCost），经 main.page.yaml GenPage 生成；无独立审批页。代表路径 ErpPurOrder（`ErpPurOrder.view.xml:229-243` approve/reject 双按钮）。
 - **flux 响应式现状**：运行时 bundle 已含窄屏适配原语（crud/list 根 `data-responsive="narrow"` 标记 + `table-responsive-expanded` 窄屏卡片化 DOM + Tailwind 断点表）——响应式大部分由运行时窄屏模式承担；页面生成器不输出 responsiveColumns（平台 xlib 明示暂不输出）、页面层零 responsive 先例。**375px 实际渲染行为未实测**。
 - **E2E 移动视口能力**：`playwright.config.ts` 已 import devices（仅 Desktop Chrome project）；全 tests 树零 setViewportSize/移动 device；viewport 尺寸变化不需要单独 device 描述；GraphQL 三原语与 login 路径视口无关；**风险点**：FluxAdapter 行定位契约 `[data-slot=table-body] tr` 在窄屏卡片化 DOM 下可能失配（rowAction 已有「更多」dropdown 回退）。

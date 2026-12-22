@@ -77,7 +77,7 @@ assets/projects/manufacturing/quality/maintenance（扩展域，各自依赖核�
 
 **按平台标准执行**：Nop 多租户是框架内置薄层，orm.xml **不预置 `tenantId` 字段**，租户列（`nopTenantId`）由框架自动创建/填充/过滤。完整机制（按实体声明 `useTenant`、全局开关 `enable-tenant-by-default`、自动添加列 `auto-add-tenant-col`、自动过滤、跨租户保护、临时切换租户、混合使用、原生 SQL 不自动过滤等）见 `../nop-entropy/docs-for-ai/02-core-guides/tenant-model.md`，此处不重复。
 
-**项目状态**：当前阶段未启用租户（`useTenant` 默认 `false`，未配置全局开关）。是否启用 SaaS 多租户待业务确认；启用时在 `app-erp-all/application.yaml` 配置 `nop.orm.enable-tenant-by-default: true` + `auto-add-tenant-col: true`。
+**项目状态**：当前阶段未启用租户（`useTenant` 默认 `false`，未配置全局开关）。是否启用 SaaS 多租户待业务确认；启用时在 `app-erp-all/src/main/resources/application.yaml` 配置 `nop.orm.enable-tenant-by-default: true` + `auto-add-tenant-col: true`。
 
 **项目硬规则**：
 - **禁止在 orm.xml 预置 `tenantId` 字段**——租户列由框架自动管理。

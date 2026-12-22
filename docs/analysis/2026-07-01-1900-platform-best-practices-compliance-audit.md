@@ -170,7 +170,7 @@ crm 全 string（23）、master-data 混用（int 15 + string 1，`batch-strateg
 
 ### M3. 🟡 聚合 app 关闭页面模型校验
 
-`app-erp-all/application.yaml:17 nop.web.validate-page-model: false`（注释自述"聚合 app 暂跳过页面校验避免跨域页面引用阻塞启动"）。掩盖潜在 parse-missing-resource。
+`app-erp-all/src/main/resources/application.yaml:17 nop.web.validate-page-model: false`（注释自述"聚合 app 暂跳过页面校验避免跨域页面引用阻塞启动"）。掩盖潜在 parse-missing-resource。
 
 ### M4. 🟢 其它轻微
 

@@ -86,7 +86,7 @@ Exit Criteria:
 ### Phase 2 - 四域 checker 生产实现 + md List 收集器聚合
 
 Status: completed
-Targets: `module-purchase/erp-pur-service/.../spi/ErpPurSkuReferenceChecker.java`（新）、`module-sales/erp-sal-service/.../spi/ErpSalSkuReferenceChecker.java`（新）、`module-inventory/erp-inv-service/.../spi/ErpInvSkuReferenceChecker.java`（新）、`module-manufacturing/erp-mfg-service/.../spi/ErpMfgSkuReferenceChecker.java`（新）、各域 `app-service.beans.xml`、`ErpMdMaterialSkuBizModel.java`（聚合改造）
+Targets: `module-purchase/erp-pur-service/.../spi/ErpPurSkuReferenceChecker.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（新）、`module-sales/erp-sal-service/.../spi/ErpSalSkuReferenceChecker.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（新）、`module-inventory/erp-inv-service/.../spi/ErpInvSkuReferenceChecker.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（新）、`module-manufacturing/erp-mfg-service/.../spi/ErpMfgSkuReferenceChecker.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（新）、各域 `app-service.beans.xml`、`ErpMdMaterialSkuBizModel.java`（聚合改造）
 Skill: `nop-backend-dev`
 
 - Item Types: `Add | Decision | Proof`

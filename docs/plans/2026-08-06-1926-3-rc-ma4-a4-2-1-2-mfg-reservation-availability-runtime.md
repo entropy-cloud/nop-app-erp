@@ -24,7 +24,7 @@
 
 - **实现现状（L3，实测锚点，本计划起草时 live repo 核实）**：
   - **reservedQty writer 全集**（待运行时 census）：A1.8 报告静态确认 `ErpInvStockBalance.reservedQty` 无 writer（reserved 恒为 0）。本验证运行时复核确认。
-  - **KitAvailabilityChecker**（`module-manufacturing/erp-mfg-service/.../workorder/KitAvailabilityChecker.java`）：展开工单 BOM 子件 × plannedQuantity，对照 inventory 余额可用量（n = onHand − reserved）。resolveBomId wo.bomId 优先。只读路径，不写预留。
+  - **KitAvailabilityChecker**（`module-manufacturing/erp-mfg-service/.../workorder/KitAvailabilityChecker.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->）：展开工单 BOM 子件 × plannedQuantity，对照 inventory 余额可用量（n = onHand − reserved）。resolveBomId wo.bomId 优先。只读路径，不写预留。
   - **stock move bookkeeper**（库存域）：领料出库移动单 DONE 扣减 onHand。negative-stock 防护（P0-MA2-020 UK + 余额守恒）在并发场景下兜底。
   - **config consumption 模式**：config-gated（STRICT vs 非 STRICT），决定 STOCK_PARTIAL 强制开工可达性。待运行时核验默认值。
 

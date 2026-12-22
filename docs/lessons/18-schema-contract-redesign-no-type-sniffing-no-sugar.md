@@ -84,5 +84,5 @@
 ## 关联
 
 - Lesson 12（documented simplification 滥用）：本 lesson 的"偏差洗白"是其契约变体
-- `flux-guide/design-patterns/picker-transfer.md`：状态 publish 协议的落地实例（CRUD `selectionStatePath` 发布 + pickerSchema 声明绑定 + `pick` action args 提交）
+<!-- doc-ref: external reason="amis 时代模板路径，目标已不存在" --> - ../nop-chaos-flux/flux-guide/design-patterns/picker-transfer.md：状态 publish 协议的落地实例（CRUD `selectionStatePath` 发布 + pickerSchema 声明绑定 + `pick` action args 提交）
 - plan `2026-09-02-2028-1-flux-picker-schema-override.md` §Human Adjudication Log：三次裁决的原始记录

@@ -84,7 +84,7 @@ Exit Criteria:
 ### Phase 2 - V.2 compliance 5 项漂移逐项裁决
 
 Status: completed
-Targets: `docs/audits/compliance-baseline.md`（§BASELINE + 新增 V.2 注记段）；可能 `module-common-service/.../ErpRoleDataAuthChecker.java`（R5 Fix）
+Targets: `docs/audits/compliance-baseline.md`（§BASELINE + 新增 V.2 注记段）；可能 `module-common-service/.../ErpRoleDataAuthChecker.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（R5 Fix）
 Skill: `nop-backend-dev`（仅 R5 Fix 项）；其余裁决引用 compliance-baseline.md 历史范式
 
 - Item Types: `Decision | Fix | Add | Proof`
@@ -117,7 +117,7 @@ Exit Criteria:
 | R2a | 37 | 38 | baseline-raise | 38 | +1 唯一新站点 `module-finance/.../entity/ErpFinReconciliationBizModel.java:460` `daoProvider().daoFor(ErpMdSubject.class)`（fin→md 跨域只读：AR/AP 核销读核算科目）。git diff 证伪 ErpB2bAsnBizModel:267 / ErpFinBudgetCommitmentBizModel:122,131 为 pre-existing（锚点已存，仅行号偏移）。 |
 | R2b | 315 | 325 | baseline-raise | 325 | 净 +10（+11 新增 −1 移除）。新增站点绝大多数同域内部访问（b2b/ErpB2bAsnBizModel×2 / cs/ErpCsTicketBizModel / fin/ErpFinDashboardBizModel+ErpFinReportBizModel+ErpFinIntercompanyMatchBizModel×3 / hr/ErpHrShiftAssignmentBizModel / log/ErpLogShipmentBizModel）+ 1 跨域只读（fin→md，即 R2a）。R2b 计数口径含同域 daoFor，均为合法 IDaoProvider 范式，无 B 类候选。 |
 | R2c | 1228 | 1250 | baseline-raise | 1250 | 净 +22（R2b BizModel 增量 + 非 BizModel 生产增量）。非 BizModel 新站点（排除 test/）：aps/ErpApsSchedulingProcessor / ast/ErpAstDepreciationScheduleProcessor / common/ErpOrgIsolationQueryTransformer(R1.29 org 隔离) / fin/ErpFinBudgetScenarioProcessor×2 / fin/ErpFinDeferredPostingRetryHelper / fin/ErpFinAccountingPeriodProcessor×3（含 fin→inv ErpInvLandedCost + fin→ast ErpAstDepreciationSchedule 期间结账清理只读）/ inv/StandardCostingStrategy / inv/StockMoveBookkeeper×2 / mnt/ScheduleDueGenerator / mfg/MrpReleaseService / pur/PaymentSettler。跨域站点经 `processor-extension-pattern.md` + `data-dependency-matrix.md` 背书，无 B 类候选。 |
-| R12c | 38 | 40 | baseline-raise | 40 | +2 新 import：`module-finance/.../dashboard/ErpFinDashboardBizModel.java` + `module-finance/.../report/ErpFinReportBizModel.java`（finance 看板/报表消费共享内核 AcctSchemaResolver 做账套感知聚合）。`shared-kernel-extraction-decision.md` 背书分支 (b) 显式共享内核。 |
+| R12c | 38 | 40 | baseline-raise | 40 | +2 新 import：`module-finance/.../dashboard/ErpFinDashboardBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> + `module-finance/.../report/ErpFinReportBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（finance 看板/报表消费共享内核 AcctSchemaResolver 做账套感知聚合）。`shared-kernel-extraction-decision.md` 背书分支 (b) 显式共享内核。 |
 
 **裁决后快照**（checker 复跑 actual，全 19 规则 actual ≤ baseline，零裸漂移）：
 

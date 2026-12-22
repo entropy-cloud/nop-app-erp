@@ -25,7 +25,7 @@ inventory（库存）域 A 级状态机审查（单域单工作项，19 状态�
   - **批次/序列号轴**（`ErpInvBatch`/`ErpInvSerialNumber`）：`status`(erp-inv/batch-status / erp-inv/serial-status)
   - **预留轴**（`ErpInvReservation`）：`status`(erp-inv/reservation-status)
   - **余额/流水/成本层**（`ErpInvStockBalance`/`ErpInvStockLedger`/`ErpInvCostLayer`）：costMethod(erp-md/cost-method) + ownershipType(erp-inv/ownership-type)——非状态机，是数值派生
-- **移动单状态迁移实现**（`module-inventory/erp-inv-service/.../service/`）：DRAFT→CONFIRMED（提交确认，出库类需可用量充足+增加预留量）→DONE（写流水+更新余额+释放预留+发存货过账事件）/ →CANCELLED（释放预留，不影响余额）。**DONE 的纠错路径是生成反向冲销移动单（新 DRAFT，数量取负）走正常流程，不是状态回退**（owner doc §3/§5 明示）。**移动单 docStatus 用 erp-inv/move-status（DRAFT/CONFIRMED/DONE/CANCELLED），与业务单据的 erp/doc-status（DRAFT/ACTIVE/CANCELLED）字典不同**——需核验一致性。
+- **移动单状态迁移实现**（`module-inventory/erp-inv-service/.../service/` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->）：DRAFT→CONFIRMED（提交确认，出库类需可用量充足+增加预留量）→DONE（写流水+更新余额+释放预留+发存货过账事件）/ →CANCELLED（释放预留，不影响余额）。**DONE 的纠错路径是生成反向冲销移动单（新 DRAFT，数量取负）走正常流程，不是状态回退**（owner doc §3/§5 明示）。**移动单 docStatus 用 erp-inv/move-status（DRAFT/CONFIRMED/DONE/CANCELLED），与业务单据的 erp/doc-status（DRAFT/ACTIVE/CANCELLED）字典不同**——需核验一致性。
 - **出库可用量校验 + 预留量**（owner doc §2 核心机制）：出库（outgoing）CONFIRMED 占预留量，DONE 释放并扣减现有量；入库（incoming）不占预留量；内部调拨（internal）来源库位占预留。**负库存配置 `erp-inv.allow-negative-stock`（默认 false）开启时跳过可用量校验**。并发扣减同一批次用乐观锁+重试。
 - **成本核算集成**（A2.4 done）：7 costMethod 策略（FIFO/LIFO/BATCH/SPECIFIC/STANDARD/MOVING_AVERAGE/WEIGHTED_AVERAGE）+ 子计算器注入 + 成本调整（CostAdjust）+ 到岸成本（LandedCost）+ PPV + reclosePeriodCosts 兜底。**`ErpInvStockMoveProcessor.reverse:128` 用 `CoreMetrics.today()` 而非原 businessDate**（P2-MA2-028——红冲新层 incomingDate=today 影响队列时序）。
 - **跨域访问**：业务域经 `IErpInvStockMoveBiz` 写库存移动单（采购入库/销售出库/资产资本化/委外）；财务域经存货过账事件订阅。daoFor 跨域只读已在 MA1 登记（P1-MA1-022 含 `ErpInvLandedCostProcessor:267,473,477` ErpPurReceive + `StandardCostResolver:99`/`CostMethodResolver:61,70`/`CostAdjustmentService:291` ErpMd*）。**P0-MA1-021 done**：CostAdjustmentPostingDispatcher 跨模块写 ErpFinVoucher 已修复为 `IErpFinVoucherBiz.reverse()`（业财一体写经 I*Biz）。
@@ -91,7 +91,7 @@ inventory（库存）域 A 级状态机审查（单域单工作项，19 状态�
 ### Phase 1 - 库存状态机系统性业务审查
 
 Status: completed
-Targets: `module-inventory/erp-inv-service/.../service/processor/ErpInvStockMoveProcessor.java`（DRAFT→CONFIRMED→DONE/CANCELLED 迁移 + reverse:128 today() + 写流水+更新余额+释放预留+发过账事件 + 出库可用量校验 + 预留量）；`ErpInvStockTakeProcessor`/BizModel（盘点单独立状态机 + DONE→自动生成盘盈/盘亏移动单新 DRAFT）；`ErpInvPickingOrderProcessor`；`ErpInvCostAdjustProcessor`（reverseApprove 经修复后 IErpFinVoucherBiz.reverse）；`ErpInvLandedCostProcessor`（daoFor ErpPurReceive:267,473,477）；`ErpInvTransferOrderProcessor`/`ErpInvOwnershipTransferProcessor`；批次/序列号状态迁移组件；预留量管理组件；成本核算策略（reverse 状态机角度）
+Targets: `module-inventory/erp-inv-service/.../service/processor/ErpInvStockMoveProcessor.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（DRAFT→CONFIRMED→DONE/CANCELLED 迁移 + reverse:128 today() + 写流水+更新余额+释放预留+发过账事件 + 出库可用量校验 + 预留量）；`ErpInvStockTakeProcessor`/BizModel（盘点单独立状态机 + DONE→自动生成盘盈/盘亏移动单新 DRAFT）；`ErpInvPickingOrderProcessor`；`ErpInvCostAdjustProcessor`（reverseApprove 经修复后 IErpFinVoucherBiz.reverse）；`ErpInvLandedCostProcessor`（daoFor ErpPurReceive:267,473,477）；`ErpInvTransferOrderProcessor`/`ErpInvOwnershipTransferProcessor`；批次/序列号状态迁移组件；预留量管理组件；成本核算策略（reverse 状态机角度）
 Skill: `state-machine-business-review-prompt.md`
 
 - Item Types: `Proof`

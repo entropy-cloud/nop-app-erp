@@ -24,7 +24,7 @@ P2.4 是 enforcement 从声明层推进到强制执行层的**dry-run 中间门�
 
 **backend 测试与 %test profile 隔离（实测，决定翻启位置安全性的 load-bearing 事实）**：
 - 全仓 backend 测试用 `JunitAutoTestCase`（347 文件 extends），**零** `@QuarkusTest`——`%test` profile 不会被 `mvn test` 自动激活（Quarkus `%test` 自动激活仅对 `@QuarkusTest` 生效）。
-- `NopTestConfigProcessor.process()`（`nop-entropy/.../nop-autotest-junit/.../NopTestConfigProcessor.java:64-65`）：`if (config.enableActionAuth() != OptionalBoolean.NOT_SET) setTestConfig(CFG_AUTH_ENABLE_ACTION_AUTH, ...)`——仅当测试**显式设置**时覆盖；NOT_SET 时继承 config 值。
+- `NopTestConfigProcessor.process()`（`nop-entropy/.../nop-autotest-junit/.../NopTestConfigProcessor.java:64-65` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->）：`if (config.enableActionAuth() != OptionalBoolean.NOT_SET) setTestConfig(CFG_AUTH_ENABLE_ACTION_AUTH, ...)`——仅当测试**显式设置**时覆盖；NOT_SET 时继承 config 值。
 - 实测 355 文件含 `enableActionAuth` 引用（广匹配；严匹配 `enableActionAuth = OptionalBoolean.FALSE` 单行形式 353，差异为多行/变体格式），与 347 JunitAutoTestCase 近 1:1——**几乎所有 backend 测试显式强制 action-auth OFF**，与 `application.yaml` profile 块零耦合。
 - **结论**：翻启 `%test` 块 `enable-action-auth=true` 对 `mvn test` backend 测试**无影响**（JunitAutoTestCase 不激活 %test + 显式 FALSE 覆盖 + 平台默认 false 三重隔离）。
 
@@ -76,7 +76,7 @@ Skill: `nop-testing`
 - Item Types: `Decision`
 - Prereqs: P2.1（done）+ P2.2a（done）+ P2.2b（done）+ P2.3（done）
 
-- [x] **Decision**：翻启位置 = `app-erp-all/application.yaml` `%test` 块 L62 `enable-action-auth: false → true`（灰度粒度 = config 变量，P2.1 设计意图一致；%test 块经 `-Dquarkus.profile=test` 在 E2E 已激活 P2.2a，翻启即生效无需改启动命令）。考虑的替代方案：(a) **%test 块 config 变量翻启**——**采纳**：设计意图一致 + 单行变更 + admin 回归与受限影响面在同一 E2E 运行配置下可观测 + backend `mvn test` 三重隔离无影响（JunitAutoTestCase 非 @QuarkusTest 不激活 %test + 355 测试显式 `enableActionAuth=FALSE` 覆盖 + 平台默认 false）；(b) webServer.command + `_tmp-server.sh` inline `-Dnop.auth.enable-action-auth=true`——**拒绝**：偏离 P2.1 profile 化设计（%test 块 `enable-action-auth:false` 退化为 E2E 死配置，文档须说明 E2E 经 inline flag 而非 profile），且须维护两处 -D 同步。残留风险：closure gate `mvn test` 全 reactor 验证零 backend 回归（Phase 2 Proof C 代表性模块预检 + Closure Gates 全量收口）。
+- [x] **Decision**：翻启位置 = `app-erp-all/src/main/resources/application.yaml` `%test` 块 L62 `enable-action-auth: false → true`（灰度粒度 = config 变量，P2.1 设计意图一致；%test 块经 `-Dquarkus.profile=test` 在 E2E 已激活 P2.2a，翻启即生效无需改启动命令）。考虑的替代方案：(a) **%test 块 config 变量翻启**——**采纳**：设计意图一致 + 单行变更 + admin 回归与受限影响面在同一 E2E 运行配置下可观测 + backend `mvn test` 三重隔离无影响（JunitAutoTestCase 非 @QuarkusTest 不激活 %test + 355 测试显式 `enableActionAuth=FALSE` 覆盖 + 平台默认 false）；(b) webServer.command + `_tmp-server.sh` inline `-Dnop.auth.enable-action-auth=true`——**拒绝**：偏离 P2.1 profile 化设计（%test 块 `enable-action-auth:false` 退化为 E2E 死配置，文档须说明 E2E 经 inline flag 而非 profile），且须维护两处 -D 同步。残留风险：closure gate `mvn test` 全 reactor 验证零 backend 回归（Phase 2 Proof C 代表性模块预检 + Closure Gates 全量收口）。
   - Skill: none
 - [x] **Decision**：403 影响面子集边界 = P1.4a-d per-action FNPT 已补齐域的敏感动作（purchase/sales 审批集 + mfg approve subcontract + assets 处置 + b2b EDI 全生命周期 + contract 电子签 + hr 薪酬审核）+ E1.1 五高危域敏感动作（finance reverseClose/writeOff/reverseApprove + b2b handleInboundWebhook + mfg start/close/cancel/approve + inventory confirm/approve + hr salary approve/markPaid/voidSalary + hr leaveRequest approve）。`role-restricted`（绑平台 `user`，无敏感 FNPT）对这些动作应全被拒。清单登记两类：(1) **被拒动作**（enforcement 真拒绝——预期，证明 FNPT 声明 + 角色种子 + checker 三层联动生效）；(2) **未被拒动作**（FNPT 种子缺口——动作未声明 FNPT 或声明但无角色绑定，E1.1 消费标记）。子集边界 = per-action 已声明域（roadmap 明示「子集 = per-action 声明已补齐域」），非全量 19 域 SUBM/FNPT（归 E1.2）。考虑的替代方案：(a) 仅 E1.1 五高危域——**拒绝**：P2.4 是 E1 进入门，须覆盖全部 P1.4a-d 已补齐域以给 E1.1/E1.2 完整影响面；(b) P1.4a-d 全域 + E1.1 五高危域——**采纳**：匹配 roadmap 子集定义。残留风险：子集枚举须从 `_erp-*.action-auth.xml` delta 声明核验动作清单（Phase 3 执行时枚举）。
   - Skill: none
@@ -150,7 +150,7 @@ Exit Criteria:
 
 ## Closure Gates
 
-> 本计划改 `app-erp-all/application.yaml` `%test` 块一行 config（action-auth false→true）+ 新增 `.ts` dry-run/impact spec + `_helper.ts` JSDoc 注记 + owner doc。改 0 生产 Java/ORM/契约/action-auth 声明/auth 种子；data-auth 两开关 + role-row-filter 保持 false（不改数据层拦截）。Closure Gates 跑完整 reactor build + 全 `mvn test`（验证 backend 零回归）+ compliance checker 对照 `known-good-baselines.md` 零漂移 + 全 E2E（action-auth ON，admin 零回归 vs OFF 基线）。
+> 本计划改 `app-erp-all/src/main/resources/application.yaml` `%test` 块一行 config（action-auth false→true）+ 新增 `.ts` dry-run/impact spec + `_helper.ts` JSDoc 注记 + owner doc。改 0 生产 Java/ORM/契约/action-auth 声明/auth 种子；data-auth 两开关 + role-row-filter 保持 false（不改数据层拦截）。Closure Gates 跑完整 reactor build + 全 `mvn test`（验证 backend 零回归）+ compliance checker 对照 `known-good-baselines.md` 零漂移 + 全 E2E（action-auth ON，admin 零回归 vs OFF 基线）。
 
 - [x] 范围内行为完成（action-auth %test 翻启 + admin 零回归基线 Proof + enforcement 拒绝形状运行时确认 + 受限账号 403 影响面清单 + owner doc 节）
 - [x] 相关文档对齐（roles-and-permissions §运行基线 P2.4 注记 + e2e-runbook dry-run 门控节）

@@ -77,7 +77,7 @@ Skill: `docs/skills/multi-dimensional-audit-prompt.md`
 - Item Types: `Proof | Decision`
 - Prereqs: M0.1 + M0.2 done（方法论契约 + UC 锚点就绪）
 
-- [x] `Proof` 对 UC-FIN-06/07 **逐 UC 一矩阵行**填 L1-L5（§1 格式）：L1 逐字引用 `use-cases.md:110/:129` 验收标准原文（禁止转述）；L2 引用 `period-close.md` 对应 section（标注"设计参考，冲突以 L1 为准"，注意 AR/AP"提示 vs 拒绝"偏离 `:42-43`、反结账审批 kill-switch successor `:321-325`）；L3 引用 `module-finance/erp-fin-service/.../processor/<file>:line`（含 per-mutation Processor + `ErpFinAccountingPeriodProcessor` helper + `ErpFinVoucherBizModel.assertPeriodNotLocked` 调用链列全，注意 R6.1 行号偏移）；L4 引用 `Test*.java#method`（注明断言强度）；L5 复用 A2.3/A2.5b 已证实行为 + 本切片差异。
+- [x] `Proof` 对 UC-FIN-06/07 **逐 UC 一矩阵行**填 L1-L5（§1 格式）：L1 逐字引用 `use-cases.md:110/:129` 验收标准原文（禁止转述）；L2 引用 `period-close.md` 对应 section（标注"设计参考，冲突以 L1 为准"，注意 AR/AP"提示 vs 拒绝"偏离 `:42-43`、反结账审批 kill-switch successor `:321-325`）；L3 引用 `module-finance/erp-fin-service/.../processor/<file>:line` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（含 per-mutation Processor + `ErpFinAccountingPeriodProcessor` helper + `ErpFinVoucherBizModel.assertPeriodNotLocked` 调用链列全，注意 R6.1 行号偏移）；L4 引用 `Test*.java#method`（注明断言强度）；L5 复用 A2.3/A2.5b 已证实行为 + 本切片差异。
       - Skill: `docs/skills/multi-dimensional-audit-prompt.md`
 - [x] `Proof` 重点核验**候选缺口/偏离**（逐条验收标准对照）：UC-FIN-06——①未过账凭证 hard block（✓）；②未审核凭证（归①）；③未核销 AR/AP 实现为 reminder 非"拒绝"（偏离 L1，P1-MA2-017 resolved 有意设计）；④资产未折旧（间接 auto-execute，无显式 preCheck 字段）；⑤成本未算（间接，无显式字段）；UC-FIN-07——⑥高权限（仅 kill-switch，无 @BizAuth 角色强制）；⑦审批（缺失，documented simplification successor）；⑧状态迁移 CLOSED_FINAL→OPEN（✓）；⑨冲销结转/折旧/FX 凭证（✓）；冲销成本凭证（缺失 Non-Goal）；⑩解锁单据（间接）；⑪重新结账（✓ 幂等）；⑫**全程审计（操作人/原因）——缺失且无 finding，ORM 无 reversedBy/reverseCloseReason 列，reverseClose 无 reason 参数**。
       - Skill: `docs/skills/multi-dimensional-audit-prompt.md`

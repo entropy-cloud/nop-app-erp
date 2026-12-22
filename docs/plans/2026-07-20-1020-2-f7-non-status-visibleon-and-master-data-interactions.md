@@ -95,9 +95,9 @@
   - `module-inventory/erp-inv-web/src/main/resources/_vfs/erp/inv/pages/ErpInvStockMove/ErpInvStockMove.view.xml`
   - `module-assets/erp-ast-web/src/main/resources/_vfs/erp/ast/pages/ErpAstMaintenance/ErpAstMaintenance.view.xml`
 - 后端 BizModel 路径（3 文件，新增 @BizQuery 方法）：
-  - `module-master-data/erp-md-service/src/main/java/.../ErpMdMaterialBizModel.java`
-  - `module-master-data/erp-md-service/src/main/java/.../ErpMdPartnerBizModel.java`
-  - `module-master-data/erp-md-service/src/main/java/.../ErpMdSubjectBizModel.java`
+  - `module-master-data/erp-md-service/src/main/java/.../ErpMdMaterialBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->
+  - `module-master-data/erp-md-service/src/main/java/.../ErpMdPartnerBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->
+  - `module-master-data/erp-md-service/src/main/java/.../ErpMdSubjectBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->
 - IBiz 接口路径（同步加性扩展）：
   - `IErpMdMaterialBiz` / `IErpMdPartnerBiz` / `IErpMdSubjectBiz`
 - 修改后运行 `mvn clean install -DskipTests` 触发 codegen 增量重新展开 page.yaml + IBiz 同步

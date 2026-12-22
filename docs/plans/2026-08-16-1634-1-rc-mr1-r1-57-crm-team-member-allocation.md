@@ -141,7 +141,7 @@ Exit Criteria:
 ### Phase 2 - ORM 实体落地 + 引擎/BizModel 实现 + config 门控（Add|Fix）
 
 Status: completed
-Targets: `module-crm/model/app-erp-crm.orm.xml`（ErpCrmTeamMember 实体段，**Phase 1 草案文本定稿后落盘**）；`module-crm/erp-crm-service/.../support/TerritoryAssignmentEngine.java`；`module-crm/erp-crm-service/.../entity/ErpCrmLeadBizModel.java`；`ErpCrmConstants.java`/`ErpCrmConfigs.java`；生成产物（`mvn clean install -DskipTests` 增量重生成）
+Targets: `module-crm/model/app-erp-crm.orm.xml`（ErpCrmTeamMember 实体段，**Phase 1 草案文本定稿后落盘**）；`module-crm/erp-crm-service/.../support/TerritoryAssignmentEngine.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->；`module-crm/erp-crm-service/.../entity/ErpCrmLeadBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->；`ErpCrmConstants.java`/`ErpCrmConfigs.java`；生成产物（`mvn clean install -DskipTests` 增量重生成）
 Skill: `nop-backend-dev`
 
 - Item Types: `Add | Fix`
@@ -221,7 +221,7 @@ Closure Audit Evidence:
 - Auditor / Agent: 独立结束审计子代理（新会话，本会话——执行者未自我审计）
 - Evidence: 独立复核 live 仓库（非仅信计划文字）：
   - **ORM**：`module-crm/model/app-erp-crm.orm.xml:416-445` ErpCrmTeamMember 实体段置于 ErpCrmTeam（:385-413）之后——tableName `erp_crm_team_member`、propId 1-10 连续、列集 {id, teamId FK, userId stdDomain=userId, remark} + 审计 6 列、UK `UK_CRM_TEAM_MEMBER_TEAM_USER`(teamId,userId)（:435）、to-one team（:432）——与 D1 草案逐字一致。
-  - **生成产物**：`erp-crm-dao/.../entity/ErpCrmTeamMember.java` + `_gen/_ErpCrmTeamMember.java`（getTeamId:464/setTeamId:472/getUserId:483/setUserId:491/getTeam:635 齐备）；DDL 三方言 `module-crm/deploy/sql/{mysql,oracle,postgresql}/_create_erp-crm.sql` 均含 `CREATE TABLE erp_crm_team_member`（:337）。
+  - **生成产物**：`erp-crm-dao/.../entity/ErpCrmTeamMember.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> + `_gen/_ErpCrmTeamMember.java`（getTeamId:464/setTeamId:472/getUserId:483/setUserId:491/getTeam:635 齐备）；DDL 三方言 `module-crm/deploy/sql/{mysql,oracle,postgresql}/_create_erp-crm.sql` 均含 `CREATE TABLE erp_crm_team_member`（:337）。
   - **引擎**：`TerritoryAssignmentEngine.java` 嵌套接口 `TeamMemberResolver`（:174-185）+ `assign(lead, rules, defaultRule, TeamMemberResolver, IServiceContext)` 重载（:58，既有 3 参委托 null resolver :50）；`toResult`（:91-131）非 MANUAL 经 resolver 挑人——ROUND_ROBIN→`pickRoundRobin`（:119/:136-144，无历史首位）、LOAD_BALANCED→`pickLoadBalanced`（:121/:149-162，最少者平手 id 升序首个）；仅 resolver null/无 team/成员空/查询异常时 `degradeToManual`（:164-168）——**非 MANUAL 非无条件降级**（grep 证实）。
   - **BizModel**：`ErpCrmLeadBizModel.java` `buildTeamMemberResolver()`（:312，config 关闭返回 null :313-314）、`teamMemberDao():377`/`leadDao():381` daoFor helper；`assignLead`（:150）与 `defaultPrepareSave`（:234）均传 resolver。
   - **Config**：`ErpCrmConstants.java:104` `CONFIG_TERRITORY_ASSIGNMENT_METHOD_ENABLED = "erp-crm.territory.assignment-method-enabled"`；`ErpCrmConfigs.java:83-84` `isAssignmentMethodEnabled()` 默认 `Boolean.TRUE`。

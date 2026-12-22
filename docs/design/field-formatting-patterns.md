@@ -1,3 +1,4 @@
+<!-- timeliness: allow reason="规范性机制文档内嵌 gotcha/演进时间线，与机制正文强耦合；历史条目经 WI17 盘点豁免，时间线正文不可迁移（迁移会断开机制上下文）" -->
 # ERP 字段格式化设计 (F6)
 
 > Status: active
@@ -282,7 +283,7 @@ view.xml <col> + <gen-control>
 
 | 决策 | 裁决 | 理由 |
 | --- | --- | --- |
-| (a) gen-control tpl 字符串变换可行性 | **可行** | amis-formula 内置文本函数 `LEFT`/`RIGHT`/`MID`/`CONCATENATE`/`ISEMPTY`（证据：`baidu/amis` `packages/amis-formula/src/doc.ts`）；与 F5 status-tag tpl 同一 codegen 链路 |
+| (a) gen-control tpl 字符串变换可行性 | **可行** | amis-formula 内置文本函数 `LEFT`/`RIGHT`/`MID`/`CONCATENATE`/`ISEMPTY`（证据：`baidu/amis` `packages/amis-formula/src/doc.ts` <!-- doc-ref: external reason="nop-chaos-flux 仓内路径" --> <!-- doc-ref: example reason="上游模板/引擎路径，非本仓文件" -->）；与 F5 status-tag tpl 同一 codegen 链路 |
 | (b) unhide+mask vs keep-hidden | **unhide+mask（候选 a）** | roadmap §跨切面 §4 明确要求「脱敏显示」；exit criterion 要求覆盖；hidden 与「脱敏」语义冲突 |
 | (c) 前端层 vs 后端层脱敏 | **前端 gen-control tpl（候选 a）** | 与 F5/F6 范式一致；不改后端保护区域；GraphQL 响应仍含明文（安全边界明确，后端 @BizLoader 留作 successor） |
 
@@ -404,7 +405,7 @@ view.xml <col> + <gen-control>
 
 ### 9.6 PoC 结论（Phase 0 Explore (a)）
 
-amis-formula tpl 表达式 `${ expr }` 内置完整文本函数集（经 `baidu/amis` 官方源 `packages/amis-formula/src/doc.ts` 核实）：
+amis-formula tpl 表达式 `${ expr }` 内置完整文本函数集（经 `baidu/amis` 官方源 `packages/amis-formula/src/doc.ts` <!-- doc-ref: external reason="nop-chaos-flux 仓内路径" --> 核实）：
 
 - `LEFT(text, len)` — 取左侧 N 字符
 - `RIGHT(text, len)` — 取右侧 N 字符
@@ -589,9 +590,9 @@ gen-control `{type:'tpl', tpl:'${LEFT(field,N)}****${RIGHT(field,M)}'}` 经 `flu
 
 | 站点 | 入口（文件 + @BizQuery/构造器） | 保密字段（审计 fieldName） | 授权角色（与实体面同源） | 审计载体 |
 | --- | --- | --- | --- | --- |
-| hr 薪酬模拟对比报表 | `ErpHrReportBizModel.payrollSimulationComparisonData` / `buildPayrollSimulationComparisonDataset`（`module-hr/erp-hr-service/.../report/ErpHrReportBizModel.java`） | originalAmount / adjustedAmount / difference（派生列按明细字段名记；部门小计行 = 已 mask 差异聚合口径，不重复记审计） | `{薪酬审批人}`（= `ErpHrSalarySimulationItemAdjustmentBizModel.SALARY_MASK_ROLES`） | `ErpHrSalarySimulationItemAdjustment` |
-| md 物料价格清单报表 | `ErpMdReportBizModel.materialPriceListData` / `buildMaterialPriceListDataset`（`module-master-data/erp-md-service/.../report/ErpMdReportBizModel.java`） | purchasePrice / salePrice / wholesalePrice / retailPrice | `{采购员, 管理员}`（= `ErpMdMaterialSkuBizModel.PRICE_ROLES`） | `ErpMdMaterialSku`（无默认 SKU 行价格列 null 直通，无披露行为，不进审计重载） |
-| mfg 成本卷算标准成本查询 | `ErpMfgCostRollupBizModel.findLatestFirmedStandardCost`（`module-manufacturing/erp-mfg-service/.../entity/ErpMfgCostRollupBizModel.java`，就地 masking，GraphQL 面无前端调用方仍暴露） | unitCost | `{管理员, 财务员}`（= `ErpMfgCostRollupLineBizModel.COST_ROLES`） | 命中 `ErpMfgCostRollupLine` |
+| hr 薪酬模拟对比报表 | `ErpHrReportBizModel.payrollSimulationComparisonData` / `buildPayrollSimulationComparisonDataset`（`module-hr/erp-hr-service/.../report/ErpHrReportBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->） | originalAmount / adjustedAmount / difference（派生列按明细字段名记；部门小计行 = 已 mask 差异聚合口径，不重复记审计） | `{薪酬审批人}`（= `ErpHrSalarySimulationItemAdjustmentBizModel.SALARY_MASK_ROLES`） | `ErpHrSalarySimulationItemAdjustment` |
+| md 物料价格清单报表 | `ErpMdReportBizModel.materialPriceListData` / `buildMaterialPriceListDataset`（`module-master-data/erp-md-service/.../report/ErpMdReportBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->） | purchasePrice / salePrice / wholesalePrice / retailPrice | `{采购员, 管理员}`（= `ErpMdMaterialSkuBizModel.PRICE_ROLES`） | `ErpMdMaterialSku`（无默认 SKU 行价格列 null 直通，无披露行为，不进审计重载） |
+| mfg 成本卷算标准成本查询 | `ErpMfgCostRollupBizModel.findLatestFirmedStandardCost`（`module-manufacturing/erp-mfg-service/.../entity/ErpMfgCostRollupBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->，就地 masking，GraphQL 面无前端调用方仍暴露） | unitCost | `{管理员, 财务员}`（= `ErpMfgCostRollupLineBizModel.COST_ROLES`） | 命中 `ErpMfgCostRollupLine` |
 
 **E3.2 豁免保径（不变量）**：inv `StandardCostResolver` 服务端取值走自有 DAO 直读路径（不经上述 @BizQuery），继续取原始 FIRMED 成本——读取面 masking 落地后仍保持（守卫：`TestErpMfgCostRollupValueExemptionInvariant` + `TestErpInvStandardCostResolverValueExemptionInvariant` + 行为守卫 `TestErpInvResolverRawValueAfterReadPathMasking`）。**立法**：服务端原始取值需求一律走 DAO 直读（resolver 既有范式），禁止改调 GraphQL 暴露的 masking 查询。
 

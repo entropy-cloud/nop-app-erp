@@ -504,7 +504,7 @@ owner doc `multi-company.md:142` 已 Deferred「精确 partner→法人关联（
 ### 9.1 运行时数据权限机制
 
 如 §2 所述：
-- 平台 `DefaultDataAuthChecker.getFilter()`（`nop-entropy/nop-auth/nop-auth-service/.../DefaultDataAuthChecker.java:195-213`）在无 `<obj>` 规则时返回 null
+- 平台 `DefaultDataAuthChecker.getFilter()`（`nop-entropy/nop-auth/nop-auth-service/.../DefaultDataAuthChecker.java:195-213` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->）在无 `<obj>` 规则时返回 null
 - 19 个 `erp-{module}.data-auth.xml` **全部 `<objs/>`**（空规则）
 - 项目侧 0 个自定义 `IDataAuthChecker` / 0 个 `IQueryTransformer` 注册
 

@@ -101,6 +101,6 @@ schema 能力完备，但 **codegen 只实现了一个窄子集，把大部分�
 
 ## 8. 参考
 
-- schema：`nop-entropy/nop-kernel/nop-xdefs/.../_vfs/nop/schema/xui/xview.xdef:67(UiContainer)/151-162(tabs/tab)/190(wizard step)/194-198(pages+complex+aside)`
-- codegen：`nop-entropy/nop-frontend-support/nop-web/.../_vfs/nop/web/xlib/web/impl_GenPage.xpl:19-29(无 complex 分支)`、`page_tabs.xpl:9(只 LoadPage 引用)`、`page_*.xpl(无 page_complex)`
+- schema：`nop-entropy/nop-kernel/nop-xdefs/.../_vfs/nop/schema/xui/xview.xdef:67(UiContainer)/151-162(tabs/tab)/190(wizard step)/194-198(pages+complex+aside)` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->
+- codegen：`nop-entropy/nop-frontend-support/nop-web/.../_vfs/nop/web/xlib/web/impl_GenPage.xpl:19-29(无 complex 分支)` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->、`page_tabs.xpl:9(只 LoadPage 引用)`、`page_*.xpl(无 page_complex)`
 - 关联文档：`2026-07-31-1100-form-layout-dsl-evolution.md` §11（complex 章节，已被本文纠正）、`2026-07-31-1200-page-config-infer-assemble-architecture.md`（推定层）、`2026-07-31-1000-complex-page-pattern-catalog.md` §8（cell 扩展）、`docs/design/page-structure-patterns.md` §2 机制 B（tabs 间接引用现状）

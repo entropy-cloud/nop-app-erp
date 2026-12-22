@@ -74,7 +74,7 @@ Exit Criteria:
 ### Phase 2 - closeProject 任务结束前置校验实现（P1-MA2-067）
 
 Status: completed
-Targets: `module-projects/erp-prj-service/.../entity/ErpPrjProjectBizModel.java`、`IErpPrjProjectBiz`、`ErpPrjErrors.java`、`ErpPrjConfigs.java`、`ErpPrjConstants.java`、`docs/design/projects/state-machine.md`
+Targets: `module-projects/erp-prj-service/.../entity/ErpPrjProjectBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->、`IErpPrjProjectBiz`、`ErpPrjErrors.java`、`ErpPrjConfigs.java`、`ErpPrjConstants.java`、`docs/design/projects/state-machine.md`
 Skill: `nop-backend-dev`
 
 - Item Types: `Fix | Add`
@@ -98,7 +98,7 @@ Exit Criteria:
 ### Phase 3 - startProject 字段前置校验实现 + cancelProject 多源声明（P1-MA2-070）
 
 Status: completed
-Targets: `module-projects/erp-prj-service/.../entity/ErpPrjProjectBizModel.java`、`IErpPrjProjectBiz`、`ErpPrjErrors.java`、`ErpPrjConfigs.java`、`ErpPrjConstants.java`、`docs/design/projects/state-machine.md`
+Targets: `module-projects/erp-prj-service/.../entity/ErpPrjProjectBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->、`IErpPrjProjectBiz`、`ErpPrjErrors.java`、`ErpPrjConfigs.java`、`ErpPrjConstants.java`、`docs/design/projects/state-machine.md`
 Skill: `nop-backend-dev`
 
 - Item Types: `Fix | Add`

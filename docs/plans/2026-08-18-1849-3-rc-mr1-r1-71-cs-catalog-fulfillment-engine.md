@@ -59,7 +59,7 @@
 ### Phase 1 - ORM 纯加性新实体 + 物化与执行引擎重构
 
 Status: completed
-Targets: `module-cs/model/app-erp-cs.orm.xml`、`module-cs/erp-cs-meta/_vfs/dict/erp-cs/fulfillment-step-status.dict.yaml`（新）、`module-cs/erp-cs-service/.../processor/ErpCsCatalogFulfillmentExecuteFulfillmentStepsProcessor.java`（重构）、`ErpCsCatalogFulfillmentBizModel.java`
+Targets: `module-cs/model/app-erp-cs.orm.xml`、`module-cs/erp-cs-meta/_vfs/dict/erp-cs/fulfillment-step-status.dict.yaml`（新）、`module-cs/erp-cs-service/.../processor/ErpCsCatalogFulfillmentExecuteFulfillmentStepsProcessor.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（重构）、`ErpCsCatalogFulfillmentBizModel.java`
 Skill: `nop-backend-dev`
 
 - Item Types: `Add | Decision | Proof`
@@ -88,7 +88,7 @@ Exit Criteria:
 ### Phase 2 - 重试链（手动 mutation + 自动 job）+ 超时自动审批 + 查询
 
 Status: completed
-Targets: `module-cs/erp-cs-service/.../entity/ErpCsCatalogFulfillmentBizModel.java`（retryFulfillment/approveFulfillmentStep/findFulfillmentProgress）、`module-cs/erp-cs-service/src/main/java/app/erp/cs/service/job/ErpCsFulfillmentRetryJob.java`（新）、`app-erp-all/src/main/resources/_vfs/nop/job/conf/erp-cs-fulfillment-retry.job.yaml`（新）、`ErpCsConstants.java`/`ErpCsConfigs.java`、seed 三方言、AMIS 履行进度最小接线
+Targets: `module-cs/erp-cs-service/.../entity/ErpCsCatalogFulfillmentBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（retryFulfillment/approveFulfillmentStep/findFulfillmentProgress）、`module-cs/erp-cs-service/src/main/java/app/erp/cs/service/job/ErpCsFulfillmentRetryJob.java`（新）、`app-erp-all/src/main/resources/_vfs/nop/job/conf/erp-cs-fulfillment-retry.job.yaml`（新）、`ErpCsConstants.java`/`ErpCsConfigs.java`、seed 三方言、AMIS 履行进度最小接线
 Skill: `nop-backend-dev`
 
 - Item Types: `Add | Decision | Proof`

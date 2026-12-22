@@ -16,7 +16,7 @@
 - **NCR 状态机已落地**（plan 2237-3）：`ErpQaNonConformanceBizModel`（5 个 @BizMutation/@BizQuery）实现 5 态状态机 OPEN→IN_REVIEW→RESOLVED/ESCALATED_TO_RECALL/CANCELLED。`resolve` 迁移到 RESOLVED 是过账触发点（设计 :151「NCR 关闭（RESOLVED）时根据处置方式触发财务处理」）。
 - **处置字典已就绪**（`module-quality/model/app-erp-quality.orm.xml:97-102`）：`erp-qa/disposition-type` 含 4 码值 `SCRAP`/`RETURN`/`CONCESSION`/`DOWNGRADE`。**关键缺口**：**无 `REWORK`（返工）码值**——设计矩阵 :156 列「返工→返工成本归集」但字典无对应码值。返工处置映射需 Decision。
 - **过账引擎 SPI 已就绪**（plan 0811-1/2030-1）：`IErpFinAcctDocProvider`（`module-finance/erp-fin-service/src/main/java/app/erp/fin/service/posting/IErpFinAcctDocProvider.java`）+ `ErpFinAcctDocRegistry`（`ioc:collect-beans by-type`）。多域已注册 Provider（assets/finance/inventory/manufacturing/purchase/sales 等域各自实现并经 `app-service.beans.xml` 注册）。跨域 Provider 编译模式已验证：domain-service 依赖 `app-erp-finance-service`（compile，对齐 `module-inventory/erp-inv-service/pom.xml:43`）以访问 `IErpFinAcctDocProvider`；`ErpFinBusinessType`/`PostingEvent` 在 `app-erp-finance-dao`（package `app.erp.fin.dao`，经 finance-service 传递引入）。新 Provider 经 `app-service.beans.xml` 注册即生效。
-- **业务类型枚举已就绪**（`module-finance/erp-fin-dao/.../ErpFinBusinessType.java`）：现有最高 `PRODUCTION_VARIANCE(400)`。新 NCR 业务类型为加性新增（410+），同步枚举 + `erp-fin/business-type` 字典（保护区域加性扩展，对齐 PPV/PRODUCTION_VARIANCE 范式）。
+- **业务类型枚举已就绪**（`module-finance/erp-fin-dao/.../ErpFinBusinessType.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->）：现有最高 `PRODUCTION_VARIANCE(400)`。新 NCR 业务类型为加性新增（410+），同步枚举 + `erp-fin/business-type` 字典（保护区域加性扩展，对齐 PPV/PRODUCTION_VARIANCE 范式）。
 - **过账范式可直接复用**：
   - **报废损失凭证**：承接 `InvAcctDocProvider`（存货科目）+ `ProductionVarianceAcctDocProvider`（差异科目方向相关 Dr/Cr）——报废 = 存货出库（贷存货）+ 损失入账（借营业外支出/制造费用）。
   - **退货红字凭证**：承接 `PurAcctDocProvider` 的 `PURCHASE_RETURN`(140) 红字范式（plan 0456-1，借暂估应付/贷存货）。
@@ -105,7 +105,7 @@ Exit Criteria:
 ### Phase 2 - 业务类型 + Provider + 派发器（Java + 保护区域加性）
 
 Status: completed
-Targets: `module-finance/erp-fin-dao/.../ErpFinBusinessType.java`、`erp-fin/business-type` 字典、`module-quality/erp-qua-service/.../posting/Ncr*AcctDocProvider.java`、`NcrPostingDispatcher.java`
+Targets: `module-finance/erp-fin-dao/.../ErpFinBusinessType.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->、`erp-fin/business-type` 字典、`module-quality/erp-qua-service/.../posting/Ncr*AcctDocProvider.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->、`NcrPostingDispatcher.java`
 Skill: `nop-backend-dev`
 
 - Item Types: `Add`
@@ -159,7 +159,7 @@ Exit Criteria:
 ### Phase 4 - 行为测试 + owner doc 收口
 
 Status: completed
-Targets: `module-quality/erp-qua-service/src/test/.../TestErpQaNcrPosting.java`、`docs/design/quality/state-machine.md`
+Targets: `module-quality/erp-qua-service/src/test/.../TestErpQaNcrPosting.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->、`docs/design/quality/state-machine.md`
 Skill: `nop-backend-dev`
 
 - Item Types: `Proof | Add`

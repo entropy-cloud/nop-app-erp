@@ -12,7 +12,7 @@
 
 ### 1.2 [major] inventory→manufacturing：成本调整直写 mfg rollup
 
-`module-inventory/erp-inv-service/.../costing/CostAdjustmentService.java:207-241` — `publishFirmedRollup` 经 `daoFor(ErpMfgCostRollup).newEntity()+saveEntity`（头 `:211-218`、行 `:220-230`）直接写 mfg 域实体；`removeFirmedRollup`(:234-241) 直接 delete。`IErpMfgCostRollupBiz` 已存在（`module-manufacturing/erp-mfg-dao/.../biz/IErpMfgCostRollupBiz.java`）却未用。站点不在 compliance-baseline。
+`module-inventory/erp-inv-service/.../costing/CostAdjustmentService.java:207-241` — `publishFirmedRollup` 经 `daoFor(ErpMfgCostRollup).newEntity()+saveEntity`（头 `:211-218`、行 `:220-230`）直接写 mfg 域实体；`removeFirmedRollup`(:234-241) 直接 delete。`IErpMfgCostRollupBiz` 已存在（`module-manufacturing/erp-mfg-dao/.../biz/IErpMfgCostRollupBiz.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->）却未用。站点不在 compliance-baseline。
 **修复**：注入 `IErpMfgCostRollupBiz`。
 
 ### 1.3 [major] drp→inv/pur：DrpReleaseService 跨域直建单据

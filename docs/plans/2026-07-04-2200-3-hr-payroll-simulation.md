@@ -14,7 +14,7 @@
   - `ErpHrSalarySimulation`（已存在，字段齐备）：`code`/`sourceSalaryId`（→ErpHrSalary 弱指针）/`simulationPeriodYear`/`simulationPeriodMonth`/`simulationName`/`status`（字典 `erp-hr/simulation-status`，已存在 `:148`：DRAFT/IN_REVIEW/APPROVED/REJECTED/CONVERTED）/`reviewerId`（→ErpHrEmployee）/`reviewedAt`/`convertedAt`/`convertedSalaryId`（→ErpHrSalary）/`notes`。关系 `sourceSalary`/`reviewer`/`convertedSalary` 已配。
   - `ErpHrSalary`（0831-2 落地）：含薪酬项目字段 + 累计个税派生字段 + `approvalStatus`（6 态审批状态机 PENDING→REVIEWED→APPROVED_FINANCE→APPROVED_MANAGER→PAID/VOID）+ `paymentStatus` 派生投影。
   - 薪酬配置实体（0831-2）：`ErpHrSalaryItem`/`ErpHrSocialInsuranceConfig`/`ErpHrSocialInsuranceBase`/`ErpHrTaxConfig`/`ErpHrTaxSpecialDeduction`/`ErpPayrollBankFile` 均已存在。
-- **计算内核可复用**：`module-hr/erp-hr-service/.../service/payroll/PayrollCalculator.java`（`calculate(employeeId, year, month)→ErpHrSalary`，编排 `SocialInsuranceCalculator` + `IncomeTaxCalculator` + `TaxBracketParser`），经 `ErpHrSalaryBizModel.runPayroll`（`@SingleSession @BizMutation`）调用。本计划需扩展其支持"覆盖输入"重算（调整后基本工资/津贴等 → 重算社保/个税/实发），Decision 在 Phase 1。
+- **计算内核可复用**：`module-hr/erp-hr-service/.../service/payroll/PayrollCalculator.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（`calculate(employeeId, year, month)→ErpHrSalary`，编排 `SocialInsuranceCalculator` + `IncomeTaxCalculator` + `TaxBracketParser`），经 `ErpHrSalaryBizModel.runPayroll`（`@SingleSession @BizMutation`）调用。本计划需扩展其支持"覆盖输入"重算（调整后基本工资/津贴等 → 重算社保/个税/实发），Decision 在 Phase 1。
 - **实体缺口（Phase 1 Decision）**：设计文档 `payroll-simulation.md` §2.2 定义的 `ErpHrSalarySimulationItemAdjustment`（手动调整追踪：`simulationId`/`employeeId`/`salaryItemCode`/`originalAmount`/`adjustedAmount`/`adjustmentReason`/`adjustedBy`/`adjustedAt`）**在 ORM 中不存在**（grep 0 命中）。模拟"不新增独立薪酬行表，复用 ErpHrSalary 行结构经 sourceSalaryId 追溯"，调整记录需独立载体。新增实体为加性变更（需 codegen）。
 - **BizModel 仅为生成空壳**：`ErpHrSalarySimulationBizModel.java` 为 `CrudBizModel<T>` 空壳；`IErpHrSalarySimulationBiz` 仅 `extends ICrudBiz<T>`。**无 `*.xbiz.xml` 覆盖、无模拟逻辑（复制/调整/对比/转正式）、无状态迁移动作、无 ErrorCode/Config**。
 - **跨实体范式已验证**：contract 1115-1 InvoicePlan 经 `IDaoProvider` 直接持久化发票草稿避免跨域 BizModel 服务依赖级联（硬注入 `IErpHrSalaryBiz` 会级联 inventory/finance 服务依赖破坏隔离单测）。本计划转正式创建 ErpHrSalary 同理评估。
@@ -55,7 +55,7 @@
 ### Phase 1 - ItemAdjustment 实体 Decision + codegen + PayrollCalculator 覆盖重算 Decision + ErrorCode/Config
 
 Status: completed
-Targets: `module-hr/model/app-erp-hr.orm.xml`（新增 `ErpHrSalarySimulationItemAdjustment` 实体）、`module-hr/erp-hr-service/.../service/payroll/PayrollCalculator.java`（扩展覆盖重算）、`ErpHrErrors.java`（扩展）、`ErpHrConfigs.java`（扩展）
+Targets: `module-hr/model/app-erp-hr.orm.xml`（新增 `ErpHrSalarySimulationItemAdjustment` 实体）、`module-hr/erp-hr-service/.../service/payroll/PayrollCalculator.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（扩展覆盖重算）、`ErpHrErrors.java`（扩展）、`ErpHrConfigs.java`（扩展）
 Skill: `nop-backend-dev`
 
 - Item Types: `Decision | Add | Explore`

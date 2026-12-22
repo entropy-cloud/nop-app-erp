@@ -19,7 +19,7 @@
   - 数据模型：`ErpSysNotification`（通知实例，含 templateId/notificationType/recipientUserId/recipientPartnerId/channel/subject/body/payloadJson/status/sentAt）+ `ErpSysNotificationRead`（已读记录，含 notificationId/userId/readTime）
   - 频控合并机制：`mergeGroupId` + `mergeCount`（line 56 + ORM）
 - **前端零定制**：抽样 `module-notify/erp-notify-web/src/main/resources/_vfs/erp/notify/pages/ErpSysNotification/ErpSysNotification.view.xml`（20 行）仅含 codegen 默认空 `<grid id="list"/>` + `<form id="view"/>`；`_gen/_ErpSysNotification.view.xml`（174 行）含 codegen 默认 CRUD（add-button + row-update-button + row-delete-button + batch-delete-button）—— **用户面收件箱完全缺失**。
-- **菜单已暴露但语义错误**：`module-notify/erp-notify-web/.../auth/_erp-notify.action-auth.xml:8-20` 暴露 `ErpSysNotification-main`（通知实例）+ `ErpSysNotificationRead-main`（已读记录）+ `ErpSysNotificationTemplate-main`（模板）三个菜单 —— 但 `ErpSysNotification-main` 直接调 codegen `main.page.yaml` 显示**全域所有用户的通知**（不过滤 recipientUserId），且暴露 add/update/delete 按钮（用户不应创建/编辑/删除系统通知）。
+- **菜单已暴露但语义错误**：`module-notify/erp-notify-web/.../auth/_erp-notify.action-auth.xml:8-20` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> 暴露 `ErpSysNotification-main`（通知实例）+ `ErpSysNotificationRead-main`（已读记录）+ `ErpSysNotificationTemplate-main`（模板）三个菜单 —— 但 `ErpSysNotification-main` 直接调 codegen `main.page.yaml` 显示**全域所有用户的通知**（不过滤 recipientUserId），且暴露 add/update/delete 按钮（用户不应创建/编辑/删除系统通知）。
 - **接收人维度已建模**：`ErpSysNotification.recipientUserId`/`recipientPartnerId`/`recipientDeptId` 三字段支持用户/伙伴/部门三种接收人维度（`_gen/_ErpSysNotification.view.xml:30-37` codegen 默认列展示）。当前 BizModel 的 `findUnread/markAllRead` 仅按 `recipientUserId` 过滤，partnerId/deptId 维度的 inbox 派生属 successor（见 Deferred）。
 - **未读计数前端无显示**：grep `countUnread` 在 `module-notify/erp-notify-web/` 零命中；全局 header / sidebar 无未读小角标。
 - **当前用户身份获取**：Nop 平台 AMIS `${loggedInUser}` 或 GraphQL `ctx.userId` 可获取当前用户 ID；本计划收件箱页面以此过滤 `recipientUserId == $currentUserId`。
@@ -27,9 +27,9 @@
 
 ## Goals
 
-1. **新建用户面通知收件箱页面**：`module-notify/erp-notify-web/.../pages/ErpSysNotification/inbox.page.yaml` —— 经 AMIS 直接配置（不经 codegen view.xml），按当前登录用户 `recipientUserId` 过滤，支持未读/已读/全部 tab 切换 + 类型/渠道/日期多维筛选
+1. **新建用户面通知收件箱页面**：`module-notify/erp-notify-web/.../pages/ErpSysNotification/inbox.page.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> —— 经 AMIS 直接配置（不经 codegen view.xml），按当前登录用户 `recipientUserId` 过滤，支持未读/已读/全部 tab 切换 + 类型/渠道/日期多维筛选
 2. **覆盖 `ErpSysNotification.view.xml`**：在保留层定制 codegen 默认 main crud —— 移除 add/update/delete 按钮（用户不应编辑系统通知）；保留 row-view-button；新增 row-mark-read-button + list-mark-all-read-button + row-mark-unread-button；新增未读粗体 + 已读灰化样式
-3. **未读计数前端显示**：收件箱页面顶部显示「未读 N 条」+ 全局 header 角标（`app-erp-all/.../header.page.yaml` delta 或独立 plan；本计划交付收件箱页内计数，header 角标归 successor）
+3. **未读计数前端显示**：收件箱页面顶部显示「未读 N 条」+ 全局 header 角标（`app-erp-all/.../header.page.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> delta 或独立 plan；本计划交付收件箱页内计数，header 角标归 successor）
 4. **未读/已读切换 + 批量标记已读**：调用既有 `markRead` / `markAllRead` mutation；操作后实时刷新列表 + 计数（不经全页面 reload）
 5. **详情抽屉**：行点击打开 drawer 显示通知完整内容（subject + body + payloadJson 渲染 + sentAt + channel）；drawer 内含「标记已读」按钮（若当前未读）
 6. **action-auth 菜单重排**：将 `ErpSysNotification-main`（通知实例）改为 `ErpSysNotification-inbox`（我的通知），user-facing 显示；模板管理 + 已读记录管理保留为管理员菜单（仅在 admin 角色下显示）
@@ -78,7 +78,7 @@
 
 Status: completed
 Targets:
-- `module-notify/erp-notify-web/.../pages/ErpSysNotification/ErpSysNotification.view.xml`
+- `module-notify/erp-notify-web/.../pages/ErpSysNotification/ErpSysNotification.view.xml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->
 - `docs/design/notify/inbox-patterns.md`（新建，首个 notify 域设计文档）
 
 Skill: `nop-frontend-dev`
@@ -116,7 +116,7 @@ Exit Criteria:
 ### Phase 2 — inbox.page.yaml 新建 + 未读/已读/全部 tab 切换
 
 Status: completed
-Targets: `module-notify/erp-notify-web/.../pages/ErpSysNotification/inbox.page.yaml`（新建）
+Targets: `module-notify/erp-notify-web/.../pages/ErpSysNotification/inbox.page.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（新建）
 Skill: `nop-frontend-dev`
 
 - Item Types: `Add | Proof`
@@ -237,7 +237,7 @@ Exit Criteria:
 ### 全局 header 未读角标 + WebSocket 实时推送
 
 - Classification: `out-of-scope improvement`
-- Why Not Blocking Closure: header 角标需修改全局 layout（`app-erp-all/.../_delta/.../header.page.yaml` 或类似），WebSocket 推送需后端消息总线 + 浏览器 EventSource 接入；均属基础设施 successor，超出「通知收件箱页面」结果面。
+- Why Not Blocking Closure: header 角标需修改全局 layout（`app-erp-all/.../_delta/.../header.page.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> 或类似），WebSocket 推送需后端消息总线 + 浏览器 EventSource 接入；均属基础设施 successor，超出「通知收件箱页面」结果面。
 - Successor Required: `yes`（触发条件：全局 header / WebSocket 基础设施 plan 启动时）
 
 ### 通知偏好设置页（用户配置接收类型 + 渠道）

@@ -63,7 +63,7 @@
 ### Phase 1 - 类别 A facade D-mutation 拆分（3 facade → 7 per-mutation Processor）+ BizModel 重配线
 
 Status: completed
-Targets: `module-crm/erp-crm-service/.../processor/ErpCrm{Conversion,Lead}*Processor.java`（新建 5）；`module-projects/erp-prj-service/.../processor/ErpPrjProjectSettlement*Processor.java`（新建 2）；3 facade 瘦身/保留-helper；3 BizModel 重配线；各域 `.../_vfs/erp/{crm,prj}/beans/app-service.beans.xml`
+Targets: `module-crm/erp-crm-service/.../processor/ErpCrm{Conversion,Lead}*Processor.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（新建 5）；`module-projects/erp-prj-service/.../processor/ErpPrjProjectSettlement*Processor.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（新建 2）；3 facade 瘦身/保留-helper；3 BizModel 重配线；各域 `.../_vfs/erp/{crm,prj}/beans/app-service.beans.xml`
 Skill: `nop-backend-dev`
 
 - Item Types: `Add | Decision | Proof`

@@ -28,7 +28,7 @@
 
 | 组件 | 文件 | 行号 | 审计状态 |
 |---|---|---|---|
-| 7 种 CostingStrategy | `module-inventory/erp-inv-service/.../costing/*CostingStrategy.java` | 全文逐行 | ✅ |
+| 7 种 CostingStrategy | `module-inventory/erp-inv-service/.../costing/*CostingStrategy.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> | 全文逐行 | ✅ |
 | 策略接口 | `CostingStrategy.java` | 18-38 | ✅ |
 | Context 接口 + 实现 | `BookingContext.java` / `StockMoveBookkeeper.java`（implements） | 全文 | ✅ |
 | 分派器 + 跨仓成本桥 + 乐观锁 | `StockMoveBookkeeper.java` | 56-322 | ✅ |

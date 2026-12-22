@@ -317,7 +317,7 @@ A1 是 **Provider 之上的可选覆盖层**，向后兼容。Provider **不强�
 
 ## intercompany 维度接入（A3）
 
-> A3 承接 [`multi-company.md §与 Posting+GL Mapping 关系`](../architecture/multi-company.md) 既定义的 intercompany 维度接入，解除本文件 §A3 Deferred「intercompany 维度规则」。
+> A3 承接 [`multi-company.md §与 Posting+GL Mapping 关系`](../../architecture/multi-company.md) 既定义的 intercompany 维度接入，解除本文件 §A3 Deferred「intercompany 维度规则」。
 
 ### 维度扩展
 

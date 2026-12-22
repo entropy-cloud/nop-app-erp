@@ -19,9 +19,9 @@
 - **需求契约（L1 权威）**：`docs/design/finance/use-cases.md:204,238` UC-FIN-11/13——描述控制**语义**（HARD/WARN/NONE 三通道 + 余量公式 + 承付 commit/release 触发条件），**未声明"必须默认开启"**。UC 文本以"采购订单.审核 → 调用 check"描述控制机制，控制级别由命中的 BudgetScenario.controlLevel 决定。
 
 - **实现现状（L3，实测锚点）**：
-  - 控制总开关：`module-finance/erp-fin-service/.../service/budget/ErpFinBudgetControlBiz.java` `isBudgetCheckEnabled:225-228`（`AppConfig.var(CONFIG_BUDGET_CHECK_ENABLED, Boolean.FALSE)`）。
-  - 承付总开关：`module-finance/erp-fin-service/.../service/budget/ErpFinBudgetCommitmentBizModel.java` `isCommitmentEnabled:117-119`（`AppConfig.var(CONFIG_BUDGET_COMMITMENT_ENABLED, Boolean.FALSE)`）。
-  - config key 常量：`module-finance/erp-fin-service/.../service/ErpFinConstants.java` `CONFIG_BUDGET_CHECK_ENABLED="erp-fin.budget-check-enabled":379` / `CONFIG_BUDGET_COMMITMENT_ENABLED="erp-fin.budget-commitment-enabled":419`。
+  - 控制总开关：`module-finance/erp-fin-service/.../service/budget/ErpFinBudgetControlBiz.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> `isBudgetCheckEnabled:225-228`（`AppConfig.var(CONFIG_BUDGET_CHECK_ENABLED, Boolean.FALSE)`）。
+  - 承付总开关：`module-finance/erp-fin-service/.../service/budget/ErpFinBudgetCommitmentBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> `isCommitmentEnabled:117-119`（`AppConfig.var(CONFIG_BUDGET_COMMITMENT_ENABLED, Boolean.FALSE)`）。
+  - config key 常量：`module-finance/erp-fin-service/.../service/ErpFinConstants.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> `CONFIG_BUDGET_CHECK_ENABLED="erp-fin.budget-check-enabled":379` / `CONFIG_BUDGET_COMMITMENT_ENABLED="erp-fin.budget-commitment-enabled":419`。
   - 消费点（config-gate 短路）：`ErpPurOrderProcessor.runBudgetCheckHook:178` / `ErpPurOrderProcessor.runCommitmentCommitHook:198` / `ErpPurOrderProcessor.runCommitmentReleaseHook:223` / `ErpPurInvoiceProcessor:274` / `ErpPurPaymentProcessor:168` / `ErpSalOrderProcessor:312,333` / `ErpSalInvoiceProcessor:322`——全部 `AppConfig.var(..., Boolean.FALSE)` 默认关闭。
   - owner doc：`docs/design/finance/budget.md §配置项`——`erp-fin.budget-commitment-enabled` 默认 false（"保护既有 113 purchase 测试不触发承付凭证"）；控制开关 javadoc 自述"默认 false，向后兼容"。
 

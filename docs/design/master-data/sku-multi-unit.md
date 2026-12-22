@@ -1,10 +1,11 @@
+<!-- timeliness: allow reason="规范性机制文档内嵌 gotcha/演进时间线，与机制正文强耦合；历史条目经 WI17 盘点豁免，时间线正文不可迁移（迁移会断开机制上下文）" -->
 # SKU 多单位多 barcode 设计
 
 ## 目的
 
 说明物料与 SKU 的分离设计、多单位换算、多 barcode 管理机制。参考管伊佳的 Material + MaterialExtend 分离设计，为 nop-app-erp 提供灵活的 SKU 管理能力。
 
-本文件是 `jsh-erp.md` 调研结论的落地设计，是 `master-data/README.md` 的详细展开。
+本文件是 `jsh-erp.md` 调研结论的落地设计，是 `docs/design/master-data/README.md` 的详细展开。
 
 ## 设计背景
 

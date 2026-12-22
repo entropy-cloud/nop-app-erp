@@ -56,7 +56,7 @@
 ### Phase 1 - source-backed 可达 per-mutation 填充（Capitalization/Disposal/Merge/Split/ValueAdjustment × 5）
 
 Status: completed
-Targets: `module-assets/erp-ast-service/.../processor/ErpAst{AssetCapitalization,Disposal,Merge,Split,ValueAdjustment}*{SubmitForApproval,Approve,Reject,ReverseApprove,WithdrawApproval}Processor.java`、各 facade（读不改或最小改）
+Targets: `module-assets/erp-ast-service/.../processor/ErpAst{AssetCapitalization,Disposal,Merge,Split,ValueAdjustment}*{SubmitForApproval,Approve,Reject,ReverseApprove,WithdrawApproval}Processor.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->、各 facade（读不改或最小改）
 Skill: `nop-backend-dev`
 
 - Item Types: `Add | Decision | Proof`
@@ -92,7 +92,7 @@ Exit Criteria:
 ### Phase 2 - no-source 休眠 per-mutation 填充（Merge/Split/ValueAdjustment cancel + Inventory/Maintenance approve）
 
 Status: completed
-Targets: `module-assets/erp-ast-service/.../processor/ErpAst{Merge,Split,ValueAdjustment}CancelProcessor.java`、`ErpAstInventoryApproveProcessor.java`、`ErpAstMaintenanceApproveProcessor.java`
+Targets: `module-assets/erp-ast-service/.../processor/ErpAst{Merge,Split,ValueAdjustment}CancelProcessor.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->、`ErpAstInventoryApproveProcessor.java`、`ErpAstMaintenanceApproveProcessor.java`
 Skill: `nop-backend-dev`
 
 - Item Types: `Add | Proof`

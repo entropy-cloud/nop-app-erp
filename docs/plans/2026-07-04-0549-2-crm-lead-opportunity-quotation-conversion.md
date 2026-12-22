@@ -11,7 +11,7 @@
 - CRM CRUD 全 done（`crud-roadmap.md`）。`ErpCrmLead`（`module-crm/model/app-erp-crm.orm.xml:184`）已建模为单实体 + `leadType ∈ {LEAD, OPPORTUNITY}` 判别，含 `partnerId`/`stageId`/`leadStatusId`/`docStatus`/`relatedBillType`/`relatedBillCode`/`lostReasonId`/`probability` 等字段——但仅有 codegen 空壳 `CrudBizModel`，**无自定义状态机/转化动作**。
 - 支撑实体已就绪：`ErpCrmStage`（漏斗阶段，sequence + defaultProbability + isWonStage，orm.xml:265）、`ErpCrmLeadStatus`（orm.xml:245）、`ErpCrmLeadConvLog`（阶段流转审计 fromStageId/toStageId，orm.xml:471）、`ErpCrmSource`、`ErpCrmLostReason` 均已建模。
 - 字典 `erp-crm/lead-doc-status`（NEW/QUALIFIED/CONVERTED/LOST/CANCELLED）、`erp-crm/lead-type`（LEAD/OPPORTUNITY）已就绪。
-- 跨域契约就绪：`IErpSalQuotationBiz`（`module-sales/erp-sal-dao/.../IErpSalQuotationBiz.java`，extends ICrudBiz）、`IErpMdPartnerBiz`（`module-master-data/erp-md-dao/.../IErpMdPartnerBiz.java`）。
+- 跨域契约就绪：`IErpSalQuotationBiz`（`module-sales/erp-sal-dao/.../IErpSalQuotationBiz.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->，extends ICrudBiz）、`IErpMdPartnerBiz`（`module-master-data/erp-md-dao/.../IErpMdPartnerBiz.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->）。
 - sales 域 `ErpSalQuotation` 已存在，**零 opportunityId 字段**（核心零污染约束成立）。
 - CRM 域**无独立业财过账 businessType**（`crm/README.md §业财过账`）——转化不产生凭证，报价单凭证在 sales 域生成。
 

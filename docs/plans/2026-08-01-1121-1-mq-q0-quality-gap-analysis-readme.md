@@ -21,7 +21,7 @@
 - **Q3 属性测试**：全仓 `rg "jqwik|quickcheck" --glob '*.xml'` 零命中。当前测试均为黄金路径具体断言，无法证明 ERP 强不变量（借贷必相等 / 期间结账余额归零 / 成本层累加 = 余额表）在任意操作序列下恒成立。
 - **Q4 故障注入**：零故障注入基础设施。审计反复发现 tryPost 吞异常 → posted=false 静默悬挂（finance P1-MA2-032 / hr P1-MA2-048 / assets P1-MA2-060 / qa P1-MA2-064 / projects P1-MA2-068 / maintenance P1-MA2-074 同型根因跨 6 域），MR1.16 已修单点但无系统性回归保护。
 - **Q5 性能基线**：全仓 `rg "PerfTest|Benchmark|JMH|Gatling" --glob '*.java' --glob '*.xml'` 零命中。性能测试被显式 defer 到"首次生产数据规模"但无任何基础设施。
-- **Q7 可观测性**：`rg -il "micrometer|prometheus|opentelemetry|otel"` 仅命中 `module-finance/erp-fin-service/.../ErpFinPostingMetrics.java`，其 import 仅 Nop `CoreMetrics`（进程内 ring-buffer，重启即失）+ 进程内 traceId。无 Micrometer/Prometheus/OTel/metrics API。
+- **Q7 可观测性**：`rg -il "micrometer|prometheus|opentelemetry|otel"` 仅命中 `module-finance/erp-fin-service/.../ErpFinPostingMetrics.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->，其 import 仅 Nop `CoreMetrics`（进程内 ring-buffer，重启即失）+ 进程内 traceId。无 Micrometer/Prometheus/OTel/metrics API。
 - **Q6 时钟基础设施（已知痛点）**：`CoreMetrics.registerClock` 全局静态（`module-common-test/.../AbstractFrozenClockExtension.java:63,68`），15 域子类共用一个全局静态时钟槽 → 并行不安全。bug `docs/bugs/2026-08-01-finance-period-resolution-month-rollover.md` 记录月初翻车重录快照税。
 
 **目录基线**：`docs/architecture/quality-engineering/` 目录不存在（NOT FOUND）。

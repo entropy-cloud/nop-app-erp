@@ -116,7 +116,7 @@
 
 **needs revision** —— 无 P0；存在 2 项 P1（F1 闭包失真 + F2 架构矩阵漂移）须经修订收口后方可接受 mission「全路线图闭合」声明。修复路径已具雏形（两份 active 修复计划在盘），义务 = 执行并闭合：
 
-1. **F1**（维度：需求正确性 / 验证充分性）：`docs/backlog/requirement-compliance-roadmap.md:439` + `:52`、`docs/audits/arm-index.md:298`、`module-inventory/.../ErpInvLandedCostProcessor.java` —— 缺失证据：对 MySQL-RR TOCTOU 主张的处置（实现①②③之一 / 人工批准的需求层出口 / 显式 successor 登记），及 arm-index 状态回填。执行计划：`docs/plans/2026-08-20-2052-1`（Phase 1 裁决 + §5 双批准门控已在计划内；Phase 3 捆绑 F5 处置）。
+1. **F1**（维度：需求正确性 / 验证充分性）：`docs/backlog/requirement-compliance-roadmap.md:439` + `:52`、`docs/audits/arm-index.md:298`、`module-inventory/.../ErpInvLandedCostProcessor.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> —— 缺失证据：对 MySQL-RR TOCTOU 主张的处置（实现①②③之一 / 人工批准的需求层出口 / 显式 successor 登记），及 arm-index 状态回填。执行计划：`docs/plans/2026-08-20-2052-1`（Phase 1 裁决 + §5 双批准门控已在计划内；Phase 3 捆绑 F5 处置）。
 2. **F2**（维度：架构或边界影响）：`docs/architecture/data-dependency-matrix.md §2.4` —— 缺失证据：cs-service → crm-dao 边登记行。执行计划：`docs/plans/2026-08-20-2052-2`。
 
 P2 项（F3/F4/F5/F6）登记不强制，已归 roadmap Follow-up Backlog（F5 另捆绑入 plan 2052-1 Phase 3；F6 随批次收口更正）。

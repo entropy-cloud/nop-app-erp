@@ -28,8 +28,8 @@
 
 | 组件 | 文件 | 行号 | 审计状态 |
 |---|---|---|---|
-| 凭证聚合 BizModel Facade | `module-finance/erp-fin-service/.../service/entity/ErpFinVoucherBizModel.java` | post:67-74 / reverse:76-84 / postVoucher:86-100 / reverseVoucher:102-114 / previewReverseVoucher:120-149 | ✅ |
-| 过账编排 Processor | `module-finance/erp-fin-service/.../service/posting/ErpFinPostingProcessor.java` | process:126-203 / reverseProcess:209-257 / alreadyPosted:472-484 / resolveOpenPeriod:495-512 / persistVoucher:764-846 / buildReversalDraft:725-755 / markOriginalVoucherReversed:909-923 / dispatchReversalEvent:363-388 / recordPostFailure:305-329 / findAllPostedVouchers:866-882 | ✅ |
+| 凭证聚合 BizModel Facade | `module-finance/erp-fin-service/.../service/entity/ErpFinVoucherBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> | post:67-74 / reverse:76-84 / postVoucher:86-100 / reverseVoucher:102-114 / previewReverseVoucher:120-149 | ✅ |
+| 过账编排 Processor | `module-finance/erp-fin-service/.../service/posting/ErpFinPostingProcessor.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> | process:126-203 / reverseProcess:209-257 / alreadyPosted:472-484 / resolveOpenPeriod:495-512 / persistVoucher:764-846 / buildReversalDraft:725-755 / markOriginalVoucherReversed:909-923 / dispatchReversalEvent:363-388 / recordPostFailure:305-329 / findAllPostedVouchers:866-882 | ✅ |
 | Provider 注册表 | `ErpFinAcctDocRegistry.java`（init:45-79 fail-fast / getProvider:81-83） | — | ✅ |
 | Reversal Listener Registry | `ErpFinReversalListenerRegistry.java`（dispatch:92-116 try/catch 隔离） | — | ✅ |
 | 凭证状态机轴（ORM） | `module-finance/model/app-erp-finance.orm.xml` | ErpFinVoucher:411-468（postingType propId=4 / isReversed propId=12 / reversalOfVoucherId propId=13 / docStatus propId=14 dict erp-fin/voucher-status DRAFT/POSTED/CANCELLED / useLogicalDelete=true） | ✅ |

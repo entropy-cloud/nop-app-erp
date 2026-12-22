@@ -1,3 +1,4 @@
+<!-- timeliness: allow reason="规范性机制文档内嵌 gotcha/演进时间线，与机制正文强耦合；历史条目经 WI17 盘点豁免，时间线正文不可迁移（迁移会断开机制上下文）" -->
 # 业务模块元数据（Business Module Metadata，BT5 风格）
 
 > Owner Doc：定义 `_module-meta.json` 的扩展 schema（业务版本 + 业务依赖 + 可选特性）、字段语义、生成管线扩展点、运行时读取器契约，以及与 Maven POM / 平台 module-meta.json 的边界。
@@ -76,7 +77,7 @@ Nop Platform 的 `/nop/templates/meta` 代码生成模板已经从 ORM 根 `ext:
 每个 meta 模块的 `precompile/gen-meta.xgen` 在既有 `codeGenerator.renderModel(...)` 之后**叠加**一段 overlay 逻辑：
 
 1. 读取 ORM 根经平台模板生成的 `_module-meta.json`（4 既有字段）。
-2. 若 meta 模块内存在手写源 `precompile/module-meta.yaml`，则用 `JsonTool.parseBeanFromYaml` 解析（平台 `nop-core` 已提供 YAML 解析能力，经由 `snakeyaml` 依赖，无需引入第三方工具）。
+2. 若 meta 模块内存在手写源 `precompile/module-meta.yaml` <!-- doc-ref: example reason="构建期产物，按需生成" -->，则用 `JsonTool.parseBeanFromYaml` 解析（平台 `nop-core` 已提供 YAML 解析能力，经由 `snakeyaml` 依赖，无需引入第三方工具）。
 3. **一致性校验**：yaml 中若声明 `moduleId`，必须与 ORM 根生成的 `_module-meta.json.moduleId` 一致，否则 codegen 期抛错终止（防漂移）。
 4. **合并**：将 yaml 中声明的 `version` / `businessDependencies` / `optionalFeatures` 叠加写入 `_module-meta.json`（仅当 yaml 声明了对应字段才写入；缺失字段不输出 JSON key，保持向后兼容）。
 5. 回写 `_module-meta.json`。
@@ -213,7 +214,7 @@ D4 研究按 3 个正交维度（D-Load 运行时类加载/卸载 / D-Select 启
 
 ### 8.1 生成管线变更
 
-每个 meta 模块的 `precompile/gen-meta.xgen` 在既有 `codeGenerator.renderModel(...)` 之后叠加 overlay 段：经 `JsonTool.parseYaml`（平台 `nop-core` 内置 snakeyaml）解析 `precompile/module-meta.yaml` → moduleId 一致性校验（不一致 codegen 期 `IllegalArgumentException`）→ 合并 version/businessDependencies/optionalFeatures → 回写 `_module-meta.json`。**不触 ORM 源模型**。
+每个 meta 模块的 `precompile/gen-meta.xgen` 在既有 `codeGenerator.renderModel(...)` 之后叠加 overlay 段：经 `JsonTool.parseYaml`（平台 `nop-core` 内置 snakeyaml）解析 `precompile/module-meta.yaml` <!-- doc-ref: example reason="构建期产物，按需生成" --> → moduleId 一致性校验（不一致 codegen 期 `IllegalArgumentException`）→ 合并 version/businessDependencies/optionalFeatures → 回写 `_module-meta.json`。**不触 ORM 源模型**。
 
 ### 8.2 19 个 yaml 源清单 + 声明/省略分类
 

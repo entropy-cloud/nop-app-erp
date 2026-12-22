@@ -140,7 +140,7 @@ Exit Criteria:
 
 ### Phase 1 · 干扰面预分析（Proof，执行首项，2026-09-01 实仓核实）
 
-**1. assets 看板 KPI 消费面复证**（`module-assets/erp-ast-service/.../dashboard/ErpAstDashboardBizModel.java`）：
+**1. assets 看板 KPI 消费面复证**（`module-assets/erp-ast-service/.../dashboard/ErpAstDashboardBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->）：
 - 消费表全枚举 = `ErpAstAsset`（IN_SERVICE Σ originalValue / Σ accumulatedDepreciation）+ `ErpAstAssetCategory` + `ErpAstDepreciationSchedule`（EXECUTED Σ actualAmount）+ `ErpAstCip`（`sumCipBalance()` L197-206：`eq("isCompleted", FALSE)` 过滤后 Σ `accumulatedCost`）。**17 张本批表中仅 `ErpAstCip` 被看板消费**。
 - cip 零漂移裁决落实核对：见下节裁决——全部种子 Cip 行 `isCompleted=true` → `isCompleted=false` 过滤集为空 → `cipBalance` 恒为 0，与既有像素快照零漂移。
 

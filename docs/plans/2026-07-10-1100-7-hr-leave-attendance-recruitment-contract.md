@@ -100,7 +100,7 @@ Exit Criteria:
 ### Phase 2 - 休假审批引擎 + 余额 + 钩子激活
 
 Status: completed
-Targets: `module-hr/erp-hr-service/.../entity/ErpHrLeaveRequestBizModel.java`
+Targets: `module-hr/erp-hr-service/.../entity/ErpHrLeaveRequestBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->
 Skill: nop-backend-dev
 
 - Item Types: `Add | Proof`
@@ -151,7 +151,7 @@ Exit Criteria:
 ### Phase 3 - 考勤打卡端点 + 无薪假扣减
 
 Status: completed
-Targets: `module-hr/erp-hr-service/.../entity/ErpHrAttendanceBizModel.java`、`module-hr/erp-hr-service/.../payroll/PayrollCalculator.java`
+Targets: `module-hr/erp-hr-service/.../entity/ErpHrAttendanceBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->、`module-hr/erp-hr-service/.../payroll/PayrollCalculator.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->
 Skill: nop-backend-dev
 
 - Item Types: `Add | Fix | Proof`
@@ -190,7 +190,7 @@ Exit Criteria:
 ### Phase 4 - 招聘状态机 + 入职联动
 
 Status: completed
-Targets: `module-hr/erp-hr-service/.../entity/ErpHrRecruitmentBizModel.java`
+Targets: `module-hr/erp-hr-service/.../entity/ErpHrRecruitmentBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->
 Skill: nop-backend-dev
 
 - Item Types: `Decision | Add | Proof`
@@ -236,7 +236,7 @@ Exit Criteria:
 ### Phase 5 - 合同到期扫描 Job + 通知
 
 Status: completed
-Targets: `module-hr/erp-hr-service/.../job/ErpHrContractExpiryJob.java`、`module-hr/erp-hr-service/.../entity/ErpHrEmploymentContractBizModel.java`
+Targets: `module-hr/erp-hr-service/.../job/ErpHrContractExpiryJob.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->、`module-hr/erp-hr-service/.../entity/ErpHrEmploymentContractBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->
 Skill: nop-backend-dev
 
 - Item Types: `Add | Proof`

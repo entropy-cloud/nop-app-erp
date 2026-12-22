@@ -40,7 +40,7 @@
 
 - Type: `implementation-only change` + 机制裁决（测试基建 + 试点用例，零生产代码/ORM/契约变更）
 - Owner Docs: `docs/design/integration-testing.md`（M0.1 产物，本计划执行时存在）、`docs/testing/e2e-runbook.md`、`docs/testing/known-good-baselines.md`、`docs/backlog/integration-test-roadmap.md`
-- Skill Selection Basis: `nop-testing` 匹配测试基类选择/@NopTestConfig/快照录制回放（RECORDING→CHECKING）/三层验证模型——必读 `05-examples/test-examples.java` + `02-core-guides/testing.md` + `03-runbooks/write-integration-test-with-noptestconfig.md` 均实证存在。机制裁决中的待证风险判定需要结合宿主模式源码实证（`TestAuthSeedLoadingProof`）与 JunitAutoTestCase 源码（nop-entropy）。
+- Skill Selection Basis: `nop-testing` 匹配测试基类选择/@NopTestConfig/快照录制回放（RECORDING→CHECKING）/三层验证模型——必读 `05-examples/test-examples.java` + `../nop-entropy/docs-for-ai/02-core-guides/testing.md` + `../nop-entropy/docs-for-ai/03-runbooks/write-integration-test-with-noptestconfig.md` 均实证存在。机制裁决中的待证风险判定需要结合宿主模式源码实证（`TestAuthSeedLoadingProof`）与 JunitAutoTestCase 源码（nop-entropy）。
 
 ## Infrastructure And Config Prereqs
 

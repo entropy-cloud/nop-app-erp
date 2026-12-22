@@ -209,8 +209,8 @@ Skill: `nop-backend-dev`
 
 #### M-5: 修复 LocalDateTime.now() 生产代码使用
 
-- [x] Fix: `module-hr/erp-hr-service/.../GapAnalysisCalculator.java` L49 — 注入 `Clock` 或使用 `CoreMetrics.currentTimeMillis()` + `toLocalDateTime()`
-- [x] Fix: `module-prj/erp-prj-service/.../ErpPrjProjectSettlementProcessor.java` L198, L213 — 同上
+- [x] Fix: `module-hr/erp-hr-service/.../GapAnalysisCalculator.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> L49 — 注入 `Clock` 或使用 `CoreMetrics.currentTimeMillis()` + `toLocalDateTime()`
+- [x] Fix: `module-prj/erp-prj-service/.../ErpPrjProjectSettlementProcessor.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> L198, L213 — 同上
 
 > 实际修复：使用 `CoreMetrics.currentDateTime()`（平台提供的可控时间源，等价于 `CoreMetrics.currentTimeMillis()` + 转换）。
 
@@ -222,7 +222,7 @@ Skill: `nop-backend-dev`
 
 #### L-4: 替换 System.currentTimeMillis()
 
-- [x] Fix: `module-crm/erp-crm-service/.../ErpCrmProductConfiguratorBizModel.java` L248 — 替换为 `CoreMetrics.currentTimeMillis()`
+- [x] Fix: `module-crm/erp-crm-service/.../ErpCrmProductConfiguratorBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> L248 — 替换为 `CoreMetrics.currentTimeMillis()`
 
 Exit Criteria:
 
@@ -330,7 +330,7 @@ Closure Audit Evidence:
 - Evidence:
   - **H-2**：`docs/design/purchase/state-machine.md`、`docs/design/sales/state-machine.md`、`docs/design/domain-glossary.md` 中无 `§11.x` 残留；`§16.4` 引用存在于所有正确位置（`domain-design-guidelines.md:576` 定义反审核目标态）。
   - **H-3**：制造状态机三源一致 — `flow-overview.md:314` 引用 `manufacturing/state-machine.md` 为权威源；`domain-design-guidelines.md:552` manufacturing 行 10 态字典与权威源匹配，且明示无 INSPECTING 态（config-gated 钩子）。
-  - **H-4（反空壳）**：`module-manufacturing/erp-mfg-service/.../ErpMfgMaterialIssueBizModel.java` 已注入 `IErpMfgWorkOrderBiz`(L64)/`IErpMfgWorkOrderLineBiz`(L66)，运行时通过 `workOrderBiz.updateEntity(wo, null, context)`(L167)/`workOrderLineBiz.updateEntity(wol, null, context)`(L139) 走 CrudBizModel 管道（非空实现，非直接 DAO）。Processor DAO 模式经 `processor-extension-pattern.md` 验证为正确（BizModel→Processor 单向注入，非降级）。
+  - **H-4（反空壳）**：`module-manufacturing/erp-mfg-service/.../ErpMfgMaterialIssueBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> 已注入 `IErpMfgWorkOrderBiz`(L64)/`IErpMfgWorkOrderLineBiz`(L66)，运行时通过 `workOrderBiz.updateEntity(wo, null, context)`(L167)/`workOrderLineBiz.updateEntity(wol, null, context)`(L139) 走 CrudBizModel 管道（非空实现，非直接 DAO）。Processor DAO 模式经 `processor-extension-pattern.md` 验证为正确（BizModel→Processor 单向注入，非降级）。
   - **H-10**：`domain-design-guidelines.md` §16.2 已覆盖 8 域 docStatus（crm/cs/hr/logistics/b2b/contract/drp/aps，L552-562）；§7.1 已覆盖 8 域 ErrorCode 前缀（L255-262，`erp.err.{crm,cs,hr,log,b2b,ct,drp,aps}`）。
   - **M-1(corr)**：`module-assets/model/app-erp-assets.orm.xml` 无 `erp-ast/approve-status` 字典定义；`module-inventory/model/app-erp-inventory.orm.xml` 的 `erp-inv/approve-status` 引用未受影响（L53/L154/L588）。
   - **M-2**：`domain-design-guidelines.md` §19.2 命名异常登记已记录 `ErpSysNotification` 跨域 sys 概念特例（L738-745）。

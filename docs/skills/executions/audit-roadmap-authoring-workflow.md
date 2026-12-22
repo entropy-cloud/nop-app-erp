@@ -98,11 +98,11 @@
 | 产物 | 命名规范 | 示例 |
 |---|---|---|
 | Roadmap | `docs/backlog/<mission>-r<N>-roadmap.md` 或 `docs/backlog/<mission>-roadmap.md`（首轮） | `docs/backlog/ai-check-r2-roadmap.md` / `docs/backlog/audit-remediation-roadmap.md` |
-| Mission 配置 | `missions/<mission>.json` 或 `missions/<mission>-r<N>.json` | `missions/ai-check-r2.json` |
-| 审计报告 | **本轮独立子目录** + `ck-<slice>.md`（见 §1.4） | `docs/audits/check/2026-08-28-0930-ai-check-r2/ck-finance-posting.md` |
-| 本轮索引 | **本轮独立子目录** + `<mission-name>-index.md` | `docs/audits/check/2026-08-28-0930-ai-check-r2/ai-check-r2-index.md` |
+| Mission 配置 | `missions/<mission>.json` 或 `missions/<mission>-r<N>.json` | `missions/ai-check-r2.json` <!-- doc-ref: example reason="引擎 missions 模板路径" --> <!-- doc-ref: example reason="上游模板/引擎路径，非本仓文件" --> |
+| 审计报告 | **本轮独立子目录** + `ck-<slice>.md`（见 §1.4） | `docs/audits/check/2026-08-28-0930-ai-check-r2/ck-finance-posting.md` <!-- doc-ref: example reason="历史/示例路径，目标已不存在" --> |
+| 本轮索引 | **本轮独立子目录** + `<mission-name>-index.md` | `docs/audits/check/2026-08-28-0930-ai-check-r2/ai-check-r2-index.md` <!-- doc-ref: example reason="历史/示例路径，目标已不存在" --> |
 | 跨轮聚合索引 | `docs/audits/check/ai-check-index.md` | （**不**放本轮 ck-* 报告，避免多次执行冲突） |
-| 修复 plan | `docs/plans/YYYY-MM-DD-HHmm-<mission>-fix-*.md` | `docs/plans/2026-08-28-0950-ai-check-r2-fix-P1-CK-mfg-007.md` |
+| 修复 plan | `docs/plans/YYYY-MM-DD-HHmm-<mission>-fix-*.md` | `docs/plans/2026-08-28-0950-ai-check-r2-fix-P1-CK-mfg-007.md` <!-- doc-ref: example reason="历史/示例路径，目标已不存在" --> |
 
 ### 1.4 本轮审计结果目录决策（**多次执行隔离纪律**——必做）
 
@@ -330,7 +330,7 @@ Mission Driver 会按 M0 → MA1-... → MV → MG 顺序推进；每个工作�
 1. **阶段 1 决策**：
    - 触发信号：上一轮 V.2 done + 488 open finding 待修
    - mission 模式：复用 `ai-check`（索引与状态机已成熟）
-   - 产物路径：`docs/backlog/ai-check-r2-roadmap.md` + `missions/ai-check-r2.json`
+   - 产物路径：`docs/backlog/ai-check-r2-roadmap.md` + `missions/ai-check-r2.json` <!-- doc-ref: example reason="引擎 missions 模板路径" -->
    - **本轮审计结果子目录**：`docs/audits/check/2026-08-28-0930-ai-check-r2/`
 2. **阶段 2**：
    - 读 `audit-remediation-roadmap-authoring-prompt`（架构师视角）
@@ -351,7 +351,7 @@ Mission Driver 会按 M0 → MA1-... → MV → MG 顺序推进；每个工作�
 1. **阶段 1**：
    - 触发信号：arm V.2 done + 未闭包 finding ≥ 100
    - mission 模式：新建 `audit-remediation-r2`（架构质变）
-   - 产物路径：`docs/backlog/audit-remediation-r2-roadmap.md` + `missions/audit-remediation-r2.json`
+   - 产物路径：`docs/backlog/audit-remediation-r2-roadmap.md` <!-- doc-ref: example reason="历史/示例路径，目标已不存在" --> + `missions/audit-remediation-r2.json` <!-- doc-ref: example reason="上游模板/引擎路径，非本仓文件" -->
    - **本轮审计结果子目录**：`docs/audits/check/2026-09-20-1000-audit-remediation-r3/`（同 mission 第二轮用 `-r2` 后缀）
 2. **阶段 2-5**：按 A 同
 

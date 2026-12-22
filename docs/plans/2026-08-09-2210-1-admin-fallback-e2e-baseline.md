@@ -3,7 +3,7 @@
 > Plan Status: completed
 > Last Reviewed: 2026-08-09
 > Source: `docs/backlog/permissions-enforcement-roadmap.md` P2.2a
-> Related: P1.5b（`2026-08-09-2107-1`，done——已种子 nop（userId=1，STATUS=1 ACTIVE）+ `nop_auth_user_role` 绑定 (1, admin)，B2 修复落地；本计划 Direct 后继消费其账号种子）；P2.1（`2026-08-09-0751-3`，done——`app-erp-all/application.yaml` `%dev`/`%test`/`%prod` profile 预置三开关 false + `%dev`/`%test` `skip-check-for-admin: true`；本计划解除其未在 E2E 运行时生效的遗留 gap）；P2.2b（角色化渐进，直接后继——逐域补角色账号 + fixture 角色参数化，依赖本计划确立的「admin 兜底就绪」基线）；P2.4（dry-run 门控，直接后继——翻 `enable-action-auth` + admin 跑通全 E2E + 非 admin 子集登记 403 影响面，依赖本计划的 admin 基线）；roadmap §横切关注点 2（admin 兜底双命名空间）+ §横切关注点 3（灰度纪律：admin 跑绿 → 翻域 → 负向证明）+ §执行机制 5（E1 硬前置 = P2.2a + P2.4）
+> Related: P1.5b（`2026-08-09-2107-1`，done——已种子 nop（userId=1，STATUS=1 ACTIVE）+ `nop_auth_user_role` 绑定 (1, admin)，B2 修复落地；本计划 Direct 后继消费其账号种子）；P2.1（`2026-08-09-0751-3`，done——`app-erp-all/src/main/resources/application.yaml` `%dev`/`%test`/`%prod` profile 预置三开关 false + `%dev`/`%test` `skip-check-for-admin: true`；本计划解除其未在 E2E 运行时生效的遗留 gap）；P2.2b（角色化渐进，直接后继——逐域补角色账号 + fixture 角色参数化，依赖本计划确立的「admin 兜底就绪」基线）；P2.4（dry-run 门控，直接后继——翻 `enable-action-auth` + admin 跑通全 E2E + 非 admin 子集登记 403 影响面，依赖本计划的 admin 基线）；roadmap §横切关注点 2（admin 兜底双命名空间）+ §横切关注点 3（灰度纪律：admin 跑绿 → 翻域 → 负向证明）+ §执行机制 5（E1 硬前置 = P2.2a + P2.4）
 > Audit: required
 > Mission: permissions-enforcement
 > Work Item: P2.2a
@@ -14,7 +14,7 @@ P2.2a 是 enforcement 从声明层推进到强制执行层的**管理员兜底�
 
 **P1.5b 账号种子现状（done，已落盘）**：`app-erp-all/src/main/resources/_vfs/_init-data/` 新增 3 个 auth CSV——`nop_auth_role.csv`（24 行：21 业务角色中文字面 + 平台 `admin`/`nop-admin`/`user`）、`nop_auth_user.csv`（单行 nop：`USER_ID=1` 显式小整数、`STATUS=1` ACTIVE、`CompositePasswordEncoder` 编码 "123" 的 SALT/PASSWORD 对）、`nop_auth_user_role.csv`（单行 `(USER_ID=1, ROLE_ID=admin)`——B2 修复：绑**平台** admin 角色非业务「管理员」，双命名空间分离）。`TestAuthSeedLoadingProof` 已证 fresh-DB 加载后 userId="1" 保留 + STATUS=1 + (1,admin) 绑定存在。**即 nop 在 DB 层已是平台 admin 角色账号。**
 
-**P2.1 配置现状（done，已落盘）**：`app-erp-all/application.yaml` L48-76 三 profile 块——`%dev`(L48-58)/`%test`(L59-67) 含三开关 false + `skip-check-for-admin: true`；`%prod`(L68-76) 含三开关 false、skip-check 省略（继承平台默认 false，DR-1e 安全姿态）。顶层（default profile）L2-25 无三开关显式设置（→ 平台默认 false）也无 skip-check 设置（→ 平台默认 false）；L8 `allow-create-default-user: false`。
+**P2.1 配置现状（done，已落盘）**：`app-erp-all/src/main/resources/application.yaml` L48-76 三 profile 块——`%dev`(L48-58)/`%test`(L59-67) 含三开关 false + `skip-check-for-admin: true`；`%prod`(L68-76) 含三开关 false、skip-check 省略（继承平台默认 false，DR-1e 安全姿态）。顶层（default profile）L2-25 无三开关显式设置（→ 平台默认 false）也无 skip-check 设置（→ 平台默认 false）；L8 `allow-create-default-user: false`。
 
 **load-bearing 发现——E2E 运行时未激活任何 profile（实测）**：
 

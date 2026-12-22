@@ -64,7 +64,7 @@ MRP/DRP 仿真引擎已落地（B1，E2 fork 范式 —— 单次路径零触及
 ### Phase 1 - Explore（基线 plan setup + 参数变体字段集 + COMPUTED plan 行结构核实）
 
 Status: completed
-Targets: `module-manufacturing/erp-mfg-service/.../mrp/SimulationMrpEngine.java`、`ErpMfgMrpScenarioBizModel.java`、`SimulationVersionComparator.java`、`app-erp-all/src/main/resources/_vfs/_init-data/`（种子物料/plan 数据）
+Targets: `module-manufacturing/erp-mfg-service/.../mrp/SimulationMrpEngine.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->、`ErpMfgMrpScenarioBizModel.java`、`SimulationVersionComparator.java`、`app-erp-all/src/main/resources/_vfs/_init-data/`（种子物料/plan 数据）
 Skill: `nop-testing`
 
 - Item Types: `Proof`

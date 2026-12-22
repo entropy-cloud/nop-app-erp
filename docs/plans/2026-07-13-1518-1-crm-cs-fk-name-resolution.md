@@ -135,7 +135,7 @@ No infra prereqs beyond existing baseline。
 ### Phase 1 - CRM 域 FK 名称解析（29 实体含机制 D 变更）
 
 Status: completed
-Targets: `module-crm/erp-crm-meta/.../ErpCrm*/ErpCrm*.xmeta`；`module-crm/erp-crm-service/.../entity/ErpCrm*BizModel.java`；`module-crm/erp-crm-web/.../ErpCrm*/ErpCrm*.view.xml`
+Targets: `module-crm/erp-crm-meta/.../ErpCrm*/ErpCrm*.xmeta`；`module-crm/erp-crm-service/.../entity/ErpCrm*BizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->；`module-crm/erp-crm-web/.../ErpCrm*/ErpCrm*.view.xml`
 Skill: `nop-frontend-dev`、`nop-backend-dev`
 
 - Item Types: `Decision | Add`
@@ -157,7 +157,7 @@ Exit Criteria:
 ### Phase 2 - CS 域 FK 名称解析（15 实体含机制 D 变更）
 
 Status: completed
-Targets: `module-cs/erp-cs-meta/.../ErpCs*/ErpCs*.xmeta`；`module-cs/erp-cs-service/.../entity/ErpCs*BizModel.java`；`module-cs/erp-cs-web/.../ErpCs*/ErpCs*.view.xml`
+Targets: `module-cs/erp-cs-meta/.../ErpCs*/ErpCs*.xmeta`；`module-cs/erp-cs-service/.../entity/ErpCs*BizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->；`module-cs/erp-cs-web/.../ErpCs*/ErpCs*.view.xml`
 Skill: `nop-frontend-dev`、`nop-backend-dev`
 
 - Item Types: `Decision | Add`

@@ -11,7 +11,7 @@
 基于实时仓库抽样核实：
 
 - **codegen 默认 picker 形态**：所有实体均生成 `_gen/<Entity>.view.xml` 含 `<pages><picker name="picker"/></pages>` + `<grids><grid id="pick-list"/></grids>`（空 pick-list → 仅显示 id/code/name 三列）；定制层 `<Entity>.view.xml` 仅 `<picker name="picker"/>` 直接继承，未做任何列扩展或筛选条件定制。
-- **抽样核实**（`module-master-data/erp-md-web/.../ErpMdMaterial.view.xml`、`module-purchase/erp-pur-web/.../ErpPurOrder.view.xml`）：两文件均含 `<pages><picker name="picker"/></pages>` + 空 `<grid id="pick-list"/>`，无业务专用列定义。
+- **抽样核实**（`module-master-data/erp-md-web/.../ErpMdMaterial.view.xml`、`module-purchase/erp-pur-web/.../ErpPurOrder.view.xml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->）：两文件均含 `<pages><picker name="picker"/></pages>` + 空 `<grid id="pick-list"/>`，无业务专用列定义。
 - **picker.page.yaml 已是完整 AMIS schema**：抽样 `_dump/nop-app/nop/auth/pages/NopAuthUser/picker.page.yaml` 证实 codegen 生成的 picker.page.yaml 是经 `web:GenPage` 展开后的完整 AMIS JSON（含 `type: crud` + `columns` + `api` `__findPage` 或 `__findList`）。本计划修改入口是 view.xml 的 `<grid id="pick-list">` 与 `<form id="pick-query">`，再经 codegen 重新展开到 picker.page.yaml；不直接编辑 _gen 下产物。
 - **既有 picker.query form 不是空白**：核实 `ErpMdMaterial.view.xml:76-85` 主表 `<form id="query">` 已含 `code/name/status/materialType` 4 字段（其中 code+name 已配 `filterOp="like"`，status/materialType 未配 filterOp）。本计划新增 `pick-query`（picker 专用查询表单）+ 在既有主表 query 上补 filterOp 是 delta 改造而非空白新建。
 - **后端 picker 数据源已就绪**：codegen 自动暴露 `__findPage` + `__findList` 端点（见 `view-and-page-strategy.md` §文件层次结构 §picker.page.yaml 范式；抽样 `_dump/.../NopAuthUser/picker.page.yaml` 使用 `__active_findPage` + `gql:selection` 含 `<prop>_label`），无需后端改动即可定制 picker。

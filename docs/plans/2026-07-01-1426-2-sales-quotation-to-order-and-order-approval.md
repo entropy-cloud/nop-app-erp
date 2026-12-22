@@ -13,8 +13,8 @@
 **项目阶段**（实时核实）：codegen 完成、CRUD 全绿（18 域 90 冒烟测试）。销售域出库单审核状态机 + 出库触发 `generateMove`（含可用量校验）已 `completed`（计划 1132-2，16 测试全绿）——`IErpSalDeliveryBiz`/`ErpSalDeliveryBizModel` 三轴审批状态机 + `DeliveryStockMoveBuilder` 已落地。`erp-sal-service` 已具备结构性依赖：`app-erp-inventory-dao`（compile）、`app-erp-master-data-dao`（compile）、`app-erp-inventory-service`/`app-erp-master-data-service`（test）。本计划**不新增跨域结构性依赖**（订单审核是纯状态推进 + 信用额度查询；转化逻辑在 sales 域内部）。
 
 **目标 BizModel/I*Biz 现状**（实时核实，均为 `CrudBizModel<T>` 空壳，无自定义方法）：
-- `module-sales/erp-sal-service/.../service/entity/ErpSalOrderBizModel extends CrudBizModel<ErpSalOrder> implements IErpSalOrderBiz`。
-- `module-sales/erp-sal-service/.../service/entity/ErpSalQuotationBizModel extends CrudBizModel<ErpSalQuotation> implements IErpSalQuotationBiz`。
+- `module-sales/erp-sal-service/.../service/entity/ErpSalOrderBizModel extends CrudBizModel<ErpSalOrder> implements IErpSalOrderBiz` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->。
+- `module-sales/erp-sal-service/.../service/entity/ErpSalQuotationBizModel extends CrudBizModel<ErpSalQuotation> implements IErpSalQuotationBiz` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->。
 - `IErpSalOrderBiz extends ICrudBiz<ErpSalOrder>`、`IErpSalQuotationBiz extends ICrudBiz<ErpSalQuotation>`（空壳）。
 
 **实体模型已就绪**（实时核实 `module-sales/model/app-erp-sales.orm.xml`）：
@@ -89,7 +89,7 @@
 ### Phase 1 - 销售订单审核状态机（三轴）+ 客户启用校验 + 信用额度校验
 
 Status: completed
-Targets: `module-sales/erp-sal-dao/src/main/java/app/erp/sal/biz/IErpSalOrderBiz.java`（增签名）、`module-sales/erp-sal-service/src/main/java/app/erp/sal/service/entity/ErpSalOrderBizModel.java`（实现）、`module-sales/erp-sal-service/src/main/java/app/erp/sal/service/.../CreditLimitChecker.java`（信用额度计算）、`module-sales/erp-sal-service/src/main/java/app/erp/sal/service/ErpSalErrors.java`（错误码，复用 1132-2 既有 `ERR_ILLEGAL_STATUS_TRANSITION`/`ERR_PARTNER_INACTIVE`，新增 `ERR_CREDIT_LIMIT_EXCEEDED`）、`module-sales/erp-sal-service/src/test/.../`
+Targets: `module-sales/erp-sal-dao/src/main/java/app/erp/sal/biz/IErpSalOrderBiz.java`（增签名）、`module-sales/erp-sal-service/src/main/java/app/erp/sal/service/entity/ErpSalOrderBizModel.java`（实现）、`module-sales/erp-sal-service/src/main/java/app/erp/sal/service/.../CreditLimitChecker.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（信用额度计算）、`module-sales/erp-sal-service/src/main/java/app/erp/sal/service/ErpSalErrors.java`（错误码，复用 1132-2 既有 `ERR_ILLEGAL_STATUS_TRANSITION`/`ERR_PARTNER_INACTIVE`，新增 `ERR_CREDIT_LIMIT_EXCEEDED`）、`module-sales/erp-sal-service/src/test/.../`
 Skill: none
 
 - Item Types: `Decision | Add | Proof`
@@ -122,7 +122,7 @@ Exit Criteria:
 ### Phase 2 - 报价单审核/客户确认状态机 + 报价→订单转化 + 幂等 + 回链
 
 Status: completed
-Targets: `module-sales/erp-sal-dao/src/main/java/app/erp/sal/biz/IErpSalQuotationBiz.java`（增签名）、`module-sales/erp-sal-service/src/main/java/app/erp/sal/service/entity/ErpSalQuotationBizModel.java`（实现）、`module-sales/erp-sal-service/src/main/java/app/erp/sal/service/.../QuotationToOrderConverter.java`（域内转化组装器）、`module-sales/erp-sal-service/src/test/.../`
+Targets: `module-sales/erp-sal-dao/src/main/java/app/erp/sal/biz/IErpSalQuotationBiz.java`（增签名）、`module-sales/erp-sal-service/src/main/java/app/erp/sal/service/entity/ErpSalQuotationBizModel.java`（实现）、`module-sales/erp-sal-service/src/main/java/app/erp/sal/service/.../QuotationToOrderConverter.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（域内转化组装器）、`module-sales/erp-sal-service/src/test/.../`
 Skill: none
 
 - Item Types: `Decision | Add | Proof`

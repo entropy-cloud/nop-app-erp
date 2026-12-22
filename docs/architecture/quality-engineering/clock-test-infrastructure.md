@@ -1,3 +1,4 @@
+<!-- timeliness: allow reason="规范性机制文档内嵌 gotcha/演进时间线，与机制正文强耦合；历史条目经 WI17 盘点豁免，时间线正文不可迁移（迁移会断开机制上下文）" -->
 # 时钟测试基础设施硬化（MQ Q6）—— Phase 1 设计文档
 
 > Owner Doc for Milestone MQ Q6（时钟测试基础设施硬化）
@@ -35,8 +36,8 @@ ERP 过账链路生产代码已统一通过 nop-entropy 平台 API 获取「今�
 
 **残留 `LocalDate.now()` 直调（范围外，登记 successor）**：本期 Q6 聚焦**测试侧时钟基础设施**；生产侧仍有少量 `LocalDate.now()` 直调（非过账链路），属同族日期敏感问题但不在 Q6 范围：
 
-- `module-finance/erp-fin-service/.../processor/ErpFinVoucherTemplateRenderTemplateProcessor.java:75` — `LocalDate today = LocalDate.now();` 用于按有效期过滤凭证模板（日期敏感，潜在月初税同族）
-- `module-master-data/erp-md-service/.../processor/ErpMdCurrencyRefreshRatesFromApiProcessor.java` — 同 `LocalDate.now()` 模式
+- `module-finance/erp-fin-service/.../processor/ErpFinVoucherTemplateRenderTemplateProcessor.java:75` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> — `LocalDate today = LocalDate.now();` 用于按有效期过滤凭证模板（日期敏感，潜在月初税同族）
+- `module-master-data/erp-md-service/.../processor/ErpMdCurrencyRefreshRatesFromApiProcessor.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> — 同 `LocalDate.now()` 模式
 - 核验命令（2026-08-01 复核）：`rg -rn "LocalDate\.now\(\)" --glob '*.java' module-*/erp-*-service/src/main/java` → 命中上述 2 处
 
 > 范围裁决：上述 2 处生产 `LocalDate.now()` 残留登记为 watch-only successor（见 §7），不在 Q6 Phase 2 范围。理由：Q6 的月初翻车税根因在**测试侧未冻结时钟**（§1.4）+ 全局静态并行不安全（§1.2），非生产 `LocalDate.now()`；且改生产代码须独立保护区域评估（会计期间/模板有效期）。但 Phase 2 须在 §4.1 step 4 的 4 模块审计中复核这 2 处是否已被现有测试覆盖（避免遗漏）。

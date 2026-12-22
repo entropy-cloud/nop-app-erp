@@ -233,7 +233,7 @@
 ### UC-CT-01 创建与签署（签署状态机完整 + 创建校验/版本编排缺失）
 
 调用链（全路径列全）：
-- `module-contract/erp-ct-service/.../entity/ErpCtContractBizModel.java#activate:67`（`@BizMutation` 委派 activateProcessor）→ `.../processor/ErpCtContractActivateProcessor.java#activate:33`（NEGOTIATION→ACTIVE 守卫 + type/direction 校验 + 当前版本 FINALIZED 则 signVersion + setStatus(ACTIVE) + setSignDate(today)）。
+- `module-contract/erp-ct-service/.../entity/ErpCtContractBizModel.java#activate:67` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（`@BizMutation` 委派 activateProcessor）→ `.../processor/ErpCtContractActivateProcessor.java#activate:33`（NEGOTIATION→ACTIVE 守卫 + type/direction 校验 + 当前版本 FINALIZED 则 signVersion + setStatus(ACTIVE) + setSignDate(today)）。
 - `#defaultPrepareSave:57`（仅 setBusinessDate 兜底，**零金额/日期校验**）。
 
 关键行为断言（写时实测）：

@@ -4,7 +4,7 @@
 > Owner: 本文档是 nop-app-erp 全仓 AI 业务注解的**稳定跨切面规则基线**：AI 产出的业务注解如何承载、如何锚定、如何被机器校验、如何进入检索通道。
 > 来源：`docs/roadmaps/feature-traceability-model-governance-roadmap.md` §1 WI-F8（计划 `docs/plans/2026-12-20-6-wi-f8-ai-annotation-protocol.md`）。
 > 工具承载：`tools/check-ai-annotations.mjs`（`npm run check:ai-annotations{,:self-test}`）。
-> 相关：`docs/context/feature-module-prefixes.md`（前缀表权威）· `docs/requirements/features/README.md`（featureId 格式）· `docs/guides/feature-annotation.md`（WI-F2 xbiz featId 先例）· `docs/references/xdef-annotations.yaml`（xdef 域登记表）· kms 仓 `docs/architecture/knowledge-query.md`（检索面）。
+> 相关：`docs/context/feature-module-prefixes.md`（前缀表权威）· `docs/requirements/features/README.md`（featureId 格式）· `docs/guides/feature-annotation.md`（WI-F2 xbiz featId 先例）· `docs/references/xdef-annotations.yaml`（xdef 域登记表）· kms 仓 `nop-app-kms/docs/architecture/knowledge-query.md`（检索面）。
 
 ## 1. 分工边界（核心裁定）
 
@@ -116,7 +116,7 @@ aliases: []                      # 别名区：from → to（单向、无环、�
 
 ## 7. 检索通道（KMS 侧）
 
-注记的机器检索面不在本仓实现：kms 仓 M-K5 交付 `tools/ingest-annotations.mjs`（摄取：schema + 三类 ID 锚点引用完整性）+ `tools/knowledge-query/` `model-package-v1` walker（FTS5 注记 chunk，anchor/review 过滤）。kms 仓对 erp 只读，erp 仓对 kms 只读；erp 侧交付 `docs/annotations/` 结构化面即完成对接义务。
+注记的机器检索面不在本仓实现：kms 仓 M-K5 交付 `nop-app-kms/tools/ingest-annotations.mjs`（摄取：schema + 三类 ID 锚点引用完整性）+ `tools/knowledge-query/` `model-package-v1` walker（FTS5 注记 chunk，anchor/review 过滤）。kms 仓对 erp 只读，erp 仓对 kms 只读；erp 侧交付 `docs/annotations/` 结构化面即完成对接义务。
 
 > 指针：kms 仓 `main` commit `3dc9860`（M-K5：注记摄取通道 + knowledge-query 检索面）。AI agent 需要按注检索历史业务结论时，走 kms knowledge-query 通道，不重扫本仓 prose。
 

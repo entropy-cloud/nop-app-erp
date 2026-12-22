@@ -70,7 +70,7 @@
 ## 关联
 
 - Lesson 16（跨仓库 schema 契约消费端验证）、Lesson 18（契约重设计禁类型嗅探与语法糖）
-- `nop-chaos-flux/flux-guide/design-patterns/picker-transfer.md` v3.3 协议（scope 发布 + builtin pick 回调）
+<!-- doc-ref: external reason="amis 时代模板路径，目标已不存在" --> - `nop-chaos-flux/flux-guide/design-patterns/picker-transfer.md` v3.3 协议（scope 发布 + builtin pick 回调）
 
 ## 补记(2026-09-03 深夜):真根因定位 + x:extends 复用尝试
 

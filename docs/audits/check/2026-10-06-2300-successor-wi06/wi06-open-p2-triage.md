@@ -124,7 +124,7 @@
 | P2-CK-cs-010 | cs | 仍存在 | `ErpCsTicketBizModel.java:158` | assign 守卫 `!NEW || assignedToId!=null` 拒绝，ASSIGNED 改派无 mutation 载体 | — | — |
 | P2-CK-cs-011 | cs | 仍存在 | `ErpCsReportBizModel.java`（零 orgId 引用） | cs 读面 orgId 过滤缺失 + 聚合无界 | — | **orgId 隔离族** |
 | P2-CK-cs-013 | cs | 仍存在 | `ErpCsReportBizModel.java:181-197,236` | totalTickets 不过滤 CLOSED；isSlaCompleted 二值分桶污染 | — | — |
-| P2-CK-cs-014 | cs | 仍存在 | `app-erp-all/.../erp-cs-sla-scan.job.yaml`（nop.job.* 双键）+ `ErpCsSlaScanJob.java:37-38`（erp-cs.sla-scan-cron 内层门控） | 启用需外层 enabled+cron-expr 与内层 config 三键齐配，description 指内层键 | — | **cron 键漂移族**（f3.2 仅修 8 处、6 个 cs job 未在其中） |
+| P2-CK-cs-014 | cs | 仍存在 | `app-erp-all/.../erp-cs-sla-scan.job.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（nop.job.* 双键）+ `ErpCsSlaScanJob.java:37-38`（erp-cs.sla-scan-cron 内层门控） | 启用需外层 enabled+cron-expr 与内层 config 三键齐配，description 指内层键 | — | **cron 键漂移族**（f3.2 仅修 8 处、6 个 cs job 未在其中） |
 
 ### contract（12 条：全仍存在）
 

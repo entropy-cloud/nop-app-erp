@@ -18,7 +18,7 @@
 
 - 路径:`docs/testing/cases/<mod>.test-cases.md`(`<mod>` 为前缀表 token 小写,如 `fin` / `sal` / `pur`)。
 - 一个模块一份文档;同模块的条目都在同一文件,不按日期拆。
-- **稳定命名的耐读文档,不是日期笔记**:`docs/testing/` 属于 timeliness 目录,但 `cases/` 下的文件是长期维护的人读登记文档(类似 `test-cases.yaml` / `known-good-baselines.md` 的持久例外),文件名不带日期、内容不按时间倒序。一次性测试记录仍用 `docs/testing/2026/05-21.md` 这类日期名。
+- **稳定命名的耐读文档,不是日期笔记**:`docs/testing/` 属于 timeliness 目录,但 `cases/` 下的文件是长期维护的人读登记文档(类似 `test-cases.yaml` / `known-good-baselines.md` 的持久例外),文件名不带日期、内容不按时间倒序。一次性测试记录仍用 `docs/testing/2026/05-21.md` <!-- doc-ref: example reason="日期测试笔记示例，非现存文件" --> <!-- doc-ref: example reason="日期测试笔记示例，非现存文件" --> 这类日期名。
 - 文档头部可有 `# <域> 复杂业务用例文档` 与一段导语;条目之后可追加非条目章节(如"未入选 TC 理由摘要"、pur 的"UC→spec 清单"),这些章节用不以 TC 开头的 `##` 标题,自然结束上一条目。
 - 条目建议按 TC id 升序排列(便于人工检索;不是校验器的结构约束)。
 

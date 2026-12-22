@@ -8,10 +8,10 @@
 
 ## Current Baseline
 
-- 既有验证链 `npm run validate:flux`（= `scripts/validate-flux-pages.sh`）：①`mvn -pl app-erp-all test -Dtest=ErpAllFluxPagesTest` 导出全部页面到 `app-erp-all/target/flux-pages/`（含 `manifest.json`：`pageCount`/`failedPages[]`/`generatedAt`）→ ②校验 nop-chaos-flux dist 就绪 → ③validate-pages.mjs 校验 erp 子树、报告落 `_tmp/flux-page-validation-report.json`（`totals: {files, validated, errors, warnings, skipped, strippedXui}`）→ ④nop 子树校验（平台残留非阻塞）。
+- 既有验证链 `npm run validate:flux`（= `scripts/validate-flux-pages.sh`）：①`mvn -pl app-erp-all test -Dtest=ErpAllFluxPagesTest` 导出全部页面到 `app-erp-all/target/flux-pages/`（含 `manifest.json`：`pageCount`/`failedPages[]`/`generatedAt`）→ ②校验 nop-chaos-flux dist 就绪 → ③validate-pages.mjs 校验 erp 子树、报告落 `_tmp/flux-page-validation-report.json` <!-- doc-ref: example reason="运行期产物，不入仓库" -->（`totals: {files, validated, errors, warnings, skipped, strippedXui}`）→ ④nop 子树校验（平台残留非阻塞）。
 - **退出码实况（2026-09-28 实测 + validate-pages.mjs:297 源码实裁）**：validator `totals.errors > 0 → exit 1`；erp 子树当前 325 error（已裁决 `variant="primary"` 基线族）→ **validate:flux 当前按设计 exit 1**（owner doc §7：门禁口径=零新增对照 325 基线，全链 exit 0 待漂移族清零）。本包装必须捕获该退出码继续新鲜度断言，不得因 exit 1 中断、也不得改写其语义（roadmap 硬约束）。
 - **lessons/26 失败模式（stale jar 三案）**：验证链消费 `.m2` 构件而非源文件；`mvn -pl app-erp-all test` 只重装聚合模块自身，模块资源（view.xml/page.yaml/xmeta）改动后不重装即验证 = 验证旧态。防御规则 1（修正→重装→校验显式串联）、规则 2（报告 mtime vs 源 mtime 新鲜度自证 + `failedPages` 与 totals 同时核对）、规则 3（审计方交叉证伪抓手）目前全靠执行者自律与审计人肉，无常驻机制。
-- **产物新鲜度现状（实测）**：`_tmp/flux-page-validation-report.json` mtime（1790574898）晚于最新触及源 `ErpHrEmployee.view.xml`（1790574788）——批次 5 终态一致；`app-erp-all/target/flux-pages/manifest.json` 当前不存在（target 清理后未重跑），佐证「产物缺席」是常态路径而非常态异常。
+- **产物新鲜度现状（实测）**：`_tmp/flux-page-validation-report.json` <!-- doc-ref: example reason="运行期产物，不入仓库" --> mtime（1790574898）晚于最新触及源 `ErpHrEmployee.view.xml`（1790574788）——批次 5 终态一致；`app-erp-all/target/flux-pages/manifest.json` 当前不存在（target 清理后未重跑），佐证「产物缺席」是常态路径而非常态异常。
 - 页面族源文件面：`git ls-files` ∩ `.view.xml`/`.page.yaml`/`.flux.yaml` ∩ `/src/main/resources/`（排除 `/target/`）实测 **1624**（855 page.yaml + 738 view.xml + 31 flux.yaml；git 追踪的 /target/ 路径 0 条）；bash `[[ -nt ]]` 逐文件比较在该量级下毫秒级（darwin bash 3.2.57 实测可用）。**bash 兼容约束（m-8）**：darwin 缺省 bash 3.2——禁用 `declare -A`/`mapfile`/`${var,,}` 等 bash 4+ 特性。
 - 剩余差距：三步串联与新鲜度自证无脚本强制，lesson 26 防御规则 1/2 依赖人肉记忆。
 

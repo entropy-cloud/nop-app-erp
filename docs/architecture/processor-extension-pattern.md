@@ -1,3 +1,4 @@
+<!-- timeliness: allow reason="规范性机制文档内嵌 gotcha/演进时间线，与机制正文强耦合；历史条目经 WI17 盘点豁免，时间线正文不可迁移（迁移会断开机制上下文）" -->
 # Processor 扩展模式（Java 编排的配置余地）
 
 ## 定位
@@ -6,7 +7,7 @@
 
 Processor 是通用方法分解器，不限于"跨域编排"——任何 ≥3 步的方法都应拆到 Processor。task.xml 是未来需要拓扑可配置时的升级路径，初期不引入。
 
-> 平台机制权威：Processor / Step / `IServiceContext` 的完整说明见 `../nop-entropy/docs-for-ai/02-core-guides/domain-logic-and-ddd.md` 与 `03-runbooks/implement-complex-business-flow.md`。本文只规定本项目的判定规则与配置余地约定。
+> 平台机制权威：Processor / Step / `IServiceContext` 的完整说明见 `../nop-entropy/docs-for-ai/02-core-guides/domain-logic-and-ddd.md` 与 `../nop-entropy/docs-for-ai/03-runbooks/implement-complex-business-flow.md`。本文只规定本项目的判定规则与配置余地约定。
 
 ## 核心判定：task.xml vs Java Processor
 

@@ -112,7 +112,7 @@ Exit Criteria:
 ### Phase 2 — Finance Reverse Posting Preview (Voucher + Reconciliation)
 
 Status: completed
-Targets: `module-finance/erp-fin-service/.../ErpFinVoucherBizModel.java`；`module-finance/erp-fin-service/.../ErpFinReconciliationBizModel.java`；`module-finance/erp-fin-web/.../ErpFinVoucher.view.xml`；`module-finance/erp-fin-web/.../ErpFinReconciliation.view.xml`
+Targets: `module-finance/erp-fin-service/.../ErpFinVoucherBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->；`module-finance/erp-fin-service/.../ErpFinReconciliationBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->；`module-finance/erp-fin-web/.../ErpFinVoucher.view.xml`；`module-finance/erp-fin-web/.../ErpFinReconciliation.view.xml`
 Skill: `nop-backend-dev` | `nop-frontend-dev`
 
 - Item Types: `Add`

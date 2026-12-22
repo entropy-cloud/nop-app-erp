@@ -72,7 +72,7 @@
 ### Phase 1 - 3 个 StateMachine Bean + 注册 + 层 1 矩阵完备性测试
 
 Status: completed
-Targets: `module-projects/erp-prj-service/src/main/java/app/erp/prj/service/statemachine/{ErpPrjTimesheetStateMachine,ErpPrjProjectSettlementDocumentStateMachine,ErpPrjProjectSettlementApprovalStateMachine}.java`（新建）、`module-projects/erp-prj-service/src/main/resources/_vfs/erp/prj/beans/app-service.beans.xml`（注册）、`module-projects/erp-prj-service/src/test/.../statemachine/TestErpPrjTimesheetAndSettlementStateMachines.java`（新建）
+Targets: `module-projects/erp-prj-service/src/main/java/app/erp/prj/service/statemachine/{ErpPrjTimesheetStateMachine,ErpPrjProjectSettlementDocumentStateMachine,ErpPrjProjectSettlementApprovalStateMachine}.java`（新建）、`module-projects/erp-prj-service/src/main/resources/_vfs/erp/prj/beans/app-service.beans.xml`（注册）、`module-projects/erp-prj-service/src/test/.../statemachine/TestErpPrjTimesheetAndSettlementStateMachines.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（新建）
 Skill: `nop-backend-dev`
 
 - Item Types: `Add | Decision | Proof`

@@ -12,7 +12,7 @@
 
 实时仓库逐项核实（`read`/`grep`，非采信旧记忆）：
 
-- **核销单 BizModel 已完整落地**（`module-finance/erp-fin-service/.../entity/ErpFinReconciliationBizModel.java`，extends `CrudBizModel<ErpFinReconciliation>`，`@BizModel("ErpFinReconciliation")`）：
+- **核销单 BizModel 已完整落地**（`module-finance/erp-fin-service/.../entity/ErpFinReconciliationBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->，extends `CrudBizModel<ErpFinReconciliation>`，`@BizModel("ErpFinReconciliation")`）：
   - `create(direction, partnerId, businessDate, lines:List<ReconciliationLineInput>, ctx)` `@BizMutation @SingleSession` :71——构造草稿头（code=REC-UUID，docStatus=DRAFT）+ 行（paymentItemId/invoiceItemId/settledAmount），头/行经 daoProvider 独立 dao 落库；前置校验 direction/partnerId/businessDate/lines 非空。
   - `post(reconciliationId, ctx)` :118 `@BizMutation @SingleSession`——DRAFT 态守卫 + 行加载 + `validateLine`（direction/partner 一致 + 双方 OPEN + 不超额 + 业务日期不早于发票日）→ `settler.settle(head, lines)` → docStatus=POSTED + postedAt/postedBy → `flushBeforeBalance` + `partnerBalanceUpdater.refresh(partnerId)`。
   - `reverse(reconciliationId, ctx)` :147 `@BizMutation @SingleSession`——POSTED 态守卫 → `settler.reverseSettle(lines)` → docStatus=REVERSED → flush + partnerBalanceUpdater.refresh。

@@ -7,8 +7,8 @@
 ## 边界
 
 - 本模块负责：工作中心产能建模（日历/班次/按产品产能/换模时间）、CRP 负荷计算与负荷报表（已占用 vs 可用时段、超负荷告警）。
-- **与 APS 的边界**：CRP 只读不写（负荷率报告 + 告警），APS（`aps/README.md`）写入 OperationOrder 的排程时间。CRP 回答"哪里有负荷"，APS 回答"每个工序何时在哪里执行"。CRP 可选消费 APS OperationOrder 排程时间作为负荷来源（见 §负荷来源双源）。
-- 本模块不负责：MRP 物料需求（`mrp.md`）；APS 工序级排产**写入**（`aps/README.md`）；生产执行（WorkOrder/JobCard）。
+- **与 APS 的边界**：CRP 只读不写（负荷率报告 + 告警），APS（`docs/design/aps/README.md`）写入 OperationOrder 的排程时间。CRP 回答"哪里有负荷"，APS 回答"每个工序何时在哪里执行"。CRP 可选消费 APS OperationOrder 排程时间作为负荷来源（见 §负荷来源双源）。
+- 本模块不负责：MRP 物料需求（`mrp.md`）；APS 工序级排产**写入**（`docs/design/aps/README.md`）；生产执行（WorkOrder/JobCard）。
 
 ## 设计依据
 
@@ -80,8 +80,8 @@
 
 **跨域 SPI 契约**（消费方声明、提供方实现，镜像 finance `IErpFinAcctDocProvider` 范式）：
 
-- 接口 `IErpApsLoadSourceProvider` + DTO `ApsLoadSlot` 声明于 `module-manufacturing/erp-mfg-dao/.../app/erp/mfg/biz/`（mfg 消费方，aps-service 已 compile 依赖 mfg-dao，aps 零新依赖实现；mfg-service 已依赖 mfg-dao，零新依赖注入）。
-- 实现 `ApsLoadSourceProvider` 在 `module-aps/erp-aps-service/.../loadsource/`，读自身 `ErpApsOperationOrder`，注册为 Bean。
+- 接口 `IErpApsLoadSourceProvider` + DTO `ApsLoadSlot` 声明于 `module-manufacturing/erp-mfg-dao/.../app/erp/mfg/biz/` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（mfg 消费方，aps-service 已 compile 依赖 mfg-dao，aps 零新依赖实现；mfg-service 已依赖 mfg-dao，零新依赖注入）。
+- 实现 `ApsLoadSourceProvider` 在 `module-aps/erp-aps-service/.../loadsource/` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->，读自身 `ErpApsOperationOrder`，注册为 Bean。
 - mfg `CrpLoadCalculator` `@Inject List<IErpApsLoadSourceProvider>`，经 `ioc:collect-beans by-type` 在 `app-erp-all` 合并上下文跨模块收集；APS 模块缺失时收集到空 list，CRP 回退 WORK_ORDER（行为不变）。
 
 ## 跨域协作

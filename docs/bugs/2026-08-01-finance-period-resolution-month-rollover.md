@@ -47,9 +47,9 @@
 
 ## 受影响的工件
 
-- `module-finance/erp-fin-service/.../posting/NotesPostingDispatcher.java:79,108` — `voucherDate = issueDate ?: CoreMetrics.today()`
-- `module-finance/erp-fin-service/.../posting/ErpFinPostingProcessor.java:495` — `resolveOpenPeriod(voucherDate)` 要求 OPEN 期间
-- `module-finance/erp-fin-service/.../dashboard`（`TestErpFinDashboard.testTrendMonthlySeries`）— 趋势窗口相对「今天」
+- `module-finance/erp-fin-service/.../posting/NotesPostingDispatcher.java:79,108` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> — `voucherDate = issueDate ?: CoreMetrics.today()`
+- `module-finance/erp-fin-service/.../posting/ErpFinPostingProcessor.java:495` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> — `resolveOpenPeriod(voucherDate)` 要求 OPEN 期间
+- `module-finance/erp-fin-service/.../dashboard` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（`TestErpFinDashboard.testTrendMonthlySeries`）— 趋势窗口相对「今天」
 - `nop-entropy/nop-kernel/nop-api-core/src/main/java/io/nop/api/core/time/CoreMetrics.java:44` — `registerClock(IClock)`（修复入口）
 - 失败测试类：`TestErpFinBadDebtReversal` / `TestErpFinEmployeeAdvanceCashRepayReversal` / `TestErpFinNotesPayableStateMachine` / `TestErpFinDashboard`
 

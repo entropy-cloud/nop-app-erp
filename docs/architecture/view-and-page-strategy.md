@@ -37,7 +37,7 @@ erp-{xx}-web/src/main/resources/_vfs/erp/{xx}/
 | 主列表 | `main.page.yaml` | 列表页，含搜索/筛选/分页/批量操作 |
 | 表单 | 嵌入 main.page.yaml | 新建/编辑表单，AMIS CRUD 内置 |
 | 选择器 | `picker.page.yaml` | 弹出选择当前实体 |
-| Dashboard | `dashboard/main.page.yaml` | 域概览看板 |
+| Dashboard | `dashboard/main.page.yaml` <!-- doc-ref: example reason="页面范式名，非仓库路径" --> | 域概览看板 |
 
 ## 菜单到页面的映射
 
@@ -64,12 +64,12 @@ URL 格式规范：`/erp/{appName}/pages/{EntityName}/main.page.yaml`
 
 1. **flux.yaml 为唯一运行时权威**：同一页面同时存在 `*.flux.yaml` 与 `*.page.yaml` 孪生载体时，`*.flux.yaml` 是唯一被渲染链消费的运行时真相；页面行为缺陷一律以 flux.yaml 为准修复与审计。页面级注册面（action-auth `url`）若指向 page.yaml（log-012 形态），以注册载体为显示入口、以 flux.yaml 为行为权威双轨并存——缺陷修复仍落 flux.yaml，注册串页缺陷落注册面。
 2. **page.yaml 冻结为回退产物**：孪生 `*.page.yaml` 自本裁决起冻结——不再作为新功能/参数修正的维护面；其内容仅在与 flux.yaml 语义冲突且回退通道需要启用时按需对齐。**登记例外**：行为级死代码/死状态样式分支（如 pur-017-r3 three-way-match 死分支）按 M2.8 分片③随批修正语义（使其作为回退产物不再误导），但不作为常态维护义务。
-3. **mfg-023-r3 遮蔽文件处置登记（二选一裁决：冻结不修）**：`erp-mfg-web/.../pages/dashboard/main.page.yaml` L190-192 CRP 日期参数错配（`dateFrom`/`dateTo` vs 表单字段 `startDate`/`endDate`）与 `bom-tree.page.yaml` 端点/结构错配——按条款 2 **冻结不修**：运行时权威 `main.flux.yaml` L170-171 已正确绑定参数，遮蔽文件缺陷登记在案（本节即裁决凭据），后续维护者不得按 page.yaml 结构改动日期过滤/端点；若未来需要启用 page.yaml 回退通道，须先按 flux.yaml 现状对齐全量参数（走独立计划）。
+3. **mfg-023-r3 遮蔽文件处置登记（二选一裁决：冻结不修）**：`erp-mfg-web/.../pages/dashboard/main.page.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> L190-192 CRP 日期参数错配（`dateFrom`/`dateTo` vs 表单字段 `startDate`/`endDate`）与 `bom-tree.page.yaml` 端点/结构错配——按条款 2 **冻结不修**：运行时权威 `main.flux.yaml` L170-171 已正确绑定参数，遮蔽文件缺陷登记在案（本节即裁决凭据），后续维护者不得按 page.yaml 结构改动日期过滤/端点；若未来需要启用 page.yaml 回退通道，须先按 flux.yaml 现状对齐全量参数（走独立计划）。
 4. **一致性无自动校验通道（登记残余风险）**：孪生双文件无构建期一致性校验；新增孪生页面时默认视为「flux.yaml 权威 + page.yaml 冻结」组合，禁止双向手工同步（同步即漂移源）。
 
 ## 页面数据访问（/r/ REST 约定，强制）
 
-Flux 模式下的页面数据访问**不使用 GraphQL**，全部经 REST `/r/` 端点（`POST /r/OperationName`）。view.xml / page.yaml 中的 `api`/`url` 支持 `@query:`、`@mutation:`、`@rpc:` 前缀及显式 `/r/` 路径，由浏览器壳层（nop-chaos-next `apps/main/src/services/nopRpcResolver.ts` + `http.ts`）统一转换为 REST 调用：
+Flux 模式下的页面数据访问**不使用 GraphQL**，全部经 REST `/r/` 端点（`POST /r/OperationName`）。view.xml / page.yaml 中的 `api`/`url` 支持 `@query:`、`@mutation:`、`@rpc:` 前缀及显式 `/r/` 路径，由浏览器壳层（nop-chaos-next `../nop-chaos-next/apps/main/src/services/nopRpcResolver.ts` + `http.ts`）统一转换为 REST 调用：
 
 ```text
 @mutation:ErpMdMaterial__batchUpdate   →  POST /r/ErpMdMaterial__batchUpdate

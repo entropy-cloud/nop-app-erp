@@ -11,7 +11,7 @@
 基于实时仓库抽样核实（2026-07-20，独立子代理 ses_08069b96dffe 三层 ORM + xmeta + API + view.xml + 后端 BizModel 完整核对）：
 
 - **前置 successor 触发条件已满足**：F7（plan `2026-07-20-1020-2` completed）/ F9（plan `2026-07-20-0629-3` completed）/ F10（plan `2026-07-20-1020-1` completed）三计划均 `completed`。roadmap `docs/backlog/frontend-ui-roadmap.md:134` 仍标 `⏳ 待启动`。
-- **ErpFinVoucher 当前 view.xml**（`module-finance/erp-fin-web/.../pages/ErpFinVoucher/ErpFinVoucher.view.xml`，120 行）：
+- **ErpFinVoucher 当前 view.xml**（`module-finance/erp-fin-web/.../pages/ErpFinVoucher/ErpFinVoucher.view.xml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->，120 行）：
   - **无 `<grid name="main">`、无 sub-grid-edit / sub-grid-view**；仅有 `<grid id="list">` + 空 `<grid id="pick-list"/>`
   - `<form id="view">` 3 组（baseInfo / posting / audit）；`<form id="edit">` 仅 baseInfo 组
   - **头实体 `totalDebit`(propId=10) / `totalCredit`(propId=11) 字段在 ORM 存在但 view/edit/add 三表单均未引用**（明显的余额合计绑定缺口）

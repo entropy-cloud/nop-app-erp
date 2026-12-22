@@ -12,7 +12,7 @@
 
 实时仓库逐项核实（`grep`/`read`/`ls`，非采信旧记忆）：
 
-- **质量域看板 SPC 预警读源已就绪**（`module-quality/erp-qa-service/.../dashboard/ErpQaDashboardBizModel.java#getSpcOutOfControlWarning` :204-221，3 `@BizQuery` 输出字段，各读 1 表无 join）：
+- **质量域看板 SPC 预警读源已就绪**（`module-quality/erp-qa-service/.../dashboard/ErpQaDashboardBizModel.java#getSpcOutOfControlWarning` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> :204-221，3 `@BizQuery` 输出字段，各读 1 表无 join）：
   - `outOfControlChartCount`（helper `countOutOfControlCharts` :225-234）：读 `erp_qa_spc_sample` filter `isOutOfControl=true` → distinct `chartId` 计数。
   - `inadequateCapabilityCount`（helper `countInadequateCapabilityCharts` :236-245）：读 `erp_qa_spc_capability` filter `capabilityLevel='INADEQUATE'` → distinct `chartId` 计数；**config-gated** `erp-dash.qa-spc-include-inadequate`（默认 `"true"`，`ErpQaConfigs.java:127`）。
   - `openSpcNcrCount`（helper `countOpenSpcNcrs` :247-255）：读 `erp_qa_non_conformance` filter `sourceType='SPC'` AND `status IN ('OPEN','IN_REVIEW')`；**config-gated** `erp-dash.qa-spc-include-ncr`（默认 `"true"`，`ErpQaConfigs.java:136`）。
@@ -49,7 +49,7 @@
 
 - Type: `implementation-only change`（seed CSV + 断言 spec）
 - Owner Docs: `module-quality/model/app-erp-quality.orm.xml`（SPC 三表 schema 权威）、`docs/design/dashboards.md`（§质量看板 SPC 预警口径）、`docs/architecture/seed-data.md`（域表直 seed 范式 + posted 裁决）、`docs/testing/e2e-runbook.md`（断言范式）
-- Skill Selection Basis: Phase 1-2 CSV 种子编写无技能覆盖（列 code 映射 + 拓扑序，非 BizModel 方法编写，`Skill: none`）；Phase 3 断言 spec 属浏览器 E2E（Playwright）→ `nop-testing`（`nop-testing` SKILL.md §什么时候用我 明列「E2E 测试 / Playwright / 端到端」并路由 `02-core-guides/e2e-testing.md`，项目方法源 `docs/references/playwright-e2e-guide.md`）；Phase 4 文档对齐无技能覆盖（`Skill: none`）。
+- Skill Selection Basis: Phase 1-2 CSV 种子编写无技能覆盖（列 code 映射 + 拓扑序，非 BizModel 方法编写，`Skill: none`）；Phase 3 断言 spec 属浏览器 E2E（Playwright）→ `nop-testing`（`nop-testing` SKILL.md §什么时候用我 明列「E2E 测试 / Playwright / 端到端」并路由 `../nop-entropy/docs-for-ai/02-core-guides/e2e-testing.md`，项目方法源 `docs/references/playwright-e2e-guide.md`）；Phase 4 文档对齐无技能覆盖（`Skill: none`）。
 
 ## Infrastructure And Config Prereqs
 

@@ -4,7 +4,7 @@
 
 说明库存移动单的自追溯链设计，支持采购到货→生产领料→销售出库的全链路追溯。参考 Odoo 的 `move_orig_ids`/`move_dest_ids` 自关联设计。
 
-本文件是 `odoo.md` 调研结论的落地设计，是 `inventory/README.md` 的详细展开。
+本文件是 `odoo.md` 调研结论的落地设计，是 `docs/design/inventory/README.md` 的详细展开。
 
 ## 设计背景
 

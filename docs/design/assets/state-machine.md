@@ -141,10 +141,10 @@
 
 ## 10. 与设计文档一致性
 
-- 资产与折旧模型见 `assets/README.md`。
+- 资产与折旧模型见 `docs/design/assets/README.md`。
 - 状态码持久化值归 `model/app-erp-assets.orm.xml`。
-- 业财打通机制见 `finance/posting.md`（businessType 含 DEPRECIATION/CAPITALIZATION/DISPOSAL）。
-- 期末折旧与会计期间结账的关系见 `finance/state-machine.md`。
+- 业财打通机制见 `docs/design/finance/posting.md`（businessType 含 DEPRECIATION/CAPITALIZATION/DISPOSAL）。
+- 期末折旧与会计期间结账的关系见 `docs/design/finance/state-machine.md`。
 
 ## 适用对象二：资产移动单（ErpAstMovement）
 

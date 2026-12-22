@@ -14,20 +14,20 @@
 
 - **Deferred 触发条件已满足**：0517-1 Deferred「LocalDate.now() 残留清理」明示触发条件「下一轮清理周期自动承接；或当某测试因 LocalDate.now() 导致 CI 不稳定、或生产 LocalDate.now() 与 CoreMetrics.currentDate() 跨时区产生偏差时立即修复」。当前为「下一轮计划化周期」（mission-driver draft-from-roadmap），触发条件满足。
 - **生产代码残留（实时 grep，修正 0517-1 低估）**：`rg 'LocalDate\.now\(\)' --glob '**/src/main/**/*.java'` 命中 **14 文件 / 28 处**（0517-1 记录「生产 4 处」**低估**——0517-1 起草时仅枚举 hr/crm 4 处，遗漏 0935-1/1606-1/1100-3 各看板/报表 BizModel 引入的 LocalDate.now()）：
-  - `module-purchase/.../dashboard/ErpPurDashboardBizModel.java`（3：:71/:104/:194）
-  - `module-sales/.../dashboard/ErpSalDashboardBizModel.java`（3：:61/:93/:160）
-  - `module-quality/.../dashboard/ErpQaDashboardBizModel.java`（3：:69/:100/:166）
-  - `module-quality/.../spc/ErpQaSpcCapabilityJob.java`（1：:64）
-  - `module-inventory/.../dashboard/ErpInvDashboardBizModel.java`（4：:66/:102/:189/:222）
-  - `module-manufacturing/.../dashboard/ErpMfgDashboardBizModel.java`（3：:56/:107/:134）
-  - `module-assets/.../dashboard/ErpAstDashboardBizModel.java`（2：:106/:206）
-  - `module-maintenance/.../dashboard/ErpMntDashboardBizModel.java`（2：:62/:139）
-  - `module-projects/.../dashboard/ErpPrjDashboardBizModel.java`（1：:130）
-  - `module-finance/.../dashboard/ErpFinDashboardBizModel.java`（1：:88）
-  - `module-finance/.../report/ErpFinReportBizModel.java`（1：:296 `asOfDate != null ? asOfDate : LocalDate.now()`）
-  - `module-crm/.../support/PriceRuleEngine.java`（1：:47 `now != null ? now : LocalDate.now()`）
-  - `module-hr/.../entity/ErpHrGapAnalysisBizModel.java`（1：:156）
-  - `module-hr/.../entity/ErpHrDevelopmentPlanBizModel.java`（2：:173/:174）
+  - `module-purchase/.../dashboard/ErpPurDashboardBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（3：:71/:104/:194）
+  - `module-sales/.../dashboard/ErpSalDashboardBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（3：:61/:93/:160）
+  - `module-quality/.../dashboard/ErpQaDashboardBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（3：:69/:100/:166）
+  - `module-quality/.../spc/ErpQaSpcCapabilityJob.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（1：:64）
+  - `module-inventory/.../dashboard/ErpInvDashboardBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（4：:66/:102/:189/:222）
+  - `module-manufacturing/.../dashboard/ErpMfgDashboardBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（3：:56/:107/:134）
+  - `module-assets/.../dashboard/ErpAstDashboardBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（2：:106/:206）
+  - `module-maintenance/.../dashboard/ErpMntDashboardBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（2：:62/:139）
+  - `module-projects/.../dashboard/ErpPrjDashboardBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（1：:130）
+  - `module-finance/.../dashboard/ErpFinDashboardBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（1：:88）
+  - `module-finance/.../report/ErpFinReportBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（1：:296 `asOfDate != null ? asOfDate : LocalDate.now()`）
+  - `module-crm/.../support/PriceRuleEngine.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（1：:47 `now != null ? now : LocalDate.now()`）
+  - `module-hr/.../entity/ErpHrGapAnalysisBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（1：:156）
+  - `module-hr/.../entity/ErpHrDevelopmentPlanBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（2：:173/:174）
 - **生产代码 LocalDateTime.now() 已清零**（镜像基准）：`rg 'LocalDateTime\.now\(\)' --glob '**/src/main/**/*.java'` = 0 命中（0517-1/2200-1 H-2 范围，但 0517-1 仍 draft；本计划独立于 0517-1 是否落地——本计划仅处理 LocalDate.now()）。
 - **测试代码残留**：`rg 'LocalDate\.now\(\)' --glob '**/src/test/**/*.java'` = **23 文件 / 106 处**（0517-1 记录「~96 处」，略有增长）。其中 4 个与 0517-1（LocalDateTime.now()）重叠文件夹带 16 处 LocalDate.now()（TestErpCtESignature:6/TestErpMntDashboard:5/TestErpQaDashboardSpc:2/TestErpQaSpcCapability:3）+ 19 个仅含 LocalDate.now() 的测试文件（90 处）。
 - **替换目标 API**：`CoreMetrics.currentDate()`（返回 `LocalDate`，包 `io.nop.api.core.time.CoreMetrics`，类位于 `../nop-entropy/nop-kernel/nop-api-core/src/main/java/io/nop/api/core/time/CoreMetrics.java`，`../nop-entropy/docs-for-ai/04-reference/common-java-helpers.md` 权威；既有生产代码如 `ErpSalReturnProcessor` 等 20+ 文件均 `import io.nop.api.core.time.CoreMetrics;`）。语义等价——`LocalDate.now()` 与 `CoreMetrics.currentDate()` 均返回当前日期 `LocalDate`，经平台 `CoreClock` 统一时间源。
@@ -93,20 +93,20 @@ Exit Criteria:
 **实时 grep 结果（2026-07-08 执行）**：
 
 - 生产代码 `rg -n 'LocalDate\.now\(\)' --glob '**/src/main/**/*.java'` 命中 **14 文件 / 28 处**，与本计划 Baseline 完全一致（无偏差）：
-  - `module-purchase/.../dashboard/ErpPurDashboardBizModel.java`（3 处）
-  - `module-sales/.../dashboard/ErpSalDashboardBizModel.java`（3 处）
-  - `module-quality/.../dashboard/ErpQaDashboardBizModel.java`（3 处）
-  - `module-quality/.../spc/ErpQaSpcCapabilityJob.java`（1 处）
-  - `module-inventory/.../dashboard/ErpInvDashboardBizModel.java`（4 处）
-  - `module-manufacturing/.../dashboard/ErpMfgDashboardBizModel.java`（3 处）
-  - `module-assets/.../dashboard/ErpAstDashboardBizModel.java`（2 处）
-  - `module-maintenance/.../dashboard/ErpMntDashboardBizModel.java`（2 处）
-  - `module-projects/.../dashboard/ErpPrjDashboardBizModel.java`（1 处）
-  - `module-finance/.../dashboard/ErpFinDashboardBizModel.java`（1 处）
-  - `module-finance/.../report/ErpFinReportBizModel.java`（1 处）
-  - `module-crm/.../support/PriceRuleEngine.java`（1 处）
-  - `module-hr/.../entity/ErpHrGapAnalysisBizModel.java`（1 处）
-  - `module-hr/.../entity/ErpHrDevelopmentPlanBizModel.java`（2 处）
+  - `module-purchase/.../dashboard/ErpPurDashboardBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（3 处）
+  - `module-sales/.../dashboard/ErpSalDashboardBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（3 处）
+  - `module-quality/.../dashboard/ErpQaDashboardBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（3 处）
+  - `module-quality/.../spc/ErpQaSpcCapabilityJob.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（1 处）
+  - `module-inventory/.../dashboard/ErpInvDashboardBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（4 处）
+  - `module-manufacturing/.../dashboard/ErpMfgDashboardBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（3 处）
+  - `module-assets/.../dashboard/ErpAstDashboardBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（2 处）
+  - `module-maintenance/.../dashboard/ErpMntDashboardBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（2 处）
+  - `module-projects/.../dashboard/ErpPrjDashboardBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（1 处）
+  - `module-finance/.../dashboard/ErpFinDashboardBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（1 处）
+  - `module-finance/.../report/ErpFinReportBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（1 处）
+  - `module-crm/.../support/PriceRuleEngine.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（1 处）
+  - `module-hr/.../entity/ErpHrGapAnalysisBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（1 处）
+  - `module-hr/.../entity/ErpHrDevelopmentPlanBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（2 处）
 - 测试代码 `rg -n 'LocalDate\.now\(\)' --glob '**/src/test/**/*.java'` 命中 **23 文件 / 106 处**，与本计划 Baseline 完全一致（无偏差）。
 
 **Decision 记录**：

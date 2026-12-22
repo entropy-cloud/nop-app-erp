@@ -71,7 +71,7 @@
 ### Phase 1 — ORM 字典增量（ask-first）+ 导入幂等
 
 Status: completed
-Targets: `module-finance/model/app-erp-finance.orm.xml`（bank-match-status 字典 + matchStatus ext:dict 修正 + business-type 加 BANK_RECON_ADJ）、`module-finance/erp-fin-dao/.../ErpFinBusinessType.java`（加 BANK_RECON_ADJ(320)）、`.../entity/ErpFinBankStatementBizModel.java`（扩 importStatement）、`.../biz/IErpFinBankStatementBiz.java`（扩）、`.../service/BankStatementImporter.java`（新）、`.../ErpFinErrors.java`(扩)、beans.xml
+Targets: `module-finance/model/app-erp-finance.orm.xml`（bank-match-status 字典 + matchStatus ext:dict 修正 + business-type 加 BANK_RECON_ADJ）、`module-finance/erp-fin-dao/.../ErpFinBusinessType.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（加 BANK_RECON_ADJ(320)）、`.../entity/ErpFinBankStatementBizModel.java`（扩 importStatement）、`.../biz/IErpFinBankStatementBiz.java`（扩）、`.../service/BankStatementImporter.java`（新）、`.../ErpFinErrors.java`(扩)、beans.xml
 Skill: `nop-backend-dev`
 
 - Item Types: `Fix | Add | Decision | Proof`

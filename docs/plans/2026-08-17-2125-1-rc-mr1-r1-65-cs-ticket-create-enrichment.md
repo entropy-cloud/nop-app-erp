@@ -86,7 +86,7 @@ Exit Criteria:
 ### Phase 2 - 创建富化实现（Add）
 
 Status: completed
-Targets: `module-cs/erp-cs-service/src/main/java/app/erp/cs/service/entity/ErpCsTicketBizModel.java`（save 路径富化 + 分配解析器接线）；`module-cs/erp-cs-service/.../entity/TicketAssignResolver.java`（新建，或 service 包合适位置）；`module-cs/erp-cs-meta/src/main/resources/_vfs/erp/cs/model/ErpCsTicket/ErpCsTicket.xmeta`（biz:codeRule）；`ErpCsConstants.java`/`ErpCsConfigs.java`（config 键 + reader）；`module-cs/erp-cs-service/pom.xml`（D3 选项 A 时 cs→crm 依赖：erp-crm-dao compile + erp-crm-service test）；`module-notify/deploy/sql/{mysql,oracle,postgresql}/_seed_erp-notify.sql`（模板行）；nop_sys_code_rule/sequence 种子
+Targets: `module-cs/erp-cs-service/src/main/java/app/erp/cs/service/entity/ErpCsTicketBizModel.java`（save 路径富化 + 分配解析器接线）；`module-cs/erp-cs-service/.../entity/TicketAssignResolver.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（新建，或 service 包合适位置）；`module-cs/erp-cs-meta/src/main/resources/_vfs/erp/cs/model/ErpCsTicket/ErpCsTicket.xmeta`（biz:codeRule）；`ErpCsConstants.java`/`ErpCsConfigs.java`（config 键 + reader）；`module-cs/erp-cs-service/pom.xml`（D3 选项 A 时 cs→crm 依赖：erp-crm-dao compile + erp-crm-service test）；`module-notify/deploy/sql/{mysql,oracle,postgresql}/_seed_erp-notify.sql`（模板行）；nop_sys_code_rule/sequence 种子
 Skill: `nop-backend-dev`
 
 - Item Types: `Add`
@@ -145,7 +145,7 @@ Exit Criteria:
 - **载体**：`ErpCsTicket/ErpCsTicket.xmeta` 增 `<prop name="code" biz:codeRule="cs-ticket-code"/>`（零 orm.xml 编辑，对齐 B 类边界；autoExpr `when="save"` 由 meta-gen `GenCodeRuleAutoExpr` 自动生成——`meta-gen.xlib:96-122`）。**autoExpr fill-when-absent 语义**（`OrmEntityCopier:159-163` 显式提交 prop 加入 ignoreAutoExprProps 跳过生成）→ **catalog `TK-<millis>` 路径共存**（`:192` 显式 code 不覆盖）；update 路径 autoExpr 不触发（when="save"）。
 - **codePattern**：`TK{@year}{@month}{@csTicketMonthSeq:4}`。
 - **按月 seqName 实现**：`SysCodeRuleGenerator.generate` 的 seqName 为规则行静态字段（`:63`），平台不支持动态 seqName → 注册自定义模式变量 bean `nopCodeRuleVariable_csTicketMonthSeq`（runbook「注册自定义模式变量」机制，`DefaultCodeRule.variables` 经 `ioc:collect-beans` 按前缀收集，key=前缀后缀）。变量实现：seqName = `cs_ticket_code_seq_{yyyyMM}`（`{@year}{@month}` 从 params.getNow() 派生）→ **懒建月行**（REQUIRES_NEW 独立事务查插，镜像 `SysSequenceGenerator.runLocal:288-294`——必须先于首次 generateLong 提交，否则 `findSeqItem:262-270` 落 uuid 随机项）→ `sequenceGenerator.generateLong(seqName, false)` → %04d 左补零/右截断回绕（镜像 `generateSeq:71-84`）。
-- **种子落点**：`module-cs/deploy/sql/{mysql,oracle,postgresql}/_seed_erp-cs.sql`（新建种子文件，镜像 `module-notify/deploy/sql/.../_seed_erp-notify.sql` 先例；不触 codegen 管理的 `_create_*` 文件）。`nop_sys_code_rule` 行：name=`cs-ticket-code`、codePattern 如上、**seqName=`default`（非消费占位**——pattern 不含 `{@seq}`，SysCodeRuleGenerator 仅非空校验 `:64-66`；`default` 行由平台 lazyInit 真实存在兜底）。
+- **种子落点**：`module-cs/deploy/sql/{mysql,oracle,postgresql}/_seed_erp-cs.sql`（新建种子文件，镜像 `module-notify/deploy/sql/.../_seed_erp-notify.sql` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> 先例；不触 codegen 管理的 `_create_*` 文件）。`nop_sys_code_rule` 行：name=`cs-ticket-code`、codePattern 如上、**seqName=`default`（非消费占位**——pattern 不含 `{@seq}`，SysCodeRuleGenerator 仅非空校验 `:64-66`；`default` 行由平台 lazyInit 真实存在兜底）。
 - **nop_sys_sequence 不做静态月行种子**：月行随时间漂移（静态种子次月即失效），由变量首用懒建；stepSize=1、cacheSize=0（连续号语义，DB 行锁原子性保证 UK(code,orgId) 无并发重号）。
 - **首用风险验证**：懒建先于取号提交 → findSeqItem 主缓存命中真实行，uuid 随机回退路径结构性不可达（测试 ③ 断言编号格式 + 连续性）。
 - **否决方式 1**：tagSet="code" 触 orm.xml 编辑，超 B 类边界。

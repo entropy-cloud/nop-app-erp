@@ -2,7 +2,7 @@
 
 > Plan Status: **completed** (经独立子代理新会话冷重播审计 PASS WITH NOTES（2026-07-16）。浏览器层 Playwright 回归为后继 2246-1 独立范围，记为残留风险。)
 > Last Reviewed: 2026-07-15
-> Source: 平台文档符合性整改（`nop-entropy/docs-for-ai/02-core-guides/orm-model-design.md` §显示名解析 §286/715-785 + `04-reference/cross-module-entity-reference.md` §7）；既有探索草案 `2026-07-14-2030-1-fk-disp-tag-remediation.md` 与 `2026-07-14-2030-1-masterdata-disp-tag-remediation.md`（非模板格式、二者范围重叠，本计划统一承接）
+> Source: 平台文档符合性整改（`nop-entropy/docs-for-ai/02-core-guides/orm-model-design.md` §显示名解析 §286/715-785 + `../nop-entropy/docs-for-ai/04-reference/cross-module-entity-reference.md` §7）；既有探索草案 `2026-07-14-2030-1-fk-disp-tag-remediation.md` 与 `2026-07-14-2030-1-masterdata-disp-tag-remediation.md`（非模板格式、二者范围重叠，本计划统一承接）
 > Related: `2026-07-14-2256-1-bizmodel-singlesession-cleanup.md`（独立结果表面，无相互依赖）
 > Audit: required
 
@@ -33,7 +33,7 @@
 ## Task Route
 
 - Type: `architecture change`（FK 名称解析机制替换：手写机制 D → 平台自动管线；跨全部 18+1 模块，改 ORM 桩 + 生成产物 + xmeta + Java + view.xml）
-- Owner Docs: `nop-entropy/docs-for-ai/02-core-guides/orm-model-design.md`（tagSet=disp / 显示名解析）、`04-reference/cross-module-entity-reference.md`（跨模块桩显示名策略）
+- Owner Docs: `nop-entropy/docs-for-ai/02-core-guides/orm-model-design.md`（tagSet=disp / 显示名解析）、`../nop-entropy/docs-for-ai/04-reference/cross-module-entity-reference.md`（跨模块桩显示名策略）
 - Skill Selection Basis: 匹配 `nop-backend-dev`（@BizLoader 移除、BizModel 管道约定）+ `nop-frontend-dev`（view.xml 列映射、AMIS bounded-merge、XView）。ORM 模型属保护区域（ask-first），本计划经 mission-driver 显式指令授权编辑桩的显示列 tagSet（不改关系/字段类型/字典）。执行各阶段前重新加载匹配技能。
 
 ## Infrastructure And Config Prereqs

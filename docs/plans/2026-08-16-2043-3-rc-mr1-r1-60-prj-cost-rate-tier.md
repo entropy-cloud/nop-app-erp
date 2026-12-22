@@ -10,7 +10,7 @@
 
 ## Current Baseline
 
-- **finding P1-RC-048（arm-index:219，UC-PRJ-02 AC-③）**：L1（`use-cases.md:38`）逐字「成本率解析(优先级: 用户费率 > 角色费率 > 活动类型费率)」——要求**三级**优先级。L3 实仓（HEAD 核查）：`CostRateResolver.resolve:40-67`（`module-projects/erp-prj-service/.../cost/CostRateResolver.java`）实为「单填(timesheet.costRate) > 活动类型(activityType.costRate) > 全局 config(erp-prj.default-labor-cost-rate)」**三级但层级错位**——**用户级/角色级独立费率载体未实现**（`ErpPrjProjectUser.role` 为纯文本 VARCHAR(50) 无费率列，propId 4；无 ErpPrjRole 实体——全仓 grep 零命中）。
+- **finding P1-RC-048（arm-index:219，UC-PRJ-02 AC-③）**：L1（`use-cases.md:38`）逐字「成本率解析(优先级: 用户费率 > 角色费率 > 活动类型费率)」——要求**三级**优先级。L3 实仓（HEAD 核查）：`CostRateResolver.resolve:40-67`（`module-projects/erp-prj-service/.../cost/CostRateResolver.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->）实为「单填(timesheet.costRate) > 活动类型(activityType.costRate) > 全局 config(erp-prj.default-labor-cost-rate)」**三级但层级错位**——**用户级/角色级独立费率载体未实现**（`ErpPrjProjectUser.role` 为纯文本 VARCHAR(50) 无费率列，propId 4；无 ErpPrjRole 实体——全仓 grep 零命中）。
 - **owner doc 立场（A1.34 §5/§6 复核）**：`cost-collection.md §2.2:58-61` 显式 Non-Goal 标注「用户级/角色级独立费率载体本期不存在…待多级费率配置需求落地时新增用户费率实体（successor）」；git log 全为 AI commits 无人工批准痕迹 → §4 三判据不满足 → **Q4=(a) 强制实现禁止方案 B**（roadmap 头 2026-08-12 A 类块 :33-47 裁决；对齐 A1.24 UC-AST-03 / A1.8 UC-MFG-05 先例）。
 - **product-scope 确认义务（P1-RC-048 修复注记）**：「先须人工确认 product-scope 是否裁剪成本率层级」——**2026-08-12 批量裁决 A 类清单显式收录 RC-R1.60（ErpPrjProjectUser 加 costRate 列 + 新增 ErpPrjRole 实体 或费率实体）**，即用户级（项目成员费率）+ 角色级（角色费率）双载体均确认需要 ORM 结构变更并**批量批准**；对齐 RC-R1.56/58/59 范式（product-scope 复核未裁剪 + Q4=(a) 裁决声明闭合，审计不复开）。
 - **ORM 结构现状（HEAD 核查）**：`ErpPrjProjectUser`（`module-projects/model/app-erp-projects.orm.xml:342-371`）列集 {id/projectId/userId/role VARCHAR50/startDate/endDate + 审计列}，propId 1-12（含 delVersion 7/version 8/createdBy 9/createTime 10/updatedBy 11/updateTime 12）；to-one `project` + `user`（ErpMdEmployee）；索引 IDX_PRJ_PROJECT_USER_PROJECT_ID/USER_ID；**无 costRate 列**（next free propId = 13）。`ErpPrjActivityType.costRate`（:318，propId 4）+ `ErpPrjTimesheet.costRate`（:228，propId 11）已存在。
@@ -52,7 +52,7 @@
 ### Phase 1 - 载体形态 + tier 归位 + product-scope 确认闭环裁决（Decision）
 
 Status: completed
-Targets: `module-projects/model/app-erp-projects.orm.xml`（只读）、`module-projects/erp-prj-service/.../cost/CostRateResolver.java`（只读）、`docs/design/projects/cost-collection.md`
+Targets: `module-projects/model/app-erp-projects.orm.xml`（只读）、`module-projects/erp-prj-service/.../cost/CostRateResolver.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（只读）、`docs/design/projects/cost-collection.md`
 Skill: `nop-backend-dev`
 Item Types: `Decision`
 
@@ -126,7 +126,7 @@ Exit Criteria:
 ### Phase 2 - 双独立子 agent 批准 → live ORM 变更 → 增量重生成（Decision | Add）
 
 Status: completed
-Targets: `module-projects/model/app-erp-projects.orm.xml`、`module-projects/erp-prj-service/.../cost/CostRateResolver.java`
+Targets: `module-projects/model/app-erp-projects.orm.xml`、`module-projects/erp-prj-service/.../cost/CostRateResolver.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->
 Skill: `nop-backend-dev`
 Item Types: `Decision | Add`
 

@@ -83,7 +83,7 @@ Exit Criteria:
 ### Phase 2 — CRP 负荷计算引擎 + 负荷报表查询 + 超负荷告警 + 测试
 
 Status: completed
-Targets: `module-manufacturing/erp-mfg-service/.../entity/ErpMfgCrpLoadBizModel.java`(扩)、`IErpMfgCrpBiz.java`(新)、`CrpLoadCalculator.java`(新)、`ErpMfgErrors.java`(扩)、`ErpMfgConstants.java`(扩)、beans.xml
+Targets: `module-manufacturing/erp-mfg-service/.../entity/ErpMfgCrpLoadBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->(扩)、`IErpMfgCrpBiz.java`(新)、`CrpLoadCalculator.java`(新)、`ErpMfgErrors.java`(扩)、`ErpMfgConstants.java`(扩)、beans.xml
 Skill: `nop-backend-dev`
 
 - Item Types: `Add | Proof`

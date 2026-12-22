@@ -69,7 +69,7 @@ Exit Criteria:
 ### Phase 2 - stageId 单向递增守卫实现（P1-MA2-075）
 
 Status: completed
-Targets: `module-crm/erp-crm-service/.../processor/ErpCrmLeadProcessor.java`、`ErpCrmConstants.java`、`ErpCrmConfigs.java`、`ErpCrmErrors.java`、`docs/design/crm/state-machine.md`
+Targets: `module-crm/erp-crm-service/.../processor/ErpCrmLeadProcessor.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->、`ErpCrmConstants.java`、`ErpCrmConfigs.java`、`ErpCrmErrors.java`、`docs/design/crm/state-machine.md`
 Skill: `nop-backend-dev`
 
 - Item Types: `Fix | Add`
@@ -93,7 +93,7 @@ Exit Criteria:
 ### Phase 3 - findDueReminders 按 per-event reminderMinutesBefore 计算（P1-MA2-076）
 
 Status: completed
-Targets: `module-crm/erp-crm-service/.../entity/ErpCrmEventBizModel.java`、`docs/design/crm/state-machine.md`
+Targets: `module-crm/erp-crm-service/.../entity/ErpCrmEventBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->、`docs/design/crm/state-machine.md`
 Skill: `nop-backend-dev`
 
 - Item Types: `Fix`

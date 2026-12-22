@@ -3,7 +3,7 @@
 > Plan Status: completed
 > Last Reviewed: 2026-07-21
 > Source: `docs/backlog/deepening-roadmap.md` §Milestone C §C1（line 65/86 — Abstract Party concept + reverse-index/materialized view + `IErpPartyBiz` query interface）
-> Related: `docs/design/master-data/README.md` §核心业务对象（line 27-43：Partner + Employee + Organization 分离实体）；`docs/design/master-data/README.md` §跨域协作（line 97-108：IErpMd*Biz 接口范式）；`module-master-data/erp-md-web/.../_vfs/erp/md/pages/dashboard/main.page.yaml`（**首例手写非实体 page.yaml** —— `ErpMdDashboardBizModel` 不绑定单一实体，本计划 `PartySearch.picker.page.yaml` 与之同构）；`docs/plans/2026-07-20-1020-2-f7-non-status-visibleon-and-master-data-interactions.md`（F7 主数据交互范式，countReferences + `IErpMdPartnerReferenceChecker` SPI 模式 + 删除引用预览 —— 本计划 findReferences 复用并扩展该 SPI）；`docs/backlog/deepening-roadmap.md` §C2（line 66 — Cross-Border Trade Extensions，依赖本计划 Party 身份基础）
+> Related: `docs/design/master-data/README.md` §核心业务对象（line 27-43：Partner + Employee + Organization 分离实体）；`docs/design/master-data/README.md` §跨域协作（line 97-108：IErpMd*Biz 接口范式）；`module-master-data/erp-md-web/.../_vfs/erp/md/pages/dashboard/main.page.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（**首例手写非实体 page.yaml** —— `ErpMdDashboardBizModel` 不绑定单一实体，本计划 `PartySearch.picker.page.yaml` 与之同构）；`docs/plans/2026-07-20-1020-2-f7-non-status-visibleon-and-master-data-interactions.md`（F7 主数据交互范式，countReferences + `IErpMdPartnerReferenceChecker` SPI 模式 + 删除引用预览 —— 本计划 findReferences 复用并扩展该 SPI）；`docs/backlog/deepening-roadmap.md` §C2（line 66 — Cross-Border Trade Extensions，依赖本计划 Party 身份基础）
 > Audit: required
 
 ## Current Baseline
@@ -24,7 +24,7 @@
 
 - `IErpMdPartnerBiz` / `IErpMdEmployeeBiz` / `IErpMdOrganizationBiz` 在 `module-master-data/erp-md-dao` 的 `app.erp.md.biz` 包暴露（继承 `IOrmEntityService` + 域专用 query 方法）—— 全 23 个 `IErpMd*Biz.java` 均位于此包，**非** `app.erp.md.dao.api`。
 - 跨域调用经 `@Inject` `IErpMd*Biz`（如 `IErpMdPartnerBiz` 在 purchase/sales/finance 域被引用），不做 ORM 层跨工程 `refEntityName`（per README line 99 + domain-design-guidelines.md）。
-- **既有非实体 BizModel 范式**：`module-master-data/erp-md-service/.../dashboard/ErpMdDashboardBizModel.java`（`@BizModel("ErpMdDashboard")` at line 32，**不** 继承 `CrudBizModel<?>`，`@Inject IDaoProvider daoProvider;` at line 42-43 + `@Inject IOrmTemplate ormTemplate;` at line 44-45 —— 暴露 `@BizQuery getDashboardKpi` 等方法）—— 平台支持非实体 BizModel + GraphQL 暴露。**但 Dashboard 未暴露 `IErpXxxBiz` 接口**（仅 UI 入口，无跨域消费者）；本计划 `IErpPartyBiz` 接口是首例"非实体 + 跨域 `@Inject`"组合，Phase 0 Decision 显式裁决此约定。
+- **既有非实体 BizModel 范式**：`module-master-data/erp-md-service/.../dashboard/ErpMdDashboardBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（`@BizModel("ErpMdDashboard")` at line 32，**不** 继承 `CrudBizModel<?>`，`@Inject IDaoProvider daoProvider;` at line 42-43 + `@Inject IOrmTemplate ormTemplate;` at line 44-45 —— 暴露 `@BizQuery getDashboardKpi` 等方法）—— 平台支持非实体 BizModel + GraphQL 暴露。**但 Dashboard 未暴露 `IErpXxxBiz` 接口**（仅 UI 入口，无跨域消费者）；本计划 `IErpPartyBiz` 接口是首例"非实体 + 跨域 `@Inject`"组合，Phase 0 Decision 显式裁决此约定。
 - **既有手写非实体 page.yaml 范式**：`module-master-data/erp-md-web/src/main/resources/_vfs/erp/md/pages/dashboard/main.page.yaml`（手写 AMIS page.yaml，绑定 `ErpMdDashboardBizModel`）—— 全仓库 80+ `picker.page.yaml` 均为 3 行 codegen stub；本计划 `party-search/main.picker.page.yaml` 是**首例手写 picker.page.yaml**（结构上与 dashboard/main.page.yaml 同构，因 Party 非实体无法走 codegen）。
 - **既有 F7 SPI 跨域引用扫描范式**（关键 —— Path A 真实复用）：`IErpMdPartnerReferenceChecker`（`module-master-data/erp-md-dao/src/main/java/app/erp/md/spi/IErpMdPartnerReferenceChecker.java`）由 master-data 声明端口，purchase/sales/inventory/hr 等下游域注册实现（避免 master-data 反向依赖业务域 per Javadoc line 5-9）；签名 `Map<String, Long> countReferences(Long partnerId)` —— **无 IServiceContext 参数，返回 Map<String, Long> 非 long，无 listReferences 方法**；`ErpMdPartnerBizModel:34` 通过 `@Inject(required=false) protected IErpMdPartnerReferenceChecker partnerReferenceChecker;`（**单实例 nullable 注入，非 `List<>`**）+ line 77-81 `countReferences(id, context)` 调用 `partnerReferenceChecker.countReferences(id)`。本计划 `findReferences` 跨 Employee/Organization 引用扫描**严格复用此模式 Path A**（新 SPI 端口与既有同构；不做 contract upgrade；下游域实现归 Deferred）。
 - 既有 F4 P1 picker 范式（plan `2026-07-19-1818-1`）使用 `<grid id="pick-list">` + `<form id="pick-query">` delta + codegen（**非** 手写 picker.page.yaml）；与本计划手写范式不同，仅作 AMIS 组件层级参考。
@@ -51,7 +51,7 @@
 1. **新建 owner doc**：`docs/design/master-data/unified-party-identity.md`（Party 抽象边界 + 查询策略 + PartyRef DTO 契约 + picker 范式 + 反模式自检表）。
 2. **实现 `IErpPartyBiz` 查询接口 + 实现**：`module-master-data/erp-md-service` 内 `ErpPartyBizModel` 暴露 `@BizQuery findParties(keyword, partyTypes, limit)` → 返回 `List<PartyRef>`；union SQL 实现（经 `@SqlLibMapper` 或 `IOrmTemplate` 跨实体查询，按 Explore 裁决）。
 3. **`PartyRef` DTO 落地**：统一返回结构（partyType + partyId + code + name + phone + email + status + 实体特定扩展字段 Map），跨域调用方不需感知具体实体类型。
-4. **联合 picker 页面**：`module-master-data/erp-md-web/.../pages/PartySearch/PartySearch.picker.page.yaml`（**NEW**），支持关键字搜索 + partyType 多选过滤 + 选中后 onEvent.setValue 回填字段。
+4. **联合 picker 页面**：`module-master-data/erp-md-web/.../pages/PartySearch/PartySearch.picker.page.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（**NEW**），支持关键字搜索 + partyType 多选过滤 + 选中后 onEvent.setValue 回填字段。
 5. **试点接入 1 个业务场景**：F7 主数据交互的"删除引用预览"扩展为跨 Party 类型查询（`ErpMdPartnerBizModel.countReferences` 兼容路径保留 + 新增 `IErpPartyBiz.findReferences` 跨 Partner/Employee/Organization 计数；返回 `Map<String, Long>` 与既有 SPI 同构 Path A）；或 finance 凭证 partner 维度 picker 试点（待 Phase 0 Explore 裁决）。
 6. **回归测试**：扩展 master-data service 单元测试（union 查询正确性 + partyType 过滤 + 空结果处理 + 关键字 SQL 注入防护）。
 
@@ -135,7 +135,7 @@ Exit Criteria:
 ### Phase 1 — IErpPartyBiz 接口 + PartyRef DTO + 实现（**DAO 模块**）
 
 Status: completed
-Targets: `module-master-data/erp-md-dao/src/main/java/app/erp/md/biz/IErpPartyBiz.java`（**NEW**，与 23 个 `IErpMd*Biz.java` 同包）+ `module-master-data/erp-md-dao/src/main/java/app/erp/md/dao/dto/PartyRef.java`（**NEW** DTO）+ `module-master-data/erp-md-dao/src/main/java/app/erp/md/dao/dto/ErpPartyType.java`（**NEW** enum）+ `module-master-data/erp-md-dao/src/main/java/app/erp/md/spi/IErpMdEmployeeReferenceChecker.java`（**NEW** SPI 端口）+ `module-master-data/erp-md-dao/src/main/java/app/erp/md/spi/IErpMdOrganizationReferenceChecker.java`（**NEW** SPI 端口）+ `module-master-data/erp-md-service/.../party/ErpPartyBizModel.java`（**NEW**）
+Targets: `module-master-data/erp-md-dao/src/main/java/app/erp/md/biz/IErpPartyBiz.java`（**NEW**，与 23 个 `IErpMd*Biz.java` 同包）+ `module-master-data/erp-md-dao/src/main/java/app/erp/md/dao/dto/PartyRef.java`（**NEW** DTO）+ `module-master-data/erp-md-dao/src/main/java/app/erp/md/dao/dto/ErpPartyType.java`（**NEW** enum）+ `module-master-data/erp-md-dao/src/main/java/app/erp/md/spi/IErpMdEmployeeReferenceChecker.java`（**NEW** SPI 端口）+ `module-master-data/erp-md-dao/src/main/java/app/erp/md/spi/IErpMdOrganizationReferenceChecker.java`（**NEW** SPI 端口）+ `module-master-data/erp-md-service/.../party/ErpPartyBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（**NEW**）
 Skill: `nop-backend-dev`
 
 - Item Types: `Add-heavy`
@@ -212,7 +212,7 @@ Skill: `nop-backend-dev` + `nop-frontend-dev`
   - Skill: `nop-backend-dev`
 - [x] `Add`：`PartySearch.picker.page.yaml`（**NEW** —— 首例手写 picker.page.yaml）
   - 路径：`module-master-data/erp-md-web/src/main/resources/_vfs/erp/md/pages/party-search/main.picker.page.yaml`（路径采用既有非实体页面 lowercase 风格 `dashboard/main.page.yaml`，独立审查 ses_07dea19d8ffe Minor 4 反馈）
-  - 结构（**参考 `module-master-data/erp-md-web/.../_vfs/erp/md/pages/dashboard/main.page.yaml` 既有手写非实体 page.yaml 范式**，独立审查 ses_07dea19d8ffe Blocker 3 反馈 —— **不参考 F4 P1 finance voucher ErpMdSubject picker**，因后者走 codegen delta 路径非手写 page.yaml）：
+  - 结构（**参考 `module-master-data/erp-md-web/.../_vfs/erp/md/pages/dashboard/main.page.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> 既有手写非实体 page.yaml 范式**，独立审查 ses_07dea19d8ffe Blocker 3 反馈 —— **不参考 F4 P1 finance voucher ErpMdSubject picker**，因后者走 codegen delta 路径非手写 page.yaml）：
     - AMIS `crud` + `picker` mode；
     - asideFilter / filterForm：关键字 input-text + partyType 多选 tag（PARTNER/EMPLOYEE/ORGANIZATION，默认全选）；
     - pick-list grid：partyType / code / name / phone / email / status 6 列（Organization 行 phone/email 显示空）；

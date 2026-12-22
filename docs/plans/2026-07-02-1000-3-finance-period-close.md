@@ -73,7 +73,7 @@
 ### Phase 1 — CLOSED_FINAL 字典增量 + 期间状态机 + 前置检查 + 模块关账编排
 
 Status: completed
-Targets: `module-finance/model/app-erp-finance.orm.xml`（erp-fin/period-status 加 CLOSED_FINAL(50) 选项）、`module-finance/erp-fin-service/.../entity/ErpFinAccountingPeriodBizModel.java`(新/扩)、`.../biz/IErpFinPeriodCloseBiz.java`(新)、`.../biz/IErpFinAccountingPeriodStatusBiz.java`(新)、`.../ErpFinErrors.java`(扩)、`.../ErpFinConstants.java`(扩 PERIOD_STATUS_*/MODULE_CLOSE_*)
+Targets: `module-finance/model/app-erp-finance.orm.xml`（erp-fin/period-status 加 CLOSED_FINAL(50) 选项）、`module-finance/erp-fin-service/.../entity/ErpFinAccountingPeriodBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->(新/扩)、`.../biz/IErpFinPeriodCloseBiz.java`(新)、`.../biz/IErpFinAccountingPeriodStatusBiz.java`(新)、`.../ErpFinErrors.java`(扩)、`.../ErpFinConstants.java`(扩 PERIOD_STATUS_*/MODULE_CLOSE_*)
 Skill: `nop-backend-dev`
 
 - Item Types: `Fix | Add | Decision | Proof`
@@ -103,7 +103,7 @@ Exit Criteria:
 ### Phase 2 — 损益结转（PERIOD_CLOSE 凭证）+ TrialBalance 快照
 
 Status: completed
-Targets: `module-finance/erp-fin-service/.../entity/ErpFinPeriodCloseBizModel.java`(扩 closePeriod 损益结转段)、`.../service/ProfitLossClosingService.java`(新)
+Targets: `module-finance/erp-fin-service/.../entity/ErpFinPeriodCloseBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->(扩 closePeriod 损益结转段)、`.../service/ProfitLossClosingService.java`(新)
 Skill: `nop-backend-dev`
 
 - Item Types: `Add | Decision | Proof`
@@ -131,7 +131,7 @@ Exit Criteria:
 ### Phase 3 — 汇兑重估（EXCHANGE_GAIN_LOSS 凭证，承接 0300-3 deferred）+ 折旧集成门控
 
 Status: completed
-Targets: `module-finance/erp-fin-service/.../service/ExchangeRevaluationService.java`(新)、`.../entity/ErpFinPeriodCloseBizModel.java`(扩汇兑段 + 折旧门控)
+Targets: `module-finance/erp-fin-service/.../service/ExchangeRevaluationService.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->(新)、`.../entity/ErpFinPeriodCloseBizModel.java`(扩汇兑段 + 折旧门控)
 Skill: `nop-backend-dev`
 
 - Item Types: `Add | Decision | Proof`
@@ -157,7 +157,7 @@ Exit Criteria:
 ### Phase 4 — 反结账（reverseClose）+ 端到端 + 红字冲减
 
 Status: completed
-Targets: `module-finance/erp-fin-service/.../entity/ErpFinPeriodCloseBizModel.java`(扩 reverseClose)
+Targets: `module-finance/erp-fin-service/.../entity/ErpFinPeriodCloseBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->(扩 reverseClose)
 Skill: `nop-backend-dev`
 
 - Item Types: `Add | Decision | Proof`

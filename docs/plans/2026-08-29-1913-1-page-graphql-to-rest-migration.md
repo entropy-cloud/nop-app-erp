@@ -106,47 +106,47 @@ Skill: `nop-frontend-dev`
 - Prereqs: 无
 
 - [x] **Inventory 模块**（3 文件，10 处 `/graphql`）
-  - [x] `module-inventory/erp-inv-web/.../stock-take-flow/main.page.yaml`（4 处）
-  - [x] `module-inventory/erp-inv-web/.../dashboard/main.page.yaml`（6 处）
-  - [x] `module-inventory/erp-inv-web/.../report/inventory-trace-report.page.yaml`（1 处）
+  - [x] `module-inventory/erp-inv-web/.../stock-take-flow/main.page.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（4 处）
+  - [x] `module-inventory/erp-inv-web/.../dashboard/main.page.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（6 处）
+  - [x] `module-inventory/erp-inv-web/.../report/inventory-trace-report.page.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（1 处）
   - Skill: `nop-frontend-dev`
 
 - [x] **Master-Data 模块**（5 文件，5 处 `/graphql`）
-  - [x] `module-master-data/erp-md-web/.../cost-center/main.page.yaml`（1 处）
-  - [x] `module-master-data/erp-md-web/.../dashboard/main.page.yaml`（1 处）
-  - [x] `module-master-data/erp-md-web/.../party-search/main.picker.page.yaml`（1 处）
-  - [x] `module-master-data/erp-md-web/.../report/material-price-list.page.yaml`（1 处）
-  - [x] `module-master-data/erp-md-web/.../report/partner-list.page.yaml`（1 处）
+  - [x] `module-master-data/erp-md-web/.../cost-center/main.page.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（1 处）
+  - [x] `module-master-data/erp-md-web/.../dashboard/main.page.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（1 处）
+  - [x] `module-master-data/erp-md-web/.../party-search/main.picker.page.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（1 处）
+  - [x] `module-master-data/erp-md-web/.../report/material-price-list.page.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（1 处）
+  - [x] `module-master-data/erp-md-web/.../report/partner-list.page.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（1 处）
   - Skill: `nop-frontend-dev`
 
 - [x] **Purchase 模块**（2 文件，9 处 `/graphql`）
-  - [x] `module-purchase/erp-pur-web/.../dashboard/main.page.yaml`（5 处）
-  - [x] `module-purchase/erp-pur-web/.../dashboard/three-way-match.page.yaml`（4 处）
+  - [x] `module-purchase/erp-pur-web/.../dashboard/main.page.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（5 处）
+  - [x] `module-purchase/erp-pur-web/.../dashboard/three-way-match.page.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（4 处）
   - Skill: `nop-frontend-dev`
 
 - [x] **Sales 模块**（1 文件，4 处 `/graphql`）
-  - [x] `module-sales/erp-sal-web/.../dashboard/main.page.yaml`（4 处）
+  - [x] `module-sales/erp-sal-web/.../dashboard/main.page.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（4 处）
   - Skill: `nop-frontend-dev`
 
 - [x] **Notify 模块**（1 文件，6 处 `/graphql`）
-  - [x] `module-notify/erp-notify-web/.../ErpSysNotification/inbox.page.yaml`（6 处）
+  - [x] `module-notify/erp-notify-web/.../ErpSysNotification/inbox.page.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（6 处）
   - Skill: `nop-frontend-dev`
   - > **交接注记（2026-08-30，plan 2026-08-30-1126-1 结束审计整改）**：本文件当时携带 3 处同级 `then:` 键重复（duplicate-key，页面无法解析），已由 plan 2026-08-30-1126-1 的结束审计整改按嵌套 then 链规范修复（见该计划「结束审计整改」节）；本计划继续处理本文件的 `/graphql` → REST 迁移时基于已修复版本。
 
 - [x] **Logistics 模块**（1 文件，1 处 `/graphql`）
-  - [x] `module-logistics/erp-log-web/.../dashboard/shipment-tracking.page.yaml`（1 处）
+  - [x] `module-logistics/erp-log-web/.../dashboard/shipment-tracking.page.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（1 处）
   - Skill: `nop-frontend-dev`
 
 - [x] **DRP 模块**（1 文件，1 处 `/graphql`）
-  - [x] `module-drp/erp-drp-web/.../dashboard/net-requirement.page.yaml`（1 处）
+  - [x] `module-drp/erp-drp-web/.../dashboard/net-requirement.page.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（1 处）
   - Skill: `nop-frontend-dev`
 
 - [x] **Contract 模块**（1 文件，2 处 `/graphql`）
-  - [x] `module-contract/erp-ct-web/.../dashboard/version-diff.page.yaml`（2 处）
+  - [x] `module-contract/erp-ct-web/.../dashboard/version-diff.page.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（2 处）
   - Skill: `nop-frontend-dev`
 
 - [x] **APS 模块**（1 文件，1 处 `/graphql`）
-  - [x] `module-aps/erp-aps-web/.../dashboard/schedule-gantt.page.yaml`（1 处）
+  - [x] `module-aps/erp-aps-web/.../dashboard/schedule-gantt.page.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（1 处）
   - Skill: `nop-frontend-dev`
 
 Exit Criteria:

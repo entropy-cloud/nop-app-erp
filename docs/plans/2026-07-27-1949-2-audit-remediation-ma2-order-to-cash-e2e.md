@@ -14,7 +14,7 @@
 
 实时仓库已落地的 O2C 实现链（逐项核实）：
 
-- **域级 BizModel**（`module-sales/erp-sal-service/.../service/entity/`）：`ErpSalQuotationBizModel` / `ErpSalOrderBizModel` / `ErpSalDeliveryBizModel` / `ErpSalInvoiceBizModel` / `ErpSalReceiptBizModel` / `ErpSalReturnBizModel` / `ErpSalPricingRuleBizModel` / `ErpSalPriceListBizModel` 全部非空。
+- **域级 BizModel**（`module-sales/erp-sal-service/.../service/entity/` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->）：`ErpSalQuotationBizModel` / `ErpSalOrderBizModel` / `ErpSalDeliveryBizModel` / `ErpSalInvoiceBizModel` / `ErpSalReceiptBizModel` / `ErpSalReturnBizModel` / `ErpSalPricingRuleBizModel` / `ErpSalPriceListBizModel` 全部非空。
 - **审批-触发-过账三段**：sales 域审批经 `ErpSal{Order,Delivery,Invoice,Receipt}ApproveProcessor`（`extends AbstractApproveProcessor<T>`）派生，其内部委托同包 plain helper 类 `ErpSal{Order,Delivery,Invoice,Receipt}Processor`（业务/过账编排，非继承 AbstractApproveProcessor）；过账经 `IErpFinAcctDocProvider` 派发机制（`SALES_OUTPUT` / `AR_INVOICE` / `RECEIPT` / `SALES_RETURN` businessType）。
 - **库存联动**：销售出库审核 → `ErpSalDeliveryProcessor.triggerOutgoingMove`（line 256）经 `IErpInvStockMoveBiz.generateMove` 同步生成出库移动单，**可用量校验与负库存裁决实际在 inventory 域** `ErpInvStockMoveProcessor`（line 228 抛 `ERR_AVAILABLE_INSUFFICIENT` + line 385 读 `CONFIG_ALLOW_NEGATIVE_STOCK`）；信用控制在 sales 域 `ErpSalDeliveryProcessor.enforceCreditHold`（line 200，独立于可用量）。
 - **财务核销层**：`ErpFinArApItem`（应收辅助账，DIRECTION_RECEIVABLE）+ `ErpFinReconciliation`（正式核销单）已落地。
@@ -74,7 +74,7 @@
 ### Phase 1 - O2C 全链多维审计
 
 Status: completed
-Targets: `module-sales/erp-sal-service/.../service/entity/ErpSal{Order,Delivery,Invoice,Receipt,Return}BizModel.java`；sales 审批 Processor（`ErpSal{Order,Delivery,Invoice,Receipt}ApproveProcessor`）+ plain helper（`ErpSalDeliveryProcessor.triggerOutgoingMove`/`enforceCreditHold`）；inventory 域可用量裁决（`ErpInvStockMoveProcessor:228,385`）；finance 过账 Provider（SALES_OUTPUT/AR_INVOICE/RECEIPT/SALES_RETURN）；`ErpFinArApItemGenerator`/`ErpFinReconciliationBizModel`；`docs/design/sales/`+`flow-overview.md §2.2/§四/§4.3`；`TestErpSalOrderToCashEnd`+`TestErpSalReturnRefundEndToEnd`
+Targets: `module-sales/erp-sal-service/.../service/entity/ErpSal{Order,Delivery,Invoice,Receipt,Return}BizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->；sales 审批 Processor（`ErpSal{Order,Delivery,Invoice,Receipt}ApproveProcessor`）+ plain helper（`ErpSalDeliveryProcessor.triggerOutgoingMove`/`enforceCreditHold`）；inventory 域可用量裁决（`ErpInvStockMoveProcessor:228,385`）；finance 过账 Provider（SALES_OUTPUT/AR_INVOICE/RECEIPT/SALES_RETURN）；`ErpFinArApItemGenerator`/`ErpFinReconciliationBizModel`；`docs/design/sales/`+`flow-overview.md §2.2/§四/§4.3`；`TestErpSalOrderToCashEnd`+`TestErpSalReturnRefundEndToEnd`
 Skill: `multi-dimensional-audit-prompt.md`
 
 - Item Types: `Proof`

@@ -2,7 +2,7 @@
 
 > Plan Status: completed
 > Last Reviewed: 2026-07-15
-> Source: 平台文档符合性整改（`nop-entropy/docs-for-ai/02-core-guides/service-layer.md:231` + `03-runbooks/implement-complex-business-flow.md:117`）；既有探索草案 `2026-07-14-2130-1-bizmodel-singlesession-remediation.md`（非模板格式，本计划取代其范围）
+> Source: 平台文档符合性整改（`nop-entropy/docs-for-ai/02-core-guides/service-layer.md:231` + `../nop-entropy/docs-for-ai/03-runbooks/implement-complex-business-flow.md:117`）；既有探索草案 `2026-07-14-2130-1-bizmodel-singlesession-remediation.md`（非模板格式，本计划取代其范围）
 > Related: `2026-07-14-2256-2-fk-display-name-resolution-conformance.md`（独立结果表面，无相互依赖）
 > Audit: required
 
@@ -31,7 +31,7 @@
 ## Task Route
 
 - Type: `implementation-only change`（纯注解清理，零行为变化，平台文档符合性整改）
-- Owner Docs: `nop-entropy/docs-for-ai/02-core-guides/service-layer.md`（注解规则）、`03-runbooks/implement-complex-business-flow.md`（事务/Session 边界）
+- Owner Docs: `nop-entropy/docs-for-ai/02-core-guides/service-layer.md`（注解规则）、`../nop-entropy/docs-for-ai/03-runbooks/implement-complex-business-flow.md`（事务/Session 边界）
 - Skill Selection Basis: 匹配 `nop-backend-dev`（BizModel 注解规则、反模式表第 1 行 `@BizMutation @Transactional`→只用 `@BizMutation`）。本计划为注解移除而非新方法，技能用于确认移除后仍符合平台管道约定；非平凡 Java 编辑前重新加载该技能确认。
 
 ## Infrastructure And Config Prereqs

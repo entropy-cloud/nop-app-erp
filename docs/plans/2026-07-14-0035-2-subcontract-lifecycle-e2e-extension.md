@@ -11,7 +11,7 @@
 - `tests/e2e/orchestration/mfg-subcontract-chain.spec.ts`（166 行）当前 2 测试：(A) 正向全链 approve→issue→receive→post-fee + 3 段 GL 凭证行数值断言 + posted=true；(B) DRAFT→issueMaterials 非法迁移守卫。
 - `runSubcontractChain`（`tests/e2e/orchestration/_helper.ts:1022-1147`）编排单行委外链：建测试专用 component/product 物料 → 备货 → 建单（DRAFT, processingFee=50）+ 1 行（qty=2）→ submit→approve → issueMaterials（全量）→ receiveFinished（receivedQty=1）→ postProcessingFee → COMPLETED。`cleanupSubcontract`（:1159-1196）逆序清理。
 - `SUBCONTRACT_EXPECT`（:999-1008）确定性期望值：setupQty=10/componentUnitCost=5/lineQty=2/issueCost=10/processingFee=50/receivedQty=1/receiptCost=50。
-- `MrpReleaseService.releaseSubcontractRequest`（`module-manufacturing/erp-mfg-service/.../mrp/MrpReleaseService.java:100-115`）config-gated `erp-mfg.subcontract-release-enabled`（默认关），开启后释放 `SUBCONTRACT_REQUEST` 计划行 → 自动建 `ErpMfgSubcontractOrder`（code=`SUB-MRP-{lineId}`，processingFee=0/totalAmount=0 骨架，docStatus=APPROVED 跳审批）+ 1 行（qty=plannedQuantity）。无 E2E 覆盖。
+- `MrpReleaseService.releaseSubcontractRequest`（`module-manufacturing/erp-mfg-service/.../mrp/MrpReleaseService.java:100-115` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->）config-gated `erp-mfg.subcontract-release-enabled`（默认关），开启后释放 `SUBCONTRACT_REQUEST` 计划行 → 自动建 `ErpMfgSubcontractOrder`（code=`SUB-MRP-{lineId}`，processingFee=0/totalAmount=0 骨架，docStatus=APPROVED 跳审批）+ 1 行（qty=plannedQuantity）。无 E2E 覆盖。
 - `ErpMfgSubcontractOrderProcessor.generateIssueMove`（:291-315）**已支持多行**（遍历所有 `ErpMfgSubcontractOrderLine` 推入 StockMoveRequest.lines）。但 helper 仅建 1 行。
 - `receiveFinished`（:170-190）有 `receivedQty` 参数，支持部分收货数量，但无累计/超量校验。无 E2E 覆盖部分收货。
 - `cancel`（:109-120）支持 DRAFT/SUBMITTED/APPROVED → CANCELLED。无 E2E 覆盖。

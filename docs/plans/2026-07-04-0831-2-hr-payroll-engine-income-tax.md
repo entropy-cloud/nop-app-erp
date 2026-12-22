@@ -131,7 +131,7 @@ Exit Criteria:
 ### Phase 4 - 业财过账 Provider + 银行代发文件
 
 Status: completed
-Targets: `module-hr/erp-hr-service/.../posting/SalaryPostingProvider.java`、`IErpHrPayrollBiz.generateBankFile`、`module-finance/erp-fin-dao` `ErpFinBusinessType` 枚举 + `erp-fin/business-type` 字典
+Targets: `module-hr/erp-hr-service/.../posting/SalaryPostingProvider.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->、`IErpHrPayrollBiz.generateBankFile`、`module-finance/erp-fin-dao` `ErpFinBusinessType` 枚举 + `erp-fin/business-type` 字典
 Skill: `nop-backend-dev`
 
 - Item Types: `Add | Decision`
@@ -207,10 +207,10 @@ Closure Audit Evidence:
 - Auditor / Agent: 独立结束审计子代理（新会话，冷重播；非执行者自我审计）。
 - Evidence:
   - **Phase 1 模型落地核实**：`module-hr/model/app-erp-hr.orm.xml` 含 6 新配置实体 `ErpHrSalaryItem`(:646)/`ErpHrSocialInsuranceConfig`(:676)/`ErpHrSocialInsuranceBase`(:704)/`ErpHrTaxConfig`(:731)/`ErpHrTaxSpecialDeduction`(:755)/`ErpHrPayrollBankFile`(:782) + `ErpHrSalary` `bankFile` to-one(:568) 及 approvalStatus/累计个税等列。
-  - **Phase 4 跨域保护区域契约核实**：`module-finance/erp-fin-dao/.../ErpFinBusinessType.java` 含 `SALARY(270)`/`SALARY_PAYMENT(280)`/`SOCIAL_INSURANCE_ER(290)`/`HOUSING_FUND_ER(300)`，接 `OWNERSHIP_TRANSFER(260)` 之后无冲突（草案审查 iteration 2 经实时枚举核实批准）。
+  - **Phase 4 跨域保护区域契约核实**：`module-finance/erp-fin-dao/.../ErpFinBusinessType.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> 含 `SALARY(270)`/`SALARY_PAYMENT(280)`/`SOCIAL_INSURANCE_ER(290)`/`HOUSING_FUND_ER(300)`，接 `OWNERSHIP_TRANSFER(260)` 之后无冲突（草案审查 iteration 2 经实时枚举核实批准）。
   - **Phase 2/3/4 服务层落地核实（非空壳）**：`ErpHrSalaryBizModel`（extends CrudBizModel，implements `IErpHrSalaryBiz`）含真实逻辑——`calculateSalary`/`runPayroll`(幂等校验 `existsNonVoidSalary`)/6 态审批迁移(`review`/`approveFinance`/`approveManager`/`rejectSalary`/`voidSalary`/`markPaid`，非法迁移抛 `ERR_SALARY_ILLEGAL_STATUS_TRANSITION`、PAID 后 `ERR_SALARY_LOCKED_AFTER_PAID`)/`generateBankFile`(CSV 模板 + 批次号 + 同步 paymentStatus)；`PayrollCalculator`/`SocialInsuranceCalculator`/`IncomeTaxCalculator`/`SalaryPostingProvider implements IErpFinAcctDocProvider` + `SalaryPostingDispatcher`/`SalaryPostingExecutor` 均存在。
   - **anti-hollow 校验**：BizModel 方法体均为真实编排，无 `return null` 占位、无吞异常空壳；过账失败吞异常语义与 assets/projects 既定模式一致（已注释标注）。
-  - **Phase 5 测试落地核实**：`module-hr/erp-hr-service/src/test/.../TestErpHrPayrollEngine.java`（JunitAutoTestCase，6 `@Test`）覆盖社保基数钳制/公积金、个税累计预扣跨月、runPayroll 幂等(`ERR_SALARY_ALREADY_EXISTS`)、审批全路径+PAID 锁定、非法迁移(`ERR_SALARY_ILLEGAL_STATUS_TRANSITION`)、银行文件生成+ErpHrSalary→PAID——对应各阶段退出标准。
+  - **Phase 5 测试落地核实**：`module-hr/erp-hr-service/src/test/.../TestErpHrPayrollEngine.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（JunitAutoTestCase，6 `@Test`）覆盖社保基数钳制/公积金、个税累计预扣跨月、runPayroll 幂等(`ERR_SALARY_ALREADY_EXISTS`)、审批全路径+PAID 锁定、非法迁移(`ERR_SALARY_ILLEGAL_STATUS_TRANSITION`)、银行文件生成+ErpHrSalary→PAID——对应各阶段退出标准。
   - **实现层偏离已裁决记录**：设计/计划正文引用独立 `IErpHrPayrollBiz` 接口；实际因平台 `@SingleSession`/BizProxy 事务管理需要，方法落在实体绑定 `IErpHrSalaryBiz`+`ErpHrSalaryBizModel`（方法签名与语义不变）。偏离已记录于 `docs/logs/2026/07-04.md`（line 25）与 `docs/design/human-resource/payroll.md`（line 22）。
   - **文档同步核实**：`docs/logs/2026/07-04.md` 含本计划条目（Phase 1-4 摘要 + 偏离说明）；`docs/backlog/extended-roadmap.md` 工作项 3.7 标 ✅done；`docs/design/human-resource/payroll.md` 补注偏离（公式引擎 IEvalScope/月薪单周期/本位币/手工绩效/PDF 推送 Non-Goal）。
   - **五点一致性**：Plan Status `completed` / 5 阶段 Status `completed` / 各阶段退出标准全 `[x]` / Closure Gates 全 `[x]` / 日志条目一致。

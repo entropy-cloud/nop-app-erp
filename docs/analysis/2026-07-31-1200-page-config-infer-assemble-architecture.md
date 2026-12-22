@@ -114,7 +114,7 @@
 
 ## 7. 参考
 
-- 控件推定：`nop-entropy/nop-frontend-support/nop-web/.../_vfs/nop/web/xlib/web.xlib:655(DefaultControl)`、`nop-entropy/nop-frontend-support/nop-ui/src/main/java/io/nop/xui/utils/XuiHelper.java:56/118(getControlTag)`
+- 控件推定：`nop-entropy/nop-frontend-support/nop-web/.../_vfs/nop/web/xlib/web.xlib:655(DefaultControl)` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->、`nop-entropy/nop-frontend-support/nop-ui/src/main/java/io/nop/xui/utils/XuiHelper.java:56/118(getControlTag)`
 - selection 推定：`nop-frontend-support/nop-ui/src/main/java/io/nop/xui/utils/XuiViewAnalyzer.java:190/197(getFormSelection/getListSelection)/279(addPropDepends)/360(addDepend)/381(addRelationDispProp)/398(getLabelProp)/179(appendPkFields)/315(addViewDepends)`
 - schema：`disp.xdef:16(depends)/30(displayProp)`、`form.xdef`、`grid.xdef`
 - 关联文档：`2026-07-31-1000-complex-page-pattern-catalog.md`（§7 原语/§8 cell 扩展=field 级入口）、`2026-07-31-1100-form-layout-dsl-evolution.md`（complex/body=组装层）

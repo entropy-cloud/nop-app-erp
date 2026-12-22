@@ -50,7 +50,7 @@ verify: [resolver-tests, flux-tests, flux-typecheck, main-suite, erp-e2e]
 
 ## Phase 1 — 解析器修复 + 单测 + owner doc
 
-Targets: `../nop-chaos-flux/packages/flux-core/src/types/schema-base-types.ts`、`../nop-chaos-flux/packages/flux-runtime/src/async-data/request-runtime.ts`、`../nop-chaos-flux/packages/flux-runtime/src/async-data/api-cache.ts`、`../nop-chaos-next/apps/main/src/services/http.ts`、`../nop-chaos-next/apps/main/src/services/nopRpcResolver.ts`、`../nop-chaos-next/apps/main/src/services/nopRpcResolver.test.ts`、`../nop-chaos-next/apps/main/src/flux/adapter.ts`、`../nop-chaos-next/docs/design/backend-integration.md`
+Targets: ../nop-chaos-flux/packages/flux-core/src/types/schema-base-types.ts、../nop-chaos-flux/packages/flux-runtime/src/async-data/request-runtime.ts、../nop-chaos-flux/packages/flux-runtime/src/async-data/api-cache.ts、`../nop-chaos-next/apps/main/src/services/http.ts`、`../nop-chaos-next/apps/main/src/services/nopRpcResolver.ts`、`../nop-chaos-next/apps/main/src/services/nopRpcResolver.test.ts`、`../nop-chaos-next/apps/main/src/flux/adapter.ts`、`../nop-chaos-next/docs/design/backend-integration.md`
 Skill: none
 
 - [x] Fix: 解析前按派发 scope 展开 URL 中的 AMIS 时代 `$name` / `$form.field` 简写（`encodeURIComponent` 编码注入值；仅标量展开，数组按逗号连接、对象不展开；未命中保留原文）。`readScopePath` 首段优先匹配 scope 的 `$` 前缀键（派发 scope 的运行时表单状态是 `$form`），再回退无前缀键。展开源优先用 adapter 传入的 `scopeData: ctx.scope.readVisible()`（表单提交的 payload 可能不含 row id），缺省回退 rawData。

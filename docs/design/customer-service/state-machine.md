@@ -144,8 +144,8 @@ NEW（新建）
 
 ### 10. 与设计文档一致性
 
-- 工单状态定义见 `customer-service/README.md` §ErpCsTicket。
-- SLA 规则见 `customer-service/README.md` §SLA 策略。
+- 工单状态定义见 `./README.md` §ErpCsTicket。
+- SLA 规则见 `./README.md` §SLA 策略。
 - 状态码归 `module-cs/model/app-erp-cs.orm.xml`（dict: erp-cs/ticket-status）。
 - 工单操作日志实体 ErpCsTicketAction 记录完整状态迁移历史。
 

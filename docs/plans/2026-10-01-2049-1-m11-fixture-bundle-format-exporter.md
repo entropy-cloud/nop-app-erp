@@ -33,7 +33,7 @@
 ## Task Route
 
 - Type: `architecture change`（nop-entropy 平台层新增框架能力）+ `implementation-only change`（本仓零代码）
-- Owner Docs: `../nop-entropy/docs-for-ai/03-runbooks/fixture-bundle.md`（新建）+ `docs-for-ai/INDEX.md`（路由行）
+- Owner Docs: `../nop-entropy/docs-for-ai/03-runbooks/fixture-bundle.md`（新建）+ `../nop-entropy/docs-for-ai/INDEX.md`（路由行）
 - Skill Selection Basis: `Skill: nop-testing`（工具原生技能，实存于 `.opencode/skills/nop-testing/SKILL.md`——M0.1 已确认来源口径；其测试基础设施路由适用于框架实现与测试设计）。保护区：nop-entropy **全部写入（main 代码 / test 代码 / docs-for-ai 文档）= `auto + dual-agent-approval`**（与 roadmap M1.1 Guard 列对齐，不收窄）——草案审查通过后、实施开始前两名独立子代理批准，记录落盘本计划。
 
 ## Infrastructure And Config Prereqs

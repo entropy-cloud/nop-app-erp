@@ -328,6 +328,6 @@ simple/crud/tabs 是预设模板（简单页直接用），complex 是自由组�
 
 ## 13. 参考
 
-- 平台 schema：`nop-entropy/nop-kernel/nop-xdefs/.../_vfs/nop/schema/xui/form.xdef:36/84`、`disp.xdef`、`xview.xdef:67-193`（pages 类型集合，complex 的挂载点）
-- 平台 codegen：`nop-entropy/nop-frontend-support/nop-web/.../_vfs/nop/web/xlib/web.xlib:130(GenFormBody)/142/148/193(GenLayoutGroups)/210(GenLayoutTabs)/225(getCell)/243(GenFormTable)/349(GenFormSimpleCell)`、`page_crud.xpl`（crud 渲染，complex 内 crud 块的复用基础）
+- 平台 schema：`nop-entropy/nop-kernel/nop-xdefs/.../_vfs/nop/schema/xui/form.xdef:36/84` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->、`disp.xdef`、`xview.xdef:67-193`（pages 类型集合，complex 的挂载点）
+- 平台 codegen：`nop-entropy/nop-frontend-support/nop-web/.../_vfs/nop/web/xlib/web.xlib:130(GenFormBody)/142/148/193(GenLayoutGroups)/210(GenLayoutTabs)/225(getCell)/243(GenFormTable)/349(GenFormSimpleCell)` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->、`page_crud.xpl`（crud 渲染，complex 内 crud 块的复用基础）
 - 关联文档：`docs/analysis/2026-07-31-1000-complex-page-pattern-catalog.md` §8（cell/view 能力扩展）、§3-A2/A4/A10（头行详情/tabs 工作台/关联drawer，complex 的覆盖对象）、`docs/design/page-structure-patterns.md`（机制 B tabs 间接引用模式，complex 的替代对象）

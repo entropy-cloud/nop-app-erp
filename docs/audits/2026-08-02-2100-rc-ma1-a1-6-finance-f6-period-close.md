@@ -212,7 +212,7 @@ owner doc §结账8步（`:60-111`）映射：
 ### 2.11 RC-9 反结账全程审计（操作人 / 原因）—— **缺失**
 
 > **关键事实**（grep 实测 HEAD `c1b775491`）：
-> - `IErpFinPeriodCloseBiz.reverseClose` 契约（`module-finance/erp-fin-dao/.../IErpFinPeriodCloseBiz.java`）签名 `reverseClose(@Name("periodId") Long periodId, IServiceContext context)`——**无 reason 参数**。
+> - `IErpFinPeriodCloseBiz.reverseClose` 契约（`module-finance/erp-fin-dao/.../IErpFinPeriodCloseBiz.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->）签名 `reverseClose(@Name("periodId") Long periodId, IServiceContext context)`——**无 reason 参数**。
 > - `ErpFinAccountingPeriod` ORM（`module-finance/model/app-erp-finance.orm.xml:655-694`）字段仅 `closedBy:670` / `closedAt:671`（**无 `reversedBy` / `reverseCloseReason` / `reverseCloseAt` 列**）。
 > - 全仓 `rg "reversedBy|reverseCloseReason|reverseCloseAt|ReverseCloseLog|reverseCloseLog"` Java/XML（排除 docs/）= **0 命中**。
 > - arm-index 全分区无对应控制点 finding。

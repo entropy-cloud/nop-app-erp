@@ -2,12 +2,12 @@
 
 ## 目的
 
-设计采购寻源前置流程：请购申请 → 询价 RFQ → 供应商报价 → 比价 → 转采购订单。衔接 `purchase/state-machine.md`（订单→入库→发票→付款）的前端环节。
+设计采购寻源前置流程：请购申请 → 询价 RFQ → 供应商报价 → 比价 → 转采购订单。衔接 `docs/design/purchase/state-machine.md`（订单→入库→发票→付款）的前端环节。
 
 ## 边界
 
 - 本模块负责：采购请购单的创建/审批/合并、RFQ 询价单的生成与发送、供应商报价登记与比价、中标后转采购订单。
-- **与 purchase 核心状态机的衔接**：请购审批通过 → 可选直接转订单或先询价；RFQ 报价中标 → 转采购订单。两者都走到 `purchase/state-machine.md` 的订单阶段。
+- **与 purchase 核心状态机的衔接**：请购审批通过 → 可选直接转订单或先询价；RFQ 报价中标 → 转采购订单。两者都走到 `docs/design/purchase/state-machine.md` 的订单阶段。
 - 本模块不负责：供应商价格清单维护（`supplier-evaluation.md`）；采购订单的后续执行（订单/入库/发票/付款属 `state-machine.md`）。
 
 ## 设计依据
@@ -104,6 +104,6 @@ DRAFT（供应商报价草稿，可录入外部报价）
 
 ## 参考
 
-- `purchase/state-machine.md`（订单→入库→发票→付款）
-- `purchase/supplier-evaluation.md`（供应商评分/AVL 准入）
-- `purchase/three-way-match.md`（三单匹配）
+- `docs/design/purchase/state-machine.md`（订单→入库→发票→付款）
+- `./supplier-evaluation.md`（供应商评分/AVL 准入）
+- `docs/design/purchase/three-way-match.md`（三单匹配）

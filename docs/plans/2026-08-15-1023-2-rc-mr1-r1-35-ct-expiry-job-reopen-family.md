@@ -61,7 +61,7 @@
 ### Phase 1 - Explore 窗口/上级解析/异常路径裁决（Decision）
 
 Status: completed
-Targets: `ErpCtConfigs.java`；`ErpCtConstants.java`；`ErpCtContractBizModel.java`；`module-hr/.../ErpHrContractExpiryJob.java`（先例读）
+Targets: `ErpCtConfigs.java`；`ErpCtConstants.java`；`ErpCtContractBizModel.java`；`module-hr/.../ErpHrContractExpiryJob.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（先例读）
 Skill: `nop-backend-dev`
 
 - Item Types: `Decision | Proof`

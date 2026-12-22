@@ -121,8 +121,8 @@ mvn test -pl tests/e2e -am -Dtest=*ErpMd*FkName*
 - [ ] 无 `@BizLoader` FK 名称解析 Java 代码残留
 - [ ] 无手写 `*Name` xmeta 派生 prop 残留
 - [ ] view.xml 中 `xxxName` 已全部替换为 `xxx.name`（`relation.name` 格式）
-- [ ] `docs-for-ai/02-core-guides/orm-model-design.md` 的"显示名解析"节已补充（已完成）
-- [ ] `docs-for-ai/02-core-guides/cross-module-entity-reference.md` 的"显示名解析策略对比"节已补充（已完成）
+- [ ] `../nop-entropy/docs-for-ai/02-core-guides/orm-model-design.md` 的"显示名解析"节已补充（已完成）
+- [ ] `../nop-entropy/docs-for-ai/02-core-guides/cross-module-entity-reference.md` 的"显示名解析策略对比"节已补充（已完成）
 
 ## 风险
 

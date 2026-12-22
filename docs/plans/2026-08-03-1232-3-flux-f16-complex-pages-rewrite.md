@@ -12,7 +12,7 @@
   - aps 排产甘特 `aps/dashboard/schedule-gantt.page.yaml`（181 行，echarts custom series **只读**，拖拽=明确 Non-Goal）
   - 向导 2：`fin/pages/period-close-wizard/main.page.yaml`（**416 行，全库最复杂页面**，4+1 步 + 反结账 dialog + per-module 状态卡）、`mnt/pages/visit-wizard/main.page.yaml`（306 行，维护访问执行 4 步）
   - B 族特殊 dashboard 页 8（除 org-chart 归 P2 外）：`pur/dashboard/three-way-match.page.yaml`（183）、`mfg/dashboard/bom-tree.page.yaml`（121，栈算法重建）、`hr/dashboard/payroll-approval.page.yaml`（208，service 聚合+分组）、`log/dashboard/shipment-tracking.page.yaml`（123，双查询时间线）、`drp/dashboard/net-requirement.page.yaml`（170，分组聚合）、`ct/dashboard/version-diff.page.yaml`（203，双栏对比）、`b2b/dashboard/asn-flow.page.yaml`（184，状态色块流程条）、`b2b/dashboard/edi-detail.page.yaml`（141，双查询+payload 开关）
-- **Flux 原生能力（`flux-guide/design-patterns/` 实测）**：
+- **Flux 原生能力（../nop-chaos-flux/flux-guide/design-patterns/ 实测）**：
   - `gantt`：tasks（children 嵌套/parent/segments/baselines）、links（4 依赖类型+lag）、resources/assignments、columns、zoomLevels/defaultZoom、**draggable/editable/linkable（默认 true，内部撤销栈）**、onTaskDragEnd/onTaskDoubleClick/onLinkDragEnd/onZoomChange；**已废弃字段 scales/startDate/endDate/childrenField**
   - `wizard`：steps（key/title/body/visible/disabled/beforeEnter/beforeLeave/formId）、linear/allowStepJump/mountOnEnter/statusPath、onChange/onStepCommit/onComplete/onStepError；`valuesPath` 分区 + `formId` 校验闸（`examples/wizard-values-path.md`）
   - `diff-view`：oldContent/newContent/files（DiffFileMeta）、viewType split/unified、language、showInlineDiff、onLineClick/onHunkExpand
@@ -66,7 +66,7 @@
 ### Phase 0 - 甘特图重写（aps）
 
 Status: completed
-Targets: `module-aps/.../dashboard/schedule-gantt.page.yaml`
+Targets: `module-aps/.../dashboard/schedule-gantt.page.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->
 Skill: `nop-frontend-dev`
 
 - Item Types: `Fix`（只读降级消除）+ `Add`（后端聚合查询 + 写端点）+ `Decision`（links 派生 + 拖拽契约 + 校验语义）
@@ -92,7 +92,7 @@ Exit Criteria:
 ### Phase 1 - 向导重写（2 页）
 
 Status: completed
-Targets: `module-finance/.../period-close-wizard/main.page.yaml`、`module-maintenance/.../visit-wizard/main.page.yaml`
+Targets: `module-finance/.../period-close-wizard/main.page.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->、`module-maintenance/.../visit-wizard/main.page.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->
 Skill: `nop-frontend-dev`
 
 - Item Types: `Add`（flux wizard schema 重写）+ `Decision`（响应式 gating）

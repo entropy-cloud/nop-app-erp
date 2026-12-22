@@ -132,7 +132,7 @@
 
 实时核实核心域 purchase 的 view/XMeta：
 
-- `module-purchase/erp-pur-web/.../ErpPurOrder/_gen/_ErpPurOrder.view.xml:43` 自动生成 `<col id="businessDate" .../>`；`:94` 自动生成 `<col id="posted" .../>`。
+- `module-purchase/erp-pur-web/.../ErpPurOrder/_gen/_ErpPurOrder.view.xml:43` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> 自动生成 `<col id="businessDate" .../>`；`:94` 自动生成 `<col id="posted" .../>`。
 - 自定义 delta `ErpPurOrder.view.xml`（`x:extends="_gen/..."`）grid 段为空（`<grid id="list"/>` 继承生成视图），未手写列。
 - XMeta `_ErpPurOrder.xmeta` 自动生成 `businessDate`/`posted` prop（`queryable/sortable`）。
 

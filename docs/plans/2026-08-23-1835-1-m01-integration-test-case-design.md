@@ -39,7 +39,7 @@
 
 - Type: `app-layer design change`（测试用例设计文档，纯文档产出）
 - Owner Docs: `docs/backlog/integration-test-roadmap.md`（M0.1 规格）、`docs/testing/e2e-runbook.md`、`docs/architecture/seed-data.md`、`docs/testing/known-good-baselines.md`、`docs/design/integration-testing.md`（本计划新建）
-- Skill Selection Basis: `nop-testing` 匹配测试基类选择/快照机制/三层验证模型/录制回放机制选型论证——其必读文档（`05-examples/test-examples.java` + `02-core-guides/testing.md` + 按场景 `03-runbooks/write-tests.md`）均已实证存在于 `../nop-entropy/docs-for-ai/`。
+- Skill Selection Basis: `nop-testing` 匹配测试基类选择/快照机制/三层验证模型/录制回放机制选型论证——其必读文档（`05-examples/test-examples.java` + `../nop-entropy/docs-for-ai/02-core-guides/testing.md` + 按场景 `../nop-entropy/docs-for-ai/03-runbooks/write-tests.md`）均已实证存在于 `../nop-entropy/docs-for-ai/`。
 
 ## Infrastructure And Config Prereqs
 

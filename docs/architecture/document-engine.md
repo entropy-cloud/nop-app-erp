@@ -72,7 +72,7 @@
 
 - 单据审核后由所在域的 `*PostingDispatcher` 组装 `PostingEvent(businessType)`，经 `*PostingExecutor`（独立新事务）调用财务过账引擎生成凭证 + 辅助账，并回写 `posted=true`。
 - 库存写入与单据状态变更恒定同事务强一致（物理库存正确性硬约束）；凭证生成时序默认 SYNC，可按 `(billType, acctSchemaId)` 切 ASYNC。
-- 本文件不重复过账机制细节，以 `finance/posting.md` 为权威。
+- 本文件不重复过账机制细节，以 `docs/design/finance/posting.md` 为权威。
 
 ## 各域单据状态机
 

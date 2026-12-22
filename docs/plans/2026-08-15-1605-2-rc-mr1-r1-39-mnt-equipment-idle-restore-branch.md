@@ -5,7 +5,7 @@
 > Mission: requirement-compliance
 > Work Item: RC-R1.39（P2-RC-061：EquipmentStatusLinker.restoreToRunning 补 IDLE 分支，不改 ORM）
 > Source: `docs/backlog/requirement-compliance-roadmap.md` §MR1 RC-R1.39 行 + `docs/audits/arm-index.md` P2-RC-061 行 + 展开器映射 `docs/audits/2026-08-07-1910-rc-mr1-r1-0-expander.md` + 人工裁决 `docs/discussions/2026-08-07-1140-rc-approval-inventory-analysis.md` §7 A4（2026-08-08 生效：P2-RC-061 纯逻辑修复，不改 ORM，按 A2 预授权自动执行）
-> Related: `docs/design/maintenance/use-cases.md`（L1 UC-MAIN-03）；`docs/design/maintenance/equipment-integration.md`（§3.2 状态流转 / §3.3 状态联动规则）；`docs/audits/2026-08-08-0135-rc-ma4-a4-2-147-154-maintenance-runtime.md`（A4.2.148 运行时证据 + 新测试）；`module-maintenance/erp-mnt-service/.../support/EquipmentStatusLinker.java`
+> Related: `docs/design/maintenance/use-cases.md`（L1 UC-MAIN-03）；`docs/design/maintenance/equipment-integration.md`（§3.2 状态流转 / §3.3 状态联动规则）；`docs/audits/2026-08-08-0135-rc-ma4-a4-2-147-154-maintenance-runtime.md`（A4.2.148 运行时证据 + 新测试）；`module-maintenance/erp-mnt-service/.../support/EquipmentStatusLinker.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->
 > Audit: required
 
 ## Current Baseline

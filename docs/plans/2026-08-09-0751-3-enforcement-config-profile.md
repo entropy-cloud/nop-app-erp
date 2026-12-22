@@ -48,7 +48,7 @@ P2.1 是 enforcement 从声明层推进到强制执行层的**配置基建**：�
 
 ## Goals
 
-- **预置三开关为 dev/test profile config 变量（默认 OFF）**：在 `app-erp-all/application.yaml` 的 `%dev`/`%test` profile 块显式声明 `nop.auth.enable-action-auth: false`、`nop.auth.enable-data-auth: false`、`erp.data-auth.role-row-filter-enabled: false`，使后续 P2.4/E2.1 按翻启节奏翻启而无需改代码（灰度粒度 = config 变量）。
+- **预置三开关为 dev/test profile config 变量（默认 OFF）**：在 `app-erp-all/src/main/resources/application.yaml` 的 `%dev`/`%test` profile 块显式声明 `nop.auth.enable-action-auth: false`、`nop.auth.enable-data-auth: false`、`erp.data-auth.role-row-filter-enabled: false`，使后续 P2.4/E2.1 按翻启节奏翻启而无需改代码（灰度粒度 = config 变量）。
 - **建立 `%test` profile 块**：补齐 E2E/dev-profile 测试的独立 config 面（遵循内联 `"%profile":` 块惯例，不引入 `application-{profile}.yaml` 新模式）。
 - **解除 P2.2a admin 兜底阻塞（Fix）**：在 `%dev`/`%test` profile 显式设 `nop.auth.skip-check-for-admin: true`，使平台 admin/nop-admin 角色在 action-auth 翻转后跳过权限检查（admin 兜底有效），不依赖与平台默认（false）的歧义；并修正 owner doc §运行基线 skip-check 漂移。
 - **prod 保持 OFF**：`%prod` profile 显式三开关 false（与平台默认一致，确定性表达），skip-check 留平台默认 false（DR-1e 安全姿态，prod admin 兜底由 successor 裁决）。
@@ -104,7 +104,7 @@ Skill: `nop-testing`
 - Item Types: `Add` / `Fix` / `Proof`
 - Prereqs: Phase 1（裁决落地）
 
-- [x] **Add**：在 `app-erp-all/application.yaml` 建立三开关 + skip-check 的 profile 预置（内联 `"%profile":` 块），默认全 OFF。目标结构（`erp.data-auth.*` 与 `nop.auth.*` 为不同命名空间，Nop/Quarkus config 扁平化为 dotted key，跨命名空间并列正确解析）：
+- [x] **Add**：在 `app-erp-all/src/main/resources/application.yaml` 建立三开关 + skip-check 的 profile 预置（内联 `"%profile":` 块），默认全 OFF。目标结构（`erp.data-auth.*` 与 `nop.auth.*` 为不同命名空间，Nop/Quarkus config 扁平化为 dotted key，跨命名空间并列正确解析）：
   ```yaml
   "%dev":
     nop:
@@ -140,7 +140,7 @@ Skill: `nop-testing`
   - Skill: `nop-testing`
 - [x] **Fix**：`skip-check-for-admin` owner-doc 漂移修正（解除 P2.2a skip-check 依赖阻塞——P2.2a 仍阻塞于 P1.5b）——本项是 Phase 2 config 落地的文档侧伴随（owner doc 全文修正归 Phase 3，本项确认 config 侧 fix 已使 admin 兜底在 dev/test 可生效）。
   - Skill: none
-- [x] **Proof**：YAML well-formed 校验 `app-erp-all/application.yaml`（用 Python `yaml.safe_load` 或 Nop config 启动解析；`xmllint` 不适用 yaml）+ profile 块结构自检（`%dev`/`%test` 含三开关 false + skip-check=true；`%prod` 含三开关 false 且无 skip-check）+ 三开关有效值仍为 false（预置不改运行时，action-auth OFF 时 skip-check 无运行时效果）。
+- [x] **Proof**：YAML well-formed 校验 `app-erp-all/src/main/resources/application.yaml`（用 Python `yaml.safe_load` 或 Nop config 启动解析；`xmllint` 不适用 yaml）+ profile 块结构自检（`%dev`/`%test` 含三开关 false + skip-check=true；`%prod` 含三开关 false 且无 skip-check）+ 三开关有效值仍为 false（预置不改运行时，action-auth OFF 时 skip-check 无运行时效果）。
   - Skill: none
 
 Exit Criteria:
@@ -158,7 +158,7 @@ Skill: none
 
 - [x] **Fix**：修正 `skip-check-for-admin` 默认值 owner-doc 漂移——**全量枚举并修正所有断言「平台默认 true」的位置**（Rule 13：已确认漂移不得遗漏）。实测命中位置（两种漂移措辞：`默认启用` 与 `true（默认）`）：`docs/design/roles-and-permissions.md` L39（§角色体系「管理员」行，措辞「默认启用」）、L143（§角色→权限点映射「管理员」行，措辞「默认启用」）、L186（§运行基线表，措辞「`true`（默认）」）；`docs/design/app-overview.md` L56（§角色体系「管理员」行，措辞「默认启用」）；`docs/backlog/permissions-enforcement-roadmap.md` L84（§横切关注点 2，措辞「默认启用」）。逐处由「默认启用 / `true`（默认）」改为「平台 IConfigReference 默认 `false`（DR-1e，`NopAuthConfigs.java:77` 单一来源）；app `%dev`/`%test` profile 显式 `true`（admin 兜底可生效，见 plan 2026-08-09-0751-3 / P2.1）；`%prod` 继承平台默认 `false`（安全姿态，prod 翻转 successor 裁决）」。roadmap L84 仅修正事实陈述，不改工作项状态/范围。
   - Skill: none
-- [x] **Add**：§运行基线增「profile 化预置」注记——三开关已在 `app-erp-all/application.yaml` `%dev`/`%test`/`%prod` profile 预置为 config 变量（默认 OFF，灰度粒度 = config 变量）；翻启节奏：`enable-action-auth` 随 P2.4、`enable-data-auth` + `role-row-filter-enabled` 随 E2.1 同时；prod 保持 OFF（successor）。§数据权限双层门控注记补「两开关 profile 预置就绪」。
+- [x] **Add**：§运行基线增「profile 化预置」注记——三开关已在 `app-erp-all/src/main/resources/application.yaml` `%dev`/`%test`/`%prod` profile 预置为 config 变量（默认 OFF，灰度粒度 = config 变量）；翻启节奏：`enable-action-auth` 随 P2.4、`enable-data-auth` + `role-row-filter-enabled` 随 E2.1 同时；prod 保持 OFF（successor）。§数据权限双层门控注记补「两开关 profile 预置就绪」。
   - Skill: none
 - [x] **Proof**：(1) **权威 gate——逐行 spot-check**：显式核验 5 个枚举行的**当前值列/语义**（roles-and-permissions.md L39/L143/L186 + app-overview.md L56 + roadmap L84）均已由「默认 true」（两种措辞）改为「平台默认 false + app dev/test 显式 true + prod 继承 false」，**无一仍断言默认 true**（直击语义，不依赖 token 顺序——校正文本合法含「true」与「默认」两 token，grep 无法稳定区分，故以 spot-check 为权威）。(2) **辅助扫荡——grep**：`grep -rnE "skip-check-for-admin.*默认启用" docs/`（排除 plans/audits/logs/discussions/analysis/lessons/retrospectives 历史目录）应零命中，用于发现 5 枚举行之外的任何**新**「默认启用」漂移点（L186 措辞异，由 spot-check 覆盖，不在 grep 责任内）。§运行基线表与 application.yaml 真相源一致。
   - Skill: none
@@ -180,7 +180,7 @@ Exit Criteria:
 
 ## Closure Gates
 
-> 本计划改 `app-erp-all/application.yaml` profile 块（三开关预置默认 OFF，不改有效运行时值）+ owner doc 漂移修正。三开关有效默认本就 false，预置不改运行时；skip-check dev/test 显式 true 在 action-auth OFF 时无运行时效果（P2.2a 翻 action-auth 后才生效）。Closure Gates 运行 YAML 解析校验 + compliance checker 对照 `known-good-baselines.md` 零漂移（横切关注点 7）+ 完整 build。改 0 Java。
+> 本计划改 `app-erp-all/src/main/resources/application.yaml` profile 块（三开关预置默认 OFF，不改有效运行时值）+ owner doc 漂移修正。三开关有效默认本就 false，预置不改运行时；skip-check dev/test 显式 true 在 action-auth OFF 时无运行时效果（P2.2a 翻 action-auth 后才生效）。Closure Gates 运行 YAML 解析校验 + compliance checker 对照 `known-good-baselines.md` 零漂移（横切关注点 7）+ 完整 build。改 0 Java。
 
 - [x] 范围内行为完成（三 profile 块 + 三开关预置默认 OFF + skip-check dev/test fix + owner doc 漂移修正 + 翻启节奏注记）
 - [x] 相关文档对齐（`roles-and-permissions.md` §运行基线 + §数据权限）

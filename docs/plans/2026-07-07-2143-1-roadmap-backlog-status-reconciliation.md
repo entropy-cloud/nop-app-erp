@@ -16,7 +16,7 @@
   - `core-business-roadmap.md`：M1 工作项 1.0a/1.3/1.4/1.5/1.6/1.7/1.8/1.9/1.10/1.11 全 `done`；**1.1 Purchase Order BizModel 仍标 `partial`**；**1.2 Sales Order BizModel 仍标 `partial`**（备注「过账/发票/收款仍 todo，归 1.7」）；1.12 已 `done`。M4（4.1~4.4）/M5（5.1~5.5）全 `done`。
   - `extended-roadmap.md`：M2（2.1~2.14、2.4b、2.5b~d、2.6b~c）全 `done`；M3（3.1~3.21 + Non-Goal UC 系列）全 `done`。无残留。
 - **1.1 `partial` 标记经实时核实为陈旧**：其范围「审批/入库触发/过账」三段均已由后继完成项落地——
-  - 审批：`module-purchase/model/app-erp-purchase.orm.xml` 中 `erp_pur_requisition`/`erp_pur_quotation` 等实体 `tagSet` 含 `use-approval`（:115/:298）；`ErpPurOrderBizModel`（`module-purchase/erp-pur-service/.../entity/ErpPurOrderBizModel.java`）落地 `cancel`/`createFromRequisition`/`existsActiveByRequisition`/`updateReceiveStatus`；审批工作流迁移由 plan `2026-07-04-2050-1`（→ `2026-07-06-0315-1` xwf 接线）完成。
+  - 审批：`module-purchase/model/app-erp-purchase.orm.xml` 中 `erp_pur_requisition`/`erp_pur_quotation` 等实体 `tagSet` 含 `use-approval`（:115/:298）；`ErpPurOrderBizModel`（`module-purchase/erp-pur-service/.../entity/ErpPurOrderBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->）落地 `cancel`/`createFromRequisition`/`existsActiveByRequisition`/`updateReceiveStatus`；审批工作流迁移由 plan `2026-07-04-2050-1`（→ `2026-07-06-0315-1` xwf 接线）完成。
   - 入库触发：plan `2026-07-01-1132-1`（采购入库审批 + 库存触发）done。
   - 过账：plan `2026-07-01-0811-1`（过账引擎）+ `1.5 IErpFinAcctDocProvider` + `1.6 采购到付款` done。
 - **1.2 `partial` 标记经实时核实为陈旧**：其范围「审批/出库触发/过账」——

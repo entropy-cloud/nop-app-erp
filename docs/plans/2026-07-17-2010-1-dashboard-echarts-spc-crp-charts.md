@@ -112,7 +112,7 @@ Exit Criteria:
 ### Phase 3 - 行为测试 + Deferred RELEASED + 日志
 
 Status: completed
-Targets: `module-quality/erp-qa-service/src/test/.../TestErpQaDashboardSpcChart.java`、`module-manufacturing/erp-mfg-service/src/test/.../TestErpMfgDashboardCrpChart.java`、`docs/plans/2026-07-07-1100-3-*.md`/`2026-07-09-0628-1-*.md`/`2026-07-09-1145-2-*.md` Deferred 段、`docs/logs/2026/07-17.md`
+Targets: `module-quality/erp-qa-service/src/test/.../TestErpQaDashboardSpcChart.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->、`module-manufacturing/erp-mfg-service/src/test/.../TestErpMfgDashboardCrpChart.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->、`docs/plans/2026-07-07-1100-3-*.md`/`2026-07-09-0628-1-*.md`/`2026-07-09-1145-2-*.md` Deferred 段、`docs/logs/2026/07-17.md`
 Skill: `nop-testing`
 
 - Item Types: `Add | Proof`

@@ -1,6 +1,6 @@
 # 配置面：凭证模板（voucher-templates）
 
-> 归属：`erp-impl-guide/README.md`。过账体系权威：`../../architecture/`（posting-exemptions.md、tax-framework.md）；模板实体 `ErpFinVoucherTemplateHead` / `ErpFinVoucherTemplateLine`。
+> 归属：[erp-impl-guide/README.md](README.md)。过账体系权威：`../../architecture/`（posting-exemptions.md、tax-framework.md）；模板实体 `ErpFinVoucherTemplateHead` / `ErpFinVoucherTemplateLine`。
 
 ## 机制
 

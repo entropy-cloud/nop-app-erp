@@ -185,7 +185,7 @@
 
 - ⑯⑰⑱⑲⑳㉑㉒ = **全部接受**（7 验收标准五级全对齐，11 强断言 + 4 E2E 覆盖；班次模板字段全映射 + 单/批/复制/轮换分配全实现 + 换班 4 态 approve 交换 + 重复排班 pre-check + UK 兜底 + 休假联动标记缺席 + 排班作考勤标准输入）。
 - **P1-MA2-091（resolved R1.28）HEAD 复核**：ORM `app-erp-hr.orm.xml:1210` `<unique-key name="UK_HR_SHIFT_ASSIGNMENT_NATURAL" columns="employeeId,assignmentDate,shiftId,delVersion"/>` **已存在** + `doCreateAssignment:121-134` flush + `UniqueConstraintHelper` 友好翻译 + `testConcurrentAssignSameEmployeeDayNoDuplicate:103-159` 强断言（2 线程并发 → 仅 1 active 行）。**UC-HR-09㉑ 重复排班拦截 dedup 闭环**（同根因同控制点，复用 P1-MA2-091，不新建）。
-- **P1-MA2-046（resolved R1.15）HEAD 复核**：ORM `app-erp-hr.orm.xml:1192` `<column name="status" ext:dict="erp-hr/shift-assignment-status" ...>` **dict 绑定已加** + `module-hr/erp-hr-meta/.../erp-hr/shift-assignment-status.dict.yaml` 存在（4 值 SCHEDULED/PRESENT/ABSENT/CANCELLED）。**dict 绑定缺失已闭环**（owner doc `shift-scheduling.md §二 :85` dict 声明与 ORM 一致），维持 resolved。
+- **P1-MA2-046（resolved R1.15）HEAD 复核**：ORM `app-erp-hr.orm.xml:1192` `<column name="status" ext:dict="erp-hr/shift-assignment-status" ...>` **dict 绑定已加** + `module-hr/erp-hr-meta/.../erp-hr/shift-assignment-status.dict.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> 存在（4 值 SCHEDULED/PRESENT/ABSENT/CANCELLED）。**dict 绑定缺失已闭环**（owner doc `shift-scheduling.md §二 :85` dict 声明与 ORM 一致），维持 resolved。
 
 ### resolved finding HEAD 复核汇总（methodology §10 + 本计划 Phase 1 要求）
 

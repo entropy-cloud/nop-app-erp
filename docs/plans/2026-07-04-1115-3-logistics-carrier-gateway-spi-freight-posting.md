@@ -16,9 +16,9 @@
   - `ErpLogShipment`（核心运单：`carrierId`/`carrierConfigId`/`relatedBillType`/`relatedBillCode` 弱指针/`trackingNo`/`labelUrl`/`freightAmount`/`freightCurrencyId`/`freightTerms` 字典 `erp-log/freight-terms`/`freightSettlementStatus` 字典 `erp-log/settlement-status`/`status` 字典 `erp-log/shipment-status`/`actualDeliveryDate`/`signedBy`）。
   - `ErpLogShipmentParcel`（`parcelNo`/`trackingNo`/`labelUrl`/`weight`/尺寸/`declaredValue`）。
   - `ErpLogShipmentLog`（网关交互审计，`actionType` 字典 `erp-log/gateway-action`/`requestBody`/`responseBody`/`httpStatus`/`isSuccess`）。
-- **BizModel 仅为生成空壳**：`module-logistics/erp-log-service/.../entity/ErpLog*BizModel.java` 共 7 个，全部 15 行 `CrudBizModel<T>` 空壳；`IErpLog*Biz` 仅 `extends ICrudBiz<T>`。**无任何 `*.xbiz.xml`、无 SPI 包（`spi/`）、无 posting 包、无 webhook 端点、无 `ShipmentDeliveredEvent`、无异步/重试/死信编排**。仅一个 CRUD 冒烟测试 `TestErpLogShipmentCrudSmoke.java`。
-- **过账引擎基座已就绪（3.18 复用）**：`IErpFinAcctDocProvider`（`getSupportedBusinessTypes`/`createFacts`/`isFallback`）+ `ErpFinAcctDocRegistry` 自动聚合。**凭证聚合根同步入口为 `IErpFinVoucherBiz.post(PostingEvent event, IServiceContext ctx)`**（`module-finance/erp-fin-dao/.../biz/IErpFinVoucherBiz.java:32`，实现 `ErpFinVoucherBizModel.java:43`）；域调用范式：inventory `InvPostingExecutor`→`voucherBiz.post(event, ctx)`（构建携带 `businessType` + `billData` 的 `PostingEvent` 后调用）。**注意**：设计文档 `posting.md:300` 的 `IErpFinPostingBiz.postNow` 接缝**从未实现**——前置计划 `2030-1` 已在其 Non-Goal 显式裁定"过账=凭证，不新增 `IErpFinPostingBiz`"，本计划沿用 `IErpFinVoucherBiz.post` 真实入口。现有域 Provider 范式：`SalAcctDocProvider`/`PurAcctDocProvider`/`InvAcctDocProvider`/`SalaryPostingProvider`/`ProjectCostCollectionProvider`（`module-projects/.../posting/`）。
-- **finance 契约缺口（3.18 path-1 前置）**：`ErpFinBusinessType` 枚举（`module-finance/erp-fin-dao/.../ErpFinBusinessType.java`，code 10–300）**不含 `FREIGHT`**（止于 `HOUSING_FUND_ER(300)`）；字典 `erp-fin/business-type` 同步缺。新增 `FREIGHT` 触及 finance 保护区域（枚举 + 字典同步，AGENTS.md 要求）。
+- **BizModel 仅为生成空壳**：`module-logistics/erp-log-service/.../entity/ErpLog*BizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> 共 7 个，全部 15 行 `CrudBizModel<T>` 空壳；`IErpLog*Biz` 仅 `extends ICrudBiz<T>`。**无任何 `*.xbiz.xml`、无 SPI 包（`spi/`）、无 posting 包、无 webhook 端点、无 `ShipmentDeliveredEvent`、无异步/重试/死信编排**。仅一个 CRUD 冒烟测试 `TestErpLogShipmentCrudSmoke.java`。
+- **过账引擎基座已就绪（3.18 复用）**：`IErpFinAcctDocProvider`（`getSupportedBusinessTypes`/`createFacts`/`isFallback`）+ `ErpFinAcctDocRegistry` 自动聚合。**凭证聚合根同步入口为 `IErpFinVoucherBiz.post(PostingEvent event, IServiceContext ctx)`**（`module-finance/erp-fin-dao/.../biz/IErpFinVoucherBiz.java:32` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->，实现 `ErpFinVoucherBizModel.java:43`）；域调用范式：inventory `InvPostingExecutor`→`voucherBiz.post(event, ctx)`（构建携带 `businessType` + `billData` 的 `PostingEvent` 后调用）。**注意**：设计文档 `posting.md:300` 的 `IErpFinPostingBiz.postNow` 接缝**从未实现**——前置计划 `2030-1` 已在其 Non-Goal 显式裁定"过账=凭证，不新增 `IErpFinPostingBiz`"，本计划沿用 `IErpFinVoucherBiz.post` 真实入口。现有域 Provider 范式：`SalAcctDocProvider`/`PurAcctDocProvider`/`InvAcctDocProvider`/`SalaryPostingProvider`/`ProjectCostCollectionProvider`（`module-projects/.../posting/`）。
+- **finance 契约缺口（3.18 path-1 前置）**：`ErpFinBusinessType` 枚举（`module-finance/erp-fin-dao/.../ErpFinBusinessType.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->，code 10–300）**不含 `FREIGHT`**（止于 `HOUSING_FUND_ER(300)`）；字典 `erp-fin/business-type` 同步缺。新增 `FREIGHT` 触及 finance 保护区域（枚举 + 字典同步，AGENTS.md 要求）。
 - **3.18 path-2 阻塞依赖**：采购运费到岸成本分摊（`relatedBillType=PURCHASE_RECEIPT`，借存货/贷应付）依赖 finance Landed Cost 能力，该能力本身是 `docs/design/finance/costing-methods.md`（`:40`）的 **Deferred Non-Goal**（计划 `1538-1` 仅做 MOVING_AVERAGE/FIFO，未做 Landed Cost 分摊/成本调整/差异凭证）。故 path-2 本期仅"发布事件 + 交接"，分摊归 Deferred。
 - **平台能力**：`EncryptionHelper`（Nop，AES-256-GCM 凭证加解密）、`nop-job`（异步派发 + 轮询 cron）、HMAC 工具（webhook 签名）均可复用。
 
@@ -86,7 +86,7 @@ Exit Criteria:
 ### Phase 2 - 运单状态机 + 网关集成 + 幂等/重试 + webhook/轮询
 
 Status: completed
-Targets: `ErpLogShipmentBizModel.java`（`advise`/`completeShipment`/`cancelShipment`/`handleTrackingWebhook`/`scanForPolling`）、`module-logistics/erp-log-service/.../gateway/GatewayDispatcher.java`、webhook 端点
+Targets: `ErpLogShipmentBizModel.java`（`advise`/`completeShipment`/`cancelShipment`/`handleTrackingWebhook`/`scanForPolling`）、`module-logistics/erp-log-service/.../gateway/GatewayDispatcher.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->、webhook 端点
 Skill: `nop-backend-dev`
 
 - Item Types: `Add`
@@ -110,7 +110,7 @@ Exit Criteria:
 ### Phase 3 - FREIGHT 业务类型 + LogisticsFreightProvider（3.18 path-1）
 
 Status: completed
-Targets: `module-finance/erp-fin-dao/.../ErpFinBusinessType.java`（加 `FREIGHT`）、`erp-fin/business-type` 字典、`module-logistics/erp-log-service/.../posting/LogisticsFreightProvider.java`
+Targets: `module-finance/erp-fin-dao/.../ErpFinBusinessType.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（加 `FREIGHT`）、`erp-fin/business-type` 字典、`module-logistics/erp-log-service/.../posting/LogisticsFreightProvider.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->
 Skill: `nop-backend-dev`
 
 - Item Types: `Add | Decision`
@@ -130,7 +130,7 @@ Exit Criteria:
 ### Phase 4 - DELIVERED 触发过账 + path-2 交接（3.18 wiring）
 
 Status: completed
-Targets: `ErpLogShipmentBizModel.java`（`onDelivered`）、`module-logistics/erp-log-service/.../event/ShipmentDeliveredEvent.java`
+Targets: `ErpLogShipmentBizModel.java`（`onDelivered`）、`module-logistics/erp-log-service/.../event/ShipmentDeliveredEvent.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->
 Skill: `nop-backend-dev`
 
 - Item Types: `Add | Decision`

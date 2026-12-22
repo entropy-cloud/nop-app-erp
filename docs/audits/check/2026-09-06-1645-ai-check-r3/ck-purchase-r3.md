@@ -62,7 +62,7 @@
 
 **P3-CK-pur-017-r3**（DIM-F）
 
-- **控制点**：`erp-pur-web/.../dashboard/three-way-match.page.yaml` L129/170/207——三表列 tpl `docStatus == "ACTIVE" ? "primary" : "default"` 消费死状态 ACTIVE 做样式分支。
+- **控制点**：`erp-pur-web/.../dashboard/three-way-match.page.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> L129/170/207——三表列 tpl `docStatus == "ACTIVE" ? "primary" : "default"` 消费死状态 ACTIVE 做样式分支。
 - **问题/严重性**：生产零 writer（state-machine.md §docStatus 轴注记 L23 intentional legacy dead state），live 单据恒 DRAFT/CANCELLED → primary 分支不可达（display-only 死代码 + 样式语义误导）；P3（与 r1 pur-001 同族死状态消费的页面侧残留站点，控制点不同——纯展示无数据影响）。
 - **建议修复方向**：tpl 改按 `approveStatus`（或 `docStatus != "CANCELLED"`）分支；与 P2-CK-pur-007 归并修复时一并清理。
 

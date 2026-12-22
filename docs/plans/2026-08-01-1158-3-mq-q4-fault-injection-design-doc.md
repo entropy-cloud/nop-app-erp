@@ -17,13 +17,13 @@
 **Q4 现状（NOT FOUND + 同型根因 + 既有先例证据，引用 Q0 README §范围矩阵 §Q4 + roadmap line 787 + 实仓复核，核验日期 2026-08-01）**：
 
 - 无**通用化**故障注入 harness：`rg -il "fault.injection|FaultInjector|@InjectFault" --glob '*.java' --glob '*.xml'` 零命中（关键字零命中）。但**已有 per-point 过账悬挂测试先例**（非通用化，散落各域），实测存在，构成路径 A（应用层 stub/override）的可行性与起点证据：
-  - `module-inventory/.../posting/TestErpInvPostingDispatcherFailureHangs.java`（Proxy stub `IErpFinVoucherBiz.post` 抛 + `InvPostingExecutor.postEvent` 抛）
-  - `module-purchase/.../posting/TestErpPurPostingDispatcherFailureHangs.java`
-  - `module-sales/.../posting/TestErpSalPostingDispatcherFailureHangs.java`
-  - `module-assets/.../posting/TestDepreciationPostingFailureAlert.java`（R1.16）
-  - `module-inventory/.../processor/TestErpInvLandedCostReverseFailureAlert.java`
-  - `module-projects/.../posting/TestTimesheetPostingFailureAlert.java`
-  - `module-manufacturing/.../TestErpMfgVarianceRecomputeReversal.java`（`ThrowingMfgPostingExecutor extends MfgPostingExecutor`）
+  - `module-inventory/.../posting/TestErpInvPostingDispatcherFailureHangs.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（Proxy stub `IErpFinVoucherBiz.post` 抛 + `InvPostingExecutor.postEvent` 抛）
+  - `module-purchase/.../posting/TestErpPurPostingDispatcherFailureHangs.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->
+  - `module-sales/.../posting/TestErpSalPostingDispatcherFailureHangs.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->
+  - `module-assets/.../posting/TestDepreciationPostingFailureAlert.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（R1.16）
+  - `module-inventory/.../processor/TestErpInvLandedCostReverseFailureAlert.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->
+  - `module-projects/.../posting/TestTimesheetPostingFailureAlert.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->
+  - `module-manufacturing/.../TestErpMfgVarianceRecomputeReversal.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（`ThrowingMfgPostingExecutor extends MfgPostingExecutor`）
   - 这些 per-point 测试无统一 harness 抽象、无跨域可恢复性断言契约——Q4 正是要把它们泛化为系统性保护。
 - 同型根因跨 6 域（**tryPost 吞异常 → posted=false 静默悬挂**）：finance P1-MA2-032 / hr P1-MA2-048 / assets P1-MA2-060 / qa（**finding-ID 064 vs 080 漂移——roadmap line 786/Q0 README 标 064，R1.16[roadmap line 154]与 Q4 工作项表[line 677]标 080；设计文档 §现状评估 须核对 arm-index 权威值**）/ projects P1-MA2-068 / maintenance P1-MA2-074。
 - 过账错误传播权威真相源为 `docs/design/finance/posting-log.md`（§错误传播分级 G1-G4 + 延迟重试模型：G1 瞬时→`DeferredPostingSweepJob` PENDING→retry；G2 永久→retryCount≥MAX(3)→MANUAL 终态 + `IErpSysNotificationBiz` 告警；G3 编排层跨域/异步；G4 无 sweep 覆盖域→独立告警 + 期末前置检查兜底）。**注：`processor-extension-pattern.md` 仅一处顺带提及过账（line 66 `@SingleSession` 示例），无过账失败回退规则**——Q4 可恢复性断言契约须对齐 `posting-log.md` G1-G4 延迟重试模型，而非"显式文档状态回退"。

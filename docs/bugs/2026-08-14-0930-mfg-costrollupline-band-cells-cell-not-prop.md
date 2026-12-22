@@ -3,7 +3,7 @@
 ## 问题
 
 - 什么坏了：`ErpAllFluxPagesTest.testAllPagesRenderInFluxMode` 与 `ErpAllWebPagesTest.testValidateAllPages`（app-erp-all 页面验证测试）失败——`ErpMfgCostRollupLine` 页面构建错误 `nop.err.xui.form.cell-not-prop`：表单[view]的字段[materialBand]不是已定义的实体属性。
-- 在哪里坏了：`module-manufacturing/erp-mfg-web/.../ErpMfgCostRollupLine.view.xml:34`（form view layout 引用 `materialBand`/`laborBand`/`overheadBand`/`subcontractBand` 四档位 cell）+ 同文件 grid cols（:16-19 四 band cols）。
+- 在哪里坏了：`module-manufacturing/erp-mfg-web/.../ErpMfgCostRollupLine.view.xml:34` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（form view layout 引用 `materialBand`/`laborBand`/`overheadBand`/`subcontractBand` 四档位 cell）+ 同文件 grid cols（:16-19 四 band cols）。
 - 最小可见症状：`mvn test` 全 reactor 时 app-erp-all 模块 FAILURE；`ErpAllFluxPagesTest` 报 2 错误（main.page.yaml + picker.page.yaml，均指向 form view `materialBand`）。
 - 影响或严重性：mfg 成本滚算行明细页面在 flux 渲染模式下构建失败（页面不可渲染）；同时阻塞全 reactor `mvn test` 绿基线（fail-fast 截断下游模块测试）。非本计划（`2026-08-13-1146-1` finance notes 状态机）引入——clean HEAD 重编译 module-finance 后复现不变。
 

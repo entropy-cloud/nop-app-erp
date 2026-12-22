@@ -420,7 +420,7 @@ xmeta 全部 prop（排除 internal）
 
 | 途径 | 位置 | 可行性 |
 |------|------|--------|
-| `LayoutModelParser.java` 源码 | `nop-kernel/nop-xlang/.../layout/parse/LayoutModelParser.java` | 最权威，但需要读 Java 源码 |
+| `LayoutModelParser.java` 源码 | `nop-kernel/nop-xlang/.../layout/parse/LayoutModelParser.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> | 最权威，但需要读 Java 源码 |
 | 平台模块示例 | `nop-auth/.../NopAuthUser.view.xml`, `nop-auth/.../NopAuthResource.view.xml` | 可从示例反推，但覆盖不全 |
 | `form.xdef` schema | `nop-kernel/nop-xdefs/.../_vfs/nop/schema/xui/form.xdef` | 只有属性声明，无 layout DSL 语法 |
 | `web.xlib` 渲染逻辑 | `nop-frontend-support/nop-web/.../_vfs/nop/web/xlib/web.xlib` | 可了解渲染机制，但非语法文档 |
@@ -435,7 +435,7 @@ docs-for-ai 的 layout 文档缺失直接导致：
 
 **建议**：向 nop-entropy `docs-for-ai` 补充一份 `layout-syntax-reference.md`，将 `LayoutModelParser.java` 支持的全部语法特性文档化。
 
-> **已修复**：`docs-for-ai/02-core-guides/layout-syntax-reference.md` 已创建（2026-07-12），完整文档化了分组、折叠、Tab 布局、Cell 修饰符、跨列、分割线、查询运算符等全部 22 项语法特性。`INDEX.md`、`view-and-page-customization.md`、`frontend-rendering-pipeline.md`、`page-dsl-pattern-catalog.md` 均已添加交叉引用。
+> **已修复**：`../nop-entropy/docs-for-ai/02-core-guides/layout-syntax-reference.md` 已创建（2026-07-12），完整文档化了分组、折叠、Tab 布局、Cell 修饰符、跨列、分割线、查询运算符等全部 22 项语法特性。`INDEX.md`、`view-and-page-customization.md`、`frontend-rendering-pipeline.md`、`page-dsl-pattern-catalog.md` 均已添加交叉引用。
 
 ---
 

@@ -21,11 +21,11 @@
 - 业务配置（布局/分组/控件选择/列数/按钮分组）→ 用 `frontend-page-ux-audit-prompt.md`
 - Java 后端行为质量 → 用 `code-quality-audit-prompt.md`
 - 平台源码/文档变更同步（nop-entropy 行为变化）→ 不在技能设计范围内，人工处理
-- flux 控件本身 bug 的复现与修复 → 到 `nop-chaos-flux` 按其 `flux-guide/13-testing.md` 流程，按保护区域双批准执行；本技能只做页面侧合规审计
+- flux 控件本身 bug 的复现与修复 → 到 `nop-chaos-flux` 按其 ../nop-chaos-flux/flux-guide/13-testing.md 流程，按保护区域双批准执行；本技能只做页面侧合规审计
 
 **必需输入**：
 - 目标页面集合（`*.view.xml` + `*.page.yaml` + `*.flux.yaml`）
-- 页面导出产物或静态门禁报告（`app-erp-all/target/flux-pages/` + `_tmp/flux-page-validation-report.json`，若已跑）
+- 页面导出产物或静态门禁报告（`app-erp-all/target/flux-pages/` + `_tmp/flux-page-validation-report.json` <!-- doc-ref: example reason="运行期产物，不入仓库" -->，若已跑）
 - flux-guide 相关篇目（按页面用到的控件类型选读）
 - 该页面的生产渲染链路配置（`nop.web.render-mode: flux`、菜单 `component=FLUX`、ORM `ext:web-renderer="flux"`）
 
@@ -90,11 +90,11 @@ npm run validate:flux   # 报告落 _tmp/flux-page-validation-report.json；退�
 
 ## §3 主题与样式契约（F3）
 
-flux 主题是**纯 CSS 契约**：CSS 变量 + Tailwind preset，无 runtime theme API（`flux-guide/14-theming.md`）。
+flux 主题是**纯 CSS 契约**：CSS 变量 + Tailwind preset，无 runtime theme API（../nop-chaos-flux/flux-guide/14-theming.md）。
 
 | # | 检查项 | 判定阈值 | 依据 |
 |---|--------|----------|------|
-| F3.1 | 内联样式侵入 | `style="..."` / `style: '...'` 手写 → P3（绕过主题；组件级 token 已覆盖表格/对话框全数值） | `flux-guide/14-theming.md` |
+| F3.1 | 内联样式侵入 | `style="..."` / `style: '...'` 手写 → P3（绕过主题；组件级 token 已覆盖表格/对话框全数值） | ../nop-chaos-flux/flux-guide/14-theming.md |
 | F3.2 | 硬编码颜色/尺寸 | 页面硬编码 hex/rgb/px（非 CSS 变量）→ P3（主题切换失效；用 `--primary`/`--space-*`/`--table-*`/`--dialog-*` token） | 同上 |
 | F3.3 | 自定义 className 滥用 | 依赖未定义的 className 或自造类名 → P3（应走 Tailwind preset utility 或 token） | 同上 |
 | F3.4 | 主题覆盖位置 | 业务页面内覆盖全局 token（如重定义 `--table-body-font-size`）→ P2（应在宿主壳层统一覆盖） | 同上「宿主覆盖示例」 |
@@ -104,10 +104,10 @@ flux 主题是**纯 CSS 契约**：CSS 变量 + Tailwind preset，无 runtime th
 
 | # | 检查项 | 判定阈值 | 依据 |
 |---|--------|----------|------|
-| F4.1 | 优先用 flux 设计模式 | 手写等价实现而非用 `design-patterns/` 既有模式（button-group / dropdown-button / cascading-select / conditional / combo-input-table / date-fields / form-advanced-fields / picker-transfer 等）→ P3 | `flux-guide/design-patterns/` |
-| F4.2 | 手写 HTML 替代组件 | gen-control/page.yaml 内大段手写 `<div>/<span>` 模拟组件（进度条/标签/badge）→ P3（应优先 content-display / progress / badge 类组件） | `design-patterns/content-display.md`、`cards.md` |
-| F4.3 | 结构节点选择 | 布局用 `<div>` 堆叠而非 flux 结构节点（layout/group/tabs/collapse）→ P3 | `flux-guide/07-structural-nodes.md` |
-| F4.4 | 自定义渲染器 | 引入未注册的 renderer type → P1（编译失败；`validateSchema` 会报未知 renderer） | `flux-guide/13-testing.md` |
+| F4.1 | 优先用 flux 设计模式 | 手写等价实现而非用 `design-patterns/` 既有模式（button-group / dropdown-button / cascading-select / conditional / combo-input-table / date-fields / form-advanced-fields / picker-transfer 等）→ P3 | ../nop-chaos-flux/flux-guide/design-patterns/ |
+| F4.2 | 手写 HTML 替代组件 | gen-control/page.yaml 内大段手写 `<div>/<span>` 模拟组件（进度条/标签/badge）→ P3（应优先 content-display / progress / badge 类组件） | `design-patterns/content-display.md` <!-- doc-ref: example reason="上游模板路径，本仓无该文件" -->、`cards.md` |
+| F4.3 | 结构节点选择 | 布局用 `<div>` 堆叠而非 flux 结构节点（layout/group/tabs/collapse）→ P3 | ../nop-chaos-flux/flux-guide/07-structural-nodes.md |
+| F4.4 | 自定义渲染器 | 引入未注册的 renderer type → P1（编译失败；`validateSchema` 会报未知 renderer） | ../nop-chaos-flux/flux-guide/13-testing.md |
 
 ## §5 渲染与数据约定（F5）
 
@@ -116,26 +116,26 @@ flux 主题是**纯 CSS 契约**：CSS 变量 + Tailwind preset，无 runtime th
 | F5.1 | REST 数据约定 | 页面数据请求走 `/graphql` 而非 `@query:`/`@mutation:` REST 包装 → P2（违反本仓 REST 约定；历史 ErpCsTicket kbSuggestion 已改写） | 项目约定 + ErpCsTicket.view.xml:136 注释 |
 | F5.2 | adaptor 作用域 | adaptor 引用 `data.xxx`（应为 `api.data`/`payload`）→ P1（运行时报错） | `nop-frontend-dev` AMIS 运行时约束 |
 | F5.3 | 空串序列化 | 表单空字段提交 `""` 未转 null → P2（`@NotEmpty` 被绕过） | 同上 |
-| F5.4 | data-source 用法 | 轮询/条件取数未用 data-source 能力（sendOn/interval）而手写定时器 → P3 | `design-patterns/data-source.md` |
-| F5.5 | 表达式语法 | 混用 XLang `${}` 编译期插值与 flux 运行期表达式（xview `<c:script>` 为 XLang，flux JSON 的 `${}` 为运行期）→ P2（编译/渲染失败） | `flux-guide/02-expression-syntax.md`、`flux-complex-pages.md` 注释 |
-| F5.6 | 表单校验语法 | 使用 AMIS 旧 validations 语法而非 flux 语法 → P2 | `flux-guide/06-form-validation.md`、`flux-validation-warnings-analysis.md` 根因 5 |
+| F5.4 | data-source 用法 | 轮询/条件取数未用 data-source 能力（sendOn/interval）而手写定时器 → P3 | `design-patterns/data-source.md` <!-- doc-ref: example reason="上游模板路径，本仓无该文件" --> |
+| F5.5 | 表达式语法 | 混用 XLang `${}` 编译期插值与 flux 运行期表达式（xview `<c:script>` 为 XLang，flux JSON 的 `${}` 为运行期）→ P2（编译/渲染失败） | ../nop-chaos-flux/flux-guide/02-expression-syntax.md、`flux-complex-pages.md` 注释 |
+| F5.6 | 表单校验语法 | 使用 AMIS 旧 validations 语法而非 flux 语法 → P2 | ../nop-chaos-flux/flux-guide/06-form-validation.md、`flux-validation-warnings-analysis.md` 根因 5 |
 
 ## §6 运行时约束（F6）
 
 | # | 检查项 | 判定阈值 | 依据 |
 |---|--------|----------|------|
 | F6.1 | 列虚拟化认知 | 页面/测试假设 > 13 列的视口外列在 DOM 中 → P2（flux 渲染下列虚拟化行为需按实际实现核对；E2E 需 scroll 配合） | `nop-frontend-dev` AMIS 运行时约束（迁移期）；flux 侧以实际渲染实现为准 |
-| F6.2 | tabs 状态与懒加载 | 复杂 tabs 未配 `mountOnEnter`/`valueOwnership` → P3（首屏全量加载/状态丢失） | `flux-guide/08-tabs-state.md`、`flux-complex-pages.md §4.6` |
+| F6.2 | tabs 状态与懒加载 | 复杂 tabs 未配 `mountOnEnter`/`valueOwnership` → P3（首屏全量加载/状态丢失） | ../nop-chaos-flux/flux-guide/08-tabs-state.md、`flux-complex-pages.md §4.6` |
 | F6.3 | wizard 数据分区 | wizard 各步 form 未用 `valuesPath` 分区、`onComplete` 未聚合单请求 → P2（步骤数据互相覆盖/多次提交） | `flux-complex-pages.md §4.5` |
 | F6.4 | 表单/表格渲染边界 | 使用 flux 未实现属性（property mapping 表外）→ P2（静默忽略或编译警告） | `docs/analysis/2026-07-11-flux-component-property-mapping.md` |
-| F6.5 | 调试机制可用性 | 排查时未用 `window.__FLUX_DEBUG__`/monitor 落盘（E2E fixture 已默认注入）→ 方法建议 | `e2e-runbook.md` flux 运行时调试节、`flux-guide/16-monitor.md` |
+| F6.5 | 调试机制可用性 | 排查时未用 `window.__FLUX_DEBUG__`/monitor 落盘（E2E fixture 已默认注入）→ 方法建议 | `e2e-runbook.md` flux 运行时调试节、../nop-chaos-flux/flux-guide/16-monitor.md |
 
 ## §7 跨仓修改纪律（F7）
 
 | # | 检查项 | 判定阈值 | 依据 |
 |---|--------|----------|------|
 | F7.1 | 修改范围 | 直接改 `nop-chaos-flux`/`nop-chaos-next`/`nop-entropy` 代码未经双独立子 agent 批准 → P1（保护区域） | `AGENTS.md` + `docs/context/ai-autonomy-policy.md` |
-| F7.2 | 先复现后修复 | flux 控件问题未先在 `nop-chaos-flux` 按其 `flux-guide/13-testing.md` 复现/补测试 → 流程违规 | `e2e-runbook.md` flux 调试三路径 |
+| F7.2 | 先复现后修复 | flux 控件问题未先在 `nop-chaos-flux` 按其 ../nop-chaos-flux/flux-guide/13-testing.md 复现/补测试 → 流程违规 | `e2e-runbook.md` flux 调试三路径 |
 | F7.3 | 重建链正确 | 需生效 flux 改动未走 `scripts/rebuild-flux-chain.sh`（或分段 `--skip-*`）→ 流程违规 | 同上 |
 | F7.4 | gotcha 登记 | 发现新集成陷阱未登记 `docs/architecture/flux-integration-gotchas.md`（G-NNN 模板）→ P3 | 该文件 §模板 |
 
@@ -143,7 +143,7 @@ flux 主题是**纯 CSS 契约**：CSS 变量 + Tailwind preset，无 runtime th
 
 | # | 检查项 | 判定阈值 | 依据 |
 |---|--------|----------|------|
-| F8.1 | i18n 资源路径 | flux 页面文案未走 i18n 资源（页面内硬编码）→ P3；运行时面中文违规判定以 `docs/architecture/i18n-compliance.md` 为唯一权威 | `flux-guide/12-i18n.md` + 项目 i18n 合规文档 |
+| F8.1 | i18n 资源路径 | flux 页面文案未走 i18n 资源（页面内硬编码）→ P3；运行时面中文违规判定以 `docs/architecture/i18n-compliance.md` 为唯一权威 | ../nop-chaos-flux/flux-guide/12-i18n.md + 项目 i18n 合规文档 |
 | F8.2 | 生成 i18n 文件 | 手改 `_` 前缀生成 i18n yaml → P1 | `AGENTS.md` 生成产物规则 |
 
 ## 反模式自检表

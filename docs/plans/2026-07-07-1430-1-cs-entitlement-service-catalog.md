@@ -72,9 +72,9 @@ Skill: `nop-backend-dev`
 - [x] `Decision`：工单建单权益集成钩子点 —— **选择**在 `ErpCsTicketBizModel` 既有 SLA 建单路径（`matchAndAttachSla` 0700-2）旁扩展权益匹配调用（同事务、工单生命周期内单一触发点），**替代**新增 `defaultPrepareSave` 钩子（理由：`ErpCsTicketBizModel` 现无 `defaultPrepareSave` 覆写；权益匹配与 SLA 匹配语义同属建单时「为工单装配服务级别」，应同点装配避免双触发）。**残留风险**：须确认 `matchAndAttachSla` 调用点在工单 NEW 入口（非每次状态迁移），避免重复扣减。
   - Skill: `nop-backend-dev`
   - Resolution: 残留风险已确认可控——`matchAndAttachSla` 是显式 @BizMutation 入口（仅在工单创建后由调用方一次性触发，未在 assign/start/resolve/close 等状态迁移方法内调用），权益扣减因此也是单次触发。代码位置 `ErpCsTicketBizModel.matchAndAttachSla` → `matchAndConsumeEntitlement`。
-- [x] `Add`：`EntitlementMatcher`（`module-cs/erp-cs-service/.../entitlement/`）—— 纯函数式 + 注入加载函数便于单测：`match(customerIdAsPartnerId, now, activeEntitlements)` 以工单 `customerId` 作 `partnerId` 按 serviceType/期间/余量过滤，取 `endDate` 最近者；`resolveSlaOverride(entitlement)` 返回权益级 `maxResolutionTime`/`maxResponseTime` 覆盖（不为空时）。
+- [x] `Add`：`EntitlementMatcher`（`module-cs/erp-cs-service/.../entitlement/` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->）—— 纯函数式 + 注入加载函数便于单测：`match(customerIdAsPartnerId, now, activeEntitlements)` 以工单 `customerId` 作 `partnerId` 按 serviceType/期间/余量过滤，取 `endDate` 最近者；`resolveSlaOverride(entitlement)` 返回权益级 `maxResolutionTime`/`maxResponseTime` 覆盖（不为空时）。
   - Skill: `nop-backend-dev`
-  - 实际放置于 `module-cs/erp-cs-service/.../entity/EntitlementMatcher.java`（与 SlaPolicyMatcher 同包，便于包内调用）。
+  - 实际放置于 `module-cs/erp-cs-service/.../entity/EntitlementMatcher.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（与 SlaPolicyMatcher 同包，便于包内调用）。
 - [x] `Add`：`IErpCsEntitlementBiz` 扩展：`@BizMutation consumeEntitlement(entitlementId, ctx)`（PAY_PER_TICKET `usedTickets+1`，`usedTickets>=maxTickets` 抛 `ERR_ENTITLEMENT_EXHAUSTED`）；`@BizMutation releaseEntitlement(entitlementId, ctx)`（`usedTickets=max(0,usedTickets-1)`）；`@BizQuery scanExpiringEntitlements(ctx)`（窗口查询）；`@BizQuery getEntitlementUsage(partnerId, ctx)`（使用率聚合，对齐 entitlement.md §四报表）。
   - Skill: `nop-backend-dev`
 - [x] `Add`：工单建单权益集成 —— 按 Phase 1 Decision 在 `ErpCsTicketBizModel` SLA 建单路径旁扩展，config-gated `entitlement-check-enabled` 触发 `EntitlementMatcher`（以 `ticket.customerId` 查权益），写工单 `slaPolicyId`（权益覆盖优先），调 `consumeEntitlement`；无权益时按 `entitlement-allow-no-entitlement` 放行或抛 `ERR_ENTITLEMENT_NONE_ACTIVE`。
@@ -82,7 +82,7 @@ Skill: `nop-backend-dev`
 - [x] `Add`：`ErpCsErrors` 扩展 ErrorCode：`ERR_ENTITLEMENT_EXHAUSTED`、`ERR_ENTITLEMENT_NONE_ACTIVE`、`ERR_ENTITLEMENT_EXPIRED`、`ERR_CATALOG_CATEGORY_MAX_DEPTH_EXCEEDED`、`ERR_CATALOG_CATEGORY_CYCLE`、`ERR_CATALOG_CATEGORY_HAS_CHILDREN`、`ERR_CATALOG_ITEM_INACTIVE`（中文描述 + ARG_* 参数）。`ErpCsConstants` 配置键 + `ErpCsConfigs` 默认值/reader。
   - Skill: `nop-backend-dev`
   - 额外补充 ErrorCode：`ERR_ENTITLEMENT_NOT_FOUND`、`ERR_CATALOG_ITEM_NOT_FOUND`（query/mutation 入参校验，与既有 `ERR_TICKET_NOT_FOUND` 范式对齐）。
-- [x] `Add`：nop-job `ErpCsEntitlementExpiryJob`（`module-cs/erp-cs-service/.../job/`）+ `module-cs/erp-cs-app/src/main/resources/_vfs/.../scheduler.yaml` 注册（cron 每日扫描到期前窗口创建提醒 + 到期日自动 `isActive=false`），双层门控对齐 0306-1 范式（镜像既有 `ErpCsSlaScanJob`）。
+- [x] `Add`：nop-job `ErpCsEntitlementExpiryJob`（`module-cs/erp-cs-service/.../job/`）+ `module-cs/erp-cs-app/src/main/resources/_vfs/.../scheduler.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> 注册（cron 每日扫描到期前窗口创建提醒 + 到期日自动 `isActive=false`），双层门控对齐 0306-1 范式（镜像既有 `ErpCsSlaScanJob`）。
   - Skill: `nop-backend-dev`
   - 实际 scheduler.yaml 注册位置：`app-erp-all/src/main/resources/_vfs/nop/job/conf/scheduler.yaml`（与既有 erp-cs-sla-scan / erp-cs-csat-reminder 同文件统一管理）。Job Bean 在 `module-cs/erp-cs-service/_vfs/erp/cs/beans/app-service.beans.xml` 注册（同既有 erpCsSlaScanJob/erpCsCsatReminderJob 范式）。
 
@@ -117,7 +117,7 @@ Exit Criteria:
 ### Phase 3 - 行为测试 + 日志 + 文档对齐
 
 Status: completed
-Targets: `module-cs/erp-cs-service/src/test/.../TestErpCsEntitlement*.java`、`TestErpCsServiceCatalog*.java`、`docs/logs/2026/{执行当日}.md`、`docs/backlog/extended-roadmap.md`
+Targets: `module-cs/erp-cs-service/src/test/.../TestErpCsEntitlement*.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->、`TestErpCsServiceCatalog*.java`、`docs/logs/2026/{执行当日}.md`、`docs/backlog/extended-roadmap.md`
 Skill: `nop-testing`
 
 - Item Types: `Add | Proof`

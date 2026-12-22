@@ -13,8 +13,8 @@
 （实时核实于 2026-07-05）
 
 - **MRP 设计已规划预测来源但无实体**：`docs/design/manufacturing/mrp.md` §MRP 流程显式列出「销售预测（ErpMfgForecast）」为独立需求来源之一；`demandSource` 字典 `erp-mfg/mrp-demand-source` 已含 `FORECAST` 码值（`ErpMfgConstants.MRP_DEMAND_SOURCE_FORECAST="FORECAST"`）；但 ORM 无 `ErpMfgForecast`/`ErpMfgForecastLine` 实体（grep `ErpMfgForecast` 在 `module-manufacturing/model/app-erp-manufacturing.orm.xml` 命中 0）。
-- **MRP 引擎本期不支持 FORECAST**：`module-manufacturing/erp-mfg-service/.../mrp/DemandAggregator.java:38` 显式 Non-Goal 注释「FORECAST 来源——ORM 无 ErpMfgForecast 实体，本期不支持」；`MrpEngine.java:47` 同；`mrp.md` §实现偏离补注（plan 2237-2）记录「需求整合仅销售订单 + 安全库存 + 手工需求」。
-- **DRP 有字段无数据源**：`ErpDrpLine.forecastDemand`（DECIMAL，propId 11）字段存在；`module-drp/erp-drp-service/.../drp/DrpDemandAggregator.java:78` 将 `ctx.forecastDemand = BigDecimal.ZERO`，注释「无后端预测实体，本期默认 0（手工录入）」；`DrpEngine.java:78` 净需求公式 `safetyStock + forecastDemand − currentStock + allocatedQty − onOrderQty` 已消费该字段但恒为 0；`ErpDrpConfigs.java:13` 注释「无后端预测实体时 forecastDemand 默认 0/手工录入」。
+- **MRP 引擎本期不支持 FORECAST**：`module-manufacturing/erp-mfg-service/.../mrp/DemandAggregator.java:38` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> 显式 Non-Goal 注释「FORECAST 来源——ORM 无 ErpMfgForecast 实体，本期不支持」；`MrpEngine.java:47` 同；`mrp.md` §实现偏离补注（plan 2237-2）记录「需求整合仅销售订单 + 安全库存 + 手工需求」。
+- **DRP 有字段无数据源**：`ErpDrpLine.forecastDemand`（DECIMAL，propId 11）字段存在；`module-drp/erp-drp-service/.../drp/DrpDemandAggregator.java:78` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> 将 `ctx.forecastDemand = BigDecimal.ZERO`，注释「无后端预测实体，本期默认 0（手工录入）」；`DrpEngine.java:78` 净需求公式 `safetyStock + forecastDemand − currentStock + allocatedQty − onOrderQty` 已消费该字段但恒为 0；`ErpDrpConfigs.java:13` 注释「无后端预测实体时 forecastDemand 默认 0/手工录入」。
 - **CRM 销售预测已存在但语义不匹配**：`ErpCrmForecast`/`ErpCrmForecastLine`（plan 0700-1）为金额/分类/owner 维度的销售预测（COMMIT/UPSIDE/BEST_CASE，按金额），非「产品×数量×时间桶」的运营需求预测，不能直接作为 MRP/DRP 单位级需求来源。
 - **既有需求整合扩展点**：MRP `DemandAggregator` 与 DRP `DrpDemandAggregator` 均为纯聚合类，新增来源即在这两个聚合器加查询分支。
 - **codegen 链可用**：18 域 codegen + 冒烟测试全 done（`crud-roadmap.md`），新增实体经 `module-manufacturing/model/app-erp-manufacturing.orm.xml` 加性追加 + 重新 codegen 即可生成 dao/meta/CRUD。
@@ -88,7 +88,7 @@ Exit Criteria:
 ### Phase 2 - MRP DemandAggregator 接入 FORECAST 来源
 
 Status: completed
-Targets: `module-manufacturing/erp-mfg-service/.../mrp/DemandAggregator.java`；`ErpMfgForecastBizModel`（approve 状态机）；`IErpMfgForecastBiz`
+Targets: `module-manufacturing/erp-mfg-service/.../mrp/DemandAggregator.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->；`ErpMfgForecastBizModel`（approve 状态机）；`IErpMfgForecastBiz`
 Skill: `nop-backend-dev`
 
 - Item Types: `Add`
@@ -108,7 +108,7 @@ Exit Criteria:
 ### Phase 3 - DRP forecastDemand 接入预测来源
 
 Status: completed
-Targets: `module-drp/erp-drp-service/.../drp/DrpDemandAggregator.java`；`ErpDrpConfigs.java`；跨域消费契约（声明于 drp-dao 或经 service-helper 范式）
+Targets: `module-drp/erp-drp-service/.../drp/DrpDemandAggregator.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->；`ErpDrpConfigs.java`；跨域消费契约（声明于 drp-dao 或经 service-helper 范式）
 Skill: `nop-backend-dev`
 
 - Item Types: `Add`

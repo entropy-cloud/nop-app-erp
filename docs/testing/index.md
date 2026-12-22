@@ -11,7 +11,7 @@ Use this directory for exploratory, manual, and issue-focused testing notes that
 
 Recommended filename:
 
-- `docs/testing/2026/05-21.md`
+- `docs/testing/2026/05-21.md` <!-- doc-ref: example reason="日期测试笔记示例，非现存文件" -->
 
 生成物：
 

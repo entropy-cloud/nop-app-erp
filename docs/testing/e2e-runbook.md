@@ -33,17 +33,17 @@ npm install
 
 - 菜单资源 `component` 一律 `"FLUX"`（由 `scripts/flip-menu-to-flux.sh` 幂等强制，AMIS 不再作为目标）
 - ORM 实体一律 `ext:web-renderer="flux"`（由 `scripts/flip-orm-to-flux.sh` 幂等维护，使 codegen 生成的 `_erp-{xx}.action-auth.xml` 持久 FLUX，`mvn clean install` 不会回翻）
-- 服务器端 `nop.web.render-mode: flux`（`app-erp-all/application.yaml`）使 `PageProvider__getPage` 输出 flux JSON
+- 服务器端 `nop.web.render-mode: flux`（`app-erp-all/src/main/resources/application.yaml`）使 `PageProvider__getPage` 输出 flux JSON
 - 浏览器壳层（nop-chaos-next SPA）按 site map `pageType=flux` 路由到 `FluxRouteEntry` 渲染
 - **E2E 引擎强制**：E2E 以 flux 引擎运行（唯一渲染目标）；运行入口 `bash scripts/run-flux-test.sh`，AMIS 已无运行入口
 
 当 E2E 失败且怀疑根因在**前端渲染/控件**时，按下列三路径定位（顺序执行，勿直接在本仓库修跨仓库前端产物）：
 
-1. **怀疑 flux 控件问题 → 先在 `nop-chaos-flux` 中做测试**：控件缺字段、表达式求值（如 `${ids | split:','}`）、渲染器行为（如 bulkActions `api.data` 求值时机）、样式/交互等，一律到 `nop-chaos-flux`（兄弟目录）按其 `flux-guide/13-testing.md` 测试设施与项目自身流程先复现、先修复、先补测试。失败用例可从本项目抽取最小 flux JSON schema 到 nop-chaos-flux 的测试 fixtures。
+1. **怀疑 flux 控件问题 → 先在 `nop-chaos-flux` 中做测试**：控件缺字段、表达式求值（如 `${ids | split:','}`）、渲染器行为（如 bulkActions `api.data` 求值时机）、样式/交互等，一律到 `nop-chaos-flux`（兄弟目录）按其 ../nop-chaos-flux/flux-guide/13-testing.md 测试设施与项目自身流程先复现、先修复、先补测试。失败用例可从本项目抽取最小 flux JSON schema 到 nop-chaos-flux 的测试 fixtures。
 2. **怀疑 `nop-chaos-next`（壳层/adapter/路由/页面注入）→ 在 nop-chaos-next 中跨项目调试**：采用「跨项目 E2E 调试方案」在 `nop-chaos-next` 项目内跑本项目的 E2E——`nop-chaos-next/docs/testing/02-cross-project-e2e-debugging.md` 的核心规则：**测试必须访问 nop-chaos-next 前端端口（Vite dev server，`BASE_URL=http://localhost:4173`），由 Vite proxy 把 `/r` `/graphql` `/p/` `/f/` `/q/` 转发到 Java 后端端口 8080**；绝不能把测试直接指向后端端口。用例：`fl 控件怀疑被排除 → 走此路径验证壳层渲染/适配器/路由逻辑。
 3. **诊断已清楚、需要让修改生效 → 执行统一重建脚本** `scripts/rebuild-flux-chain.sh`：从 flux 打包（nop-chaos-flux `build`+`pack:release`）→ nop-chaos-next 打包（`pnpm build`）→ 同步 `sync-site.sh` 到 nop-entropy `nop-web-site` 资源 → reinstall `nop-web-site`（Maven）→ 重建 ERP runner jar，必要时直接执行本脚本实现前端更新；支持 `--skip-flux` / `--skip-next` / `--skip-erp` 分段跳过。
 
-> **跨仓库操作原则（强制）**：可以在 `nop-chaos-flux`（兄弟目录）**增加测试/复现用例**（按其 `flux-guide/13-testing.md` 测试设施与项目自身流程）；但原则上**不修改 nop-chaos-flux / nop-chaos-next / nop-entropy 的代码**，除非万不得已或确认为明确 bug——此时按 `docs/context/ai-autonomy-policy.md` 保护区域「外部仓库代码（ask first）」执行。
+> **跨仓库操作原则（强制）**：可以在 `nop-chaos-flux`（兄弟目录）**增加测试/复现用例**（按其 ../nop-chaos-flux/flux-guide/13-testing.md 测试设施与项目自身流程）；但原则上**不修改 nop-chaos-flux / nop-chaos-next / nop-entropy 的代码**，除非万不得已或确认为明确 bug——此时按 `docs/context/ai-autonomy-policy.md` 保护区域「外部仓库代码（ask first）」执行。
 
 ### flux 页面静态门禁：导出 + 编译验证（写 E2E 之前的独立轴）
 
@@ -53,7 +53,7 @@ npm install
 npm run validate:flux
 ```
 
-一条命令完成：① `mvn -pl app-erp-all test -Dtest=ErpAllFluxPagesTest` 以 flux 模式把全部 enabled modules 页面（当前 999 页，其中 ERP 855）导出到 `app-erp-all/target/flux-pages/`（含 `manifest.json`，导出语义与生产 `PageProvider__getPage` 一致，含 flux.yaml 回退）；② 校验兄弟仓 nop-chaos-flux dist 就绪；③ 用 flux 编译器（`validateSchema` + `compile`）批量校验导出产物，报告落 `_tmp/flux-page-validation-report.json`。退出码 0=全部通过 / 1=存在 error 级发现 / 2=环境错误。架构契约与发现分级见 `docs/architecture/flux-page-export-and-validation.md`；手写 flux.yaml 孪生页面的「导出 == 生产 getPage」等价性由导出测试内置断言守护。新增页面后若怀疑 schema 不合 flux 约束（未知 renderer type、表达式编译失败、属性枚举越界等），先跑本门禁再写浏览器用例。
+一条命令完成：① `mvn -pl app-erp-all test -Dtest=ErpAllFluxPagesTest` 以 flux 模式把全部 enabled modules 页面（当前 999 页，其中 ERP 855）导出到 `app-erp-all/target/flux-pages/`（含 `manifest.json`，导出语义与生产 `PageProvider__getPage` 一致，含 flux.yaml 回退）；② 校验兄弟仓 nop-chaos-flux dist 就绪；③ 用 flux 编译器（`validateSchema` + `compile`）批量校验导出产物，报告落 `_tmp/flux-page-validation-report.json` <!-- doc-ref: example reason="运行期产物，不入仓库" -->。退出码 0=全部通过 / 1=存在 error 级发现 / 2=环境错误。架构契约与发现分级见 `docs/architecture/flux-page-export-and-validation.md`；手写 flux.yaml 孪生页面的「导出 == 生产 getPage」等价性由导出测试内置断言守护。新增页面后若怀疑 schema 不合 flux 约束（未知 renderer type、表达式编译失败、属性枚举越界等），先跑本门禁再写浏览器用例。
 
 > **m2 新鲜度警示**：`-pl app-erp-all` 消费本地 m2 中的模块 jar 而非工作树源码——修改任何模块的 `*.page.yaml`/`*.flux.yaml` 后，须先 `mvn -pl <该模块> install -DskipTests`（或全量构建）再跑本门禁，否则验证的是陈旧页面（历史教训：2026-08-30 结束审计以此击穿过一次绿色声明，见 plan 2026-08-30-1126-1「结束审计整改」）。源清单对账口径须排除 target 副本：`find module-* -path '*src/main/resources/_vfs*' -name '*.page.yaml' | wc -l`。
 
@@ -180,7 +180,7 @@ java -Dfile.encoding=UTF8 \
      -jar app-erp-all/target/app-erp-all-1.0-SNAPSHOT-runner.jar
 ```
 
-- **生产安全**：自 plan `2026-08-31-1143-1-app-erp-all-default-seed-loading` 用户裁决起，`app-erp-all/application.yaml` 含 `init-database-data: true`（默认开启 seed 装载，1143-1 裁决指针；见下方「种子库启动」与 L189 注记）——生产隔离经部署侧 profile/环境变量覆盖控制，seed 仅经上述 JVM 属性 / webServer 显式触发为补充手段。
+- **生产安全**：自 plan `2026-08-31-1143-1-app-erp-all-default-seed-loading` 用户裁决起，`app-erp-all/src/main/resources/application.yaml` 含 `init-database-data: true`（默认开启 seed 装载，1143-1 裁决指针；见下方「种子库启动」与 L189 注记）——生产隔离经部署侧 profile/环境变量覆盖控制，seed 仅经上述 JVM 属性 / webServer 显式触发为补充手段。
 - **种子范围**：核心主数据（bootstrap）+ P2P/O2C 最小连通交易单据集（含已过账财务产物）+ 运营域（库存/资产/项目）最小连通集 + 制造域最小连通集（work_order/cost_variance/forecast/forecast_line）+ 维护+质量域最小连通集（equipment/schedule/request/downtime_entry/visit/visit_task/spare_part_usage/inspection/non_conformance/action）+ CRM/CS/HR 最小连通集（stage/lead/forecast·line/ticket_type/ticket/survey/department/employee/salary_simulation·item_adj + 员工型 partner 追加 + ar_ap_item EMPLOYEE_ADVANCE/EXPENSE_CLAIM 追加）+ 质量域 SPC 最小连通集（spc_chart/spc_sample/spc_capability + non_conformance SPC 追加）+ 制造域工作中心配置链+crp_load 最小连通集（workcenter/workcenter_calendar/workcenter_capacity/crp_load）。核心域看板/报表/CRUD 列表经 GraphQL 证实数据非空；交易数据已使 finance/sales/purchase 域 KPI 数值非空（采购额/销售额/收入/净利润可观测）；运营域数据已使 inventory/assets/projects 域 KPI 非空（库存总值/资产原值+折旧/项目数+已发生成本+毛利率可观测）；制造域数据已使 manufacturing 域看板 4 KPI + production-variance/forecast-variance 报表 + crp-load 负荷报表非空（在制工单数/完工量/齐套待产/准时率/状态分布/产出趋势/工单延期预警 + 工作中心负荷/产能/负荷率可观测，crp-load 由 0628-1 解除空集）；维护+质量域数据已使 maintenance/quality 域看板 `getDashboardKpi` + 4 报表 + 3 预警非空（设备总数/运行数/待处理请求/本期维护访问/质检数/合格率/不合格数/开放 NCR/停机预警/维护逾期/CAPA 逾期可观测）；质量域 SPC 数据已使 quality 域看板 `getSpcOutOfControlWarning` 三计数器（outOfControlChartCount/inadequateCapabilityCount/openSpcNcrCount）非空（SPC 失控图/能力不足图/待处置 SPC NCR 可观测，解除 0930-2/0930-3 SPC Deferred）；CRM/CS/HR 域数据已使三域 5 报表非空（线索漏斗 leadCount/expectedRevenue、预测准确率 commitAmount/lineCount、工单 SLA/CSAT 命中率与均分、薪酬模拟差异+部门小计、员工净余额可观测）。其余扩展域交易单据未 seed（logistics/b2b/contract/drp/aps，Non-Goal，按域逐批补充）。
 - 机制详情（主数据门控/非幂等/列映射/平台 bug 修复 见 `docs/analysis/2026-07-08-1234-1-seed-data-table-column-map.md`；交易单据表清单/列映射/拓扑序/范围裁决 见 `docs/analysis/2026-07-08-1445-1-transaction-seed-table-map.md`；运营域表清单/列映射/拓扑序/范围裁决 见 `docs/analysis/2026-07-08-2210-1-operational-domain-seed-table-map.md`；制造域表清单/列映射/拓扑序/范围裁决 见 `docs/analysis/2026-07-09-0930-1-manufacturing-seed-table-map.md`；维护+质量域表清单/列映射/拓扑序/范围裁决 见 `docs/analysis/2026-07-09-0930-2-maintenance-quality-seed-table-map.md`；CRM/CS/HR 域表清单/列映射/拓扑序/范围裁决 见 `docs/analysis/2026-07-09-1045-1-crm-cs-hr-seed-table-map.md`；制造域工作中心配置链+crp_load 表清单/列映射/拓扑序/范围裁决/期望值派生 见 `docs/analysis/2026-07-09-0628-1-crp-load-seed-table-map.md`）。
 
@@ -435,7 +435,7 @@ master-data ErpMdPartner 经 `runCrudWriteCycle`（GraphQL 层）+ `runAmisFormW
 
 ### enforcement 拒绝形状表征（P2.4 运行时已确认，2026-08-10）
 
-经平台源 + `docs-for-ai/02-core-guides/auth-and-permissions.md` 表征 + **P2.4 dry-run 运行时确认**（`tests/e2e/negative/p2.4-proof-b.smoke.spec.ts` 实测 `role-restricted` 调 `ErpFinBadDebt__writeOff` 拒绝信封）：
+经平台源 + `../nop-entropy/docs-for-ai/02-core-guides/auth-and-permissions.md` 表征 + **P2.4 dry-run 运行时确认**（`tests/e2e/negative/p2.4-proof-b.smoke.spec.ts` 实测 `role-restricted` 调 `ErpFinBadDebt__writeOff` 拒绝信封）：
 
 - **动作级 enforcement 拒绝**：`GraphQLActionAuthChecker.checkAuth`（顶层 action 于 `GraphQLActionAuthChecker.java:102`）抛 `NopException(AuthApiErrors.ERR_AUTH_NO_PERMISSION)` = `nop.err.auth.no-permission`，默认 message「没有访问权限」（i18n）。
 - **GraphQL 序列化形状**：HTTP status **恒 200**（`GraphQLWebService.runGraphQL` 硬编码 200，**非 403**——401 仅认证失败 `nop.err.auth.not-authorized`，与授权拒绝不同源）。body：
@@ -470,7 +470,7 @@ setup 为 spec-internal 内联最小链（employee + ACTIVE EmploymentContract +
 
 action-auth 从声明层推进到强制执行层的**dry-run 中间门控**——首次翻启 `enable-action-auth=true`（仅 action-auth，data-auth 留 E2.1），建立 admin ON 回归基线 + 受限账号 403 影响面清单（E1 进入门）。
 
-**翻启位置**：`app-erp-all/application.yaml` `%test` 块 L62 `enable-action-auth: false → true`（单行 config 变量）。%test 块经 `-Dquarkus.profile=test`（P2.2a 已在 webServer.command + `_tmp-server.sh` 两处同步）在 E2E 运行时激活，翻启即生效无需改启动命令。data-auth 双开关 + role-row-filter 保持 false（归 E2.1）。
+**翻启位置**：`app-erp-all/src/main/resources/application.yaml` `%test` 块 L62 `enable-action-auth: false → true`（单行 config 变量）。%test 块经 `-Dquarkus.profile=test`（P2.2a 已在 webServer.command + `_tmp-server.sh` 两处同步）在 E2E 运行时激活，翻启即生效无需改启动命令。data-auth 双开关 + role-row-filter 保持 false（归 E2.1）。
 
 **admin/restricted 双轨验证范式**：
 - **admin 正向基线**（fold P2.2a Deferred skip-check live 充分性）：fresh-DB server action-auth ON，admin（nop）跑代表集（crud + dashboards + reports + business-actions），断言三元组 parity（total/passed/已知豁免）零新增失败 = skip-check 在 live action-auth 下真正放行 admin（`DefaultActionAuthChecker.isPermitted` + `SiteMapProviderImpl.filterAllowedMenu` 两路径）。

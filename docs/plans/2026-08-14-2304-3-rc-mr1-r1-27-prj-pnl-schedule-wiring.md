@@ -92,7 +92,7 @@ Skill: `nop-backend-dev`
       - Skill: `nop-backend-dev`
 - [x] `Fix` **null ctx 兜底**：helper 内 `serviceContext == null → new ServiceContextImpl()` 兜底（`recalculateOne(projectId, ctx)` 入口判空；`refreshPnl(projectId, null, null, svcCtx)` 经 BizProxy 代理需非 null ctx——R1.23 缺陷回归收口，Phase 3 批任务真实执行证实不 NPE）。
       - Skill: `nop-backend-dev`
-- [x] `Fix` **helper bean 注册**（F1=A）：新增 `ErpPrjProjectPnlCalcHelper`（`module-projects/erp-prj-service/.../job/`，镜像 R1.23 `ErpCrmLeadScoringRecalcHelper`）在 `app-service.beans.xml` 显式注册（`erpPrjProjectPnlCalcHelper` bean id = 简单名，batch.xml `inject` 直接命中）。
+- [x] `Fix` **helper bean 注册**（F1=A）：新增 `ErpPrjProjectPnlCalcHelper`（`module-projects/erp-prj-service/.../job/` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->，镜像 R1.23 `ErpCrmLeadScoringRecalcHelper`）在 `app-service.beans.xml` 显式注册（`erpPrjProjectPnlCalcHelper` bean id = 简单名，batch.xml `inject` 直接命中）。
       - Skill: `nop-backend-dev`
 - [x] `Fix` `ErpPrjConstants`/`ErpPrjConfigs`：config key 由 dead 转活跃——`CONFIG_PNL_CALC_CRON`/`CONFIG_PNL_AUTO_CALC_ENABLED` javadoc 更新说明消费点（job.yaml + helper）；`ErpPrjConfigs` 增 `DEFAULT_PNL_CALC_CRON = "0 0 1 * * ?"` + `pnlCalcCron()` 默认值改由该常量提供（显式置空=禁用「空值=跳过」语义，对齐 job.yaml cronExpr @cfg 默认）。
       - Skill: `nop-backend-dev`

@@ -61,7 +61,7 @@
 ### Phase 1 - ErpSalOrder docStatus Bean（M2.10）
 
 Status: completed
-Targets: `module-sales/erp-sal-service/src/main/java/app/erp/sal/service/statemachine/ErpSalOrderDocumentStateMachine.java`、`.../beans/app-service.beans.xml`、`.../processor/ErpSalOrderCancelProcessor.java`、`module-sales/erp-sal-service/src/test/.../TestErpSalOrderDocumentStateMachineMatrix.java`
+Targets: `module-sales/erp-sal-service/src/main/java/app/erp/sal/service/statemachine/ErpSalOrderDocumentStateMachine.java`、`.../beans/app-service.beans.xml`、`.../processor/ErpSalOrderCancelProcessor.java`、`module-sales/erp-sal-service/src/test/.../TestErpSalOrderDocumentStateMachineMatrix.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->
 Skill: `nop-backend-dev` + `nop-testing`
 
 - Item Types: `Add | Decision | Proof`

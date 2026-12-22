@@ -84,7 +84,7 @@ AI 编写或修改的文档（包括 owner docs）不能作为放宽自主权、
 
 **外部仓库代码边界**（nop-chaos-flux / nop-chaos-next / nop-entropy）：
 
-- 一般情况可以在 `nop-chaos-flux` 等兄弟仓库**增加测试/复现用例**（按各自项目自身流程，如 nop-chaos-flux 的 `flux-guide/13-testing.md` 测试设施）；
+- 一般情况可以在 `nop-chaos-flux` 等兄弟仓库**增加测试/复现用例**（按各自项目自身流程，如 nop-chaos-flux 的 ../nop-chaos-flux/flux-guide/13-testing.md 测试设施）；
 - **修改这些仓库的代码**须经 `auto + dual-agent-approval`：跨仓库 plan + 两个独立子 agent 分别检查批准（fresh session），批准记录落盘计划文件。
 
 ## 待办事项选择规则

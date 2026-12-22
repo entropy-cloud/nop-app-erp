@@ -231,7 +231,7 @@ Closure Audit Evidence:
 - Auditor / Agent: 独立结束审计子代理（新会话，冷重播无执行者上下文）
 - Audit Scope: 全计划重读 + Exit Criteria vs 实时仓库 grep/glob/read 核实 + 反空壳检查 + 五点一致性 + Deferred 诚实性 + 文档同步。
 - Evidence: 
-  - Phase 1: `module-assets/model/app-erp-assets.orm.xml`（+ErpAstSplitLine/+ErpAstMergeLine/+DISPOSED/+allocation-method 字典）、`module-finance/.../ErpFinBusinessType.java`（+ASSET_SPLIT(440)/+ASSET_MERGE(450)）、`module-finance/model/app-erp-finance.orm.xml` + `business-type.dict.yaml`（双类型字典同步）、生成 `_ErpFinDaoConstants` 常量。
+  - Phase 1: `module-assets/model/app-erp-assets.orm.xml`（+ErpAstSplitLine/+ErpAstMergeLine/+DISPOSED/+allocation-method 字典）、`module-finance/.../ErpFinBusinessType.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（+ASSET_SPLIT(440)/+ASSET_MERGE(450)）、`module-finance/model/app-erp-finance.orm.xml` + `business-type.dict.yaml`（双类型字典同步）、生成 `_ErpFinDaoConstants` 常量。
   - Phase 2: `ErpAstSplitProcessor` + `AssetSplitPostingDispatcher` + `AssetSplitAcctDocProvider` + `IErpAstSplitBiz.cancel` + `ErpAstSplit.xbiz` + `app-service.beans.xml` 注册；`ErpAstErrors` +7 拆分 ErrorCode；`ErpAstConstants` +DISPOSED/allocation-method/4 配置键/5 billData 行键。
   - Phase 3: `ErpAstMergeProcessor` + `AssetMergePostingDispatcher` + `AssetMergeAcctDocProvider` + `IErpAstMergeBiz.cancel` + `ErpAstMerge.xbiz`；`ErpAstErrors` +7 合并 ErrorCode。
   - Phase 4: `TestErpAstSplitMerge`（8 cases 全绿）；`docs/logs/2026/07-07.md` 条目；`docs/backlog/extended-roadmap.md` 2.5d done；`docs/design/assets/split-merge.md` 实现注记节（实体命名漂移修正 + DISPOSED/双类型/舍入 Decision + 不可逆契约遵守声明 + Non-Goal 边界表）。

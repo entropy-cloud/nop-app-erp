@@ -89,7 +89,7 @@ Skill: `nop-frontend-dev`
 
 - `ErpB2bPartnerProfile.view.xml`：重复 `<col id="partnerId">`（line 11/12，预存重复，2256-2 前即为双 partnerName）→ 移除冗余一条（保留带 label 的）。
 - `ErpMfgSubcontractOrder.view.xml`：发料/收货参数 dialog（issueMaterials/receiveFinished，无 objMeta 绑定）的 3 个参数 cell（sourceWarehouseId/receivedQty/destWarehouseId）缺 `custom="true"` → 报 cell-not-prop。按 ErpHrRecruitment 的 scheduleInterview 范式补 `custom="true"`。此为预存缺陷（非 2256-2），此前 validateAllPages 从未启用故未暴露。
-- 为非失败式一次性枚举全部页面错误，新增诊断测试 `app-erp-all/.../ErpAllWebPagesCollectTest.java`（validateAllPages 的 try/catch 全量收集版，报告所有 col/cell-not-prop + 重复，非 fail-fast）。保留为可复用页面回归诊断。
+- 为非失败式一次性枚举全部页面错误，新增诊断测试 `app-erp-all/.../ErpAllWebPagesCollectTest.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（validateAllPages 的 try/catch 全量收集版，报告所有 col/cell-not-prop + 重复，非 fail-fast）。保留为可复用页面回归诊断。
 
 Exit Criteria:
 

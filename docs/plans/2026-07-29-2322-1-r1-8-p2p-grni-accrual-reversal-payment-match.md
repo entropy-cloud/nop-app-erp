@@ -9,7 +9,7 @@
 ## Current Baseline
 
 - **GRNI 暂估应付冲回缺失**（P1-MA2-001）：P2P「先入库后开票」黄金路径中，`receive` 生成 `PURCHASE_INPUT` 凭证（借 1401 存货 / 贷 2202 暂估应付），`invoice` 生成 `AP_INVOICE` 凭证（借 1403 在途物资 + 借 2221 进项税 / 贷 2202 应付）。两张凭证均贷 2202 → GL 2202 双计（暂估 + 正式应付）；1403 在途物资与 1401 库存商品双计存货；无自动冲回分录清理暂估侧。辅助账层 `ErpFinArApItem` 不受影响（`ErpFinArApItemGenerator.resolveProfile` 明确不处理 `PURCHASE_INPUT`）。owner doc `returns.md §暂估应付冲减` 仅在退货链实现冲回，正向 receive→invoice 冲回未实现。
-- **付款核销缺三单匹配完成态复核**（P1-MA2-003）：`PaymentSettler.settle`（`module-purchase/erp-pur-service/.../service/entity/PaymentSettler.java`）仅校验发票 `approveStatus=APPROVED`，不复核三单匹配完成态。非严格默认模式（match=warn+放行）下价格严重超容差发票 APPROVED 后付款核销无二次门禁。owner doc `three-way-match.md §匹配时机:48`「付款前最终校验：付款核销时确认发票已完成三单匹配」未落实。
+- **付款核销缺三单匹配完成态复核**（P1-MA2-003）：`PaymentSettler.settle`（`module-purchase/erp-pur-service/.../service/entity/PaymentSettler.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->）仅校验发票 `approveStatus=APPROVED`，不复核三单匹配完成态。非严格默认模式（match=warn+放行）下价格严重超容差发票 APPROVED 后付款核销无二次门禁。owner doc `three-way-match.md §匹配时机:48`「付款前最终校验：付款核销时确认发票已完成三单匹配」未落实。
 - **owner doc 漂移**（P2-MA2-006，watch-only）：owner doc `returns.md §红字发票处理` 描述「已开票退货→红字 ErpPurInvoice」流程；实现以 `PURCHASE_RETURN` 过账 + 负 `ArApItem` credit memo 替代（功能等价于 AP 余额回减，但 GL 冲暂估侧非 formal 侧）。
 - **验证基线**：`mvn clean install -DskipTests` 全绿（154 模块）；`mvn test` 全绿。P2P E2E（`TestErpPurProcureToPayEnd`/`TestErpPurReturnRefundEndToEnd`）均单币种。
 

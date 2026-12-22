@@ -16,7 +16,7 @@
 
 **Q7 现状（Q0 README §范围矩阵 §Q7 + 2026-08-02 实仓复核）**：
 - **无 `observability.md`**——2026-08-02 复核 `ls docs/architecture/quality-engineering/observability.md` → NOT FOUND（Phase 1 设计文档尚未编写）。
-- **全仓零可观测性基础设施**——2026-08-02 复核 `rg -il "micrometer|prometheus|opentelemetry|otel" --glob '*.java'` → **仅 1 文件命中**：`module-finance/erp-fin-service/.../ErpFinPostingMetrics.java`，且命中原因是 javadoc 注释（line 18：「残留风险……进程重启采样清零、无历史趋势——生产趋势须接 Micrometer + 时序库（Follow-up）」）。其 import 仅 `io.nop.api.core.time.CoreMetrics`（Nop 平台进程内 ring-buffer 计时，重启即失）+ 进程内 traceId。**无 Micrometer/Prometheus/OTel 实际依赖**。
+- **全仓零可观测性基础设施**——2026-08-02 复核 `rg -il "micrometer|prometheus|opentelemetry|otel" --glob '*.java'` → **仅 1 文件命中**：`module-finance/erp-fin-service/.../ErpFinPostingMetrics.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->，且命中原因是 javadoc 注释（line 18：「残留风险……进程重启采样清零、无历史趋势——生产趋势须接 Micrometer + 时序库（Follow-up）」）。其 import 仅 `io.nop.api.core.time.CoreMetrics`（Nop 平台进程内 ring-buffer 计时，重启即失）+ 进程内 traceId。**无 Micrometer/Prometheus/OTel 实际依赖**。
 - **app-erp 根 pom 零可观测性依赖**——2026-08-02 复核 `rg "quarkus|micrometer|prometheus|actuator" pom.xml` → 零命中（app 应用层未声明任何 metrics/health/telemetry 依赖）。
 - **关键发现（roadmap 假设校正点）**：roadmap line 789（Q7 维度说明）+ Q0 README §Q7 评估方向写「Spring Boot Actuator 引入可行性评估（nop-entropy 是否 Spring-based 可直接注入）」。**2026-08-02 实仓复核校正证据链**：(1) `app-erp-all/pom.xml:27` 聚合 `nop-quarkus-web-orm-starter` → **app-erp 运行时为 Quarkus**（决定性证据，app 自身运行时选择）；(2) nop-entropy 本身是**多目标平台**（`../nop-entropy/nop-quarkus/` 与 `../nop-entropy/nop-spring/` 模块族并存，后者 starter 含 `spring-boot-starter-actuator`，故「nop-entropy 是否 Spring-based」是伪问题）；(3) 多个 `*MetricsImpl.java` 抽象点（`BatchTaskMetricsImpl`/`JobWorkerMetricsImpl`/`TaskFlowMetricsImpl` 等）。故 Q7 Phase 1 设计文档**须校正评估方向为 Quarkus 原生扩展**（`quarkus-micrometer` / `quarkus-smallrye-health` / `quarkus-opentelemetry`），而非 Spring Boot Actuator——这是设计文档须裁决的关键技术选型校正（见 Goals）。校正**方向**有效（app-erp 运行时确为 Quarkus）；校正**证据**须用上述 app-erp 运行时选择，不得误述「nop-entropy 非 Spring-based」。
 - **业务指标现状**：仅 `ErpFinPostingMetrics` 进程内 ring-buffer（过账延迟采样，重启即失）；无期间结账耗时 / 并发冲突率 / posting-exception 堆积量 / 业务成功率等指标的持久化或导出。
@@ -47,7 +47,7 @@
 ## Task Route
 
 - Type: `app-layer design change`（产出 `docs/architecture/quality-engineering/observability.md` 稳定架构 owner doc；MQ 文档先行工作流 Phase 1）。
-- Owner Docs: `docs/architecture/quality-engineering/README.md`（Q0 范围矩阵 + 候选排除裁决）；roadmap §Milestone MQ Q7（line 680 + 789）；`module-finance/erp-fin-service/.../ErpFinPostingMetrics.java`（现状证据）；`../nop-entropy/docs-for-ai/`（平台 metrics/运行时机制权威参考）；`../nop-entropy/nop-quarkus/`（Quarkus 集成层评估）。
+- Owner Docs: `docs/architecture/quality-engineering/README.md`（Q0 范围矩阵 + 候选排除裁决）；roadmap §Milestone MQ Q7（line 680 + 789）；`module-finance/erp-fin-service/.../ErpFinPostingMetrics.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（现状证据）；`../nop-entropy/docs-for-ai/`（平台 metrics/运行时机制权威参考）；`../nop-entropy/nop-quarkus/`（Quarkus 集成层评估）。
 - Skill Selection Basis: AGENTS.md 强制技能扫描完成。本工作面为架构设计文档编写 + 平台运行时机制调研——不写 BizModel/Processor（`nop-backend-dev` 不匹配）、不写 view.xml（`nop-frontend-dev` 不匹配）、不写测试类（`nop-testing` 不匹配）、非 bug 调试（`nop-debugging` 不匹配）。Skill: **none**（设计/调研文档；技能选择工作方法而非业务真相，无可复用技能匹配）。
 
 ## Infrastructure And Config Prereqs

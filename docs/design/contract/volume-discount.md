@@ -1,3 +1,4 @@
+<!-- timeliness: allow reason="规范性机制文档内嵌 gotcha/演进时间线，与机制正文强耦合；历史条目经 WI17 盘点豁免，时间线正文不可迁移（迁移会断开机制上下文）" -->
 # 合同批量折扣与返利设计
 
 ## 目的
@@ -175,7 +176,7 @@
 >（与退货红字模式、PaymentSettler negate 模式一致）。
 >
 > **时点语义注记（2026-08-25，plan 0330-3 分诊确认）**：`postSettlement` 时点**不产凭证**——
-> 负额发票以 DRAFT/UNSUBMITTED 生成（O-4 架构豁免 `architecture/posting-exemptions.md`
+> 负额发票以 DRAFT/UNSUBMITTED 生成（O-4 架构豁免 `docs/architecture/posting-exemptions.md`
 > §ErpCtRebateSettlementBizModel：须人工审核后提交审批，successor 收敛条件 = purchase/sales
 > 提供 purpose-built `createCreditMemo`），红字凭证在贷项发票**后续**经标准审批过账时产生；
 > 计提翻转 = `isSettled=true + settledDate` 标记（不在计提行上取负金额）；结算单状态机
@@ -281,7 +282,7 @@
 
 ## 参考
 
-- `contract/README.md`（合同实体）
+- `docs/design/contract/README.md`（合同实体）
 - `docs/design/purchase/README.md`（采购订单引用合同行）
 - `docs/design/sales/README.md`（销售订单引用合同行）
 - `docs/design/finance/posting.md`（信用单过账）

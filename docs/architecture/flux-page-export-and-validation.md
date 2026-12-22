@@ -1,3 +1,4 @@
+<!-- timeliness: allow reason="规范性机制文档内嵌 gotcha/演进时间线，与机制正文强耦合；历史条目经 WI17 盘点豁免，时间线正文不可迁移（迁移会断开机制上下文）" -->
 # Flux 页面批量导出与编译验证工具链（跨仓库设计）
 
 > 维护目的：定义一套**通用**的「把应用全部页面导出为 flux 页面 JSON，再用 JS 工具验证其符合 flux 框架编译要求」的工具链。工具实现分布在 nop-entropy（Java 导出）与 nop-chaos-flux（JS 验证），nop-app-erp 作为首个接入方与验证场。
@@ -10,11 +11,11 @@ nop-app-erp 的页面模型是 `.page.yaml`（内嵌 AMIS 语义 DSL），flux-o
 
 当前缺口：
 
-1. **已有导出能力只有「demo 级」编排**。`PageProvider.renderPagesTo(PageRenderOptions, File)`（`nop-entropy/nop-frontend-support/nop-web/.../page/PageProvider.java:113`）具备批量渲染能力，`nop-runner/nop-cli/demo/scripts/render-pages.xrun` 是其唯一脚本调用方（`TestNopCli.testRenderPages`/`testParameter` 在 CI 中执行该脚本），`docs/dev-guide/cli.md` 亦文档化此用法。但该路径不处理 render-mode 切换与缓存清理、不产出 manifest、失败即中断、options 由调用方散装拼装——不构成可复用的「导出工具」。
+1. **已有导出能力只有「demo 级」编排**。`PageProvider.renderPagesTo(PageRenderOptions, File)`（`nop-entropy/nop-frontend-support/nop-web/.../page/PageProvider.java:113`）具备批量渲染能力，`nop-runner/nop-cli/demo/scripts/render-pages.xrun` 是其唯一脚本调用方（`TestNopCli.testRenderPages`/`testParameter` 在 CI 中执行该脚本），nop-entropy 平台 CLI（`../nop-entropy/nop-cli`，dev-guide 已随上游重组移除） 亦文档化此用法。但该路径不处理 render-mode 切换与缓存清理、不产出 manifest、失败即中断、options 由调用方散装拼装——不构成可复用的「导出工具」。
 2. **现有导出语义与生产路径存在两类偏差**：
    - **flux.yaml 回退被绕过**：flux 模式下生产路径（`PageProviderBizModel.getPage` → `PageModelLoaderFactory`）对 `*.page.yaml` 会**优先回退加载同目录同名 `*.flux.yaml`**（`PageModelLoaderFactory.java:38-46`）；而 `renderPagesTo` 直接对 VFS 找到的 page.yaml 资源调用 `loadPage`。手写 flux.yaml 的页面（本仓 31 个）导出结果将与浏览器实际收到的内容不一致。
    - **解析器选项缺省与生产相反**：`PageRenderOptions` 的 `useResolver/resolveI18n` 缺省均为 `false`，而生产 `getPage`（经 `locale|path` 组件 key，`resolveI18n=true`）恒定启用 i18n/cfg/load 解析器。缺省导出会保留未解析的 `@i18n:` 标记串（本仓 view.xml 生成链大量使用），验证对象失真。
-3. **无 JS 侧批量验证入口**。nop-chaos-flux 的 `flux-guide/scripts/validate.mjs` 已证明「Node 无浏览器批量 validateSchema」可行（该仓 `flux-guide/package.json` 的 `validate` script 以 `css-stub` loader + `env-stub` import 双桩运行），但它只扫描 flux-guide 文档内嵌代码块，不是对外部页面产物目录的通用 CLI；且其包装层对 null/非对象/未知 type 根**静默跳过**——对文档示例合理，对导出产物则是「坏页绿灯」漏洞，不可沿用。nop-chaos-next 的 `dist/sdks/` 中的 `nop-chaos-flux-0.1.0.tgz`（flux-bundle）**不导出 compiler API**（`validateSchema`/`createSchemaCompiler`），sdks 目前无法承载此验证。
+3. **无 JS 侧批量验证入口**。nop-chaos-flux 的 ../nop-chaos-flux/flux-guide/scripts/validate.mjs 已证明「Node 无浏览器批量 validateSchema」可行（该仓 ../nop-chaos-flux/flux-guide/package.json 的 `validate` script 以 `css-stub` loader + `env-stub` import 双桩运行），但它只扫描 flux-guide 文档内嵌代码块，不是对外部页面产物目录的通用 CLI；且其包装层对 null/非对象/未知 type 根**静默跳过**——对文档示例合理，对导出产物则是「坏页绿灯」漏洞，不可沿用。nop-chaos-next 的 `dist/sdks/` 中的 `nop-chaos-flux-0.1.0.tgz`（flux-bundle）**不导出 compiler API**（`validateSchema`/`createSchemaCompiler`），sdks 目前无法承载此验证。
 4. **flux 模式的「加载正确性」验证已存在，但「编译合法性」与「产物消费」缺失**。本仓 `app-erp-all` 已有 `ErpAllFluxPagesTest`（flux 模式对全部 enabled modules 页面 `getPage` 并断言零错误，基线绿）与各模块 `ErpXxxWebPagesTest`（amis 模式 `validateAllPages()`）——两者都只验证「页面能加载」，不产出可被 JS 消费的产物，也不覆盖 flux 编译约束（renderer 类型存在、表达式可编译等只有 JS 侧编译器能判定）。
 
 ## 2. 目标与非目标
@@ -90,7 +91,7 @@ nop-app-erp 的页面模型是 `.page.yaml`（内嵌 AMIS 语义 DSL），flux-o
 
 ### D3 JS 验证器放 nop-chaos-flux（而非 nop-chaos-next / nop-app-erp）
 
-**决策**：`flux-guide/scripts/validate-pages.mjs` 落在 nop-chaos-flux 仓库，与 `validate.mjs` 共享 registry 组装模块。
+**决策**：../nop-chaos-flux/flux-guide/scripts/validate-pages.mjs 落在 nop-chaos-flux 仓库，与 `validate.mjs` 共享 registry 组装模块。
 
 **理由**：
 
@@ -121,8 +122,8 @@ nop-app-erp 的页面模型是 `.page.yaml`（内嵌 AMIS 语义 DSL），flux-o
 | 项 | 约定 |
 | --- | --- |
 | 导出根目录 | `<导出模块>/target/flux-pages/`（ERP：`app-erp-all/target/flux-pages/`） |
-| 页面文件路径 | 资源完整路径映射：`/erp/pur/pages/ErpPurOrder/main.page.yaml` → `target/flux-pages/erp/pur/pages/ErpPurOrder/main.page.json`（无前导斜杠，扩展名复合替换为 `.json`） |
-| manifest | `target/flux-pages/manifest.json`（D2 结构） |
+| 页面文件路径 | 资源完整路径映射：`/erp/pur/pages/ErpPurOrder/main.page.yaml` → `target/flux-pages/erp/pur/pages/ErpPurOrder/main.page.json` <!-- doc-ref: external reason="构建产物，不落仓库" -->（无前导斜杠，扩展名复合替换为 `.json`） |
+| manifest | `target/flux-pages/manifest.json` <!-- doc-ref: external reason="构建产物，不落仓库" -->（D2 结构） |
 | JS 验证默认 pattern | 目录递归 `**/*.page.json` |
 | 验证报告 | 可选 `--report=<file>`（JSON：files/validated/errors/warnings/perFile[]） |
 
@@ -142,7 +143,7 @@ nop-app-erp 的页面模型是 `.page.yaml`（内嵌 AMIS 语义 DSL），flux-o
 
 ### D7 已知语义噪音的预处理（xui:* 与运行时命名空间）
 
-导出的页面 JSON 可能含 `xui:roles`（`transformPermissions` 在配置了 `rolePermissionMapping` 时注入；ERP 聚合导出环境实测 9 个页面出现）等**壳层约定键**。它们由 nop-chaos-next 壳层的页面加载期转换消费（`packages/amis-core/src/page/transform.ts` 的 `transformPageJson`：读取 `xui:roles` 过滤节点、`xui:component` 展开替换节点），不是 flux compiler 的已知属性，裸校验会产生误报（`validate.mjs` 对文档示例直接跳过含此类键的块）。验证器采用**预处理剥离 `xui:*` 键**后校验（一次性深遍历删除），并在报告中注明剥离计数。注意 `xui:component` 剥离后验证对象与生产行为存在差异（壳层会展开该节点），若导出产物中出现 `xui:component`，按 Phase 4 证据决定是否改为展开语义。`$slot.*`/`$Arr.*` 引用是合法的运行时命名空间，不做跳过（若实测出现误报再按证据窄化处理并记录）。
+导出的页面 JSON 可能含 `xui:roles`（`transformPermissions` 在配置了 `rolePermissionMapping` 时注入；ERP 聚合导出环境实测 9 个页面出现）等**壳层约定键**。它们由 nop-chaos-next 壳层的页面加载期转换消费（../nop-chaos-flux/packages/amis-core/src/page/transform.ts <!-- doc-ref: external reason="nop-chaos-flux 历史路径" --> 的 `transformPageJson`：读取 `xui:roles` 过滤节点、`xui:component` 展开替换节点），不是 flux compiler 的已知属性，裸校验会产生误报（`validate.mjs` 对文档示例直接跳过含此类键的块）。验证器采用**预处理剥离 `xui:*` 键**后校验（一次性深遍历删除），并在报告中注明剥离计数。注意 `xui:component` 剥离后验证对象与生产行为存在差异（壳层会展开该节点），若导出产物中出现 `xui:component`，按 Phase 4 证据决定是否改为展开语义。`$slot.*`/`$Arr.*` 引用是合法的运行时命名空间，不做跳过（若实测出现误报再按证据窄化处理并记录）。
 
 ## 5. Java 导出工具详细设计（nop-entropy）
 
@@ -154,7 +155,7 @@ nop-app-erp 的页面模型是 `.page.yaml`（内嵌 AMIS 语义 DSL），flux-o
 | J2 | 新增 `WebPageExporter` + `PageExportOptions`（生产语义缺省，见 D1.2/D2；含 manifest 与失败收集） | Add | `io.nop.web.page` |
 | J3 | 升级 `nop-runner/nop-cli/demo/scripts/render-pages.xrun` 为 exporter 薄包装（**改造既有 demo 脚本而非另立新脚本**，避免双轨漂移；`TestNopCli.testRenderPages`/`testParameter` 随脚本走） | Add/Refactor | `nop-runner/nop-cli/demo/scripts/` |
 | J4 | 单元/集成测试：flux 回退等价、manifest 结构、失败收集、`TestNopCli` 既有渲染脚本测试回归 | Add | `nop-web/src/test/` + `nop-cli-core` 既有测试复跑 |
-| J5 | `docs/dev-guide/cli.md` 更新（xrun 实参数、render-mode、manifest、classpath 要求） | Add | 文档 |
+| J5 | nop-entropy 平台 CLI（`../nop-entropy/nop-cli`，dev-guide 已随上游重组移除） 更新（xrun 实参数、render-mode、manifest、classpath 要求） | Add | 文档 |
 | J6 | `ai-dev/logs/` 日志（引用本仓跨仓计划路径；说明跨仓主计划挂 ERP 仓、熵仓不另建仓内计划） | Add | nop-entropy 自身规范 |
 
 ### 5.2 API 草案
@@ -192,8 +193,8 @@ public class WebPageExporter {
 
 | # | 变更 | 类型 | 位置 |
 | --- | --- | --- | --- |
-| S1 | 抽取 `flux-guide/scripts/flux-registry.mjs`（registry 组装 + stubs 说明），`validate.mjs` 改为复用 | Add/Refactor | flux-guide/scripts/ |
-| S2 | 新增 `flux-guide/scripts/validate-pages.mjs`（通用 CLI，契约见 §6.2） | Add | 同上 |
+| S1 | 抽取 ../nop-chaos-flux/flux-guide/scripts/flux-registry.mjs <!-- doc-ref: external reason="nop-chaos-flux 历史路径" -->（registry 组装 + stubs 说明），`validate.mjs` 改为复用 | Add/Refactor | flux-guide/scripts/ |
+| S2 | 新增 ../nop-chaos-flux/flux-guide/scripts/validate-pages.mjs（通用 CLI，契约见 §6.2） | Add | 同上 |
 | S3 | 根 `package.json` 增 `flux:validate-pages` script（带双桩启动参数） | Add | 根 |
 | S4 | 按该仓 AGENTS.md 的 CODE 变更纪律运行其检查（typecheck/lint；若 flux-guide/scripts 不在检查范围，记录说明）+ 仓库自身日志 | Add | 其 docs/ |
 
@@ -229,7 +230,7 @@ pnpm flux:validate-pages -- <dir>...
 | # | 变更 | 位置 |
 | --- | --- | --- |
 | E1 | `ErpAllFluxPagesTest`（app-erp-all）+ codegen 模板 `*WebPagesTest`：flux 模式导出全部 enabled modules 页面到 `target/flux-pages/`；断言 `failedPages` 为空且 `pageCount > 0` | `app-erp-all/src/test/java/io/nop/app/all/web/` + codegen 模板 |
-| E2 | `scripts/validate-flux-pages.sh`：① 跑 E1（`mvn -pl app-erp-all test -Dtest=ErpAllFluxPagesTest`）② 定位兄弟目录 nop-chaos-flux，校验 dist 存在（缺失则提示 `pnpm build`）③ 运行 validate-pages.mjs（报告落 `_tmp/flux-page-validation-report.json`）④ 透传退出码 | `scripts/` |
+| E2 | `scripts/validate-flux-pages.sh`：① 跑 E1（`mvn -pl app-erp-all test -Dtest=ErpAllFluxPagesTest`）② 定位兄弟目录 nop-chaos-flux，校验 dist 存在（缺失则提示 `pnpm build`）③ 运行 validate-pages.mjs（报告落 `_tmp/flux-page-validation-report.json` <!-- doc-ref: example reason="运行期产物，不入仓库" -->）④ 透传退出码 | `scripts/` |
 | E3 | 根 `package.json` 增 `"validate:flux": "bash scripts/validate-flux-pages.sh"` | 根 |
 | E4 | `docs/testing/e2e-runbook.md`「渲染模式」节增补一节：工具链用法 + 与三路径的关系（此为第 0 路径：写 E2E 之前的静态门禁） | 文档 |
 | E5 | 日志 `docs/logs/2026/08-30.md` | 日志 |
@@ -261,8 +262,8 @@ npm run validate:flux
 
 现状：`dist/sdks/` 的 `nop-chaos-flux-0.1.0.tgz` 只导出渲染 facade（`createFluxSchemaRenderer` 等），**不含 compiler API**；本切片的 JS 验证因此落在 flux 仓（D3）。演进（登记为 Deferred，触发条件：出现第二个需要本地验证 flux 页面的下游工程，或 ERP 需在无 flux 仓 checkout 的环境跑验证）：
 
-1. nop-chaos-flux：flux-bundle `src/index.ts` 增导出 `validateSchema`/`createSchemaCompiler`（registry 已随 bundle 组装）；
-2. 走既有 repack 链刷新 `libs/nop-chaos-flux-*.tgz`（`scripts/import-flux-to-libs.sh`）；
+1. nop-chaos-flux：flux-bundle `src/index.ts` <!-- doc-ref: external reason="nop-chaos-flux 仓内路径" --> 增导出 `validateSchema`/`createSchemaCompiler`（registry 已随 bundle 组装）；
+2. 走既有 repack 链刷新 `libs/nop-chaos-flux-*.tgz`（已下线的 已下线的 `scripts/import-flux-to-libs.sh` <!-- doc-ref: example reason="上游模板/引擎路径，非本仓文件" -->）；
 3. 验证器（或其薄包装）进 nop-chaos-next 并入 `dist/sdks/`，下游以 npm 依赖消费。
 
 ## 9. 风险与缓解
@@ -290,8 +291,8 @@ npm run validate:flux
 - `docs/architecture/flux-integration-gotchas.md` — flux 集成陷阱目录（本工具链产出的发现按其四段式登记）
 - `docs/testing/e2e-runbook.md` —「渲染模式与 flux 调试三路径」（本工具链为其前置静态门禁）
 - `../nop-entropy/docs/dev-guide/cli.md` —「根据 page.yaml 文件生成页面 json 文件」（本设计 J3/J5 使其落地）
-- `../nop-chaos-flux/flux-guide/scripts/validate.mjs` — Node 批量 validateSchema 的既有实证
-- `../nop-chaos-flux/flux-guide/13-testing.md` — flux 测试设施与严格校验开关
+- ../nop-chaos-flux/flux-guide/scripts/validate.mjs — Node 批量 validateSchema 的既有实证
+- ../nop-chaos-flux/flux-guide/13-testing.md — flux 测试设施与严格校验开关
 
 ## 12. XDSL 结构不变量静态门禁（GATE-01，`tools/check-xdsl-invariants.mjs`）
 

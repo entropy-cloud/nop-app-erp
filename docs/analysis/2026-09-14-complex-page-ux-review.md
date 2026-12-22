@@ -64,7 +64,7 @@
 
 AMIS 列虚拟化使 ~13 列之外的列不在 DOM 中（本项目已踩坑记录于 `nop-frontend-dev` skill）。67 个页面超过该阈值，最严重：
 
-- `ErpLogShipment`：**40 列**（`module-logistics/erp-log-web/.../ErpLogShipment/ErpLogShipment.view.xml:6`）
+- `ErpLogShipment`：**40 列**（`module-logistics/erp-log-web/.../ErpLogShipment/ErpLogShipment.view.xml:6` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->）
 - `ErpB2bMftConfig`：29 列；`ErpMdMaterial`：28 列；`ErpApsOperationOrder`：28 列；`ErpDrpLine`：25 列；`ErpCtContract`：23 列；`ErpMdSubject`：23 列
 - 典型复杂页也超限：`ErpCsTicket` 15 列、`ErpPrjProject` 14 列、`ErpSalInvoice`/`ErpPurInvoice` 14 列
 

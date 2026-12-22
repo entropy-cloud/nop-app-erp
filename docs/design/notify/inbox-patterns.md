@@ -2,7 +2,7 @@
 
 > 本文档固化通知收件箱页面的设计决策、数据源策略、列集、详情 drawer、动作接线与已读状态显示机制。
 > 持久化字段定义权威：`module-notify/model/app-erp-notify.orm.xml`（`ErpSysNotification` / `ErpSysNotificationRead`）。
-> 后端 BizModel 权威：`module-notify/erp-notify-service/.../ErpSysNotificationBizModel.java`。
+> 后端 BizModel 权威：`module-notify/erp-notify-service/.../ErpSysNotificationBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->。
 > 通知策略权威：`docs/architecture/notification-strategy.md`。
 
 ## 设计目标
@@ -103,9 +103,9 @@ private String resolveUserId(String userId, IServiceContext ctx) {
 | 路径 | 角色 |
 | --- | --- |
 | `module-notify/erp-notify-web/.../pages/ErpSysNotification/ErpSysNotification.view.xml` | admin 后台视图（裁列、移除 add/update/delete 按钮、保留 row-view drawer） |
-| `module-notify/erp-notify-web/.../pages/ErpSysNotification/inbox.page.yaml` | 用户面收件箱页面（手写 AMIS，不经 codegen） |
+| `module-notify/erp-notify-web/.../pages/ErpSysNotification/inbox.page.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> | 用户面收件箱页面（手写 AMIS，不经 codegen） |
 | `module-notify/erp-notify-web/.../auth/_erp-notify.action-auth.xml` | 菜单与权限重排（inbox user-facing + admin 菜单 admin-only） |
-| `module-notify/erp-notify-service/.../ErpSysNotificationBizModel.java` | 扩展 findUnread/countUnread/markAllRead userId 可选回退 ctx.getUserId() |
+| `module-notify/erp-notify-service/.../ErpSysNotificationBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> | 扩展 findUnread/countUnread/markAllRead userId 可选回退 ctx.getUserId() |
 | `tests/e2e/business-actions/notify-inbox.action.spec.ts` | Playwright E2E 覆盖 markRead / markAllRead / 未读计数翻转 |
 
 ## 反模式

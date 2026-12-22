@@ -1,3 +1,4 @@
+<!-- timeliness: allow reason="规范性机制文档内嵌 gotcha/演进时间线，与机制正文强耦合；历史条目经 WI17 盘点豁免，时间线正文不可迁移（迁移会断开机制上下文）" -->
 # 库存审计快照与周期盘点设计（Inventory Audit Snapshot & Cycle Counting）
 
 ## 定位
@@ -35,7 +36,7 @@
 - **目标**：把一次性 StockTake 扩展为**可排期的周期盘点任务**（按 ABC 分类/频次轮转，而非全量盘点）。
 - **设计**：
   - `CycleCountTask` 视图：盘点批次（物料子集 × 频次 × 周期）+ 任务生成（按 ABC 分类与上次盘点时间）+ 执行入口（复用既有 StockTake 差异处理链）。
-  - 差异处理：差异移动单（盘盈/盘亏）走既有移动单流程（`inventory/state-machine.md`）+ 过账（既有盘点差异过账链路）。
+  - 差异处理：差异移动单（盘盈/盘亏）走既有移动单流程（`docs/design/inventory/state-machine.md`）+ 过账（既有盘点差异过账链路）。
   - 任务状态机：DRAFT → SCHEDULED → IN_PROGRESS → COMPLETED / CANCELLED（对照既有 inventory 作业单状态机形态）。
 - **实现触发条件**（roadmap E3.2 门控）：真实周期盘点业务需求 + ABC 分类数据就绪；当前一次性 StockTake 保持。
 

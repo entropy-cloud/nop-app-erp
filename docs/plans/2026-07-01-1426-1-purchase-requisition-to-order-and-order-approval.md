@@ -13,8 +13,8 @@
 **项目阶段**（实时核实）：codegen 完成、CRUD 全绿（18 域 90 冒烟测试）。采购域入库单审核状态机 + 入库触发 `generateMove` 已 `completed`（计划 1132-1，14 测试全绿）——`IErpPurReceiveBiz`/`ErpPurReceiveBizModel` 三轴审批状态机 + `ReceiveStockMoveBuilder` 已落地。`erp-pur-service` 已具备结构性依赖：`app-erp-inventory-dao`（compile）、`app-erp-master-data-dao`（compile）、`app-erp-inventory-service`/`app-erp-master-data-service`（test）。本计划**不新增跨域结构性依赖**（订单审核是纯状态推进，不触发库存/凭证；转化逻辑在 purchase 域内部）。
 
 **目标 BizModel/I*Biz 现状**（实时核实，均为 `CrudBizModel<T>` 空壳，无自定义方法）：
-- `module-purchase/erp-pur-service/.../service/entity/ErpPurOrderBizModel extends CrudBizModel<ErpPurOrder> implements IErpPurOrderBiz`。
-- `module-purchase/erp-pur-service/.../service/entity/ErpPurRequisitionBizModel extends CrudBizModel<ErpPurRequisition> implements IErpPurRequisitionBiz`。
+- `module-purchase/erp-pur-service/.../service/entity/ErpPurOrderBizModel extends CrudBizModel<ErpPurOrder> implements IErpPurOrderBiz` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->。
+- `module-purchase/erp-pur-service/.../service/entity/ErpPurRequisitionBizModel extends CrudBizModel<ErpPurRequisition> implements IErpPurRequisitionBiz` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->。
 - `IErpPurOrderBiz extends ICrudBiz<ErpPurOrder>`、`IErpPurRequisitionBiz extends ICrudBiz<ErpPurRequisition>`（空壳）。
 
 **实体模型已就绪**（实时核实 `module-purchase/model/app-erp-purchase.orm.xml`）：
@@ -108,7 +108,7 @@ Exit Criteria:
 ### Phase 2 - 请购→订单转化 + 幂等 + 回链
 
 Status: completed
-Targets: `module-purchase/erp-pur-service/src/main/java/app/erp/pur/service/entity/ErpPurRequisitionBizModel.java`（convertToOrder）或 `ErpPurOrderBizModel.java`（createFromRequisition，裁决见 Decision）、`module-purchase/erp-pur-service/src/main/java/app/erp/pur/service/.../RequisitionToOrderConverter.java`（域内转化组装器）、`module-purchase/erp-pur-service/src/test/.../`
+Targets: `module-purchase/erp-pur-service/src/main/java/app/erp/pur/service/entity/ErpPurRequisitionBizModel.java`（convertToOrder）或 `ErpPurOrderBizModel.java`（createFromRequisition，裁决见 Decision）、`module-purchase/erp-pur-service/src/main/java/app/erp/pur/service/.../RequisitionToOrderConverter.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（域内转化组装器）、`module-purchase/erp-pur-service/src/test/.../`
 Skill: none
 
 - Item Types: `Decision | Add | Proof`

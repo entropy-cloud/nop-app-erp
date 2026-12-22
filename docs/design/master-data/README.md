@@ -30,7 +30,7 @@
 
 | 工具 | 位置 | 形态 | 跨域消费 | 说明 |
 |------|------|------|----------|------|
-| `AcctSchemaResolver` | `erp-md-dao/.../app/erp/md/dao/AcctSchemaResolver.java` | dao 耦合静态工具（`IDaoProvider` + `ErpMdAcctSchema`） | finance/assets/manufacturing/sales/purchase/inventory/projects/maintenance/logistics（9 域 `-service` 层，基线 38 处） | 解析组织主账套 ID（nature 优先级 FINANCIAL→MANAGEMENT→TAX→CONSOLIDATION→BUDGET），为 `PostingEvent.acctSchemaId` 设值。dao 耦合使其不可移入"零 dao/entity" common 模块，故保留本域原位 + R12 守卫 |
+| `AcctSchemaResolver` | `erp-md-dao/.../app/erp/md/dao/AcctSchemaResolver.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> | dao 耦合静态工具（`IDaoProvider` + `ErpMdAcctSchema`） | finance/assets/manufacturing/sales/purchase/inventory/projects/maintenance/logistics（9 域 `-service` 层，基线 38 处） | 解析组织主账套 ID（nature 优先级 FINANCIAL→MANAGEMENT→TAX→CONSOLIDATION→BUDGET），为 `PostingEvent.acctSchemaId` 设值。dao 耦合使其不可移入"零 dao/entity" common 模块，故保留本域原位 + R12 守卫 |
 
 > 新增跨域消费方会使 `nop-compliance-checker.sh` R12c 计数增长 → CI 失败 → 须开独立计划裁决。`AcctSchemaResolver` 变更（如解析优先级调整）级联全部 9 个跨域消费方。
 
@@ -66,7 +66,7 @@
 
 - `IErpPartyBiz`（`module-master-data/erp-md-dao/src/main/java/app/erp/md/biz/`）— 跨域消费者 `@Inject` 入口，暴露 `findParties(keyword, partyTypes, limit)` / `getParty(partyType, partyId)` / `findReferences(partyType, partyId)`。
 - `PartyRef` DTO + `ErpPartyType` enum — 统一投影结构，容忍字段异构（Organization 无 phone/email 投影为 null）。
-- `party-search/main.picker.page.yaml`（首例手写 picker.page.yaml）— 联合 picker，跨实体关键字检索 + onEvent.setValue 回填。
+- `module-master-data/erp-md-web/src/main/resources/_vfs/erp/md/pages/party-search/main.picker.page.yaml`（首例手写 picker.page.yaml）— 联合 picker，跨实体关键字检索 + onEvent.setValue 回填。
 
 **约定**：当且仅当非实体 BizModel 有跨工程 `@Inject` 消费者时才暴露 `IErp*Biz` 接口；纯 UI 入口（如 Dashboard）保持无接口。
 
@@ -102,7 +102,7 @@
 `ErpMdOrganization` 经 `parentId` 自引用表达集团层级，`orgType`（字典 `erp-md/org-type`）区分组织类型（A3）：
 
 - **GROUP（集团）**：顶层组织（parentId=null），法人根的父节点。一个集团含多个 COMPANY。
-- **COMPANY（公司）**：**法人根** —— 法定独立核算实体。跨法人调拨触发内部交易凭证（见 `../architecture/multi-company.md`）。
+- **COMPANY（公司）**：**法人根** —— 法定独立核算实体。跨法人调拨触发内部交易凭证（见 `../../architecture/multi-company.md`）。
 - **BRANCH/DEPARTMENT/WORKSHOP/STORE**：公司内部组织单元，不构成独立法人。
 
 **法人根判定**（权威 `multi-company.md §组织模型`）：沿 `parentId` 链向上走，首个 orgType=COMPANY 的节点即该组织所属法人。仓库（`ErpMdWarehouse.orgId`）归属的组织决定调拨是否跨法人。

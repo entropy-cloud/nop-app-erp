@@ -32,7 +32,7 @@
 - 系统生成凭证带前缀：`COMMITMENT-`(订单承诺) / `BUDGET-`(预算) / `INTERCOMPANY-`(内部交易) / `ELIMINATION-`(合并抵销) / `PL-`/`FX-REVAL-`/`BAD-DEBT-RESERVE-`(期末/汇兑/坏账)。
 - 折旧：`asset.code + "#" + period`。
 
-**权威枚举**：`ErpFinBusinessType`（`module-finance/erp-fin-dao/.../ErpFinBusinessType.java`），**非** `erp-fin/business-type` 字典（字典与枚举刻意分歧，字典缺部分类型）。
+**权威枚举**：`ErpFinBusinessType`（`module-finance/erp-fin-dao/.../ErpFinBusinessType.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->），**非** `erp-fin/business-type` 字典（字典与枚举刻意分歧，字典缺部分类型）。
 
 ## 3. 双向导航实现范式
 
@@ -196,8 +196,8 @@ columns:
 
 ## 7. 落地清单
 
-- **Phase 1（业务→凭证）**：`module-finance/.../ErpFinVoucherBillR/voucher-by-bill.page.yaml`（共享）+ 9 实体 view.xml row-action：purchase(ErpPurOrder/Receive/Invoice)、sales(ErpSalOrder/Delivery/Invoice)、inventory(ErpInvStockMove)、mfg(ErpMfgWorkOrder)、assets(ErpAstAsset)。
-- **Phase 2（凭证→业务）**：`module-finance/.../ErpFinVoucherBillR/bills-by-voucher.page.yaml` + `ErpFinVoucher.view.xml` row-action。
+- **Phase 1（业务→凭证）**：`module-finance/.../ErpFinVoucherBillR/voucher-by-bill.page.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（共享）+ 9 实体 view.xml row-action：purchase(ErpPurOrder/Receive/Invoice)、sales(ErpSalOrder/Delivery/Invoice)、inventory(ErpInvStockMove)、mfg(ErpMfgWorkOrder)、assets(ErpAstAsset)。
+- **Phase 2（凭证→业务）**：`module-finance/.../ErpFinVoucherBillR/bills-by-voucher.page.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> + `ErpFinVoucher.view.xml` row-action。
 - **回归**：`tests/e2e/business-actions/voucher-back-link.action.spec.ts`（双向数据可达性 + Phase 0 PoC relation selection）。
 
 ## 8. 参考文件
@@ -205,4 +205,4 @@ columns:
 - `../nop-entropy/docs-for-ai/02-core-guides/dql-query.md` — `$contains`/`$eq` filter 算子、`query:{filter}` 语法
 - `../nop-entropy/docs-for-ai/02-core-guides/page-dsl-pattern-catalog.md` — service + raw GraphQL 范式
 - `docs/design/cross-doc-navigation-patterns.md` — 同域 FK 导航范式（本范式的对偶）
-- `module-cs/erp-cs-web/.../ErpCsTicketAction/timeline.page.yaml` — service + raw GraphQL + adaptor 范式来源
+- `module-cs/erp-cs-web/.../ErpCsTicketAction/timeline.page.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> — service + raw GraphQL + adaptor 范式来源

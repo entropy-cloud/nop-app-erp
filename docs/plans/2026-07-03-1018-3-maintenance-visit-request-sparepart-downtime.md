@@ -62,7 +62,7 @@
 ### Phase 1 — 维护访问状态机 + 设备状态联动 + 维护请求状态机（受理生成访问）+ 测试
 
 Status: completed
-Targets: `module-maintenance/erp-mnt-service/.../entity/ErpMntVisitBizModel.java`(扩)、`IErpMntVisitBiz.java`(扩)、`ErpMntRequestBizModel.java`(扩)、`IErpMntRequestBiz.java`(扩)、`ErpMntEquipmentBizModel.java`(扩, 状态联动)、`EquipmentStatusLinker.java`(新)、`ErpMntErrors.java`(扩)、`ErpMntConstants.java`(扩)、beans.xml
+Targets: `module-maintenance/erp-mnt-service/.../entity/ErpMntVisitBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->(扩)、`IErpMntVisitBiz.java`(扩)、`ErpMntRequestBizModel.java`(扩)、`IErpMntRequestBiz.java`(扩)、`ErpMntEquipmentBizModel.java`(扩, 状态联动)、`EquipmentStatusLinker.java`(新)、`ErpMntErrors.java`(扩)、`ErpMntConstants.java`(扩)、beans.xml
 Skill: `nop-backend-dev`
 
 - Item Types: `Add | Decision | Proof`

@@ -47,9 +47,9 @@ drp 域有 3 个 dict 文件物理归属 `module-drp/erp-drp-meta/.../erp-inv/`�
 
 | dict key | 物理文件 | ORM 定义 | ORM 消费者 |
 |----------|----------|----------|-----------|
-| `erp-inv/drp-service-level` | `module-drp/erp-drp-meta/.../erp-inv/drp-service-level.dict.yaml` | `module-drp/model/app-erp-drp.orm.xml` | `ErpDrpParameter.serviceLevel` 等 |
-| `erp-inv/drp-ss-method` | `module-drp/erp-drp-meta/.../erp-inv/drp-ss-method.dict.yaml` | `module-drp/model/app-erp-drp.orm.xml` | `ErpDrpParameter.ssMethod` 等 |
-| `erp-inv/drp-xdock-status` | `module-drp/erp-drp-meta/.../erp-inv/drp-xdock-status.dict.yaml` | `module-drp/model/app-erp-drp.orm.xml` | 越库状态列 |
+| `erp-inv/drp-service-level` | `module-drp/erp-drp-meta/.../erp-inv/drp-service-level.dict.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> | `module-drp/model/app-erp-drp.orm.xml` | `ErpDrpParameter.serviceLevel` 等 |
+| `erp-inv/drp-ss-method` | `module-drp/erp-drp-meta/.../erp-inv/drp-ss-method.dict.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> | `module-drp/model/app-erp-drp.orm.xml` | `ErpDrpParameter.ssMethod` 等 |
+| `erp-inv/drp-xdock-status` | `module-drp/erp-drp-meta/.../erp-inv/drp-xdock-status.dict.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> | `module-drp/model/app-erp-drp.orm.xml` | 越库状态列 |
 
 **裁决：保留在 `erp-inv/` 命名空间（命名例外，方案 b）。** 理由：
 
@@ -135,7 +135,7 @@ manufacturing 域「供应链计划」分组：DRP 计划、DRP 明细、仓库�
 
 ## DRP 仿真场景对应物
 
-本域含 DRP 多场景仿真引擎（同构 MRP 侧，详见 [`manufacturing/simulation-engine.md`](../manufacturing/simulation-engine.md) §DRP 对应物）：
+本域含 DRP 多场景仿真引擎（同构 MRP 侧，详见 [`docs/design/manufacturing/simulation-engine.md`](../manufacturing/simulation-engine.md) §DRP 对应物）：
 
 - **场景-版本模型**：`ErpDrpScenario` 1:N `ErpDrpScenarioVersion` + `ErpDrpScenarioParam`（参数变体覆盖：SAFETY_STOCK/LEAD_TIME/REPLENISHMENT_QTY）
 - **E2 fork 范式**：`SimulationDrpEngine` 复用 DrpEngine 算法但替换 ErpDrpParameter 读取为场景覆盖值，**单次 DRP 路径零触及**（既有 50+ drp 测试零回归）

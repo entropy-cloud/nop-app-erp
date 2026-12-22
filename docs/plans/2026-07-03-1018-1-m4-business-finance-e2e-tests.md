@@ -99,7 +99,7 @@ Exit Criteria:
 ### Phase 3 — 4.4 采购/销售退货到退款连续链 E2E（新增）
 
 Status: completed
-Targets: `module-purchase/erp-pur-service/.../TestErpPurReturnRefundEndToEnd.java`(新)、`module-sales/erp-sal-service/.../TestErpSalReturnRefundEndToEnd.java`(新) 及各自 `autotest.yaml` 快照
+Targets: `module-purchase/erp-pur-service/.../TestErpPurReturnRefundEndToEnd.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->(新)、`module-sales/erp-sal-service/.../TestErpSalReturnRefundEndToEnd.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->(新) 及各自 `autotest.yaml` 快照
 Skill: `nop-testing`
 
 - Item Types: `Add | Proof`
@@ -159,10 +159,10 @@ Exit Criteria:
 
 ### 交付物
 
-- **Phase 1（4.1 P2P 财务核销层）**：扩展 `module-purchase/erp-pur-service/.../TestErpPurProcureToPayEnd.java`，新增 2 个 `@Test`：
+- **Phase 1（4.1 P2P 财务核销层）**：扩展 `module-purchase/erp-pur-service/.../TestErpPurProcureToPayEnd.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->，新增 2 个 `@Test`：
   - `testFinanceReconciliationLayerPayable`：AP_INVOICE/PAYMENT 过账生成 DIRECTION_PAYABLE 辅助账（openAmount=56.5）→ `ErpFinReconciliation` 核销 → 双方 openAmount 归零 SETTLED → 账龄 totalOpen=0。
   - `testFinanceReconciliationLayerExceptions`：未审核发票无辅助账 → 核销单引用拒绝；核销金额超过 openAmount 拒绝。
-- **Phase 2（4.2 O2C 财务核销层）**：扩展 `module-sales/erp-sal-service/.../TestErpSalOrderToCashEnd.java`，新增 2 个 `@Test`：
+- **Phase 2（4.2 O2C 财务核销层）**：扩展 `module-sales/erp-sal-service/.../TestErpSalOrderToCashEnd.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->，新增 2 个 `@Test`：
   - `testFinanceReconciliationLayerReceivable`：AR_INVOICE/RECEIPT 过账生成 DIRECTION_RECEIVABLE 辅助账（openAmount=113）→ `ErpFinReconciliation` 核销 → 双方归零 SETTLED → 账龄 totalOpen=0。
   - `testFinanceReconciliationLayerExceptions`：超额拒绝；已 SETTLED 辅助账不可重复核销（item-not-open）。
 - **Phase 3（4.4 退货退款连续链）**：新增 2 个连续链 E2E 类（既有退货组件分散，无单一连续链）：

@@ -113,7 +113,7 @@
 
 ### 10. 与设计文档一致性
 
-- 质检与业务单据关联见 `quality/README.md`。
+- 质检与业务单据关联见 `docs/design/quality/README.md`。
 - 状态码归 `model/app-erp-quality.orm.xml`。
 
 ---

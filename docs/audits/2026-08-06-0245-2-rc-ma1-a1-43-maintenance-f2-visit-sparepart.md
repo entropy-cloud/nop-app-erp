@@ -69,7 +69,7 @@ COMPLETED 时: 设备.状态 恢复(RUNNING/IDLE, 取决于排产)
 ### UC-MAIN-03 维护访问状态机 + 设备状态联动（start/complete 两侧设备联动均已实现）
 
 调用链（全路径列全）：
-- `module-maintenance/erp-mnt-service/.../entity/ErpMntVisitBizModel.java#schedule/start/complete/cancel`（:34/40/46/52，`@BizMutation` 薄 facade，R6.7 每 mutation 委派一 Processor）→
+- `module-maintenance/erp-mnt-service/.../entity/ErpMntVisitBizModel.java#schedule/start/complete/cancel` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（:34/40/46/52，`@BizMutation` 薄 facade，R6.7 每 mutation 委派一 Processor）→
 - `.../processor/ErpMntVisitStartProcessor.java#start`（:15，自包含 SCHEDULED→IN_PROGRESS 编排：状态守卫 `validateTransition(:17 要求 SCHEDULED)` + `doStart(:23 设状态翻转 + startTime 兜底 + 落库)` + **设备状态联动**）→
 - `.../processor/ErpMntVisitCompleteProcessor.java#complete`（:27，自包含 IN_PROGRESS→COMPLETED 编排：状态守卫 `validateTransition(:29 要求 IN_PROGRESS)` + `doComplete(:35 设状态翻转 + endTime/totalMinutes/completedAt 计算 + 落库 + 维修工时 GL 过账 config-gated)` + **设备状态恢复**）→
 - `.../processor/ErpMntVisitCancelProcessor.java#cancel`（:23，非终态守卫 `validateNotTerminal(:25)` + `doCancel(:31 设 CANCELLED + 维修工时 GL 红冲 config-gated)` + 设备状态恢复）。
@@ -88,7 +88,7 @@ COMPLETED 时: 设备.状态 恢复(RUNNING/IDLE, 取决于排产)
 - `.../entity/ErpMntSparePartUsageBizModel.java#confirm:29` / `#reverseConfirm:35`（`@BizMutation` 薄 facade，R6.7）→
 - `.../processor/ErpMntSparePartUsageConfirmProcessor.java#confirm`（:21，自包含守卫 + 行加载 + 行非空校验 + 跨域出库 + session-reload + applyIssueResult + 落库 + 备件消耗 GL 过账）→
 - `.../support/SparePartIssueService.java#issue`（:28，按行构造 `StockMoveRequest`[OUTGOING, relatedBillType=`RELATED_BILL_TYPE_MNT_SPARE_PART`, relatedBillCode=usage.code] 调 **跨域** `IErpInvStockMoveBiz.generateMove(request, context)`，与 purchase/sales 跨域模式一致）→
-- 跨域 inventory：`module-inventory/erp-inv-service/.../entity/ErpInvStockMoveBizModel.java#generateMove` → `.../processor/ErpInvStockMoveGenerateMoveProcessor.java` → `ErpInvStockMoveProcessor`（OUTGOING + relatedBillType 非空 → 自动推进 DONE + `bookkeeper.bookCompletion` 扣余额）。
+- 跨域 inventory：`module-inventory/erp-inv-service/.../entity/ErpInvStockMoveBizModel.java#generateMove` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> → `.../processor/ErpInvStockMoveGenerateMoveProcessor.java` → `ErpInvStockMoveProcessor`（OUTGOING + relatedBillType 非空 → 自动推进 DONE + `bookkeeper.bookCompletion` 扣余额）。
 - 过账：`.../posting/MaintenanceIssuePostingDispatcher.java#dispatchIfApplicable`（:90，config-gated `erp-mnt.spare-part-posting-enabled` 默认关；billHeadCode=`usage.code+"-MI"` 幂等判重 `voucherAlreadyExists:210`；按出库流水 `loadLedgers:229` 汇总成本 `buildEvent:152` 装配 `PostingEvent` 经 `MntPostingExecutor.postEvent`）→ `.../posting/MaintenanceIssueAcctDocProvider.java#createFacts`（:62，Dr 维修费用 6602 汇总 / Cr 存货 1403 按物料分列）。
 - 红冲：`.../processor/ErpMntSparePartUsageReverseConfirmProcessor.java#reverseConfirm`（:23，已过账守卫 `validateCanReverse` + GL 凭证红冲 `issuePostingDispatcher.reverseIssue:30` try-catch 吞异常幂等 + 反向 OUTGOING 移动单 `stockMoveBiz.reverse:46` try-catch 吞异常幂等 + session-reload + posted=false/docStatus=CANCELLED）。
 

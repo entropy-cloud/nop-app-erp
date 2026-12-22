@@ -169,7 +169,7 @@
 
 ## 8. 维度七：定时任务并发
 
-**调度基础设施**：全 19 个 cron job（`app-erp-all/.../nop/job/conf/*.job.yaml` + `*.batch.xml`）运行于 `nop-job-local` 的 `LocalJobScheduler`。经 `nop-entropy/docs-for-ai/03-modules/nop-job.md:209-213` 明示：**"LocalJobScheduler 不参与分布式协调，不要在多实例部署中使用它调度需要唯一执行的作业。不支持 Misfire 补偿、阻塞策略、超时控制、分片。"**
+**调度基础设施**：全 19 个 cron job（`app-erp-all/.../nop/job/conf/*.job.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> + `*.batch.xml`）运行于 `nop-job-local` 的 `LocalJobScheduler`。经 `nop-entropy/docs-for-ai/03-modules/nop-job.md:209-213` 明示：**"LocalJobScheduler 不参与分布式协调，不要在多实例部署中使用它调度需要唯一执行的作业。不支持 Misfire 补偿、阻塞策略、超时控制、分片。"**
 
 - **无任何 job 声明 leader-lock / singleInstance / dispatch 属性**（local 模式 schema 不支持）
 - **无 `nop_sys_cluster_leader` 选举**（无 nop-job-service 依赖）

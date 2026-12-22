@@ -21,7 +21,7 @@
   - `docStatus` propId=17 `:1278` `ext:dict="erp-fin/expense-claim-status"`。dict 5 值（orm.xml:266-272）：`DRAFT/SUBMITTED/APPROVED/REJECTED/CANCELLED`。
   - `approveStatus` propId=18 `:1279` `ext:dict="wf/approve-status"`（**平台共享 dict**，定义于 `../nop-entropy/nop-wf/nop-wf-meta/.../dict/wf/approve-status.dict.yaml`，4 值：`UNSUBMITTED/SUBMITTED/APPROVED/REJECTED`）。
   - `posted` boolean propId=21 `:1282`（排除-posted）；`approvedBy`(`:1280`)/`approvedAt`(`:1281`)/`postedBy`(`:1283`)/`postedAt`(`:1284`)；`createdBy` propId=27 `:1288`（SoD 源）。
-- **常量**：service 层 `ErpFinConstants extends ErpFinDocStatus`（`ErpFinConstants.java:12`），状态常量在 dao 层 `ErpFinDocStatus.java`（`module-finance/erp-fin-dao/.../constants/`）：`APPROVE_STATUS_UNSUBMITTED/SUBMITTED/APPROVED/REJECTED`（`:14-17`）、`DOC_STATUS_DRAFT/CANCELLED`（`:20-21`）。**注意**：docStatus 轴代码只写 `DRAFT`（seed）与 `CANCELLED`（cancel）——SUBMITTED/APPROVED/REJECTED 在 docStatus dict 中为**残余值**（生命周期推进由 approveStatus 轴承载）。
+- **常量**：service 层 `ErpFinConstants extends ErpFinDocStatus`（`ErpFinConstants.java:12`），状态常量在 dao 层 `ErpFinDocStatus.java`（`module-finance/erp-fin-dao/.../constants/` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->）：`APPROVE_STATUS_UNSUBMITTED/SUBMITTED/APPROVED/REJECTED`（`:14-17`）、`DOC_STATUS_DRAFT/CANCELLED`（`:20-21`）。**注意**：docStatus 轴代码只写 `DRAFT`（seed）与 `CANCELLED`（cancel）——SUBMITTED/APPROVED/REJECTED 在 docStatus dict 中为**残余值**（生命周期推进由 approveStatus 轴承载）。
 - **approveStatus 现状 writer（5 命名动作，全部 facade `do*` 写，实仓核实）**：
   - `submitForApproval`（xbiz mutation）：`doSubmit`（`ErpFinExpenseClaimProcessor:242`）approveStatus `UNSUBMITTED/REJECTED→SUBMITTED`，守卫 `validateTransitionForSubmit`（`:94-101`）。
   - `withdrawApproval`（xbiz）：`doWithdrawSubmit`（`:247`）`SUBMITTED→UNSUBMITTED`，守卫 `validateTransitionForWithdraw`（`:103-108`）。

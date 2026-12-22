@@ -47,8 +47,8 @@
 | 期间结账编排 | 期间 Processor | `processor/ErpFinAccountingPeriodProcessor.java` | closePeriod:130-163（setStatus no-op:157-158）/ preCheck:94-102 / closeInvModule:314-318 / closeAssetModule:321-325 / closeGlModule:333-341 / runDepreciation:344-357（catch Exception→LOG.warn）/ recloseInvCosts:364-378（catch Exception→LOG.warn）/ reverseDepreciation:381-396（catch Exception→LOG.warn + daoFor ErpAstDepreciationSchedule:385）/ populateTrialBalanceForAllSchemas:464-516 / findUnpostedVoucherCodes:565-573 / findUnsettledArApCodes:575-586 | ✅ |
 | 损益结转 | PNL 服务 | `profitloss/ProfitLossClosingService.java` | closeForSchema:69-156（排除 PERIOD_CLOSE:91，含 EXCHANGE_GAIN_LOSS ✓） | ✅ |
 | 年度结转 | 年结服务 | `annualclose/AnnualCloseService.java` | transferProfitToRetainedEarnings:92-128 / populateNextYearOpening:135-182（aggregateYearSubjectActivity 仅本年:283）/ assertAuxiliaryReconciles:191-230（sumArApOpenFunctional 无年度过滤:232-247） | ✅ |
-| 测试套件 | 期间结账 E2E | `test/.../TestErpFinPeriodCloseEndToEnd.java` | 1 @Test（单黄金路径） | ✅ |
-| 测试套件 | 汇兑重估 | `test/.../TestErpFinExchangeRevaluation.java` | 2 @Test | ✅ |
+| 测试套件 | 期间结账 E2E | `test/.../TestErpFinPeriodCloseEndToEnd.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> | 1 @Test（单黄金路径） | ✅ |
+| 测试套件 | 汇兑重估 | `test/.../TestErpFinExchangeRevaluation.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> | 2 @Test | ✅ |
 | 测试套件 | 核销/坏账/年结/预算 | `TestErpFinReconciliation/BadDebt/AnnualClose/BudgetEndToEnd` 等 | 7/7/6/6 @Test | ✅ |
 
 ### 1.2 Skill 维度覆盖（`code-quality-audit-prompt.md` 7 重点领域）
@@ -200,7 +200,7 @@
 |---|---|
 | 严重性 | **P1**（major——测试空洞致既有 bug 不可见 + 无回归防护） |
 | 目标 MR | **MR2**（测试质量，MA4「测试有效性」维度；与 A4.1a P1-MA4-002 + A5.1 测试覆盖深度互补不重叠——本项审异常路径+E2E+断言强度，A5.1 审覆盖深度数值） |
-| 文件 / 行 | `test/.../TestErpFinPeriodCloseEndToEnd.java`（1 @Test 单黄金路径）+ `test/.../TestErpFinExchangeRevaluation.java`（2 @Test，无多期/银行存款）+ 全链路（缺异常/重试/非幂等/多年结转测试） |
+| 文件 / 行 | `test/.../TestErpFinPeriodCloseEndToEnd.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（1 @Test 单黄金路径）+ `test/.../TestErpFinExchangeRevaluation.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（2 @Test，无多期/银行存款）+ 全链路（缺异常/重试/非幂等/多年结转测试） |
 | 缺陷描述 | (a) 期间结账 E2E 仅 1 测试：无"折旧/成本重算失败吞咽"（P1-MA4-004）/ 无"auto-post-on-close 阻断分级"（P1-MA2-017）/ 无"模块关账顺序违反"E2E 覆盖。(b) FX 重估仅 2 测试：无多期 reversal（P1-MA2-022 累计漂移）/ 无银行存款重估（revalueBankDeposits + 全表扫描 P2-MA4-003(a) 零测试）。(c) 核销非幂等场景（重复 runAutoReconciliation，P1-MA2-098）零测试；三策略边界（尾差/超额/无候选）单元覆盖但 E2E 缺。(d) 坏账核销非 OPEN 负向（对 SETTLED/CANCELLED 项 writeOff）覆盖薄。(e) 断言强度弱：年结/损益结转未校验行级 amountSource/amountFunctional/debitAmount/creditAmount，多币种 bug（P1-MA3-039）对测试不可见；年初余额（P1-MA2-018 非累计）无多年结转测试。 |
 | 影响 | P1-MA4-004（异常吞咽）+ P1-MA2-017/018/019/022/098 + P1-MA3-039（多币种折算）均无测试门控；未来结构性变更（如 CloseVoucherWriter 增双金额字段、aggregateBankSubjectBookFunctional 改 DB 过滤）无回归保护。 |
 | 修复方向 | MR2——补：(1) 期间结账 E2E 异常路径（折旧失败→阻断/工作台/告警，依赖 P1-MA4-004 修复 + auto-post-on-close 阻断分级 + 模块顺序违反 assertThrows ERR_MODULE_OUT_OF_ORDER）；(2) FX 多期 reversal（P1-MA2-022）+ 银行存款重估（含 amountFunctional 断言）；(3) 核销非幂等（重复 runAutoReconciliation 断言无重复核销单，闭合 P1-MA2-098）；(4) 多年结转年初余额断言（闭合 P1-MA2-018）；(5) 行级金额断言（闭合 P1-MA3-039 测试可见性，与 A4.1a P1-MA4-002 一并）。 |

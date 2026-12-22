@@ -168,7 +168,7 @@
 
 ## 验证为正确（显式排除，防误报）
 
-- **平台 API `QueryBean.addOrderField(name, desc)` 第二参为 desc**（nop-entropy `nop-kernel/nop-api-core/.../QueryBean.java:433` `OrderFieldBean.forField(name, desc)` 实证）——`ErpFinGlMappingRuleBizModel#findApplicableRules` L81 `addOrderField("priority", true)` + 注释 DESC **正确**（运维调试查询确为优先级降序）。
+- **平台 API `QueryBean.addOrderField(name, desc)` 第二参为 desc**（nop-entropy `nop-kernel/nop-api-core/.../QueryBean.java:433` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> `OrderFieldBean.forField(name, desc)` 实证）——`ErpFinGlMappingRuleBizModel#findApplicableRules` L81 `addOrderField("priority", true)` + 注释 DESC **正确**（运维调试查询确为优先级降序）。
 - **GL 映射缓存失效钩子覆盖完整**：`defaultPrepareSave/Update/Delete` 覆写的 afterCommit 失效（ErpFinGlMappingRuleBizModel L46-67）覆盖 deleteById_/deleteByQuery_——平台 `CrudBizModel.delete`（nop-biz L1059）与 `deleteByQuery`（L1505-1507）均经 `invokeDefaultPrepareDelete`；afterCommit 仅提交后失效语义正确（回滚不失效）。
 - **B1 吞异常悬挂修复（lesson 09 / R1.16）在位验证**：引擎 `process`/`reverseProcess` catch 均「先落异常记录（REQUIRES_NEW 独立事务 `ErpFinPostingExceptionRecorder`）再 rethrow」，非 NopException 经 O-6 泛化记录；sweep `incrementRetryAndRethrow` 独立事务递增 + MAX_RETRY→MANUAL + `fin.posting-exception` 告警（G2 分级落地）；域 dispatcher tryPost 吞异常是显式设计语义（有 sweep 兜底承接），与 sales/purchase 报告裁决一致，不重复登记。
 - **REQUIRES_NEW + @SingleSession 事务/Session 分层**：`ErpFinVoucherBizModel#post/#reverse` REQUIRES_NEW（L74/L82，nop-check 豁免注释在位）+ 编排层 `@SingleSession`（process/reverseProcess L129/L220）——对齐 `processor-extension-pattern.md` 硬规则 1 与 ORM Session 作用域注记。

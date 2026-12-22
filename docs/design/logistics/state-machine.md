@@ -162,10 +162,10 @@
 
 ### 10. 与设计文档一致性
 
-- 发运单与承运商关联见 `logistics/README.md`。
-- 三层 SPI 契约见 `logistics/README.md` §SPI 契约。
+- 发运单与承运商关联见 `docs/design/logistics/README.md`。
+- 三层 SPI 契约见 `docs/design/logistics/README.md` §SPI 契约。
 - 状态码归 `model/app-erp-logistics.orm.xml` 中 `erp-log/shipment-status` 字典。
-- 网关异步下单策略见 `logistics/README.md` 业务规则 §1。
+- 网关异步下单策略见 `docs/design/logistics/README.md` 业务规则 §1。
 
 ## 审查提示
 

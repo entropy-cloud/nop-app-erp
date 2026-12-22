@@ -139,9 +139,9 @@ Skill: nop-frontend-dev
 - 同结构 quality 域：`BatchOperationResult.java` + `IErpQaInspectionBiz.batchPassInspection` + `ErpQaInspectionBizModel.batchPassInspection`（循环调 `passInspection`，QA 用 `result=PENDING→ACCEPTED` 状态轴而非 `approveStatus`）
 
 **前端**（`listActions` + `batch="true"` → codegen 自动展开为 AMIS `bulkActions`）：
-- `module-purchase/erp-pur-web/.../ErpPurOrder.view.xml:188-196`（批量审批按钮 → `@mutation:ErpPurOrder__batchApprove?ids=$ids`）
-- `module-sales/erp-sal-web/.../ErpSalOrder.view.xml:159-167`（同上 → `ErpSalOrder__batchApprove`）
-- `module-quality/erp-qa-web/.../ErpQaInspection.view.xml:129-137`（批量判合格按钮 → `ErpQaInspection__batchPassInspection`）
+- `module-purchase/erp-pur-web/.../ErpPurOrder.view.xml:188-196` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（批量审批按钮 → `@mutation:ErpPurOrder__batchApprove?ids=$ids`）
+- `module-sales/erp-sal-web/.../ErpSalOrder.view.xml:159-167` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（同上 → `ErpSalOrder__batchApprove`）
+- `module-quality/erp-qa-web/.../ErpQaInspection.view.xml:129-137` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（批量判合格按钮 → `ErpQaInspection__batchPassInspection`）
 
 **测试**：`tests/e2e/business-actions/f11-batch-operations.action.spec.ts` 用例 (a)+(b)+(c) + (a-empty)：
 - (a) PurOrder 3 SUBMITTED + 1 UNSUBMITTED → successCount=3 + failedCount=1（混合状态守卫）
@@ -178,25 +178,25 @@ Skill: nop-frontend-dev
 #### Phase 2 落地证据与裁决
 
 **从订单导入行（已就绪 → 仅文档说明，不重复实现）**：F9 plan `2026-07-20-0629-3` 已在 purchase `ErpPurReceive` + sales `ErpSalDelivery` 的 edit form 内落地 `copyFromOrder` cell（`gen-control` AMIS picker multi-select → setValue 映射到子表行）。
-- 证据：`module-purchase/erp-pur-web/.../ErpPurReceive.view.xml:130-184`（`copyFromOrder` cell + `picker source:ErpPurOrderLine/picker.page.yaml, multiple:true`）
+- 证据：`module-purchase/erp-pur-web/.../ErpPurReceive.view.xml:130-184` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（`copyFromOrder` cell + `picker source:ErpPurOrderLine/picker.page.yaml, multiple:true`）
 - F11 的"批量"语义在此场景下意为"一次 picker 多选多个订单行"，已由 F9 覆盖；本计划**不重复实现**，遵循 §Non-Goals "单条操作范式已存在不重写"原则。
 - list-level "批量从订单创建 Receive"（一次选 N 个 PurOrder 行 → 创建 N 个 Receive）属于跨单据派生流程，超出 F11 列表页批量操作范围，归 F9 successor。
 
 **自动核销（finance list-action）**：
-- `module-finance/erp-fin-web/.../ErpFinReconciliation.view.xml:88-105`（list-level "自动核销" 按钮，非 batch）
+- `module-finance/erp-fin-web/.../ErpFinReconciliation.view.xml:88-105` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（list-level "自动核销" 按钮，非 batch）
 - 后端 `ErpFinReconciliation__runAutoReconciliation(direction,partnerId,strategy)` 已存在（plan 1321-2 已验证）
 - 前端经 `<data>` 块传 direction/partnerId/strategy（默认 direction=RECEIVABLE），confirmText 提示 `erp-fin.auto-reconcile` 配置标志必须开启
 - **不是 row-id 批量**，而是单次全局触发型 mutation，遵循"前端不写业务判断"原则
 
 **批量导入（master-data 批量启用/停用，平台 builtin）**：
-- `module-master-data/erp-md-web/.../ErpMdPartner.view.xml:243-269`（批量启用 + 批量停用按钮）
-- `module-master-data/erp-md-web/.../ErpMdMaterial.view.xml:318-344`（同上）
+- `module-master-data/erp-md-web/.../ErpMdPartner.view.xml:243-269` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（批量启用 + 批量停用按钮）
+- `module-master-data/erp-md-web/.../ErpMdMaterial.view.xml:318-344` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（同上）
 - 调用平台 builtin `__batchUpdate(ids, data:{status:'ACTIVE'|'INACTIVE'})`（ICrudBiz:85-87），**无后端改动**
 - **Excel 文件导入（真正的"批量导入"）**：Nop 平台无 builtin `__import` mutation；需要独立 import 框架（/f/upload + ImportTask）。**Deferred**：归 F11 successor（触发：业务客户明确要求 Excel 批量导入 Partner/Material）。本计划落地"批量启用/停用"作为代表操作，符合 roadmap F11 表"批量导入"行的语义最小覆盖。
 
 **批量重新排程（aps）**：
 - 后端：`module-aps/erp-aps-dao/src/main/java/app/erp/aps/biz/BatchOperationResult.java`（新增 DTO）+ `IErpApsOperationOrderBiz.batchScheduleForward` 声明 + `ErpApsOperationOrderBizModel.batchScheduleForward` 实现（循环调 `scheduleForward`）
-- 前端：`module-aps/erp-aps-web/.../ErpApsSchedule.view.xml:125-133`（ErpApsSchedule 列表页批量前向排程按钮，调 `ErpApsOperationOrder__batchScheduleForward?ids=$ids`，ids 为 Schedule.id 列表）
+- 前端：`module-aps/erp-aps-web/.../ErpApsSchedule.view.xml:125-133` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（ErpApsSchedule 列表页批量前向排程按钮，调 `ErpApsOperationOrder__batchScheduleForward?ids=$ids`，ids 为 Schedule.id 列表）
 - **裁决**：批量按钮挂在 ErpApsSchedule 列表页而非 ErpApsOperationOrder，因为 `scheduleForward(scheduleId)` 接受 Schedule.id；OperationOrder 页 row-level "排程" 按钮现存 `scheduleId=0` placeholder 是 pre-existing bug（不在 F11 范围）。
 - manufacturing 域无独立排程方法（plan 0444-2 范围表写"aps/manufacturing"但 manufacturing 用 ErpMfgWorkOrder，其排程通过 aps 域跨域调度，非独立 mutation），故仅 aps 落地。
 

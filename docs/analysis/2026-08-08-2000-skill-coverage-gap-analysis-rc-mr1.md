@@ -45,12 +45,12 @@
 
 | 发现（表中 #） | 落点 | 内容 |
 |------|------|------|
-| #5 GraphQL 时间戳秒级精度（`nop.graphql.ignore-millis-in-timestamp=true` 默认忽略毫秒）| `02-core-guides/api-and-graphql.md` §「5. 时间戳序列化精度」| 配置语义 + 同秒二次调用断言 flaky 的跨秒确定性等待 |
-| #6 FrozenClock 只冻结日期不冻结时间（`CoreMetrics.currentTimestamp()` 真实毫秒）| `02-core-guides/testing.md` 常见坑 #7 | 绝对时间断言不可行 → 镜像公式 / seed 相对时间两式 |
-| #11/#12 测试改名后 `_cases/` 孤儿目录 + 0 字节 `autotest.yaml` 占位语义 | `02-core-guides/testing.md` 常见坑 #8 | 孤儿判定规则（占位合法，目录合法） |
-| #7 `IUserContext.getRoles()` 返回 roleId 集；`isUserInRole(roleId)`；action-auth `roles` 匹配 roleId（SiteMap containsRole）| `02-core-guides/auth-and-permissions.md` §操作权限新子节 | 平台语义 + Java 守卫写法 + 配置/seed 权威一致性注记 |
-| #8/#9 `afterEntityChange` 2-arg/3-arg 重载：delete 直调 2-arg（覆写 3-arg 漏 delete）+ 派生重查先 flushSession | `02-core-guides/service-layer.md` §「afterEntityChange 重载陷阱」| 覆写 2-arg 覆盖三路径 + flush 语义 |
-| #10 BeanCopier/JSON 对 `Map<Long,X>` 键类型转换不完整（Java CCE / JSON 键恒 String 静默失效）| `02-core-guides/dto-json-and-message-beans.md` 常见坑 #5 | 统一 `Map<String,X>` 双路径稳定 |
+| #5 GraphQL 时间戳秒级精度（`nop.graphql.ignore-millis-in-timestamp=true` 默认忽略毫秒）| `../nop-entropy/docs-for-ai/02-core-guides/api-and-graphql.md` §「5. 时间戳序列化精度」| 配置语义 + 同秒二次调用断言 flaky 的跨秒确定性等待 |
+| #6 FrozenClock 只冻结日期不冻结时间（`CoreMetrics.currentTimestamp()` 真实毫秒）| `../nop-entropy/docs-for-ai/02-core-guides/testing.md` 常见坑 #7 | 绝对时间断言不可行 → 镜像公式 / seed 相对时间两式 |
+| #11/#12 测试改名后 `_cases/` 孤儿目录 + 0 字节 `autotest.yaml` 占位语义 | `../nop-entropy/docs-for-ai/02-core-guides/testing.md` 常见坑 #8 | 孤儿判定规则（占位合法，目录合法） |
+| #7 `IUserContext.getRoles()` 返回 roleId 集；`isUserInRole(roleId)`；action-auth `roles` 匹配 roleId（SiteMap containsRole）| `../nop-entropy/docs-for-ai/02-core-guides/auth-and-permissions.md` §操作权限新子节 | 平台语义 + Java 守卫写法 + 配置/seed 权威一致性注记 |
+| #8/#9 `afterEntityChange` 2-arg/3-arg 重载：delete 直调 2-arg（覆写 3-arg 漏 delete）+ 派生重查先 flushSession | `../nop-entropy/docs-for-ai/02-core-guides/service-layer.md` §「afterEntityChange 重载陷阱」| 覆写 2-arg 覆盖三路径 + flush 语义 |
+| #10 BeanCopier/JSON 对 `Map<Long,X>` 键类型转换不完整（Java CCE / JSON 键恒 String 静默失效）| `../nop-entropy/docs-for-ai/02-core-guides/dto-json-and-message-beans.md` 常见坑 #5 | 统一 `Map<String,X>` 双路径稳定 |
 
 ### 项目级知识（绑定本项目约定/先例，留在项目层）
 
@@ -63,7 +63,7 @@
 
 ### 边界情形（已有覆盖，不再添加）
 
-- #2 delVersion 毫秒竞态 → `@EnableSnapshot(checkOutput=false)`：项目 nop-testing 拒绝路径节已有先例，平台 `02-core-guides/testing.md` 快照诊断表已有 `DEL_VERSION` 行 + tagSet 指引——两侧都已内置，不重复写。
+- #2 delVersion 毫秒竞态 → `@EnableSnapshot(checkOutput=false)`：项目 nop-testing 拒绝路径节已有先例，平台 `../nop-entropy/docs-for-ai/02-core-guides/testing.md` 快照诊断表已有 `DEL_VERSION` 行 + tagSet 指引——两侧都已内置，不重复写。
 
 ## 四、不提升为技能的理由（业务知识留在 owner docs）
 

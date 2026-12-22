@@ -85,7 +85,7 @@ A1.12 §5（`:257-259`）对 UC-HR-07 给出**接受**裁决，断言⑲逐条�
 | cron 解析 | `ErpHrContractExpiryJob.resolveCronConfig():108-110` | `AppConfig.var(ErpHrConstants.CONFIG_CONTRACT_EXPIRY_CRON, "")` 默认**空串** |
 | bean 注册 | `module-hr/erp-hr-service/src/main/resources/_vfs/erp/hr/beans/app-service.beans.xml:44` | `<bean id="erpHrContractExpiryJob" class="app.erp.hr.service.job.ErpHrContractExpiryJob"/>` |
 | nop-job 调度接线 | `app-erp-all/src/main/resources/_vfs/nop/job/conf/erp-hr-contract-expiry.job.yaml:1-10` | 6 字段齐全（见 §2.1） |
-| L4 测试 | `module-hr/erp-hr-service/src/test/.../job/TestErpHrContractExpiry.java` | 7 方法（surefire 实测 `tests="7" failures="0" errors="0" skipped="0"`），含 `testJobCronEmptySkipsExecution:133`（空值跳过）+ `testJobCronConfiguredTriggersBothSteps:142`（非空触发两步）+ `testExecuteIsNoArgPublicMethod:152`（反射契约） |
+| L4 测试 | `module-hr/erp-hr-service/src/test/.../job/TestErpHrContractExpiry.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> | 7 方法（surefire 实测 `tests="7" failures="0" errors="0" skipped="0"`），含 `testJobCronEmptySkipsExecution:133`（空值跳过）+ `testJobCronConfiguredTriggersBothSteps:142`（非空触发两步）+ `testExecuteIsNoArgPublicMethod:152`（反射契约） |
 
 ---
 

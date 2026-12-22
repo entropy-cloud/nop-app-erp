@@ -6,7 +6,7 @@
 > - 实施前需 **plan-first + 人工批准**（portal 跨入 `ai-autonomy-policy.md` 受保护区域：支付、认证、外部集成）。
 > - 下文涉及的支付/SSO/与 `nop-app-mall` 复用论述均为 **`(future)` 占位性描述**，非交付承诺。
 > - `/Users/abc/app/nop-app-mall` 实测不存在，故"复用 nop-app-mall"前提当前落空，相关论述待未来评估。
-> - 外部主体身份模型骨架见 `portal/identity-and-access.md`（future，不立即改 orm.xml）。
+> - 外部主体身份模型骨架见 `./identity-and-access.md`（future，不立即改 orm.xml）。
 
 ## 目的
 
@@ -17,7 +17,7 @@
 - **客户门户**（future）：客户登录→查看订单状态/历史、查看/下载发票、在线付款、提交售后工单、更新联系信息/地址簿。
 - **供应商门户**（future）：供应商登录→查看/确认/回复采购订单（PO）、提交 ASN（提前发货通知）、提交发票、查看绩效评分。
 - **与 nop-app-mall 的关系**（future）：如果部署了电商商城（`nop-app-mall`），客户门户应复用其前端 UI（统一登录/统一地址簿/统一订单查询接口），B2B 客户门户侧重企业级功能（信用额度/批量订单/合同价格/对账），与商城的 B2C 客户门户互补。**当前 `nop-app-mall` 不存在，此复用为占位性描述。**
-- 本模块不负责：B2C 商城前端（`nop-app-mall`，future）；EDI 自动对接（`b2b/README.md`）。
+- 本模块不负责：B2C 商城前端（`nop-app-mall`，future）；EDI 自动对接（`docs/design/b2b/README.md`）。
 
 ## 设计依据
 

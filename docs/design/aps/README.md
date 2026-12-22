@@ -8,8 +8,8 @@
 
 - 本模块负责：工序级排产（OperationOrder）、工作中心产能约束、前向/后向排产算法、排产甘特图可视化、排产方案版本管理。
 - **与 manufacturing 的边界**：APS 使用 manufacturing 域的 WorkOrder（主工单）和 WorkCenter（工作中心）。APS 生成 OperationOrder（工序工单）作为排产层，manufacturing 域的 JobCard（作业卡）作为执行层。APS 不涉及 BOM/工艺路线定义。
-- **与 CRP 的边界**：CRP（`manufacturing/crp.md`）是负荷报表（只读分析），APS 是排产计算（写入 OperationOrder 的排程时间）。CRP 告诉计划员"哪里有负荷"，APS 告诉计划员"每个工序何时在哪里执行"。
-- 本模块不负责：MRP 物料需求计算（`manufacturing/mrp.md`）；实际生产执行报工（manufacturing 的 JobCard）。
+- **与 CRP 的边界**：CRP（`docs/design/manufacturing/crp.md`）是负荷报表（只读分析），APS 是排产计算（写入 OperationOrder 的排程时间）。CRP 告诉计划员"哪里有负荷"，APS 告诉计划员"每个工序何时在哪里执行"。
+- 本模块不负责：MRP 物料需求计算（`docs/design/manufacturing/mrp.md`）；实际生产执行报工（manufacturing 的 JobCard）。
 - 持久化字段、字典、状态码以 `module-aps/model/app-erp-aps.orm.xml` 为准。
 - 跨域协作规则见 `../domain-design-guidelines.md`，全局流程见 `../flow-overview.md`。
 

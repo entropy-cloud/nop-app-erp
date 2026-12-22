@@ -54,7 +54,7 @@
 ### Phase 1 — ArApItem 辅助账生成（过账管线挂接）
 
 Status: completed
-Targets: `module-finance/erp-fin-service/.../posting/ErpFinArApItemGenerator.java`（或扩 `ErpFinPostingProcessor`）、`IErpFinArApItemBiz.java`、`ErpFinArApItemBizModel.java`、`ErpFinErrors.java`(扩)、beans.xml
+Targets: `module-finance/erp-fin-service/.../posting/ErpFinArApItemGenerator.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（或扩 `ErpFinPostingProcessor`）、`IErpFinArApItemBiz.java`、`ErpFinArApItemBizModel.java`、`ErpFinErrors.java`(扩)、beans.xml
 Skill: `nop-backend-dev`
 
 - Item Types: `Decision | Add | Proof`

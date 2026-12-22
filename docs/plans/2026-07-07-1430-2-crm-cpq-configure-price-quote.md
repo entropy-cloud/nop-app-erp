@@ -68,7 +68,7 @@ Skill: `nop-backend-dev`
 - Item Types: `Add`
 - Prereqs: 无
 
-- [x] `Add`：`ProductConfigRuleEngine`（`module-crm/erp-crm-service/.../cpq/`）—— 纯函数式 + 注入加载函数便于单测：`evaluate(selectedFeatures, rules)` 按 `configuratorId`+`sequence` 遍历，`sourceFeatureCode` 在选中特征且值匹配时按 `ruleType` 标记目标特征（REQUIRED 必选/EXCLUDED 禁用/RECOMMENDED 推荐）；`conditionExpression` 不为空时优先评估（经 XLang 表达式，对齐评分引擎 0700-1 公式范式）。
+- [x] `Add`：`ProductConfigRuleEngine`（`module-crm/erp-crm-service/.../cpq/` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->）—— 纯函数式 + 注入加载函数便于单测：`evaluate(selectedFeatures, rules)` 按 `configuratorId`+`sequence` 遍历，`sourceFeatureCode` 在选中特征且值匹配时按 `ruleType` 标记目标特征（REQUIRED 必选/EXCLUDED 禁用/RECOMMENDED 推荐）；`conditionExpression` 不为空时优先评估（经 XLang 表达式，对齐评分引擎 0700-1 公式范式）。
   - Skill: `nop-backend-dev`
 - [x] `Add`：`IErpCrmConfigRuleBiz`/`IErpCrmBundlePricingBiz`/`IErpCrmPriceRuleBiz` 扩展 `defaultPrepareSave`/`Update` 钩子：规则数超 `max-rules-per-configurator` 拒绝；`discountType`-`discountValue` 一致性；`maxQuantity>=minQuantity`；生效日期 `effectiveFrom<=effectiveTo`。
   - Skill: `nop-backend-dev`
@@ -104,7 +104,7 @@ Exit Criteria:
 ### Phase 3 - 行为测试 + 日志 + 文档对齐
 
 Status: completed
-Targets: `module-crm/erp-crm-service/src/test/.../TestErpCrmCpq*.java`、`docs/logs/2026/{执行当日}.md`、`docs/backlog/extended-roadmap.md`
+Targets: `module-crm/erp-crm-service/src/test/.../TestErpCrmCpq*.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->、`docs/logs/2026/{执行当日}.md`、`docs/backlog/extended-roadmap.md`
 Skill: `nop-testing`
 
 - Item Types: `Add | Proof`

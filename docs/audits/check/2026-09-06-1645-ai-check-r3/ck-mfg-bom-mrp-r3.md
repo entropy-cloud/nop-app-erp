@@ -57,7 +57,7 @@
 
 **P3-CK-mfg2-024-r3**（DIM-B 维度⑨/⑭ action-auth 注册面；同族 P3-CK-fin4-023-r3 / P3-CK-prj-022-r3，跨单元新站点 → 新立）
 
-- **控制点**：`module-manufacturing/erp-mfg-web/.../erp/mfg/auth/erp-mfg.action-auth.xml`（203 行全读）——FNPT 资源仅登记 mfg-1 面（ErpMfgWorkOrder start/approve/reverseApprove/close/cancel + ErpMfgMaterialIssue approve/reverseApprove）与 mfg-3 面（ErpMfgSubcontractOrder approve/reverseApprove）。
+- **控制点**：`module-manufacturing/erp-mfg-web/.../erp/mfg/auth/erp-mfg.action-auth.xml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（203 行全读）——FNPT 资源仅登记 mfg-1 面（ErpMfgWorkOrder start/approve/reverseApprove/close/cancel + ErpMfgMaterialIssue approve/reverseApprove）与 mfg-3 面（ErpMfgSubcontractOrder approve/reverseApprove）。
 - **证据**：mfg-2 全部 8 个自定义 mutation 零 FNPT/权限树注册：`ErpMfgBom:rollupCost`、`ErpMfgMrpPlan:runMrp`、`ErpMfgMrpPlanLine:releasePurchaseRequest/releaseWorkRequest/releaseSubcontractRequest`、`ErpMfgMrpScenario:runSimulation/promoteToFormalPlan`、`ErpMfgCrpLoad:calculateLoad`（BizModel @BizMutation 实核 + auth 文件 grep 零命中）。菜单树 mfg-mrp/mfg-mrp-simulation/mfg-cost 分组仅挂实体 main 页面，未挂动作节点。
 - **问题**：动作未经 FNPT 注册无法按角色细粒度授权（生产计划员/生产主管对 runMrp/release/runSimulation 的职责分离不可配置），与 fin-4/prj 已登记同族缺口一致。P3 定级（与 fin4-023-r3 同级一致性）。
 - **建议修复方向**：M2.x 前端/权限批为 8 动作补 FNPT 注册（runMrp/release 族→生产计划员、rollupCost/calculateLoad→生产主管或系统角色、runSimulation/promote→生产主管）；或按 fin-4 先例登记全局 FNPT 补录 successor。

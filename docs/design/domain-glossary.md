@@ -224,7 +224,7 @@
 | Shipment | 发运单 | logistics | 发运订单（关联出/入库单弱指针、承运商、运单号、面单、运费结算） |
 | Shipment Parcel | 包裹 | logistics | 物理包裹拆分（一单多包裹，含重量尺寸、独立运单号、面单 URL） |
 | Shipment Log | 网关日志 | logistics | 承运商网关交互记录（下单/取面单/追踪/取消的请求响应报文） |
-| Carrier Gateway SPI | 承运商网关 SPI | logistics | 三层 SPI（Client/ClientFactory/Registry），新增承运商 = 1 个 bean；技术契约见 `architecture/logistics-integration.md` |
+| Carrier Gateway SPI | 承运商网关 SPI | logistics | 三层 SPI（Client/ClientFactory/Registry），新增承运商 = 1 个 bean；技术契约见 `docs/architecture/logistics-integration.md` |
 
 ## B2B 集成词汇（b2b）
 

@@ -14,7 +14,7 @@
 
 - **目标实体不存在**：全仓 `rg "ErpFinNotesReceivable|ErpFinNotesPayable|ErpFinNotesDiscount|ErpFinCreditFacility|ErpFinCashForecast"` 在 `*.orm.xml` 零命中。`module-finance/model/app-erp-finance.orm.xml` 现有 30 余实体（含 0700-2 新增的 ExpenseClaim/ExpenseClaimLine/EmployeeAdvance），**无票据/贴现/授信/现金预测实体**。`treasury.md` 的实体为「建议命名，待 ORM 计划落地」。
 - **资金账户已存在**：`ErpFinFundAccount`（`finance.orm.xml:616`，accountType/bankName/bankAccount/currencyId/subjectId/currentBalance），票据的 bankId/discountId/creditFacilityId 可 FK 到此或新实体。`ErpFinBankStatement(+Line)`/`ErpFinBankReconciliation(+Line)` 已存在（银行对账，与票据解耦，见 `bank-reconciliation.md:11`）。
-- **业财业务类型枚举**：`ErpFinBusinessType`（`erp-fin-dao/.../ErpFinBusinessType.java`）现 18 常量，max=`EMPLOYEE_ADVANCE_SETTLE(180)`。treasury.md 定义 7 新类型（NOTES_RECEIVABLE_RECEIVED/DISCOUNTED/ENDORSED/COLLECTION、NOTES_PAYABLE_ISSUED/HONORED、CREDIT_FACILITY_INTEREST），码段 190–250 连续无冲突。
+- **业财业务类型枚举**：`ErpFinBusinessType`（`erp-fin-dao/.../ErpFinBusinessType.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->）现 18 常量，max=`EMPLOYEE_ADVANCE_SETTLE(180)`。treasury.md 定义 7 新类型（NOTES_RECEIVABLE_RECEIVED/DISCOUNTED/ENDORSED/COLLECTION、NOTES_PAYABLE_ISSUED/HONORED、CREDIT_FACILITY_INTEREST），码段 190–250 连续无冲突。
 - **过账基础设施**（0811-1/2030-1/0300-2/0700-2 已落地）：入口 facade `IErpFinVoucherBiz.post`/`reverse`；`IErpFinAcctDocProvider` SPI + `ErpFinAcctDocRegistry`；共享执行器模式（executor 无 `@Transactional`）。新 Provider 注册 `app-service.beans.xml`，产 facts 调 `IErpFinVoucherBiz.post`。0700-2 的 `ExpenseClaimPostingDispatcher`/`EmployeeAdvancePostingDispatcher` 为 finance 自有域派发器范式。
 - **辅助账/核销**（0300-3 已落地）：`ErpFinArApItem`（应收应付明细账）+ `ErpFinReconciliation`(+Line)（核销单，create/post/reverse + 5 项约束）。**关键约束（草案审查核实）**：`ErpFinReconciliationBizModel` 的核销机制**消费已存在的 ArApItem**（`create()` 取 `invoiceItemId`/`paymentItemId` 引用已持久化项，`validateLine` 加载双方为 ArApItem 并强制**同 direction**）——它**不创建** ArApItem。故票据侧 ArApItem **必须由 `ErpFinArApItemGenerator.resolveProfile` 生成**（`resolveProfile` 返回 null 则不生成、无可核销项）。当前 `resolveProfile`（switch on businessType）识别 AP_INVOICE/AR_INVOICE/PAYMENT/RECEIPT/PURCHASE_RETURN/SALES_RETURN/EXPENSE_CLAIM/EMPLOYEE_ADVANCE，**default→null**。票据「收到抵客户应收」（RECEIVED，抵 AR_INVOICE，同 direction=RECEIVABLE）与「背书抵供应商应付」（ENDORSED，抵 AP_INVOICE，同 direction=PAYABLE）方向均匹配，须在 `resolveProfile` 增 NOTES_RECEIVABLE_RECEIVED→RECEIVABLE 与 NOTES_RECEIVABLE_ENDORSED→PAYABLE 两个 case 生成票据侧 ArApItem，方可经 Reconciliation 核销。
 - **往来单位主数据**：`ErpMdPartner`（supplier/customer/partnerType），`ErpMdPartner.receivableBalance`/`payableBalance` 余额缓存（0300-3 由辅助账驱动）。
@@ -64,7 +64,7 @@
 ### Phase 1 — ORM 实体增量（五实体）+ 字典 + 枚举 + 重新 codegen + 回归
 
 Status: completed
-Targets: `module-finance/model/app-erp-finance.orm.xml`（新增 5 实体 + 新字典 `<dict>`）、`erp-fin-dao/.../ErpFinBusinessType.java`（扩 190–250）、经 codegen 重新生成 dao entity/meta/`_app.orm.xml`
+Targets: `module-finance/model/app-erp-finance.orm.xml`（新增 5 实体 + 新字典 `<dict>`）、`erp-fin-dao/.../ErpFinBusinessType.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（扩 190–250）、经 codegen 重新生成 dao entity/meta/`_app.orm.xml`
 Skill: `nop-backend-dev`
 
 - Item Types: `Add | Proof`
@@ -96,7 +96,7 @@ Exit Criteria:
 ### Phase 2 — 应收/应付票据状态机 + 授信强一致校验 + 配置
 
 Status: completed
-Targets: `module-finance/erp-fin-service/.../entity/ErpFinNotesReceivableBizModel.java`(新)、`.../entity/ErpFinNotesPayableBizModel.java`(新)、`.../biz/IErpFinNotesReceivableBiz.java`/`IErpFinNotesPayableBiz.java`(新)、`.../biz/IErpFinCreditFacilityBiz.java`(新,额度占用回写)、`.../ErpFinErrors.java`(扩)、`.../ErpFinConstants.java`(扩 SOURCE_BILL_NOTES_*)、`app-service.beans.xml`
+Targets: `module-finance/erp-fin-service/.../entity/ErpFinNotesReceivableBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->(新)、`.../entity/ErpFinNotesPayableBizModel.java`(新)、`.../biz/IErpFinNotesReceivableBiz.java`/`IErpFinNotesPayableBiz.java`(新)、`.../biz/IErpFinCreditFacilityBiz.java`(新,额度占用回写)、`.../ErpFinErrors.java`(扩)、`.../ErpFinConstants.java`(扩 SOURCE_BILL_NOTES_*)、`app-service.beans.xml`
 Skill: `nop-backend-dev`
 
 - Item Types: `Add | Decision | Proof`
@@ -124,7 +124,7 @@ Exit Criteria:
 ### Phase 3 — 过账（7 业务类型 + Provider + 派发器）+ 票据核销联动 AR/AP + 现金预测聚合 + 红字冲减
 
 Status: completed
-Targets: `module-finance/erp-fin-service/.../posting/NotesReceivableAcctDocProvider.java`(新)、`.../posting/NotesPayableAcctDocProvider.java`(新)、`.../posting/NotesPostingDispatcher.java`(新,复用共享 executor)、`.../ErpFinArApItemGenerator.java`(扩 resolveProfile NOTES_*)、`.../ErpFinCashForecastBizModel.java`(新,refreshForecast 聚合)、`erp-fin-service/.../_vfs/erp/fin/beans/app-service.beans.xml`、`ErpFinConstants.java`(扩 SOURCE_BILL_*)
+Targets: `module-finance/erp-fin-service/.../posting/NotesReceivableAcctDocProvider.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->(新)、`.../posting/NotesPayableAcctDocProvider.java`(新)、`.../posting/NotesPostingDispatcher.java`(新,复用共享 executor)、`.../ErpFinArApItemGenerator.java`(扩 resolveProfile NOTES_*)、`.../ErpFinCashForecastBizModel.java`(新,refreshForecast 聚合)、`erp-fin-service/.../_vfs/erp/fin/beans/app-service.beans.xml`、`ErpFinConstants.java`(扩 SOURCE_BILL_*)
 Skill: `nop-backend-dev`
 
 - Item Types: `Add | Decision | Proof`

@@ -146,5 +146,5 @@
 
 - 输入：`docs/input/source-article-odoo-auto-reconciliation-engine.md`（原文转录）
 - 设计：`docs/design/finance/bank-reconciliation.md`、`docs/design/finance/ar-ap-reconciliation.md`、`docs/design/finance/treasury.md`、`docs/design/finance/README.md`、`docs/design/finance/use-cases.md`（UC-FIN-09/14）
-- 实现：`module-finance/erp-fin-service/.../bankrecon/BankStatementMatcher.java`、`BankLedgerQuery.java`、`BankStatementImporter.java`、`BankReconciliationBuilder.java`、`BankReconAdjustmentVoucherBuilder.java`、`reconciliation/AutoReconciliationEngine.java`、`ReconciliationSettler.java`
+- 实现：`module-finance/erp-fin-service/.../bankrecon/BankStatementMatcher.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->、`BankLedgerQuery.java`、`BankStatementImporter.java`、`BankReconciliationBuilder.java`、`BankReconAdjustmentVoucherBuilder.java`、`reconciliation/AutoReconciliationEngine.java`、`ReconciliationSettler.java`
 - 审计/backlog：`docs/audits/2026-08-02-1815-rc-ma1-a1-4-finance-f4-bank-recon.md`、`docs/backlog/requirement-compliance-roadmap.md`（RC-R1.2/R1.43）、`docs/backlog/core-business-roadmap.md`（1.8 银行对账子面）

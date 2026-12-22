@@ -124,7 +124,7 @@ Exit Criteria:
 ### Phase 1 — hr 域 2 页面（薪酬核算审批 + 组织架构图）
 
 Status: completed
-Targets: `module-hr/erp-hr-web/.../pages/dashboard/payroll-approval.page.yaml`（**NEW**）+ `org-chart.page.yaml`（**NEW**）+ `erp-hr.action-auth.xml` 菜单
+Targets: `module-hr/erp-hr-web/.../pages/dashboard/payroll-approval.page.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（**NEW**）+ `org-chart.page.yaml`（**NEW**）+ `erp-hr.action-auth.xml` 菜单
 Skill: `nop-frontend-dev`
 
 - Item Types: `Add-heavy`（2/2 items tagged Add）
@@ -145,7 +145,7 @@ Exit Criteria:
 ### Phase 2 — logistics + b2b 域 3 页面（发运追踪时间线 + EDI 事务详情 + ASN 流程条）
 
 Status: completed
-Targets: `module-logistics/erp-log-web/.../pages/dashboard/shipment-tracking.page.yaml`（**NEW**）+ `module-b2b/erp-b2b-web/.../pages/dashboard/edi-detail.page.yaml`（**NEW**）+ `asn-flow.page.yaml`（**NEW**）+ 各域 action-auth 菜单
+Targets: `module-logistics/erp-log-web/.../pages/dashboard/shipment-tracking.page.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（**NEW**）+ `module-b2b/erp-b2b-web/.../pages/dashboard/edi-detail.page.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（**NEW**）+ `asn-flow.page.yaml`（**NEW**）+ 各域 action-auth 菜单
 Skill: `nop-frontend-dev`
 
 - Item Types: `Add-heavy`（3/3 items tagged Add）
@@ -169,7 +169,7 @@ Exit Criteria:
 ### Phase 3 — contract + drp 域 2 页面（版本对比 + 净需求报表）
 
 Status: completed
-Targets: `module-contract/erp-ct-web/.../pages/dashboard/version-diff.page.yaml`（**NEW**）+ `module-drp/erp-drp-web/.../pages/dashboard/net-requirement.page.yaml`（**NEW**）+ 各域 action-auth 菜单
+Targets: `module-contract/erp-ct-web/.../pages/dashboard/version-diff.page.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（**NEW**）+ `module-drp/erp-drp-web/.../pages/dashboard/net-requirement.page.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（**NEW**）+ 各域 action-auth 菜单
 Skill: `nop-frontend-dev`
 
 - Item Types: `Add-heavy`（2/2 items tagged Add）
@@ -263,7 +263,7 @@ Closure Audit Evidence:
 - Auditor / Agent: 独立子代理（新会话，非执行者）— closure audit step
 - Verification method: grep/glob/read 逐项核实实时仓库 `./`，非信任 `[x]` 标记
 - Evidence:
-  - 7 page.yaml 落地（src/main/resources/_vfs 下，非仅 target/classes）：`module-hr/erp-hr-web/.../dashboard/payroll-approval.page.yaml`（208 行）/ `org-chart.page.yaml`（145 行）/ `module-logistics/erp-log-web/.../dashboard/shipment-tracking.page.yaml`（123 行）/ `module-b2b/erp-b2b-web/.../dashboard/edi-detail.page.yaml`（141 行）/ `asn-flow.page.yaml`（184 行）/ `module-contract/erp-ct-web/.../dashboard/version-diff.page.yaml`（203 行）/ `module-drp/erp-drp-web/.../dashboard/net-requirement.page.yaml`（170 行）
+  - 7 page.yaml 落地（src/main/resources/_vfs 下，非仅 target/classes）：`module-hr/erp-hr-web/.../dashboard/payroll-approval.page.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（208 行）/ `org-chart.page.yaml`（145 行）/ `module-logistics/erp-log-web/.../dashboard/shipment-tracking.page.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（123 行）/ `module-b2b/erp-b2b-web/.../dashboard/edi-detail.page.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（141 行）/ `asn-flow.page.yaml`（184 行）/ `module-contract/erp-ct-web/.../dashboard/version-diff.page.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（203 行）/ `module-drp/erp-drp-web/.../dashboard/net-requirement.page.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（170 行）
   - 5 域 action-auth.xml 菜单接入（7 resource id + useCases + displayName）：hr-payroll-approval(UC-HR-04,UC-HR-10) / hr-org-chart(UC-HR-08) / log-shipment-tracking(UC-LOG-02,UC-LOG-03) / b2b-edi-detail(UC-B2B-002,005,006) / b2b-asn-flow(UC-B2B-003) / ct-version-diff(UC-CT-02,UC-CT-06) / drp-net-requirement(UC-DRP-02,UC-DRP-04)
   - 范式文档：`docs/design/page-structure-patterns.md` §8.9 汇总审批页 / §8.10 版本 diff 对比 / §8.11 分组折叠报表 / §8.12 流程步骤条（均引用 plan `2026-07-22-1400-2`）+ §4 Deferred 表 P2 项移入「已落地」
   - 回归测试：`tests/e2e/visual/f16-p2-complex-pages.visual.spec.ts`（7 用例 DOM 断言，seed-data 缺失 graceful skip）

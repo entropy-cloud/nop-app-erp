@@ -116,7 +116,7 @@ Exit Criteria:
 ### Phase 2 - 出库审核触发库存移动（generateMove + 可用量校验）+ posted 接线 + 发货状态回写
 
 Status: completed
-Targets: `module-sales/erp-sal-service/src/main/java/app/erp/sal/service/entity/ErpSalDeliveryBizModel.java`（approve 调 generateMove）、`module-sales/erp-sal-service/src/main/java/app/erp/sal/service/.../DeliveryStockMoveBuilder.java`（构造 StockMoveRequest）、`module-sales/erp-sal-service/src/test/.../`
+Targets: `module-sales/erp-sal-service/src/main/java/app/erp/sal/service/entity/ErpSalDeliveryBizModel.java`（approve 调 generateMove）、`module-sales/erp-sal-service/src/main/java/app/erp/sal/service/.../DeliveryStockMoveBuilder.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（构造 StockMoveRequest）、`module-sales/erp-sal-service/src/test/.../`
 Skill: none
 
 - Item Types: `Decision | Add | Proof`

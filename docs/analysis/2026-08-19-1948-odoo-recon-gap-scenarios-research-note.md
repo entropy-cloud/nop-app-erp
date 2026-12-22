@@ -127,4 +127,4 @@
   - 数电发票背景/乐企：锦天城律所《乐企自用直连服务的规范指引》解读（allbrightlaw.com）、发票通乐企数电页（fapiao.com）、开灵科技数电乐企方案、乐企平台服务商（leqifuwu.com）、知乎乐企试点指南（zhihu.com/p/684589166）、泛微《2025 数电发票管理软件 TOP5 评测》（weaver.com.cn）、百度智能云乐企页（baiwang.com/m/leqi/）
 - ⚪ 领域常识：数电发票改革背景、会计舍入/汇兑尾差写销记账规范、SQL 内置相似度函数可用性
 - 基准：`docs/analysis/2026-08-19-1925-odoo-auto-reconciliation-vs-nop-app-erp-design.md`（§5 实现路径与保护区域表格）
-- 项目锚点：`docs/design/finance/bank-reconciliation.md:152`（模糊匹配 successor）、`docs/design/finance/treasury.md:208`（外部票据系统 Non-Goal 立场）、`module-finance/erp-fin-service/.../bankrecon/`（自动勾对实现）
+- 项目锚点：`docs/design/finance/bank-reconciliation.md:152`（模糊匹配 successor）、`docs/design/finance/treasury.md:208`（外部票据系统 Non-Goal 立场）、`module-finance/erp-fin-service/.../bankrecon/` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（自动勾对实现）

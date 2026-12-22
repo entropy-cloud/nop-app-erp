@@ -47,7 +47,7 @@
 ### Phase 1 - scanSave nextLineNo
 
 Status: completed
-Targets: `module-inventory/erp-inv-service/.../ErpInvStockTakeLineBizModel.java` + 既有测试类
+Targets: `module-inventory/erp-inv-service/.../ErpInvStockTakeLineBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> + 既有测试类
 Skill: none
 
 - Item Types: `Fix | Decision | Proof`
@@ -66,7 +66,7 @@ Exit Criteria:
 ### Phase 2 - MaskAuditRecorder 分桶换代
 
 Status: completed
-Targets: `module-common-service/.../MaskAuditRecorder.java` + `TestMaskAuditRecorder`
+Targets: `module-common-service/.../MaskAuditRecorder.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> + `TestMaskAuditRecorder`
 Skill: none
 
 - Item Types: `Fix | Decision | Proof`

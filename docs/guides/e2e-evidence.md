@@ -84,7 +84,7 @@ WI12 报告与登记别名：`npm run e2e:report -- <runDir>`（补生成报告�
 
 ## 8. 录屏归档与回放（WI11）
 
-> 工具：`tools/e2e-archive.mjs`（本节是归档契约的唯一表述）。录屏**不是视频文件**，是 flux-test `--video` 采集的 JPEG keyframe JSON（base64 帧）；采集/截断/解码语义在 flux-test 仓（`packages/flux-test-server/dist/artifacts.js`，只读参照），本工具只做**移动 + 校验 + 索引**。
+> 工具：`tools/e2e-archive.mjs`（本节是归档契约的唯一表述）。录屏**不是视频文件**，是 flux-test `--video` 采集的 JPEG keyframe JSON（base64 帧）；采集/截断/解码语义在 flux-test 仓（`packages/flux-test-server/dist/artifacts.js` <!-- doc-ref: example reason="上游模板/引擎路径，非本仓文件" -->，只读参照），本工具只做**移动 + 校验 + 索引**。
 
 ### 8.1 归档布局与产物文件名（固定 pattern）
 

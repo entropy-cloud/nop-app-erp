@@ -1,6 +1,6 @@
 # 跨单据导航与关联回链范式（Cross-Doc Navigation Patterns）
 
-> Owner docs: `docs/backlog/frontend-ui-roadmap.md` §F9、`docs/design/purchase/ui-patterns.md`（跨单据导航链路设计 §Forward flow + §Reverse trace）、`docs/design/sales/ui-patterns.md`、`docs/design/inventory/ui-patterns.md`、`docs/design/manufacturing/ui-patterns.md`、`docs/design/child-table-editor-patterns.md`（copy-line-from-order 范畴说明）、`docs/architecture/view-and-page-strategy.md`、`../nop-entropy/docs-for-ai/02-core-guides/page-customization.md`
+> Owner docs: `docs/backlog/frontend-ui-roadmap.md` §F9、`docs/design/purchase/ui-patterns.md`（跨单据导航链路设计 §Forward flow + §Reverse trace）、`docs/design/sales/ui-patterns.md`、`docs/design/inventory/ui-patterns.md`、`docs/design/manufacturing/ui-patterns.md`、`docs/design/child-table-editor-patterns.md`（copy-line-from-order 范畴说明）、`docs/architecture/view-and-page-strategy.md`、`../nop-entropy/docs-for-ai/02-core-guides/page-customization.md` <!-- doc-ref: example reason="上游模板/引擎路径，非本仓文件" -->
 
 > **Flux 控件映射**（2026-08-03 全量迁移后）：view.xml row-action `actionType="drawer"` + `dialog page` 经 flux-web.xlib 输出 flux `drawer`/`dialog`；关联子表 drawer（ref-*.page.yaml）经 flux `crud` 渲染。copy-line-from-order 跨单据行导入经 flux `input-table` + 行公式。下文 AMIS drawer/fixedProps 写法作为**view.xml 模型层语义**仍权威（模型驱动、渲染器无关），AMIS 专属输出降级为历史注记。
 
@@ -136,25 +136,25 @@ mfg:       WorkOrder → MaterialIssue → JobCard → Completion → Voucher
 ## 7. 实施证据
 
 **purchase 域**（4 文件）：
-- `module-purchase/erp-pur-web/.../ErpPurOrder.view.xml` — 新增 `row-create-receive-button`（link + visibleOn approved）+ `row-view-receive-button`（drawer）
-- `module-purchase/erp-pur-web/.../ErpPurReceive/ErpPurReceive.view.xml` — `<form id="edit">` 追加 `copyFromOrder` custom cell + AMIS gen-control button → dialog + picker + setValue 映射
-- `module-purchase/erp-pur-web/.../ErpPurInvoice/ErpPurInvoice.view.xml` — `<form id="edit">` 追加 `copyFromReceive` custom cell（同型）
-- `module-purchase/erp-pur-web/.../ErpPurReceive/ref-order.page.yaml` — 新建（fixedProps=orderId）
+- `module-purchase/erp-pur-web/.../ErpPurOrder.view.xml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> — 新增 `row-create-receive-button`（link + visibleOn approved）+ `row-view-receive-button`（drawer）
+- `module-purchase/erp-pur-web/.../ErpPurReceive/ErpPurReceive.view.xml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> — `<form id="edit">` 追加 `copyFromOrder` custom cell + AMIS gen-control button → dialog + picker + setValue 映射
+- `module-purchase/erp-pur-web/.../ErpPurInvoice/ErpPurInvoice.view.xml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> — `<form id="edit">` 追加 `copyFromReceive` custom cell（同型）
+- `module-purchase/erp-pur-web/.../ErpPurReceive/ref-order.page.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> — 新建（fixedProps=orderId）
 
 **sales 域**（4 文件）：
-- `module-sales/erp-sal-web/.../ErpSalOrder.view.xml` — 新增 `row-create-delivery-button` + `row-view-delivery-button`
-- `module-sales/erp-sal-web/.../ErpSalDelivery/ErpSalDelivery.view.xml` — `<form id="edit">` 追加 `copyFromOrder` cell
-- `module-sales/erp-sal-web/.../ErpSalInvoice/ErpSalInvoice.view.xml` — `<form id="edit">` 追加 `copyFromDelivery` cell
-- `module-sales/erp-sal-web/.../ErpSalDelivery/ref-order.page.yaml` — 新建（fixedProps=orderId）
+- `module-sales/erp-sal-web/.../ErpSalOrder.view.xml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> — 新增 `row-create-delivery-button` + `row-view-delivery-button`
+- `module-sales/erp-sal-web/.../ErpSalDelivery/ErpSalDelivery.view.xml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> — `<form id="edit">` 追加 `copyFromOrder` cell
+- `module-sales/erp-sal-web/.../ErpSalInvoice/ErpSalInvoice.view.xml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> — `<form id="edit">` 追加 `copyFromDelivery` cell
+- `module-sales/erp-sal-web/.../ErpSalDelivery/ref-order.page.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> — 新建（fixedProps=orderId）
 
 **inventory 域**（2 文件）：
-- `module-inventory/erp-inv-web/.../ErpInvStockMove.view.xml` — 新增 `row-view-ledger-button`（drawer）+ `row-view-ledger-link-button`（link）
-- `module-inventory/erp-inv-web/.../ErpInvStockLedger/ref-move.page.yaml` — 新建（fixedProps=moveId）
+- `module-inventory/erp-inv-web/.../ErpInvStockMove.view.xml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> — 新增 `row-view-ledger-button`（drawer）+ `row-view-ledger-link-button`（link）
+- `module-inventory/erp-inv-web/.../ErpInvStockLedger/ref-move.page.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> — 新建（fixedProps=moveId）
 
 **manufacturing 域**（3 文件）：
-- `module-manufacturing/erp-mfg-web/.../ErpMfgWorkOrder.view.xml` — 新增 3 按钮：`row-view-material-issue-button`（drawer）+ `row-view-job-card-button`（drawer）+ `row-view-completion-move-button`（link 降级）
-- `module-manufacturing/erp-mfg-web/.../ErpMfgMaterialIssue/ref-work-order.page.yaml` — 新建（fixedProps=workOrderId）
-- `module-manufacturing/erp-mfg-web/.../ErpMfgJobCard/ref-work-order.page.yaml` — 新建（fixedProps=workOrderId）
+- `module-manufacturing/erp-mfg-web/.../ErpMfgWorkOrder.view.xml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> — 新增 3 按钮：`row-view-material-issue-button`（drawer）+ `row-view-job-card-button`（drawer）+ `row-view-completion-move-button`（link 降级）
+- `module-manufacturing/erp-mfg-web/.../ErpMfgMaterialIssue/ref-work-order.page.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> — 新建（fixedProps=workOrderId）
+- `module-manufacturing/erp-mfg-web/.../ErpMfgJobCard/ref-work-order.page.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> — 新建（fixedProps=workOrderId）
 
 **验证证据**：
 - `mvn clean install -DskipTests`（4 域 -pl -am 各 BUILD SUCCESS）

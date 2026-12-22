@@ -2,7 +2,7 @@
 
 > Owner Doc，对应 `deepening-roadmap.md §Milestone B §B1`。
 > 权威 ORM 源：`module-manufacturing/model/app-erp-manufacturing.orm.xml`、`module-drp/model/app-erp-drp.orm.xml`。
-> 单次确定性引擎基线：[`mrp.md`](mrp.md)、`drp/safety-stock-optimization.md`、`drp/use-cases.md`。
+> 单次确定性引擎基线：[`mrp.md`](mrp.md)、`docs/design/drp/safety-stock-optimization.md`、`docs/design/drp/use-cases.md`。
 
 ## 目的与范围
 
@@ -259,8 +259,8 @@ DRP 侧与 MRP 侧完全同构，仅参数类型字典与覆盖目标不同：
 ## 与既有 owner doc 关系
 
 - [`mrp.md`](mrp.md) §仿真引擎关系（回链）：单次 MRP 引擎不变，仿真包装经 `SimulationMrpEngine` fork；参数变体经 `IErpMfgSimulationParamResolver`；对比经 `compareVersions` 返回 DTO
-- `drp/safety-stock-optimization.md` / `drp/use-cases.md`（回链）：单次 DRP / SafetyStockEngine 不变，仿真包装经 `SimulationDrpEngine`
-- `manufacturing/README.md`（回链）：本域文档表追加 `simulation-engine.md`
+- `docs/design/drp/safety-stock-optimization.md` / `docs/design/drp/use-cases.md`（回链）：单次 DRP / SafetyStockEngine 不变，仿真包装经 `SimulationDrpEngine`
+- `docs/design/manufacturing/README.md`（回链）：本域文档表追加 `simulation-engine.md`
 - DRP 域 owner doc（回链）：追加 DRP 场景对应物段
 
 ## 浏览器层验证实现注记

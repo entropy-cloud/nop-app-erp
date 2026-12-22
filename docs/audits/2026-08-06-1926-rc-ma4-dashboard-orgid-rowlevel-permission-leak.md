@@ -141,7 +141,7 @@ sal `sumArApOpen`/`findArOverdueAlert`（`:182,229` arApItemBiz.findOpenItems）
 ### 4.1 seed orgId 分布
 
 - **生产/demo seed**：单组织基线（orgId=2，P1-MA2-093 finding「种子 176 行业务单据全部 orgId=2」已证实）。
-- **R1.29 测试 seed**：`TestErpOrgIsolation`（`module-finance/erp-fin-service/src/test/.../org/TestErpOrgIsolation.java`）在测试内动态 seed orgId=3 数据（`:63 seedArApItem(6001L, 3L, ...)`）作负向隔离测试输入——**仅测试范围**，非生产/demo seed。
+- **R1.29 测试 seed**：`TestErpOrgIsolation`（`module-finance/erp-fin-service/src/test/.../org/TestErpOrgIsolation.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->）在测试内动态 seed orgId=3 数据（`:63 seedArApItem(6001L, 3L, ...)`）作负向隔离测试输入——**仅测试范围**，非生产/demo seed。
 - **结论**：生产/demo seed 单组织（orgId=2），**单组织种子掩盖跨组织泄漏**（A2.18 `:32` 已证实的模式，本验证复核确认）。无 orgId=3 生产数据可泄漏给 orgId=2 用户。
 
 ### 4.2 部署文档多组织看板行为

@@ -8,9 +8,9 @@
 
 ## Current Baseline
 
-- `ProductionVarianceCalculator`（`module-manufacturing/erp-mfg-service/.../costing/ProductionVarianceCalculator.java`，443 行）当前计算 5 类差异：`MATERIAL_USAGE` / `LABOR_EFFICIENCY` / `LABOR_RATE` / `OVERHEAD` / `VOLUME`。类 Javadoc :62-64 明示「SUBCONTRACT 要素本期不算差异（5 类差异类型未含 SUBCONTRACT，委外差异需求落地时新增类型码）」。引擎读取 `wo.materialCost`(:128)、`wo.laborCost`(:143)、`wo.overheadCost`(:169)，但**从不读取 `wo.subcontractCost`**。
+- `ProductionVarianceCalculator`（`module-manufacturing/erp-mfg-service/.../costing/ProductionVarianceCalculator.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->，443 行）当前计算 5 类差异：`MATERIAL_USAGE` / `LABOR_EFFICIENCY` / `LABOR_RATE` / `OVERHEAD` / `VOLUME`。类 Javadoc :62-64 明示「SUBCONTRACT 要素本期不算差异（5 类差异类型未含 SUBCONTRACT，委外差异需求落地时新增类型码）」。引擎读取 `wo.materialCost`(:128)、`wo.laborCost`(:143)、`wo.overheadCost`(:169)，但**从不读取 `wo.subcontractCost`**。
 - `erp-mfg/variance-type` 字典（`module-manufacturing/model/app-erp-manufacturing.orm.xml:147-153`）仅含上述 5 码，无 SUBCONTRACT。配套 `erp-mfg/cost-element` 字典（:155-160）**已含 SUBCONTRACT**（4 码：MATERIAL/LABOR/OVERHEAD/SUBCONTRACT）。
-- `ErpMfgConstants`（`module-manufacturing/erp-mfg-service/.../ErpMfgConstants.java:175-179`）仅含 5 个 `VARIANCE_TYPE_*` 常量。
+- `ErpMfgConstants`（`module-manufacturing/erp-mfg-service/.../ErpMfgConstants.java:175-179` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->）仅含 5 个 `VARIANCE_TYPE_*` 常量。
 - `ErpMfgWorkOrder` 实体**已有 `subcontractCost` 列**（`_ErpMfgWorkOrder.java:113-114`，orm.xml :594，propId 23），实际侧数据源已就位。
 - `CostRollupService.CostBreakdown`（:365-372）已含 `subcontract` 字段，经 `aggregateSubcontractCost(materialId)`（:257-280，config-gated `erp-mfg.subcontract-cost-aggregation-enabled` 默认关）聚合 `ErpMfgSubcontractOrder.processingFee` 填充 `ErpMfgCostRollupLine.subcontractCost`（orm.xml :1269）。标准侧数据源已就位。
 - `ProductionVarianceDispatcher`（171 行）`:92-94` 仅提取 3 个要素桶（MATERIAL/LABOR/OVERHEAD），无 subcontract 桶。
@@ -75,7 +75,7 @@ Exit Criteria:
 ### Phase 2 — 计算引擎：ProductionVarianceCalculator 第 6 类差异
 
 Status: completed
-Targets: `module-manufacturing/erp-mfg-service/.../costing/ProductionVarianceCalculator.java`（:104-199 calculateVariances 方法体 + :62-64 Javadoc）
+Targets: `module-manufacturing/erp-mfg-service/.../costing/ProductionVarianceCalculator.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（:104-199 calculateVariances 方法体 + :62-64 Javadoc）
 Skill: `nop-backend-dev`
 
 - Item Types: `Add`
@@ -95,7 +95,7 @@ Exit Criteria:
 ### Phase 3 — 过账链：Dispatcher 第 4 桶 + AcctDocProvider 科目对 + 测试
 
 Status: completed
-Targets: `module-manufacturing/erp-mfg-service/.../posting/ProductionVarianceDispatcher.java`（:92-94 要素桶提取）；`module-manufacturing/erp-mfg-service/.../posting/ProductionVarianceAcctDocProvider.java`（:52-57 科目常量 + :80-108 过账逻辑）；`module-manufacturing/erp-mfg-service/src/test/...`
+Targets: `module-manufacturing/erp-mfg-service/.../posting/ProductionVarianceDispatcher.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（:92-94 要素桶提取）；`module-manufacturing/erp-mfg-service/.../posting/ProductionVarianceAcctDocProvider.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（:52-57 科目常量 + :80-108 过账逻辑）；`module-manufacturing/erp-mfg-service/src/test/...`
 Skill: `nop-backend-dev`
 
 - Item Types: `Add`

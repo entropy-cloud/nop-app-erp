@@ -183,7 +183,7 @@ Exit Criteria:
 ## Closure Gates
 
 - [x] 范围内行为完成
-- [x] 相关文档对齐（`docs-for-ai/02-core-guides/testing.md` 的三层验证章节已更新）
+- [x] 相关文档对齐（`../nop-entropy/docs-for-ai/02-core-guides/testing.md` 的三层验证章节已更新）
 - [x] 已运行验证：`mvn clean install -DskipTests` BUILD SUCCESS + `mvn test` 各模块全绿
 - [x] 无范围内项目降级为 deferred/follow-up
 - [x] 独立草案审查已完成并记录

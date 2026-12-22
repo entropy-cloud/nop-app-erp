@@ -58,7 +58,7 @@
 ### Phase 1 - ErpCsTicketStateMachine Bean + 注册 + common 错误码裁定 + 层 1 矩阵完备性测试
 
 Status: completed
-Targets: `module-cs/erp-cs-service/src/main/java/app/erp/cs/service/statemachine/ErpCsTicketStateMachine.java`（新）；`module-cs/erp-cs-service/src/main/resources/_vfs/erp/cs/beans/app-service.beans.xml`（追加 Bean 注册）；`module-cs/erp-cs-service/src/test/java/.../statemachine/TestErpCsTicketStateMachineMatrix.java`（新，层 1）
+Targets: `module-cs/erp-cs-service/src/main/java/app/erp/cs/service/statemachine/ErpCsTicketStateMachine.java`（新）；`module-cs/erp-cs-service/src/main/resources/_vfs/erp/cs/beans/app-service.beans.xml`（追加 Bean 注册）；`module-cs/erp-cs-service/src/test/java/.../statemachine/TestErpCsTicketStateMachineMatrix.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（新，层 1）
 Skill: `nop-backend-dev`（Bean 形状/注册）+ `nop-testing`（层 1 表驱动测试）
 
 - Item Types: `Add | Decision | Proof`

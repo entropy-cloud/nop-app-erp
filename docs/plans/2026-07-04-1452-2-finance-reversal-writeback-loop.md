@@ -8,7 +8,7 @@
 
 ## Current Baseline
 
-- 冲销方向一（业务侧驱动）已实现并生效：业务域作废/反审核时，先回退自身 `docStatus`，再调 `IErpFinVoucherBiz.reverse(billHeadCode, businessType)` 红冲凭证，随后域**自行置 `posted=false`**（如 `ErpPurInvoiceProcessor.reverseApprove()` `module-purchase/erp-pur-service/.../processor/ErpPurInvoiceProcessor.java:85-101` 调 `postingDispatcher.reverse` 后 `setPosted(false)`；同型模式见 PurPayment/PurReturn/PurOrder/PurReceive、SalInvoice 等）。
+- 冲销方向一（业务侧驱动）已实现并生效：业务域作废/反审核时，先回退自身 `docStatus`，再调 `IErpFinVoucherBiz.reverse(billHeadCode, businessType)` 红冲凭证，随后域**自行置 `posted=false`**（如 `ErpPurInvoiceProcessor.reverseApprove()` `module-purchase/erp-pur-service/.../processor/ErpPurInvoiceProcessor.java:85-101` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> 调 `postingDispatcher.reverse` 后 `setPosted(false)`；同型模式见 PurPayment/PurReturn/PurOrder/PurReceive、SalInvoice 等）。
 - 冲销方向二（财务侧驱动，本计划范围）**完全缺失**：财务员直接红冲已过账凭证时，`ErpFinPostingProcessor.reverseProcess()`（`:112-131`）仅生成红字凭证 + `arApItemGenerator.cancelOnReverse()`（**只回退 finance 辅助账 `ErpFinArApItem`，不触及源业务单据**，`ErpFinArApItemGenerator.java:112-123`）。源单 `posted` 与 `docStatus` 不回退 → 业财闭环断裂（典型案例：发票红冲后采购单仍处"已入账"，业务无法继续）。
 - **无进程内事件总线**：nop-platform 无 `IEventBus`/`@EventListener`（grep 平台源码确认）；但事务回调 `txn().afterCommit(Runnable)` **存在**（`ITransactionTemplate.java:87`，runbook `transaction-boundaries.md:12`）。本仓 Java 源无任何 `afterCommit`/`publishEvent`/`EventListener` 使用。
 - DAG 方向约束：财务域处于 DAG 顶层，**不可反向 import 业务域模块**。现有跨域模式为"finance 定义 SPI、业务域实现、finance 经 `@Inject List<...>` 聚合"（对标 `IErpFinAcctDocProvider`/`IErpFinFactsValidator`/`ErpFinAcctDocRegistry`）。
@@ -151,7 +151,7 @@ Status Note: 业财闭环方向二（财务侧红冲→业务单据回退）已�
 Closure Audit Evidence:
 
 - 实现：`module-finance/erp-fin-service/src/main/java/app/erp/fin/service/posting/` 新增 `VoucherReversedEvent.java`、`IErpFinVoucherReversedListener.java`、`ErpFinReversalListenerRegistry.java`；`ErpFinPostingProcessor.reverseProcess()` 接线派发（`dispatchReversalEvent`+`recordListenerFailures`）；`ErpFinPostingErrors` 增 `ERR_REVERSAL_LISTENER_FAILED`；`ErpFinConstants` 增 `CONFIG_REVERSAL_DISPATCH_MODE`/`REVERSAL_DISPATCH_MODE_SYNC`/`REVERSAL_DISPATCH_MODE_ASYNC`/`FAILED_STAGE_NOTIFY_REVERSAL_LISTENER`；`app-service.beans.xml` 注册 `ErpFinReversalListenerRegistry` bean（`ioc:collect-beans` 收集监听者）。
-- 业务域监听者：`module-purchase/.../posting/PurReversalListener.java`（AP_INVOICE/PAYMENT/PURCHASE_RETURN/PURCHASE_INPUT）、`module-sales/.../posting/SalReversalListener.java`（AR_INVOICE/RECEIPT/SALES_RETURN/SALES_OUTPUT）、`module-inventory/.../posting/InvReversalListener.java`（OWNERSHIP_TRANSFER/INTER_TRANSFER）；各域 `app-service.beans.xml` 注册监听者 bean。
+- 业务域监听者：`module-purchase/.../posting/PurReversalListener.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（AP_INVOICE/PAYMENT/PURCHASE_RETURN/PURCHASE_INPUT）、`module-sales/.../posting/SalReversalListener.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（AR_INVOICE/RECEIPT/SALES_RETURN/SALES_OUTPUT）、`module-inventory/.../posting/InvReversalListener.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（OWNERSHIP_TRANSFER/INTER_TRANSFER）；各域 `app-service.beans.xml` 注册监听者 bean。
 - 设计裁决：`docs/design/finance/posting.md` §冲销机制方向二新增「实现策略」小节（裁决 3 派发机制 + 裁决 4 各域回退目标态表）。
 - 验证基线（全绿 — full-green verification）：
   - `mvn clean install -DskipTests`（根 reactor）：BUILD SUCCESS

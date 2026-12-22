@@ -138,9 +138,9 @@
 
 ### 10. 与设计文档一致性
 
-- 状态定义见 `aps/README.md` §ErpApsOperationOrder。
+- 状态定义见 `docs/design/aps/README.md` §ErpApsOperationOrder。
 - 状态码归 `model/app-erp-aps.orm.xml` dict `erp-aps/operation-order-status`。
-- 重排策略参考 `aps/README.md` 业务规则第 5 条。
+- 重排策略参考 `docs/design/aps/README.md` 业务规则第 5 条。
 
 ## 审查提示
 

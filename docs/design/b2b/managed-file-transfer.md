@@ -354,8 +354,8 @@ DEAD_LETTER 状态的处理:
 
 ## 参考
 
-- `b2b/README.md`（B2B 模块总述）
-- `b2b/edi-formats.md`（EDI 格式 SPI，与 MFT 协作）
-- `b2b/state-machine.md`（EDI 事务状态机）
-- `b2b/use-cases.md` §UC-B2B-008 MFT 配置
+- `docs/design/b2b/README.md`（B2B 模块总述）
+- `./edi-formats.md`（EDI 格式 SPI，与 MFT 协作）
+- `docs/design/b2b/state-machine.md`（EDI 事务状态机）
+- `docs/design/b2b/use-cases.md` §UC-B2B-008 MFT 配置
 - `model/app-erp-b2b.orm.xml`（ORM 模型）

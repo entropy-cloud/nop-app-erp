@@ -182,7 +182,7 @@ No infra prereqs beyond existing baseline。
 ### Phase 1 - Master Data 域 FK 名称解析（19 实体含机制 D 变更）
 
 Status: completed
-Targets: `module-master-data/erp-md-meta/.../ErpMd*/ErpMd*.xmeta`；`module-master-data/erp-md-service/.../entity/ErpMd*BizModel.java`；`module-master-data/erp-md-web/.../ErpMd*/ErpMd*.view.xml`
+Targets: `module-master-data/erp-md-meta/.../ErpMd*/ErpMd*.xmeta`；`module-master-data/erp-md-service/.../entity/ErpMd*BizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->；`module-master-data/erp-md-web/.../ErpMd*/ErpMd*.view.xml`
 Skill: `nop-frontend-dev`、`nop-backend-dev`
 
 - Item Types: `Decision | Add`

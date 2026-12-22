@@ -13,8 +13,8 @@
 实时仓库逐项核实（`read`/`grep`，非采信旧记忆）：
 
 - **实体已就绪**：`module-cs/model/app-erp-cs.orm.xml:362` `ErpCsKnowledgeBase`（知识库）实体已物化——`code`(orderCode,UK)/`title`(VARCHAR 200,mandatory)/`content`(content domain)/`categoryId`(→ErpCsCannedCategory)/`isPublished`(BOOLEAN default false)/`remark` + 标准 gid/审计列 + UK_CS_KNOWLEDGE_BASE_CODE + IDX_CS_KNOWLEDGE_BASE_CATEGORY_ID。**无 posted/businessDate**（与本批 N=1 计划无关，cs 域知识库为内容实体非过账单据）。
-- **BizModel 为空壳 CRUD**：`module-cs/erp-cs-service/.../entity/ErpCsKnowledgeBaseBizModel.java` 仅 `extends CrudBizModel<ErpCsKnowledgeBase>`，零自定义方法——无搜索/建议服务。`IErpCsKnowledgeBaseBiz` 接口为 codegen 生成空壳。
-- **工单侧入口存在**：`ErpCsTicketBizModel`（`module-cs/erp-cs-service/.../entity/ErpCsTicketBizModel.java`）已落地 0700-2 六态状态机 + SLA；`ErpCsTicketAction` 审计实体（`actionType` 字典 `erp-cs/action-type`）已就绪，可登记采纳事件。
+- **BizModel 为空壳 CRUD**：`module-cs/erp-cs-service/.../entity/ErpCsKnowledgeBaseBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> 仅 `extends CrudBizModel<ErpCsKnowledgeBase>`，零自定义方法——无搜索/建议服务。`IErpCsKnowledgeBaseBiz` 接口为 codegen 生成空壳。
+- **工单侧入口存在**：`ErpCsTicketBizModel`（`module-cs/erp-cs-service/.../entity/ErpCsTicketBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->）已落地 0700-2 六态状态机 + SLA；`ErpCsTicketAction` 审计实体（`actionType` 字典 `erp-cs/action-type`）已就绪，可登记采纳事件。
 - **设计已收敛**：
   - `use-cases.md` UC-CS-05：触发=创建/编辑工单输入 subject；流程=解析关键词→**全文搜索** `erp_cs_knowledge_base`(isPublished=true)→按相关性排序→Top 5 展示（标题+摘要）→采纳标记已参考→采纳文章解决则工单 RESOLVED；后置=采纳计入使用统计；异常=无匹配提示创建新条目。**注**：需求源（:92）用词为「全文搜索」，本计划**有意降标**为 `LIKE` 关键词匹配（对齐 ui-patterns.md :245 既有口径），全文引擎归 Deferred（见 Non-Goals/Deferred 触发条件）。
   - `ui-patterns.md §知识库嵌入工单创建`(:240-252)：实时搜索（`title LIKE '%主题关键词%'`）→ Top 5 推荐文章 → 采纳/忽略。§知识库管理(:193)：文章标题搜索支持全文检索（title + content）。
@@ -57,7 +57,7 @@
 ### Phase 1 - 知识库搜索/建议后端服务
 
 Status: completed
-Targets: `module-cs/erp-cs-service/.../entity/ErpCsKnowledgeBaseBizModel.java`、`IErpCsKnowledgeBaseBiz`、`ErpCsErrors`、`ErpCsConstants`/`ErpCsConfigs`
+Targets: `module-cs/erp-cs-service/.../entity/ErpCsKnowledgeBaseBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->、`IErpCsKnowledgeBaseBiz`、`ErpCsErrors`、`ErpCsConstants`/`ErpCsConfigs`
 Skill: `nop-backend-dev`
 
 - Item Types: `Add | Decision`

@@ -127,7 +127,7 @@
 - `mvp.md:7-13` 仍是完全未落地模板。
 - 同时 `product-baseline.md:9` 又写入了本应由 design/architecture 持有的实现决策。
 
-**选定方案**：人工裁决已明确"不是 MVP 开发，而是完整产品渐进式演化"，故 `mvp.md` 应归档为历史模板。`product-baseline.md` 的本职是产品能力边界和验收语义，技术机制内容（如 posting event、I*Biz 优先、单向 DAG）应迁回 `docs/design/` 或 `docs/architecture/`。Reference: Odoo 的 `odoo.md` 和 ERPNext 的 `erpnext.md` 对产品边界的处理（`erp-survey/`）均与该项目"模块化、渐进式"基调一致，没有使用 MVP 化需求文档。Nop 平台 `docs-for-ai/02-core-guides/application-project-docs-and-domain-design.md` 也建议 requirements 层保持产品边界定义而非实现细节。
+**选定方案**：人工裁决已明确"不是 MVP 开发，而是完整产品渐进式演化"，故 `mvp.md` 应归档为历史模板。`product-baseline.md` 的本职是产品能力边界和验收语义，技术机制内容（如 posting event、I*Biz 优先、单向 DAG）应迁回 `docs/design/` 或 `docs/architecture/`。Reference: Odoo 的 `odoo.md` 和 ERPNext 的 `erpnext.md` 对产品边界的处理（`erp-survey/`）均与该项目"模块化、渐进式"基调一致，没有使用 MVP 化需求文档。Nop 平台 `../nop-entropy/docs-for-ai/02-core-guides/application-project-docs-and-domain-design.md` 也建议 requirements 层保持产品边界定义而非实现细节。
 
 **落地动作**：
 1. 将 `mvp.md` 标注为历史模板或移入 `docs/archive/`；在 `docs/index.md` 路由中去掉它。

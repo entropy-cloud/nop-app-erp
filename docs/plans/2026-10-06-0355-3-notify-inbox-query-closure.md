@@ -62,7 +62,7 @@ Exit Criteria:
 ### Phase 2 - 实现
 
 Status: completed
-Targets: `module-notify/erp-notify-web/.../ErpSysNotification/inbox.page.yaml`（Decision a=零后端，接口双件套不动）
+Targets: `module-notify/erp-notify-web/.../ErpSysNotification/inbox.page.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（Decision a=零后端，接口双件套不动）
 Skill: none
 
 - Item Types: `Fix`

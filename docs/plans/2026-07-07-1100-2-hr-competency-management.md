@@ -71,7 +71,7 @@ Skill: `nop-backend-dev`
 
 - [x] `Add`：`IErpHrEmployeeAssessmentBiz` 扩展：`@BizMutation submitAssessment(assessmentId, ctx)`（DRAFT→SUBMITTED，校验至少一条 AssessmentDetail 否则 `ERR_ASSESSMENT_NO_DETAILS`）；`@BizMutation completeAssessment(assessmentId, ctx)`（SUBMITTED→COMPLETED，触发 AssessmentAggregator 聚合 + 差距分析）；非法迁移 `ERR_ASSESSMENT_ILLEGAL_STATUS_TRANSITION`。
   - Skill: `nop-backend-dev`
-- [x] `Add`：`AssessmentAggregator`（`module-hr/erp-hr-service/.../competency/`）—— 纯函数式 + 注入加载函数便于单测：`aggregate(employeeId, competencyId, assessmentsByType, weights)` 按 assessmentType 加权平均 actualLevel（默认权重 config-gated 15%/50%/25%/10%），返回聚合 level；处理缺失类型（该类型无记录则权重重归一化或跳过，Decision 在实现时定，记入实现注记）。
+- [x] `Add`：`AssessmentAggregator`（`module-hr/erp-hr-service/.../competency/` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->）—— 纯函数式 + 注入加载函数便于单测：`aggregate(employeeId, competencyId, assessmentsByType, weights)` 按 assessmentType 加权平均 actualLevel（默认权重 config-gated 15%/50%/25%/10%），返回聚合 level；处理缺失类型（该类型无记录则权重重归一化或跳过，Decision 在实现时定，记入实现注记）。
   - Skill: `nop-backend-dev`
 - [x] `Add`：`ErpHrErrors` 扩展 ErrorCode：`ERR_ASSESSMENT_NO_DETAILS`、`ERR_ASSESSMENT_ILLEGAL_STATUS_TRANSITION`、`ERR_GAP_NO_ROLE_REQUIREMENT`、`ERR_ROLE_COMPETENCY_INVALID_LEVEL`、`ERR_DEV_PLAN_ILLEGAL_STATUS_TRANSITION`（中文描述 + ARG_* 参数）。`ErpHrConstants` 配置键 + `ErpHrConfigs` 默认值/reader（对齐 0831-2 范式）。
   - Skill: `nop-backend-dev`
@@ -105,7 +105,7 @@ Exit Criteria:
 ### Phase 3 - 行为测试 + 菜单接入 + 日志 + 文档对齐
 
 Status: completed
-Targets: `module-hr/erp-hr-service/src/test/.../TestErpHrCompetency*.java`、`module-hr/erp-hr-web` action-auth、`docs/logs/2026/{执行当日}.md`、`docs/backlog/extended-roadmap.md`
+Targets: `module-hr/erp-hr-service/src/test/.../TestErpHrCompetency*.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->、`module-hr/erp-hr-web` action-auth、`docs/logs/2026/{执行当日}.md`、`docs/backlog/extended-roadmap.md`
 Skill: `nop-testing`
 
 - Item Types: `Add | Proof`

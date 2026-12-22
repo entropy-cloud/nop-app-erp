@@ -11,9 +11,9 @@
 两条 LOW 级跨域命名/常量耦合尚未关闭（实时仓库复核，2026-07-24）：
 
 **F6（闭包项 #10）—— mfg 跨域依赖 qa 生成常量：**
-- `module-manufacturing/erp-mfg-service/.../processor/ErpMfgWorkOrderProcessor.java:20` `import app.erp.qa.dao._ErpQaDaoConstants;`，在 `:195` 使用 `_ErpQaDaoConstants.INSPECTION_TYPE_FINAL`（完工检验触发，唯一使用点）。
+- `module-manufacturing/erp-mfg-service/.../processor/ErpMfgWorkOrderProcessor.java:20` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> `import app.erp.qa.dao._ErpQaDaoConstants;`，在 `:195` 使用 `_ErpQaDaoConstants.INSPECTION_TYPE_FINAL`（完工检验触发，唯一使用点）。
 - `_ErpQaDaoConstants` 是 codegen 产物（`_` 前缀，`module-quality/erp-qa-dao`）。
-- qa 域**已有**非生成 dao 层接口 `ErpQaDocStatus`（`module-quality/erp-qa-dao/.../constants/ErpQaDocStatus.java`，D1 先例产物），但仅含 `APPROVE_STATUS_*` / `DOC_STATUS_*`，**不含** inspection-type 常量。
+- qa 域**已有**非生成 dao 层接口 `ErpQaDocStatus`（`module-quality/erp-qa-dao/.../constants/ErpQaDocStatus.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->，D1 先例产物），但仅含 `APPROVE_STATUS_*` / `DOC_STATUS_*`，**不含** inspection-type 常量。
 - 审查 #10 verification checkpoint：`grep _ErpQaDaoConstants module-manufacturing` 应返回 0。当前返回 2（import + 使用行）。
 
 **F7（闭包项 #11）—— drp 4 实体命名前缀越界：**
@@ -52,7 +52,7 @@
 ### Phase 1 - F6 #10 mfg→qa 生成常量依赖消除
 
 Status: completed
-Targets: `module-quality/erp-qa-dao/.../constants/`（新增/扩展非生成接口）、`module-manufacturing/erp-mfg-service/.../processor/ErpMfgWorkOrderProcessor.java`（改 import）
+Targets: `module-quality/erp-qa-dao/.../constants/`（新增/扩展非生成接口）、`module-manufacturing/erp-mfg-service/.../processor/ErpMfgWorkOrderProcessor.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（改 import）
 Skill: `nop-backend-dev`
 
 - Item Types: `Decision | Add | Fix`
@@ -60,7 +60,7 @@ Skill: `nop-backend-dev`
 
 - [x] `Decision | Add`：按 D1 先例，在 `erp-qa-dao` 的非生成常量接口承载 mfg 需要的 inspection-type 值。裁决写入位置：(A) 扩展现有 `ErpQaDocStatus`（语义偏离——它是 doc/approve 状态轴），或 (B) 新建专用非生成接口（如 `ErpQaInspectionType`，与 doc-status 同包）。记录选择理由（语义内聚 vs 文件数）+ 残留风险（选 A → inspection-type 语义混入 doc-status 接口；选 B → qa 域 dao 层常量接口 +1，与 D1 模式一致，可接受）。
   - Skill: `nop-backend-dev`
-  - **执行**：选 (B) 新建专用接口 `module-quality/erp-qa-dao/.../constants/ErpQaInspectionType.java`，承载 `INSPECTION_TYPE_INCOMING/IN_PROCESS/FINAL/OUTGOING` 四值（erp-qa/inspection-type 字典）。理由：检验类型与 doc/approve 状态属不同语义轴，混入 `ErpQaDocStatus` 破坏其语义内聚；新建接口使 qa 域 dao 层常量接口 +1，与 D1 "每语义轴一接口" 模式一致，残留风险可接受。
+  - **执行**：选 (B) 新建专用接口 `module-quality/erp-qa-dao/.../constants/ErpQaInspectionType.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->，承载 `INSPECTION_TYPE_INCOMING/IN_PROCESS/FINAL/OUTGOING` 四值（erp-qa/inspection-type 字典）。理由：检验类型与 doc/approve 状态属不同语义轴，混入 `ErpQaDocStatus` 破坏其语义内聚；新建接口使 qa 域 dao 层常量接口 +1，与 D1 "每语义轴一接口" 模式一致，残留风险可接受。
 - [x] `Fix`：`ErpMfgWorkOrderProcessor.java` 将 `_ErpQaDaoConstants.INSPECTION_TYPE_FINAL` 改为引用 #10 裁决的非生成接口常量；删除 `import ..._ErpQaDaoConstants`。
   - Skill: `nop-backend-dev`
   - **执行**：`import app.erp.qa.dao._ErpQaDaoConstants` → `import app.erp.qa.dao.constants.ErpQaInspectionType`；使用点 `_ErpQaDaoConstants.INSPECTION_TYPE_FINAL` → `ErpQaInspectionType.INSPECTION_TYPE_FINAL`。

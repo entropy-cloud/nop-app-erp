@@ -90,7 +90,7 @@ Exit Criteria:
 ### Phase 3 - NCR 无 CAPA resolve 闭环门控实现（P1-MA2-066）
 
 Status: completed
-Targets: `module-quality/model/app-erp-quality.orm.xml`、`module-quality/erp-qa-service/.../ErpQaErrors.java`、`module-quality/erp-qa-service/.../entity/NcrLifecycleService.java`、`module-quality/erp-qa-service/.../entity/ErpQaNonConformanceBizModel.java`、`IErpQaNonConformanceBiz` 接口、`docs/design/quality/state-machine.md`（§NCR 与 CAPA）
+Targets: `module-quality/model/app-erp-quality.orm.xml`、`module-quality/erp-qa-service/.../ErpQaErrors.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->、`module-quality/erp-qa-service/.../entity/NcrLifecycleService.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->、`module-quality/erp-qa-service/.../entity/ErpQaNonConformanceBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->、`IErpQaNonConformanceBiz` 接口、`docs/design/quality/state-machine.md`（§NCR 与 CAPA）
 Skill: `nop-backend-dev`
 
 - Item Types: `Fix | Add`

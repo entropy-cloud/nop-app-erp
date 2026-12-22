@@ -79,7 +79,7 @@ Exit Criteria:
 ### Phase 2 - 个税高档 NPE 修复（P1-MA4-016）
 
 Status: completed
-Targets: `module-hr/erp-hr-service/.../payroll/IncomeTaxCalculator.java`、`docs/design/human-resource/payroll.md`
+Targets: `module-hr/erp-hr-service/.../payroll/IncomeTaxCalculator.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->、`docs/design/human-resource/payroll.md`
 Skill: `nop-backend-dev`
 
 - Item Types: `Fix`
@@ -99,7 +99,7 @@ Exit Criteria:
 ### Phase 3 - parseCumulativeData 静默吞修复（P1-MA4-018）
 
 Status: completed
-Targets: `module-hr/erp-hr-service/.../payroll/IncomeTaxCalculator.java`、`ErpHrErrors.java`、`ErpHrConstants.java`、测试 `TestErpHrPayrollEngine.extractCumulativeData`、`docs/design/human-resource/payroll.md`
+Targets: `module-hr/erp-hr-service/.../payroll/IncomeTaxCalculator.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->、`ErpHrErrors.java`、`ErpHrConstants.java`、测试 `TestErpHrPayrollEngine.extractCumulativeData`、`docs/design/human-resource/payroll.md`
 Skill: `nop-backend-dev`
 
 - Item Types: `Fix | Add`

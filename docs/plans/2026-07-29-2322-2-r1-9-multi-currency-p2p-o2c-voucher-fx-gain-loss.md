@@ -8,7 +8,7 @@
 
 ## Current Baseline
 
-- **VoucherFact 单一 amount 字段**（P1-MA2-002 / P1-MA2-009 / P1-MA3-039）：`VoucherFact`（`module-finance/erp-fin-service/.../service/posting/VoucherFact.java`）仅单一 `amount` 字段，无 `amountSource`/`amountFunctional` 分离。`PurAcctDocProvider.createFacts` + `SalAcctDocProvider.createFacts` 将 source-currency `TOTAL_*` 直接写入 `fact.amount`。本位币折算**设计意图**为过账引擎装配 `ErpFinVoucherLine` 时按 `PostingEvent.exchangeRate` 转换，但 P1-MA3-039 证实 `ErpFinPostingProcessor` 实际写 `amountSource=amountFunctional=amt`（引擎当前未折算），故多币种行级金额当前不正确。
+- **VoucherFact 单一 amount 字段**（P1-MA2-002 / P1-MA2-009 / P1-MA3-039）：`VoucherFact`（`module-finance/erp-fin-service/.../service/posting/VoucherFact.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->）仅单一 `amount` 字段，无 `amountSource`/`amountFunctional` 分离。`PurAcctDocProvider.createFacts` + `SalAcctDocProvider.createFacts` 将 source-currency `TOTAL_*` 直接写入 `fact.amount`。本位币折算**设计意图**为过账引擎装配 `ErpFinVoucherLine` 时按 `PostingEvent.exchangeRate` 转换，但 P1-MA3-039 证实 `ErpFinPostingProcessor` 实际写 `amountSource=amountFunctional=amt`（引擎当前未折算），故多币种行级金额当前不正确。
 - **多币种 P2P 路径未验证**（P1-MA2-002）：上述折算路径在 P2P 链无 E2E 证据。E2E（`TestErpPurProcureToPayEnd`/`TestErpPurReturnRefundEndToEnd`）均单币种（`exchangeRate=ONE`）。owner doc `posting.md §多币种处理` 契约在 P2P GL 层落实无测试证据。
 - **多币种 O2C + 收款核销汇兑损益未实现**（P1-MA2-009，比 P2P 更严重）：(a) 同上折算路径在 O2C 无 E2E 证据；(b) `SalAcctDocProvider.RECEIPT` 只生成 借银行存款 / 贷应收（同金额），无 6051 汇兑损益科目插平；`ErpFinArApItemGenerator` + `ErpFinReconciliationBizModel` 不计算外币 AR 与外币 RECEIPT 的汇率差 plug。当前实现假设 invoice 与 receipt 同币种同汇率。
 - **persistVoucher amountSource=amountFunctional**（P1-MA3-039 MR1 侧）：需核实 `persistVoucher` 装配行级时 `amountSource`/`amountFunctional`/`exchangeRate` 写入是否正确（MA3 发现 doc 描述与代码可能漂移，MR1 侧为代码核实）。

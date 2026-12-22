@@ -8,13 +8,13 @@
 
 ## Current Baseline
 
-- 过账引擎已落地：`ErpFinPostingProcessor.process()`（正向）/`reverseProcess()`（红冲）编排幂等→Provider→FactsValidator 链→期间门控→平衡→落库，全程仅抛 `NopException`+`ErrorCode`，**不留任何过程痕迹**（`module-finance/erp-fin-service/.../posting/ErpFinPostingProcessor.java:87,112`）。
+- 过账引擎已落地：`ErpFinPostingProcessor.process()`（正向）/`reverseProcess()`（红冲）编排幂等→Provider→FactsValidator 链→期间门控→平衡→落库，全程仅抛 `NopException`+`ErrorCode`，**不留任何过程痕迹**（`module-finance/erp-fin-service/.../posting/ErpFinPostingProcessor.java:87,112` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->）。
 - `PostingEvent`（`app.erp.fin.dao.PostingEvent`）**无 `traceId` 字段**，无法端到端串联业务域审核→过账编排→GL 写入。
 - **平台已内置字段级变更日志**：`NopSysChangeLog` + `OrmEntityChangeLogInterceptor`，实体声明 `tagSet="audit"` 即自动记录字段级 old→new，默认启用（`../nop-entropy/docs-for-ai/03-runbooks/audit-field-changes.md:15-53`；反模式明确禁止手写 diff + 自建日志表 `:94-98`）。**本仓未激活**：全仓 `*.orm.xml` 无任何 `tagSet="audit"` 声明；finance ORM（23 实体）无 `*Log`/`*Audit`/`*History` 实体。
 - 异常路径：`post()`/`reverse()` 各节点（模板缺失 `ERR_NO_PROVIDER`/`ERR_TEMPLATE_NOT_FOUND`、科目缺失 `ERR_SUBJECT_NOT_FOUND`、不平衡 `ERR_UNBALANCED`、期间关闭 `ERR_PERIOD_CLOSED`）失败即抛出回滚，**无持久化失败记录**，排障"为何没自动记账/为何记错科目"与合规审计均无依据。
 - 期末结账前置检查 `ErpFinAccountingPeriodBizModel` + `PeriodPreCheckReport` 已存在（计划 `2026-07-02-1000-3`），但**不扫描未处置的过账异常**，无法阻止带异常的期间结账。
 - 设计基线已稳定：`docs/design/finance/posting-log.md` 定义四类日志（规则命中/变更审计/过账异常/运行监控），本计划覆盖前三类；第四类（运行监控）归 5.3。
-- 事务回调 `txn().afterCommit(Runnable)` **存在**（`../nop-entropy/.../io/nop/dao/txn/ITransactionTemplate.java:87`，`CrudBizModel.txn():252`，runbook `03-runbooks/transaction-boundaries.md:12`）。注：项目日志 `docs/logs/2026/07-04.md:55` 称"平台无 afterCommit"系事实错误，本计划以平台源码为准。
+- 事务回调 `txn().afterCommit(Runnable)` **存在**（`../nop-entropy/.../io/nop/dao/txn/ITransactionTemplate.java:87`，`CrudBizModel.txn():252`，runbook `../nop-entropy/docs-for-ai/03-runbooks/transaction-boundaries.md:12`）。注：项目日志 `docs/logs/2026/07-04.md:55` 称"平台无 afterCommit"系事实错误，本计划以平台源码为准。
 
 ## Goals
 
@@ -58,7 +58,7 @@ Skill: `nop-backend-dev`
 
 - [x] Explore：核实平台可复用能力边界——`NopSysChangeLog` 是否足以承载变更审计（确认 `tagSet="audit"`/`audit-save`/`no-audit` 语义与 `bizKey`/`approverIdProp` 配置）；核实是否存在平台级"任务/异常队列"表可承载过账异常（`nop-job`/`nop-task`/`NopAuthOpLog`）；核实 `txn().afterCommit` 的标准语义——**仅 post-commit 成功时触发，主事务回滚时不触发**（故失败记录持久化须用独立 session/`REQUIRES_NEW`，不可依赖 `afterCommit`）。
       - Skill: `nop-backend-dev`
-      - **结论**：(a) `NopSysChangeLog` 足以承载变更审计——`OrmEntityChangeLogInterceptor`（`nop-sys-dao/.../OrmEntityChangeLogInterceptor.java`）在 ORM 层兜底所有写路径，`postUpdate` 用 `orm_forEachDirtyProp` 只遍历已变更字段，`postSave` 记初始全量，`postDelete` 记删除标志；开关 `nop.orm.audit.enabled` 默认启用（`app-dao.beans.xml` `feature:on`，`nop-sys-dao/.../beans/app-dao.beans.xml:38-39`）。`bizKey`/`approverId` 经实体 `orm:bizKeyProp`/`orm:approverIdProp` 配置（`entity.xdef:56`，`OrmEntityChangeLogInterceptor.initChangeLog:96-113`）。(b) 平台**无**任务/异常队列表——`nop-job`/`nop-task` 是调度/流程编排，`NopAuthOpLog` 是用户操作审计，均非业务异常处置队列；故失败记录需新增 finance ORM 实体。(c) `afterCommit` 语义经源码核实（`ITransactionTemplate.java:87-94`）注册 `onAfterCommit` 监听器，仅提交成功时触发，回滚不执行——故失败记录须独立 session/`REQUIRES_NEW`。修正项目日志 `docs/logs/2026/07-04.md:55` 的事实错误。
+      - **结论**：(a) `NopSysChangeLog` 足以承载变更审计——`OrmEntityChangeLogInterceptor`（`nop-sys-dao/.../OrmEntityChangeLogInterceptor.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->）在 ORM 层兜底所有写路径，`postUpdate` 用 `orm_forEachDirtyProp` 只遍历已变更字段，`postSave` 记初始全量，`postDelete` 记删除标志；开关 `nop.orm.audit.enabled` 默认启用（`app-dao.beans.xml` `feature:on`，`nop-sys-dao/.../beans/app-dao.beans.xml:38-39`）。`bizKey`/`approverId` 经实体 `orm:bizKeyProp`/`orm:approverIdProp` 配置（`entity.xdef:56`，`OrmEntityChangeLogInterceptor.initChangeLog:96-113`）。(b) 平台**无**任务/异常队列表——`nop-job`/`nop-task` 是调度/流程编排，`NopAuthOpLog` 是用户操作审计，均非业务异常处置队列；故失败记录需新增 finance ORM 实体。(c) `afterCommit` 语义经源码核实（`ITransactionTemplate.java:87-94`）注册 `onAfterCommit` 监听器，仅提交成功时触发，回滚不执行——故失败记录须独立 session/`REQUIRES_NEW`。修正项目日志 `docs/logs/2026/07-04.md:55` 的事实错误。
 - [x] Decision（变更审计载体）：选择复用平台 `NopSysChangeLog`（`ErpFinVoucherTemplate`/`Line` 声明 `tagSet="audit"`）。替代方案：新建 ORM 变更审计实体。残留风险：平台日志无内建 TTL（需 Follow-up nop-job 清理）。理由写入 `posting-log.md` 实现策略节。
       - Skill: `nop-backend-dev`
       - **裁决**：复用平台 `NopSysChangeLog`。`ErpFinVoucherTemplate`/`ErpFinVoucherTemplateLine` 声明 `tagSet` 增 `audit`+`audit-save`，模板头设 `orm:bizKeyProp="code"`。替代方案（新建 ORM 审计实体+手写 diff）被拒——平台反模式（`audit-field-changes.md:94-98`）明确手写 diff 漏覆盖直接 DAO 写。残留风险：无 TTL，Follow-up nop-job 清理。已写入 `posting-log.md` §实现策略 裁决 1。

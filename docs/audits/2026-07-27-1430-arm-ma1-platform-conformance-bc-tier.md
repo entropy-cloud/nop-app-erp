@@ -332,7 +332,7 @@
 
 | # | owner doc : section | 断言 | 代码位置 | 结论 |
 |---|---------------------|------|----------|------|
-| 1 | `README.md` §共享内核工具 `AcctSchemaResolver` | dao 耦合静态工具（`IDaoProvider` + `ErpMdAcctSchema`），跨域消费 9 域 service 层；R12 守卫 | `erp-md-dao/.../app/erp/md/dao/AcctSchemaResolver.java` 实现（F4 已裁决显式登记，本审计复核平台合规影响：维度 2「跨实体访问」接受为登记共享内核，与 P1-MA1-022 不同——md 是被引方而非主动跨域 daoFor） | ✅ 一致（F4 已裁决） |
+| 1 | `README.md` §共享内核工具 `AcctSchemaResolver` | dao 耦合静态工具（`IDaoProvider` + `ErpMdAcctSchema`），跨域消费 9 域 service 层；R12 守卫 | `erp-md-dao/.../app/erp/md/dao/AcctSchemaResolver.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> 实现（F4 已裁决显式登记，本审计复核平台合规影响：维度 2「跨实体访问」接受为登记共享内核，与 P1-MA1-022 不同——md 是被引方而非主动跨域 daoFor） | ✅ 一致（F4 已裁决） |
 | 2 | `unified-party-identity.md` 统一 party identity 查询 | `IErpPartyBiz` facade 提供 partner/customer/supplier 统一查询 | `ErpPartyBizModel implements IErpPartyBiz` 实现（非 CrudBizModel 的合法 facade） | ✅ 一致 |
 
 ## 11. aps（C 级）15 维度审计

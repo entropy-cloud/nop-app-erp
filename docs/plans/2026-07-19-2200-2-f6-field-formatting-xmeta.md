@@ -10,12 +10,12 @@
 
 基于实时仓库抽样核实（2026-07-19）：
 
-- **当前格式化状态**：抽样 `module-purchase/erp-pur-meta/.../ErpPurOrderLine/_ErpPurOrderLine.xmeta:46-72` 与 `ErpPurOrder/_ErpPurOrder.xmeta:68-86`：
+- **当前格式化状态**：抽样 `module-purchase/erp-pur-meta/.../ErpPurOrderLine/_ErpPurOrderLine.xmeta:46-72` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> 与 `ErpPurOrder/_ErpPurOrder.xmeta:68-86`：
   - `<schema domain="amount" type="java.math.BigDecimal" precision="20" scale="4"/>` — 仅声明 BigDecimal + 精度，**无 `ui:format` 或 AMIS format 字符串**
   - `domain` 属性支持 `amount`/`quantity`/`unitPrice`/`taxRate`/`taxAmount`/`exchangeRate` 等（见 `../nop-entropy/docs-for-ai/02-core-guides/orm-model-design.md §domain 表` line 452-470）
-- **view.xml 层**：抽样 `module-purchase/erp-pur-web/.../ErpPurOrder/ErpPurOrder.view.xml:7` `<col id="id" ui:number="true"/>` 与 `:15` `<col id="totalAmountWithTax"/>` — 仅 id 列加 `ui:number="true"`，金额/数量列无任何格式化属性；列表显示原始 BigDecimal 字符串（如 `1234.5` 而非 `1,234.50`）
+- **view.xml 层**：抽样 `module-purchase/erp-pur-web/.../ErpPurOrder/ErpPurOrder.view.xml:7` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> `<col id="id" ui:number="true"/>` 与 `:15` `<col id="totalAmountWithTax"/>` — 仅 id 列加 `ui:number="true"`，金额/数量列无任何格式化属性；列表显示原始 BigDecimal 字符串（如 `1234.5` 而非 `1,234.50`）
 - **既无统一金额/数量格式化基础设施**：金额/数量/单价/税率列 grep `<col.*format=` / `input-number.*format=` 在 `module-*/erp-*-web/` view.xml 中**零命中**；F5 plan（`2026-07-19-1818-3-f5-status-tag-coloring.md`）采用 view.xml `<gen-control><c:script>` inline AMIS tpl 模式落地状态标签，**未涉及金额/数量格式化**
-- **既有 `format=` 属性先例**：日期字段已有 3 处 `<input-date format="YYYY-MM-DD">` 用例（`module-hr/erp-hr-web/.../ErpHrEmployee.view.xml:123` + `module-hr/erp-hr-web/.../ErpHrRecruitment.view.xml:67,95`），证实 AMIS `format=` 属性经 view.xml 透传机制可用；本计划 Phase 1 Explore (a) 复核金额列是否同样透传。
+- **既有 `format=` 属性先例**：日期字段已有 3 处 `<input-date format="YYYY-MM-DD">` 用例（`module-hr/erp-hr-web/.../ErpHrEmployee.view.xml:123` + `module-hr/erp-hr-web/.../ErpHrRecruitment.view.xml:67,95` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->），证实 AMIS `format=` 属性经 view.xml 透传机制可用；本计划 Phase 1 Explore (a) 复核金额列是否同样透传。
 - **AMIS 原生支持**：AMIS `input-number` / `number` column 控件支持 `format` / `sprintf` / `kilometer`（千分位）/ `prefix` / `suffix` 属性（见 AMIS 文档，本计划 Phase 1 Explore 验证 nop-entropy codegen 是否将这些属性从 view.xml/xmeta 透传到 AMIS）
 - **xmeta 层无 `ui:format` 标准属性**：grep nop-entropy `docs-for-ai/` + `app-erp-erp` xmeta 文件均无 `ui:format` 用例；可能机制：
   - **方案 A（首选）**：在 xmeta `<prop>` 上加 `ui:format="#,##0.00"` 属性 + codegen 模板支持透传到 view.xml col → AMIS column

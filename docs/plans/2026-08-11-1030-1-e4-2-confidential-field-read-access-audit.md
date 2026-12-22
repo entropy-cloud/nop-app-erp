@@ -68,7 +68,7 @@ E4.2 是保密字段从**可见性/脱敏控制**（E3.1 masking + E4.1 schema �
 ## Infrastructure And Config Prereqs
 
 - **MaskHelper 就绪**（done，load-bearing）：`module-common-service` `app.erp.common.service.MaskHelper`，5 域 15 BizModel 已委托。authorized-clear-text 分支为本计划挂钩点。
-- **config-gate 模式**（与 P2.1 一致）：新增 config 变量（如 `erp.audit.field-read.enabled`）在 `app-erp-all/application.yaml` `%dev`/`%test`/`%prod` profile 块预置（默认 OFF）；翻启节奏随本计划 Phase 2。
+- **config-gate 模式**（与 P2.1 一致）：新增 config 变量（如 `erp.audit.field-read.enabled`）在 `app-erp-all/src/main/resources/application.yaml` `%dev`/`%test`/`%prod` profile 块预置（默认 OFF）；翻启节奏随本计划 Phase 2。
 - **保护区域暂停协议**：若 Phase 1 裁决存储 = 新建 ORM 实体，触及行暂停等待人工批准（XML 模型变更硬停止）；若裁决 = 轻量存储（无 ORM）/ 复用平台（ask-first 备选），按各自门控。
 - 无外部端口/密钥/.env 依赖（既有 baseline）。
 
@@ -104,7 +104,7 @@ Exit Criteria:
 ### Phase 2 - 实现：chokepoint 挂钩 + 审计记录写入 + config-gate
 
 Status: completed
-Targets: `module-common-service/.../MaskHelper.java`（chokepoint 扩展）+ 审计记录器（存储机制依 Phase 1 Decision (b)）+ `app-erp-all/.../application.yaml`（config-gate）
+Targets: `module-common-service/.../MaskHelper.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（chokepoint 扩展）+ 审计记录器（存储机制依 Phase 1 Decision (b)）+ `app-erp-all/.../application.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（config-gate）
 Skill: `nop-backend-dev`
 
 - Item Types: `Add | Fix | Proof`
@@ -116,7 +116,7 @@ Skill: `nop-backend-dev`
   - Skill: `nop-backend-dev`
 - [x] `Add`: 5 域 15 BizModel masking loader 调用点适配——逐 BizModel 将既有 `MaskHelper.maskDecimal/maskLong/maskString(value, roles)` 调用升级为带审计上下文重载（传 `entity` + `fieldName` 字面）。覆盖：hr 5（ErpHrSalary 14 / ErpHrEmployee 5 / ErpHrEmploymentContract 1 / ErpHrSocialInsuranceBase 2 / ErpHrSalarySimulationItemAdjustment 2）+ ct 7（ErpCtContract 1 / ErpCtContractLine 1 / ErpCtInvoicePlan 1 / ErpCtConsumptionLine 1 / ErpCtRebateAgreement 2 / ErpCtRebateAccrual 2 / ErpCtRebateSettlement 1）+ mfg 1（ErpMfgCostRollupLine 2 = totalCost/unitCost，要素成本已 E4.1 hidden 故不挂）+ md 1（ErpMdMaterialSku 3）+ pur 1（ErpPurSupplierPriceList 1）= 15 BizModel / 38 字段披露点。保持 masking 行为不变（授权明文 / 非授权 null/打码），仅新增审计委托。
   - Skill: `nop-backend-dev`
-- [x] `Add`: config-gate——`app-erp-all/application.yaml` 新增 `erp.audit.field-read.enabled`：`%test`=true / `%dev`/`%prod`=false（与 P2.1 三开关灰度纪律同范式）。
+- [x] `Add`: config-gate——`app-erp-all/src/main/resources/application.yaml` 新增 `erp.audit.field-read.enabled`：`%test`=true / `%dev`/`%prod`=false（与 P2.1 三开关灰度纪律同范式）。
   - Skill: `nop-backend-dev`
 - [x] `Proof`: Decision (b) = 非 ORM → **无需 codegen 重新生成**；localized typecheck 通过（`mvn -pl module-common-service compile` + `mvn -pl module-hr/erp-hr-service,module-contract/erp-ct-service,module-manufacturing/erp-mfg-service,module-master-data/erp-md-service,module-purchase/erp-pur-service -am compile` 全绿）；最终 `mvn clean install -DskipTests` 全 reactor BUILD SUCCESS。
   - Skill: `nop-testing`

@@ -70,7 +70,7 @@
 ### Phase 1 - 类别 A facade D-mutation 拆分（4 facade → 19 per-mutation Processor）+ BizModel 重配线
 
 Status: completed
-Targets: `module-finance/erp-fin-service/.../processor/ErpFin{AccountingPeriod,BadDebt,NotesPayable,NotesReceivable}*Processor.java`（新建 19 文件）；4 facade 瘦身/删除；4 BizModel 重配线
+Targets: `module-finance/erp-fin-service/.../processor/ErpFin{AccountingPeriod,BadDebt,NotesPayable,NotesReceivable}*Processor.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（新建 19 文件）；4 facade 瘦身/删除；4 BizModel 重配线
 Skill: `nop-backend-dev`
 
 - Item Types: `Add | Decision | Proof`
@@ -106,7 +106,7 @@ Exit Criteria:
 ### Phase 2 - 类别 B BizModel 内联 mutation 拆分（11 BizModel → 21 per-mutation Processor）
 
 Status: completed
-Targets: `module-finance/erp-fin-service/.../processor/ErpFin*Processor.java`（新建 21 文件）；11 BizModel `@BizMutation` 改单行委托
+Targets: `module-finance/erp-fin-service/.../processor/ErpFin*Processor.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（新建 21 文件）；11 BizModel `@BizMutation` 改单行委托
 Skill: `nop-backend-dev`
 
 - Item Types: `Add | Proof`

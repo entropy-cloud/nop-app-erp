@@ -1,6 +1,6 @@
 # 实施需求 → 配置映射速查（recipes）
 
-> 归属：`erp-impl-guide/README.md`。逐面细节见各配置面文件；"配置做不到"的判定与转移见文末。
+> 归属：[erp-impl-guide/README.md](README.md)。逐面细节见各配置面文件；"配置做不到"的判定与转移见文末。
 
 ## 速查表
 
@@ -15,7 +15,7 @@
 | 按岗位收窄审批/过账/查询权限 | 角色与授权数据 | `permissions-config.md` |
 | VMI / 代管业务启用 | `erp-inv.ownership-tracking-enabled` + `vmi-auto-generate-ap` | `feature-flags.md` |
 | 账龄/核销口径按客户制度 | `erp-fin.*` 开关 | `feature-flags.md` |
-| 裁剪/引入业务域（贸易版不要制造） | 模块化组装——**超出配置范围** | 转 `../../erp-dev-guide/module-assembly.md` |
+| 裁剪/引入业务域（贸易版不要制造） | 模块化组装——**超出配置范围** | 转 `../erp-dev-guide/module-assembly.md` |
 
 ## 通用验证口径
 
@@ -25,7 +25,7 @@
 
 ## 边界：配置做不到时
 
-出现以下任一情况，转 `../../erp-dev-guide/README.md`，不要用配置硬凑：
+出现以下任一情况，转 `../erp-dev-guide/README.md`，不要用配置硬凑：
 
 - 新增/修改**字段或实体**（持久化结构）；
 - 改**页面布局、按钮、列**；

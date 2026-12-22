@@ -140,7 +140,7 @@ Exit Criteria:
 
 ### Phase 1 干扰面预分析（2026-09-02 执行，Proof 首项产出）
 
-1. **`ErpHrReportBizModel` 读取面复证**（实仓 `module-hr/erp-hr-service/.../report/ErpHrReportBizModel.java`）：读 `ErpHrEmployee` + `ErpHrSalarySimulationItemAdjustment` + `ErpMdPartner`/`ErpFinArApItem`——均不在本批 32 表，零交集。
+1. **`ErpHrReportBizModel` 读取面复证**（实仓 `module-hr/erp-hr-service/.../report/ErpHrReportBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->）：读 `ErpHrEmployee` + `ErpHrSalarySimulationItemAdjustment` + `ErpMdPartner`/`ErpFinArApItem`——均不在本批 32 表，零交集。
 2. **10 个 `hr-*.action.spec` + `hr.list-value` 消费面**：grep 实证零 `ErpHr*__findPage`/`erp_hr_*` 直接表引用；payroll / salary-simulation spec 自包含（自建 employee + contract + social insurance + tax config 后清理，`tests/e2e/business-actions/hr-payroll.action.spec.ts:27` / `hr-salary-simulation.action.spec.ts:33`），不消费本批 seed 值。
 3. **`sensitive-masking.visual.spec` 断言面**：仅断言 `ErpHrEmployee` F7 4 字段 + 自建记录（`HR_MASK_CODE`，`bankAccountId→1` 指向既有 ErpMdBankAccount），与本批零冲突。
 4. **【基线漂移修正】`app-erp-all/_cases` 消费面**：计划基线「`_cases` 零直接引用（2026-09-01 实证）」**已陈旧**——M5 批次新增 `TestErpC17HrSalaryPayment`（`nop.orm.init-database-data=true`，加载全局 seed）并**行为耦合本批 8 表**。逐链路实证 + 值中性化设计：

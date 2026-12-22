@@ -16,7 +16,7 @@
   - 渲染模式切换卫生协议有既有范本：`TestFluxYamlPages`（切 flux → clearCache xlib+xpage → `@AfterEach` 恢复 amis 再双清）。
   - 组件缓存 key `locale|path` 不含 render mode（切模式必须清 xpage；web.xlib 编译产物含模式分支必须清 xlib）。
 - JS 侧现状（nop-chaos-flux `@<local checkout>`，pnpm+turbo monorepo，全 ESM，node v25.3.0，dist 已构建）：
-  - `flux-guide/scripts/validate.mjs` 已实证 Node 无浏览器批量 `validateSchema`（九个 renderer 包组装 registry；该仓 `flux-guide/package.json` 的 `validate` script 以 `css-stub.mjs` loader + `env-stub.mjs` import 双桩运行）。
+  - ../nop-chaos-flux/flux-guide/scripts/validate.mjs 已实证 Node 无浏览器批量 `validateSchema`（九个 renderer 包组装 registry；该仓 ../nop-chaos-flux/flux-guide/package.json 的 `validate` script 以 `css-stub.mjs` loader + `env-stub.mjs` import 双桩运行）。
   - `validate.mjs` 的包装层对 null/非对象/未知 type 根**静默跳过**（对文档示例合理，对导出产物是绿灯漏洞，S2 禁止沿用）；`validateSchema` 内部已调用编译并收集编译诊断（L1 内嵌 L2 诊断，须去重）。
   - `@nop-chaos/flux-compiler` 为 private workspace 包（`package.json` `private: true`，从未发布 tgz）；flux-bundle tgz 不导出 compiler API（sdks 演进为 Deferred）。
 - ERP 侧现状（本仓）：
@@ -78,7 +78,7 @@ Exit Criteria:
 ### Phase 2 - nop-chaos-flux：JS 验证 CLI（S1–S4）
 
 Status: completed
-Targets: `../nop-chaos-flux/flux-guide/scripts/flux-registry.mjs`、`../nop-chaos-flux/flux-guide/scripts/validate-pages.mjs`、`../nop-chaos-flux/flux-guide/scripts/validate.mjs`（改为复用共享 registry）、`../nop-chaos-flux/package.json`
+Targets: ../nop-chaos-flux/flux-guide/scripts/flux-registry.mjs <!-- doc-ref: external reason="nop-chaos-flux 历史路径" -->、../nop-chaos-flux/flux-guide/scripts/validate-pages.mjs、../nop-chaos-flux/flux-guide/scripts/validate.mjs（改为复用共享 registry）、`../nop-chaos-flux/package.json`
 Skill: none
 
 - Item Types: `Add | Proof`
@@ -105,7 +105,7 @@ Skill: none
 - Prereqs: Phase 1（nop-web 已 install 到本地 m2）、Phase 2（validator 可用）
 
 - [x] Add：`ErpAllFluxPagesExportTest`（`@NopTestConfig(initDatabaseSchema=TRUE)`，与 `ErpAllWebPagesTest` 同环境；renderMode=flux、locale 钉 `zh-CN`、生产语义选项导出全部 enabled modules → `getTargetDir()/flux-pages`；断言 failedPages 空 && pageCount>800；`@AfterEach` 恢复 amis + xlib/xpage 双清；Javadoc 写明与既有 `ErpAllFluxPagesTest`（加载正确性）的职责边界并交叉引用）
-- [x] Add：`scripts/validate-flux-pages.sh`（四步：mvn 导出 → manifest 存在性校验 → flux 仓 13 包 dist 就绪检查 → validate-pages.mjs；报告落 `_tmp/flux-page-validation-report.json`；退出码透传）
+- [x] Add：`scripts/validate-flux-pages.sh`（四步：mvn 导出 → manifest 存在性校验 → flux 仓 13 包 dist 就绪检查 → validate-pages.mjs；报告落 `_tmp/flux-page-validation-report.json` <!-- doc-ref: example reason="运行期产物，不入仓库" -->；退出码透传）
 - [x] Add：根 package.json `"validate:flux"` script
 - [x] Add：e2e-runbook「渲染模式」节增补「flux 页面静态门禁」小节，遵守三条措辞约束（独立轴不改三路径编号 / 双批准门控锚定 / 不触碰 E2E_ENGINE 表述）
 - [x] Proof：端到端 `npm run validate:flux` 全链跑通，退出码语义正确（999 文件全部校验，exit 1 = 存在 error 级发现——正确报告形态）；三项对账——(a) manifest.pageCount 999 == 磁盘 `.page.json` 999；(b) manifest `erp/*` 855 == 源清单 `find module-* -path '*src/main/resources/_vfs*' -name '*.page.yaml' | wc -l` 855（排除 target 副本口径）；(c) 3 个手写 flux.yaml 孪生页面（schedule-gantt / calendar / period-close-wizard-main）导出 JSON == `getPage(path,'zh-CN')` 序列化全等，且以**内置断言**形式永久化在导出测试中。（初始验证语料为陈旧 m2 产物，已在「结束审计整改」节披露并以当前工作树语料复验刷新）
@@ -119,11 +119,11 @@ Exit Criteria:
 ### Phase 3 执行中的两项范围外事件（披露）
 
 1. **m2 混装事故与恢复**：master 工作树 `-am install` 把 nop-dao 等内核 jar 刷为 master 版，而 ERP 基线平台 jar 来自 fix-ai-check 分支（`SnowflakeSequenceGenerator` 正确拼写 vs master `SnowflakeSequenceGeneator`，commit 69835f1fb2），导致导出测试 NoClassDefFoundError。处置：Phase 1 变更**同源移植**到 `nop-entropy-wt/nop-entropy-fix-ai-check` 并从该树 `-am install` 恢复 m2（两树该文件族 diff 仅本变更集；fix-ai-check 侧已补日志）。
-2. **ERP HEAD 预存编译缺陷 ×2（drive-by Fix，范围外披露）**：`module-quality/erp-qa-service/.../SpcSamplingService.java` 使用 `PageBean` 未 import（补一行 import）；`module-sales/erp-sal-service/.../ErpSalInvoiceProcessor.java:421` 对 Biz 接口误用 DAO 方法 `voucherBiz.getEntityById(...)`（`ICrudBiz` 无此方法）→ 等价改 `voucherBiz.get(id, true, null)`。两处均属 F2.8-F2.12 提交批（08-28 23:49 ~ 08-29 07:46，晚于最后一次全绿基线，HEAD 从未全量源码编译）。Closure Gates 要求全量构建绿，该类已确认实时缺陷不可降级为 follow-up，最小等价修复并披露；全仓其余 1300+ 处 `getEntityById` 均为 DAO 接收者无同类误用。
+2. **ERP HEAD 预存编译缺陷 ×2（drive-by Fix，范围外披露）**：`module-quality/erp-qa-service/.../SpcSamplingService.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> 使用 `PageBean` 未 import（补一行 import）；`module-sales/erp-sal-service/.../ErpSalInvoiceProcessor.java:421` 对 Biz 接口误用 DAO 方法 `voucherBiz.getEntityById(...)`（`ICrudBiz` 无此方法）→ 等价改 `voucherBiz.get(id, true, null)`。两处均属 F2.8-F2.12 提交批（08-28 23:49 ~ 08-29 07:46，晚于最后一次全绿基线，HEAD 从未全量源码编译）。Closure Gates 要求全量构建绿，该类已确认实时缺陷不可降级为 follow-up，最小等价修复并披露；全仓其余 1300+ 处 `getEntityById` 均为 DAO 接收者无同类误用。
 
 ### 结束审计整改（iteration 1 → 2，2026-08-30）
 
-独立结束审计（iteration 1）裁决 REJECTED，Blocker：`module-notify/.../ErpSysNotification/inbox.page.yaml`（plan 2026-08-29-1913-1 未提交批次）3 处同级 `then:` 键重复（duplicate-key），且初始验证语料是全量构建刷新 m2 **之前**的陈旧 classpath 产物（`-pl app-erp-all` 消费 m2 jar 而非工作树源），Closure Gate 声明不可复现。整改（全部完成）：
+独立结束审计（iteration 1）裁决 REJECTED，Blocker：`module-notify/.../ErpSysNotification/inbox.page.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（plan 2026-08-29-1913-1 未提交批次）3 处同级 `then:` 键重复（duplicate-key），且初始验证语料是全量构建刷新 m2 **之前**的陈旧 classpath 产物（`-pl app-erp-all` 消费 m2 jar 而非工作树源），Closure Gate 声明不可复现。整改（全部完成）：
 
 1. **Fix（drive-by #3，范围外披露）**：inbox.page.yaml 三处（markAllRead/刷新按钮/行内 markRead 的 after-success 链）同级 `then:` 重复 → 按语料规范（inv dashboard 嵌套链）改为嵌套 then 链；python yaml 重复键检测 NONE。
 2. **Proof（刷新语料复验）**：`mvn -pl module-notify/erp-notify-web install` 后重跑 `ErpAllFluxPagesExportTest` → **999 页 / erp 855 / failed 0 / 1/1 绿（当前工作树语料）**，含 3 孪生页面等价断言；重跑 `npm run validate:flux` 全链 → 999 文件全量校验、新报告 1104 error / 41477 warning / strippedXui 9、exit 1（发现即报告）；对账 (a) 磁盘 999 == manifest 999。Phase 4 分级数字已按新语料刷新（如上）。

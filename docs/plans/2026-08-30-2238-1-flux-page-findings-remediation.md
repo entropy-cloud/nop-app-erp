@@ -8,7 +8,7 @@
 
 ## Current Baseline
 
-- 工具链已落地（plan 2026-08-30-1126-1 completed）：`npm run validate:flux` 导出 999 页并编译校验，当前语料报告 `_tmp/flux-page-validation-report.json`（999 文件 / **1104 error**；erp/* 892、平台 nop/* 212）。
+- 工具链已落地（plan 2026-08-30-1126-1 completed）：`npm run validate:flux` 导出 999 页并编译校验，当前语料报告 `_tmp/flux-page-validation-report.json` <!-- doc-ref: example reason="运行期产物，不入仓库" -->（999 文件 / **1104 error**；erp/* 892、平台 nop/* 212）。
 - **运行时事实（Approver B 编译探针 + 渲染链源码证实，修正「当前能跑」的预设）**：浏览器运行时编译为 `continueOnError`——违反契约的 prop/节点被**剥离**而非报错。因此发现集里的多数错误对应**今天浏览器里已坏的功能**：17+ 看板 KPI 卡片区渲染为空（grid columns 数组被剥离）、附件按钮点击失败（`{type:'api'}` 未知 action）、notify 点击弹错误 toast、asn-flow 行点击选中从不激活、tpl 列模板被忽略显示原始值。本计划是修复真实缺陷，不是「能跑的页面改写」。
 
 ### 发现集精确分账（双批准人逐条重算一致）
@@ -74,7 +74,7 @@
 ### Phase 1 - 上游 3 项（U1 / U2' / U3b）
 
 Status: completed
-Targets: `../nop-chaos-flux/packages/flux-renderers-data/src/data-schema-validation.ts`；`../nop-entropy（master + fix-ai-check 两树）/nop-frontend-support/nop-web/src/main/resources/_vfs/nop/web/xlib/flux-web/grid_crud.xpl`、`.../xlib/flux-control.xlib`
+Targets: ../nop-chaos-flux/packages/flux-renderers-data/src/data-schema-validation.ts；`../nop-entropy（master + fix-ai-check 两树）/nop-frontend-support/nop-web/src/main/resources/_vfs/nop/web/xlib/flux-web/grid_crud.xpl`、`.../xlib/flux-control.xlib`
 Skill: none
 
 - Item Types: `Fix | Proof`
@@ -135,7 +135,7 @@ Exit Criteria:
 ### Phase 4 - 端到端验证、视觉回归与收口
 
 Status: completed（2026-08-31：validate:flux erp exit 0 / 全量构建绿 / checker 零漂移 / 视觉 10+10 绿 / 行为冒烟完成；三仓日志见 docs/logs/2026/08-30.md 与 nop-entropy ai-dev/logs/2026/08-30.md）
-Targets: wrapper 脚本、`_tmp/flux-page-validation-report.json`、e2e visual baselines、三仓日志
+Targets: wrapper 脚本、`_tmp/flux-page-validation-report.json` <!-- doc-ref: example reason="运行期产物，不入仓库" -->、e2e visual baselines、三仓日志
 Skill: none
 
 - Item Types: `Proof | Add | Follow-up`
@@ -144,7 +144,7 @@ Skill: none
 - **执行中范围扩展（Decision，2026-08-30/31，用户指令触发）**：视觉回归揭示两簇新根因，均在「修复=激活真实缺陷」义务范围内：
   - **V1 看板过滤失效簇（P1）**：看板 + payroll 的页面级 data-source 模板读 `${filterForm?.x}` 恒 null——flux named form **仅经 `valuesPath` 才向父作用域发布值**（`form-runtime.ts setupExternalPublication`），未配置时过滤参数从未发出（探针证实请求体 `periodId:null`）。修复=filterForm 补 `valuesPath: filterForm`（**8 看板** fin/sal/pur/inv/ast/mnt/mfg/qa + payroll 同源重写；**prj 无过滤表单**——审计 MF-2 更正：原「9 域」口径把 prj 误计，其 `${filterForm?.projectId}` 为死引用恒 null 等价无过滤（value-spec 亦无过滤参数），已删除死参数行）。KPI 断言由此翻绿（finance 1130/sales 1000/purchase 850/inventory 10450/assets 135000/mfg 180/quality 0.67 全命中 value-spec 权威值）。
   - **V5 结束审计 MF-2/MF-3 追加固化（2026-08-31）**：首轮结束审计（agent_1caacaf2，NEEDS_REVISION）发现 cs `ErpCsQualityDashboard` 与全仓 report/wizard/picker 页存在同型活体缺陷（named form 无 valuesPath + 跨作用域 `${formName?.x}` 读）。按 F1「全仓同构清剿避免二次立项」先例处置：**53 文件批量补 valuesPath**（report 集群 balance-sheet/cash-flow/income-statement 等、wizard disposal/lead-conversion/visit-wizard/period-close/stock-take、kanban/timeline、picker partyFilter、page.yaml 孪生）。实证（探针，跑后删除）：balance-sheet 渲染报表请求体 periodId 1→2 真实送达（修复前恒 null）；cs 看板 KPI 请求体为 filterForm 投影形状。回归 dashboards.visual 10/10 + fin-balance-sheet.smoke 绿；validate:flux erp 855 文件 0 error 保持。commit 2eef3c348。
-  - **V2 文档缺口（用户直接指令，人工批准）**：`@query:`/`@mutation:` 前缀的 CRUD 参数整形（nopRpcResolver operationRegistry：尾缀命中注册操作只提交特定命名参数、filter_* 转 TreeBean、未注册 @query 透传、未注册 @mutation 兜底 `{data}`）docs-for-ai 未覆盖——已补 `docs-for-ai/02-core-guides/flux-rendering.md`（两树同步提交 1584f4a2cf / 4c275d80c2），含 /p/ 行、valuesPath 跨作用域规则与页面作者规则。
+  - **V2 文档缺口（用户直接指令，人工批准）**：`@query:`/`@mutation:` 前缀的 CRUD 参数整形（nopRpcResolver operationRegistry：尾缀命中注册操作只提交特定命名参数、filter_* 转 TreeBean、未注册 @query 透传、未注册 @mutation 兜底 `{data}`）docs-for-ai 未覆盖——已补 `../nop-entropy/docs-for-ai/02-core-guides/flux-rendering.md`（两树同步提交 1584f4a2cf / 4c275d80c2），含 /p/ 行、valuesPath 跨作用域规则与页面作者规则。
   - **V3 行为激活范式修正**：asn-flow 行点击 `onRowClick+setValue` 不可用（行事件 action 上下文=行作用域，`scope.update` 本地写行内遮蔽；crud selection 组合态固定写 `$_crud.<id>.*` 且 reaction 不订阅该命名空间）——重写为操作列按钮 + `openDialog`（行绑定 `${id}` 进 surface 作用域，flux-guide crud-with-dialog 范式）。voucher/recon 反冲预览模板 flux 化（HTML 标签非法→纯文本多节点 + `previewData?.x` 可选访问 + `| default:` 管道→`??`）。
   - **V4 测试侧腐化修复**：`_helper.ts` REST `/r/` 等待（8/29 迁移遗留）、KPI 取值选择器 `h3`、图表断言 `svg.recharts-surface`、`pickFluxDate` 日历驱动（day-15 探测显示月份防上月格振荡）、过滤重载改为 fill 自动重载等待（模板依赖跟踪防抖重发，click refreshSource 被去重）；spec 补 6 域权威 seed 窗口参数；reverse-preview.action.spec 数据构造修复（postVoucher 从行重算合计→补平衡分录行）。
 

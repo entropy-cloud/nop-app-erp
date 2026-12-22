@@ -182,7 +182,7 @@ Skill: `nop-backend-dev`
 - Prereqs: Phase 4 完成
 
 - [x] Decision: 三项设计承诺的处置——
-      - (a) **多币种**：修复（汇率换算本位币后比较）还是 Non-Goal？**倾向修复**——仓库已存在 `IErpMdExchangeRateBiz`（`module-master-data/erp-md-dao/.../biz/IErpMdExchangeRateBiz.java`）+ `ErpMdExchangeRate` 实体 + XMeta/view 全链，汇率基础设施齐备。修复是**复用现有 I*Biz**（注入 `IErpMdExchangeRateBiz`，按业务日期查汇率，将外币订单金额换算为本位币后累加 outstanding），非新增功能，不违 Non-Goal。多币种直接比较导致信用判断错误，是最高财务风险。
+      - (a) **多币种**：修复（汇率换算本位币后比较）还是 Non-Goal？**倾向修复**——仓库已存在 `IErpMdExchangeRateBiz`（`module-master-data/erp-md-dao/.../biz/IErpMdExchangeRateBiz.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->）+ `ErpMdExchangeRate` 实体 + XMeta/view 全链，汇率基础设施齐备。修复是**复用现有 I*Biz**（注入 `IErpMdExchangeRateBiz`，按业务日期查汇率，将外币订单金额换算为本位币后累加 outstanding），非新增功能，不违 Non-Goal。多币种直接比较导致信用判断错误，是最高财务风险。
       - (b) **AR 未核销余额**：修复（outstanding 纳入 AR_INVOICE openAmount）还是 Non-Goal？**倾向 Non-Goal + 触发条件**——纳入 AR 需跨域查 finance 辅助账，当前 bootstrap 阶段信用控制已有订单级保护；触发条件"业财一体端到端验证启动时"。
       - (c) **SPECIAL_APPROVAL**：Non-Goal（需 `use-approval` 迁移，属独立 successor）。
       - Skill: none

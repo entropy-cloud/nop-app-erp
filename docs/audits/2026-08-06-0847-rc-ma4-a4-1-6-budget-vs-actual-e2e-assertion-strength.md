@@ -124,7 +124,7 @@
 
 E2E 不查询/不断言 commitment 列的**根因**是服务端实现侧即不产出该列（E2E 无法断言不存在于契约面的字段）：
 
-- **DTO** `module-finance/erp-fin-dao/.../dto/BudgetVsActualRow.java:16-60`：仅 `budgetAmount`（:24）/ `actualAmount`（:25）/ `availableAmount`（:26）三字段——**无 `commitmentAmount` 字段**（getter/setter 全集 :28-59 无 commitmentAmount）。
+- **DTO** `module-finance/erp-fin-dao/.../dto/BudgetVsActualRow.java:16-60` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->：仅 `budgetAmount`（:24）/ `actualAmount`（:25）/ `availableAmount`（:26）三字段——**无 `commitmentAmount` 字段**（getter/setter 全集 :28-59 无 commitmentAmount）。
 - **BizModel** `ErpFinBudgetLineBizModel.getBudgetVsActual:48-108`：voucher 过滤 `or(eq(BUDGET), or(isNull, ne(BUDGET)))`（:64-65 = BUDGET OR NOT BUDGET，**COMMITMENT 计入 actual**）+ 仅 budget/actual 两通道聚合（`isBudget` flag :72-73 / budgetAmount 累加 :98-99 / else actualAmount 累加 :100-102）+ available=budget−actual（:104-106，**未减 commitment**）。
 
 即 E2E 的两列断言是**对实现当前行为的忠实镜像**——实现不产出 commitment 列，E2E 自无从断言。**修复顺序约束**：须先修 P1-RC-003（实现侧三通道化），E2E 方有 commitment 列可查询/断言（门控清单 §5.2）。

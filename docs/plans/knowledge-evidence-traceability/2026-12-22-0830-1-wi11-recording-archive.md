@@ -8,13 +8,13 @@ verify: [e2e-archive, e2e-archive-self-test, traceability, plan-status]
 # 2026-12-22-0830-1 WI11 录屏归档与回放
 
 > Source: `docs/roadmaps/knowledge-evidence-traceability-roadmap.md` §M4 WI11（用 flux-test `--video`（JPEG keyframe JSON）与失败 trace `session.json`，按 RUN/TC/spec 归档，生成可回放索引并校验 checksum；默认保留策略与全量证据 run 分离）
-> Related: `docs/testing/e2e-runbook.md`（owner）· `docs/guides/e2e-evidence.md`（WI10 契约）· `docs/context/id-namespaces.md`（RUN/TC 族）· `../nop-chaos-flux/packages/flux-test-server/dist/artifacts.js`（keyframe/trace 格式，只读参照）
+> Related: `docs/testing/e2e-runbook.md`（owner）· `docs/guides/e2e-evidence.md`（WI10 契约）· `docs/context/id-namespaces.md`（RUN/TC 族）· ../nop-chaos-flux/packages/flux-test-server/dist/artifacts.js（keyframe/trace 格式，只读参照）
 
 ## Current Baseline
 
 以 2026-12-22 实仓为准（命令可复跑）：
 
-- **flux-test 产物面**（实读 `../nop-chaos-flux/packages/flux-test-server/dist/`，只读）：`--video` 开启后按 spec 采集 screencast JPEG keyframe（base64 入 `capture.frames[]`，每帧 `{bytesBase64, at}`；上限 `VIDEO_MAX_FRAMES`（600/32MB）截断置 `videoTruncated`；失败 spec 额外解码 screencast 帧进 trace）；失败/超时 spec 采集 `session.json` trace（`<specBase>.session.json`，仅失败/超时或内核附着时存在，checkpoint <5 时 state `missing`）；`artifacts.js` 的 `finalizeSpecCapture` 落盘。录屏**不是可播放视频文件**，是 JPEG keyframe JSON。
+- **flux-test 产物面**（实读 ../nop-chaos-flux/packages/flux-test-server/dist/，只读）：`--video` 开启后按 spec 采集 screencast JPEG keyframe（base64 入 `capture.frames[]`，每帧 `{bytesBase64, at}`；上限 `VIDEO_MAX_FRAMES`（600/32MB）截断置 `videoTruncated`；失败 spec 额外解码 screencast 帧进 trace）；失败/超时 spec 采集 `session.json` trace（`<specBase>.session.json`，仅失败/超时或内核附着时存在，checkpoint <5 时 state `missing`）；`artifacts.js` 的 `finalizeSpecCapture` 落盘。录屏**不是可播放视频文件**，是 JPEG keyframe JSON。
 - **本仓现状**：`tools/e2e-run.mjs`（WI10）已产出 RUN 目录契约（`docs/testing/e2e-runs/<RUN-ID>/`：results.json/junit.xml/manifest.json/unregistered.json）但**不传 `--video`**；无 `videos/`、无 checksum、无回放索引、无保留策略。后端 BASE_URL 不可达（WI10 审计实测 curl 000），真实运行不可用。
 - **门禁基线**：`npm run check:traceability` exit 0（HEAD 含 WI10 交付 `0bf6d80fd`）。
 
@@ -62,7 +62,7 @@ keyframe/trace 的采集、截断、解码全部由 flux-test CLI 完成（`arti
 
 ## Infrastructure And Config Prereqs
 
-- 仅 Node.js（零新依赖）；`../nop-chaos-flux/packages/flux-test-server/dist/artifacts.js` 只读参照。
+- 仅 Node.js（零新依赖）；../nop-chaos-flux/packages/flux-test-server/dist/artifacts.js 只读参照。
 - 真实运行需后端；不可用时 fixture 自检为证（Decision 4）。
 - 回滚：`git checkout -- package.json tools/e2e-run.mjs docs/guides/e2e-evidence.md docs/testing/e2e-runbook.md docs/testing/index.md docs/logs/2026/12-22.md docs/generated/e2e-recordings/` 并删除 `tools/e2e-archive.mjs`、`docs/testing/e2e-runs/`。
 

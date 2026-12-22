@@ -33,7 +33,7 @@
 ## Task Route
 
 - Type: `implementation-only change`（doc-only 事实性校正；roadmap 硬约束「仅事实性校正，不改业务语义」）
-- Owner Docs: `docs/design/dashboards.md`（被校正对象）；证据源 `module-purchase/model/app-erp-purchase.orm.xml`、`module-purchase/erp-pur-service/.../ErpPurDashboardBizModel.java`
+- Owner Docs: `docs/design/dashboards.md`（被校正对象）；证据源 `module-purchase/model/app-erp-purchase.orm.xml`、`module-purchase/erp-pur-service/.../ErpPurDashboardBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->
 - Skill Selection Basis: 已扫描 `docs/skills/README.md` 全表——`document-audit-prompt` 面向全文审计，本批为指名点校正，无匹配技能。Skill: none
 
 ## Infrastructure And Config Prereqs

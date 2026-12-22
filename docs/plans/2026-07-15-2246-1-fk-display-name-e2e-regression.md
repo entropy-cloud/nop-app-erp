@@ -65,7 +65,7 @@
 
 - Type: `verification or audit work`（既有 Playwright E2E 套件的回归验证 + 测试层修复；纯消费侧 + 测试维护，零生产契约变更预期）
 - Owner Docs: `docs/testing/e2e-runbook.md`（E2E 套件结构、运行命令、已知限制）、`docs/references/playwright-e2e-guide.md`（Phase 2 失败诊断决策树，`e2e-runbook.md:558` 引用）、`nop-entropy/docs-for-ai/02-core-guides/testing.md`（快照录放流程，仅后端快照部分参考）
-- Skill Selection Basis: Phase 0 建立 PageObject 基础架构（新建 TypeScript 类，非 Nop 平台特定工作，匹配 `none` / 前端工程通用技能）。Phase 1-2 测试重构（纯消费侧测试维护，零生产代码变更，匹配 `none`）。Phase 3 根因调查 17 CRUD smoke 渲染超时 / E2E 回归匹配 `nop-debugging`（Iron Law：先根因后修复；condition-based-waiting 替任意 15s 超时）。E2E 测试为 Playwright 浏览器层而非 `nop-testing`（`nop-testing` 实质内容 = JunitAutoTestCase 后端快照），同 1934-1/0742-1 既有 E2E 计划 `Skill: none`（nop-testing）先例；注：`nop-testing` 触发词表含「E2E测试/Playwright」但路由目标 `02-core-guides/e2e-testing.md` 不存在，故其 E2E 覆盖为空——本计划依技能实质内容判定 `Skill: none`（nop-testing），Phase 3 用 `nop-debugging`。执行 Phase 3 前重新加载 `nop-debugging`。
+- Skill Selection Basis: Phase 0 建立 PageObject 基础架构（新建 TypeScript 类，非 Nop 平台特定工作，匹配 `none` / 前端工程通用技能）。Phase 1-2 测试重构（纯消费侧测试维护，零生产代码变更，匹配 `none`）。Phase 3 根因调查 17 CRUD smoke 渲染超时 / E2E 回归匹配 `nop-debugging`（Iron Law：先根因后修复；condition-based-waiting 替任意 15s 超时）。E2E 测试为 Playwright 浏览器层而非 `nop-testing`（`nop-testing` 实质内容 = JunitAutoTestCase 后端快照），同 1934-1/0742-1 既有 E2E 计划 `Skill: none`（nop-testing）先例；注：`nop-testing` 触发词表含「E2E测试/Playwright」但路由目标 `../nop-entropy/docs-for-ai/02-core-guides/e2e-testing.md` 不存在，故其 E2E 覆盖为空——本计划依技能实质内容判定 `Skill: none`（nop-testing），Phase 3 用 `nop-debugging`。执行 Phase 3 前重新加载 `nop-debugging`。
 - Protected Areas: E2E spec 在根 `tests/e2e/` 非 reactor 模块；不改 ORM/契约；任何生产代码修复须 ask-first 并开 successor。
 
 ## Infrastructure And Config Prereqs

@@ -69,7 +69,7 @@ Exit Criteria:
 ### Phase 2 - 制造生产差异 + 预测差异报表页面
 
 Status: completed
-Targets: `module-manufacturing/erp-mfg-web/.../pages/report/production-variance-report.page.yaml`；`.../forecast-variance-report.page.yaml`；`erp-mfg.action-auth.xml`（补子资源）
+Targets: `module-manufacturing/erp-mfg-web/.../pages/report/production-variance-report.page.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->；`.../forecast-variance-report.page.yaml`；`erp-mfg.action-auth.xml`（补子资源）
 Skill: `nop-frontend-dev`
 
 - Item Types: `Add | Proof`
@@ -129,7 +129,7 @@ Exit Criteria:
 ### Phase 5 - 薪酬模拟对比报表页面
 
 Status: completed
-Targets: `module-hr/erp-hr-web/.../pages/report/payroll-simulation-comparison.page.yaml`；`erp-hr.action-auth.xml`（补子资源）
+Targets: `module-hr/erp-hr-web/.../pages/report/payroll-simulation-comparison.page.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->；`erp-hr.action-auth.xml`（补子资源）
 Skill: `nop-frontend-dev`
 
 - Item Types: `Add | Proof`
@@ -147,7 +147,7 @@ Exit Criteria:
 ## Draft Review Record
 
 - Independent draft review iteration 1: needs-revision (`ses_0ca3adac9ffeis0IEuKgytSD1c`) because 全部 baseline/Rule 合规，但 BLOCKING：Phase 4/5 Targets 误用 `module-human-resource/erp-hr-web`（实时为 `module-hr/erp-hr-web`，root pom 注册 `module-hr`），违反 Rule 1。附带非阻塞：reportName-match 门控须给具体命令。
-- Independent draft review iteration 2: accept (`ses_0ca34cad2affeqZ2hgZqwfJGavP`) after 修正 HR 路径（Phase 4/5 Targets + 依赖 1247-1 三处均改 `module-hr`，grep 零残留）+ reportName-match 门控补具体可复现命令——独立核实 `module-hr/erp-hr-web/.../erp-hr.action-auth.xml` 存在、Phase 前置门控正确（mfg Phase 1-2 无后端前置；inv/hr Phase 3-5 门控 1247-1 各 Phase）、Skill/类型/反松弛全合规，无新阻塞。可转 active。
+- Independent draft review iteration 2: accept (`ses_0ca34cad2affeqZ2hgZqwfJGavP`) after 修正 HR 路径（Phase 4/5 Targets + 依赖 1247-1 三处均改 `module-hr`，grep 零残留）+ reportName-match 门控补具体可复现命令——独立核实 `module-hr/erp-hr-web/.../erp-hr.action-auth.xml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> 存在、Phase 前置门控正确（mfg Phase 1-2 无后端前置；inv/hr Phase 3-5 门控 1247-1 各 Phase）、Skill/类型/反松弛全合规，无新阻塞。可转 active。
 
 ## Closure Gates
 

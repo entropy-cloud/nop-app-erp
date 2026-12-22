@@ -1,3 +1,4 @@
+<!-- timeliness: allow reason="规范性机制文档内嵌 gotcha/演进时间线，与机制正文强耦合；历史条目经 WI17 盘点豁免，时间线正文不可迁移（迁移会断开机制上下文）" -->
 # B2B 合作伙伴上线设计
 
 ## 目的
@@ -10,7 +11,7 @@
 >
 > 参考 **SAP Trading Partner Management**：伙伴配置（协议/证书/凭证）、测试消息交换、认证清单管理。
 >
-> 来源 `docs/analysis/erp-survey/2026-06-30-0001-advanced-scenario-design-comparison.md` §B2B 集成。
+> 来源 `docs/analysis/erp-survey/2026-06-30-0001-advanced-scenario-design-comparison.md` <!-- doc-ref: example reason="历史/示例路径，目标已不存在" --> §B2B 集成。
 
 ## 上线阶段总览
 
@@ -319,8 +320,8 @@ TERMINATED（终态，可归档）
 
 ## 参考
 
-- `b2b/README.md`（B2B 模块总述）
-- `b2b/use-cases.md`（EDI 格式配置与出站入站流程）
-- `b2b/edi-formats.md`（EDI 格式 SPI 细节）
-- `b2b/asn-processing.md`（ASN 入站对接）
-- `b2b/state-machine.md`（ErpB2bEdiDoc 状态机）
+- `docs/design/b2b/README.md`（B2B 模块总述）
+- `docs/design/b2b/use-cases.md`（EDI 格式配置与出站入站流程）
+- `./edi-formats.md`（EDI 格式 SPI 细节）
+- `docs/design/b2b/asn-processing.md`（ASN 入站对接）
+- `docs/design/b2b/state-machine.md`（ErpB2bEdiDoc 状态机）

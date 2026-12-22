@@ -8,12 +8,12 @@
 
 ## Current Baseline
 
-- **缺陷本体（P1-RC-092，arm-index :298）**：`ErpInvLandedCostProcessor.lockReceiveForAllocation`（`module-inventory/erp-inv-service/.../processor/ErpInvLandedCostProcessor.java:393-395`，`ormTemplate.lock(receive)` 锁 `erp_pur_receive` 行）与 `validateNotAlreadyAllocated`（`:397-412`，`dao.findAllByQuery` 对 `erp_inv_landed_cost` 表**非锁 SELECT**，过滤 `receiveId + approveStatus=APPROVED`，抛 `ERR_LANDED_COST_ALREADY_ALLOCATED`）。MySQL InnoDB REPEATABLE_READ（MySQL 默认）下事务 MVCC 读视图固定于首次非锁读（`ErpInvLandedCostApproveProcessor:42 requireLandedCost / :66 loadReceive`），不随 `:68 lockReceiveForAllocation` 锁获取刷新 → 并发事务 B 获 A 释放的 receive 行锁后，check 读陈旧快照看不到 A 已提交的 APPROVED sibling → 重复分摊（StockBalance 双计成本调整，TOCTOU）。H2（默认 READ_COMMITTED）/ PG / MySQL-RC 下行为正确——当前全绿验证基线均为 H2，掩蔽退化。
+- **缺陷本体（P1-RC-092，arm-index :298）**：`ErpInvLandedCostProcessor.lockReceiveForAllocation`（`module-inventory/erp-inv-service/.../processor/ErpInvLandedCostProcessor.java:393-395` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->，`ormTemplate.lock(receive)` 锁 `erp_pur_receive` 行）与 `validateNotAlreadyAllocated`（`:397-412`，`dao.findAllByQuery` 对 `erp_inv_landed_cost` 表**非锁 SELECT**，过滤 `receiveId + approveStatus=APPROVED`，抛 `ERR_LANDED_COST_ALREADY_ALLOCATED`）。MySQL InnoDB REPEATABLE_READ（MySQL 默认）下事务 MVCC 读视图固定于首次非锁读（`ErpInvLandedCostApproveProcessor:42 requireLandedCost / :66 loadReceive`），不随 `:68 lockReceiveForAllocation` 锁获取刷新 → 并发事务 B 获 A 释放的 receive 行锁后，check 读陈旧快照看不到 A 已提交的 APPROVED sibling → 重复分摊（StockBalance 双计成本调整，TOCTOU）。H2（默认 READ_COMMITTED）/ PG / MySQL-RC 下行为正确——当前全绿验证基线均为 H2，掩蔽退化。
 - **闭包失真**：roadmap `docs/backlog/requirement-compliance-roadmap.md:439` RC-R1.47 行以「已实现确认（2026-08-12 ORM 核实 C 类）」标 done ✅，仅重述 finding 已承认存在的锁 + check 两机制，未触及「check 非锁读陈旧快照」核心主张；「UK 非必需」只回应三修复选项之③，①②未处置，无裁决记录。Blocker 修正先例（plan `2026-08-06-1517-2` 结束审计）已证伪「锁 + check 足够」论断（MySQL-RR 退化，非跨方言一致成立）。
 - **arm-index 状态未回填**：`docs/audits/arm-index.md:298` P1-RC-092「修复状态」列仍为 `todo（修复方向 MR1 评估…）`，违反 methodology §11.3 四点回写与 lesson 11。
 - **arm-index P1-RC-015 标记非规范（P2，随本批次捆绑）**：`arm-index.md:154` 行尾缺「【修复状态：done（RC-R1.8…）】」规范格式（修复内容完整，仅格式与 85 条兄弟行不一致）——两份审计处置建议一致：「随 F1 的 arm-index 回填批次一并规范化，不单独立项」。
 - **三修复选项零落地（HEAD `ac92d3091` 实仓复核）**：①全部生产 `application.yaml` 零 `transactionIsolation`；②check 仍非锁读；③ORM 仅 `UK_INV_LANDED_COST_CODE_ORG(code, orgId)`，无 `(receiveId, approveStatus)` UK。
-- **测试基线**：`TestErpInvLandedCostReceiveMutex`（`module-inventory/erp-inv-service/src/test/.../processor/`）仅证锁串行化（maxOverlap≤1）与 version 守恒，不证 check 见并发提交（H2-RC 掩蔽 RR 退化）；`erp-inv-service` 现有测试全绿。
+- **测试基线**：`TestErpInvLandedCostReceiveMutex`（`module-inventory/erp-inv-service/src/test/.../processor/` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->）仅证锁串行化（maxOverlap≤1）与 version 守恒，不证 check 见并发提交（H2-RC 掩蔽 RR 退化）；`erp-inv-service` 现有测试全绿。
 
 ## Goals
 

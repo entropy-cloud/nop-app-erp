@@ -55,7 +55,7 @@
 ### Phase 1 - R1.77：资产处置→设备 DECOMMISSIONED 联动 + 引用守卫
 
 Status: completed
-Targets: `module-maintenance/erp-mnt-dao/.../biz/IErpMntEquipmentBiz.java`（Facade 声明）、`module-maintenance/erp-mnt-service/.../entity/ErpMntEquipmentBizModel.java` + per-mutation Processor、`module-assets/erp-ast-service/.../processor/ErpAstDisposalProcessor.java`（+reverseApprove 接线）、mnt 三 BizModel 守卫、`ErpMntErrors.java`、`module-assets/erp-ast-service/pom.xml`
+Targets: `module-maintenance/erp-mnt-dao/.../biz/IErpMntEquipmentBiz.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（Facade 声明）、`module-maintenance/erp-mnt-service/.../entity/ErpMntEquipmentBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> + per-mutation Processor、`module-assets/erp-ast-service/.../processor/ErpAstDisposalProcessor.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（+reverseApprove 接线）、mnt 三 BizModel 守卫、`ErpMntErrors.java`、`module-assets/erp-ast-service/pom.xml`
 Skill: `nop-backend-dev`
 
 - Item Types: `Add | Decision | Proof`
@@ -75,7 +75,7 @@ Exit Criteria:
 ### Phase 2 - R1.76：停机→制造排产消费 + 双向 notify
 
 Status: completed
-Targets: `module-maintenance/erp-mnt-dao/.../biz/IErpMntDowntimeEntryBiz.java`（既有 Facade 扩展查询声明）、`module-maintenance/erp-mnt-service/.../entity/ErpMntDowntimeEntryBizModel.java`、`ErpMntDowntimeEntryRecordProcessor.java`/`ErpMntDowntimeEntryCompleteProcessor.java`（notify 接线）、`module-notify/deploy/sql/{mysql,oracle,postgresql}/_seed_erp-notify.sql`（7208/7209）、`module-manufacturing/erp-mfg-service/.../processor/ErpMfgScheduleToJobCardProcessor.java`（消费门控）、`module-manufacturing/erp-mfg-service/pom.xml`
+Targets: `module-maintenance/erp-mnt-dao/.../biz/IErpMntDowntimeEntryBiz.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（既有 Facade 扩展查询声明）、`module-maintenance/erp-mnt-service/.../entity/ErpMntDowntimeEntryBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->、`ErpMntDowntimeEntryRecordProcessor.java`/`ErpMntDowntimeEntryCompleteProcessor.java`（notify 接线）、`module-notify/deploy/sql/{mysql,oracle,postgresql}/_seed_erp-notify.sql`（7208/7209）、`module-manufacturing/erp-mfg-service/.../processor/ErpMfgScheduleToJobCardProcessor.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（消费门控）、`module-manufacturing/erp-mfg-service/pom.xml`
 Skill: `nop-backend-dev`
 
 - Item Types: `Add | Decision | Proof`

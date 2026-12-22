@@ -66,7 +66,7 @@ schema 补注（bank-reconciliation.md:147）：
 
 - **L2 §业务规则 1 与 L1 一致**（三元组 `(fundAccountId, statementDate, bankTxnCode)`），但 **schema 补注 :147 记录实现偏离**（refNo 优先 + 组合键回退，不新增 bankTxnCode 列）——**未经 §4 三判据人工批准**（A1.4 §5.3 已确认），冲突以 L1 为准。本验证不重复定级 key 偏离（P2-RC-001 已登记），只评估**去重范围**（schema 补注未显式记录范围收窄至最近一条 statement，属未文档化的静默范围缺口）。
 
-### L3 实仓锚点（`module-finance/erp-fin-service/.../bankrecon/BankStatementImporter.java`，写时实测）
+### L3 实仓锚点（`module-finance/erp-fin-service/.../bankrecon/BankStatementImporter.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->，写时实测）
 
 | 锚点 | 文件:行 | 实现 | 说明 |
 |---|---|---|---|
@@ -124,7 +124,7 @@ schema 补注（bank-reconciliation.md:147）：
 ### 2.4 既有测试佐证（L4 去重范围覆盖）
 
 - `TestErpFinBankStatementImport`（6 @Test，A1.4 §3 引用）：覆盖同 statement refNo 去重（`testDuplicateByRefNoRejected:81-98`）+ 组合键去重（`testCompositeKeyDedupWhenNoRefNo:137-153`）+ strict-refno + 跨账号允许 + happy path。
-- **跨多条 statement refNo 重复无测试**：grep `cross|crossStatement|multipleStatements|secondStatement|跨.*statement|limit 1|findStatementIdByAccount` 全 `module-finance/erp-fin-service/src/test/.../bankrecon/` **零命中**——A1.4 §3 已记录「跨多条 statement 去重无测试」。
+- **跨多条 statement refNo 重复无测试**：grep `cross|crossStatement|multipleStatements|secondStatement|跨.*statement|limit 1|findStatementIdByAccount` 全 `module-finance/erp-fin-service/src/test/.../bankrecon/` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> **零命中**——A1.4 §3 已记录「跨多条 statement 去重无测试」。
 
 > **去重范围无歧义**：`findStatementIdByAccount:204 setLimit(1) + :203 statementDate DESC` 是确定性行为，不需要运行探针即可定论。漏检的产生完全由「refNo 跨 statement 重复且重复在非最近一条 statement」数据分布决定，属运行时数据普查范畴（§3 触发率评估）。
 

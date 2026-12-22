@@ -62,29 +62,29 @@
 ## 2. 实现证据（L3，`file:line`，含跨域调用链）
 
 ### UC-HR-03 工时表
-- `module-hr/erp-hr-service/.../entity/ErpHrTimesheetBizModel.java:35-47` — 仅 `submit`（DRAFT→SUBMITTED，常量已替换为 `ErpHrConstants.TIMESHEET_STATUS_DRAFT/SUBMITTED`，P1-MA2-044 resolved）。**无 approve/reject mutation**。
-- `module-hr/erp-hr-service/.../entity/ErpHrTimesheetLineBizModel.java` — 18 行 CRUD 桩（`extends CrudBizModel<ErpHrTimesheetLine>`，零业务方法）。
+- `module-hr/erp-hr-service/.../entity/ErpHrTimesheetBizModel.java:35-47` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> — 仅 `submit`（DRAFT→SUBMITTED，常量已替换为 `ErpHrConstants.TIMESHEET_STATUS_DRAFT/SUBMITTED`，P1-MA2-044 resolved）。**无 approve/reject mutation**。
+- `module-hr/erp-hr-service/.../entity/ErpHrTimesheetLineBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> — 18 行 CRUD 桩（`extends CrudBizModel<ErpHrTimesheetLine>`，零业务方法）。
 - `module-hr/model/app-erp-hr.orm.xml:592-593` — `totalHours` 列 + `status` 列（ext:dict=`erp-hr/timesheet-status`）存在；**无代码 setTotalHours / 24h 校验**（grep `totalHours\|24` 零业务命中）。
 - 跨域 cost-collection 归集：`projects` 域 `TimesheetPostingDispatcher`（P1-MA2-068，归 projects 切片，本切片核验 hr 侧 SUBMITTED/APPROVED 触发——**hr 侧无 APPROVED 触发点**）。
 
 ### UC-HR-04 薪酬核算
-- `module-hr/erp-hr-service/.../entity/ErpHrSalaryBizModel.java:80-99` — `calculateSalary:80` / `runPayroll:89` / `markPaid:97`（委托 Processor）；`voidSalary:103` / `generateBankFile:116`。
-- `module-hr/erp-hr-service/.../processor/ErpHrSalaryCalculateSalaryProcessor.java` + `ErpHrSalaryRunPayrollProcessor.java` + `ErpHrSalaryMarkPaidProcessor.java` — per-mutation 拆分（R6.1）。
-- `module-hr/erp-hr-service/.../payroll/PayrollCalculator.java:54-159` — 公式完整：基本工资 `monthlySalary × attendanceRatio:86` + 加班费 `overtimeHours × DEFAULT_OVERTIME_HOURLY_RATE:96` + 绩效（手工录入 0，:100）+ 社保 EE/ER（:108-110）+ 公积金 EE/ER（:113-115）+ 个税累计预扣（:119）+ 实发 `gross - socialEE - fundEE - tax - other:127`；paymentStatus=PENDING（:149）。**公司承担 socialInsuranceER/housingFundER 计算后丢弃**（:110/:115 局部变量，:156-157 注释声称「暂存 remark」但**无 setRemark 调用**）。
-- `module-hr/erp-hr-service/.../payroll/IncomeTaxCalculator.java:69-115` — 累计预扣法编排；`resolveBracket:228-242` **末档 null 防御已落地**（:231-234 `if (b.getRangeUpperLimit() == null) { selected = b; break; }`，P1-MA4-016 resolved）；`parseCumulativeData:169-192` **静默吞已移除**（:184-190 LOG.warn + 抛 `ERR_HR_CUMULATIVE_DATA_CORRUPT`，P1-MA4-018 resolved）。
-- `module-hr/erp-hr-service/.../payroll/SocialInsuranceCalculator.java` — 基数钳制 min/max + 公积金回退基数（A4.4 已证实）。
-- 业财过账链路：`module-hr/erp-hr-service/.../posting/SalaryPostingDispatcher.java` — `tryPostPayment:88`（SALARY_PAYMENT 280，markPaid 触发，已接 IErpSysNotificationBiz 告警 :105-125，P1-MA2-048 resolved）；`tryPostAccrual:67`（SALARY 计提 270，**死代码零调用方**，javadoc :35-38/:63-65 自述）；`buildAccrualEvent:127` 仅组装 SALARY（270），**无 tryPostSocialInsuranceER/tryPostHousingFundER，290/300 event 永不生成**。跨域经 `SalaryPostingExecutor` → `IErpFinVoucherBiz.post()` REQUIRES_NEW Facade。
+- `module-hr/erp-hr-service/.../entity/ErpHrSalaryBizModel.java:80-99` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> — `calculateSalary:80` / `runPayroll:89` / `markPaid:97`（委托 Processor）；`voidSalary:103` / `generateBankFile:116`。
+- `module-hr/erp-hr-service/.../processor/ErpHrSalaryCalculateSalaryProcessor.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> + `ErpHrSalaryRunPayrollProcessor.java` + `ErpHrSalaryMarkPaidProcessor.java` — per-mutation 拆分（R6.1）。
+- `module-hr/erp-hr-service/.../payroll/PayrollCalculator.java:54-159` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> — 公式完整：基本工资 `monthlySalary × attendanceRatio:86` + 加班费 `overtimeHours × DEFAULT_OVERTIME_HOURLY_RATE:96` + 绩效（手工录入 0，:100）+ 社保 EE/ER（:108-110）+ 公积金 EE/ER（:113-115）+ 个税累计预扣（:119）+ 实发 `gross - socialEE - fundEE - tax - other:127`；paymentStatus=PENDING（:149）。**公司承担 socialInsuranceER/housingFundER 计算后丢弃**（:110/:115 局部变量，:156-157 注释声称「暂存 remark」但**无 setRemark 调用**）。
+- `module-hr/erp-hr-service/.../payroll/IncomeTaxCalculator.java:69-115` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> — 累计预扣法编排；`resolveBracket:228-242` **末档 null 防御已落地**（:231-234 `if (b.getRangeUpperLimit() == null) { selected = b; break; }`，P1-MA4-016 resolved）；`parseCumulativeData:169-192` **静默吞已移除**（:184-190 LOG.warn + 抛 `ERR_HR_CUMULATIVE_DATA_CORRUPT`，P1-MA4-018 resolved）。
+- `module-hr/erp-hr-service/.../payroll/SocialInsuranceCalculator.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> — 基数钳制 min/max + 公积金回退基数（A4.4 已证实）。
+- 业财过账链路：`module-hr/erp-hr-service/.../posting/SalaryPostingDispatcher.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> — `tryPostPayment:88`（SALARY_PAYMENT 280，markPaid 触发，已接 IErpSysNotificationBiz 告警 :105-125，P1-MA2-048 resolved）；`tryPostAccrual:67`（SALARY 计提 270，**死代码零调用方**，javadoc :35-38/:63-65 自述）；`buildAccrualEvent:127` 仅组装 SALARY（270），**无 tryPostSocialInsuranceER/tryPostHousingFundER，290/300 event 永不生成**。跨域经 `SalaryPostingExecutor` → `IErpFinVoucherBiz.post()` REQUIRES_NEW Facade。
 - 配置：`ErpHrTaxConfigBizModel` / `ErpHrSocialInsuranceConfigBizModel` / `ErpHrSocialInsuranceBaseBizModel` / `ErpHrTaxSpecialDeductionBizModel`（税率/社保配置）。
 
 ### UC-HR-10 薪酬模拟
-- `module-hr/erp-hr-service/.../entity/ErpHrSalarySimulationBizModel.java:83-346` — `createSimulation:83` / `adjustItem:96` / `getSimulatedSalary:107`（What-If 经 `payrollCalculator.recalculateWithOverrides:117` 克隆源快照不污染）/ `submitForReview:287`（DRAFT→IN_REVIEW 守卫 :290）/ `approve:307`（IN_REVIEW→APPROVED 守卫 :311）/ `reject:326`（IN_REVIEW→REJECTED 守卫 :330）/ `convertToFormal:344`。
-- `module-hr/erp-hr-service/.../processor/ErpHrSalarySimulationConvertToFormalProcessor.java:23-106` — `convertToFormal:23`（APPROVED 守卫 :25 + 逐人 PAID/重复冲突检测 + 写正式薪酬 + Simulation→CONVERTED :106）。
+- `module-hr/erp-hr-service/.../entity/ErpHrSalarySimulationBizModel.java:83-346` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> — `createSimulation:83` / `adjustItem:96` / `getSimulatedSalary:107`（What-If 经 `payrollCalculator.recalculateWithOverrides:117` 克隆源快照不污染）/ `submitForReview:287`（DRAFT→IN_REVIEW 守卫 :290）/ `approve:307`（IN_REVIEW→APPROVED 守卫 :311）/ `reject:326`（IN_REVIEW→REJECTED 守卫 :330）/ `convertToFormal:344`。
+- `module-hr/erp-hr-service/.../processor/ErpHrSalarySimulationConvertToFormalProcessor.java:23-106` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> — `convertToFormal:23`（APPROVED 守卫 :25 + 逐人 PAID/重复冲突检测 + 写正式薪酬 + Simulation→CONVERTED :106）。
 - `ErpHrSalarySimulationItemAdjustmentBizModel.java` — 调整追踪。
 
 ### UC-HR-11 员工调研
-- `module-hr/erp-hr-service/.../entity/ErpHrSurveyBizModel.java` — **18 行 CRUD 桩**（`extends CrudBizModel<ErpHrSurvey>`，零 publish/close/archive mutation；P1-MA2-041 原登记桩，HEAD 复核维持桩）。
-- `module-hr/erp-hr-service/.../entity/ErpHrSurveyResultBizModel.java` — **18 行 CRUD 桩**（零 `aggregateResult`/eNPS/驱动因子分析方法；本计划基线「aggregateResult 自动聚合」声称**与 HEAD 不符**）。
-- `module-hr/erp-hr-service/.../entity/ErpHrSurveyResponseBizModel.java` + `ErpHrSurveyAnswerBizModel.java` + `ErpHrSurveyQuestionBizModel.java` — CRUD 桩（题库/答卷/回答 CRUD 可用，零 respondentHash 写入/校验逻辑）。
+- `module-hr/erp-hr-service/.../entity/ErpHrSurveyBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> — **18 行 CRUD 桩**（`extends CrudBizModel<ErpHrSurvey>`，零 publish/close/archive mutation；P1-MA2-041 原登记桩，HEAD 复核维持桩）。
+- `module-hr/erp-hr-service/.../entity/ErpHrSurveyResultBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> — **18 行 CRUD 桩**（零 `aggregateResult`/eNPS/驱动因子分析方法；本计划基线「aggregateResult 自动聚合」声称**与 HEAD 不符**）。
+- `module-hr/erp-hr-service/.../entity/ErpHrSurveyResponseBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> + `ErpHrSurveyAnswerBizModel.java` + `ErpHrSurveyQuestionBizModel.java` — CRUD 桩（题库/答卷/回答 CRUD 可用，零 respondentHash 写入/校验逻辑）。
 - `module-hr/model/app-erp-hr.orm.xml`：`surveyType:1344`（ext:dict `erp-hr/survey-type`）/ `eNpsScore:1357`（Survey 派生）/ `driverCategory:1402`（Question，ext:dict `erp-hr/driver-category`）/ `respondentHash:1429`（Response）/ `eNpsScore:1499`（Result）— **列存在但零业务 writer**。
 - grep 全 `module-hr/erp-hr-service/src/main/`：`aggregateResult|calculateEnps|publishSurvey|closeSurvey|respondentHash` **零生产命中**。
 

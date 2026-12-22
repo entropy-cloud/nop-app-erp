@@ -199,9 +199,9 @@ posted=false → 异步过账 → posted=true
 
 - 业务流程见 `flow-overview.md` §2.5
 - BOM 结构见 `bom-and-routing.md`
-- 库存处理见 `inventory/README.md`
-- 财务集成见 `finance/posting.md`
-- 质量管控见 `quality/README.md`
+- 库存处理见 `docs/design/inventory/README.md`
+- 财务集成见 `docs/design/finance/posting.md`
+- 质量管控见 `docs/design/quality/README.md`
 
 ## 实现落位提示
 

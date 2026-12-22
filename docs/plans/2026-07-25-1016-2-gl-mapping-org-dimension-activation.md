@@ -14,12 +14,12 @@ GL 映射规则表（A1 `2026-07-21-0827-1`）已落地并完成全 28 routing P
 
 - `ErpFinGlMappingRule` 实体（`module-finance/model/app-erp-finance.orm.xml:2014`）：`orgId` 列 propId=4，`mandatory="true"`，displayName="核算组织"，含 `<to-one name="org">` 关系 + `UK_FIN_GL_MAPPING_RULE_BIZ`（含 orgId）+ `IDX_FIN_GL_MAPPING_RULE_ORG_ID`。**实体层完全建模**。
 - **owner doc 已规定 orgId 参与 cache key**：`docs/design/finance/gl-mapping-rules.md:118` 伪代码 `rulesByIndex.get((orgId, businessType, accountKey))` + `:192` "按 `(orgId, businessType, accountKey)` 索引"。**owner doc 设计真相源已包含 orgId 维度**。
-- `ErpFinGlMappingResolver`（`erp-fin-service/.../posting/ErpFinGlMappingResolver.java`）**代码与 owner doc 漂移**：
+- `ErpFinGlMappingResolver`（`erp-fin-service/.../posting/ErpFinGlMappingResolver.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->）**代码与 owner doc 漂移**：
   - `resolveOrgIdFromDimensions(GlMappingDimensions)`（:224-226）：**硬编码 `return null`**。
   - `reloadCache()`（:247-262）：cache key 使用 `cacheKey(null, rule.getBusinessType(), rule.getAccountKey())`——**rule.orgId 被丢弃**，与 owner doc `:118/192` 规定的 `(orgId, ...)` 索引不一致。
   - `matches(rule, dims, acctSchemaId)`（:156-177）：检查 6 维，**不含 orgId**。
   - `specificity()`（:145-154）：计数 6 维（注释 :143 声称「共 8 维」含 fromOrgId/toOrgId——**注释漂移**，代码仅计 6 维）。
-- `GlMappingDimensions` DTO（`erp-fin-dao/.../dto/GlMappingDimensions.java`）：有 `fromOrgId`/`toOrgId`（A3 intercompany，:23-26）但**无通用 `orgId` 字段**。`expandDimensions`（:194-195）透传 fromOrgId/toOrgId，但 `matches`/`specificity` 均不消费——**fromOrgId/toOrgId 当前零匹配效果**（且 `buildGlMappingDimensions` 从未设置它们，源头即 null）。
+- `GlMappingDimensions` DTO（`erp-fin-dao/.../dto/GlMappingDimensions.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->）：有 `fromOrgId`/`toOrgId`（A3 intercompany，:23-26）但**无通用 `orgId` 字段**。`expandDimensions`（:194-195）透传 fromOrgId/toOrgId，但 `matches`/`specificity` 均不消费——**fromOrgId/toOrgId 当前零匹配效果**（且 `buildGlMappingDimensions` 从未设置它们，源头即 null）。
 - `ErpFinGlMappingRule` 实体**无 fromOrgId/toOrgId 列**（仅有 orgId）。
 
 **orgId 数据流 plumbing gap**：`PostingEvent.getOrgId()` / `AcctDocContext.getOrgId()`（`ErpFinPostingProcessor:518/531`）携带 orgId，但 `resolveSubjects(List<VoucherFact>, IServiceContext)`（:552）不接收 orgId，`buildGlMappingDimensions(VoucherFact)`（:611）仅从 VoucherFact 取维度字段——`VoucherFact`（:11-27）**无 orgId 字段**。orgId 在调用链中可达但未传递至 resolver。

@@ -76,7 +76,7 @@
 ### Phase 1 - 核心会计实体 FK 名称解析（Voucher/VoucherLine/VoucherBillR/ArApItem/BadDebt/PostingException）
 
 Status: completed
-Targets: `module-finance/erp-fin-meta/.../ErpFin{Voucher,VoucherLine,VoucherBillR,ArApItem,BadDebt,PostingException}/ErpFin*.xmeta`；`module-finance/erp-fin-service/.../entity/ErpFin*BizModel.java`；`module-finance/erp-fin-web/.../ErpFin*/ErpFin*.view.xml`
+Targets: `module-finance/erp-fin-meta/.../ErpFin{Voucher,VoucherLine,VoucherBillR,ArApItem,BadDebt,PostingException}/ErpFin*.xmeta`；`module-finance/erp-fin-service/.../entity/ErpFin*BizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->；`module-finance/erp-fin-web/.../ErpFin*/ErpFin*.view.xml`
 Skill: `nop-frontend-dev`、`nop-backend-dev`
 
 - Item Types: `Decision | Add | Proof`

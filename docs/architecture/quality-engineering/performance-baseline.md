@@ -1,3 +1,4 @@
+<!-- timeliness: allow reason="规范性机制文档内嵌 gotcha/演进时间线，与机制正文强耦合；历史条目经 WI17 盘点豁免，时间线正文不可迁移（迁移会断开机制上下文）" -->
 # 性能基线与回归门控（MQ Q5）—— Phase 1 设计文档
 
 > Owner Doc for Milestone MQ Q5（性能基线与回归门控）
@@ -48,7 +49,7 @@ Q5 的测量确定性（被测路径的**日期/期间数据**不随墙钟漂移
   - `module-common-test/src/main/java/app/erp/common/test/ThreadLocalFrozenClock.java`（thread-local delegating clock，per-fork 静态初始化挂载，消除全局静态并行污染）—— 核验：`rg -l "ThreadLocalFrozenClock" --glob '*.java'` 命中。
   - `AbstractFrozenClockExtension` 改写为委托 `ThreadLocalFrozenClock`（beforeAll/afterAll 不再全局替换 `CoreMetrics.s_clock`）。
   - 16 域子类迁移完成（15 + assets 补建 `AstFrozenClockExtension`，见 Q6 plan closure §验收；核验：`rg -l "extends AbstractFrozenClockExtension" --glob '*.java'` 命中 16 文件）。
-  - 跨月模拟回归 `TestClockRolloverFinance`（`module-finance/erp-fin-service/src/test/.../TestClockRolloverFinance.java`）。
+  - 跨月模拟回归 `TestClockRolloverFinance`（`module-finance/erp-fin-service/src/test/.../TestClockRolloverFinance.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->）。
   - nightly CI job `.github/workflows/clock-rollover.yml`。
 - **对 Q5 的意义（数据确定性 vs 计时确定性，须辨析）**：`ThreadLocalFrozenClock` **仅冻结日期**（`currentDate()` / `currentDateTime()` 返回冻结 `referenceDate`）；`currentTimeMillis()` / `nanoTime()` **仍委托真实系统时钟**（`CoreMetrics.defaultClock()`）。故 Q6 使**被测路径的数据/分支确定性**成立（同一冻结日期 + 同一 seed 期间 → 同一期间解析、同一模板匹配、同一分支），**而非冻结计时本身**。计时方差仍来自 GC/JIT/IO 噪声，须经 untimed warmup + 多轮测量 + 离群值裁剪收敛（§4.x + §3.4）。即便如此，Q6 解除的是"日期漂移致期间/seed 错配"这一**系统性**噪声源（原月初翻车税根因），是 Q5 可复现性的硬前提，现已满足。
 - 引用源：roadmap line 824（依赖图 `Q6 --> Q5`）+ line 788（Q6 维度说明）+ Q0 README §实施顺序裁决（Q6 位 1，Q5 位 6）。

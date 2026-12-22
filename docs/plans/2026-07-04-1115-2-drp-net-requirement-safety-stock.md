@@ -17,13 +17,13 @@
   - `ErpInvDrpSafetyStockCalc`（`:173`，表 `erp_inv_drp_safety_stock_calc`，含 `method`/`serviceLevel`/`historyMonths`/`leadTimeDays`/`calculatedSafetyStock`/`calculatedRop`/`overrideSafetyStock`/`lastCalculatedAt`）。
   - `ErpInvDrpLeadTimeRecord`（`:278`，表 `erp_inv_drp_lead_time_record`，含 `actualLeadTime`/`expectedLeadTime`/`varianceDays`/`isOnTime`）。
 - **设计文档与 ORM 命名漂移（Phase 1 裁定对齐方向）**：设计文档（`drp/README.md`/`state-machine.md`）称三核心实体 `ErpInvDrpPlan`/`ErpInvDrpLine`/`ErpInvDrpParameter` + 表前缀 `erp_inv_drp_` + 字典 `erp-inv/drp-plan-status`；ORM 实际生成 `ErpDrpPlan`/`ErpDrpLine`/`ErpDrpParameter` + 表 `erp_drp_` + 字典 `erp-drp/drp-plan-status`。SS/服务级/越库实体保留 `erp_inv_drp_` 前缀、字典保留 `erp-inv/` 命名空间——**混用现状**。AGENTS.md 第 7 条：ORM 为权威源，故 Phase 1 裁定为**对齐设计文档到 ORM 命名**，不重命名 ORM。
-- **BizModel 仅为生成空壳**：`module-drp/erp-drp-service/.../entity/ErpDrpPlanBizModel.java` 等 7 个全部为 `CrudBizModel<T>` 空壳；`IErpDrpPlanBiz`/`IErpInvDrpSafetyStockCalcBiz` 等仅 `extends ICrudBiz<T>`，**无 `runDrp`/`calculateSafetyStock`/`releaseLine` 等自定义方法**。无任何 `*.xbiz.xml`、无 `sql-lib.xml`。
+- **BizModel 仅为生成空壳**：`module-drp/erp-drp-service/.../entity/ErpDrpPlanBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> 等 7 个全部为 `CrudBizModel<T>` 空壳；`IErpDrpPlanBiz`/`IErpInvDrpSafetyStockCalcBiz` 等仅 `extends ICrudBiz<T>`，**无 `runDrp`/`calculateSafetyStock`/`releaseLine` 等自定义方法**。无任何 `*.xbiz.xml`、无 `sql-lib.xml`。
 - **跨域只读来源已就绪**：`IErpInvStockBalanceBiz`（`totalQuantity`/`reservedQuantity`/`availableQuantity` 预算列）、`IErpInvStockMoveBiz`（历史出库为需求 σ_d）、`IErpInvTransferOrderBiz`（在途调拨）、`IErpPurOrderBiz`（未到货 PO，MRP `MrpReleaseService` 同源）、`IErpSalOrderLineBiz`（销售历史替代需求源）均存在。
 - **未确认依赖（本计划 Decision 门）**：
   - `forecastDemand` 无后端实体（同 MRP FORECAST 缺口）——本期默认 0 / 手工录入，正式预测集成归 Non-Goal。
   - 联合变分（joint variation）公式需 `ErpInvDrpSafetyStockCalc` 新增 `leadTimeStdDev`/`useJointVariation` 列 + 缺失字典 `erp-inv/drp-lt-flag`——**触及 ORM 保护区域**。本期 SS 范围限定 STATISTICAL/SIMPLE/DDMRP，联合变分归 Deferred（避免 ORM 改动）。
   - `ErpMdMaterial` 是否含 ABC 分类列需 Phase 1 核实（用于按类推荐 serviceLevel）。
-- **MRP 架构先例**：`module-manufacturing/erp-mfg-service/.../service/mrp/` 三件套（`DemandAggregator` + `MrpEngine` + `MrpReleaseService`）+ 薄 BizModel 委派（`ErpMfgMrpPlanBizModel.runMrp`）。DRP 镜像此结构但独立（无 BOM 展开、无 pegging、扁平物料+仓库）。
+- **MRP 架构先例**：`module-manufacturing/erp-mfg-service/.../service/mrp/` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> 三件套（`DemandAggregator` + `MrpEngine` + `MrpReleaseService`）+ 薄 BizModel 委派（`ErpMfgMrpPlanBizModel.runMrp`）。DRP 镜像此结构但独立（无 BOM 展开、无 pegging、扁平物料+仓库）。
 
 ## Goals
 
@@ -106,7 +106,7 @@ Exit Criteria:
 ### Phase 3 - DRP 释放（COMPUTED→APPROVED→EXECUTED，3.15 释放）
 
 Status: completed
-Targets: `module-drp/erp-drp-service/.../drp/DrpReleaseService.java`、`ErpDrpPlanBizModel.java`（`approvePlan`）、`ErpDrpLineBizModel.java`（`releaseLine`/`releaseApproved`）
+Targets: `module-drp/erp-drp-service/.../drp/DrpReleaseService.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->、`ErpDrpPlanBizModel.java`（`approvePlan`）、`ErpDrpLineBizModel.java`（`releaseLine`/`releaseApproved`）
 Skill: `nop-backend-dev`
 
 - Item Types: `Add`
@@ -127,7 +127,7 @@ Exit Criteria:
 ### Phase 4 - 安全库存优化引擎（3.16）
 
 Status: completed
-Targets: `module-drp/erp-drp-service/.../safetystock/SafetyStockEngine.java`、`ErpInvDrpSafetyStockCalcBizModel.java`（`calculate`/`confirmWriteback`）
+Targets: `module-drp/erp-drp-service/.../safetystock/SafetyStockEngine.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->、`ErpInvDrpSafetyStockCalcBizModel.java`（`calculate`/`confirmWriteback`）
 Skill: `nop-backend-dev`
 
 - Item Types: `Add | Decision`

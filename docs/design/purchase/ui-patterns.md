@@ -328,7 +328,7 @@ purchase 域 4 P0 头行对（`ErpPurOrder/Receive/Invoice/Return` + 对应 Line
 
 ### 范式摘要
 
-- 头实体 `<form id="view">` + `<form id="edit">` layout 末尾新增 `=========>lines[明细行]======\n lines[明细行](2)` 组
+- 头实体 `<form id="view">` + `<form id="edit">` layout 末尾新增 `=========>lines[明细行]======\n `lines[明细行]（2）`` 组
 - 头实体 `<cells>` 新增 `<cell id="lines"><view path="/erp/pur/pages/<LineEntity>/<LineEntity>.view.xml" grid="sub-grid-{view,edit}"/></cell>`
 - 头实体 `totalAmount`/`totalTaxAmount`/`totalAmountWithTax` 改为编辑态只读（`@` 前缀），避免用户手填被 `__save` 时后端 `persistTotalAmounts` 覆盖
 - 行实体 view.xml 新增 `<grid id="sub-grid-edit" x:prototype="list" editMode="list-edit">` 与 `<grid id="sub-grid-view">`，含 bounded-merge 列集

@@ -17,14 +17,14 @@
 
 ### 后端 DIRECT 入口已落地，浏览器层零覆盖
 
-- **现金预测**（`module-finance/erp-fin-service/.../entity/ErpFinCashForecastBizModel.java`）：
+- **现金预测**（`module-finance/erp-fin-service/.../entity/ErpFinCashForecastBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->）：
   - `@BizMutation refreshForecast(@Name("fromDate") LocalDate, @Name("toDate") LocalDate, IServiceContext)`（:42-68）—— 先删区间内旧预测行（`forecastDate ∈ [from,to]`），再聚合三类源写入 `ErpFinCashForecast` 行，返回写入计数 `Integer`：
     1. `ErpFinArApItem` 未核销到期项（status ∈ {OPEN,PARTIAL}）：RECEIVABLE→INFLOW / PAYABLE→OUTFLOW。
     2. `ErpFinNotesReceivable` 非终态到期项（status ∈ {RECEIVED,DISCOUNTED,ENDORSED,COLLECTION_PENDING}）→ INFLOW。
     3. `ErpFinNotesPayable` ISSUED 到期项 → OUTFLOW。
   - nop-job 已接线：`ErpFinCashForecastJob` + scheduler.yaml（plan 0306-1，treasury.md:174 明示 `erp-fin.cash-forecast-cron` 配置键 + `ErpFinCashForecastJob` + `docs/architecture/job-scheduling.md §3.1 erp-fin-cash-forecast-refresh` 已登记）。空值=跳过门控。
   - 后端单测存在（`TestErpFinCashForecastRefresh` / `TestErpFinCashForecastJob`），**浏览器层零覆盖**（`tests/e2e/business-actions/` 无 `fin-cash-forecast*` spec，实测 grep NONE）。
-- **授信额度占用**（`module-finance/erp-fin-service/.../entity/ErpFinCreditFacilityBizModel.java`）：
+- **授信额度占用**（`module-finance/erp-fin-service/.../entity/ErpFinCreditFacilityBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->）：
   - `@BizMutation reserveCredit(@Name("creditFacilityId") Long, @Name("amount") BigDecimal, IServiceContext)`（:32-50）—— 强一致校验 `availableAmount >= amount`（不足抛 `ERR_CREDIT_FACILITY_INSUFFICIENT`），`usedAmount += amount`，`availableAmount = total - used` 同步重算。
   - `@BizMutation releaseCredit(...)`（:53-66）—— `usedAmount -= amount`（下限 0），`availableAmount` 同步重算。
   - 实体携带 `version` 乐观锁列（ CrudBizModel `updateEntity` 管道自动版本校验的后端属性），但本计划范围仅断言单线程顺序下的占用契约字段（used/available 同步重算 + 不足守卫事务回滚），**不**断言 `version` 自增或 stale-version 拒绝（并发面归后端单测 / optimization candidate）。

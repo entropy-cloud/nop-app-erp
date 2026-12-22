@@ -109,7 +109,7 @@ Exit Criteria:
 ### Phase 3 - 机械修复：工时单常量替换（P1-MA2-044）+ 排班 dict 绑定（P1-MA2-046）
 
 Status: completed
-Targets: `module-hr/erp-hr-service/.../ErpHrConstants.java`、`module-hr/erp-hr-service/.../entity/ErpHrTimesheetBizModel.java`、`module-hr/model/app-erp-hr.orm.xml`、新增/绑定 shift-assignment-status dict
+Targets: `module-hr/erp-hr-service/.../ErpHrConstants.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->、`module-hr/erp-hr-service/.../entity/ErpHrTimesheetBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->、`module-hr/model/app-erp-hr.orm.xml`、新增/绑定 shift-assignment-status dict
 Skill: `nop-backend-dev`
 
 - Item Types: `Fix | Add`
@@ -130,7 +130,7 @@ Exit Criteria:
 ### Phase 4 - SalaryPostingDispatcher posted 字段 / javadoc 对齐（P1-MA2-047，与 R1.26 协同）
 
 Status: completed
-Targets: `module-hr/erp-hr-service/.../posting/SalaryPostingDispatcher.java`（javadoc）、`docs/design/human-resource/payroll.md`
+Targets: `module-hr/erp-hr-service/.../posting/SalaryPostingDispatcher.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（javadoc）、`docs/design/human-resource/payroll.md`
 Skill: `none`
 
 - Item Types: `Fix | Decision`

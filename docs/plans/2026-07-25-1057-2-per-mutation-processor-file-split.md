@@ -68,7 +68,7 @@
 ### Phase 1 — 全量 mutation 矩阵枚举 + purchase 域试点（pattern 验证）
 
 Status: completed
-Targets: `docs/analysis/per-mutation-processor-split-plan.md`（EXPAND 为完整 mutation 矩阵）、`module-purchase/erp-pur-service/.../processor/`（6 Processor → ~36 per-mutation 文件）、`module-purchase/erp-pur-service/.../entity/*BizModel.java`（6 BizModel @BizMutation 接管）、`module-purchase/erp-pur-meta/.../xbiz/*.xbiz`（xbiz `<source>` 清理）
+Targets: `docs/analysis/per-mutation-processor-split-plan.md`（EXPAND 为完整 mutation 矩阵）、`module-purchase/erp-pur-service/.../processor/`（6 Processor → ~36 per-mutation 文件）、`module-purchase/erp-pur-service/.../entity/*BizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（6 BizModel @BizMutation 接管）、`module-purchase/erp-pur-meta/.../xbiz/*.xbiz`（xbiz `<source>` 清理）
 Skill: `nop-backend-dev`
 
 - Item Types: `Explore | Decision | Add | Proof`

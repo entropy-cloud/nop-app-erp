@@ -56,7 +56,7 @@
 ### 2.2 杠杆 E — 完整成本方法集（7 种）✅
 
 - **模型**：`erp-md/cost-method` 字典 7 项；`ErpInvCostLayer`（costMethod + acctSchemaId + batchNo + remainingQuantity + unitCost + incomingDate）。
-- **服务逻辑**：7 个独立 Strategy 类均含**真实 BigDecimal 计算**（非桩），位于 `module-inventory/erp-inv-service/.../costing/`：`MovingAverageCostingStrategy`(92)、`WeightedAverageCostingStrategy`(104，全月一次)、`FifoCostingStrategy`(207)、`LifoCostingStrategy`(194，层排序 `.reversed()`)、`StandardCostingStrategy`(90，PPV 分离)、`SpecificCostingStrategy`(190，按 batch/serial 匹配)、`BatchCostingStrategy`(198)。`StockMoveBookkeeper` 于 `@PostConstruct` 注册全部 7 策略，`CostMethodResolver.resolve()` 显式分发。
+- **服务逻辑**：7 个独立 Strategy 类均含**真实 BigDecimal 计算**（非桩），位于 `module-inventory/erp-inv-service/.../costing/` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->：`MovingAverageCostingStrategy`(92)、`WeightedAverageCostingStrategy`(104，全月一次)、`FifoCostingStrategy`(207)、`LifoCostingStrategy`(194，层排序 `.reversed()`)、`StandardCostingStrategy`(90，PPV 分离)、`SpecificCostingStrategy`(190，按 batch/serial 匹配)、`BatchCostingStrategy`(198)。`StockMoveBookkeeper` 于 `@PostConstruct` 注册全部 7 策略，`CostMethodResolver.resolve()` 显式分发。
 - **对标**：超越 Odoo（缺 LIFO/具体辨认），与 iDempiere 持平且支持按账套差异化（`ErpMdAcctSchema.costingMethod` 默认 + 物料级覆盖）。
 - **缺口（次要，测试）**：仅 FIFO / Standard / Dispatch 有专项测试文件（`TestErpInvFifoCosting` 354 行、`TestErpInvStandardCosting` 408 行、`TestErpInvCostingDispatch` 240 行）；LIFO/Batch/Specific/WAM 缺独立测试（FIFO/LIFO 共架构，覆盖度尚可）。
 

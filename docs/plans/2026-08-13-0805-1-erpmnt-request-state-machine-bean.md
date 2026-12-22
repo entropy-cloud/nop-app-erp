@@ -50,7 +50,7 @@
 ### Phase 1 - ErpMntRequestStateMachine Bean + 注册 + 层 1 矩阵完备性测试
 
 Status: completed
-Targets: `module-maintenance/erp-mnt-service/src/main/java/app/erp/mnt/service/statemachine/ErpMntRequestStateMachine.java`（新建）、`module-maintenance/erp-mnt-service/src/main/resources/_vfs/erp/mnt/beans/app-service.beans.xml`（注册）、`module-maintenance/erp-mnt-service/src/test/.../statemachine/TestErpMntRequestStateMachine.java`（新建）
+Targets: `module-maintenance/erp-mnt-service/src/main/java/app/erp/mnt/service/statemachine/ErpMntRequestStateMachine.java`（新建）、`module-maintenance/erp-mnt-service/src/main/resources/_vfs/erp/mnt/beans/app-service.beans.xml`（注册）、`module-maintenance/erp-mnt-service/src/test/.../statemachine/TestErpMntRequestStateMachine.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（新建）
 Skill: `nop-backend-dev`
 
 - Item Types: `Add | Proof`

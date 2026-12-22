@@ -91,7 +91,7 @@
 | 无薪假聚合（SP-1 下游耦合） | `module-hr/erp-hr-service/.../payroll/PayrollCalculator.java:316-332` | `sumUnpaidLeaveDays` `eq("status", APPROVED)` + `in("leaveType", [SICK,PERSONAL])`——**仅读 APPROVED**，SUBMITTED 不计 |
 | 余额已用聚合（SP-1 下游耦合） | `module-hr/erp-hr-service/.../entity/ErpHrLeaveRequestBizModel.java:187-201` | `sumUsedDays` `eq("status", APPROVED)`——**仅聚合 APPROVED**，SUBMITTED 不扣余额 |
 | 出勤聚合（SP-1 下游耦合） | `module-hr/erp-hr-service/.../payroll/PayrollCalculator.java:282-310` | `summarizeAttendance` 读 ErpHrAttendance `isAbsent` + `workHours`，**不读 LeaveRequest**，SUBMITTED 休假不影响出勤统计 |
-| 休假联动（SP-1 下游耦合） | `module-hr/erp-hr-service/.../processor/ErpHrLeaveRequestApproveProcessor.java` + `ErpHrShiftOnLeaveApprovedProcessor` | `onLeaveApproved` 仅 APPROVED 时触发排班标记缺席，SUBMITTED 不触发 |
+| 休假联动（SP-1 下游耦合） | `module-hr/erp-hr-service/.../processor/ErpHrLeaveRequestApproveProcessor.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> + `ErpHrShiftOnLeaveApprovedProcessor` | `onLeaveApproved` 仅 APPROVED 时触发排班标记缺席，SUBMITTED 不触发 |
 | clockIn reject 守卫（SP-2） | `module-hr/erp-hr-service/.../processor/ErpHrAttendanceClockInProcessor.java:32-35` | `if (attendance.getClockIn() != null) throw new NopException(ERR_ALREADY_CLOCKED_IN)`——**首次签到后拒绝重复打卡** |
 | clockOut 查找键（SP-3） | `module-hr/erp-hr-service/.../processor/ErpHrAttendanceClockOutProcessor.java:19-20` + `AbstractErpHrAttendanceProcessor.findAttendance:32-38` | `findAttendance(employeeId, today)` + `eq("date", date)` 精确查找，**无跨天回退**（查 date=yesterday） |
 | 跨天判定（SP-3 calc 侧） | `module-hr/erp-hr-service/.../scheduling/ShiftAttendanceCalculator.java:24-28,61-74` | `isCrossDayShift`（endTime < startTime）+ `calcEarlyLeaveMinutes` 夜班 endTime 取次日——calc 侧已实现强测覆盖 |

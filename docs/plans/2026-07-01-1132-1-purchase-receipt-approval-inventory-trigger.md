@@ -24,7 +24,7 @@
 - `doc-status`（业务生命周期轴，int）：`DRAFT`=10 / `ACTIVE`=20 / `CANCELLED`=30。
 - `receive-status`（收货进度，int，派生）：`UNRECEIVED`=10 / `PARTIAL`=20 / `RECEIVED`=30。
 
-**库存跨域契约**（实时核实 `module-inventory/erp-inv-dao/.../biz/IErpInvStockMoveBiz.java` + `StockMoveRequest.java`，已实现）：
+**库存跨域契约**（实时核实 `module-inventory/erp-inv-dao/.../biz/IErpInvStockMoveBiz.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> + `StockMoveRequest.java`，已实现）：
 - `ErpInvStockMove generateMove(StockMoveRequest)`：`relatedBillType`+`relatedBillCode` 均非空时判定业务联动，自动 DRAFT→CONFIRMED→DONE；幂等键 `(relatedBillType, relatedBillCode)`，重复调用反查命中即返回既有移动单。
 - `StockMoveRequest`：`moveType`(int：INCOMING=10/OUTGOING=20/INTERNAL=30/MANUFACTURE=40)/`orgId`/`businessDate`/`sourceWarehouseId`/`sourceLocationId`/`destWarehouseId`/`destLocationId`/`relatedBillType`/`relatedBillCode`/`acctSchemaId`/`currencyId`/`code`/`lines`。
 - `StockMoveLineRequest`：`materialId`/`skuId`/`uoMId`/`quantity`(BigDecimal)/`unitCost`(BigDecimal，可选)/`currencyId`/`batchNo`/`serialNo`/`sourceLocationId`/`destLocationId`。
@@ -117,7 +117,7 @@ Exit Criteria:
 ### Phase 2 - 入库审核触发库存移动（generateMove）+ posted 接线 + 收货状态回写
 
 Status: completed
-Targets: `module-purchase/erp-pur-service/src/main/java/app/erp/pur/service/entity/ErpPurReceiveBizModel.java`（approve 调 generateMove）、`module-purchase/erp-pur-service/src/main/java/app/erp/pur/service/.../ReceiveStockMoveBuilder.java`（或等效内聚组件，构造 StockMoveRequest）、`module-purchase/erp-pur-service/src/test/.../`
+Targets: `module-purchase/erp-pur-service/src/main/java/app/erp/pur/service/entity/ErpPurReceiveBizModel.java`（approve 调 generateMove）、`module-purchase/erp-pur-service/src/main/java/app/erp/pur/service/.../ReceiveStockMoveBuilder.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（或等效内聚组件，构造 StockMoveRequest）、`module-purchase/erp-pur-service/src/test/.../`
 Skill: none
 
 - Item Types: `Decision | Add | Proof`

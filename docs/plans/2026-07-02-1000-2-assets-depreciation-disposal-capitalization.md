@@ -90,7 +90,7 @@ Exit Criteria:
 ### Phase 2 — 资本化（转固）审批 → 建卡 → 折旧计划生成 + CAPITALIZATION 过账
 
 Status: completed
-Targets: `module-assets/erp-ast-service/.../entity/ErpAstAssetCapitalizationBizModel.java`(扩存根)、`.../entity/ErpAstAssetBizModel.java`(扩)、`.../biz/IErpAstAssetCapitalizationBiz.java`(扩存根)、`.../posting/CapitalizationAcctDocProvider.java`(新)、`.../posting/AssetPostingDispatcher.java`(新)、`.../ErpAstErrors.java`(扩)、`erp-ast-service/.../_vfs/erp/ast/beans/app-service.beans.xml`
+Targets: `module-assets/erp-ast-service/.../entity/ErpAstAssetCapitalizationBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->(扩存根)、`.../entity/ErpAstAssetBizModel.java`(扩)、`.../biz/IErpAstAssetCapitalizationBiz.java`(扩存根)、`.../posting/CapitalizationAcctDocProvider.java`(新)、`.../posting/AssetPostingDispatcher.java`(新)、`.../ErpAstErrors.java`(扩)、`erp-ast-service/.../_vfs/erp/ast/beans/app-service.beans.xml`
 Skill: `nop-backend-dev`
 
 - Item Types: `Add | Decision | Proof`
@@ -118,7 +118,7 @@ Exit Criteria:
 ### Phase 3 — 折旧计算/执行/批量 + DEPRECIATION 过账 + 残值约束 + 期间控制
 
 Status: completed
-Targets: `module-assets/erp-ast-service/.../entity/ErpAstDepreciationScheduleBizModel.java`(扩存根)、`.../biz/IErpAstDepreciationScheduleBiz.java`(扩存根)、`.../posting/DepreciationAcctDocProvider.java`(新)、`.../service/DepreciationCalculator.java`(新,三策略)
+Targets: `module-assets/erp-ast-service/.../entity/ErpAstDepreciationScheduleBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->(扩存根)、`.../biz/IErpAstDepreciationScheduleBiz.java`(扩存根)、`.../posting/DepreciationAcctDocProvider.java`(新)、`.../service/DepreciationCalculator.java`(新,三策略)
 Skill: `nop-backend-dev`
 
 - Item Types: `Add | Decision | Proof`
@@ -146,7 +146,7 @@ Exit Criteria:
 ### Phase 4 — 处置（报废/出售）审批 → 清理损益 + DISPOSAL 过账 + 红字冲减
 
 Status: completed
-Targets: `module-assets/erp-ast-service/.../entity/ErpAstDisposalBizModel.java`(扩存根)、`.../biz/IErpAstDisposalBiz.java`(扩存根)、`.../posting/DisposalAcctDocProvider.java`(新)、`.../posting/AssetPostingDispatcher.java`(扩 DISPOSAL)
+Targets: `module-assets/erp-ast-service/.../entity/ErpAstDisposalBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->(扩存根)、`.../biz/IErpAstDisposalBiz.java`(扩存根)、`.../posting/DisposalAcctDocProvider.java`(新)、`.../posting/AssetPostingDispatcher.java`(扩 DISPOSAL)
 Skill: `nop-backend-dev`
 
 - Item Types: `Add | Decision | Proof`
@@ -175,7 +175,7 @@ Exit Criteria:
 ## Draft Review Record
 
 - Independent draft review iteration 1: **needs revision**（`ses_0dfb6c6c8ffeXNFHRs6hsEp986`，独立 general 子代理，对照实时仓库复核）。3 BLOCKER：(B1) `ErpFinBusinessType` **已含** DEPRECIATION(70)/CAPITALIZATION(80)/DISPOSAL(90)（`:19-21`），追加同名 260–290 致 Java 编译错误 + 基线隐瞒；(B2) `erp-ast/capitalization-source-type` 仅 INVENTORY(10)/CIP(20)，缺 DIRECT_PURCHASE，且计划误用 CIP_TRANSFER；(B3) `erp-ast/depreciation-schedule-status` 仅 PENDING/EXECUTED/REVERSED，缺 CANCELLED。S 级 nit：BizModel/IBiz 标(新)实为存根应(扩)、基线措辞、treasury 前置耦合过紧、N=3 api 暴露、模块计数、过账措辞。**已修订**：复用既有 70/80/90（DISPOSAL 单一类型按 disposalType 内部分支，不拆）；Phase 1 改为加列 + 加 DIRECT_PURCHASE(30)/CANCELLED(40) 字典选项（去业务类型追加项）；CIP_TRANSFER→CIP(20)；BizModel/IBiz 标(扩存根)；去 treasury 硬前置；executeBatchDepreciation 发布到 erp-ast-api 供 N=3。
-- Independent draft review iteration 2: **needs revision**（`ses_0dfaa57b9ffe4qMYJOktn4xUXa`，独立 general 子代理）。2 残留 BLOCKER：(B1) Phase 1 Targets 行残留「`erp-fin-dao/.../ErpFinBusinessType.java`（扩 260–290）」与复用 70/80/90 决议矛盾；(B2 新) `disposalType=OBSOLETE` 不存在——`erp-ast/disposal-type` 实为 SCRAPPED(10)/SOLD(20)（OBSOLETE 属 disposal-reason 字典）。S 级 nit：Related 行残留 260–290、Deferred 残留 CIP_TRANSFER。**已修订**：Phase 1 Targets 去 ErpFinBusinessType 改为字典选项增量；OBSOLETE→SCRAPPED（baseline/Goals/Phase4/Proof 全改，asset-status SCRAPPED(40)/SOLD(50) + disposal-type SCRAPPED(10)/SOLD(20) 双字典核实）；Related/Deferred 去 260–290/CIP_TRANSFER 残留。
+- Independent draft review iteration 2: **needs revision**（`ses_0dfaa57b9ffe4qMYJOktn4xUXa`，独立 general 子代理）。2 残留 BLOCKER：(B1) Phase 1 Targets 行残留「`erp-fin-dao/.../ErpFinBusinessType.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（扩 260–290）」与复用 70/80/90 决议矛盾；(B2 新) `disposalType=OBSOLETE` 不存在——`erp-ast/disposal-type` 实为 SCRAPPED(10)/SOLD(20)（OBSOLETE 属 disposal-reason 字典）。S 级 nit：Related 行残留 260–290、Deferred 残留 CIP_TRANSFER。**已修订**：Phase 1 Targets 去 ErpFinBusinessType 改为字典选项增量；OBSOLETE→SCRAPPED（baseline/Goals/Phase4/Proof 全改，asset-status SCRAPPED(40)/SOLD(50) + disposal-type SCRAPPED(10)/SOLD(20) 双字典核实）；Related/Deferred 去 260–290/CIP_TRANSFER 残留。
 - Independent draft review iteration 3: **pass after reconciliation**（`ses_0df003478ffemmkuDZxnyC31Tc`，独立 general 子代理）。全部基线事实经实时仓库核实准确（业务类型 70/80/90 复用、字典缺口 DIRECT_PURCHASE/CANCELLED、disposal-type SCRAPPED(10)/SOLD(20)、asset-status SCRAPPED(40)/SOLD(50)、资产卡片/类别缺列、BizModel 空存根、过账 Facade/SPI/Registry 可行、折旧公式/残值/损益与 owner-doc 一致、assets→finance 单向无环）。1 残留 BLOCKER：plan 沿用 `CLOSED_FINAL` 期间状态值，但 `erp-fin/period-status` 实际为 `OPEN(10)/CLOSING(20)/CLOSED(30)/NEVER_OPENED(40)`，无 `CLOSED_FINAL`——按字面实现将引用不存在值。**已修订（实施时映射）**：所有 `CLOSED_FINAL` → `CLOSED(30)`，即折旧执行前校验 `ErpFinAccountingPeriod.status != OPEN(10)`（CLOSED=30 即拒绝，符合「已结账期间不允许补提折旧」）。S 级 nit：依赖措辞补 `erp-fin-service`（SPI 所在）；owner-doc §1.1/§7.1 仍列 DISPOSAL_SCRAP/DISPOSAL_SALE 旧业务类型（本计划已正确解析为单一 DISPOSAL(90)，owner-doc 过时行属后续）。结论：修订后可安全实施，无架构/编译/运行期阻塞。
 
 ## Closure Gates

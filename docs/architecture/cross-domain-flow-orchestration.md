@@ -1,3 +1,4 @@
+<!-- timeliness: allow reason="规范性机制文档内嵌 gotcha/演进时间线，与机制正文强耦合；历史条目经 WI17 盘点豁免，时间线正文不可迁移（迁移会断开机制上下文）" -->
 # 跨域流程编排（ERP 应用层）
 
 ## 定位
@@ -188,4 +189,4 @@ Medusa workflows-sdk（`packages/core/orchestration` + `workflows-sdk`）是**�
 - `docs/architecture/processor-extension-pattern.md` — per-mutation Processor 契约
 - `docs/architecture/entity-state-machine-bean.md` — 实体状态机 Bean 契约
 - `docs/backlog/erp-enhancement-roadmap.md` — 整个 ERP 增强 roadmap（本主题归 E1 设计补充 + E3 实现门控）
-- 平台文档：`../nop-entropy/docs-for-ai/03-modules/nop-wf.md`、`02-core-guides/workflow-configuration.md`、`03-runbooks/build-approval-flow.md`
+- 平台文档：`../nop-entropy/docs-for-ai/03-modules/nop-wf.md`、`../nop-entropy/docs-for-ai/02-core-guides/workflow-configuration.md`、`../nop-entropy/docs-for-ai/03-runbooks/build-approval-flow.md`

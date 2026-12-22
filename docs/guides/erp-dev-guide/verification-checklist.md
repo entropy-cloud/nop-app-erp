@@ -1,6 +1,6 @@
 # 验证与升级保护清单（verification-checklist）
 
-> 归属：`erp-dev-guide/README.md`。每次定制交付前逐项确认；证据留档进交付档案。
+> 归属：[[erp-dev-guide/README.md](README.md)](README.md)。每次定制交付前逐项确认；证据留档进交付档案。
 
 ## 交付前清单
 

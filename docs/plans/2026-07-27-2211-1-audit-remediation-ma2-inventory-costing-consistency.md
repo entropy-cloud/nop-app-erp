@@ -14,7 +14,7 @@
 
 实时仓库已落地的库存核算实现（逐项核实）：
 
-- **7 种 `CostingStrategy`**（`module-inventory/erp-inv-service/.../service/costing/`，均 implements `CostingStrategy.java:18-38`）：
+- **7 种 `CostingStrategy`**（`module-inventory/erp-inv-service/.../service/costing/` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->，均 implements `CostingStrategy.java:18-38`）：
   - `MovingAverageCostingStrategy`（`:36-60` 入 / `:63-89` 出，`costMethod()="MOVING_AVERAGE"`）
   - `WeightedAverageCostingStrategy`（`:46-64` / `:71-94`，`"WEIGHTED_AVERAGE"` 全月一次，avgCost 期中冻结不重算）
   - `FifoCostingStrategy`（`:61-84` / `:87-148`，`"FIFO"`，`ErpInvCostLayer` 队列 `incomingDate ASC`）
@@ -88,7 +88,7 @@
 ### Phase 1 - 库存核算三方对账全链多维审计
 
 Status: completed
-Targets: `module-inventory/erp-inv-service/.../service/costing/*CostingStrategy.java`（7 类）+ `CostingStrategy.java`+`BookingContext.java`；`.../service/stock/StockMoveBookkeeper.java`（分派器+成本桥+乐观锁）；`.../service/costing/CostMethodResolver.java`+`StandardCostResolver.java`+`CostAdjustmentService.java`+`LandedCostAllocationEngine.java`；`.../service/costing/ErpInvCostingBizModel.java`（`reclosePeriodCosts`）；`.../service/posting/InvPostingDispatcher.java`+`PurchasePriceVarianceAcctDocProvider.java`+`CostAdjustmentPostingDispatcher.java`+`LandedCostPostingDispatcher.java`；`.../service/entity/ErpInvStockMoveBizModel.java`+`.../service/processor/ErpInvStockMoveProcessor.java`（reverse 红冲）；`module-inventory/erp-inv-dao/.../entity/ErpInvStockBalance.java`+`ErpInvStockLedger.java`+`ErpInvCostLayer.java`；`docs/design/finance/costing-methods.md`+`docs/design/inventory/`；7 类 costing 单测 + `TestErpInvFifoCostingEndToEnd`（reclose）+ `TestErpInvCostAdjust`+`TestErpInvLandedCost*`
+Targets: `module-inventory/erp-inv-service/.../service/costing/*CostingStrategy.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（7 类）+ `CostingStrategy.java`+`BookingContext.java`；`.../service/stock/StockMoveBookkeeper.java`（分派器+成本桥+乐观锁）；`.../service/costing/CostMethodResolver.java`+`StandardCostResolver.java`+`CostAdjustmentService.java`+`LandedCostAllocationEngine.java`；`.../service/costing/ErpInvCostingBizModel.java`（`reclosePeriodCosts`）；`.../service/posting/InvPostingDispatcher.java`+`PurchasePriceVarianceAcctDocProvider.java`+`CostAdjustmentPostingDispatcher.java`+`LandedCostPostingDispatcher.java`；`.../service/entity/ErpInvStockMoveBizModel.java`+`.../service/processor/ErpInvStockMoveProcessor.java`（reverse 红冲）；`module-inventory/erp-inv-dao/.../entity/ErpInvStockBalance.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->+`ErpInvStockLedger.java`+`ErpInvCostLayer.java`；`docs/design/finance/costing-methods.md`+`docs/design/inventory/`；7 类 costing 单测 + `TestErpInvFifoCostingEndToEnd`（reclose）+ `TestErpInvCostAdjust`+`TestErpInvLandedCost*`
 Skill: `multi-dimensional-audit-prompt.md`
 
 - Item Types: `Proof`

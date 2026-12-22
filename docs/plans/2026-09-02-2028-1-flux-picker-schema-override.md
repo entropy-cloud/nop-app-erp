@@ -2,7 +2,7 @@
 
 > Plan Status: completed
 > Last Reviewed: 2026-09-03
-> Source: `flux-guide/design-patterns/picker-transfer.md`(设计 v3 权威源)+ `flux-guide/09-amis-migration.md` Picker 节 + AMIS→Flux 转换层 368 条 `pickerSchema` 警告
+> Source: ../nop-chaos-flux/flux-guide/design-patterns/picker-transfer.md(设计 v3 权威源)+ ../nop-chaos-flux/flux-guide/09-amis-migration.md Picker 节 + AMIS→Flux 转换层 368 条 `pickerSchema` 警告
 > Related: `packages/flux-renderers-form-advanced/src/composite-field/composite-schemas.ts`(PickerSchema 定义)、`packages/flux-renderers-form-advanced/src/picker-renderer.tsx`(picker 渲染器)、`packages/flux-renderers-form-advanced/src/picker-helpers.ts`(CRUD 构建 helper)、`packages/flux-renderers-data/src/schemas.ts`(CRUD `rowSelection` 已有能力)、AMIS `packages/amis/src/renderers/Form/Picker.tsx`
 > Audit: required
 > Autonomy Region: nop-chaos-flux 外部仓库代码(保护区域,auto + dual-agent-approval)
@@ -81,7 +81,7 @@ return {
 ### 次要目标
 
 - 测试用例更新：`picker-renderer.test.tsx` 等改用新字段名；新增 5 个测试文件
-- 文档同步：`flux-guide/09-amis-migration.md` Picker 节、composite-schemas.ts JSDoc、picker-renderer.tsx JSDoc
+- 文档同步：../nop-chaos-flux/flux-guide/09-amis-migration.md Picker 节、composite-schemas.ts JSDoc、picker-renderer.tsx JSDoc
 - 转换层 `flux-web/grid_crud.xpl` 改造
 
 ## Non-Goals
@@ -101,7 +101,7 @@ return {
 ## Task Route
 
 - Type: `platform contract change + breaking API rename + new feature additions`
-- Owner Docs: `flux-guide/design-patterns/picker-transfer.md`（设计 v3 权威源）、`flux-guide/09-amis-migration.md`（AMIS→Flux 属性映射）、`packages/flux-renderers-form-advanced/src/composite-field/composite-schemas.ts`（PickerSchema 定义）
+<!-- doc-ref: external reason="amis 时代模板路径，目标已不存在" --> - Owner Docs: ../nop-chaos-flux/flux-guide/design-patterns/picker-transfer.md（设计 v3 权威源）、../nop-chaos-flux/flux-guide/09-amis-migration.md（AMIS→Flux 属性映射）、`packages/flux-renderers-form-advanced/src/composite-field/composite-schemas.ts`（PickerSchema 定义）
 - Skill Selection Basis: 改 Flux 渲染器契约（type rename + 新增字段） → `nop-backend-dev` + `nop-frontend-dev`；改 XPL 转换层 → `nop-frontend-dev`；跑测试 → `nop-testing`
 
 ## Infrastructure And Config Prereqs
@@ -453,7 +453,7 @@ Exit Criteria:
 
 Status: completed
 Targets:
-- `flux-guide/09-amis-migration.md`
+- ../nop-chaos-flux/flux-guide/09-amis-migration.md
 - `packages/flux-renderers-form-advanced/src/picker-renderer.tsx`（JSDoc）
 - `packages/flux-renderers-form-advanced/src/composite-field/composite-schemas.ts`（JSDoc）
 
@@ -462,7 +462,7 @@ Skill: `none`（文档同步）
 - Item Types: `Add | Fix`
 - Prereqs: Phase 1, 2, 2.5, 3
 
-- [x] **`flux-guide/09-amis-migration.md` Picker 节更新**：
+- [x] **../nop-chaos-flux/flux-guide/09-amis-migration.md Picker 节更新**：
       - 转换规则表格更新：
         - 移除 `valueKey` / `labelKey` 行（原 Flux 字段）
         - 新增 `labelTpl` / `delimiter` / `overflowConfig` / `itemClearable` / `onItemClick` / `resetValue` 行
@@ -497,15 +497,15 @@ Skill: `none`（文档同步）
       ```
       - Skill: `none`
 
-- [x] **`flux-guide/design-patterns/picker-transfer.md` Design Status 更新**（plan-audit 补漏）：
+<!-- doc-ref: external reason="amis 时代模板路径，目标已不存在" --> - [x] **../nop-chaos-flux/flux-guide/design-patterns/picker-transfer.md Design Status 更新**（plan-audit 补漏）：
       - 当前标注 `> Design Status: draft (待 pickerSchema 改造落地)`，本计划 Phase 1 落地后需更新为 `> Design Status: stable`
       - 示例节（示例 1-7）的小注释（如 `// ← 单选`）如有与新实现不一致的，同步刷新
       - 「## 当前状态（2026-09-02）」节移除/折叠（已被本计划落地）
       - Skill: `none`
 
 Exit Criteria:
-- [x] `flux-guide/09-amis-migration.md` Picker 节内容与代码一致
-- [x] `flux-guide/design-patterns/picker-transfer.md` Design Status 更新为 `stable`
+- [x] ../nop-chaos-flux/flux-guide/09-amis-migration.md Picker 节内容与代码一致
+<!-- doc-ref: external reason="amis 时代模板路径，目标已不存在" --> - [x] ../nop-chaos-flux/flux-guide/design-patterns/picker-transfer.md Design Status 更新为 `stable`
 - [x] PickerSchema 与 picker-renderer 的 JSDoc 反映 v3 设计
 - [x] 转换规则表格覆盖所有 AMIS → Flux 字段
 
@@ -566,11 +566,11 @@ Exit Criteria:
 
 主执行者自我 plan-audit,发现以下需处理项并已在计划中修正:
 
-1. **保护区域 dual-agent-approval 识别**:本计划修改 `packages/flux-renderers-form-advanced/src/composite-field/composite-schemas.ts`、`picker-renderer.tsx`、`picker-helpers.ts`、`picker-dropdown.tsx`、`flux-guide/09-amis-migration.md`(均位于 `nop-chaos-flux` 仓库),根据 `docs/context/ai-autonomy-policy.md` §保护区域属 `auto + dual-agent-approval`。已在 `Plan Status` 区标注 + 顶部 `Autonomy Region` 字段声明 + `Human Adjudication Log` 记录用户裁决(简化为 plan-audit + closure audit 两个独立子 agent)。
+1. **保护区域 dual-agent-approval 识别**:本计划修改 `packages/flux-renderers-form-advanced/src/composite-field/composite-schemas.ts`、`picker-renderer.tsx`、`picker-helpers.ts`、`picker-dropdown.tsx`、../nop-chaos-flux/flux-guide/09-amis-migration.md(均位于 `nop-chaos-flux` 仓库),根据 `docs/context/ai-autonomy-policy.md` §保护区域属 `auto + dual-agent-approval`。已在 `Plan Status` 区标注 + 顶部 `Autonomy Region` 字段声明 + `Human Adjudication Log` 记录用户裁决(简化为 plan-audit + closure audit 两个独立子 agent)。
 2. **业务侧 5 个 view.xml 兼容性缺口**:grep 实仓发现 `module-sales/ErpSalDelivery.view.xml`、`module-sales/ErpSalInvoice.view.xml`、`module-purchase/ErpPurReceive.view.xml`、`module-purchase/ErpPurInvoice.view.xml`、`module-finance/ErpFinVoucherLine.view.xml` 仍使用 `pickerDialog` / `valueKey` / `labelKey`。Phase 2 完成后这些页面在运行时将字段映射失效(选不中→label 无法显示)。已在 Non-Goals 增加「不保留旧字段为 `@deprecated` 过渡别名」决策,并新增 Phase 2.5 — 业务侧 5 个 view.xml 同步迁移(范围扩大,记录于执行计划)。
 3. **plan-authoring-and-execution-guide.md §12 独立草案审查**:`Draft Review Record` 此前只有 v1→v3.1 内部修订记录,无独立 plan-audit。已要求启动独立子 agent 做 plan-audit(fresh session),结果将追加到本节。
 4. **Current baseline 准确性**:已 grep 实仓验证 `composite-schemas.ts:160-181`、`picker-helpers.ts:128-162`、`picker-renderer.tsx:47-558` 与计划中描述的代码结构匹配。`pickerStateKey` 实例隔离、`labelResolveRequestedRef` 重试、`autoFill` 应用路径等核心逻辑均已识别并保留。
-5. **设计 v3 文档对齐**:`flux-guide/design-patterns/picker-transfer.md` 当前标注 "draft (待 pickerSchema 改造落地)",本计划执行后该文档 Design Status 应同步更新。
+5. **设计 v3 文档对齐**:../nop-chaos-flux/flux-guide/design-patterns/picker-transfer.md 当前标注 "draft (待 pickerSchema 改造落地)",本计划执行后该文档 Design Status 应同步更新。
 
 **自审结论**:计划范围、目标、退出标准、保护区域合规性、业务影响、文档同步路径已对齐,经过主执行者修订后**可提交独立 plan-audit 子 agent 审查**。
 

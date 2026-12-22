@@ -1,6 +1,6 @@
 # 配置面：部署与运行配置（deployment-config）
 
-> 归属：`erp-impl-guide/README.md`。**边界声明**：本文件只管环境级行为，不承载业务语义——业务语义开关一律走 `feature-flags.md`，不要塞进部署配置。
+> 归属：[erp-impl-guide/README.md](README.md)。**边界声明**：本文件只管环境级行为，不承载业务语义——业务语义开关一律走 `feature-flags.md`，不要塞进部署配置。
 
 ## 机制与位置
 

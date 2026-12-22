@@ -22,7 +22,7 @@
   | hr（salary） | `erp-hr/salary-approval-status` | PENDING/REVIEWED/APPROVED_FINANCE/APPROVED_MANAGER/PAID/VOID（6 态） | 列名 `approvalStatus`，已由设计文档裁决标准化（见 §HR 标准化） |
 - **Java 代码现状**：10 域 ~40 个非生成 Java 文件（Processor/BizModel/Support）手工管理 approveStatus 迁移，遵循统一模式：`submit(UNSUBMITTED→SUBMITTED)`、`approve(SUBMITTED→APPROVED)`、`reject(SUBMITTED→REJECTED)`、`reverseApprove(APPROVED→REJECTED)`。BizModel 委托 Processor 执行。~20 个测试文件直接调用或断言 approveStatus。各域 BizModel 有 submit/approve/reject 标准名（已核实 `ErpQaRecallBizModel.java:105,116,136` 使用 submit/approve/reject）。**部分域缺 `reverseApprove` 方法**（如 quality 域 `ErpQaRecallBizModel` 无 reverseApprove，实测仅有 `cancel:147`），迁移时由 `approval-support.xbiz` 标准动作自动补齐（codegen 生成 IApprovableBiz 接口后所有域统一获得 5 个标准 action）。
 - **HR 域独立状态**：`ErpHrSalary.approvalStatus`（旧命名）使用自定义 6 态字典。设计文档（`payroll.md` §设计修正记录、`state-machine.md` §适用对象四）已裁决标准化为三轴分离（标准 4 态 approveStatus + paymentStatus 独立轴），ORM 模型尚未更新。
-- **遗留 task.xml**：`module-purchase/erp-pur-service/.../ErpPurReceive/approve.task.xml` 存在但未被 xbiz 引用，需迁移时移除。
+- **遗留 task.xml**：`module-purchase/erp-pur-service/.../ErpPurReceive/approve.task.xml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> 存在但未被 xbiz 引用，需迁移时移除。
 - **`approvedBy`/`approvedAt` 字段**：purchase/sales 域已存在；其他域需逐域核实补齐（执行时验证）。`approvedBy` 当前为 `stdDomain="userId"` 符合规范。
 - **codegen 模板识别 `use-approval` tag**：`nop-kernel/nop-codegen` 的模板 `I{entityModel.shortName}Biz.java.xgen` 和 `_{entityModel.shortName}.xbiz.xgen` 按 `entityModel.containsTag('use-approval')` 条件生成（**非** `nop-wf-codegen`，修正基线描述）。
 

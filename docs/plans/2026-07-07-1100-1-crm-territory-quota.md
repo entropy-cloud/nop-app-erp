@@ -11,7 +11,7 @@
 实时仓库逐项核实（`read`/`grep`，非采信旧记忆）：
 
 - **三实体已物化但 BizModel 为空壳**：
-  - `ErpCrmTerritory`（`module-crm/model/app-erp-crm.orm.xml:959`）—— 销售区域节点，自引用树（`parentId` propId 5 + `parent` to-one :985），含 `territoryType`(dict `erp-crm/territory-type`)、`managerId`、`fullPath`、`level`、`isActive`、`isLeaf`、`sortOrder`，UK `code,orgId`，索引 `parentId`/`managerId`。`ErpCrmTerritoryBizModel`（`module-crm/erp-crm-service/.../entity/ErpCrmTerritoryBizModel.java`，15 行）仅 `extends CrudBizModel`，无业务方法。
+  - `ErpCrmTerritory`（`module-crm/model/app-erp-crm.orm.xml:959`）—— 销售区域节点，自引用树（`parentId` propId 5 + `parent` to-one :985），含 `territoryType`(dict `erp-crm/territory-type`)、`managerId`、`fullPath`、`level`、`isActive`、`isLeaf`、`sortOrder`，UK `code,orgId`，索引 `parentId`/`managerId`。`ErpCrmTerritoryBizModel`（`module-crm/erp-crm-service/.../entity/ErpCrmTerritoryBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->，15 行）仅 `extends CrudBizModel`，无业务方法。
   - `ErpCrmTerritoryAssignmentRule`（orm:1002）—— 区域分配规则，含 `priority`、`territoryId`(mandatory)、`conditionType`(dict `erp-crm/assignment-condition-type`)、`conditionValue`(JSON)、`assignmentMethod`(dict `erp-crm/assignment-method`)、`groupId`(→ErpCrmTeam)、`isDefault`、`isActive`，to-one `territory`/`team`/`org`。BizModel 为空壳。
   - `ErpCrmQuota`（orm:1041）—— 销售配额，含 `territoryId`/`teamId`/`ownerId`、`periodType`(dict `erp-crm/quota-period-type`)、`fiscalYear`、`periodLabel`、`quotaAmount`、`currencyId`、`isFinalized`、`notes`，to-one `territory`/`team`/`org`/`currency`，索引 `territoryId`/`teamId`/`ownerId`。BizModel 为空壳。
 - **预测维度已就绪**：`ErpCrmForecast`（orm:816-818）已含 `territoryId`(propId 4)/`teamId`(5)/`ownerId`(6) + to-one `territory`(:838)，预测引擎 0700-1 已完成）。**区域管道报表「实际/预测/目标」同屏对比的数据源已就绪**，缺聚合查询入口。
@@ -90,7 +90,7 @@ Skill: `nop-backend-dev`
 
 - [x] `Add`：`IErpCrmTerritoryBiz` 扩展：`@BizMutation createChild(parentId, code, name, territoryType, ctx)`（回填 level=parent.level+1、fullPath=parent.fullPath+"/"+code、parent.isLeaf=true；深度超 `max-depth` 抛 `ERR_TERRITORY_MAX_DEPTH_EXCEEDED`；parentId 成环抛 `ERR_TERRITORY_CYCLE`）；`@BizMutation moveTerritory(territoryId, newParentId, ctx)`（重算 level/fullPath + 子树递归 + 成环校验）；删除校验（有子节点抛 `ERR_TERRITORY_HAS_CHILDREN`）；`@BizQuery getTerritoryTree(parentId, ctx)`（子树查询）。
   - Skill: `nop-backend-dev`
-- [x] `Add`：`TerritoryAssignmentEngine`（`module-crm/erp-crm-service/.../territory/`）—— 纯函数式 + 注入加载函数便于单测：`assign(lead, rules, defaultRule, ctx)` 按 priority 遍历 isActive 规则，`ConditionMatcher` 按 conditionType 解析 conditionValue JSON 匹配 lead 字段（GEOGRAPHY→companyName 省市、INDUSTRY→字典码、CUSTOMER_SIZE→companySize 范围、CUSTOM_FIELD→任意字段），命中返回 territoryId/teamId/assignmentMethod；按 Phase 1 Decision 实现 assignmentMethod 分派（MANUAL 落地 / ROUND_ROBIN/LOAD_BALANCED 或降级）。
+- [x] `Add`：`TerritoryAssignmentEngine`（`module-crm/erp-crm-service/.../territory/` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->）—— 纯函数式 + 注入加载函数便于单测：`assign(lead, rules, defaultRule, ctx)` 按 priority 遍历 isActive 规则，`ConditionMatcher` 按 conditionType 解析 conditionValue JSON 匹配 lead 字段（GEOGRAPHY→companyName 省市、INDUSTRY→字典码、CUSTOMER_SIZE→companySize 范围、CUSTOM_FIELD→任意字段），命中返回 territoryId/teamId/assignmentMethod；按 Phase 1 Decision 实现 assignmentMethod 分派（MANUAL 落地 / ROUND_ROBIN/LOAD_BALANCED 或降级）。
   - Skill: `nop-backend-dev`
 - [x] `Add`：`IErpCrmLeadBiz` 扩展分配入口：`@BizMutation assignLead(leadId, ctx)`（config-gated `auto-assign-on-create`，加载 active 规则 + default 规则，调 TerritoryAssignmentEngine，回写 lead.territoryId/teamId/ownerId）；`@BizMutation reassignLead(leadId, territoryId, teamId, ownerId, ctx)`（手动重分配，覆盖引擎结果）。`ErpCrmLeadBizModel.defaultPrepareSave` 钩子：新建 Lead 且 ownerId/teamId 为空时触发自动分配。
   - Skill: `nop-backend-dev`
@@ -124,7 +124,7 @@ Exit Criteria:
 ### Phase 4 - 行为测试 + 日志 + 文档对齐
 
 Status: completed
-Targets: `module-crm/erp-crm-service/src/test/.../TestErpCrmTerritory*.java`、`docs/logs/2026/{执行当日}.md`、`docs/backlog/extended-roadmap.md`
+Targets: `module-crm/erp-crm-service/src/test/.../TestErpCrmTerritory*.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->、`docs/logs/2026/{执行当日}.md`、`docs/backlog/extended-roadmap.md`
 Skill: `nop-testing`
 
 - Item Types: `Add | Proof`
@@ -206,14 +206,14 @@ Closure Audit Evidence:
 - Audit Scope: 计划全文 + 4 Phase Exit Criteria + Closure Gates + Deferred 三件 + 实时仓库语义验证
 - Live Repo Verification（grep/glob/read 非采信 [x]）:
   - `module-crm/model/app-erp-crm.orm.xml:214` — `ErpCrmLead.territoryId`(propId=41, BIGINT) + `to-one territory`(:237) + 索引 `IDX_CRM_LEAD_TERRITORY_ID`(:274) 已落地（Phase 1 Decision 落地证据）。
-  - `module-crm/erp-crm-service/.../entity/ErpCrmTerritoryBizModel.java` — `createChild`/`moveTerritory`/`getTerritoryTree`/`defaultPrepareDelete` 四方法真实实现（回填 level/fullPath/isLeaf、子树递归重算、成环校验、子树深度校验、有子节点禁删），非空壳（Phase 2 落地证据）。
-  - `module-crm/erp-crm-service/.../support/TerritoryAssignmentEngine.java` — 纯函数式 + `ConditionMatcher` 四 conditionType 分派（GEOGRAPHY/INDUSTRY/CUSTOMER_SIZE/CUSTOM_FIELD）+ default 兜底 + 非 MANUAL 方法降级 MANUAL（`degraded=true`）（Phase 2 落地证据）。
-  - `module-crm/erp-crm-service/.../support/QuotaRollupCalculator.java` — `rollup`（显式值优先 + 子树聚合）、`distributeAnnual`（季/月均分 + 已定稿拒分）、`accumulatePipeline`（三段聚合 Quota+Forecast+Actual）真实实现（Phase 3 落地证据）。
-  - `module-crm/erp-crm-service/.../entity/ErpCrmQuotaBizModel.java` — 5 方法（getQuotaRollup/finalizeQuota/unfinalizeQuota/distributeAnnualQuota/getTerritoryPipeline）@BizQuery/@BizMutation + IServiceContext 末参范式合规。
+  - `module-crm/erp-crm-service/.../entity/ErpCrmTerritoryBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> — `createChild`/`moveTerritory`/`getTerritoryTree`/`defaultPrepareDelete` 四方法真实实现（回填 level/fullPath/isLeaf、子树递归重算、成环校验、子树深度校验、有子节点禁删），非空壳（Phase 2 落地证据）。
+  - `module-crm/erp-crm-service/.../support/TerritoryAssignmentEngine.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> — 纯函数式 + `ConditionMatcher` 四 conditionType 分派（GEOGRAPHY/INDUSTRY/CUSTOMER_SIZE/CUSTOM_FIELD）+ default 兜底 + 非 MANUAL 方法降级 MANUAL（`degraded=true`）（Phase 2 落地证据）。
+  - `module-crm/erp-crm-service/.../support/QuotaRollupCalculator.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> — `rollup`（显式值优先 + 子树聚合）、`distributeAnnual`（季/月均分 + 已定稿拒分）、`accumulatePipeline`（三段聚合 Quota+Forecast+Actual）真实实现（Phase 3 落地证据）。
+  - `module-crm/erp-crm-service/.../entity/ErpCrmQuotaBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> — 5 方法（getQuotaRollup/finalizeQuota/unfinalizeQuota/distributeAnnualQuota/getTerritoryPipeline）@BizQuery/@BizMutation + IServiceContext 末参范式合规。
   - `module-crm/erp-crm-service/.../ErpCrmErrors.java:102-134` — 6 ErrorCode（`ERR_TERRITORY_MAX_DEPTH_EXCEEDED`/`ERR_TERRITORY_CYCLE`/`ERR_TERRITORY_HAS_CHILDREN`/`ERR_TERRITORY_NOT_ACTIVE`/`ERR_QUOTA_FINALIZED`/`ERR_QUOTA_NO_MATCH`）+ ARG_* 参数齐备。
   - `module-crm/erp-crm-service/src/main/resources/_vfs/erp/crm/beans/app-service.beans.xml:40-45` — `TerritoryAssignmentEngine` + `QuotaRollupCalculator` Bean 已注册（Anti-Hollow 通过：组件可达运行时）。
-  - `module-crm/erp-crm-dao/.../entity/ErpCrmTerritoryPipeline.java` — DTO + 三内嵌 Summary（Quota/Forecast/Actual）落地。
-  - `module-crm/erp-crm-service/src/test/java/.../TestErpCrmTerritoryQuota.java` — 13 `@Test` 方法（建子节点/移动/成环/深度/禁删/四 conditionType/default 兜底/reassign/rollup/finalize/distribute/已定稿拒分/管道三段）。
+  - `module-crm/erp-crm-dao/.../entity/ErpCrmTerritoryPipeline.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> — DTO + 三内嵌 Summary（Quota/Forecast/Actual）落地。
+  - `module-crm/erp-crm-service/src/test/java/.../TestErpCrmTerritoryQuota.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> — 13 `@Test` 方法（建子节点/移动/成环/深度/禁删/四 conditionType/default 兜底/reassign/rollup/finalize/distribute/已定稿拒分/管道三段）。
   - `docs/logs/2026/07-07.md:3-42` — 本计划日志条目在位（含 4 Phase 完成清单 + 验证状态 full-green + Decision P1/P3 记录）。
   - `docs/design/crm/territory.md` — owner 设计文档存在；本期补「实现注记」节（成员模型结论 + MANUAL 降级 + 加性列说明）。
 - Five-Point Consistency: Plan Status `completed` = 4 Phase Status `completed` = 全 Exit Criteria `[x]` = 全 Closure Gates `[x]` = 日志验证状态 full-green，一致。

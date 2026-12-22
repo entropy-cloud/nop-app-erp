@@ -70,7 +70,7 @@
 
 ### Q7 — 可观测性补全评估
 
-- **现状**：nop-platform 无 Micrometer/Prometheus/OTel/metrics API。仅 `module-finance/erp-fin-service/.../ErpFinPostingMetrics.java` 命中可观测性关键字，其 import 仅 Nop `CoreMetrics`（进程内 ring-buffer，重启即失）+ 进程内 traceId。
+- **现状**：nop-platform 无 Micrometer/Prometheus/OTel/metrics API。仅 `module-finance/erp-fin-service/.../ErpFinPostingMetrics.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> 命中可观测性关键字，其 import 仅 Nop `CoreMetrics`（进程内 ring-buffer，重启即失）+ 进程内 traceId。
 - **核验命令**（2026-08-01 复核单文件命中）：`rg -il "micrometer|prometheus|opentelemetry|otel" --glob '*.java'`
 - **引用源**：roadmap line 697 + line 789（Q7 维度说明）。
 

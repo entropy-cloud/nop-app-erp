@@ -119,7 +119,7 @@ Skill: none
 
 - [x] 执行 `mvn clean install -DskipTests` 触发 `gen-orm.xgen` 增量链（按 `project-context.md`：**不**重跑 `nop-cli gen`）
       - Skill: none
-- [x] Proof：抽查产物类型已迁移（如 `module-purchase/erp-pur-dao/.../_gen/_ErpPurReceive.java` 字段类型 `Integer`→`String`；`erp-pur/approve-status.dict.yaml` `valueType: string` + `value: APPROVED`；`_create_erp-pur.sql` 列 `VARCHAR(20)`）
+- [x] Proof：抽查产物类型已迁移（如 `module-purchase/erp-pur-dao/.../_gen/_ErpPurReceive.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> 字段类型 `Integer`→`String`；`erp-pur/approve-status.dict.yaml` `valueType: string` + `value: APPROVED`；`_create_erp-pur.sql` 列 `VARCHAR(20)`）
       - Skill: none
 
 Exit Criteria:

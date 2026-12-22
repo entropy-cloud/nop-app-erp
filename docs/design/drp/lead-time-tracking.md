@@ -248,8 +248,8 @@ supplier+material（或 material 级）窗口现算 σ/μ；统计窗口 `erp-in
 
 ## 参考
 
-- `drp/README.md`（DRP 模块总述）
-- `drp/safety-stock-optimization.md`（安全库存优化，本功能的主要集成点）
-- `drp/use-cases.md` §UC-DRP-08 提前期跟踪
+- `docs/design/drp/README.md`（DRP 模块总述）
+- `docs/design/drp/safety-stock-optimization.md`（安全库存优化，本功能的主要集成点）
+- `docs/design/drp/use-cases.md` §UC-DRP-08 提前期跟踪
 - `model/app-erp-drp.orm.xml`（ORM 模型）
 - `docs/design/purchase/README.md`（采购订单提前期）

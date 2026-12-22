@@ -56,7 +56,7 @@ A2.17 并发与乐观锁审计发现 **P0-MA2-019**：owner doc `docs/design/aps
 
 Status: completed
 
-Targets: `module-aps/model/app-erp-aps.orm.xml`（新增 ErpApsCapacityReservation 实体 [方案 A]）；`module-aps/erp-aps-service/.../ErpApsSchedulingProcessor.java`（写入前校验）；`docs/design/aps/state-machine.md §4`
+Targets: `module-aps/model/app-erp-aps.orm.xml`（新增 ErpApsCapacityReservation 实体 [方案 A]）；`module-aps/erp-aps-service/.../ErpApsSchedulingProcessor.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（写入前校验）；`docs/design/aps/state-machine.md §4`
 Skill: `nop-backend-dev`
 
 - Item Types: `Fix`

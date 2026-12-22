@@ -28,7 +28,7 @@
   - config key 定义：`ErpFinConstants.CONFIG_BANK_RECON_AUTO_REVERSE_NEXT_MONTH:289`（默认 true）。
   - 消费点（本存疑点核心）：grep `"CONFIG_BANK_RECON_AUTO_REVERSE_NEXT_MONTH|auto-reverse|AutoReverse|autoReverse" module-finance` A1.4 §2 实测**仅 1 命中（定义本身）**——无 scheduler/cron/Job bean/IJobInvoker 消费。
   - 手动红冲：`BankReconciliationBuilder.reverse:133-142` + `BankReconAdjustmentVoucherBuilder.reverse:97-102` 存在（出纳可手动补救）。
-  - 调度配置文件：`app-erp-all/.../nop/job/conf/scheduler.yaml`（nop-batch 作业注册）+ `app-service.beans.xml`（Job bean 注册）——本验证全量普查确认无银行对账红冲条目。
+  - 调度配置文件：`app-erp-all/.../nop/job/conf/scheduler.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（nop-batch 作业注册）+ `app-service.beans.xml`（Job bean 注册）——本验证全量普查确认无银行对账红冲条目。
 
 - **既有证据（复用输入）**：
   - MA2 A2.5c：手动 `reverse()` 入口存在。本验证复用其「手动补救路径存在」结论，**只补「config 孤儿化部署/运维认知」差异**。
@@ -81,7 +81,7 @@ Skill: `docs/skills/multi-dimensional-audit-prompt.md`
 - Item Types: `Proof | Decision`
 - Prereqs: A4.1 done（展开器已追加 A4.1.14 行）；A1.4 done（§7 存疑点 4 已落盘 + §6 P1-RC-005 已登记）
 
-- [x] `Proof` config 消费点全集普查：grep 跨 module-finance + app-erp-all + scheduler.yaml（`app-erp-all/.../nop/job/conf/scheduler.yaml`）+ nop-batch job.yaml + app-service.beans.xml + 任何 `@CronProvider`/`IJob`/`IJobInvoker`，全量核查 `CONFIG_BANK_RECON_AUTO_REVERSE_NEXT_MONTH`（`ErpFinConstants.java:289`）的全部消费点，确认零消费无遗漏（复核 A1.4 §2 grep 仅 1 命中为全集）。证据（file:line）。
+- [x] `Proof` config 消费点全集普查：grep 跨 module-finance + app-erp-all + scheduler.yaml（`app-erp-all/.../nop/job/conf/scheduler.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->）+ nop-batch job.yaml + app-service.beans.xml + 任何 `@CronProvider`/`IJob`/`IJobInvoker`，全量核查 `CONFIG_BANK_RECON_AUTO_REVERSE_NEXT_MONTH`（`ErpFinConstants.java:289`）的全部消费点，确认零消费无遗漏（复核 A1.4 §2 grep 仅 1 命中为全集）。证据（file:line）。
       - Skill: `docs/skills/multi-dimensional-audit-prompt.md`
       - Evidence: 报告 §2 五维全集普查——①grep config key 全变体（`CONFIG_BANK_RECON_AUTO_REVERSE_NEXT_MONTH|auto-reverse|AutoReverse|autoReverse|bank-recon-auto-reverse|AutoReverseNextMonth|auto-reverse-next-month`）跨 module-finance + app-erp-all → 仅 1 命中 = 定义本身 `ErpFinConstants.java:289`；②scheduler.yaml = `enabled: true` 零银行对账条目；③全 20 `.job.yaml`（`_vfs/nop/job/conf/`）无 bank-recon-auto-reverse；④全 9 `.batch.xml` 无 bank-recon-auto-reverse；⑤beans.xml 仅手动组件（BankReconciliationBuilder/BankReconAdjustmentVoucherBuilder/3 Processor）无 Job bean。
 - [x] `Proof` 部署/运维认知影响面普查：grep 部署文档/runbook/owner doc（`docs/design/finance/bank-reconciliation.md` + 任何 deployment/ops 文档 + README）是否声称「自动红冲生效」+ config key 默认 true 的「运维以为生效实际不执行」隐性失效误导面评估。引用 A1.4 §5 P1-RC-005 已确认的「config key 默认 true 但无消费」结论。

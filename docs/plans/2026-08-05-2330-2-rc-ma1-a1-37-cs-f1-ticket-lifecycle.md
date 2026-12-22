@@ -23,7 +23,7 @@
 
 - **L3 代码实现现状（实测）**——**状态机核心完整，但创建自动富化/拒绝路径/客户确认门控/计时器 session 大面积缺失**：
   - **UC-CS-01 客户创建工单（⚠️ 仅裸 CRUD 持久化，6 项自动富化全缺）**：
-    - `ErpCsTicketBizModel.java:54-55`（`module-cs/erp-cs-service/.../entity/ErpCsTicketBizModel.java`）+ `defaultPrepareSave:78-85` **仅填 businessDate**，无其他逻辑。`ErpCsTicket.xbiz` 仅审批流 mutation 无 save 时富化。
+    - `ErpCsTicketBizModel.java:54-55`（`module-cs/erp-cs-service/.../entity/ErpCsTicketBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->）+ `defaultPrepareSave:78-85` **仅填 businessDate**，无其他逻辑。`ErpCsTicket.xbiz` 仅审批流 mutation 无 save 时富化。
     - **建议匹配 ticketType/slaPolicy ❌ 缺失**：`ErpCsTicketType.defaultSlaPolicyId`(orm.xml:231) 存在但 save 时从不读取。
     - **自动计算 deadlineDateTime ❌ 缺失**（save 路径）：仅在 `ErpCsTicketMatchAndAttachSlaProcessor.java:62-63`（须单独调 matchAndAttachSla mutation）计算，不自动触发。
     - **自动分配处理人(轮转/最少未结) ❌ 缺失**：`assign():101-117` 从调用方取 assignedToId，无分配算法。config flag `erp-cs.auto-assign-on-create`（`ErpCsConstants.java:55` + `ErpCsConfigs.java:26-28`）**已声明但 main 源码零引用——死 flag**。

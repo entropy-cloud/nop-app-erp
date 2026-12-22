@@ -1,6 +1,6 @@
 # 手段 F：EAV 扩展字段 / nop-dyn 动态实体（dynamic-models）
 
-> 归属：`erp-dev-guide/README.md`。能力权威：`customization-capabilities.md` §能力二/§能力三；平台说明：`../nop-entropy/docs-for-ai/03-modules/nop-sys.md`（NopSysExtField）、`03-modules/nop-dyn.md`。
+> 归属：[[erp-dev-guide/README.md](README.md)](README.md)。能力权威：`customization-capabilities.md` §能力二/§能力三；平台说明：`../nop-entropy/docs-for-ai/03-modules/nop-sys.md`（NopSysExtField）、`../nop-entropy/docs-for-ai/03-modules/nop-dyn.md`。
 
 ## EAV 扩展字段（NopSysExtField）
 

@@ -52,31 +52,31 @@
 
 ### 日志
 
-- `docs/logs/YYYY/MM-DD.md`
+- `docs/logs/YYYY/MM-DD.md` <!-- doc-ref: example reason="命名示例，非现存文件" -->
 
 ### 测试笔记
 
-- `docs/testing/YYYY/MM-DD.md`
+- `docs/testing/YYYY/MM-DD.md` <!-- doc-ref: example reason="命名示例，非现存文件" -->
 
 ### 讨论
 
-- `docs/discussions/YYYY-MM-DD-HHmm-topic.md`
+- `docs/discussions/YYYY-MM-DD-HHmm-topic.md` <!-- doc-ref: example reason="命名示例，非现存文件" -->
 
 示例：
 
-- `docs/discussions/2026-05-21-0000-user-management-scope.md`
-- `docs/discussions/2026-05-21-0000-order-status-rules.md`
-- `docs/discussions/2026-05-21-0000-prototype-gap-checkout-flow.md`
+- `docs/discussions/2026-05-21-0000-user-management-scope.md` <!-- doc-ref: example reason="历史/示例路径，目标已不存在" -->
+- `docs/discussions/2026-05-21-0000-order-status-rules.md` <!-- doc-ref: example reason="历史/示例路径，目标已不存在" -->
+- `docs/discussions/2026-05-21-0000-prototype-gap-checkout-flow.md` <!-- doc-ref: example reason="历史/示例路径，目标已不存在" -->
 
 ### 分析
 
-- `docs/analysis/YYYY-MM-DD-HHmm-topic.md`
+- `docs/analysis/YYYY-MM-DD-HHmm-topic.md` <!-- doc-ref: example reason="命名示例，非现存文件" -->
 
 示例：
 
-- `docs/analysis/2026-05-21-0000-menu-structure-options.md`
-- `docs/analysis/2026-05-21-0000-prototype-feasibility-review.md`
-- `docs/analysis/2026-05-21-0000-auth-strategy-comparison.md`
+- `docs/analysis/2026-05-21-0000-menu-structure-options.md` <!-- doc-ref: example reason="历史/示例路径，目标已不存在" -->
+- `docs/analysis/2026-05-21-0000-prototype-feasibility-review.md` <!-- doc-ref: example reason="历史/示例路径，目标已不存在" -->
+- `docs/analysis/2026-05-21-0000-auth-strategy-comparison.md` <!-- doc-ref: example reason="历史/示例路径，目标已不存在" -->
 
 ### 审计
 
@@ -84,51 +84,51 @@
 
 示例：
 
-- `docs/audits/2026-05-21-0000-document-audit-user-management.md`
-- `docs/audits/2026-05-21-0000-closure-audit-order-list.md`
+- `docs/audits/2026-05-21-0000-document-audit-user-management.md` <!-- doc-ref: example reason="历史/示例路径，目标已不存在" -->
+- `docs/audits/2026-05-21-0000-closure-audit-order-list.md` <!-- doc-ref: example reason="历史/示例路径，目标已不存在" -->
 
 仅当存储的审计记录是非平凡的、有争议的、可复用的或以后可能重要时，才使用 `docs/audits/`。创建计划的草案审查通常保留在计划正文中，结束证据通常保留在计划的 `## Closure` 部分。
 
 ### 回顾
 
-- `docs/retrospectives/YYYY-MM-DD-HHmm-topic.md`
+- `docs/retrospectives/YYYY-MM-DD-HHmm-topic.md` <!-- doc-ref: example reason="命名示例，非现存文件" -->
 
 示例：
 
-- `docs/retrospectives/2026-05-21-0000-checkout-prototype-gap.md`
-- `docs/retrospectives/2026-05-21-0000-pm-handoff-missing-analysis.md`
+- `docs/retrospectives/2026-05-21-0000-checkout-prototype-gap.md` <!-- doc-ref: example reason="历史/示例路径，目标已不存在" -->
+- `docs/retrospectives/2026-05-21-0000-pm-handoff-missing-analysis.md` <!-- doc-ref: example reason="历史/示例路径，目标已不存在" -->
 
 ### 计划
 
 对于中小型项目，首选简单的带日期计划名称：
 
-- `docs/plans/YYYY-MM-DD-HHmm-topic-plan.md`
+- `docs/plans/YYYY-MM-DD-HHmm-topic-plan.md` <!-- doc-ref: example reason="命名示例，非现存文件" -->
 
 示例：
 
-- `docs/plans/2026-05-21-0000-user-list-plan.md`
-- `docs/plans/2026-05-21-0000-role-permission-alignment-plan.md`
+- `docs/plans/2026-05-21-0000-user-list-plan.md` <!-- doc-ref: example reason="历史/示例路径，目标已不存在" -->
+- `docs/plans/2026-05-21-0000-role-permission-alignment-plan.md` <!-- doc-ref: example reason="历史/示例路径，目标已不存在" -->
 
 如果项目后来积累了许多计划并需要更强的索引，可以添加数字前缀：
 
-- `docs/plans/NNN-YYYY-MM-DD-HHmm-topic-plan.md`
+- `docs/plans/NNN-YYYY-MM-DD-HHmm-topic-plan.md` <!-- doc-ref: example reason="命名示例，非现存文件" -->
 
 示例：
 
-- `docs/plans/012-2026-05-21-0000-user-list-plan.md`
-- `docs/plans/013-2026-05-21-0000-checkout-validation-plan.md`
+- `docs/plans/012-2026-05-21-0000-user-list-plan.md` <!-- doc-ref: example reason="命名示例，非现存文件" -->
+- `docs/plans/013-2026-05-21-0000-checkout-validation-plan.md` <!-- doc-ref: example reason="命名示例，非现存文件" -->
 
 ### 一次性需求综合文件
 
 如果文件是一次性切片而非稳定基线文件，首选带日期名称：
 
-- `docs/requirements/YYYY-MM-DD-HHmm-feature-name.md`
+- `docs/requirements/YYYY-MM-DD-HHmm-feature-name.md` <!-- doc-ref: example reason="命名示例，非现存文件" -->
 
 示例：
 
-- `docs/requirements/2026-05-21-0000-user-management.md`
-- `docs/requirements/2026-05-21-0000-order-refund-flow.md`
-- `docs/requirements/2026-05-21-0000-dashboard-homepage.md`
+- `docs/requirements/2026-05-21-0000-user-management.md` <!-- doc-ref: example reason="命名示例，非现存文件" -->
+- `docs/requirements/2026-05-21-0000-order-refund-flow.md` <!-- doc-ref: example reason="命名示例，非现存文件" -->
+- `docs/requirements/2026-05-21-0000-dashboard-homepage.md` <!-- doc-ref: example reason="命名示例，非现存文件" -->
 
 ## Bug 笔记
 
@@ -136,13 +136,13 @@ Bug 笔记是历史记录，但通常按问题标识而非日期引用。
 
 对于中小型项目，以下两种方式均可接受：
 
-- `docs/bugs/01-short-bug-name.md`
-- `docs/bugs/YYYY-MM-DD-HHmm-short-bug-name.md`
+- `docs/bugs/01-short-bug-name.md` <!-- doc-ref: example reason="命名示例，非现存文件" -->
+- `docs/bugs/YYYY-MM-DD-HHmm-short-bug-name.md` <!-- doc-ref: example reason="命名示例，非现存文件" -->
 
 示例：
 
-- `docs/bugs/01-order-status-double-submit.md`
-- `docs/bugs/2026-05-21-0000-login-token-refresh-loop.md`
+- `docs/bugs/01-order-status-double-submit.md` <!-- doc-ref: example reason="命名示例，非现存文件" -->
+- `docs/bugs/2026-05-21-0000-login-token-refresh-loop.md` <!-- doc-ref: example reason="历史/示例路径，目标已不存在" -->
 
 建议：
 

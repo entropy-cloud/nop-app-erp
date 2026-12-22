@@ -6,7 +6,7 @@
 
 ## 模块定位（Decision：独立扩展工程）
 
-> **裁决**：TMS 定位为**独立扩展工程 `module-logistics`**（逻辑工程名 `app-erp-logistics`），是 18 域正式基线之一（第二批扩展域，见 `../requirements/product-scope.md`）。
+> **裁决**：TMS 定位为**独立扩展工程 `module-logistics`**（逻辑工程名 `app-erp-logistics`），是 18 域正式基线之一（第二批扩展域，见 `../../requirements/product-scope.md`）。
 
 - 工程范式参考 `../l10n/cn-golden-tax.md`（独立工程 + 凭证指针反查核心域）。
 - **考虑的替代方案**：纳入核心域子模块（拒绝，因 product-scope 明确外部集成为延迟范围）。

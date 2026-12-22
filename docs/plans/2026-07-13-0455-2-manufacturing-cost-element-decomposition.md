@@ -10,7 +10,7 @@
 
 经实时仓库核实（HEAD=6d34e665 范围）：
 
-- **CostRollupService 仅算材料+人工两要素**：`module-manufacturing/erp-mfg-service/.../costing/CostRollupService.java`（271 行）——`overhead` 在购买件（:148）与制造件（:163）两处均硬编码 `BigDecimal.ZERO`，根因为工作中心仅有单一 `hourlyRate`（无人工/制造费率分列，工序工时成本统一计入 laborCost，见类 javadoc Decision :49-50「待工作中心费率拆分后细化」）；`subcontractCost` 在 `writeLines()`（:116）对每条 rollup 行无条件 `setSubcontractCost(BigDecimal.ZERO)`。
+- **CostRollupService 仅算材料+人工两要素**：`module-manufacturing/erp-mfg-service/.../costing/CostRollupService.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（271 行）——`overhead` 在购买件（:148）与制造件（:163）两处均硬编码 `BigDecimal.ZERO`，根因为工作中心仅有单一 `hourlyRate`（无人工/制造费率分列，工序工时成本统一计入 laborCost，见类 javadoc Decision :49-50「待工作中心费率拆分后细化」）；`subcontractCost` 在 `writeLines()`（:116）对每条 rollup 行无条件 `setSubcontractCost(BigDecimal.ZERO)`。
 - **`CostBreakdown` 内部结构无 subcontract 字段**：`CostRollupService.java:264-270` 仅 `material/labor/overhead/unit`——无 subcontract 字段承载委外费，须补。
 - **`ErpMfgCostRollupLine` schema 已完整**：`app-erp-manufacturing.orm.xml:1249-1289` 四要素列 materialCost(6)/laborCost(7)/**overheadCost(8)**/subcontractCost(9)/totalCost(10)/unitCost(11) 均 DECIMAL(20,4) 已存在——schema 零缺口，M-2 为纯 service 层变更。
 - **overhead 根因 = 工作中心无费率拆分**：`state-machine.md:174` 明示 overhead=0；`ErpMfgWorkcenter` 仅有单一 `hourlyRate` 列（无 laborRate/overheadRate 分列）。
@@ -54,7 +54,7 @@
 ### Phase 1 — overhead 制造费用分配率应用
 
 Status: completed
-Targets: `module-manufacturing/erp-mfg-service/.../costing/CostRollupService.java`；`ErpMfgConstants`/`ErpMfgConfigs` 配置键
+Targets: `module-manufacturing/erp-mfg-service/.../costing/CostRollupService.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->；`ErpMfgConstants`/`ErpMfgConfigs` 配置键
 Skill: `nop-backend-dev`
 
 - Item Types: `Add | Decision`
@@ -76,7 +76,7 @@ Exit Criteria:
 ### Phase 2 — subcontract 委外费归集
 
 Status: completed
-Targets: `module-manufacturing/erp-mfg-service/.../costing/CostRollupService.java`（`CostBreakdown` 结构 + `writeLines()` :116）；归集查询
+Targets: `module-manufacturing/erp-mfg-service/.../costing/CostRollupService.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（`CostBreakdown` 结构 + `writeLines()` :116）；归集查询
 Skill: `nop-backend-dev`
 
 - Item Types: `Add | Proof`

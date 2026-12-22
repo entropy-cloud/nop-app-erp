@@ -1,6 +1,6 @@
 # 手段 B：Delta 差量覆盖（delta-customization）
 
-> 归属：`erp-dev-guide/README.md`。平台权威：`../nop-entropy/docs-for-ai/02-core-guides/delta-customization.md`；本项目能力口径：`../../architecture/customization-capabilities.md` §能力一。
+> 归属：[[erp-dev-guide/README.md](README.md)](README.md)。平台权威：`../nop-entropy/docs-for-ai/02-core-guides/delta-customization.md`；本项目能力口径：`../../architecture/customization-capabilities.md` §能力一。
 
 ## 机制
 

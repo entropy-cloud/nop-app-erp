@@ -35,7 +35,7 @@
 ### 关键风险/缺口
 
 - **AMIS 拖拽组件支持度**：roadmap §F13 line 326-328 明确要求「拖拽阶段切换（isWonStage 列禁止拖出，丢失列只读）」「拖拽变更状态」「拖拽调整」。AMIS 原生是否支持跨 crud 行拖拽需 Phase 0 PoC；若不支持，降级为 row-action「移动到阶段」按钮（非拖拽，但保留状态切换语义）
-- **AMIS timeline / calendar 原生组件**：Nop AMIS 库（`nop-entropy/nop-web/.../amis/`）是否包含 timeline/calendar 组件需 Phase 0 PoC；若不包含，需 custom JSON 组装（AMIS tpl + 数组 map）或引入第三方 AMIS 扩展
+- **AMIS timeline / calendar 原生组件**：Nop AMIS 库（`nop-entropy/nop-web/.../amis/` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->）是否包含 timeline/calendar 组件需 Phase 0 PoC；若不包含，需 custom JSON 组装（AMIS tpl + 数组 map）或引入第三方 AMIS 扩展
 - **Playwright 拖拽测试**：roadmap §测试策略 F13 line 404 明确「❌ 无自动测试策略；拖拽交互无法用标准 E2E 覆盖；建议：视觉效果用截图对比，拖拽用 Playwright `dragTo`（需 PoC）」。需 Phase 0 验证 Playwright `dragTo` 在 Nop AMIS 渲染下的可用性
 - **状态变更后端 mutation**：拖拽切换 stage/status 需后端 `@BizMutation` 支持（如 `ErpCrmLead__moveStage(leadId, targetStageId)` 针对 leadType=OPPORTUNITY 子集）。需核实既有 mutation 是否覆盖，若不覆盖需新增（轻量 BizModel delta，本计划范围内，见 Task Route）
 
@@ -128,17 +128,17 @@ Skill: `nop-frontend-dev`
 - Prereqs: Phase 0 Explore (a)+(d) 完成
 
 - [x] `Add`：CRM 商机看板（基于 ErpCrmLead leadType=OPPORTUNITY 子集）
-  - 实现：`module-crm/erp-crm-web/.../pages/ErpCrmLead/opportunity-kanban.page.yaml`（**NEW**）经 `service + each` 渲染 N 列 crud（每列从 ErpCrmStage 动态读取 stage，filter_leadType=OPPORTUNITY + filter_stageId=stageId）+ 卡片（code/companyName/expectedRevenue/expectedCloseDate/probability）+ row-action「移动到阶段」dialog 选目标 stage → 触发既有 `ErpCrmLead__moveStage` mutation（LeadProcessor 守卫 isWonStage/序列）。isWonStage 列只读（`visibleOn: ${!isWonStage}` 守卫隐藏移动按钮，后端 mutation 二次守卫）
+  - 实现：`module-crm/erp-crm-web/.../pages/ErpCrmLead/opportunity-kanban.page.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（**NEW**）经 `service + each` 渲染 N 列 crud（每列从 ErpCrmStage 动态读取 stage，filter_leadType=OPPORTUNITY + filter_stageId=stageId）+ 卡片（code/companyName/expectedRevenue/expectedCloseDate/probability）+ row-action「移动到阶段」dialog 选目标 stage → 触发既有 `ErpCrmLead__moveStage` mutation（LeadProcessor 守卫 isWonStage/序列）。isWonStage 列只读（`visibleOn: ${!isWonStage}` 守卫隐藏移动按钮，后端 mutation 二次守卫）
   - 状态变更：经既有 `ErpCrmLead__moveStage` mutation（Phase 0 (d) 核实，不需新增 BizModel delta）
   - 菜单接入：`erp-crm.action-auth.xml` 新增 `crm-opportunity-kanban` 菜单项（orderNo=105，归 `crm-lead` 分组）
   - Skill: `nop-frontend-dev`
 - [x] `Add`：CS 工单看板
-  - 实现：`module-cs/erp-cs-web/.../pages/ErpCsTicket/kanban.page.yaml`（**NEW**）含 6 列 crud（NEW/ASSIGNED/IN_PROGRESS/RESOLVED/CLOSED/CANCELLED 按 erp-cs/ticket-status 字典）+ SLA 超时卡片 🔴 标记（tpl `${deadlineDateTime && !isSlaCompleted ? "🔴" : ""}`）+ NEW 列 `bg-warning-subtle` 高亮（待分派闪烁语义）+ 按列状态动态暴露对应状态机 row-action（NEW→assign / ASSIGNED→start / IN_PROGRESS→resolve / RESOLVED→close 或 reopen）。CLOSED/CANCELLED 终态只读
+  - 实现：`module-cs/erp-cs-web/.../pages/ErpCsTicket/kanban.page.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（**NEW**）含 6 列 crud（NEW/ASSIGNED/IN_PROGRESS/RESOLVED/CLOSED/CANCELLED 按 erp-cs/ticket-status 字典）+ SLA 超时卡片 🔴 标记（tpl `${deadlineDateTime && !isSlaCompleted ? "🔴" : ""}`）+ NEW 列 `bg-warning-subtle` 高亮（待分派闪烁语义）+ 按列状态动态暴露对应状态机 row-action（NEW→assign / ASSIGNED→start / IN_PROGRESS→resolve / RESOLVED→close 或 reopen）。CLOSED/CANCELLED 终态只读
   - 状态变更：经既有 `assign`/`start`/`resolve`/`close`/`reopen` mutation（Phase 0 (d) 核实）
   - 菜单接入：`erp-cs.action-auth.xml` 新增 `cs-ticket-kanban` 菜单项（orderNo=105，归 `cs-ticket` 分组）
   - Skill: `nop-frontend-dev`
 - [x] `Add`：Project 任务看板
-  - 实现：`module-projects/erp-prj-web/.../pages/ErpPrjTask/kanban.page.yaml`（**NEW**，基于 Phase 0 (a) PoC 降级方案）含 4 列（TODO/IN_PROGRESS/DONE/BLOCKED）+ 优先级颜色（priority tpl：HIGH/URGENT=danger / MEDIUM=warning / LOW=default）+ BLOCKED 卡片必填阻塞原因（blockTask mutation dialog 收集 blockReason，后端 `ERR_TASK_BLOCK_REASON_REQUIRED` 守卫）+ 按列状态动态暴露状态机 row-action（TODO→startTask / IN_PROGRESS→completeTask 或 blockTask / BLOCKED→unblockTask）。DONE 列只读
+  - 实现：`module-projects/erp-prj-web/.../pages/ErpPrjTask/kanban.page.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（**NEW**，基于 Phase 0 (a) PoC 降级方案）含 4 列（TODO/IN_PROGRESS/DONE/BLOCKED）+ 优先级颜色（priority tpl：HIGH/URGENT=danger / MEDIUM=warning / LOW=default）+ BLOCKED 卡片必填阻塞原因（blockTask mutation dialog 收集 blockReason，后端 `ERR_TASK_BLOCK_REASON_REQUIRED` 守卫）+ 按列状态动态暴露状态机 row-action（TODO→startTask / IN_PROGRESS→completeTask 或 blockTask / BLOCKED→unblockTask）。DONE 列只读
   - 状态变更：经既有 `startTask`/`completeTask`/`blockTask`/`unblockTask` mutation（Phase 0 (d) 核实）
   - 菜单接入：`erp-prj.action-auth.xml` 新增 `prj-task-kanban` 菜单项（orderNo=205，归 `prj-task` 分组）
   - Skill: `nop-frontend-dev`
@@ -159,12 +159,12 @@ Skill: `nop-frontend-dev`
 - Prereqs: Phase 0 Explore (b) 完成
 
 - [x] `Add`：CRM 活动时间线
-  - 实现：`module-crm/erp-crm-web/.../pages/ErpCrmActivity/timeline.page.yaml`（**NEW**）经原生 `type: timeline`（Explore (b) 通过，assets/Timeline-Brcmgfvk.js）含纵向时间线（按 activityDate 倒序）+ 类型图标（CALL=📞/EMAIL=✉️/MEETING=👥/NOTE=📝 + 颜色）+ 时间 + 标题（含客户名）+ 详情（summary）。支持 leadId 过滤
+  - 实现：`module-crm/erp-crm-web/.../pages/ErpCrmActivity/timeline.page.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（**NEW**）经原生 `type: timeline`（Explore (b) 通过，assets/Timeline-Brcmgfvk.js）含纵向时间线（按 activityDate 倒序）+ 类型图标（CALL=📞/EMAIL=✉️/MEETING=👥/NOTE=📝 + 颜色）+ 时间 + 标题（含客户名）+ 详情（summary）。支持 leadId 过滤
   - 数据源：`ErpCrmActivity__findPage?filter_leadId=$lid&orderBy=activityDate DESC` + gql:selection 含 activityType/activityDate/summary/lead.companyName（**注：实体实际字段为 activityDate（DATE），非 plan 现状 baseline 提及的 occurredAt**，实现期裁决记录于 Closure）
   - 菜单接入：`erp-crm.action-auth.xml` 新增 `crm-activity-timeline` 菜单项（orderNo=220，归 `crm-campaign` 分组）
   - Skill: `nop-frontend-dev`
 - [x] `Add`：CS 活动日志时间线
-  - 实现：`module-cs/erp-cs-web/.../pages/ErpCsTicketAction/timeline.page.yaml`（**NEW**）经原生 `type: timeline` 含纵向操作时间线（按 createTime 倒序）+ 操作人 + 时间 + `[actionType] fromStatus → toStatus` 箭头渲染 + 操作内容 + filter_ticketId 筛选特定工单的操作历史
+  - 实现：`module-cs/erp-cs-web/.../pages/ErpCsTicketAction/timeline.page.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（**NEW**）经原生 `type: timeline` 含纵向操作时间线（按 createTime 倒序）+ 操作人 + 时间 + `[actionType] fromStatus → toStatus` 箭头渲染 + 操作内容 + filter_ticketId 筛选特定工单的操作历史
   - 数据源：`ErpCsTicketAction__findPage?filter_ticketId=$tid&orderBy=createTime DESC` + gql:selection 含 actionType/fromStatus/toStatus/operatorId/content/createTime（**注：实体实际字段为 createTime，非 plan 现状 baseline 提及的 operatedAt**，实现期裁决记录于 Closure）
   - 菜单接入：`erp-cs.action-auth.xml` 新增 `cs-action-log` 菜单项（orderNo=115，归 `cs-ticket` 分组，独立菜单）
   - Skill: `nop-frontend-dev`
@@ -184,12 +184,12 @@ Skill: `nop-frontend-dev`
 - Prereqs: Phase 0 Explore (b) 完成
 
 - [x] `Add`：CRM 活动日历
-  - 实现：`module-crm/erp-crm-web/.../pages/ErpCrmActivity/calendar.page.yaml`（**NEW**）经原生 `type: calendar`（Explore (b) 通过，assets/Calendar-BRmv1Joe.js）含月视图 + 活动条目（schedules: [{title, start, end, color}]）+ 类型颜色（CALL/EMAIL/MEETING/NOTE 着色）+ 支持 leadId 过滤
+  - 实现：`module-crm/erp-crm-web/.../pages/ErpCrmActivity/calendar.page.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（**NEW**）经原生 `type: calendar`（Explore (b) 通过，assets/Calendar-BRmv1Joe.js）含月视图 + 活动条目（schedules: [{title, start, end, color}]）+ 类型颜色（CALL/EMAIL/MEETING/NOTE 着色）+ 支持 leadId 过滤
   - 数据源：`ErpCrmActivity__findPage?filter_leadId=$lid&orderBy=activityDate ASC` + adaptor 按 activityDate 映射 schedules（**注：实体实际字段为 activityDate（DATE），非 plan 现状 baseline 提及的 scheduledAt**，实现期裁决记录于 Closure）
   - 菜单接入：`erp-crm.action-auth.xml` 新增 `crm-activity-calendar` 菜单项（orderNo=225，归 `crm-campaign` 分组）
   - Skill: `nop-frontend-dev`
 - [x] `Add`：HR 团队休假日历
-  - 实现：`module-hr/erp-hr-web/.../pages/ErpHrLeaveRequest/team-vacation-calendar.page.yaml`（**NEW**）经 custom `type: table`（Explore (b) 矩阵部分降级：原生 calendar 不支持行=员工、列=日期范式）含月矩阵（行=员工，列=日期）+ 休假类型颜色编码块（ANNUAL=蓝/SICK=黄/PERSONAL=橙/MARRIAGE=粉/MATERNITY=紫/FUNERAL=灰/COMPENSATORY=青）+ 同日多员工休假自然可视化（多色块叠加 = 冲突检测）+ 周末列高亮 + 月份选择器 + 图例。仅展示 status=APPROVED 休假
+  - 实现：`module-hr/erp-hr-web/.../pages/ErpHrLeaveRequest/team-vacation-calendar.page.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（**NEW**）经 custom `type: table`（Explore (b) 矩阵部分降级：原生 calendar 不支持行=员工、列=日期范式）含月矩阵（行=员工，列=日期）+ 休假类型颜色编码块（ANNUAL=蓝/SICK=黄/PERSONAL=橙/MARRIAGE=粉/MATERNITY=紫/FUNERAL=灰/COMPENSATORY=青）+ 同日多员工休假自然可视化（多色块叠加 = 冲突检测）+ 周末列高亮 + 月份选择器 + 图例。仅展示 status=APPROVED 休假
   - 数据源：`ErpHrLeaveRequest__findPage?filter_status=APPROVED&orderBy=startDate ASC` + adaptor 按月解析 + 按 employeeId 分组建矩阵（实体名 ErpHrLeaveRequest，非 ErpHrLeave）
   - 菜单接入：`erp-hr.action-auth.xml` 新增 `hr-team-vacation-calendar` 菜单项（orderNo=405，归 `hr-leave` 分组）
   - Skill: `nop-frontend-dev`

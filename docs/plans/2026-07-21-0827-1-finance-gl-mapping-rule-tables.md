@@ -12,7 +12,7 @@
 
 ### 已落地的业财一体基线（不改）
 
-- **三层过账引擎**：`IErpFinPostingBiz` Facade（SYNC/ASYNC 模式 + posted 标志兜底）+ `ErpFinPostingProcessor` + `ErpFinAcctDocRegistry`（`module-finance/erp-fin-service/.../posting/ErpFinAcctDocRegistry.java:28`，使用 `EnumMap<ErpFinBusinessType, ...>` + setter injection `setProviders`，**非** `@Inject List` 字段也**非** `ImmutableMap` —— 容器按类型收集后经 setter 注入，运行时 O(1) Map 查找）。
+- **三层过账引擎**：`IErpFinPostingBiz` Facade（SYNC/ASYNC 模式 + posted 标志兜底）+ `ErpFinPostingProcessor` + `ErpFinAcctDocRegistry`（`module-finance/erp-fin-service/.../posting/ErpFinAcctDocRegistry.java:28` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->，使用 `EnumMap<ErpFinBusinessType, ...>` + setter injection `setProviders`，**非** `@Inject List` 字段也**非** `ImmutableMap` —— 容器按类型收集后经 setter 注入，运行时 O(1) Map 查找）。
 - **凭证模板表**：`ErpFinVoucherTemplate`（businessType + 凭证字 + 多账套）+ `ErpFinVoucherTemplateLine`（lineNo/memo/**accountKey** VARCHAR(50)/dcDirection/amountKey）。`accountKey` 字段存在（`module-finance/model/app-erp-finance.orm.xml:491`），但**仅在模板驱动路径**（`ErpFinTemplateAcctDocProvider.java:90`）+ 测试种子数据（`TestErpFinPostingService.java:290-291` 使用 `"INPUT_TAX"/"AP"` 字面量）中出现。
 - **实际 Provider 凭证生成流**（关键 —— 与本计划直接相关）：
   ```
@@ -24,21 +24,21 @@
   ErpFinPostingProcessor.translateFactsForSchema(facts, sourceSchemaId, targetSchemaId, context) [line 578]
      → 经 SubjectMappingResolver.resolveMappings → 跨账套 subjectId 转换
   ```
-- **`IErpFinAcctDocProvider` 实际签名**（`module-finance/erp-fin-service/.../posting/IErpFinAcctDocProvider.java:16,26`）：
+- **`IErpFinAcctDocProvider` 实际签名**（`module-finance/erp-fin-service/.../posting/IErpFinAcctDocProvider.java:16,26` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->）：
   - `Set<ErpFinBusinessType> getSupportedBusinessTypes()`
   - `List<VoucherFact> createFacts(PostingEvent event, AcctDocContext ctx)` —— **非** `createFacts(billData, acctSchema) → List<VoucherLine>`。
-- **`VoucherFact` 已存在 `accountKey` 字段**（关键 —— 与本计划直接相关；`module-finance/erp-fin-service/.../posting/VoucherFact.java:18,77-83`）：`private String accountKey;` + getter/setter。该字段被既有代码使用：
+- **`VoucherFact` 已存在 `accountKey` 字段**（关键 —— 与本计划直接相关；`module-finance/erp-fin-service/.../posting/VoucherFact.java:18,77-83` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->）：`private String accountKey;` + getter/setter。该字段被既有代码使用：
   - `BankReconAdjAcctDocProvider.java:77`（**生产 Provider**）`f.setAccountKey(accountKey)` —— 银行对账调整凭证生成时设置 accountKey（如 `"ADJ_BANK_PAID"` / `"BANK_PAID"`）。
   - `ErpFinTemplateAcctDocProvider.java:90` —— 模板驱动路径从 `ErpFinVoucherTemplateLine.accountKey` 复制到 `VoucherFact`。
   - `ErpFinPostingProcessor.translateFactsForSchema:602` —— 跨账套 fact 复制时同步传播 accountKey（translated copy 仍保留）。
   - **既有 accountKey 字段没有任何消费者**（grep 全仓 `getAccountKey()` 调用仅 `Processor:602` 自我传播，无 resolver / lookup 使用）—— A1 是首个消费者。
-- **`PurAcctDocProvider` 实际行为**（`module-purchase/erp-pur-service/.../posting/PurAcctDocProvider.java`）：
+- **`PurAcctDocProvider` 实际行为**（`module-purchase/erp-pur-service/.../posting/PurAcctDocProvider.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->）：
   - **直接硬编码最终 `subjectCode` 常量**（line 42-46）：`SUBJECT_PURCHASE="1403"`/`SUBJECT_INPUT_VAT="2221"`/`SUBJECT_ACCOUNTS_PAYABLE="2202"`/`SUBJECT_BANK_DEPOSIT="1002"`/`SUBJECT_INVENTORY="1401"`。
   - `createFacts` line 60-77：按 businessType（AP_INVOICE/PURCHASE_INPUT/PAYMENT）switch，各分支 `facts.add(fact(SUBJECT_X, "名称", DC_X, amount, event))` 直接生成 `VoucherFact` with 完整 subjectCode + subjectName。
   - **`accountKey` 在 PurAcctDocProvider 中 0 处使用**（与全仓其他 Provider 一致 —— 仅 BankReconAdj 和 Template 路径使用）。
-- **跨账套映射机制已存在**（关键重叠点）：`ErpMdSubjectMapping` 实体（`module-master-data/model/app-erp-master-data.orm.xml:944-981`）+ `SubjectMappingResolver`（`module-master-data/erp-md-dao/.../SubjectMappingResolver.java`）+ `ErpFinPostingProcessor.subjectMappingResolver` 字段（line 105）+ `translateFactsForSchema` 调用（line 578-586）。该机制是 **post-resolution 的跨账套 subjectId 转换**（sourceSubjectId → targetSchemaId.targetSubjectId），**非** pre-resolution 的多维业务规则匹配。
+- **跨账套映射机制已存在**（关键重叠点）：`ErpMdSubjectMapping` 实体（`module-master-data/model/app-erp-master-data.orm.xml:944-981`）+ `SubjectMappingResolver`（`module-master-data/erp-md-dao/.../SubjectMappingResolver.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->）+ `ErpFinPostingProcessor.subjectMappingResolver` 字段（line 105）+ `translateFactsForSchema` 调用（line 578-586）。该机制是 **post-resolution 的跨账套 subjectId 转换**（sourceSubjectId → targetSchemaId.targetSubjectId），**非** pre-resolution 的多维业务规则匹配。
 - **多账套支持**：`ErpMdSubject` 隶属 `ErpMdAcctSchema`（line 810/867）；`AcctDocContext.getAcctSchemaId()` 提供 AcctSchema 维度。
-- **错误码既有文件**：`module-finance/erp-fin-service/.../posting/ErpFinPostingErrors.java`（posting 专用，含 `ERR_SUBJECT_NOT_FOUND` 用于 `code == null` 或 `findByCode` 返回 null —— `ErpFinPostingProcessor.java:556,562`），与 `ErpFinErrors.java`（finance 通用错误）分离。
+- **错误码既有文件**：`module-finance/erp-fin-service/.../posting/ErpFinPostingErrors.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（posting 专用，含 `ERR_SUBJECT_NOT_FOUND` 用于 `code == null` 或 `findByCode` 返回 null —— `ErpFinPostingProcessor.java:556,562`），与 `ErpFinErrors.java`（finance 通用错误）分离。
 
 ### 待深化差距（A1 范围 —— 重新框定）
 
@@ -121,12 +121,12 @@ Skill: `nop-backend-dev`
 - Prereqs: deepening-roadmap.md A1 todo + posting.md §科目映射概念已文档化
 
 - [x] `Explore` (a)：既有 Provider 的 `createFacts` 实际签名 + `VoucherFact` 字段集 + `resolveSubjects` 既有钩子点 + 既有 accountKey 生产者清单。
-  - 核实范围：读 `module-finance/erp-fin-service/.../posting/IErpFinAcctDocProvider.java` + `VoucherFact.java`（确认 accountKey 字段已存在 —— per Current Baseline 引用 `VoucherFact:18,77-83`） + `ErpFinPostingProcessor.resolveSubjects` line 542-570 + `translateFactsForSchema` line 578-602；至少 3 个 Provider 抽样阅读 createFacts 实现（PurAcctDocProvider + InvAcctDocProvider + SalAcctDocProvider）。
+  - 核实范围：读 `module-finance/erp-fin-service/.../posting/IErpFinAcctDocProvider.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> + `VoucherFact.java`（确认 accountKey 字段已存在 —— per Current Baseline 引用 `VoucherFact:18,77-83`） + `ErpFinPostingProcessor.resolveSubjects` line 542-570 + `translateFactsForSchema` line 578-602；至少 3 个 Provider 抽样阅读 createFacts 实现（PurAcctDocProvider + InvAcctDocProvider + SalAcctDocProvider）。
   - 输出：(1) 实际签名对照表（vs posting.md 概念签名）；(2) `VoucherFact` 当前字段清单（**确认 accountKey 字段已存在 + 既有 setter 调用点清单**：BankReconAdj + Template + Processor:602 传播 + 测试种子）；(3) resolveSubjects 钩子插入点裁决 —— 是在 fact 已生成后 + resolveSubjects 调用前插入覆盖逻辑，还是在 resolveSubjects 内部分支；(4) **既有 accountKey 生产者的消费裁决**：BankReconAdj 设置的 `"ADJ_BANK_PAID"`/`"BANK_PAID"` 是否需要 A1 resolver 提供规则（默认不提供 → resolver 返回 null → 走 Provider 既有 fallback，行为不变，仅记录 INFO 日志）。
   - **执行结论**：核实全部对齐 Current Baseline。`IErpFinAcctDocProvider.createFacts(PostingEvent, AcctDocContext) → List<VoucherFact>` 签名一致；`VoucherFact.accountKey` 已存在（VoucherFact.java:18,77-83）；3 既有生产者清单全部经核实：BankReconAdjAcctDocProvider:61,62,66,67（BANK_RECV/ADJ_BANK_RECV/ADJ_BANK_PAID/BANK_PAID）+ ErpFinTemplateAcctDocProvider:90（复制 template line accountKey）+ Processor.translateFactsForSchema:602（信息性传播）。PurAcctDocProvider 中 0 处 accountKey 使用（确认）。BankReconAdj/Template 不强制 A1 提供规则（resolver 空匹配 → 走 Provider 既有 fallback）。插入点裁决：在 `resolveSubjects` 内部开头（既有 code→subject 查找之前）插入覆盖钩子，最小侵入。
   - Skill: `nop-backend-dev`
 - [x] `Explore` (b)：Nop 平台进程内缓存 + 主动失效的标准范式 + ChangeLog 复用。
-  - 核实范围：`../nop-entropy/docs-for-ai/02-core-guides/` + `04-reference/common-java-helpers.md` 的 cache 相关 helper；既有项目内缓存使用样例（grep `ConcurrentHashMap` / `@PostConstruct` 在 finance service）；既有 ChangeLog 自动审计机制是否覆盖 ErpFinGlMappingRule CRUD（运维改规则后能否追溯）。
+  - 核实范围：`../nop-entropy/docs-for-ai/02-core-guides/` + `../nop-entropy/docs-for-ai/04-reference/common-java-helpers.md` 的 cache 相关 helper；既有项目内缓存使用样例（grep `ConcurrentHashMap` / `@PostConstruct` 在 finance service）；既有 ChangeLog 自动审计机制是否覆盖 ErpFinGlMappingRule CRUD（运维改规则后能否追溯）。
   - 输出：缓存策略选择（平台 cache helper vs 自实现 ConcurrentHashMap + TTL）+ ChangeLog 覆盖范围确认。
   - **执行结论**：选定自实现 `ConcurrentHashMap` + `@PostConstruct` eager load（对齐 `ErpFinAcctDocRegistry` 既有范式 + `SubjectMappingResolver` dao 层直查 IDaoProvider 风格）；TTL 配置项作降级备用。ChangeLog 覆盖：实体 tagSet 含 `audit,audit-save` 即自动复用平台 NopSysChangeLog（与 ErpFinVoucherTemplate 同范式，见 `TestErpFinVoucherTemplateAuditLog`）。
   - Skill: `nop-backend-dev`
@@ -159,7 +159,7 @@ Exit Criteria:
 ### Phase 1 — ORM 实体 + DAO + Meta + i18n + account-key 字典
 
 Status: completed
-Targets: `module-finance/model/app-erp-finance.orm.xml`（追加实体）+ `module-finance/erp-fin-meta/.../_vfs/dict/erp-fin/account-key.dict.yaml`（**NEW**）+ 增量 codegen
+Targets: `module-finance/model/app-erp-finance.orm.xml`（追加实体）+ `module-finance/erp-fin-meta/.../_vfs/dict/erp-fin/account-key.dict.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（**NEW**）+ 增量 codegen
 Skill: `nop-backend-dev`
 
 - Item Types: `Add-heavy | Decision`
@@ -201,7 +201,7 @@ Exit Criteria:
 ### Phase 2 — GlMappingResolver 解析引擎 + VoucherFact.accountKey + resolveSubjects 钩子 + 试点 Provider 接入
 
 Status: completed
-Targets: `module-finance/erp-fin-service/.../posting/IErpFinGlMappingResolver.java`（**NEW**）+ `ErpFinGlMappingResolver.java`（**NEW**）+ `ErpFinPostingProcessor.resolveSubjects`（追加覆盖钩子，消费既有 `VoucherFact.accountKey` 不修改字段定义）+ `module-purchase/erp-pur-service/.../PurAcctDocProvider.java`（试点接入）+ 种子 SQL
+Targets: `module-finance/erp-fin-service/.../posting/IErpFinGlMappingResolver.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（**NEW**）+ `ErpFinGlMappingResolver.java`（**NEW**）+ `ErpFinPostingProcessor.resolveSubjects`（追加覆盖钩子，消费既有 `VoucherFact.accountKey` 不修改字段定义）+ `module-purchase/erp-pur-service/.../PurAcctDocProvider.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（试点接入）+ 种子 SQL
 Skill: `nop-backend-dev`
 
 - Item Types: `Add-heavy | Decision | Proof`
@@ -211,7 +211,7 @@ Skill: `nop-backend-dev`
   - 接口路径：`module-finance/erp-fin-dao/src/main/java/app/erp/fin/dao/api/IErpFinGlMappingResolver.java`（dao 模块暴露，便于 ErpFinPostingProcessor 跨模块注入 + 未来跨工程复用）
   - 接口签名：`String resolveSubjectCode(String businessType, String accountKey, GlMappingDimensions dimensions, Long acctSchemaId)` → 返回 `targetSubjectCode`；空匹配返回 `null`（不抛异常 per Phase 0 Decision）。
   - `GlMappingDimensions` DTO 路径：`module-finance/erp-fin-dao/src/main/java/app/erp/fin/dao/dto/GlMappingDimensions.java`（partnerId/materialId/warehouseId/departmentId/projectId 五维；resolver 内部 lookup 转换为 group/category 维度）。
-  - 实现路径：`module-finance/erp-fin-service/.../posting/ErpFinGlMappingResolver.java`
+  - 实现路径：`module-finance/erp-fin-service/.../posting/ErpFinGlMappingResolver.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->
   - 实现要点：`@PostConstruct` eager load 全表 → `ConcurrentHashMap<(orgId, businessType, accountKey), List<Rule>>`；`resolve` 在索引内按 (priority DESC, 具体度 DESC) 排序匹配第一个；维度具体度计算时先经 `@Inject IErpMdMaterialBiz` + `IErpMdPartnerBiz`（如有 partnerGroupId 字段）将业务输入扩展到 category/group；空匹配返回 null。
   - 缓存失效：`@BizMutation` 末尾在 `ErpFinGlMappingRuleBizModel` 的 save/delete/update/deleteById 标准方法后调用 `resolver.invalidateCache()`。
   - 配置门控：`erp-fin.gl-mapping.cache-enabled=false` 时 `resolve` 每次查 DB。
@@ -235,12 +235,12 @@ Skill: `nop-backend-dev`
   - **执行备注**：缓存失效采用 `txn().afterCommit(...)` post-commit 回调（在 `defaultPrepareSave/Update/Delete` 钩子内注册），保证只在事务成功提交后失效，避免失败回滚后缓存与库不一致（对齐 `nop-backend-dev` skill 事务后回调范式）。`IErpFinGlMappingRuleBiz` 接口扩展 `findApplicableRules` + `refreshCache` 方法声明。
   - Skill: `nop-backend-dev`
 - [x] `Add`：错误码 `ERR_GL_MAPPING_NOT_FOUND`
-  - 路径：`module-finance/erp-fin-service/.../posting/ErpFinPostingErrors.java`（既有文件追加常量；与既有 `ERR_SUBJECT_NOT_FOUND` 同位置 —— 独立审查 ses_07dea409affe Major 3 反馈）。
+  - 路径：`module-finance/erp-fin-service/.../posting/ErpFinPostingErrors.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（既有文件追加常量；与既有 `ERR_SUBJECT_NOT_FOUND` 同位置 —— 独立审查 ses_07dea409affe Major 3 反馈）。
   - i18n 中文描述：`GL 映射规则缺失: businessType={} accountKey={} dimensions={}`。
   - 仅在 `erp-fin.gl-mapping.strict-mode=true` 时由 resolver 抛出（默认 false per Phase 0 Decision）。
   - Skill: `nop-backend-dev`
 - [x] `Add`：试点接入 `PurAcctDocProvider` 的 AP_INVOICE 三行 fact
-  - 改造文件：`module-purchase/erp-pur-service/.../posting/PurAcctDocProvider.java`
+  - 改造文件：`module-purchase/erp-pur-service/.../posting/PurAcctDocProvider.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->
   - 改造范围：仅 AP_INVOICE 分支（line 62-68）的 3 行 fact 增加 `fact.setAccountKey("PURCHASE"/"INPUT_VAT"/"ACCOUNTS_PAYABLE")` 一行（业务语义命名 per Phase 0 Decision）；既有 SUBJECT_* 常量保留作为 fallback（规则表无匹配时仍走既有）。
   - 改造方式：在 `fact(SUBJECT_PURCHASE, "在途物资", ...)` 工厂方法内或调用后追加 `.setAccountKey("PURCHASE")`（与 SUBJECT_PURCHASE 对齐）；其他 businessType（PURCHASE_INPUT/PAYMENT）保留既有不接入。
   - **执行备注**：fact 工厂方法签名扩展加 accountKey 参数；PURCHASE_RETURN/PAYMENT 分支传 null（保持既有行为）。常量 `ACCOUNT_KEY_PURCHASE="PURCHASE"` 等加在 SUBJECT_* 常量段后。TestErpPurInvoicePosting 既有 2 测试全绿（行为不变证明：无规则时 resolver miss → 保留 Provider 既有 SUBJECT_*）。

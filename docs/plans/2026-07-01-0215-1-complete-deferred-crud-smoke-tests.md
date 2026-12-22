@@ -58,7 +58,7 @@
 ## Infrastructure And Config Prereqs
 
 - 无新增基础设施。H2 内存库（各 `-app` 模块已含 `quarkus-jdbc-h2`；`-service` 测试 `@NopTestConfig(localDb=true)` 强制 H2）。
-- codegen 入口（已存在）：`module-manufacturing/erp-mfg-codegen/.../ErpMfgCodeGen.java`、`module-cs/erp-cs-codegen/.../ErpCsCodeGen.java`。regen 通过运行对应 codegen 测试类（Maven test 触发）。
+- codegen 入口（已存在）：`module-manufacturing/erp-mfg-codegen/.../ErpMfgCodeGen.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->、`module-cs/erp-cs-codegen/.../ErpCsCodeGen.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->。regen 通过运行对应 codegen 测试类（Maven test 触发）。
 - 字典文件直接创作于 `module-master-data/erp-md-meta/src/main/resources/_vfs/dict/erp-md/`（字典非 codegen 产物，与现有 16 个 `.dict.yaml` 同级手写）。
 - 无回滚脚本需求（模型改动为纯新增 1 字典文件 + 删除 2 死实体声明；若 regen 出现非预期差异，`git` 可回退源 orm 与生成物）。
 

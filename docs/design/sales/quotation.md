@@ -8,7 +8,7 @@
 
 - 本模块负责：报价单创建/审批/发送客户/客户确认/转订单/过期管理。
 - **与 CRM 的边界**：CRM 管线索→商机→转化时调用 `IErpSalQuotationBiz` 创建报价单。报价单的后续生命周期属 sales 域。
-- **与 sales 订单的边界**：报价单客户确认后转为 `ErpSalOrder`，走 `sales/state-machine.md` 订单状态机。
+- **与 sales 订单的边界**：报价单客户确认后转为 `ErpSalOrder`，走 `docs/design/sales/state-machine.md` 订单状态机。
 
 ## 设计依据
 

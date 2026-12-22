@@ -1,3 +1,4 @@
+<!-- timeliness: allow reason="规范性机制文档内嵌 gotcha/演进时间线，与机制正文强耦合；历史条目经 WI17 盘点豁免，时间线正文不可迁移（迁移会断开机制上下文）" -->
 # Flux 集成已知设计陷阱（Gotchas Catalog）
 
 > 维护目的：记录 nop-app-erp 与 nop-chaos-flux 集成过程中发现的"看起来是 bug 实则是设计怪味"的坑，避免后续开发者重复踩坑。
@@ -12,8 +13,8 @@
 开发者在 `<queryForm mode="horizontal">` 设置后，发现表单 label 仍渲染在控件上方（`label-top`），不是同行右对齐（`label-left`），以为是 bug。
 
 ### 根因（已定位）
-- `nop-chaos-flux/.../crud-schema.ts` 的 `CrudQueryFormConfig.mode` 字段类型是 `'manual' | 'auto'`，**语义是 autoGenerateQueryFilter 的生成模式，与 label 位置无关**。
-- `nop-chaos-flux/.../data-schema-validation.ts:23` 才是真正决定渲染表单 mode 的地方：
+- `nop-chaos-flux/.../crud-schema.ts` <!-- doc-ref: example reason="缩略显示路径" --> <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> 的 `CrudQueryFormConfig.mode` 字段类型是 `'manual' | 'auto'`，**语义是 autoGenerateQueryFilter 的生成模式，与 label 位置无关**。
+- `nop-chaos-flux/.../data-schema-validation.ts:23` <!-- doc-ref: example reason="缩略显示路径" --> 才是真正决定渲染表单 mode 的地方：
   ```js
   mode: queryForm.layout === 'horizontal' ? 'horizontal' : 'normal',
   ```
@@ -59,7 +60,7 @@
 手写 `*.page.yaml`（整页直写、无 `x:gen-extends` 的 complex 路径页）中按 AMIS 习惯写的按钮不工作：点击 `actionType: ajax` + `api` 按钮无任何网络请求、无报错、无反馈；`actionType: dialog` 按钮点击不弹窗；`onEvent: after-success` 刷新链不执行；`visibleOn`/`disabledOn` 条件显隐/禁用永不生效。导出 JSON 中这些属性原样保留（`actionType`/`api`/`onEvent`/`visibleOn`/`disabledOn`），flux 门禁报 unknown-property warning，但页面渲染正常——静默惰性，极难察觉。
 
 ### 根因
-flux button renderer 仅声明 `onClick` 一个事件字段（`nop-chaos-flux/packages/flux-renderers-basic/src/basic-renderer-definitions.ts` button `fields`），AMIS 风格属性不是声明字段 → 编译期分类 unknown 丢弃，不生成 eventPlan（`flux-compiler/src/schema-compiler/node-compiler.ts:171` 仅 `kind === 'event'` 进 `rawEventPlans`）→ `button.tsx:227` 的 `handleClick` 执行 `props.events.onClick?.()` 为空。AMIS→flux 的唯一转换点 `page_simple.xpl`（nop-web）只服务 view.xml GenPage 路径，手写复杂页不经它。迁移指南 `flux-guide/09-amis-migration.md` 的转换表（ajax→`{action:'ajax', confirmText, args}`、dialog→openDialog、onEvent→then 链、visibleOn→visible、disabledOn→disabled）须由**页面作者或生成器**执行。
+flux button renderer 仅声明 `onClick` 一个事件字段（`nop-chaos-flux/packages/flux-renderers-basic/src/basic-renderer-definitions.ts` button `fields`），AMIS 风格属性不是声明字段 → 编译期分类 unknown 丢弃，不生成 eventPlan（`flux-compiler/src/schema-compiler/node-compiler.ts:171` 仅 `kind === 'event'` 进 `rawEventPlans`）→ `button.tsx:227` 的 `handleClick` 执行 `props.events.onClick?.()` 为空。AMIS→flux 的唯一转换点 `page_simple.xpl`（nop-web）只服务 view.xml GenPage 路径，手写复杂页不经它。迁移指南 ../nop-chaos-flux/flux-guide/09-amis-migration.md 的转换表（ajax→`{action:'ajax', confirmText, args}`、dialog→openDialog、onEvent→then 链、visibleOn→visible、disabledOn→disabled）须由**页面作者或生成器**执行。
 
 ### 现行 workaround
 手写页一律用 flux 原生 Action Algebra（本仓 6 个手写复杂页〔8 个页面文件，含 2 页 flux.yaml 孪生〕的**被服务内容**已于 2026-10-05 全量迁移，plan `2026-10-05-0400-1`；其中 period-close-wizard 与 visit-wizard 的被服务文件是同名 `main.flux.yaml` 孪生——见下方「孪生遮蔽」——两页的 page.yaml 为非服务 legacy，已同步改写保持一致）：
@@ -116,7 +117,7 @@ AMIS `actionType: download` + `api:{url,method,responseType,data}` → flux 内�
 ### 关联代码
 - `nop-chaos-flux/packages/flux-renderers-basic/src/button.tsx:227`（handleClick 仅执行 events.onClick）
 - `nop-chaos-flux/packages/flux-compiler/src/schema-compiler/node-compiler.ts:171`（event 字段分类）
-- `nop-entropy/nop-frontend-support/nop-web/.../flux-web/page_simple.xpl:15-28`（唯一 AMIS 转换点，仅 GenPage 路径）
+- `nop-entropy/nop-frontend-support/nop-web/.../flux-web/page_simple.xpl:15-28` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（唯一 AMIS 转换点，仅 GenPage 路径）
 - 本仓迁移范围：disposal-wizard / lead-conversion / period-close-wizard / stock-take-flow / visit-wizard / ErpSysNotification-inbox（pda-stock-take 随 plan `2026-10-05-0400-2` 重构迁移）
 - 运行时证据：`_tmp/2026-10-05-0400-1-probe/`（服务端日志零请求实锤 + 迁移后复验）
 

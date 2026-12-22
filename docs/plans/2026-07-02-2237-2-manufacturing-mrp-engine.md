@@ -66,7 +66,7 @@
 ### Phase 1 — 需求整合 + 库存可用量 + BOM 多级展开净需求 + 测试
 
 Status: completed
-Targets: `module-manufacturing/erp-mfg-service/.../entity/ErpMfgMrpPlanBizModel.java`(扩)、`IErpMfgMrpPlanBiz.java`(扩)、`MrpEngine.java`(新)、`DemandAggregator.java`(新)、`erp-mfg-service/pom.xml`(加 sales-dao 依赖)、`ErpMfgErrors.java`(扩)、`ErpMfgConstants.java`(扩)、beans.xml
+Targets: `module-manufacturing/erp-mfg-service/.../entity/ErpMfgMrpPlanBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->(扩)、`IErpMfgMrpPlanBiz.java`(扩)、`MrpEngine.java`(新)、`DemandAggregator.java`(新)、`erp-mfg-service/pom.xml`(加 sales-dao 依赖)、`ErpMfgErrors.java`(扩)、`ErpMfgConstants.java`(扩)、beans.xml
 Skill: `nop-backend-dev`
 
 - Item Types: `Add | Decision | Proof`
@@ -90,7 +90,7 @@ Exit Criteria:
 ### Phase 2 — 计划订单释放（转采购订单 + 转工单）+ 端到端 + 文档/日志
 
 Status: completed
-Targets: `module-manufacturing/erp-mfg-service/.../entity/ErpMfgMrpPlanLineBizModel.java`(扩)、`IErpMfgMrpPlanLineBiz.java`(扩)、`MrpReleaseService.java`(新)、`erp-mfg-service/pom.xml`(加 purchase-dao 依赖)、`docs/logs/2026/{执行当日}.md`、`docs/backlog/extended-roadmap.md`、`docs/design/manufacturing/mrp.md`(偏离补注)
+Targets: `module-manufacturing/erp-mfg-service/.../entity/ErpMfgMrpPlanLineBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->(扩)、`IErpMfgMrpPlanLineBiz.java`(扩)、`MrpReleaseService.java`(新)、`erp-mfg-service/pom.xml`(加 purchase-dao 依赖)、`docs/logs/2026/{执行当日}.md`、`docs/backlog/extended-roadmap.md`、`docs/design/manufacturing/mrp.md`(偏离补注)
 Skill: `nop-backend-dev`
 
 - Item Types: `Add | Decision | Proof`

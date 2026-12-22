@@ -89,7 +89,7 @@ Exit Criteria:
 ### Phase 2 — 工单状态机（10 态迁移 + 审批三轴）+ 齐套校验 + 测试
 
 Status: completed
-Targets: `module-manufacturing/erp-mfg-service/.../entity/ErpMfgWorkOrderBizModel.java`(扩)、`IErpMfgWorkOrderBiz.java`(扩)、`WorkOrderStateMachine.java`(新)、`KitAvailabilityChecker.java`(新)、`ErpMfgErrors.java`(扩)、`ErpMfgConstants.java`(扩)、beans.xml
+Targets: `module-manufacturing/erp-mfg-service/.../entity/ErpMfgWorkOrderBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->(扩)、`IErpMfgWorkOrderBiz.java`(扩)、`WorkOrderStateMachine.java`(新)、`KitAvailabilityChecker.java`(新)、`ErpMfgErrors.java`(扩)、`ErpMfgConstants.java`(扩)、beans.xml
 Skill: `nop-backend-dev`
 
 - Item Types: `Add | Decision | Proof`
@@ -113,7 +113,7 @@ Exit Criteria:
 ### Phase 3 — 领料（MaterialIssue 确认 → 出库移动单 + 材料成本回写）+ 测试
 
 Status: completed
-Targets: `module-manufacturing/erp-mfg-service/.../entity/ErpMfgMaterialIssueBizModel.java`(扩)、`IErpMfgMaterialIssueBiz.java`(扩)、`MaterialIssueProcessor.java`(新)、beans.xml
+Targets: `module-manufacturing/erp-mfg-service/.../entity/ErpMfgMaterialIssueBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->(扩)、`IErpMfgMaterialIssueBiz.java`(扩)、`MaterialIssueProcessor.java`(新)、beans.xml
 Skill: `nop-backend-dev`
 
 - Item Types: `Add | Decision | Proof`
@@ -135,7 +135,7 @@ Exit Criteria:
 ### Phase 4 — 报工 + 完工入库 + 成本归集 + 质检钩子 + 端到端 + 文档/日志
 
 Status: completed
-Targets: `module-manufacturing/erp-mfg-service/.../entity/ErpMfgJobCardBizModel.java`(扩)、`IErpMfgJobCardBiz.java`(扩)、`ErpMfgWorkOrderBizModel.java`(扩 reportCompletion)、`WorkOrderCompletionService.java`(新)、`ErpMfgConfigs.java`(扩)、`docs/logs/2026/{执行当日}.md`、`docs/backlog/extended-roadmap.md`、`docs/design/manufacturing/state-machine.md`(偏离补注)
+Targets: `module-manufacturing/erp-mfg-service/.../entity/ErpMfgJobCardBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->(扩)、`IErpMfgJobCardBiz.java`(扩)、`ErpMfgWorkOrderBizModel.java`(扩 reportCompletion)、`WorkOrderCompletionService.java`(新)、`ErpMfgConfigs.java`(扩)、`docs/logs/2026/{执行当日}.md`、`docs/backlog/extended-roadmap.md`、`docs/design/manufacturing/state-machine.md`(偏离补注)
 Skill: `nop-backend-dev`
 
 - Item Types: `Add | Decision | Proof`

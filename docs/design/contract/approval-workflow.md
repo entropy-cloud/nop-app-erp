@@ -1,3 +1,4 @@
+<!-- timeliness: allow reason="规范性机制文档内嵌 gotcha/演进时间线，与机制正文强耦合；历史条目经 WI17 盘点豁免，时间线正文不可迁移（迁移会断开机制上下文）" -->
 # 合同审批工作流设计
 
 ## 目的
@@ -189,7 +190,7 @@
 - **D2 角色→用户解析**：approverRole 视为 nop-auth **roleName**（`nop_auth_role.csv` 冻结词表语义）→ NopAuthRole.roleName 匹配 → NopAuthUserRole 成员 → 确定序最小 userId 落 approverId；无命中留空（手工指定）。
 - **D3 驳回超限锁定**：派生计数 = (contractId, approvalOrder) 组 REJECTED 记录数 vs `erp-ct.approval-max-retries`（默认 3）——计数 ≥ 上限后 approve/reject/resubmit 均拒（`ERR_CT_APPROVAL_LOCKED`，锁定需强制升级）+ 锁定时刻 best-effort 派发 `ct.approval-locked` 升级通知（经办人）。
 - **D7 驳回重提**：`resubmit(contractId)`（@BizMutation）——合同 NEGOTIATION + 最新轮次含 REJECTED → 对驳回节点及其后续节点**追加新 ApprovalRecord 行**（首 PENDING 其余 WAITING，REJECTED 历史保留，已 APPROVED 节点不动）；派生计数随轮次递增使 D3 锁定可达；无驳回 `ERR_CT_APPROVAL_NO_REJECTED`。
-- **72h 超时升级**：`ErpCtApprovalTimeoutEscalationJob` + `app-erp-all/_vfs/nop/job/conf/erp-ct-approval-timeout.job.yaml`（R1.4 简单 job bean 范式）——双层门控（job.yaml `nop.job.erp-ct-approval-timeout.enabled|cron-expr` + bean `erp-ct.approval-timeout-cron` 空值跳过）；扫描 PENDING 且 updateTime 超 `erp-ct.approval-timeout-hours`（默认 72）记录 → 升级通知上一节点审批人（approvalOrder-1 最新记录 approverId），无则合同经办人（`ct.approval-timeout-escalation`）；逐条失败隔离。
+- **72h 超时升级**：`ErpCtApprovalTimeoutEscalationJob` + `app-erp-all/src/main/resources/_vfs/nop/job/conf/erp-ct-approval-timeout.job.yaml`（R1.4 简单 job bean 范式）——双层门控（job.yaml `nop.job.erp-ct-approval-timeout.enabled|cron-expr` + bean `erp-ct.approval-timeout-cron` 空值跳过）；扫描 PENDING 且 updateTime 超 `erp-ct.approval-timeout-hours`（默认 72）记录 → 升级通知上一节点审批人（approvalOrder-1 最新记录 approverId），无则合同经办人（`ct.approval-timeout-escalation`）；逐条失败隔离。
 - **通知事件**（全部 best-effort，无 ACTIVE 模板静默跳过 R1.4 范式）：`ct.approval-task`（审批待办）/ `ct.approval-rejected`（驳回→经办人）/ `ct.approval-locked`（锁定强制升级）/ `ct.approval-timeout-escalation`（超时升级）。
 - **config 键**：`erp-ct.approval-enabled`(false) / `erp-ct.approval-max-retries`(3) / `erp-ct.approval-timeout-hours`(72) / `erp-ct.approval-urgent-threshold`(500000，设计 doc 顶层边界默认语义——矩阵边界运行时权威，本键供种子/部署对齐) / `erp-ct.amendment-reapproval-threshold`(0.2，amend→submit 全链重审结构性达成；小额变更免审快捷通道未实现，消费点 Deferred) / `erp-ct.approval-timeout-cron`（job 门控）/ `erp-ct.terminate-approver-role`（「合同审批人」，terminate 法务门控角色，见 state-machine.md §6 注记）。
 - **测试**：`TestErpCtApprovalWorkflow`（11 组：config-gated 双路径/金额匹配生成/逐节点推进/activate 联动与拒绝/驳回通知/审批人守卫/D3+D7 锁定闭环）+ `TestErpCtApprovalTimeoutJob`（5 组：超时升级通知/未超时零动作/cron 跳过/失败隔离/config 绑定）。
@@ -206,6 +207,6 @@
 
 ## 参考
 
-- `contract/README.md`（合同实体与状态机）
-- `contract/state-machine.md`（NEGOTIATION 状态细节）
+- `docs/design/contract/README.md`（合同实体与状态机）
+- `docs/design/contract/state-machine.md`（NEGOTIATION 状态细节）
 - `docs/design/roles-and-permissions.md`（角色定义）

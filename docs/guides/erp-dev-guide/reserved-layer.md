@@ -1,6 +1,6 @@
 # 手段 C：非下划线保留层（reserved-layer）
 
-> 归属：`erp-dev-guide/README.md`。页面权威：`../../architecture/view-and-page-strategy.md`；实证注记：`customization-capabilities.md` §能力四。
+> 归属：[[erp-dev-guide/README.md](README.md)](README.md)。页面权威：`../../architecture/view-and-page-strategy.md`；实证注记：`customization-capabilities.md` §能力四。
 
 ## 机制
 

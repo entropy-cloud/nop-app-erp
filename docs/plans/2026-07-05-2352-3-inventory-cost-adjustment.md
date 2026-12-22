@@ -18,7 +18,7 @@
   - `ErpInvStockLedger`（:216，库存流水）：记录成本调整流水（参考设计 :394「记录成本调整流水」）。
   - `ErpInvCostLayer`（:373，FIFO 成本层）：FIFO 物料的成本调整需处理层（plan 1538-1 落地）。
 - **成本引擎已就绪**（plan 1538-1）：`StockMoveBookkeeper` 按 costMethod 策略分派（`CostMethodResolver` → `MovingAverageCostingStrategy`/`FifoCostingStrategy`）；`BookingContext` 维护余额成本。成本调整引擎需对齐此范式（不破坏既有移动单记账路径）。
-- **STANDARD 标准成本已就绪**（plan 0427-2）：`StandardCostingStrategy`（出入库按标准成本记账）+ `StandardCostResolver`（`module-inventory/erp-inv-service/.../costing/StandardCostResolver.java`，读最近 FIRMED `ErpMfgCostRollupLine.unitCost`）。标准成本重估 = 新增/发布 FIRMED rollup 行 + 重估差异过账。
+- **STANDARD 标准成本已就绪**（plan 0427-2）：`StandardCostingStrategy`（出入库按标准成本记账）+ `StandardCostResolver`（`module-inventory/erp-inv-service/.../costing/StandardCostResolver.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->，读最近 FIRMED `ErpMfgCostRollupLine.unitCost`）。标准成本重估 = 新增/发布 FIRMED rollup 行 + 重估差异过账。
 - **`ErpMfgCostRollup` FIRMED 机制已就绪**（`module-manufacturing/model/app-erp-manufacturing.orm.xml:934`）：`cost-rollup-status` 字典（:108-111）含 `FIRMED`（已发布）；`rollupCost(bomId)` 计算 status=CALCULATED，FIRMED 由人工动作置位（plan 1538-2）。
 - **过账范式可直接复用**（plan 0427-2/1838-2）：`PurchasePriceVarianceAcctDocProvider`/`ProductionVarianceAcctDocProvider` 方向相关 Dr/Cr 分解 + `ErpFinBusinessType`（现最高 `PRODUCTION_VARIANCE(400)`）。成本调整过账承接此范式（借存货/贷成本差异，或相反）。
 - **审批门控已就绪**（plan 2050-1）：use-approval DIRECT 模式生效，标准 5 action（submitForApproval/approve/reject/reverseApprove/unsubmit）。成本调整审批经 `erp-fin.cost-adjust-approval`（设计 :499 已声明，默认 true）config-gated。
@@ -78,7 +78,7 @@
 ### Phase 1 - 实体建模 + 业务类型 + 调整策略决策（ORM·ask-first）
 
 Status: completed
-Targets: `module-inventory/model/app-erp-inventory.orm.xml`（新实体）、`module-finance/erp-fin-dao/.../ErpFinBusinessType.java`、`erp-fin/business-type` 字典、`erp-inv/adjust-type` 字典
+Targets: `module-inventory/model/app-erp-inventory.orm.xml`（新实体）、`module-finance/erp-fin-dao/.../ErpFinBusinessType.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->、`erp-fin/business-type` 字典、`erp-inv/adjust-type` 字典
 Skill: none
 
 - Item Types: `Decision | Add`
@@ -109,7 +109,7 @@ Exit Criteria:
 ### Phase 2 - 成本调整引擎 + 审批门控
 
 Status: completed
-Targets: `module-inventory/erp-inv-service/.../service/entity/ErpInvCostAdjustBizModel.java`、`CostAdjustmentService.java`（service-helper）
+Targets: `module-inventory/erp-inv-service/.../service/entity/ErpInvCostAdjustBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->、`CostAdjustmentService.java`（service-helper）
 Skill: `nop-backend-dev`
 
 - Item Types: `Add`
@@ -134,7 +134,7 @@ Exit Criteria:
 ### Phase 3 - 成本调整过账 Provider + 触发接线
 
 Status: completed
-Targets: `module-inventory/erp-inv-service/.../posting/CostAdjustmentAcctDocProvider.java`、`CostAdjustmentPostingDispatcher.java`
+Targets: `module-inventory/erp-inv-service/.../posting/CostAdjustmentAcctDocProvider.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->、`CostAdjustmentPostingDispatcher.java`
 Skill: `nop-backend-dev`
 
 - Item Types: `Add`
@@ -157,7 +157,7 @@ Exit Criteria:
 ### Phase 4 - 行为测试 + owner doc 收口
 
 Status: completed
-Targets: `module-inventory/erp-inv-service/src/test/.../TestErpInvCostAdjust.java`、`docs/design/finance/costing-methods.md`
+Targets: `module-inventory/erp-inv-service/src/test/.../TestErpInvCostAdjust.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->、`docs/design/finance/costing-methods.md`
 Skill: `nop-backend-dev`
 
 - Item Types: `Proof | Add`

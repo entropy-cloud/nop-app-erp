@@ -33,7 +33,7 @@
 **行实体列表页可达性**：13 行实体均有独立 `_gen/_<Entity>.view.xml`（含 `<grid id="list">` + `<cols>`）及定制层 `<Entity>.view.xml`（经核实为空壳 grid——仅 `<grid id="list"/>` 无 `<cols>` override，同批次 1 ErpSalOrder 空壳范式，须增 `<cols x:override="bounded-merge">` 而非改既有 cols）。行实体亦在父单据 drawer 子表中以 grid 渲染——`materialName` 派生 prop 经 xmeta 暴露后，drawer 子表经同一 xmeta 也可显示名称（xmeta 为实体级，grid/drawer 共享）。
 
 **范本范式**（批次 1/2 已验证）：
-- xmeta：`module-purchase/erp-pur-meta/.../_vfs/erp/pur/model/ErpPurOrder/ErpPurOrder.xmeta` — `*Name` prop（`queryable="false" sortable="false"` + `<schema type="java.lang.String"/>`）
+- xmeta：`module-purchase/erp-pur-meta/.../_vfs/erp/pur/model/ErpPurOrder/ErpPurOrder.xmeta` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> — `*Name` prop（`queryable="false" sortable="false"` + `<schema type="java.lang.String"/>`）
 - BizLoader：`ErpPurOrderBizModel.java:107-145` — `@BizLoader(forType=ErpPurOrder.class)` + `@ContextSource List<ErpPurOrder>` + `orm().batchLoadProps(...)` + 逐行 `get{Relation}().getName()`
 - view grid：`ErpPurOrder.view.xml:6-20` — `<cols x:override="bounded-merge">` 含 `*Name` 列
 

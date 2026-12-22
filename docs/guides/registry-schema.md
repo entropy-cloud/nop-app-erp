@@ -117,7 +117,7 @@ planned 行的 payload 键与路径是 WI2 的预先登记，最终由所属 WI 
 
 ## 8. 兼容边界（kms 只读消费方）
 
-`nop-app-kms` 是只读消费方（C6），本仓不得改它。其 `tools/ingest-annotations.mjs` 的形状约束：
+`nop-app-kms` 是只读消费方（C6），本仓不得改它。其 `nop-app-kms/tools/ingest-annotations.mjs` 的形状约束：
 
 - **features**（`loadFeatureIds`，:58-91）：顶层必须是 mapping；`module` 必须是字符串；`features` 必须是列表；每个条目是 mapping；条目除 `id` 外的未知字段必须是字符串（或字段名为 `acceptance`）；`id` 是非空字符串。**不拒绝额外顶层键**。
 - **annotations**（`parseAnnotationFile`，:210-219）：只读 `doc.annotations` 列表（或顶层列表本身）。

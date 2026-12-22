@@ -2,7 +2,7 @@
 
 ## 目的
 
-详细说明提前发货通知（ASN）的入站处理全流程：Webhook 接收 → HMAC 验签 → 报文解析 → ASN 实体创建 → 采购订单匹配 → 仓库准备 → 集成采购入库。本设计是 `b2b/README.md` §ASN 入站处理流程 和 `architecture/b2b-integration.md` §ASN 入站处理流程 的实施级深化，参考 🟢 Odoo `purchase_edi_ubl_bis3` 范式。
+详细说明提前发货通知（ASN）的入站处理全流程：Webhook 接收 → HMAC 验签 → 报文解析 → ASN 实体创建 → 采购订单匹配 → 仓库准备 → 集成采购入库。本设计是 `docs/design/b2b/README.md` §ASN 入站处理流程 和 `docs/architecture/b2b-integration.md` §ASN 入站处理流程 的实施级深化，参考 🟢 Odoo `purchase_edi_ubl_bis3` 范式。
 
 > **实现约定**：
 > - ASN 入站 webhook 为**主路径**（`@BizMutation handleInboundWebhook`），SFTP 轮询为备用路径（本期提供可调用方法 + cron 表达式，注册归部署 follow-up）。
@@ -387,7 +387,7 @@ ASN 入站 → 匹配 PO → 创建预收货
                     └─► 直接入库
 ```
 
-🟢 质检触发见 `quality/inspection-integration.md` §1.1。
+🟢 质检触发见 `docs/design/quality/inspection-integration.md` §1.1。
 
 ### 6.4 ASN 状态与采购入库关系
 
@@ -488,17 +488,17 @@ ErpPurReceive (sourceBillType = "B2B_ASN", sourceBillCode = "ASN-001")
 | 采购订单匹配 | 🟢 | Odoo `purchase_edi_ubl_bis3/models/purchase_order.py` |
 | 部分收货/分批入库 | 🟢 | 标准采购流程 |
 | 月台预约管理 | ⚪ | 延迟到 WMS 深度集成时 |
-| ASN → 质检触发 | 🟢 | 本项目 `quality/inspection-integration.md` |
-| SourceEdiDocId 追溯 | 🟢 | 本项目 `b2b/README.md` 业务规则 §4 |
+| ASN → 质检触发 | 🟢 | 本项目 `docs/design/quality/inspection-integration.md` |
+| SourceEdiDocId 追溯 | 🟢 | 本项目 `docs/design/b2b/README.md` 业务规则 §4 |
 
 ## 参考
 
-- `b2b/README.md`（模块总述 + ASN 入站流程概述）
-- `b2b/edi-formats.md`（EDI 格式 SPI + 报文解析）
-- `b2b/state-machine.md`（ASN 状态机）
-- `b2b/use-cases.md`（用例：入站 ASN 接收）
-- `architecture/b2b-integration.md`（集成层契约）
-- `architecture/integration-pattern.md`（Webhook + HMAC 验签）
-- `quality/inspection-integration.md`（质检触发）
+- `docs/design/b2b/README.md`（模块总述 + ASN 入站流程概述）
+- `./edi-formats.md`（EDI 格式 SPI + 报文解析）
+- `docs/design/b2b/state-machine.md`（ASN 状态机）
+- `docs/design/b2b/use-cases.md`（用例：入站 ASN 接收）
+- `docs/architecture/b2b-integration.md`（集成层契约）
+- `docs/architecture/integration-pattern.md`（Webhook + HMAC 验签）
+- `docs/design/quality/inspection-integration.md`（质检触发）
 
 > **实现注记（P1-CK-b2b-001 修复，plan 2026-09-12-0400-1）**：webhook 入站 parseToAsn 已落地 materialId 解析——resolveInbound 内部 code → ErpMdMaterial 按 code 反查 id 写入 AsnLine.materialId；未命中保持 null + remark 保留解析值（待映射标记）。「系统创建待映射任务」归 Deferred。

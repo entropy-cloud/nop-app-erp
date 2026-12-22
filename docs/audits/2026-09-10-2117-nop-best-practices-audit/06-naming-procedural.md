@@ -23,8 +23,8 @@ crm/cs/b2b/ct/md/notify/common/app-erp-all 范围内 0 个 `*Service`/`*Controll
 
 ## 2. God class / 超长方法
 
-1. [major] `module-finance/.../report/ErpFinReportBizModel.java`（741 行）— 6 个 buildXxxDataset + ~20 个私有 helper + 科目分类/账龄规则全内联；finance 6 个 .xpt.xml 模板仅做展示（模板内无数据集声明），数据集 100% Java 构造 → 拆 per-report DatasetBuilder 或数据集声明下沉 xpt；**硬编码现金科目前缀 `1001/1002/1012/1031`（:639-643）与非流动资产前缀 "160"（:689）**——会计科目属性判定应走科目主数据字段/dict
-2. [major] `module-cs/.../processor/ErpCsCatalogFulfillmentExecuteFulfillmentStepsProcessor.java`（873 行）— 见 `02` §3
+1. [major] `module-finance/.../report/ErpFinReportBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（741 行）— 6 个 buildXxxDataset + ~20 个私有 helper + 科目分类/账龄规则全内联；finance 6 个 .xpt.xml 模板仅做展示（模板内无数据集声明），数据集 100% Java 构造 → 拆 per-report DatasetBuilder 或数据集声明下沉 xpt；**硬编码现金科目前缀 `1001/1002/1012/1031`（:639-643）与非流动资产前缀 "160"（:689）**——会计科目属性判定应走科目主数据字段/dict
+2. [major] `module-cs/.../processor/ErpCsCatalogFulfillmentExecuteFulfillmentStepsProcessor.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（873 行）— 见 `02` §3
 3. [major] `module-quality/.../spc/SpcSamplingService.java:105-218`（collectSamples 114 行 7 段）+ `:230-334`（collectAttributesSamples 105 行，与前者同构重复）→ 拆计量/幂等/聚合三段共享骨架
 4. [major] `module-hr/.../payroll/PayrollCalculator.java:54-159`（calculate 106 行 11 步薪资流水线）→ 拆 attendance/allowance/netting 三段
 5. 超长方法清单（mfg/drp/aps）：`ProductionVarianceCalculator.java:109`（111 行）、`SimulationDrpEngine.java:65`（102 行）、`ErpApsSchedulingInsertRushOrderProcessor.java:38`（97 行）、`SimulationMrpEngine.java:99`（90 行）、`ErpMfgWorkOrderReportCompletionProcessor.java:31`（83 行）——多为算法密集引擎主流程，优先级低于上述 4 项

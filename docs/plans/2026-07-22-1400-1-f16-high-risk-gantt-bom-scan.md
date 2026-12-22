@@ -89,14 +89,14 @@ Skill: `nop-frontend-dev` + `nop-backend-dev`（仅 (a) getGanttData 决策）
   - 候选 (a)：新增 `ErpApsOperationOrderBizModel.getGanttData(scheduleId, machineFilter)` @BizQuery（按 machineId 分组返回 `{categories:[], series:[{name,data:[{value:[start,end,...]}]}]}` echarts-ready 结构，对齐 CRP `getCrpLoadChartData`）
   - 候选 (b)：前端 adaptor 直接消费 `ErpApsOperationOrder__findList` 客户端按 machineId 分组 + 转换为 echarts custom series data
   - 降级方案：若 echarts custom series 不可行，降级为 echarts bar（横向条形图，X=时长，Y=工作中心堆叠）近似甘特语义
-  - **Explore 结论**：经实时仓库核实，(1) echarts custom series 经 Nop AMIS `type:chart` adaptor 可行——qa dashboard（`module-quality/erp-qa-web/.../dashboard/main.page.yaml`）已用 adaptor 返回 echarts option（含 `tooltip.formatter: function(params){...}`），证明 **adaptor 返回 config 中的 JS 函数（含 renderItem/tooltip.formatter）会被 AMIS 原样合并进 echarts option，不经 JSON 序列化**。custom series 是 echarts 标准 series 类型（renderItem 返回 `{type:'rect'}` + encode），adaptor 范式直接适用，无需新平台机制。(2) **关键 schema 修正**：`_ErpApsOperationOrder`（`module-aps/erp-aps-dao/.../_gen/_ErpApsOperationOrder.java`）**无 scheduleId 字段**——实体经 `workOrderId`（主工单）+ `machineId`（工作中心）+ `plannedStartDateT/plannedEndDateT` + `status` 关联，baseline row #1「filter scheduleId」与草稿候选 (a) 签名 `getGanttData(scheduleId,...)` 均与实际 schema 不符（设计文档 `scheduling.md §8.3` 的 `IEtpApsGanttService` 是含拖拽 `dragUpdateOperation` + 冲突报告 `getConflictReport` 的**未来全实现 spec**，本计划 Non-Goal 明确排除拖拽/第三方库，仅落地只读甘特）。(3) 数据量：只读甘特按 plannedStartDateT date-between + machineId 过滤，典型单视图 ≤ 200 行，客户端 reduce 分组性能充裕。**裁决：候选 (b)**——前端 adaptor 消费 `ErpApsOperationOrder__findList`（filter plannedStartDateT date-between + machineId），客户端按 machineId 分组转 echarts custom series data。**不新增后端 delta**（`getGanttData` 含拖拽/冲突的全实现归 successor，触发条件：拖拽需求或数据量 > 1000 行）。custom series renderItem 为主路径（已验证可行），bar 近似甘特为运行时降级（adaptor 内 try 兜底）。
+  - **Explore 结论**：经实时仓库核实，(1) echarts custom series 经 Nop AMIS `type:chart` adaptor 可行——qa dashboard（`module-quality/erp-qa-web/.../dashboard/main.page.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->）已用 adaptor 返回 echarts option（含 `tooltip.formatter: function(params){...}`），证明 **adaptor 返回 config 中的 JS 函数（含 renderItem/tooltip.formatter）会被 AMIS 原样合并进 echarts option，不经 JSON 序列化**。custom series 是 echarts 标准 series 类型（renderItem 返回 `{type:'rect'}` + encode），adaptor 范式直接适用，无需新平台机制。(2) **关键 schema 修正**：`_ErpApsOperationOrder`（`module-aps/erp-aps-dao/.../_gen/_ErpApsOperationOrder.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->）**无 scheduleId 字段**——实体经 `workOrderId`（主工单）+ `machineId`（工作中心）+ `plannedStartDateT/plannedEndDateT` + `status` 关联，baseline row #1「filter scheduleId」与草稿候选 (a) 签名 `getGanttData(scheduleId,...)` 均与实际 schema 不符（设计文档 `scheduling.md §8.3` 的 `IEtpApsGanttService` 是含拖拽 `dragUpdateOperation` + 冲突报告 `getConflictReport` 的**未来全实现 spec**，本计划 Non-Goal 明确排除拖拽/第三方库，仅落地只读甘特）。(3) 数据量：只读甘特按 plannedStartDateT date-between + machineId 过滤，典型单视图 ≤ 200 行，客户端 reduce 分组性能充裕。**裁决：候选 (b)**——前端 adaptor 消费 `ErpApsOperationOrder__findList`（filter plannedStartDateT date-between + machineId），客户端按 machineId 分组转 echarts custom series data。**不新增后端 delta**（`getGanttData` 含拖拽/冲突的全实现归 successor，触发条件：拖拽需求或数据量 > 1000 行）。custom series renderItem 为主路径（已验证可行），bar 近似甘特为运行时降级（adaptor 内 try 兜底）。
   - Skill: `nop-frontend-dev` + `nop-backend-dev`
 - [x] `Explore` (b)：mfg BOM 树 AMIS tree 渲染 PoC。
   - PoC 目标：调 `IErpMfgBomBiz.explode(bomId, 1, true)` 获取 `List<BomExplosionNode>`（扁平 + level + sourceBomId）；验证 AMIS tree 组件（`type:tree` + `options` 嵌套 children）能否渲染重建后的树；验证多级展开/折叠 + phantom 节点（bomType=20 已被 BomExpander 合并，不出现在结果中，前端无需特殊处理）+ 叶子节点物料信息 tooltip
   - 候选 (a)：adaptor 内将扁平 BomExplosionNode 列表重建为嵌套 tree options（栈算法按 level）
   - 候选 (b)：后端新增 `getBomTree(bomId)` @BizQuery 返回嵌套结构（对齐 F10 tree-list `__findList`）
   - 倾向候选 (a)：后端 explode 已完备，前端 adaptor 重建栈算法简单且无后端改动
-  - **Explore 结论**：经实时仓库核实，(1) `IErpMfgBomBiz.explode`（`module-manufacturing/erp-mfg-dao/.../biz/IErpMfgBomBiz.java`）返回 `List<BomExplosionNode>`，字段 = `materialId/quantity/operationId/sourceBomId/level(int)/manufactured(boolean)`，**phantom（bomType=20）已被 `BomExpander` 在展开时合并，本身不出现在扁平结果中**（见 `BomExplosionNode` javadoc + `bom-and-routing.md §多级 BOM 展开`），前端无需特殊处理。(2) AMIS `tree` 组件（render-only，`options` 嵌套 `children`）经 F10 tree-list 范式（4 实体 `ErpMdMaterialCategory/ErpMdSubject/ErpHrDepartment/ErpCsServiceCatalogItem` tree CRUD）验证 AMIS tree 渲染在 Nop 可行；本页面用独立 page.yaml 的 `type:tree` + adaptor 重建栈算法（按 `level` 入栈出栈构建嵌套）。(3) F13 先例：部分原生 AMIS 组件 prop 契约失败时降级 `each`+`tpl`；若 `type:tree` 运行时渲染异常，adaptor 同样的嵌套结构可被 `each`+递归 tpl 消费（降级预案，非主路径）。**裁决：候选 (a)**——前端 adaptor 按 `level` 栈算法重建扁平 BomExplosionNode → 嵌套 tree options，AMIS `type:tree` 渲染。**不新增后端 delta**（`getBomTree` 嵌套返回归 successor，触发条件：栈算法在 > 10 层 BOM 性能不足）。
+  - **Explore 结论**：经实时仓库核实，(1) `IErpMfgBomBiz.explode`（`module-manufacturing/erp-mfg-dao/.../biz/IErpMfgBomBiz.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->）返回 `List<BomExplosionNode>`，字段 = `materialId/quantity/operationId/sourceBomId/level(int)/manufactured(boolean)`，**phantom（bomType=20）已被 `BomExpander` 在展开时合并，本身不出现在扁平结果中**（见 `BomExplosionNode` javadoc + `bom-and-routing.md §多级 BOM 展开`），前端无需特殊处理。(2) AMIS `tree` 组件（render-only，`options` 嵌套 `children`）经 F10 tree-list 范式（4 实体 `ErpMdMaterialCategory/ErpMdSubject/ErpHrDepartment/ErpCsServiceCatalogItem` tree CRUD）验证 AMIS tree 渲染在 Nop 可行；本页面用独立 page.yaml 的 `type:tree` + adaptor 重建栈算法（按 `level` 入栈出栈构建嵌套）。(3) F13 先例：部分原生 AMIS 组件 prop 契约失败时降级 `each`+`tpl`；若 `type:tree` 运行时渲染异常，adaptor 同样的嵌套结构可被 `each`+递归 tpl 消费（降级预案，非主路径）。**裁决：候选 (a)**——前端 adaptor 按 `level` 栈算法重建扁平 BomExplosionNode → 嵌套 tree options，AMIS `type:tree` 渲染。**不新增后端 delta**（`getBomTree` 嵌套返回归 successor，触发条件：栈算法在 > 10 层 BOM 性能不足）。
   - Skill: `nop-frontend-dev`
 - [x] `Explore` (c)：inventory 扫码确认页价值裁决。
   - 裁决问题：在无 scan @BizMutation + 硬件 Non-Goal 前提下，纯软件「扫描友好确认页」（autofocus 输入框 + 回车快速添加行 + 批量 confirm）相比既有 ErpInvStockMove 标准 CRUD 确认按钮的增量价值是否值得落地？
@@ -119,7 +119,7 @@ Exit Criteria:
 ### Phase 1 — aps 排产甘特图页面（只读 echarts）
 
 Status: completed
-Targets: `module-aps/erp-aps-web/.../pages/dashboard/schedule-gantt.page.yaml`（**NEW** 独立页面）+ 可能的 `ErpApsOperationOrderBizModel.getGanttData` @BizQuery（若 Phase 0 (a) Decision 选候选 a）+ `erp-aps.action-auth.xml` 菜单
+Targets: `module-aps/erp-aps-web/.../pages/dashboard/schedule-gantt.page.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（**NEW** 独立页面）+ 可能的 `ErpApsOperationOrderBizModel.getGanttData` @BizQuery（若 Phase 0 (a) Decision 选候选 a）+ `erp-aps.action-auth.xml` 菜单
 Skill: `nop-frontend-dev`（+ `nop-backend-dev` 若候选 a）
 
 - Item Types: `Add`（2/2 items tagged Add）
@@ -139,7 +139,7 @@ Exit Criteria:
 ### Phase 2 — mfg BOM 树浏览页面
 
 Status: completed
-Targets: `module-manufacturing/erp-mfg-web/.../pages/dashboard/bom-tree.page.yaml`（**NEW** 独立页面）+ `erp-mfg.action-auth.xml` 菜单
+Targets: `module-manufacturing/erp-mfg-web/.../pages/dashboard/bom-tree.page.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（**NEW** 独立页面）+ `erp-mfg.action-auth.xml` 菜单
 Skill: `nop-frontend-dev`
 
 - Item Types: `Add-heavy`

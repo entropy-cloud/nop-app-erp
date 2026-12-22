@@ -112,7 +112,7 @@ No infra prereqs beyond existing baseline。
 ### Phase 1 - Quality 域 FK 名称解析（Inspection/InspectionLine/InspectionTemplate/InspectionTemplateLine/NonConformance/Action/Recall/RecallTarget/SpcChart/SpcSample/SpcCapability/Calibration/Review/QualityGoal）
 
 Status: completed
-Targets: `module-quality/erp-qa-meta/.../ErpQa*/ErpQa*.xmeta`；`module-quality/erp-qa-service/.../entity/ErpQa*BizModel.java`；`module-quality/erp-qa-web/.../ErpQa*/ErpQa*.view.xml`
+Targets: `module-quality/erp-qa-meta/.../ErpQa*/ErpQa*.xmeta`；`module-quality/erp-qa-service/.../entity/ErpQa*BizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->；`module-quality/erp-qa-web/.../ErpQa*/ErpQa*.view.xml`
 Skill: `nop-frontend-dev`、`nop-backend-dev`
 
 - Item Types: `Decision | Add`
@@ -134,7 +134,7 @@ Exit Criteria:
 ### Phase 2 - Maintenance 域 FK 名称解析（Equipment/EquipmentCategory/MaintenanceTeam/MaintenanceTeamMember/Schedule/Request/Visit/VisitTask/SparePartUsage/SparePartUsageLine/DowntimeEntry/Calibration）
 
 Status: completed
-Targets: `module-maintenance/erp-mnt-meta/.../ErpMnt*/ErpMnt*.xmeta`；`module-maintenance/erp-mnt-service/.../entity/ErpMnt*BizModel.java`；`module-maintenance/erp-mnt-web/.../ErpMnt*/ErpMnt*.view.xml`
+Targets: `module-maintenance/erp-mnt-meta/.../ErpMnt*/ErpMnt*.xmeta`；`module-maintenance/erp-mnt-service/.../entity/ErpMnt*BizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->；`module-maintenance/erp-mnt-web/.../ErpMnt*/ErpMnt*.view.xml`
 Skill: `nop-frontend-dev`、`nop-backend-dev`
 
 - Item Types: `Decision | Add`

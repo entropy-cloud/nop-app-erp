@@ -1,6 +1,6 @@
 # 配置面：字典（dictionaries）
 
-> 归属：`erp-impl-guide/README.md`。机制权威：`ext:dict` ORM 声明 + nop-sys 字典（平台说明见 `../../architecture/customization-capabilities.md` §能力一相关引用与 `../nop-entropy/docs-for-ai/03-modules/nop-sys.md`）。
+> 归属：[erp-impl-guide/README.md](README.md)。机制权威：`ext:dict` ORM 声明 + nop-sys 字典（平台说明见 `../../architecture/customization-capabilities.md` §能力一相关引用与 `../nop-entropy/docs-for-ai/03-modules/nop-sys.md`）。
 
 ## 机制
 
@@ -10,7 +10,7 @@
 ## 适用 / 不适用
 
 - **适用**：给状态/类型字段加选项值、改显示名、调排序、按租户差异化选项集。
-- **不适用**：选项值参与 Java 分支硬编码判断（如成本方法枚举被 `CostMethodResolver` 消费）——那种情况转 `../../erp-dev-guide/model-first.md` 或 delta 手段。
+- **不适用**：选项值参与 Java 分支硬编码判断（如成本方法枚举被 `CostMethodResolver` 消费）——那种情况转 `../erp-dev-guide/model-first.md` 或 delta 手段。
 
 ## 步骤
 

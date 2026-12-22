@@ -89,7 +89,7 @@
 
 ## 验证为正确（显式排除，防误报）
 
-- `QueryBean.addOrderField(name, desc)` 第二参为 **desc**（nop-entropy `nop-kernel/nop-api-core/.../QueryBean.java:433` 实证）：`SupplierEligibilityChecker` "取最新周期"（periodTo, true=desc）与 md 报表 code 排序（false=asc）均正确。
+- `QueryBean.addOrderField(name, desc)` 第二参为 **desc**（nop-entropy `nop-kernel/nop-api-core/.../QueryBean.java:433` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> 实证）：`SupplierEligibilityChecker` "取最新周期"（periodTo, true=desc）与 md 报表 code 排序（false=asc）均正确。
 - B2 dict 可达性：`ErpMdSupplierApprovalStateMachine` 5 个状态（APPLIED/APPROVED/PROBATION/SUSPENDED/REJECTED）全部有 writer（target 方法），迁移矩阵 10 边与 javadoc 一致；REJECTED 可恢复性有层 2 Decision 登记。
 - B1：无过账类吞异常悬挂模式（md 域无过账）；`ErpMdReportBizModel#download` 的 catch 重抛 `NopException.adapt` 正确。
 - 平台合规：R4（RuntimeException）/R5（@Inject private）/R7（System.currentTimeMillis）全域零命中；`@BizMutation/@BizQuery` 注解完整（35 个公开动作均带注解，含 state machine 动作）。

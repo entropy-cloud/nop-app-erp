@@ -14,7 +14,7 @@
 
 实时仓库已落地的期末结账实现（逐项核实）：
 
-- **核心 BizModel**（`module-finance/erp-fin-service/.../service/entity/`）：`ErpFinAccountingPeriodBizModel`（期间 + `preCheck`/`closePeriod`/`finalizePeriod`/`reverseClose`/`generateNextYearPeriods` Facade mutation）+ `ErpFinAccountingPeriodStatusBizModel`（per-module 关账状态 arStatus/apStatus/invStatus/glStatus/assetStatus）+ `ErpFinBadDebtBizModel`（坏账准备/释放）。
+- **核心 BizModel**（`module-finance/erp-fin-service/.../service/entity/` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->）：`ErpFinAccountingPeriodBizModel`（期间 + `preCheck`/`closePeriod`/`finalizePeriod`/`reverseClose`/`generateNextYearPeriods` Facade mutation）+ `ErpFinAccountingPeriodStatusBizModel`（per-module 关账状态 arStatus/apStatus/invStatus/glStatus/assetStatus）+ `ErpFinBadDebtBizModel`（坏账准备/释放）。
 - **月度结账链路**：`closePeriod` 一次性同步编排 AR→AP→INV→AST→GL 模块关账 + 损益结转 + 汇兑重估（owner doc §期末结账向导 步骤映射）。步骤2 存货成本核算经 `closeInvModule` 调 `IErpInvCostingBiz.reclosePeriodCosts`（finance→inventory R，DAG 合法，config-gated `erp-fin.inv-costing-reclose-on-close`）。
 - **跨域编排**（`flow-overview.md §六.1` 事务边界 + period-close.md 实现范围注记）：期间结账触发 `IErpAstDepreciationScheduleBiz.executeBatchDepreciation/reverseDepreciation`（finance→assets command 编排）+ `IErpInvCostingBiz.reclosePeriodCosts`（finance→inventory command 编排）。
 - **汇兑重估**：`ExchangeRevaluationService` 重估 AR/AP 外币余额 + 银行存款外币余额（config-gated `erp-fin.bank-fx-revaluation-enabled`），差额生成 EXCHANGE_GAIN_LOSS 凭证。
@@ -78,7 +78,7 @@
 ### Phase 1 - 期末结账全链多维审计
 
 Status: completed
-Targets: `module-finance/erp-fin-service/.../service/entity/ErpFinAccountingPeriodBizModel.java`+`ErpFinAccountingPeriodStatusBizModel.java`+`ErpFinBadDebtBizModel.java`；`ErpFinAccountingPeriodProcessor`（reverseDepreciation，P1-MA1-016）；`ExchangeRevaluationService`；损益结转/年度结转服务；finance 过账 Provider（PERIOD_CLOSE/EXCHANGE_GAIN_LOSS/PROFIT_TO_RETAINED_EARNINGS，P1-MA1-018 enum 漂移点）；`docs/design/finance/period-close.md`+`flow-overview.md §一 L4/§六`+`bad-debt.md`+`budget.md §结转`；`TestErpFinPeriodPreCheck`+`TestErpFinProfitLossClosing`+`TestErpFinPeriodCloseEndToEnd`+`fin-period-close-wizard.action.spec.ts`
+Targets: `module-finance/erp-fin-service/.../service/entity/ErpFinAccountingPeriodBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->+`ErpFinAccountingPeriodStatusBizModel.java`+`ErpFinBadDebtBizModel.java`；`ErpFinAccountingPeriodProcessor`（reverseDepreciation，P1-MA1-016）；`ExchangeRevaluationService`；损益结转/年度结转服务；finance 过账 Provider（PERIOD_CLOSE/EXCHANGE_GAIN_LOSS/PROFIT_TO_RETAINED_EARNINGS，P1-MA1-018 enum 漂移点）；`docs/design/finance/period-close.md`+`flow-overview.md §一 L4/§六`+`bad-debt.md`+`budget.md §结转`；`TestErpFinPeriodPreCheck`+`TestErpFinProfitLossClosing`+`TestErpFinPeriodCloseEndToEnd`+`fin-period-close-wizard.action.spec.ts`
 Skill: `multi-dimensional-audit-prompt.md`
 
 - Item Types: `Proof`

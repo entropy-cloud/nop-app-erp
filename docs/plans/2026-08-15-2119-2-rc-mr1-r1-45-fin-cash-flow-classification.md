@@ -11,7 +11,7 @@
 ## Current Baseline
 
 - **finding P1-RC-007（arm-index 行，UC-FIN-16 断言⑧）**：L1（`use-cases.md:334-336`）逐字「按科目现金流分类(经营/投资/筹资)调整 / 间接法: 净利润 + 非现金项目 + 营运资金变动」。L3 实仓（HEAD 核查）：
-  - `ErpFinReportBizModel.buildCashFlowDataset:299-323`（`module-finance/erp-fin-service/.../report/ErpFinReportBizModel.java`）——现金科目判定 `isCashSubjectCode:549-553`（1001/1002/1012/1031 前缀硬编码）后 **`:314` `r.put("section", "OPERATING")` 硬编码全部为 OPERATING**——投资/筹资分类完全缺失；
+  - `ErpFinReportBizModel.buildCashFlowDataset:299-323`（`module-finance/erp-fin-service/.../report/ErpFinReportBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->）——现金科目判定 `isCashSubjectCode:549-553`（1001/1002/1012/1031 前缀硬编码）后 **`:314` `r.put("section", "OPERATING")` 硬编码全部为 OPERATING**——投资/筹资分类完全缺失；
   - **间接法（净利润 + 非现金项目 + 营运资金变动）完全缺失**（数据源上 `loadPostedVoucherLines:424-439` 仅加载已过账凭证行——docStatus=POSTED :427 + periodId :429 + org/schema scope :430，**无 postingType 过滤**（此缺口归 P2-RC-085 不同控制点，Non-Goal））；
   - `ErpMdSubject` ORM（`app-erp-master-data.orm.xml:901-935`）24 列（业务 1-17 + 审计 18-23 + remark=24），**无 `cashFlowType`/`cashFlowClass` 字段**——数据模型不支持按科目现金流分类；**propId 25 空闲**；
   - 报告 DTO 行结构：`section/code/name/direction/amount`（:313-318），模板 `cash-flow-statement.xpt.xml`（`module-finance/erp-fin-service/src/main/resources/_vfs/nop/main/report/fin/`）单 section 渲染 + 现金净增加合计（:62-65）；
@@ -88,7 +88,7 @@ Skill: `nop-backend-dev`
 
 - [x] `Add` `app-erp-master-data.orm.xml` ErpMdSubject 增 `cashFlowType` 列（propId 25，`ext:dict="erp-md/cash-flow-type"`，VARCHAR precision 20，**可空无默认无索引无 UK**——Q3 纯加性授权范围；⚠ propId 不可占用 18-23 审计列 + remark=24，显式声明 25 防漂移，对齐 RC-R1.43 先例）。
       - Skill: `nop-backend-dev`
-- [x] `Add` 新 dict `erp-md/cash-flow-type.dict.yaml`（OPERATING 经营/INVESTING 投资/FINANCING 筹资/NON_CASH 非现金——D1 选项 A 值域；对齐既有 dict 文件模式 `module-master-data/erp-md-meta/.../dict/erp-md/`；**`posted-status.dict.yaml` 非 orm.xml `<dicts>` 手写 dict 先例**——dict 属运行时数据非结构变更，零 orm.xml `<dicts>` 声明，codegen 不生成 `CASH_FLOW_TYPE_*` 常量[实证 `_ErpMdDaoConstants.java` 零命中]，常量按需落 `ErpFinConstants`）。
+- [x] `Add` 新 dict `erp-md/cash-flow-type.dict.yaml`（OPERATING 经营/INVESTING 投资/FINANCING 筹资/NON_CASH 非现金——D1 选项 A 值域；对齐既有 dict 文件模式 `module-master-data/erp-md-meta/.../dict/erp-md/` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->；**`posted-status.dict.yaml` 非 orm.xml `<dicts>` 手写 dict 先例**——dict 属运行时数据非结构变更，零 orm.xml `<dicts>` 声明，codegen 不生成 `CASH_FLOW_TYPE_*` 常量[实证 `_ErpMdDaoConstants.java` 零命中]，常量按需落 `ErpFinConstants`）。
       - Skill: `nop-backend-dev`
 - [x] `Fix` 种子数据 `_init-data/erp_md_subject.csv` 补 `CASH_FLOW_TYPE` 列 + 分类值（1001/1002/1012/1031 → OPERATING；损益类按 D3 聚合语义标注[5001 主营业务收入/6001 主营业务成本/6601 销售费用 → OPERATING、6602 折旧 → NON_CASH 等，**以生产种子实际科目名为准**]；权益/负债类按 Phase 1 Proof 清单策略标注或 null 回退——**追加列并逐行补充分类值，不改既有列值/不删行**（种子只能追加纪律，每行仅新增一个 cell））；`TestErpFinReportRendering` 种子 helper（`seedSubject:281-291`）同步 cashFlowType 参数（测试内不依赖 CSV）。
       - Skill: `nop-backend-dev`

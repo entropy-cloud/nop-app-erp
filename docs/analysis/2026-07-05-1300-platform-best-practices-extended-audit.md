@@ -3,7 +3,7 @@
 > 日期：2026-07-05
 > 范围：M2/M3 新增 8 域（crm/cs/hr/contract/drp/logistics/b2b/aps）+ 扩展 5 域（manufacturing/quality/assets/maintenance/projects）的服务层、ORM 跨域引用、异常处理、GraphQL 安全、生成物纯净度
 > 方法：以 `nop-entropy/docs-for-ai/` 为基线，针对前序审计（`2026-07-01-1900-platform-best-practices-compliance-audit.md`，覆盖 S1-S8 + O1-O4 + M1-M4 + V1-V4）的覆盖盲区定向扫描
-> 配套基线：`00-start-here/ai-defaults.md`、`02-core-guides/concurrency-and-transactions.md`、`02-core-guides/error-handling.md`、`02-core-guides/cross-module-entity-reference.md`
+> 配套基线：`../nop-entropy/docs-for-ai/00-start-here/ai-defaults.md`、`../nop-entropy/docs-for-ai/02-core-guides/concurrency-and-transactions.md`、`../nop-entropy/docs-for-ai/02-core-guides/error-handling.md`、`../nop-entropy/docs-for-ai/02-core-guides/cross-module-entity-reference.md`
 
 ## 目的
 
@@ -152,7 +152,7 @@
   ```
   Javadoc（`:38-42`）明确承认："**偏离计划 Task Route「调 I*Biz」Decision**…IErpPurOrderBiz 仅提供订单头级通用 CRUD（save(Map)），无 purpose-built createFromMrpLine 方法…故释放直接持久化目标域实体（service-helper 范式）"。
 
-- `module-projects/erp-prj-service/.../cost/ExpenseCostAggregator.java:101,115,124,165,172,185,198,205,215` — 9 处 `daoProvider.daoFor(...)` 跨聚合访问 `ErpFinExpenseClaimLine`（finance）/`ErpPrjCostCollection`（自身聚合写）。同文件 `ProjectCostAggregator.java` 共 17 处。
+- `module-projects/erp-prj-service/.../cost/ExpenseCostAggregator.java:101,115,124,165,172,185,198,205,215` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> — 9 处 `daoProvider.daoFor(...)` 跨聚合访问 `ErpFinExpenseClaimLine`（finance）/`ErpPrjCostCollection`（自身聚合写）。同文件 `ProjectCostAggregator.java` 共 17 处。
 
 - `module-manufacturing/.../mrp/DemandAggregator.java:85-86,237` — 跨域读 `ErpSalOrder`/`ErpSalOrderLine`/`ErpInvStockBalance`。
 

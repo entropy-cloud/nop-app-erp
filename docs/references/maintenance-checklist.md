@@ -44,7 +44,7 @@
 
 - `docs/plans/` 下的活动计划
 - 如果审计是切片的一部分，`docs/audits/` 下的相关文件
-- `docs/logs/YYYY/MM-DD.md`
+- `docs/logs/YYYY/MM-DD.md` <!-- doc-ref: example reason="命名示例，非现存文件" -->
 - 如果需要探索性/手动证明，`docs/testing/`
 
 创建的计划需要在实施前进行独立草案审查，并在完成前进行结束审计。

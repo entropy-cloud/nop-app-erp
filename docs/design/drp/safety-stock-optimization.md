@@ -239,7 +239,7 @@
 
 ## 参考
 
-- `drp/README.md`（DRP 模块总述 + ErpDrpParameter）
-- `drp/use-cases.md` §UC-DRP-05 安全库存调整
-- `drp/state-machine.md`（DRP 计划状态机）
+- `docs/design/drp/README.md`（DRP 模块总述 + ErpDrpParameter）
+- `docs/design/drp/use-cases.md` §UC-DRP-05 安全库存调整
+- `docs/design/drp/state-machine.md`（DRP 计划状态机）
 - `docs/design/manufacturing/mrp.md`（MRP 安全库存概念）

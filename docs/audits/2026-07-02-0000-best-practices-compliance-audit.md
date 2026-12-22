@@ -7,7 +7,7 @@
 | 审计日期 | 2026-07-02 |
 | 审计者 | AI 代理（基于实时仓库证据） |
 | 证据方法 | 全仓库 `rg` 扫描 + 抽样精读 + `git diff` 生成物完整性检查 |
-| 参照标准 | `nop-entropy/docs-for-ai/00-start-here/ai-defaults.md`、`02-core-guides/orm-model-design.md`、`02-core-guides/service-layer.md`、`docs/design/` 各域 owner doc |
+| 参照标准 | `nop-entropy/docs-for-ai/00-start-here/ai-defaults.md`、`../nop-entropy/docs-for-ai/02-core-guides/orm-model-design.md`、`../nop-entropy/docs-for-ai/02-core-guides/service-layer.md`、`docs/design/` 各域 owner doc |
 
 ## 1. 总体裁决
 

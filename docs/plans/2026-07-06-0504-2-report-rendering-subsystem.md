@@ -9,7 +9,7 @@
 ## Current Baseline
 
 - **平台基础设施已接入**：`app-erp-all/pom.xml` 已依赖 `nop-report-service` + `nop-report-web`；`app.action-auth.xml` 已 `x:extends` `/nop/report/auth/nop-report.action-auth.xml`。平台报表 CRUD BizModel（`NopReportDefinition`/`NopReportDataset`/`NopReportDatasource`/`NopReportResultFile`）与报表管理页面**已可用**。
-- **渲染入口已明确**：`IReportEngine.getRenderer(path, renderType)` / `getHtmlRenderer(path)`，应用 BizModel 注入 `IReportEngine` 调用（参考 `nop-report-demo/.../ReportDemoBizModel.java`）。模板 VFS 路径约定 `/nop/main/report/{reportName}`，参数经 `IEvalScope.setLocalValues(data)` 传入。
+- **渲染入口已明确**：`IReportEngine.getRenderer(path, renderType)` / `getHtmlRenderer(path)`，应用 BizModel 注入 `IReportEngine` 调用（参考 `nop-report-demo/.../ReportDemoBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->）。模板 VFS 路径约定 `/nop/main/report/{reportName}`，参数经 `IEvalScope.setLocalValues(data)` 传入。
 - **平台默认路线**：`../nop-entropy/docs-for-ai/02-core-guides/reporting-and-notification-integration.md` 明确——后台经营统计/数据集驱动报表/按模板导出 默认走 `nop-report`，应用项目**不应自建平行报表引擎或导出框架**，不应在 design owner doc 展开"报表数据集实体细节/模板存储结构/引擎内部实现"。
 - **应用层零内容**：全仓无 `.xpt.xlsx`/`.xpt.xml` 报表模板文件；无注入 `IReportEngine` 的 ERP BizModel；无 ERP 报表数据集定义。`print-template.md` 提议的 `ErpSysDocumentTemplate` 实体**不存在**（且与平台 `NopReportDefinition` 语义重叠）。
 - **看板占位**：`dashboards.md` 为各域定义完整指标口径（销售/采购/库存/财务看板，KPI+趋势+预警），各域 action-auth 含 dashboard 菜单分组，页面为占位 `page.yaml`；本期看板未实现。
@@ -52,7 +52,7 @@
 ### Phase 1 - 模板存储与渲染入口 Decision + 渲染 BizModel 骨架
 
 Status: completed
-Targets: `module-finance/erp-fin-service/.../ErpFinReportBizModel.java`、`module-finance/*/resources/_vfs/nop/main/report/fin/`
+Targets: `module-finance/erp-fin-service/.../ErpFinReportBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->、`module-finance/*/resources/_vfs/nop/main/report/fin/`
 Skill: `nop-backend-dev`
 
 - Item Types: `Decision | Add`
@@ -209,7 +209,7 @@ Closure Audit Evidence:
   - `module-finance/erp-fin-service/src/main/resources/_vfs/fonts/default.ttf`（PDF CJK 字体回退，PDFBox 渲染中文必需）
   - `module-finance/erp-fin-service/src/test/java/app/erp/fin/service/report/TestErpFinReportRendering.java`（端到端测试）
   - `module-finance/erp-fin-web/.../auth/erp-fin.action-auth.xml`（fin-report 菜单分组扩展 2 项：ar-ap-aging、period-close-report）
-  - `module-finance/erp-fin-web/.../pages/report/*.page.yaml`（5 张报表 AMIS 页面，调 `ErpFinReport__renderHtml`/`__download`）
+  - `module-finance/erp-fin-web/.../pages/report/*.page.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（5 张报表 AMIS 页面，调 `ErpFinReport__renderHtml`/`__download`）
   - `docs/architecture/print-template.md`（全文重写为复用 `NopReportDefinition` + `IReportEngine`，移除 `ErpSysDocumentTemplate`）
   - `docs/design/dashboards.md`（标注看板归后续，渲染能力已就绪）
   - `module-finance/erp-fin-service/pom.xml`（新增 `nop-report-core` + `nop-report-pdf` compile 依赖）

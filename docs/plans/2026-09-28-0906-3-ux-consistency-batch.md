@@ -20,7 +20,7 @@
 - **类 8 看板刷新串行链——全部 10 域**：pur `dashboard/main.page.yaml` 刷新按钮:34 + then 链:39-52（kpiData→trendData→topNVendorData→threeWayMatchData→apOverdueData），日期 filter:16-31 无 submitOnChange/onEvent 联动；链长分布 qa 6/inv 6/pur-prj-mfg-mnt 各 5/sal-ast 各 4/md-fin 各 3。
 - **类 9 l10n-cn 死链菜单**：`app-erp-all/src/main/resources/_vfs/nop/main/auth/app.action-auth.xml` 注释:37 自述设计阶段独立工程，TOPM `erp-l10n-cn`（roles=admin，段 :38-64）下 3 条 FLUX 死链 :48（ErpL10nCnVatInvoice）/:57（ErpL10nCnGoldenTaxLog）/:61（ErpL10nCnTaxRate）——repo 无 module-l10n-cn，admin 可见点击即 404；仅删 3 条叶项将遗留空 TOPM 组（草案审查 m3），处置=整段 TOPM 一并 remove（仓内 x:override remove 先例 :32-35）。
 - **类 10 列宽配置**：全库 0 处（唯一 "width" 命中为业务列，非配置）——分析报告 §6 已 Deferred，本计划不触及。
-- **flux 门禁基线**：`_tmp/flux-page-validation-report.json`（2026-09-27 plan 0318-1 刷新）：855 页 / errors 325（全部 `variant="primary"`×dropdown-button codegen 基线族，`flux-page-export-and-validation.md:244-246`）/ warnings 18495；口径 = 零新增 error。脚本 `package.json:10` `validate:flux`（ErpAllFluxPagesTest 导出 → flux-compiler 校验）。
+- **flux 门禁基线**：`_tmp/flux-page-validation-report.json` <!-- doc-ref: example reason="运行期产物，不入仓库" -->（2026-09-27 plan 0318-1 刷新）：855 页 / errors 325（全部 `variant="primary"`×dropdown-button codegen 基线族，`flux-page-export-and-validation.md:244-246`）/ warnings 18495；口径 = 零新增 error。脚本 `package.json:10` `validate:flux`（ErpAllFluxPagesTest 导出 → flux-compiler 校验）。
 - 剩余差距：admin 误触死链 404；64 页（63 施改+1 纯豁免）状态字段面——63 页状态字段可手工改写破坏状态机不变量；65 页编辑 drawer 无尺寸（移动端/小窗口溢出）；15+22 页查看态容器错配；35 页无法按状态筛选；45 看板/报表无空态提示；10 域看板 filter 变更需手点刷新按钮全链重放。
 
 ## Goals

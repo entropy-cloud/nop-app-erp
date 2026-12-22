@@ -4,11 +4,11 @@
 
 说明制造域工单的物料预留机制，包括预留量计算、预留状态管理、齐套校验、预留释放等。参考 ERPNext 的 Work Order 物料预留独立状态维度设计。
 
-本文件是 `erpnext.md` 调研结论的落地设计，是 `manufacturing/README.md` 的详细展开。
+本文件是 `erpnext.md` 调研结论的落地设计，是 `docs/design/manufacturing/README.md` 的详细展开。
 
 > **✅ 已实现说明（RC-R1.48，2026-08-16）**：本文件描述的物料预留子系统**写路径已落地**（`docs/plans/2026-08-15-2119-3-rc-mr1-r1-48-mfg-material-reservation-write-path.md`，P1-RC-008 修复）。实现形态与持久化事实：
 >
-> - **持久化真相源** = 库存域 `ErpInvReservation`/`ErpInvReservationLine`（见 `module-inventory/model/app-erp-inventory.orm.xml`），**非**本域独立的 `ErpMfgMaterialReservation`（该实体未物化——2026-08-12 B 类裁决：inventory 已有完备表结构，mfg 侧跨域调用，不新增 mfg ORM 结构）。下文出现的 `ErpMfgMaterialReservation` 及其字段（`reservedQty`/`pickedQty`/`releasedQty`/`reservationStatus`）为**业务语义参考非实现**；预留量的读写跨域走 `IErpInvReservationBiz` purpose-built 写接口（`createReservation`/`releaseReservation`/`consumeReservation`，`module-inventory/erp-inv-service/.../entity/ErpInvReservationBizModel.java`），不在制造域做 ORM 跨工程引用。预留量字段（`reservedQuantity`/可用量）的真相源是 `ErpInvStockBalance`。
+> - **持久化真相源** = 库存域 `ErpInvReservation`/`ErpInvReservationLine`（见 `module-inventory/model/app-erp-inventory.orm.xml`），**非**本域独立的 `ErpMfgMaterialReservation`（该实体未物化——2026-08-12 B 类裁决：inventory 已有完备表结构，mfg 侧跨域调用，不新增 mfg ORM 结构）。下文出现的 `ErpMfgMaterialReservation` 及其字段（`reservedQty`/`pickedQty`/`releasedQty`/`reservationStatus`）为**业务语义参考非实现**；预留量的读写跨域走 `IErpInvReservationBiz` purpose-built 写接口（`createReservation`/`releaseReservation`/`consumeReservation`，`module-inventory/erp-inv-service/.../entity/ErpInvReservationBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->），不在制造域做 ORM 跨工程引用。预留量字段（`reservedQuantity`/可用量）的真相源是 `ErpInvStockBalance`。
 > - **跨域调用点**：mfg 工单审核（`ErpMfgWorkOrderProcessor.createReservations`，经 `doApprove` 接线）→ 创建预留；工单取消（`releaseReservations`，reason=CANCELLED）→ 全释放；完工达量（`ErpMfgWorkOrderReportCompletionProcessor` → `releaseRemainingReservations`，reason=COMPLETED）→ 释放未领料部分；领料确认（`ErpMfgMaterialIssueConfirmProcessor.consumeReservations`）→ 消耗预留。
 > - **config keys（3 键，D3 裁决）**：`erp-mfg.reservation-enabled`（默认 **true**，总开关；owner doc 原 `reservation-on-approve` **已并入本键**——本行唯一激活语义 = 审核时建预留）/ `erp-mfg.over-pick-warning`（默认 true，超预留 LOG.warn 放行不阻断，D1）/ `erp-mfg.auto-release-on-complete`（默认 true，完工释放开关，随 enabled 联动）。
 > - **状态映射裁决（D2）**：`ErpInvReservation` 头 status 五态承载预留单生命周期——创建后 `OPEN`；领料消耗按行进度 `PARTIALLY_CONSUMED`/`CONSUMED`；释放路径：取消 → `CANCELLED`、完工剩余>0 → `PARTIALLY_CONSUMED`、已全领 → `CONSUMED`。L1 ⑦「RELEASED」以释放动作 + 行 `consumedQuantity`/`reservedQuantity` 追踪达成**语义等价**（字面 RELEASED 态不新增——dict 加值会产生 CONSUMED/CANCELLED 语义重复，见 D2 备选 B 否决理由）。工单侧 RESERVED/PARTIAL 语义经既有 docStatus（`STOCK_RESERVED`/`STOCK_PARTIAL`）承载，6 态业务参考态（PARTIAL_RESERVED/PARTIAL_PICKED/PICKED）不物化（watch-only residual，successor 触发条件见 Deferred But Adjudicated）。

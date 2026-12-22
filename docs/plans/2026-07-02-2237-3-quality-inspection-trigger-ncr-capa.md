@@ -64,7 +64,7 @@
 ### Phase 1 — 质检单状态机（行级评测 + 结果汇总 + 审批 + posted）+ 测试
 
 Status: completed
-Targets: `module-quality/erp-qa-service/.../entity/ErpQaInspectionBizModel.java`(扩)、`IErpQaInspectionBiz.java`(扩)、`InspectionResultEvaluator.java`(新)、`ErpQaErrors.java`(扩)、`ErpQaConstants.java`(扩)、beans.xml
+Targets: `module-quality/erp-qa-service/.../entity/ErpQaInspectionBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->(扩)、`IErpQaInspectionBiz.java`(扩)、`InspectionResultEvaluator.java`(新)、`ErpQaErrors.java`(扩)、`ErpQaConstants.java`(扩)、beans.xml
 Skill: `nop-backend-dev`
 
 - Item Types: `Add | Decision | Proof`
@@ -88,7 +88,7 @@ Exit Criteria:
 ### Phase 2 — 业务触发（createForBusinessBill + 模板匹配 + 强制质检阻塞）+ 测试
 
 Status: completed
-Targets: `module-quality/erp-qa-service/.../entity/ErpQaInspectionBizModel.java`(扩 createForBusinessBill)、`IErpQaInspectionBiz.java`(扩)、`InspectionTriggerService.java`(新)、`ErpQaConfigs.java`(扩)、各业务域 Processor/Pom（config-gated 钩子接线）、beans.xml
+Targets: `module-quality/erp-qa-service/.../entity/ErpQaInspectionBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->(扩 createForBusinessBill)、`IErpQaInspectionBiz.java`(扩)、`InspectionTriggerService.java`(新)、`ErpQaConfigs.java`(扩)、各业务域 Processor/Pom（config-gated 钩子接线）、beans.xml
 Skill: `nop-backend-dev`
 
 - Item Types: `Add | Decision | Proof`
@@ -112,7 +112,7 @@ Exit Criteria:
 ### Phase 3 — NCR 状态机 + CAPA 闭环 + 自动生成 + 端到端 + 文档/日志
 
 Status: completed
-Targets: `module-quality/erp-qa-service/.../entity/ErpQaNonConformanceBizModel.java`(扩)、`IErpQaNonConformanceBiz.java`(扩)、`ErpQaActionBizModel.java`(扩)、`IErpQaActionBiz.java`(扩)、`NcrLifecycleService.java`(新)、`docs/logs/2026/{执行当日}.md`、`docs/backlog/extended-roadmap.md`、`docs/design/quality/state-machine.md`(偏离补注)
+Targets: `module-quality/erp-qa-service/.../entity/ErpQaNonConformanceBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->(扩)、`IErpQaNonConformanceBiz.java`(扩)、`ErpQaActionBizModel.java`(扩)、`IErpQaActionBiz.java`(扩)、`NcrLifecycleService.java`(新)、`docs/logs/2026/{执行当日}.md`、`docs/backlog/extended-roadmap.md`、`docs/design/quality/state-machine.md`(偏离补注)
 Skill: `nop-backend-dev`
 
 - Item Types: `Add | Decision | Proof`

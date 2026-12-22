@@ -214,13 +214,13 @@ Skill: `nop-backend-dev`
   - 实现：处理 `PostingEvent.PURCHASE_ORDER_COMMITMENT`（如既有 PostingEvent 无此值则新增枚举）+ `PURCHASE_ORDER_COMMITMENT_REVERSAL`；返回 `List<VoucherFact>` 含 subjectCode（来自既有科目映射）+ amount + postingType=COMMITMENT
   - Skill: `nop-backend-dev`
 - [x] `Add`：3 接入点 hook（purchase 域 delta）—— **严格对齐 budget.md line 78 业务规则**（commit / release-on-cancel / release-on-invoice-approve）
-  - 路径：`module-purchase/erp-pur-service/.../entity/ErpPurOrderBizModel.java` delta（approve mutation 触发 commit；cancel/`reverseApprove` processor hook 触发 release-on-cancel）
-  - 路径：`module-purchase/erp-pur-service/.../entity/ErpPurInvoiceBizModel.java` delta（approve mutation 触发 release-on-invoice-approve —— **AP 发票过账 = 实际占用产生 = 释放承付**；**不是** `ErpPurReceive` 采购入库）
+  - 路径：`module-purchase/erp-pur-service/.../entity/ErpPurOrderBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> delta（approve mutation 触发 commit；cancel/`reverseApprove` processor hook 触发 release-on-cancel）
+  - 路径：`module-purchase/erp-pur-service/.../entity/ErpPurInvoiceBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> delta（approve mutation 触发 release-on-invoice-approve —— **AP 发票过账 = 实际占用产生 = 释放承付**；**不是** `ErpPurReceive` 采购入库）
   - **路径选择 Decision（Phase 0 Explore (d) 裁决细化）**：release 触发优先走 **Processor `reverseApprove` 钩子**（与 A1 `ErpFinPostingProcessor` 消费 resolver 同 Processor 模式，post-approval reversal 路径），而非 Facade 层 `cancel()` mutation（cancel 通常为 pre-approval 取消，无 commit 释放需求）；具体路径在 Phase 2 实施时按 `ErpPurOrderBizModel` 实际 Processor 结构核实
   - 实现：approve 时调 `IErpFinBudgetCommitmentBiz.commit(...)`；release（cancel/invoice-approve）时调 `release(...)`；config-gated（默认 false 时不调用）
   - Skill: `nop-backend-dev`
 - [x] `Add`：`ErpFinBudgetScenarioBizModel` delta 扩展 rollForward/carryForward
-  - 路径：`module-finance/erp-fin-service/.../entity/ErpFinBudgetScenarioBizModel.java` delta（既有 codegen 产物后扩展）
+  - 路径：`module-finance/erp-fin-service/.../entity/ErpFinBudgetScenarioBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> delta（既有 codegen 产物后扩展）
   - `rollForward(scenarioId, newFiscalYear, strategy)`：按 strategy 生成新 Scenario（budgetGroupCode 同源）+ 重映射 BudgetLine periodId；写 RollforwardLog
   - `carryForward(scenarioId, targetScenarioId, rule)`：按 rule 计算结转金额 + 生成新 BUDGET 凭证写入 targetScenario + 源 Scenario status=CLOSED；写 CarryForwardLog
   - config-gated（`erp-fin.budget-roll-forward-enabled` / `erp-fin.budget-carry-forward-enabled`）

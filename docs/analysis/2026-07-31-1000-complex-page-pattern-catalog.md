@@ -566,6 +566,6 @@ codegen（`web.xlib:593` GenInputTable 增 toolbar + onEvent 透传，仿 `grid_
 
 ## 12. 参考
 
-- 平台权威：`../nop-entropy/docs-for-ai/02-core-guides/page-dsl-pattern-catalog.md`、`view-and-page-customization.md`、`nop-kernel/nop-xdefs/.../nop/schema/xui/xview.xdef`
+- 平台权威：`../nop-entropy/docs-for-ai/02-core-guides/page-dsl-pattern-catalog.md`、`view-and-page-customization.md`、`nop-kernel/nop-xdefs/.../nop/schema/xui/xview.xdef` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->
 - 项目内固化范式：`docs/design/page-structure-patterns.md`、`child-table-editor-patterns.md`、`tree-entity-patterns.md`、`non-standard-views-patterns.md`、`cross-doc-navigation-patterns.md`、`picker-patterns.md`、`batch-operation-patterns.md`、`dashboards.md`、`visible-on-patterns.md`、`query-filter-patterns.md`、`field-formatting-patterns.md`、`voucher-back-link-patterns.md`
 - 架构：`docs/architecture/view-and-page-strategy.md`

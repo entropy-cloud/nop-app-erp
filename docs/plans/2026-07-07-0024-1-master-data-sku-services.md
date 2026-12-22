@@ -30,7 +30,7 @@
 - (G2) `ErpMdMaterialSku` **无 `status` 字段**——UC-MD-06「SKU 独立停用」无状态列承载（仅 `ErpMdMaterial.status` 存在物料级状态 :184）。
 - (G3) `ErpMdMaterialSku` **无 `minPrice` 字段**——UC-MD-04「最低价底线」无独立列承载（仅有 `priceValidationLevel` 在 MaterialCategory :253）。
 - (G4) **无销售侧 PriceList 实体**——UC-MD-03「价格表匹配」客户专属/促销价格表仅采购侧 `ErpPurSupplierPriceList` 存在。
-- (G5) **price-validation 字典 vs 列默认值不一致**（实时核实 `erp-md-meta/.../dict/erp-md/price-validation.dict.yaml`）：字典 `valueType: string`，合法值 `OFF`/`WARN`/`HARD`；但 `ErpMdMaterialCategory.priceValidationLevel` 列 `defaultValue="20"`(:253) 与字典**三项均不匹配**（孤儿默认值，疑似早期数值编码残留）。UC-MD-04 实现以字典字符串值为权威编码，列默认值修正归 Follow-up（保护区域）。
+- (G5) **price-validation 字典 vs 列默认值不一致**（实时核实 `erp-md-meta/.../dict/erp-md/price-validation.dict.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->）：字典 `valueType: string`，合法值 `OFF`/`WARN`/`HARD`；但 `ErpMdMaterialCategory.priceValidationLevel` 列 `defaultValue="20"`(:253) 与字典**三项均不匹配**（孤儿默认值，疑似早期数值编码残留）。UC-MD-04 实现以字典字符串值为权威编码，列默认值修正归 Follow-up（保护区域）。
 
 **配置项**（设计 `sku-multi-unit.md` §配置项，尚未在 `IErpMdConstants` 声明）：`erp-md.sku-default-required`(默认 true)、`erp-md.sku-barcode-unique`(默认 true)、`erp-md.sku-auto-create-default`(默认 true)、`erp-md.uom-conversion-strict`(默认 true)。
 
@@ -74,7 +74,7 @@
 ### Phase 1 - UC-MD-01 扫码 + UC-MD-05 默认 SKU 兜底 + UC-MD-02 单位换算引擎
 
 Status: completed
-Targets: `module-master-data/erp-md-dao/.../IErpMdMaterialSkuBiz.java`（增方法签名）、`.../IErpMdUoMConversionBiz.java`、`module-master-data/erp-md-service/.../entity/ErpMdMaterialSkuBizModel.java`、`.../ErpMdUoMConversionBizModel.java`、`.../ErpMdMaterialBizModel.java`、`module-master-data/erp-md-service/.../ErpMdConstants.java`、`module-master-data/erp-md-service/src/test/.../`
+Targets: `module-master-data/erp-md-dao/.../IErpMdMaterialSkuBiz.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（增方法签名）、`.../IErpMdUoMConversionBiz.java`、`module-master-data/erp-md-service/.../entity/ErpMdMaterialSkuBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->、`.../ErpMdUoMConversionBizModel.java`、`.../ErpMdMaterialBizModel.java`、`module-master-data/erp-md-service/.../ErpMdConstants.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->、`module-master-data/erp-md-service/src/test/.../`
 Skill: nop-backend-dev
 
 - Item Types: `Decision | Add | Proof`

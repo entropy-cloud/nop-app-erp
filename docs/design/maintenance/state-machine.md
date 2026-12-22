@@ -111,7 +111,7 @@
 
 ### 10. 与设计文档一致性
 
-- 维护计划模型与 assets 分工见 `maintenance/README.md`。
+- 维护计划模型与 assets 分工见 `./README.md`。
 - 状态码归 `model/app-erp-maintenance.orm.xml`。
 
 ---

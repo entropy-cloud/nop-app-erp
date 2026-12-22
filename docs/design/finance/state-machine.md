@@ -1,3 +1,4 @@
+<!-- timeliness: allow reason="规范性机制文档内嵌 gotcha/演进时间线，与机制正文强耦合；历史条目经 WI17 盘点豁免，时间线正文不可迁移（迁移会断开机制上下文）" -->
 # 财务域状态机
 
 > **设计要点依据**：本状态机按 `docs/skills/state-machine-business-review-prompt.md` 的 10 个审查维度组织。审查本状态机时使用该提示词。
@@ -143,7 +144,7 @@
 
 ### 10. 与设计文档一致性
 
-- 凭证模型与业财打通见 `finance/README.md` 与 `finance/posting.md`。
+- 凭证模型与业财打通见 `docs/design/finance/README.md` 与 `docs/design/finance/posting.md`。
 - 状态码持久化值归 `model/app-erp-finance.orm.xml`。
 - 期间约束见下文会计期间状态机。
 
@@ -265,7 +266,7 @@
 ### 10. 与设计文档一致性
 
 - 期间约束（已结账不可新增凭证）在凭证状态机的"异常路径"中体现。
-- 期末结账流程见 `finance/posting.md`（业财打通的期末部分）。
+- 期末结账流程见 `docs/design/finance/posting.md`（业财打通的期末部分）。
 
 ---
 

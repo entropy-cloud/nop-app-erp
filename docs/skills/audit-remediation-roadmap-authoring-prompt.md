@@ -13,7 +13,7 @@
 本提示**不执行审计，也不执行修复**。它的唯一产物是两份供 Mission Driver 后续消费的编排工件：
 
 1. **`docs/backlog/audit-remediation-roadmap.md`** — 审计-修复路线图（里程碑 + 工作项状态表面）
-2. **`missions/audit-remediation.json`** — Mission Driver 配置
+2. **`missions/audit-remediation.json` <!-- doc-ref: example reason="引擎 missions 模板路径" --> <!-- doc-ref: example reason="上游模板/引擎路径，非本仓文件" -->** — Mission Driver 配置
 
 后续由 `./tools/mission-driver.sh run audit-remediation` 驱动 roadmap 逐项执行：每个工作项由 DRAFT_PLANS 生成 plan → 独立草案审查 → EXEC_PLANS 执行 → 结束审计 → 写回状态。
 
@@ -57,7 +57,7 @@
 - `docs/backlog/00-roadmap-authoring-guide.md`（roadmap 术语、结构、编写规则、反模式）
 - `docs/guides/plan-authoring-and-execution.md`（plan 格式、状态、关闭契约）
 - `docs/audits/00-audit-execution-guide.md`（三个默认审计、审计对象与风格）
-- `missions/erp.json`（现有 mission 配置范例）
+- `missions/erp.json` <!-- doc-ref: example reason="引擎 missions 模板路径" --> <!-- doc-ref: example reason="上游模板/引擎路径，非本仓文件" -->（现有 mission 配置范例）
 - `tools/mission-driver.sh`（launcher）
 
 ### 项目愿景与设计基线（必需）
@@ -123,7 +123,7 @@
 | 维度类别 | 新维度 | 触发依据（残留风险条目） | 建议方法 |
 |----------|--------|--------------------------|----------|
 | 业务 | 业财一体端到端正确性 | 凭证链路/过账/冲销/三单匹配的端到端完整性未系统验证 | 按 owner doc（`posting.md`/`period-close.md`/`bad-debt.md`）+ 流程图抽样跑通 |
-| 业务 | 库存核算一致性 | 成本计算/加权平均/FIFO/库存余额三方一致性 | 对照 `inventory/README.md` + `costing-methods.md` 抽样 |
+| 业务 | 库存核算一致性 | 成本计算/加权平均/FIFO/库存余额三方一致性 | 对照 `docs/design/inventory/README.md` + `costing-methods.md` 抽样 |
 | 业务 | 预算与承付正确性 | commitment 释放路径完整性 | 对照 `budget.md` §承付 |
 | 代码 | 前端 view.xml 与后端契约 drift | AMIS view.xml 字段 vs XMeta/GraphQL schema | 按 view.xml 抽样比对 |
 | 代码 | i18n 完整性 | 中英文覆盖缺口 | 跑 `docs/audits/i18n-coverage-checker.sh` 得基线 |
@@ -432,10 +432,10 @@ docs/audits/YYYY-MM-DD-HHmm-arm-<milestone>-<domain-cluster>-<dimension>.md
 ```
 
 示例：
-- `docs/audits/2026-07-27-0900-arm-MA1-core4-orm-audit.md`（MA1 结构层，核心 4 域，ORM 审计）
-- `docs/audits/2026-07-27-1400-arm-MA2-finance-assets-business-e2e-audit.md`（MA2 业务层，财务资产域，业财端到端）
-- `docs/audits/2026-07-28-0800-arm-MA6-all-domains-auth-audit.md`（MA6 安全层，全域，权限注解）
-- `docs/audits/2026-07-28-1600-arm-fix-P0-MA1-orm-fk-type.md`（P0 即时修复证据）
+- `docs/audits/2026-07-27-0900-arm-MA1-core4-orm-audit.md` <!-- doc-ref: example reason="历史/示例路径，目标已不存在" -->（MA1 结构层，核心 4 域，ORM 审计）
+- `docs/audits/2026-07-27-1400-arm-MA2-finance-assets-business-e2e-audit.md` <!-- doc-ref: example reason="历史/示例路径，目标已不存在" -->（MA2 业务层，财务资产域，业财端到端）
+- `docs/audits/2026-07-28-0800-arm-MA6-all-domains-auth-audit.md` <!-- doc-ref: example reason="历史/示例路径，目标已不存在" -->（MA6 安全层，全域，权限注解）
+- `docs/audits/2026-07-28-1600-arm-fix-P0-MA1-orm-fk-type.md` <!-- doc-ref: example reason="历史/示例路径，目标已不存在" -->（P0 即时修复证据）
 
 字段约束：
 - `<milestone>`：MA1-MA7 / MR1-MR4 / MV（对齐里程碑命名）
@@ -560,7 +560,7 @@ graph LR
 
 ## 步骤 7 — 生成 mission.json
 
-生成 `missions/audit-remediation.json`，参照现有 `missions/erp.json` 格式：
+生成 `missions/audit-remediation.json` <!-- doc-ref: example reason="引擎 missions 模板路径" -->，参照现有 `missions/erp.json` <!-- doc-ref: example reason="引擎 missions 模板路径" --> 格式：
 
 ```json
 {
@@ -669,7 +669,7 @@ graph LR
 | 产物 | 路径 | 说明 |
 |------|------|------|
 | 审计-修复路线图 | `docs/backlog/audit-remediation-roadmap.md` | 主产物，供 Mission Driver 消费 |
-| Mission 配置 | `missions/audit-remediation.json` | Mission Driver 配置 |
+| Mission 配置 | `missions/audit-remediation.json` <!-- doc-ref: example reason="引擎 missions 模板路径" --> | Mission Driver 配置 |
 | 审计维度矩阵 | `docs/audits/audit-remediation-scope-and-dimension-matrix.md` | M0 核心交付物，二维覆盖表 |
 | 未闭包发现清单 | 内嵌于维度矩阵文档或独立文件 | 步骤 2 产物，修复工作项输入 |
 

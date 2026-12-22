@@ -1,6 +1,6 @@
 # 配置面：权限与角色（permissions-config）
 
-> 归属：`erp-impl-guide/README.md`。权威：`docs/design/roles-and-permissions.md`；平台模型 `/nop/main/auth/app.action-auth.xml`（经 application.yaml `static-config-path` 注册）。
+> 归属：[erp-impl-guide/README.md](README.md)。权威：`docs/design/roles-and-permissions.md`；平台模型 `/nop/main/auth/app.action-auth.xml`（经 application.yaml `static-config-path` 注册）。
 
 ## 机制
 

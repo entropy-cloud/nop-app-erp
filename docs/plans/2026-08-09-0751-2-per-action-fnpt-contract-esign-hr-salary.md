@@ -14,7 +14,7 @@ P1.3 已裁决映射收敛粒度 = 角色×SUBM + **敏感动作 per-action FNPT
 
 **contract 域现状**（实测，物理目录 `module-contract` ↔ 工程名 `erp-ct`）：
 
-- 生成文件 `_erp-ct.action-auth.xml`（`module-contract/erp-ct-web/.../_vfs/erp/ct/auth/_erp-ct.action-auth.xml`）：15 实体每实体仅 `:query`/`:mutation`，无 per-action 点、无 `roles` 种子。
+- 生成文件 `_erp-ct.action-auth.xml`（`module-contract/erp-ct-web/.../_vfs/erp/ct/auth/_erp-ct.action-auth.xml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->）：15 实体每实体仅 `:query`/`:mutation`，无 per-action 点、无 `roles` 种子。
 - delta `erp-ct.action-auth.xml`（同目录非生成文件，99 行）：**纯 SUBM 菜单重组**（合同列表/模板/审批/折扣返利/签章管理/仓库搜索/开票消耗），**零 per-action FNPT 声明、零 `roles=` 种子**（grep 确认）。签章管理 SUBM（L65-73）仅重新暴露生成 `ErpCtSignatureRequest-main`，无 `:initSignatureRequest`/`:handleSignatureCallback` 等 FNPT children。
 - app `app.action-auth.xml`：仅 `x:extends` delta + 空 `<site id="main"/>`。
 
@@ -27,7 +27,7 @@ P1.3 已裁决映射收敛粒度 = 角色×SUBM + **敏感动作 per-action FNPT
 
 **hr 域现状**（物理目录 `module-hr` ↔ 工程名 `erp-hr`）：
 
-- delta `erp-hr.action-auth.xml`（`module-hr/erp-hr-web/.../_vfs/erp/hr/auth/erp-hr.action-auth.xml`，218 行）：**已声明 3 个 per-action FNPT + roles 种子**——`ErpHrLeaveRequest:approve`→HR 专员（L77-80）、`ErpHrSalary:approve`→薪酬审批人（L101-104）、`ErpHrSalary:markPaid`→薪酬审批人（L105-108）。
+- delta `erp-hr.action-auth.xml`（`module-hr/erp-hr-web/.../_vfs/erp/hr/auth/erp-hr.action-auth.xml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->，218 行）：**已声明 3 个 per-action FNPT + roles 种子**——`ErpHrLeaveRequest:approve`→HR 专员（L77-80）、`ErpHrSalary:approve`→薪酬审批人（L101-104）、`ErpHrSalary:markPaid`→薪酬审批人（L105-108）。
 - **ErpHrSalaryBizModel**（`.../service/entity/ErpHrSalaryBizModel.java`）：`markPaid`✅、`approve`✅（平台/xwf 标准 action）、`voidSalary`(@BizMutation L103，**作废已审核未发放薪酬**——`paymentStatus` 非 PAID 时置 VOID，PAID 时抛 `ERR_SALARY_LOCKED_AFTER_PAID` 锁定；敏感但未声明)、`calculateSalary`(@BizMutation L80)/`runPayroll`(@BizMutation L89)/`generateBankFile`(@BizMutation L116)（计算/生成类，未声明）。
 - ErpHrSalary 是 P1.6 的 4 xwf 实体之一（`useWorkflow="true"`，DIRECT 三轴可达，approve FNPT 已声明对齐 P1.6 裁决）。
 

@@ -12,7 +12,7 @@
 
 实时仓库逐项核实的事实：
 
-- **手工核销单已落地（0300-3）**：`ErpFinReconciliationBizModel`（`module-finance/erp-fin-service/.../entity/ErpFinReconciliationBizModel.java:46`）含 `create(direction, partnerId, lines)` / `post(reconciliationId)` / `reverse(reconciliationId)` 三个 `@BizMutation`；`ReconciliationSettler` 回写双方 `ErpFinArApItem.settledAmount/openAmount/status`；`PartnerBalanceUpdater` 重算 partner 余额；5 项核销约束（同 direction/同 partner/未 SETTLED/不超额/核销日期不早于发票业务日期）已实现并测试。
+- **手工核销单已落地（0300-3）**：`ErpFinReconciliationBizModel`（`module-finance/erp-fin-service/.../entity/ErpFinReconciliationBizModel.java:46` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->）含 `create(direction, partnerId, lines)` / `post(reconciliationId)` / `reverse(reconciliationId)` 三个 `@BizMutation`；`ReconciliationSettler` 回写双方 `ErpFinArApItem.settledAmount/openAmount/status`；`PartnerBalanceUpdater` 重算 partner 余额；5 项核销约束（同 direction/同 partner/未 SETTLED/不超额/核销日期不早于发票业务日期）已实现并测试。
 - **辅助账生成已落地（0300-3）**：`ErpFinArApItemGenerator` 在 `ErpFinPostingProcessor` 同事务内按 AP_INVOICE/AR_INVOICE/PAYMENT/RECEIPT 生成 `ErpFinArApItem`（direction/amount/open/status）。`IErpFinArApItemBiz` 已有 `findOpenItemsByPartner` 等 `@BizQuery`（供核销与账龄使用）。
 - **辅助账实体** `ErpFinArApItem`（`finance.orm.xml:466`）：`direction`(RECEIVABLE/PAYABLE)、`sourceBillType`、`partnerId`、`dueDate`(可空)、`openAmountSource/Functional`、`settledAmountSource/Functional`、`status`(OPEN/PARTIAL/SETTLED/CANCELLED)。**自动核销的数据源已具备**——按 partner + direction 查 OPEN/PARTIAL 的发票项与收付款项即可。
 - **域级核销（双面之一）已存在**：`ErpPurPaymentLine`(paymentId→invoiceId+amount) 与 `ErpSalReceiptLine`(receiptId→invoiceId+amount) 回写发票 paidStatus/receivedStatus（0300-1/0300-2）。0300-3 Deferred「域级核销 vs finance 核销单双面对账一致性兜底」——**successor required: yes（触发条件：出现双面余额不一致或实施日终对账兜底时）**，本计划承接。
@@ -56,7 +56,7 @@
 ### Phase 1 — 自动核销规则引擎 + 手动触发
 
 Status: completed
-Targets: `module-finance/erp-fin-service/.../service/AutoReconciliationEngine.java`（新）、`.../entity/ErpFinReconciliationBizModel.java`（扩 `runAutoReconciliation`）、`.../biz/IErpFinReconciliationBiz.java`（扩）、`.../service/AutoReconStrategy.java`（新枚举）、`.../ErpFinErrors.java`(扩)、beans.xml
+Targets: `module-finance/erp-fin-service/.../service/AutoReconciliationEngine.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（新）、`.../entity/ErpFinReconciliationBizModel.java`（扩 `runAutoReconciliation`）、`.../biz/IErpFinReconciliationBiz.java`（扩）、`.../service/AutoReconStrategy.java`（新枚举）、`.../ErpFinErrors.java`(扩)、beans.xml
 Skill: `nop-backend-dev`
 
 - Item Types: `Decision | Add | Proof`
@@ -85,7 +85,7 @@ Exit Criteria:
 ### Phase 2 — 定时执行（nop-job-local job bean + scheduler.yaml）
 
 Status: completed
-Targets: `module-finance/erp-fin-service/.../job/ErpFinAutoReconJob.java`（新）、`app-erp-all/.../scheduler.yaml`（或对应 job 配置位置，扩 `erp-fin-ar-ap-auto-recon`）、`docs/architecture/job-scheduling.md`（状态 DEFERRED→wired 更新）
+Targets: `module-finance/erp-fin-service/.../job/ErpFinAutoReconJob.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（新）、`app-erp-all/.../scheduler.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（或对应 job 配置位置，扩 `erp-fin-ar-ap-auto-recon`）、`docs/architecture/job-scheduling.md`（状态 DEFERRED→wired 更新）
 Skill: `nop-backend-dev`
 
 - Item Types: `Add | Decision | Proof`

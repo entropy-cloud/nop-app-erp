@@ -16,7 +16,7 @@
 - 全仓零属性测试依赖——2026-08-02 复核 `rg "jqwik" --glob '*.xml'` → **EXIT=1（零命中）**，基线未漂移。
 - ERP 测试范式统一为黄金路径具体断言（~1900+ JUnit + ~260 E2E），无随机化验证（设计文档 §1.2 结构性盲区）。
 - **P1 借贷平衡生产算术存在**：`ErpFinPostingProcessor.balanceTotals` 在 `:709`（protected），`assertBalanced` 在 `:723`（protected）——2026-08-02 复核确认。`balanceTotals` 是纯算术（累加 debit/credit），不触 DB。
-- **P2 成本层累加生产算术存在但非纯函数**：`FifoCostingStrategy` 在 `module-inventory/erp-inv-service/.../costing/FifoCostingStrategy.java`（2026-08-02 复核命中）；`ErpInvCostLayer.remainingQuantity` + `ErpInvStockBalance.totalCost` 是不变量字段。**但 `FifoCostingStrategy` 有 `@Inject IDaoProvider` + `@Inject IOrmTemplate`，`onOutgoing` 在 FIFO 队列消耗算术内交织 DB 查询（`findFifoLayers`）+ `saveOrUpdateEntity`——FIFO 消耗算术本身是纯的，但无法从纯内存 test 直接调用**。Phase 2 须裁决保真度实现路径（见 Phase 2 Explore 项）。
+- **P2 成本层累加生产算术存在但非纯函数**：`FifoCostingStrategy` 在 `module-inventory/erp-inv-service/.../costing/FifoCostingStrategy.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（2026-08-02 复核命中）；`ErpInvCostLayer.remainingQuantity` + `ErpInvStockBalance.totalCost` 是不变量字段。**但 `FifoCostingStrategy` 有 `@Inject IDaoProvider` + `@Inject IOrmTemplate`，`onOutgoing` 在 FIFO 队列消耗算术内交织 DB 查询（`findFifoLayers`）+ `saveOrUpdateEntity`——FIFO 消耗算术本身是纯的，但无法从纯内存 test 直接调用**。Phase 2 须裁决保真度实现路径（见 Phase 2 Explore 项）。
 - **P3 承付释放 owner doc 成熟但生产算术非纯函数**：`budget.md:18` 三通道分离 `available = budget − actual − commitment ≥ 0`，commit/release 3 接入点已落地。**但 `CommitmentVoucherGenerator` 有 `@Inject IDaoProvider`，`generateCommitment` 调用 `saveEntity()` × 3 + `CoreMetrics.today()` + `StringHelper.generateUUID()`；`ErpFinBudgetControlBiz.check()` 内嵌 `aggregateAmount` DB 查询——预算算术无法从纯内存 test 直接调用**。Phase 3 须裁决保真度实现路径（见 Phase 3 Explore 项）。
 - **Q1 盲区类清单已可消费**：`mutation-baseline.md` published baseline（posting-filtered 视图）含 finance 顶盲区 `ErpFinPostingProcessor`（92 存活）——P1 属性 test 直接攻击该算术（设计文档 §4.3 + §10）。
 - **与 Q6 时钟硬化协同无冲突**：Q6 `ThreadLocalFrozenClock` 已落地（16 域子类）；路径 C 类一纯内存属性 test 不触 `CoreMetrics.registerClock` 全局静态，与 Q6 并行隔离无冲突（设计文档 §3.4 R5）。
@@ -61,7 +61,7 @@
 ### Phase 1 - jqwik 依赖接入 + P1 借贷平衡属性 test
 
 Status: completed
- Targets: `module-finance/erp-fin-service/pom.xml`（jqwik test scope 依赖）；`module-finance/erp-fin-service/src/test/.../property/PropertyErpFinDebitCreditBalance.java`（新建）
+ Targets: `module-finance/erp-fin-service/pom.xml`（jqwik test scope 依赖）；`module-finance/erp-fin-service/src/test/.../property/PropertyErpFinDebitCreditBalance.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（新建）
  Skill: nop-testing
 
  - Item Types: `Add | Proof`
@@ -81,7 +81,7 @@ Status: completed
 ### Phase 2 - P2 成本层累加属性 test
 
 Status: completed
- Targets: `module-inventory/erp-inv-service/src/test/.../property/PropertyErpInvCostLayerAccumulation.java`（新建）
+ Targets: `module-inventory/erp-inv-service/src/test/.../property/PropertyErpInvCostLayerAccumulation.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（新建）
  Skill: nop-testing
 
  - Item Types: `Add | Proof | Decision`
@@ -102,7 +102,7 @@ Status: completed
 ### Phase 3 - P3 承付释放属性 test
 
 Status: completed
- Targets: `module-finance/erp-fin-service/src/test/.../property/PropertyErpFinBudgetCommitmentRelease.java`（新建）
+ Targets: `module-finance/erp-fin-service/src/test/.../property/PropertyErpFinBudgetCommitmentRelease.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（新建）
  Skill: nop-testing
 
  - Item Types: `Add | Proof | Decision`

@@ -18,7 +18,7 @@
 - **CRM 活动提醒**：`ErpCrmEventBizModel.findDueReminders`（`module-crm/.../entity/ErpCrmEventBizModel.java:81`）仅返回到期事件列表，无副作用、无 scheduler job。`0306-1` 已将其显式 Deferred（触发条件=通知派发通道落地）。
 - **CSAT 调查提醒**：`ErpCsSurveyBizModel.findSurveyReminders`（:119）/`findExpiredSurveys`（:132）仅查询，无 scheduler job。`0306-1` 已显式 Deferred。
 - **生产差异**：`ProductionVarianceCalculator`（`module-manufacturing`，`1838-2` 交付）计算差异并 config-gated 过账，无阈值告警通知。`1838-2` Deferred「差异预警通知通道」触发条件=通知派发通道落地。
-- **scheduler.yaml**（`app-erp-all/.../nop/job/conf/scheduler.yaml`）现 9 个 job，**无** `erp-crm-event-reminder` / `erp-cs-csat-reminder` 条目。
+- **scheduler.yaml**（`app-erp-all/.../nop/job/conf/scheduler.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->）现 9 个 job，**无** `erp-crm-event-reminder` / `erp-cs-csat-reminder` 条目。
 - **种子模板**：`_seed_erp-notify.sql`（mysql/oracle/postgresql 三套）仅 3 条样例（`cs.sla-overdue`=7101 / `fin.posting-exception`=7102 / `sal.credit-over-limit`=7103），证明三类频控可运行，非业务消费方。
 
 剩余差距：6 个域运营事件（CS SLA 升级 / 过账异常 / 信用超限 / CRM 活动到期 / CSAT 调查到期 / 生产差异超阈值）到站内消息的派发链全部断开；2 个提醒类 scheduler job 未接线。
@@ -57,7 +57,7 @@
 ### Phase 1 — 既有种子模板消费者接线（CS SLA / 过账异常 / 销售信用）
 
 Status: completed
-Targets: `module-cs/erp-cs-service/.../entity/ErpCsTicketBizModel.java`、`module-finance/erp-fin-service/.../posting/ErpFinPostingExceptionRecorder.java`、`module-sales/erp-sal-service/.../entity/CreditLimitChecker.java`、各域 `erp-*-service/pom.xml`（新增 `erp-notify-dao` compile 依赖）
+Targets: `module-cs/erp-cs-service/.../entity/ErpCsTicketBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->、`module-finance/erp-fin-service/.../posting/ErpFinPostingExceptionRecorder.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->、`module-sales/erp-sal-service/.../entity/CreditLimitChecker.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->、各域 `erp-*-service/pom.xml`（新增 `erp-notify-dao` compile 依赖）
 Skill: `nop-backend-dev`
 
 - Item Types: `Add | Decision`
@@ -82,7 +82,7 @@ Exit Criteria:
 ### Phase 2 — 提醒类 scheduler job 接线（CRM 活动 / CSAT 调查）
 
 Status: completed
-Targets: 新增 `module-crm/erp-crm-service/.../job/ErpCrmEventReminderJob.java`、`module-cs/erp-cs-service/.../job/ErpCsCsatReminderJob.java`；`app-erp-all/.../nop/job/conf/scheduler.yaml`；各域 `app-service.beans.xml`；种子模板 SQL（mysql/oracle/postgresql）
+Targets: 新增 `module-crm/erp-crm-service/.../job/ErpCrmEventReminderJob.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->、`module-cs/erp-cs-service/.../job/ErpCsCsatReminderJob.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->；`app-erp-all/.../nop/job/conf/scheduler.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->；各域 `app-service.beans.xml`；种子模板 SQL（mysql/oracle/postgresql）
 Skill: `nop-backend-dev`
 
 - Item Types: `Add`
@@ -167,8 +167,8 @@ Closure Audit Evidence:
   - CS SLA notify 调用点 `module-cs/erp-cs-service/.../entity/ErpCsTicketBizModel.java:315`（`notifySlaOverdue` helper，config-gated by `ErpCsConfigs.isSlaNotifyEnabled`，try/catch 降级，非空 body）✓
   - Finance notify 调用点 `module-finance/erp-fin-service/.../posting/ErpFinPostingExceptionRecorder.java:161`（`dispatchNotify`，REQUIRES_NEW 独立事务内 notify，config-gated，非空 body）✓
   - Sales notify 调用点 `module-sales/erp-sal-service/.../entity/CreditLimitChecker.java:169`（SOFT_WARNING 路径，config-gated by `erp-sal.credit-notify-enabled`）✓
-  - CRM job `module-crm/erp-crm-service/.../job/ErpCrmEventReminderJob.java`（cron 双层门控 + `findDueReminders` 委托 + 逐条 try/catch 隔离）✓
-  - CSAT job `module-cs/erp-cs-service/.../job/ErpCsCsatReminderJob.java`（`findSurveyReminders` + `findExpiredSurveys` 合流）✓
+  - CRM job `module-crm/erp-crm-service/.../job/ErpCrmEventReminderJob.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（cron 双层门控 + `findDueReminders` 委托 + 逐条 try/catch 隔离）✓
+  - CSAT job `module-cs/erp-cs-service/.../job/ErpCsCsatReminderJob.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（`findSurveyReminders` + `findExpiredSurveys` 合流）✓
   - scheduler.yaml `app-erp-all/src/main/resources/_vfs/nop/job/conf/scheduler.yaml:84,93`（`erp-crm-event-reminder` + `erp-cs-csat-reminder` 两 jobName + cron + bean invoker）✓
   - beans.xml 注册 `module-crm/.../app-service.beans.xml`、`module-cs/.../app-service.beans.xml`（两 `<bean>` 声明）✓
   - 种子模板三套 SQL mysql/oracle/postgresql 各含 3 新事件：`crm.event-reminder`(7104) / `cs.csat-reminder`(7105) / `mfg.production-variance`(7106) ✓

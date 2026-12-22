@@ -1,3 +1,4 @@
+<!-- timeliness: allow reason="规范性机制文档内嵌 gotcha/演进时间线，与机制正文强耦合；历史条目经 WI17 盘点豁免，时间线正文不可迁移（迁移会断开机制上下文）" -->
 # 定制开发能力（Customization Capabilities）
 
 > **定位**：本文是 nop-app-erp 作为**产品化通用 ERP** 的定制能力总览。说明产品如何利用 Nop 平台内置的扩展机制，快速定制适配各个领域的业务 ERP 系统，同时保持升级路径不被破坏。
@@ -23,14 +24,14 @@ nop-app-erp 的定制能力按"改动成本从低到高、灵活度从高到低"
 
 | 能力 | 改动成本 | 灵活度 | 适用场景 | 实际启用 | 平台文档 |
 |------|----------|--------|----------|----------|----------|
-| 配置驱动（字典/参数/编码规则） | 极低 | 低 | 选项值、编号规则、开关 | ✅ 广泛落地（19 ORM 全覆盖 `ext:dict` + 279 字典 yaml） | `03-modules/nop-sys.md` |
-| 扩展字段（EAV） | 低 | 中 | 加字段不改表结构 | ⚠️ 平台能力，本项目未启用（客户化字段经 codegen ORM 加列承载） | `03-modules/nop-sys.md`（NopSysExtField） |
-| nop-dyn 动态实体 | 低 | 高 | 运行时新增实体/页面/SQL，无需 codegen | ⚠️ 平台能力，本项目未启用（采用 codegen ORM，类型安全/性能优先） | `03-modules/nop-dyn.md` |
-| Delta 定制（含 task.xml） | 中 | 高 | 覆盖基线 ORM/beans/xbiz/view/task，升级兼容 | △ 平台机制可用，业务级零实证（仅 2 个平台层 nop-auth view delta） | `02-core-guides/delta-customization.md` |
-| task.xml 编排 | 中 | 高 | 按步骤粒度配编排逻辑，支持 Delta 精确覆写某一步 | ⚠️ 平台能力，本项目未启用（复杂编排全部走 Processor + protected step） | `03-modules/nop-task.md` |
-| 非下划线扩展层 | 中 | 中 | 在生成保留层补充业务逻辑/页面 | ✅ 广泛落地（19 模块 352 套 BizModel/xbiz/view） | `02-core-guides/delta-customization.md`、`view-and-page-customization.md` |
-| 模块化组装 | 中 | 高 | 按需引入/裁剪业务域模块 | ✅ 已验证（DAG dao-only 依赖解耦 + app-erp-all 聚合） | `01-repo-map/domain-module-pattern.md` |
-| BizModel/Processor 手写 | 高 | 极高 | 复杂业务逻辑，无法用模型表达 | ✅ 广泛落地（Processor/Facade 两层 + per-mutation 子类） | `02-core-guides/domain-logic-and-ddd.md` |
+| 配置驱动（字典/参数/编码规则） | 极低 | 低 | 选项值、编号规则、开关 | ✅ 广泛落地（19 ORM 全覆盖 `ext:dict` + 279 字典 yaml） | `../nop-entropy/docs-for-ai/03-modules/nop-sys.md` |
+| 扩展字段（EAV） | 低 | 中 | 加字段不改表结构 | ⚠️ 平台能力，本项目未启用（客户化字段经 codegen ORM 加列承载） | `../nop-entropy/docs-for-ai/03-modules/nop-sys.md`（NopSysExtField） |
+| nop-dyn 动态实体 | 低 | 高 | 运行时新增实体/页面/SQL，无需 codegen | ⚠️ 平台能力，本项目未启用（采用 codegen ORM，类型安全/性能优先） | `../nop-entropy/docs-for-ai/03-modules/nop-dyn.md` |
+| Delta 定制（含 task.xml） | 中 | 高 | 覆盖基线 ORM/beans/xbiz/view/task，升级兼容 | △ 平台机制可用，业务级零实证（仅 2 个平台层 nop-auth view delta） | `../nop-entropy/docs-for-ai/02-core-guides/delta-customization.md` |
+| task.xml 编排 | 中 | 高 | 按步骤粒度配编排逻辑，支持 Delta 精确覆写某一步 | ⚠️ 平台能力，本项目未启用（复杂编排全部走 Processor + protected step） | `../nop-entropy/docs-for-ai/03-modules/nop-task.md` |
+| 非下划线扩展层 | 中 | 中 | 在生成保留层补充业务逻辑/页面 | ✅ 广泛落地（19 模块 352 套 BizModel/xbiz/view） | `../nop-entropy/docs-for-ai/02-core-guides/delta-customization.md`、`view-and-page-customization.md` |
+| 模块化组装 | 中 | 高 | 按需引入/裁剪业务域模块 | ✅ 已验证（DAG dao-only 依赖解耦 + app-erp-all 聚合） | `../nop-entropy/docs-for-ai/01-repo-map/domain-module-pattern.md` |
+| BizModel/Processor 手写 | 高 | 极高 | 复杂业务逻辑，无法用模型表达 | ✅ 广泛落地（Processor/Facade 两层 + per-mutation 子类） | `../nop-entropy/docs-for-ai/02-core-guides/domain-logic-and-ddd.md` |
 
 > **「实际启用」列说明（P1-MA3-059）**：8 能力中 4 项 ✅ 经项目实证落地 + 1 项 △ 平台机制可用但业务级零实证（Delta）+ 3 项 ⚠️ 平台能力本项目未启用（EAV/nop-dyn/task.xml）。BizLoader 计算字段作为 §能力六 独立章节声明，同样 ⚠️ 平台能力未启用（见 §能力六 实证注记）。未启用项均为**合理设计选择**（codegen ORM/Processor 模式更类型安全 + 性能 + codegen 纪律），非能力缺失；启用为 successor（首项客户化场景落地时验证）。
 
@@ -91,7 +92,7 @@ nop-app-erp 的定制能力按"改动成本从低到高、灵活度从高到低"
 - Delta 加列：物理加列，查询性能好，字段固定，需要重新生成。
 - 扩展字段：EAV 存储，不改表，字段可运行时增减，查询性能略低。
 
-**完整机制**见 `../nop-entropy/docs-for-ai/03-modules/nop-sys.md`（NopSysExtField）与 `03-runbooks/override-platform-page-with-delta.md`（页面引用扩展字段）。
+**完整机制**见 `../nop-entropy/docs-for-ai/03-modules/nop-sys.md`（NopSysExtField）与 `../nop-entropy/docs-for-ai/03-runbooks/override-platform-page-with-delta.md`（页面引用扩展字段）。
 
 ## 能力三：nop-dyn 动态实体（运行时建模）
 
@@ -199,7 +200,7 @@ assets/projects/manufacturing/quality/maintenance（扩展域）
 > @BizLoader 能力经平台可用，本项目选择持久化字段 / Processor / view.xml gen-control 是合理设计选择（派生值经实体字段或前端脚本承载更直观且可查询）。**@BizLoader 实证为 successor**：出现"不入库的纯派生展示字段，且不适合 view.xml gen-control（如需服务端聚合多表）"的场景时验证 @BizLoader 落地路径。
 
 **决策提示**：
-- 普通扩展字段优先用 `@BizLoader` 或 `view.xml gen-control`，本项目当前路径选择 gen-control / 持久化字段（见实证注记），而非先改 DTO 或 Delta（见 `03-runbooks/add-bizloader-field.md`）。
+- 普通扩展字段优先用 `@BizLoader` 或 `view.xml gen-control`，本项目当前路径选择 gen-control / 持久化字段（见实证注记），而非先改 DTO 或 Delta（见 `../nop-entropy/docs-for-ai/03-runbooks/add-bizloader-field.md`）。
 - 但如果要加的是持久化字段（入库存储），先改 ORM 模型或用扩展字段，而不是 BizLoader。
 
 **完整机制**见 `../nop-entropy/docs-for-ai/03-runbooks/add-bizloader-field.md`、`extend-api-with-delta-bizloader.md`。

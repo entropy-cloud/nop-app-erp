@@ -69,7 +69,7 @@
 
 Status: completed
 Targets: `module-sales/model/app-erp-sales.orm.xml`、`module-master-data/model/app-erp-master-data.orm.xml`
-Skill: nop-backend-dev（ORM 模型设计参考 `docs-for-ai/02-core-guides/orm-model-design.md`）
+Skill: nop-backend-dev（ORM 模型设计参考 `../nop-entropy/docs-for-ai/02-core-guides/orm-model-design.md`）
 
 - Item Types: `Decision | Add`
 - Prereqs: none
@@ -172,7 +172,7 @@ Skill: nop-backend-dev
     5. GIFT → 在订单行末尾追加赠品行（unitPrice=0, quantity=giftQuantity, pricingSource="PROMOTION"）
     6. PRICE_OVERRIDE → 覆盖 unitPrice（记录 pricingSource="PROMOTION"）
     7. stackable=false 的规则命中后跳过同类型后续规则；stackable=true 可叠加
-  - 参考：CRM `PriceRuleEngine`（`module-crm/erp-crm-service/.../support/PriceRuleEngine.java`）的优先级+期间+数量区间评估模式
+  - 参考：CRM `PriceRuleEngine`（`module-crm/erp-crm-service/.../support/PriceRuleEngine.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->）的优先级+期间+数量区间评估模式
   - 输出：应用的规则列表 + 修改后的订单行折扣/赠品行快照
   - Skill: nop-backend-dev
 

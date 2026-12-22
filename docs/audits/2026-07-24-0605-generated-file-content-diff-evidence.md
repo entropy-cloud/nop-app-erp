@@ -44,7 +44,7 @@
 
 | 文件类型 | 每域数 | 模块层 | 示例 |
 |---|---|---|---|
-| `_Erp<Domain>DaoConstants.java` | 1 | `-dao` | `module-finance/erp-fin-dao/.../dao/_ErpFinDaoConstants.java` |
+| `_Erp<Domain>DaoConstants.java` | 1 | `-dao` | `module-finance/erp-fin-dao/.../dao/_ErpFinDaoConstants.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> |
 | `_app.orm.xml` | 1 | `-dao` | `module-finance/erp-fin-dao/.../orm/_app.orm.xml` |
 | `_dao.beans.xml` | 1 | `-dao` | `module-finance/erp-fin-dao/.../beans/_dao.beans.xml` |
 | `_service.beans.xml` | 1 | `-service` | `module-finance/erp-fin-service/.../beans/_service.beans.xml` |

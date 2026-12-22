@@ -47,7 +47,7 @@
 
 - Type: `implementation-only change`（蓝图已由 P1.3 冻结；本计划按蓝图落地 `roles=` 属性增量 + 冻结 roleId 词表 Decision）
 - Owner Docs: `docs/design/roles-and-permissions.md`（§角色→权限点映射 蓝图 + §action-level 声明层 + §第二批扩展域 A/B + §运行基线）；`docs/design/app-overview.md` §菜单权威源与定制约定（三层文件链）
-- Skill Selection Basis: roadmap P1.5a 指定 `nop-backend-dev`。本计划触及 action-auth.xml delta 定制 + 认证权限机制（菜单过滤/roleId 匹配/deny-by-default），匹配 `nop-backend-dev` 路由的 `02-core-guides/auth-and-permissions.md`。机制 Decision 阶段（Phase 1）读该文档确证；delta 编辑阶段（Phase 2/3）参照既有 P1.4a-d 范式。纯 mechanism/词汇冻结项标 `Skill: none`。
+- Skill Selection Basis: roadmap P1.5a 指定 `nop-backend-dev`。本计划触及 action-auth.xml delta 定制 + 认证权限机制（菜单过滤/roleId 匹配/deny-by-default），匹配 `nop-backend-dev` 路由的 `../nop-entropy/docs-for-ai/02-core-guides/auth-and-permissions.md`。机制 Decision 阶段（Phase 1）读该文档确证；delta 编辑阶段（Phase 2/3）参照既有 P1.4a-d 范式。纯 mechanism/词汇冻结项标 `Skill: none`。
 
 ## Infrastructure And Config Prereqs
 

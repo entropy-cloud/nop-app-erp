@@ -85,7 +85,7 @@ Exit Criteria:
 ### Phase 2 - ORM 落地 + 计时器实现（Add）
 
 Status: completed
-Targets: `module-cs/model/app-erp-cs.orm.xml`（ErpCsTicketTimerSession）；`module-cs/erp-cs-service/.../entity/ErpCsTicketTimerSessionBizModel.java` + `IErpCsTicketTimerSessionBiz`（dao 模块）+ `processor/ErpCsTicketTimerSession*Processor.java`；`ErpCsTimeEntryBizModel.java`（submit/approve/reject + 聚合查询）；`ErpCsConstants.java`/`ErpCsConfigs.java`；`module-cs/erp-cs-meta`（dict 数据文件）；生成产物
+Targets: `module-cs/model/app-erp-cs.orm.xml`（ErpCsTicketTimerSession）；`module-cs/erp-cs-service/.../entity/ErpCsTicketTimerSessionBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> + `IErpCsTicketTimerSessionBiz`（dao 模块）+ `processor/ErpCsTicketTimerSession*Processor.java`；`ErpCsTimeEntryBizModel.java`（submit/approve/reject + 聚合查询）；`ErpCsConstants.java`/`ErpCsConfigs.java`；`module-cs/erp-cs-meta`（dict 数据文件）；生成产物
 Skill: `nop-backend-dev`
 
 - Item Types: `Add`

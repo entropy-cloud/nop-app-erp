@@ -49,7 +49,7 @@
 ### Phase 1 - 共享 hook 策略裁决 + delegation 类 per-mutation 填充
 
 Status: completed
-Targets: `module-purchase/erp-pur-service/.../processor/ErpPur*{Approve,Reject,Cancel,SubmitForApproval,ReverseApprove,WithdrawApproval}Processor.java`、`module-purchase/erp-pur-service/.../processor/ErpPur*Processor.java`（facade，读不改或最小改）
+Targets: `module-purchase/erp-pur-service/.../processor/ErpPur*{Approve,Reject,Cancel,SubmitForApproval,ReverseApprove,WithdrawApproval}Processor.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->、`module-purchase/erp-pur-service/.../processor/ErpPur*Processor.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（facade，读不改或最小改）
 Skill: `nop-backend-dev`
 
 - Item Types: `Decision | Explore | Add`
@@ -81,7 +81,7 @@ Exit Criteria:
 ### Phase 2 - inline-script 提取 + xbiz source 语义等价
 
 Status: completed
-Targets: `module-purchase/erp-pur-service/.../processor/ErpPur*{WithdrawApproval,Approve,Reject}Processor.java`（inline-script 类）、`module-purchase/erp-pur-service/.../resources/_vfs/erp/pur/model/ErpPur*/ErpPur*.xbiz`
+Targets: `module-purchase/erp-pur-service/.../processor/ErpPur*{WithdrawApproval,Approve,Reject}Processor.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（inline-script 类）、`module-purchase/erp-pur-service/.../resources/_vfs/erp/pur/model/ErpPur*/ErpPur*.xbiz`
 Skill: `nop-backend-dev`
 
 - Item Types: `Add | Proof`

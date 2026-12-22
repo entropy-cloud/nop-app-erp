@@ -105,7 +105,7 @@ Skill: `nop-backend-dev`
 
 - [x] Fix: 移除 8 份未被 ORM 引用的冗余 `approve-status.dict.yaml`（ast/cs/fin/mnt/mfg/pur/qa/sal；消费者已指向 `wf/approve-status`）；保留 inventory 的 `erp-inv/approve-status`（5 处 ORM 引用）+ cs 的 `time-entry-approve-status`（1 处引用）
       - Skill: `nop-backend-dev`
-      - **执行**：8 份文件已删除（ast/cs/fin/mnt/mfg/pur/qa/sal 各 1）；实测仅余 `module-inventory/erp-inv-meta/.../erp-inv/approve-status.dict.yaml`（5 处 ORM 引用保留）+ `module-cs/erp-cs-meta/.../erp-cs/time-entry-approve-status.dict.yaml`（1 处引用保留）。8 域 ORM 模型均无 `<dict name="erp-*/approve-status">` 定义（仅 inv/cs 有专属 approve-status dict 定义），删除的 per-domain dict 文件为非 ORM 生成产物（手动放置的重复真相），不会被 codegen 重新生成。
+      - **执行**：8 份文件已删除（ast/cs/fin/mnt/mfg/pur/qa/sal 各 1）；实测仅余 `module-inventory/erp-inv-meta/.../erp-inv/approve-status.dict.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（5 处 ORM 引用保留）+ `module-cs/erp-cs-meta/.../erp-cs/time-entry-approve-status.dict.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（1 处引用保留）。8 域 ORM 模型均无 `<dict name="erp-*/approve-status">` 定义（仅 inv/cs 有专属 approve-status dict 定义），删除的 per-domain dict 文件为非 ORM 生成产物（手动放置的重复真相），不会被 codegen 重新生成。
 - [x] Fix: 按 Phase 0 落盘的 stale 引用清单，逐条清理指向已移除 per-domain approve-status dict key 的 javadoc/内联注释（更新为 `wf/approve-status` 引用，避免文档漂移）
       - Skill: `nop-backend-dev`
       - **执行**：Phase 0 落盘的 13 条权威 stale 引用清单（file:line）已逐条清理为 `wf/approve-status`——ErpMfgConstants/ErpMntConstants/ErpPurDocStatus/ErpQaConstants(×2)/TestErpQaRecallLocateNotifyReturn/ErpPurConstants/ErpFinDocStatus/ErpCsConstants/ErpAstConstants/ErpAstDocStatus/ErpSalConstants/ErpSalDocStatus。清单全清零。

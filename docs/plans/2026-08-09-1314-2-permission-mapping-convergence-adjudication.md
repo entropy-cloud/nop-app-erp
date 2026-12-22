@@ -14,7 +14,7 @@
 
 **已落地 per-action FNPT 声明 + 静态 role-resource 种子**（5 域，`<resource ... roles="...">` 属性承载）：
 
-- finance（`module-finance/erp-fin-web/.../erp-fin.action-auth.xml`）：Voucher `:post`/`:reverse`→财务员、AccountingPeriod `:closePeriod`→财务员 / `:reverseClose`→管理员、BadDebt `:writeOff`→财务员 / `:reverseApprove`→管理员。
+- finance（`module-finance/erp-fin-web/.../erp-fin.action-auth.xml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->）：Voucher `:post`/`:reverse`→财务员、AccountingPeriod `:closePeriod`→财务员 / `:reverseClose`→管理员、BadDebt `:writeOff`→财务员 / `:reverseApprove`→管理员。
 - b2b：EdiDoc `:markSent`→B2B 对账员 / `:cancel`→B2B 管理员、Asn `:handleInboundWebhook`→B2B 管理员。
 - manufacturing：WorkOrder `:start`/`:close`/`:cancel`→生产主管。
 - inventory：StockMove `:confirm`→库管员、LandedCost `:approve`→库管员。

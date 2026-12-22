@@ -168,7 +168,7 @@ Exit Criteria:
 ### Phase 2 - 实现：xmeta 字段级隐藏 + mfg 代理视图 + 消费方调整
 
 Status: completed
-Targets: `module-manufacturing/erp-mfg-meta/.../ErpMfgCostRollupLine.xmeta`（唯一 xmeta 变更）；`module-manufacturing/erp-mfg-service/.../entity/ErpMfgCostRollupLineBizModel.java` + `.../costing/CostBandClassifier.java`（代理视图 + band helper）；`module-manufacturing/erp-mfg-web/.../ErpMfgCostRollupLine.view.xml`（唯一 view.xml 变更）
+Targets: `module-manufacturing/erp-mfg-meta/.../ErpMfgCostRollupLine.xmeta`（唯一 xmeta 变更）；`module-manufacturing/erp-mfg-service/.../entity/ErpMfgCostRollupLineBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> + `.../costing/CostBandClassifier.java`（代理视图 + band helper）；`module-manufacturing/erp-mfg-web/.../ErpMfgCostRollupLine.view.xml`（唯一 view.xml 变更）
 Skill: `nop-backend-dev`
 
 - Item Types: `Add | Fix | Proof`
@@ -217,7 +217,7 @@ Exit Criteria:
 
 ## Draft Review Record
 
-- Independent draft review iteration 1: **accept**（`ses_013452694ffe24khL1Wb9xfdoy`，fresh-session general 子代理，未起草本计划）— 全 checklist A-L PASS。零信任基线核验全 VERIFIED：E3.1 MaskHelper 存在（`module-common-service/.../MaskHelper.java`）+ 5 域 @BizLoader masking（mfg 6 + md 3 + pur 1 + hr 4 + ct sampled，43 字段对齐 E3.1 closure）/ E3.2 守卫测试存在（`TestErpMfgCostRollupValueExemptionInvariant` + `TestErpInvStandardCostResolverValueExemptionInvariant`）/ xmeta published/queryable 现状默认 true（delta `ErpMfgCostRollupLine.xmeta`/`ErpMdMaterialSku.xmeta`/`ErpPurSupplierPriceList.xmeta` 空 `<props/>` 无 published=false 覆盖；仅 logistics 有）/ mfg 成本 6 字段 orm:1268-1273 / ErpMdMaterialSku.purchasePrice orm:384 / E3.2 plan 文件名引用 / Q1(d)+Q4(c) 冻结裁决与计划一致 / 横切关注点 5 契约变更门控 roadmap L166 一致 / E4.1 Deps(P1.2+E3.1) done。**关键 H/K PASS**：契约/schema 变更 + 成本区域 plan-first 证据齐备（E3.2 不变量固化 + Q1/Q4 裁决 + owner docs + 守卫测试 + 横切关注点 5 独立 plan-audit 门控）；Phase 1 Decision(a) hide-vs-proxy-vs-masking + Decision(b) band 阈值均有替代方案 + R1/R2 残留风险，Phase 2 Prereqs 显式门控「Phase 1 done + plan-audit 通过」。0 blocker / 0 major / 3 minor（信息性）：(m1) Phase 1 Decision(a) 非 mfg 字段集默认偏向「保持 masking」略预设；(m2) 契约面按类别描述 + per-field map deferred 到 Phase 1（正确排序）；(m3) 成本区域 plan-first 经 E3.2 不变量引用而非横切关注点 1 编号。共识达成，转 active。
+- Independent draft review iteration 1: **accept**（`ses_013452694ffe24khL1Wb9xfdoy`，fresh-session general 子代理，未起草本计划）— 全 checklist A-L PASS。零信任基线核验全 VERIFIED：E3.1 MaskHelper 存在（`module-common-service/.../MaskHelper.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->）+ 5 域 @BizLoader masking（mfg 6 + md 3 + pur 1 + hr 4 + ct sampled，43 字段对齐 E3.1 closure）/ E3.2 守卫测试存在（`TestErpMfgCostRollupValueExemptionInvariant` + `TestErpInvStandardCostResolverValueExemptionInvariant`）/ xmeta published/queryable 现状默认 true（delta `ErpMfgCostRollupLine.xmeta`/`ErpMdMaterialSku.xmeta`/`ErpPurSupplierPriceList.xmeta` 空 `<props/>` 无 published=false 覆盖；仅 logistics 有）/ mfg 成本 6 字段 orm:1268-1273 / ErpMdMaterialSku.purchasePrice orm:384 / E3.2 plan 文件名引用 / Q1(d)+Q4(c) 冻结裁决与计划一致 / 横切关注点 5 契约变更门控 roadmap L166 一致 / E4.1 Deps(P1.2+E3.1) done。**关键 H/K PASS**：契约/schema 变更 + 成本区域 plan-first 证据齐备（E3.2 不变量固化 + Q1/Q4 裁决 + owner docs + 守卫测试 + 横切关注点 5 独立 plan-audit 门控）；Phase 1 Decision(a) hide-vs-proxy-vs-masking + Decision(b) band 阈值均有替代方案 + R1/R2 残留风险，Phase 2 Prereqs 显式门控「Phase 1 done + plan-audit 通过」。0 blocker / 0 major / 3 minor（信息性）：(m1) Phase 1 Decision(a) 非 mfg 字段集默认偏向「保持 masking」略预设；(m2) 契约面按类别描述 + per-field map deferred 到 Phase 1（正确排序）；(m3) 成本区域 plan-first 经 E3.2 不变量引用而非横切关注点 1 编号。共识达成，转 active。
 
 ## Closure Gates
 

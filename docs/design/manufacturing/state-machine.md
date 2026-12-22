@@ -150,7 +150,7 @@
 
 - BOM 与工艺模型见 `bom-and-routing.md`。
 - 状态码归 `model/app-erp-manufacturing.orm.xml`。
-- 领料/完工的库存协作见 `inventory/cross-domain.md`。
+- 领料/完工的库存协作见 `docs/design/inventory/cross-domain.md`。
 
 ### 质检对工单状态的约束声明
 
@@ -160,11 +160,11 @@
 
 | 质检判定 | 对工单完工门控的影响 | 约束声明位置 |
 |----------|----------------------|------------|
-| ACCEPTED（合格） | 门控通过，完工达量 → COMPLETED | 本文 + `quality/README.md` |
-| CONDITIONAL（让步接收） | 门控通过（附让步记录），完工达量 → COMPLETED | 本文 + `quality/README.md` |
-| REJECTED（不合格） | 门控阻塞完工，工单保持 IN_PROCESS，触发返工工单（新建返工工单） | 本文 + `quality/README.md` |
+| ACCEPTED（合格） | 门控通过，完工达量 → COMPLETED | 本文 + `docs/design/quality/README.md` |
+| CONDITIONAL（让步接收） | 门控通过（附让步记录），完工达量 → COMPLETED | 本文 + `docs/design/quality/README.md` |
+| REJECTED（不合格） | 门控阻塞完工，工单保持 IN_PROCESS，触发返工工单（新建返工工单） | 本文 + `docs/design/quality/README.md` |
 
-> 质检触发规则见 `quality/README.md` "质检对制造域的约束声明"节。双方文档都显式声明此约束。
+> 质检触发规则见 `docs/design/quality/README.md` "质检对制造域的约束声明"节。双方文档都显式声明此约束。
 
 ### 实现约定
 
@@ -183,7 +183,7 @@
 
 ## 适用对象二：作业卡（JobCard）
 
-> **三层分解关系**：WorkOrder（工单级，产品级生产指令）→ OperationOrder（工序级排产，由 APS 模块创建，见 `aps/README.md`）→ JobCard（执行级，实际作业）。JobCard 可按 OperationOrder 的排程结果创建（若 APS 模块启用），否则按工单工序直接创建。
+> **三层分解关系**：WorkOrder（工单级，产品级生产指令）→ OperationOrder（工序级排产，由 APS 模块创建，见 `docs/design/aps/README.md`）→ JobCard（执行级，实际作业）。JobCard 可按 OperationOrder 的排程结果创建（若 APS 模块启用），否则按工单工序直接创建。
 
 作业卡状态机 8 态：
 

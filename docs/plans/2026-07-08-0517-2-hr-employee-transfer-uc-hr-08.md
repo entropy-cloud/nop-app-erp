@@ -15,9 +15,9 @@
 - **UC-HR-08 设计已收敛**：`docs/design/human-resource/use-cases.md:87` UC-HR-08 部门调动——触发=部门主管/HR 发起调动申请；前置=目标部门和职位已存在；基本流程=HR 选员工→填目标部门（ErpHrDepartment）→可选调整职位与直属上级→设调动生效日期→提交→系统更新 `ErpHrEmployee.departmentId/positionId/superiorId`→如有劳动合同标记原合同→TERMINATED、创建新合同；后置=员工新部门/职位已生效；异常=调动日期与已有休假冲突时告警；跨域=成本中心变更可能影响项目工时归集。**无独立 state-machine 设计文档**（仅 use-case 表），调动为单步直接更新，非多态状态机——本计划以 use-case 为权威源。
 - **后继触发条件已满足**：extended-roadmap M3 Non-Goal boundary 明示「员工调动段归 successor」，项目处于「业务逻辑深化与运营成熟度收尾」阶段（AGENTS.md），UC-HR-08 为定义完整的剩余 UC。胜任力段已由 plan `2026-07-07-1100-2` 完成，调动段为同 UC 拆分的剩余段。
 - **实体与字段就绪（零 ORM）**：`module-hr/model/app-erp-hr.orm.xml:278` `ErpHrEmployee` 已含 `departmentId`(:284,→ErpHrDepartment)/`positionId`(:285,→ErpHrPosition)/`superiorId`(:287,自引用 ErpHrEmployee)/`employmentStatus`(:294,dict `erp-hr/employment-status`)。调动仅更新既有列，**无需新增实体/列**。
-- **合同实体就绪**：`ErpHrEmploymentContract`(:420 区) 已含 `status`(:438,dict `erp-hr/contract-status`=ACTIVE/EXPIRED/TERMINATED/SUSPENDED)+`contractType`+`startDate`/`endDate`+`employeeId`。`IErpHrEmploymentContractBiz`（`module-hr/erp-hr-dao/.../biz/`）+ `ErpHrEmploymentContractBizModel`（service）codegen 已生成。UC-HR-08「原合同→TERMINATED、创建新合同」可用既有实体与接口。
+- **合同实体就绪**：`ErpHrEmploymentContract`(:420 区) 已含 `status`(:438,dict `erp-hr/contract-status`=ACTIVE/EXPIRED/TERMINATED/SUSPENDED)+`contractType`+`startDate`/`endDate`+`employeeId`。`IErpHrEmploymentContractBiz`（`module-hr/erp-hr-dao/.../biz/` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->）+ `ErpHrEmploymentContractBizModel`（service）codegen 已生成。UC-HR-08「原合同→TERMINATED、创建新合同」可用既有实体与接口。
 - **休假实体就绪（异常告警）**：`ErpHrLeaveRequest`(:476) 已含 `status`(dict `erp-hr/leave-status`=DRAFT/SUBMITTED/APPROVED/REJECTED/CANCELLED)+`employeeId`+日期。`IErpHrLeaveRequestBiz` 已生成。UC-HR-08「调动日期与已有休假冲突时告警」可查 APPROVED 休假区间相交。
-- **BizModel 现状（空壳 CRUD）**：`module-hr/erp-hr-service/.../entity/ErpHrEmployeeBizModel.java:11` `extends CrudBizModel<ErpHrEmployee> implements IErpHrEmployeeBiz`，零自定义方法——无调动服务。`IErpHrEmployeeBiz`（dao 层）为 codegen 空壳。`ErpHrLeaveRequestBizModel` 同为空壳 CRUD（非状态机）。
+- **BizModel 现状（空壳 CRUD）**：`module-hr/erp-hr-service/.../entity/ErpHrEmployeeBizModel.java:11` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> `extends CrudBizModel<ErpHrEmployee> implements IErpHrEmployeeBiz`，零自定义方法——无调动服务。`IErpHrEmployeeBiz`（dao 层）为 codegen 空壳。`ErpHrLeaveRequestBizModel` 同为空壳 CRUD（非状态机）。
 - **域内范式（镜像基准）**：HR 域既有 BizModel 自定义动作范式见 `ErpHrShiftAssignmentBizModel`（3.8 assignSingle/assignBatch `@BizMutation` + 跨实体校验 + ErrorCode 守门）与 `ErpHrShiftBizModel.onLeaveApproved`（休假审批通过后跨实体回写 `ErpHrShiftAssignment` 联动——`IErpHrShiftBiz` 接口声明该方法）。调动方法应对齐此范式（`@BizMutation` + 校验守门 + 跨实体经 `I*Biz` 接口 + ErrorCode）。`IErpHrDepartmentBiz`/`IErpHrPositionBiz`（dao 层）已生成，可注入校验目标部门/职位。
 - **ErrorCode/Constants 基线**：`ErpHrErrors`/`ErpHrConstants`/`ErpHrConfigs`（`module-hr/erp-hr-service/.../`）已存在，可新增调动相关 ErrorCode + config 键。
 - **保护区域**：纯服务层 + AMIS view + ErrorCode/config，**无 ORM/契约/认证变更**，非 `ask-first`。属 `plan-first`（跨实体服务层 + 前端 + 测试，>5 文件）。
@@ -56,7 +56,7 @@
 ### Phase 1 - 调动后端服务
 
 Status: completed
-Targets: `module-hr/erp-hr-service/.../entity/ErpHrEmployeeBizModel.java`、`IErpHrEmployeeBiz`、`ErpHrErrors`、`ErpHrConstants`/`ErpHrConfigs`
+Targets: `module-hr/erp-hr-service/.../entity/ErpHrEmployeeBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->、`IErpHrEmployeeBiz`、`ErpHrErrors`、`ErpHrConstants`/`ErpHrConfigs`
 Skill: `nop-backend-dev`
 
 - Item Types: `Add | Decision`
@@ -162,11 +162,11 @@ Closure Audit Evidence:
 - Five-point 一致性：Plan Status=completed / 三 Phase Status=completed / 三 Phase Exit Criteria 全 [x] / Closure Gates 全 [x] / Closure evidence 具体且非占位符——全部一致。
 - Deferred 诚实性：调动单实体 + 审批工作流与跨域项目工时归集均带触发条件，无活缺陷藏匿。
 - Evidence:
-  - **后端**：`module-hr/erp-hr-service/.../entity/ErpHrEmployeeBizModel.java` 含 `transferEmployee` `@BizMutation` + `@SingleSession`，注入 `IErpHrDepartmentBiz`/`IErpHrPositionBiz`/`IErpHrEmploymentContractBiz`/`IErpHrLeaveRequestBiz`（非 private），校验守门（3 ErrorCode）+ 合同三态处理（AUTO/YES/NO，config-gated）+ 休假冲突告警（config-gated，不阻塞）。
-  - **接口**：`module-hr/erp-hr-dao/.../biz/IErpHrEmployeeBiz.java` 声明 `transferEmployee`（`@BizMutation` + `@Name` + `IServiceContext` 末参）。
+  - **后端**：`module-hr/erp-hr-service/.../entity/ErpHrEmployeeBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> 含 `transferEmployee` `@BizMutation` + `@SingleSession`，注入 `IErpHrDepartmentBiz`/`IErpHrPositionBiz`/`IErpHrEmploymentContractBiz`/`IErpHrLeaveRequestBiz`（非 private），校验守门（3 ErrorCode）+ 合同三态处理（AUTO/YES/NO，config-gated）+ 休假冲突告警（config-gated，不阻塞）。
+  - **接口**：`module-hr/erp-hr-dao/.../biz/IErpHrEmployeeBiz.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> 声明 `transferEmployee`（`@BizMutation` + `@Name` + `IServiceContext` 末参）。
   - **ErrorCode/Constants/Configs**：`ErpHrErrors` 增 3 调动 ErrorCode；`ErpHrConstants` 增 2 config 键 + 3 合同处理三态常量 + 不可调动状态 + 合同状态；`ErpHrConfigs` 增 2 helper 方法。
   - **AMIS**：`module-hr/erp-hr-web/.../ErpHrEmployee/ErpHrEmployee.view.xml` 增 `transfer` form（5 custom cells）+ `<simple name="transfer">` page（调 `@mutation:ErpHrEmployee__transferEmployee`）+ row action「调动」drawer 按钮；XML well-formed。
-  - **测试**：`module-hr/erp-hr-service/src/test/.../TestErpHrEmployeeTransfer.java` 9 cases，全绿。
+  - **测试**：`module-hr/erp-hr-service/src/test/.../TestErpHrEmployeeTransfer.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> 9 cases，全绿。
   - **验证**：`mvn clean install -DskipTests`（154 模块）BUILD SUCCESS；`mvn test -pl module-hr/erp-hr-service -am` BUILD SUCCESS / 89 tests / 0 failures / 0 errors。
   - **owner-doc**：`use-cases.md` UC-HR-08 标注实现状态；`README.md` §员工管理标注调动已落地；`extended-roadmap.md` 调动段 successor→✅ done。
 

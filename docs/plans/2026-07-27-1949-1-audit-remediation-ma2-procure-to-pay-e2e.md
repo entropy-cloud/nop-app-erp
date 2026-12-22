@@ -14,10 +14,10 @@
 
 实时仓库已落地的 P2P 实现链（逐项核实）：
 
-- **域级 BizModel**（`module-purchase/erp-pur-service/.../service/entity/`）：`ErpPurRequisitionBizModel` / `ErpPurOrderBizModel` / `ErpPurReceiveBizModel` / `ErpPurInvoiceBizModel` / `ErpPurPaymentBizModel` / `ErpPurReturnBizModel` 全部非空。
+- **域级 BizModel**（`module-purchase/erp-pur-service/.../service/entity/` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->）：`ErpPurRequisitionBizModel` / `ErpPurOrderBizModel` / `ErpPurReceiveBizModel` / `ErpPurInvoiceBizModel` / `ErpPurPaymentBizModel` / `ErpPurReturnBizModel` 全部非空。
 - **审批-触发-过账三段**：purchase 域审批经 `ErpPur{Order,Receive,Invoice,Payment,Return}ApproveProcessor`（`extends AbstractApproveProcessor<T>`）派生，其内部委托同包 plain helper 类 `ErpPur{Order,Receive,Invoice,Payment,Return}Processor`（业务/过账编排，非继承 AbstractApproveProcessor）；过账经 `IErpFinAcctDocProvider` 派发机制（`PURCHASE_INPUT` / `AP_INVOICE` / `PAYMENT` / `PURCHASE_RETURN` businessType）。
 - **库存联动**：采购入库审核 → `IErpInvStockMoveBiz` 同步生成入库移动单（DRAFT→CONFIRMED→DONE）→ 库存流水 + 余额更新（`flow-overview.md §一 L2`）。
-- **财务核销层**：`ErpFinArApItem`（应付辅助账，DIRECTION_PAYABLE）+ `ErpFinArApItemGenerator` + `ErpFinReconciliation`（正式核销单）+ `ErpFinReconciliationBizModel` 已落地（`module-finance/erp-fin-service/.../service/entity/`）。
+- **财务核销层**：`ErpFinArApItem`（应付辅助账，DIRECTION_PAYABLE）+ `ErpFinArApItemGenerator` + `ErpFinReconciliation`（正式核销单）+ `ErpFinReconciliationBizModel` 已落地（`module-finance/erp-fin-service/.../service/entity/` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->）。
 - **三单匹配**：`ThreeWayMatcher`（订单-入库-发票）在发票审核时校验。
 - **E2E 测试**：`TestErpPurProcureToPayEnd`（erp-pur-service，~644 行）已驱动 PO→Receive→Invoice→Payment + 域级 `__settle`（paidStatus PARTIAL/PAID）+ 反向冲销；M4 计划（`2026-07-03-1018-1`）已扩展该链断言财务正式核销单 `ErpFinReconciliation` + 应付辅助账 openAmount 生命周期；`TestErpPurReturnRefundEndToEnd`（~632 行）覆盖退货反向连续链。E2E `tests/e2e/business-actions/` 含 `pur-return.action.spec.ts`。
 
@@ -73,7 +73,7 @@
 ### Phase 1 - P2P 全链多维审计
 
 Status: completed
-Targets: `module-purchase/erp-pur-service/.../service/entity/ErpPur{Order,Receive,Invoice,Payment,Return}BizModel.java`；purchase Processor/Dispatcher；finance 过账 Provider（PURCHASE_INPUT/AP_INVOICE/PAYMENT/PURCHASE_RETURN）；`ErpFinArApItemGenerator`/`ErpFinReconciliationBizModel`；`docs/design/purchase/`+`flow-overview.md §2.1/§四`；`TestErpPurProcureToPayEnd`+`TestErpPurReturnRefundEndToEnd`
+Targets: `module-purchase/erp-pur-service/.../service/entity/ErpPur{Order,Receive,Invoice,Payment,Return}BizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->；purchase Processor/Dispatcher；finance 过账 Provider（PURCHASE_INPUT/AP_INVOICE/PAYMENT/PURCHASE_RETURN）；`ErpFinArApItemGenerator`/`ErpFinReconciliationBizModel`；`docs/design/purchase/`+`flow-overview.md §2.1/§四`；`TestErpPurProcureToPayEnd`+`TestErpPurReturnRefundEndToEnd`
 Skill: `multi-dimensional-audit-prompt.md`
 
 - Item Types: `Proof`

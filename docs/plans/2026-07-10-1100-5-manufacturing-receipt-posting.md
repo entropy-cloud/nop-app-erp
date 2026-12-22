@@ -65,7 +65,7 @@
 ### Phase 1 - 业务类型枚举 + InvPostingDispatcher 修正
 
 Status: completed
-Targets: `module-finance/erp-fin-dao/.../ErpFinBusinessType.java`、`module-inventory/erp-inv-service/.../posting/InvPostingDispatcher.java`
+Targets: `module-finance/erp-fin-dao/.../ErpFinBusinessType.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->、`module-inventory/erp-inv-service/.../posting/InvPostingDispatcher.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->
 Skill: nop-backend-dev
 
 - Item Types: `Decision | Fix | Add`

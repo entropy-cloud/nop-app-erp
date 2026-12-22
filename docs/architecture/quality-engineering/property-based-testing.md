@@ -1,3 +1,4 @@
+<!-- timeliness: allow reason="规范性机制文档内嵌 gotcha/演进时间线，与机制正文强耦合；历史条目经 WI17 盘点豁免，时间线正文不可迁移（迁移会断开机制上下文）" -->
 # 属性测试（MQ Q3）—— Phase 1 设计文档
 
 > Owner Doc for Milestone MQ Q3（属性测试）
@@ -422,7 +423,7 @@ jqwik integrated shrinking 自动缩小失败用例。设计要点：
 ### 8.2 候选
 
 - **C-1：依赖 `maven.yml` 自动包含（无单独 job）**：属性 test 是 JUnit 5 `@Property`，`mvn test` 自动跑。残留：无显式「属性 test 覆盖率」门控（如 3 核心不变量是否全覆盖无 CI 检查）+ jqwik 随机种子导致的间歇性失败风险（flaky）。
-- **C-2：新建 `.github/workflows/property-test.yml` 显式 job**：独立 job 跑属性 test + 固定种子（消除 flaky）+ 报告覆盖率。残留：与 `maven.yml` 重复跑同样的 `@Property`，CI 资源浪费。
+- **C-2：新建 `.github/workflows/property-test.yml` <!-- doc-ref: example reason="上游模板工作流，未随项目实例化" --> 显式 job**：独立 job 跑属性 test + 固定种子（消除 flaky）+ 报告覆盖率。残留：与 `maven.yml` 重复跑同样的 `@Property`，CI 资源浪费。
 - **C-3：加 job 到 `compliance.yml`**：在 compliance workflow 增属性 test 覆盖率 grep 检查（grep 3 核心不变量属性 test 存在性），对齐 compliance-baseline 单向收紧模式（同 Q4 fault-injection-coverage 范式）。
 
 ### 8.3 裁决（Decision）
@@ -452,7 +453,7 @@ jqwik integrated shrinking 自动缩小失败用例。设计要点：
 
 ### 8.4 与现有 CI 的集成方式（Phase 2 落地）
 
-- **主路径（C-1）**：零 CI 改动——属性 test 落盘到各域 `src/test/.../property/`，`maven.yml` 的 `mvn -B package` 自动包含。**种子固定**：Phase 2 首跑绿后记录每属性 test 的种子，`@Property(seed=...)` 固化到测试代码。
+- **主路径（C-1）**：零 CI 改动——属性 test 落盘到各域 `src/test/.../property/` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->，`maven.yml` 的 `mvn -B package` 自动包含。**种子固定**：Phase 2 首跑绿后记录每属性 test 的种子，`@Property(seed=...)` 固化到测试代码。
 - **可选增强（C-3）**：若引入，在 `compliance.yml` 加 job，对齐 Q4 `fault-injection-coverage` 的**域覆盖**范式（resilient to class renames，非硬编码类名）：grep 目标域（finance/inventory）属性 test 存在性（如 `rg -l "@Property" module-{finance,inventory}/erp-*-service/src/test/.../property/`），命中域数 ≥ 2（单向收紧，对齐 Q4 6-domain 范式但 Q3 首批仅 finance+inventory 两域）。对齐 F8/Q4 架构（checker=pure reporter + gate 逻辑在 CI），Phase 2 须新写域覆盖 grep 检查逻辑（避免硬编码类名导致 rename 后门控被静默绕过）。
 
 ## 9. 残留风险汇总与 successor

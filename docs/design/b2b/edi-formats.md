@@ -2,7 +2,7 @@
 
 ## 目的
 
-详细说明 EDI 格式 SPI（IErpB2bEdiProvider）的接口契约、适用性派发机制、各标准格式（UBL/X12/EDIFACT）的设计要点、内外代码映射、以及 EDI 信封事务状态机。本设计是 `b2b/README.md` §SPI 契约 和 `architecture/b2b-integration.md` 的实施级深化。
+详细说明 EDI 格式 SPI（IErpB2bEdiProvider）的接口契约、适用性派发机制、各标准格式（UBL/X12/EDIFACT）的设计要点、内外代码映射、以及 EDI 信封事务状态机。本设计是 `docs/design/b2b/README.md` §SPI 契约 和 `docs/architecture/b2b-integration.md` 的实施级深化。
 
 > **实现约定**：
 > - `ErpB2bEdiLog` ORM 无 `actionType`/`httpStatus` 列（§8.1 列出但 ORM 未包含）→ 动作语义编码到既有 `direction`+`resultCode`+`resultMsg` 列，不新增列。
@@ -535,11 +535,11 @@ RECEIVED ──(解析处理)──→ ARCHIVED(终态)
 
 ## 参考
 
-- `b2b/README.md`（模块总述）
-- `b2b/state-machine.md`（状态机详情）
-- `b2b/use-cases.md`（用例说明）
-- `architecture/b2b-integration.md`（集成层契约）
-- `architecture/integration-pattern.md`（Webhook 复用）
+- `docs/design/b2b/README.md`（模块总述）
+- `docs/design/b2b/state-machine.md`（状态机详情）
+- `docs/design/b2b/use-cases.md`（用例说明）
+- `docs/architecture/b2b-integration.md`（集成层契约）
+- `docs/architecture/integration-pattern.md`（Webhook 复用）
 - `model/app-erp-b2b.orm.xml`（权威 ORM 模型）
 
 ## 附录：`createReceiveFromAsn` 行级回填实现注记

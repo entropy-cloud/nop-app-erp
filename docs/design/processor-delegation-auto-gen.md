@@ -1,3 +1,4 @@
+<!-- timeliness: allow reason="规范性机制文档内嵌 gotcha/演进时间线，与机制正文强耦合；历史条目经 WI17 盘点豁免，时间线正文不可迁移（迁移会断开机制上下文）" -->
 # Processor 委托自动生成（已废弃）
 
 > Status: **deprecated** — 2026-07-24 架构决策：每 mutation 独立 Processor + BizModel Java 直接调用，不再使用 xbiz `<source>` 委托和 `GenApprovalDelegation` xlib 标签。

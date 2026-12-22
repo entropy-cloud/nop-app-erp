@@ -1,3 +1,4 @@
+<!-- timeliness: allow reason="规范性机制文档内嵌 gotcha/演进时间线，与机制正文强耦合；历史条目经 WI17 盘点豁免，时间线正文不可迁移（迁移会断开机制上下文）" -->
 # 可观测性补全评估（MQ Q7）—— Phase 1 设计文档
 
 > Owner Doc for Milestone MQ Q7（可观测性补全评估）
@@ -10,8 +11,8 @@
 > - `docs/plans/2026-08-01-1121-1-mq-q0-quality-gap-analysis-readme.md` §Current Baseline（Q7 单文件命中证据已核验）
 > - `module-finance/erp-fin-service/src/main/java/app/erp/fin/service/posting/ErpFinPostingMetrics.java`（现状证据——自建进程内 ring-buffer，line 18 javadoc 自认须接 Micrometer）
 > - `../nop-entropy/nop-kernel/nop-commons/`（平台 Micrometer SPI 真相源：`GlobalMeterRegistry` / `MeterPrinter` / pom `micrometer-registry-prometheus` 声明）
-> - `../nop-entropy/nop-quarkus/nop-quarkus-web-starter/pom.xml` + `nop-quarkus-core-starter/.../QuarkusIntegration.java`（Quarkus 集成层真相源：`quarkus-micrometer-registry-prometheus` + `quarkus-smallrye-health` 声明 + `MeterRegistry` 自动桥接证据）
-> - `../nop-entropy/nop-persistence/nop-dao/.../metrics/DaoMetricsImpl.java` + `nop-task-core/.../metrics/TaskFlowMetricsImpl.java` + `nop-graphql-core/.../engine/MetricsGraphQLHook.java`（平台 metrics 实现范式真相源，app 层业务指标埋点的模板）
+> - `../nop-entropy/nop-quarkus/nop-quarkus-web-starter/pom.xml` + `nop-quarkus-core-starter/.../QuarkusIntegration.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（Quarkus 集成层真相源：`quarkus-micrometer-registry-prometheus` + `quarkus-smallrye-health` 声明 + `MeterRegistry` 自动桥接证据）
+> - `../nop-entropy/nop-persistence/nop-dao/.../metrics/DaoMetricsImpl.java` + `nop-task-core/.../metrics/TaskFlowMetricsImpl.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> + `nop-graphql-core/.../engine/MetricsGraphQLHook.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（平台 metrics 实现范式真相源，app 层业务指标埋点的模板）
 > - sibling docs：`docs/architecture/quality-engineering/performance-baseline.md`（Q5，CI 回归基线，与 Q7 生产运行时正交，§8 边界声明）/ `security-scanning.md`（Q2，文档结构参照）
 
 ## 1. 现状评估
@@ -184,12 +185,12 @@ roadmap line 789 原文：「Spring Boot Actuator 引入可行性评估（nop-en
 
 | 抽象点 | 路径 | 性质 | app 可复用性 |
 |--------|------|------|--------------|
-| `GlobalMeterRegistry` | `nop-commons/.../metrics/GlobalMeterRegistry.java` | 全局 `MeterRegistry` 单例（默认 `SimpleMeterRegistry`，经 `registerInstance` 可替换） | **直接复用**：`GlobalMeterRegistry.instance()` 返回 `MeterRegistry`，app 经 Micrometer 原生 `Counter.builder(...).register(registry)` / `Timer.builder(...).register(registry)` / `Gauge` API 创建业务指标。 |
+| `GlobalMeterRegistry` | `nop-commons/.../metrics/GlobalMeterRegistry.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> | 全局 `MeterRegistry` 单例（默认 `SimpleMeterRegistry`，经 `registerInstance` 可替换） | **直接复用**：`GlobalMeterRegistry.instance()` 返回 `MeterRegistry`，app 经 Micrometer 原生 `Counter.builder(...).register(registry)` / `Timer.builder(...).register(registry)` / `Gauge` API 创建业务指标。 |
 | `MeterRegistry` 桥接（Quarkus） | `nop-quarkus-core-starter/.../QuarkusIntegration.java:48-51` | 启动时将 Quarkus `MeterRegistry` bean 桥接到 `GlobalMeterRegistry` | **自动生效**：app 无需接线，平台启动钩子自动完成。 |
-| `MeterPrinter` / `MeterPrintConfig` | `nop-commons/.../metrics/MeterPrinter.java` | 通用 registry 文本导出（用于日志/调试） | 可复用（非必需，Prometheus 端点已覆盖导出）。 |
-| `DaoMetricsImpl` | `nop-dao/.../metrics/DaoMetricsImpl.java` | DAO 层指标实现（事务 Counter + query/update Timer + 行计数） | **范式模板**：app 业务指标类照此构造器注入 `MeterRegistry`（或无参默认 `GlobalMeterRegistry.instance()`）+ `Counter`/`Timer` 字段 + 业务事件回调。 |
-| `TaskFlowMetricsImpl` | `nop-task-core/.../metrics/TaskFlowMetricsImpl.java` | task/step 成功/失败 Timer | **范式模板**（`Timer.start(registry)` + `sample.stop(timer)` 计时窗口范式）。 |
-| `MetricsGraphQLHook` | `nop-graphql-core/.../engine/MetricsGraphQLHook.java` | GraphQL 请求 metrics | 平台内部接入，app 不直接用，但其存在证明平台 metrics 覆盖面已含 GraphQL 层。 |
+| `MeterPrinter` / `MeterPrintConfig` | `nop-commons/.../metrics/MeterPrinter.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> | 通用 registry 文本导出（用于日志/调试） | 可复用（非必需，Prometheus 端点已覆盖导出）。 |
+| `DaoMetricsImpl` | `nop-dao/.../metrics/DaoMetricsImpl.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> | DAO 层指标实现（事务 Counter + query/update Timer + 行计数） | **范式模板**：app 业务指标类照此构造器注入 `MeterRegistry`（或无参默认 `GlobalMeterRegistry.instance()`）+ `Counter`/`Timer` 字段 + 业务事件回调。 |
+| `TaskFlowMetricsImpl` | `nop-task-core/.../metrics/TaskFlowMetricsImpl.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> | task/step 成功/失败 Timer | **范式模板**（`Timer.start(registry)` + `sample.stop(timer)` 计时窗口范式）。 |
+| `MetricsGraphQLHook` | `nop-graphql-core/.../engine/MetricsGraphQLHook.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> | GraphQL 请求 metrics | 平台内部接入，app 不直接用，但其存在证明平台 metrics 覆盖面已含 GraphQL 层。 |
 | `BatchTaskMetricsImpl` / `JobWorkerMetricsImpl` 等 | `nop-batch` / `nop-job` | 批处理/作业指标 | 范式模板，且其指标在 Phase 2 端点验证时应在 `/q/metrics` 输出中可见（佐证桥接生效）。 |
 
 ### 4.2 接入路径裁决
@@ -209,7 +210,7 @@ roadmap line 789 原文：「Spring Boot Actuator 引入可行性评估（nop-en
   }
   ```
 - **接入步骤**（Phase 2 实施细节，此处仅裁决路径）：app 业务指标类构造器注入 `MeterRegistry`（IoC 容器自动注入 Quarkus 桥接后的 `PrometheusMeterRegistry`，或无参默认 `GlobalMeterRegistry.instance()`），按 `DaoMetricsImpl` 范式声明 `Counter`/`Timer` 字段，在业务事件回调（过账成功/失败、期间结账开始/结束、乐观锁异常等）内调用 `increment()`/`Timer.start().stop()`。零平台改造。
-- **`ErpFinPostingMetrics` 现状裁决**：现存 ring-buffer（§1.1.1 + §1.3）在 Phase 2 **重构为 SPI 接入**——`p99LatencyMillis()` / `sampleCount()` 呈现接口**必须保留签名并转发** `Timer.takeSnapshot()`，因这两个方法支撑**公开 `@BizQuery` 跨层契约** `IErpFinPostingExceptionBiz.getRuntimeMetrics`（`module-finance/erp-fin-dao/.../biz/IErpFinPostingExceptionBiz.java:70`）→ `ErpFinPostingMetricsSnapshot`（finance-dao 跨层契约 DTO，含 `latencyP99Millis` / `latencySampleCount` 字段 + 阈值门控 `erp-fin.metric.latency-p99-threshold-millis`），由 `ErpFinPostingExceptionBizModel.getRuntimeMetrics`（line 158/175/183）调用，并有 `TestErpFinPostingMetrics` 断言。迁移是**契约保留**（非条件性「若被依赖」），删除 `volatile long[] samples`，`recordLatency()` 替换为 `Timer.start().stop()`。**P99 语义偏移注记**：现存 `p99LatencyMillis()` 返回窗口内**精确** P99（排序后 `ceil(n*0.99)-1` 位）；迁移后转发 `Timer.takeSnapshot().percentile(0.99)` 返回 Micrometer 直方图**估计值**（插值），数值有偏移。若阈值门控按精确 P99 校准，迁移后估计值可能跨阈方向不同——Phase 2 须评估是否需调整 `publish-percentiles` / `histogram` 配置以保持判定一致性。具体迁移在 Phase 2 plan 裁决，本节仅裁决方向（迁移 + 契约保留）。
+- **`ErpFinPostingMetrics` 现状裁决**：现存 ring-buffer（§1.1.1 + §1.3）在 Phase 2 **重构为 SPI 接入**——`p99LatencyMillis()` / `sampleCount()` 呈现接口**必须保留签名并转发** `Timer.takeSnapshot()`，因这两个方法支撑**公开 `@BizQuery` 跨层契约** `IErpFinPostingExceptionBiz.getRuntimeMetrics`（`module-finance/erp-fin-dao/.../biz/IErpFinPostingExceptionBiz.java:70` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->）→ `ErpFinPostingMetricsSnapshot`（finance-dao 跨层契约 DTO，含 `latencyP99Millis` / `latencySampleCount` 字段 + 阈值门控 `erp-fin.metric.latency-p99-threshold-millis`），由 `ErpFinPostingExceptionBizModel.getRuntimeMetrics`（line 158/175/183）调用，并有 `TestErpFinPostingMetrics` 断言。迁移是**契约保留**（非条件性「若被依赖」），删除 `volatile long[] samples`，`recordLatency()` 替换为 `Timer.start().stop()`。**P99 语义偏移注记**：现存 `p99LatencyMillis()` 返回窗口内**精确** P99（排序后 `ceil(n*0.99)-1` 位）；迁移后转发 `Timer.takeSnapshot().percentile(0.99)` 返回 Micrometer 直方图**估计值**（插值），数值有偏移。若阈值门控按精确 P99 校准，迁移后估计值可能跨阈方向不同——Phase 2 须评估是否需调整 `publish-percentiles` / `histogram` 配置以保持判定一致性。具体迁移在 Phase 2 plan 裁决，本节仅裁决方向（迁移 + 契约保留）。
 
 ### 4.3 考虑的替代
 

@@ -43,7 +43,7 @@
 ### [P1] OA-03 ASN→收货链从不写 orgId → 账套解析 null → 过账零凭证 posted 永久悬挂（已知失败模式 #11 家族「缺 writer」新站点）：C19 以 DAO fixture 掩蔽后未路由（首轮发现，本轮复核确认，路由 0330-3 active 未执行）
 - **一行理由**：`ErpB2bAsnCreateReceiveFromAsnProcessor` 全文件零 orgId 写入（本轮 grep 复核零命中），B9 勘误自证「orgId=null 时账套解析为 null → 过账零凭证 posted 悬挂 false」——lesson 09 / 已知失败模式 #11（业财过账悬挂）家族、R1.16 十二站点清扫未覆盖的「缺 writer」新控制点，测试用 fixture 补 orgId 后该生产悬挂对黄金路径套件**不可见**，零路由。
 - **本轮复核证据链**：
-  1. `module-b2b/erp-b2b-service/.../processor/ErpB2bAsnCreateReceiveFromAsnProcessor.java`：`rg orgId` 零命中（同链 PO 有 orgId 可透传，缺的是 writer）。
+  1. `module-b2b/erp-b2b-service/.../processor/ErpB2bAsnCreateReceiveFromAsnProcessor.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->：`rg orgId` 零命中（同链 PO 有 orgId 可透传，缺的是 writer）。
   2. `integration-testing.md:507` 勘误(2)：「ASN 创建链不落收货头 orgId（exchangeRate 由列 defaultValue=1 兜底；orgId=null 时账套解析为 null → 过账零凭证 posted 悬挂 false）——用例以 DAO fixture 补全 orgId」。
   3. 遮蔽实证：`TestErpC19B2bAsnAutoReceiveLandedCost.java:40/:57/:167` 三处注释如实记录该生产缺口，但**无 `workaround-for` 语义标注**（grep 零命中）——fixture 使 B2B 旗舰路径（ASN 自动收货）在生产 webhook/save 真实上下文下的过账悬挂对回归套件不可见，注释与遮蔽并存反而固化「以 fixture 为准」。
   4. 未裁决未知数：生产 GraphQL/webhook 上下文若平台自动回填 orgId 则可能仅部分上下文悬挂——该条件从未被裁决或文档化；「缺 writer + 测试遮蔽 + 无路由」本身构成必须路由的契约缺口。

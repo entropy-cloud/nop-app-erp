@@ -89,7 +89,7 @@ Exit Criteria:
 ### Phase 2 - ErpFinPostingMetrics SPI 迁移 + 过账指标（1+2）
 
 Status: completed
-Targets: `module-finance/erp-fin-service/src/main/java/app/erp/fin/service/posting/ErpFinPostingMetrics.java`（重构）；`module-finance/erp-fin-service/.../posting/ErpFinPostingProcessor.java`（指标 1+2 埋点）
+Targets: `module-finance/erp-fin-service/src/main/java/app/erp/fin/service/posting/ErpFinPostingMetrics.java`（重构）；`module-finance/erp-fin-service/.../posting/ErpFinPostingProcessor.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（指标 1+2 埋点）
 Skill: nop-backend-dev
 
 - Item Types: `Add | Decision | Proof`
@@ -118,7 +118,7 @@ Exit Criteria:
 ### Phase 3 - 剩余业务指标（3+4+5+6）埋点
 
 Status: completed
-Targets: `module-finance/erp-fin-service/.../ErpFinAccountingPeriodBizModel.java`（指标 3）；inventory costing 系列（指标 4）；`module-finance/erp-fin-service/.../ErpFinPostingExceptionBizModel.java`（指标 5）；各域 BizModel 关键方法入口（指标 6）
+Targets: `module-finance/erp-fin-service/.../ErpFinAccountingPeriodBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（指标 3）；inventory costing 系列（指标 4）；`module-finance/erp-fin-service/.../ErpFinPostingExceptionBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（指标 5）；各域 BizModel 关键方法入口（指标 6）
 Skill: nop-backend-dev
 
 - Item Types: `Add-heavy`（4/4 items tagged Add）
@@ -128,7 +128,7 @@ Skill: nop-backend-dev
       - 实施：静态助手 `ErpFinBusinessMetrics.recordPeriodCloseDuration(registry, period, durationNanos)`（finance-service `metrics` 子包，避开 `_vfs` 写入约束）；`ErpFinAccountingPeriodClosePeriodProcessor.closePeriod()` 包装 `doClosePeriod` 入 try/finally，period 经 `facade.requirePeriod(periodId)` 加载（已存在，无额外 DB 调用），tag 值 `String.valueOf(period.getYear())` + `String.valueOf(period.getMonth())`。`TestErpFinBusinessMetricsUnit.periodCloseDurationTimerRegisteredWithTagValuesFromPeriod` 断言 meter 注册 + tag 值正确 + 计时正确。
       - Skill: nop-backend-dev
 - [x] Add: 指标 4（`erp_concurrency_optimistic_lock_failure_total` Counter）——**先 repo-wide grep 定位** tryLock+retry 失败范式位置（`rg "tryLock|retry|OptimisticLock" --glob '*.java'`，**全域搜索非仅 inventory**——设计文档 §5.1 指标 4 校正 + §9.1 R4 明示「Phase 2 须先 grep 定位所有 tryLock+retry 范式位置再插桩，否则埋点位置遗漏」），在所有失败路径插桩 `Counter.increment()`；tag：`domain`, `operation`
-      - **repo-wide grep 结果**（2026-08-02）：`rg "OptimisticLockException|StaleObjectState|tryUpdateWithVersionCheck|attemptLock" --glob '*.java' -g '!**/src/test/**' -g '!**/_gen/**'` → 仅 `module-inventory/erp-inv-service/.../StockMoveBookkeeper.java`（`updateBalanceWithRetry` 内 `dao.tryUpdateWithVersionCheck` + retry 循环）+ `BookingContext.java` javadoc 引用。b2b `retryCount`/`maxRetries` 是 EDI/MFT 实体字段（业务重试，非乐观锁并发冲突）；finance `ErpFinDeferredPostingRetryHelper` 是 posting exception deferred retry（业务失败重试，非乐观锁）。**结论：仅 1 处真实 tryLock+retry 范式**——`StockMoveBookkeeper.updateBalanceWithRetry`。设计文档 §5.1 指标 4 描述的「inventory 域 costing 系列 `FifoCostingStrategy`/...」实为 `BookingContext.updateBalanceWithRetry` 单一实现（`StockMoveBookkeeper` 实现 `BookingContext`），策略层不直接 catch 乐观锁，故插桩点收敛到 `StockMoveBookkeeper`。
+      - **repo-wide grep 结果**（2026-08-02）：`rg "OptimisticLockException|StaleObjectState|tryUpdateWithVersionCheck|attemptLock" --glob '*.java' -g '!**/src/test/**' -g '!**/_gen/**'` → 仅 `module-inventory/erp-inv-service/.../StockMoveBookkeeper.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（`updateBalanceWithRetry` 内 `dao.tryUpdateWithVersionCheck` + retry 循环）+ `BookingContext.java` javadoc 引用。b2b `retryCount`/`maxRetries` 是 EDI/MFT 实体字段（业务重试，非乐观锁并发冲突）；finance `ErpFinDeferredPostingRetryHelper` 是 posting exception deferred retry（业务失败重试，非乐观锁）。**结论：仅 1 处真实 tryLock+retry 范式**——`StockMoveBookkeeper.updateBalanceWithRetry`。设计文档 §5.1 指标 4 描述的「inventory 域 costing 系列 `FifoCostingStrategy`/...」实为 `BookingContext.updateBalanceWithRetry` 单一实现（`StockMoveBookkeeper` 实现 `BookingContext`），策略层不直接 catch 乐观锁，故插桩点收敛到 `StockMoveBookkeeper`。
       - 实施：静态助手 `ErpInvConcurrencyMetrics.recordOptimisticLockFailure` + `recordOptimisticLockFailureExhausted`（inventory-service `metrics` 子包）；`StockMoveBookkeeper.updateBalanceWithRetry` 在 `conflict=true` 分支（`:283` 之后）调 `recordOptimisticLockFailure`（每次冲突计数），在 `attempts > maxRetry` 分支（`:289`）调 `recordOptimisticLockFailureExhausted`（重试耗尽事件，区分冲突频次 vs 最终放弃）；tag `domain=inventory` + `operation={stock_balance_update, stock_balance_update_retry_exhausted}`（有限枚举 2 值）。`TestErpInvConcurrencyMetricsUnit` 断言 meter 注册 + 计数正确。
       - Skill: nop-backend-dev
 - [x] Add: 指标 5（`erp_fin_posting_exception_backlog` Gauge）——复用 `ErpFinPostingExceptionBizModel.countUnresolved`（`:137`）既有语义（PENDING/RETRYING/MANUAL 终态机计数），定时任务刷新 Gauge（**固定 5 分钟间隔**，设计文档 §5.1 指标 5 校正）；tag：`biz_type`

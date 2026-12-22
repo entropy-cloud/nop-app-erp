@@ -61,7 +61,7 @@
 ### Phase 1 - Explore（跨法人组织对 + 转移定价规则 + 订单 setup 可达性核实）
 
 Status: completed
-Targets: `app-erp-all/src/main/resources/_vfs/_init-data/erp_md_organization.csv`（组织种子）、`module-finance/erp-fin-service/.../intercompany/ErpFinIntercompanyTransferBizModel.java`、`IntercompanyVoucherGenerator.java`、`ErpFinTransferPriceResolver.java`
+Targets: `app-erp-all/src/main/resources/_vfs/_init-data/erp_md_organization.csv`（组织种子）、`module-finance/erp-fin-service/.../intercompany/ErpFinIntercompanyTransferBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->、`IntercompanyVoucherGenerator.java`、`ErpFinTransferPriceResolver.java`
 Skill: `nop-testing`
 
 - Item Types: `Proof`

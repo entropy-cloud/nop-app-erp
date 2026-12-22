@@ -36,7 +36,7 @@ P2P 全链经实时仓库逐文件核实，链路组件齐备：
 
 **裁决：PASS（带 P2 偏差）**
 
-`ThreeWayMatcher.match`（`module-purchase/erp-pur-service/.../service/entity/ThreeWayMatcher.java`）逐路径核实：
+`ThreeWayMatcher.match`（`module-purchase/erp-pur-service/.../service/entity/ThreeWayMatcher.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->）逐路径核实：
 
 - **数量匹配**：`invoiceQty > receivedQty` 硬拒绝（严格模式抛 `ERR_INVOICE_QTY_MISMATCH`，非严格模式 warn 放行）。对齐 `three-way-match.md §差异处理`「发票数量 > 入库数量 → 拒绝（除非配置允许）」。✅
 - **价格匹配**：`priceDiffPercent(invoicePrice, orderPrice) > priceTolerance`（默认 5%），经入库行 `orderLineId` 回链订单行 `unitPrice`。对齐 `three-way-match.md §价格匹配`。✅ 价格容差百分比计算 `|diff|/orderPrice*100`（4 位 HALF_UP），边界（恰等于容差）放行，合理。
@@ -68,7 +68,7 @@ P2P 全链经实时仓库逐文件核实，链路组件齐备：
 
 **裁决：PASS（带 P1 — 付款核销未复核发票三单匹配完成态）**
 
-`PaymentSettler.settle`（`module-purchase/erp-pur-service/.../service/entity/PaymentSettler.java`）逐约束核实：
+`PaymentSettler.settle`（`module-purchase/erp-pur-service/.../service/entity/PaymentSettler.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->）逐约束核实：
 
 - **状态依赖**：`requireInvoiceForSettle` 校验发票 `approveStatus=APPROVED` + 同 supplier（`ERR_SETTLE_SUPPLIER_MISMATCH`/`ERR_SETTLE_INVOICE_NOT_APPROVED`）。付款须 `APPROVED`（`ERR_SETTLE_PAYMENT_NOT_APPROVED`）。✅
 - **金额校验**：`amount ≤ invoiceBalance(totalAmountWithTax − paidAmount)`（`ERR_SETTLE_OVER_INVOICE_BALANCE`）+ `amount ≤ paymentRemaining`（`ERR_SETTLE_OVER_PAYMENT_BALANCE`）。✅
@@ -101,7 +101,7 @@ P2P 全链经实时仓库逐文件核实，链路组件齐备：
 核实多币种传递链：
 
 - **PostingEvent 契约**：`PurInvoicePostingDispatcher.buildEvent` / `PurReturnPostingDispatcher.buildEvent` / `PurPaymentPostingDispatcher` 均传 `currencyId` + `exchangeRate`（fallback `BigDecimal.ONE`）+ `voucherDate`。`ErpFinArApItemGenerator` 同时存 `amountSource`（fallback amountFunctional）+ `amountFunctional` + `exchangeRate`（fallback ONE）。辅助账层多币种四件套齐备。✅
-- **GL 凭证层缺口**：`VoucherFact`（`module-finance/erp-fin-service/.../service/posting/VoucherFact.java`）**仅有单一 `amount` 字段**，无 `amountSource`/`amountFunctional` 分离。`PurAcctDocProvider.createFacts` 将 source-currency 的 `TOTAL_AMOUNT`/`TOTAL_TAX_AMOUNT`/`TOTAL_AMOUNT_WITH_TAX` 直接写入 `VoucherFact.amount`。即：Provider 产出的是**源币种金额**的 fact，本位币折算是否发生取决于过账引擎装配 `ErpFinVoucherLine` 时是否按 `PostingEvent.exchangeRate` 转换——该转换路径在 P2P 链**无 E2E 证据**。
+- **GL 凭证层缺口**：`VoucherFact`（`module-finance/erp-fin-service/.../service/posting/VoucherFact.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->）**仅有单一 `amount` 字段**，无 `amountSource`/`amountFunctional` 分离。`PurAcctDocProvider.createFacts` 将 source-currency 的 `TOTAL_AMOUNT`/`TOTAL_TAX_AMOUNT`/`TOTAL_AMOUNT_WITH_TAX` 直接写入 `VoucherFact.amount`。即：Provider 产出的是**源币种金额**的 fact，本位币折算是否发生取决于过账引擎装配 `ErpFinVoucherLine` 时是否按 `PostingEvent.exchangeRate` 转换——该转换路径在 P2P 链**无 E2E 证据**。
 - **E2E 验证空白**：`TestErpPurProcureToPayEnd` / `TestErpPurReturnRefundEndToEnd` 均为单币种场景（exchangeRate=ONE，source=functional），从未以非本位币驱动 P2P 链。owner doc `posting.md §多币种处理:478-486` 声明「凭证分录行同时记录 amountSource / amountFunctional / exchangeRate」「汇率锁定时机：本位币金额在业务单据创建时按业务日期汇率锁定」——该契约在 P2P GL 层的落实**无测试证据**。
 - **严重性裁定**：**非 P0**——单币种下 source=functional，无错误；多币种为「未验证路径」而非「已证错误」。归 MR1 裁决（补多币种 P2P E2E + 核实引擎折算 + 必要时 VoucherFact 增 amountSource/amountFunctional）。
 

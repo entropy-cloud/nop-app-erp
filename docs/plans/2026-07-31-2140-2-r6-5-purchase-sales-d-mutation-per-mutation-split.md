@@ -56,7 +56,7 @@
 ### Phase 1 - 类别 A facade D-mutation 拆分（3 facade → 6 per-mutation Processor）+ 类别 B BizModel 拆分（1 → 1）+ BizModel 重配线
 
 Status: completed
-Targets: `module-purchase/erp-pur-service/.../processor/ErpPurPayment*Processor.java`（新建 2）；`module-sales/erp-sal-service/.../processor/ErpSal{Quotation,Receipt}*Processor.java`（新建 4）；`module-purchase/erp-pur-service/.../processor/ErpPurSupplierScorecardFinalizeScorecardProcessor.java`（新建 1）；3 facade 瘦身；4 BizModel 重配线/改单行委托；`.../_vfs/erp/{pur,sal}/beans/app-service.beans.xml` 注册新 bean
+Targets: `module-purchase/erp-pur-service/.../processor/ErpPurPayment*Processor.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（新建 2）；`module-sales/erp-sal-service/.../processor/ErpSal{Quotation,Receipt}*Processor.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（新建 4）；`module-purchase/erp-pur-service/.../processor/ErpPurSupplierScorecardFinalizeScorecardProcessor.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（新建 1）；3 facade 瘦身；4 BizModel 重配线/改单行委托；`.../_vfs/erp/{pur,sal}/beans/app-service.beans.xml` 注册新 bean
 Skill: `nop-backend-dev`
 
 - Item Types: `Add | Decision | Proof`

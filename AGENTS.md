@@ -78,7 +78,7 @@
 
 ### 多域目录结构
 
-遵循 nop-entropy 模式（见 `docs-for-ai/01-repo-map/domain-module-pattern.md`），每个子域是一个**顶层目录**，包含自己的 `model/` 子目录：
+遵循 nop-entropy 模式（见 `../nop-entropy/docs-for-ai/01-repo-map/domain-module-pattern.md`），每个子域是一个**顶层目录**，包含自己的 `model/` 子目录：
 
 ```text
 nop-app-erp/
@@ -126,7 +126,7 @@ nop-app-erp/
 
 ### 标准模块链（每域）
 
-每个域遵循 nop-entropy 标准链（见 `docs-for-ai/01-repo-map/domain-module-pattern.md`）：
+每个域遵循 nop-entropy 标准链（见 `../nop-entropy/docs-for-ai/01-repo-map/domain-module-pattern.md`）：
 
 ```text
 model → codegen → dao → meta → service → web → app → api
@@ -178,12 +178,12 @@ Nop Platform 的权威开发文档位于 `../nop-entropy/docs-for-ai/`（兄弟�
 
 **如何使用：**
 
-1. 从 `docs-for-ai/INDEX.md` 开始 — 包含路由表，映射约 40 个常见任务到正确文档。
+1. 从 `../nop-entropy/docs-for-ai/INDEX.md` 开始 — 包含路由表，映射约 40 个常见任务到正确文档。
 2. 推荐查找顺序：INDEX → `00-start-here/` → `03-runbooks/` → `02-core-guides/` → `01-repo-map/` → `04-reference/`
-3. `00-start-here/ai-defaults.md` — 核心决策框架：Model → Delta → Java，反模式表，自检清单。
+3. `../nop-entropy/docs-for-ai/00-start-here/ai-defaults.md` — 核心决策框架：Model → Delta → Java，反模式表，自检清单。
 4. `02-core-guides/` — 规范模式文档，涵盖模型优先开发、服务层（CrudBizModel）、页面定制、delta 机制、认证、测试等。
 5. `03-runbooks/` — 面向任务的分步指南，用于常见操作（创建实体、编写 BizModel 方法、构建页面等）。
-6. `04-reference/common-java-helpers.md` 和 `04-reference/safe-api-reference.md` — 平台辅助工具和 CrudBizModel 安全 API 的快速参考。
+6. `../nop-entropy/docs-for-ai/04-reference/common-java-helpers.md` 和 `../nop-entropy/docs-for-ai/04-reference/safe-api-reference.md` — 平台辅助工具和 CrudBizModel 安全 API 的快速参考。
 
 **平台文档中适用于本项目的关键规则：**
 

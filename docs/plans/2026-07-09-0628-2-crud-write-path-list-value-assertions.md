@@ -44,7 +44,7 @@
 
 - Type: `implementation-only change`（纯新增 Playwright 测试 spec + helper，零生产代码/契约/模型变更）
 - Owner Docs: `docs/references/playwright-e2e-guide.md`（Playwright 权威，已由 0637-1 定制化）、`docs/testing/e2e-runbook.md`（运行手册 + 断言范式）、各域 `module-<domain>/model/app-erp-<domain>.orm.xml`（mandatory 列 = 写操作填充字段依据）、`../nop-entropy/docs-for-ai/02-core-guides/`（CrudBizModel 标准 save/delete/findPage 行为）
-- Skill Selection Basis: Phase 1-3 均为 AMIS 页面 DOM/表单交互 + Playwright E2E → 主要 `nop-frontend-dev`（AMIS CRUD 组件结构 + 表单/行动作定位 + `crud` 组件提交机制，0637-1/1234-2 已验证范式）；`nop-testing`（SKILL.md §什么时候用我 明列「E2E 测试 / Playwright / 端到端」并路由 `02-core-guides/e2e-testing.md`）提供 E2E 方法指导，其 Playwright 端到端范式已由 0637-1 吸收入既有 `auth/fixtures/_helper` 基础设施与 `docs/references/playwright-e2e-guide.md`，故各阶段记录 `Skill: nop-frontend-dev`（含吸收的 nop-testing E2E 指导）。Phase 1 Explore 认证/写机制验证用 `nop-frontend-dev`（AMIS 运行时交互）；Phase 4 文档对齐无技能覆盖（`Skill: none`）。
+- Skill Selection Basis: Phase 1-3 均为 AMIS 页面 DOM/表单交互 + Playwright E2E → 主要 `nop-frontend-dev`（AMIS CRUD 组件结构 + 表单/行动作定位 + `crud` 组件提交机制，0637-1/1234-2 已验证范式）；`nop-testing`（SKILL.md §什么时候用我 明列「E2E 测试 / Playwright / 端到端」并路由 `../nop-entropy/docs-for-ai/02-core-guides/e2e-testing.md`）提供 E2E 方法指导，其 Playwright 端到端范式已由 0637-1 吸收入既有 `auth/fixtures/_helper` 基础设施与 `docs/references/playwright-e2e-guide.md`，故各阶段记录 `Skill: nop-frontend-dev`（含吸收的 nop-testing E2E 指导）。Phase 1 Explore 认证/写机制验证用 `nop-frontend-dev`（AMIS 运行时交互）；Phase 4 文档对齐无技能覆盖（`Skill: none`）。
 
 ## Infrastructure And Config Prereqs
 

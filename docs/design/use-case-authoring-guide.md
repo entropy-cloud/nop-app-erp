@@ -86,7 +86,7 @@ UC-{DOMAIN}-{NN}
 
 ## 4. JS 工具:用例-菜单对照与完备性检查
 
-工具位置:`tools/use-case-map.js`(Node.js,无外部依赖)。
+工具位置:`tools/use-case-map.cjs`(Node.js,无外部依赖)。
 
 ### 作用
 

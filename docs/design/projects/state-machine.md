@@ -109,9 +109,9 @@
 
 ### 10. 与设计文档一致性
 
-- 项目辅助核算模型见 `projects/README.md`。
+- 项目辅助核算模型见 `docs/design/projects/README.md`。
 - 状态码归 `model/app-erp-projects.orm.xml`。
-- 工时成本凭证见 `finance/posting.md`。
+- 工时成本凭证见 `docs/design/finance/posting.md`。
 
 ---
 
@@ -235,7 +235,7 @@
 ### 8. 与设计文档一致性
 
 - 工时成本归集见 `cost-collection.md §2/§4.2`。
-- 工时成本凭证见 `finance/posting.md`。
+- 工时成本凭证见 `docs/design/finance/posting.md`。
 - Bean 契约见 `docs/architecture/entity-state-machine-bean.md`。
 
 ---
@@ -317,7 +317,7 @@
 ### 7. 与设计文档一致性
 
 - 结算盈利计算见 `profitability.md`。
-- 转固级联见 `assets/state-machine.md`。
+- 转固级联见 `docs/design/assets/state-machine.md`。
 - Bean 契约见 `docs/architecture/entity-state-machine-bean.md`。
 
 ---

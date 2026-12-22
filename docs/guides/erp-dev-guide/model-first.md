@@ -1,6 +1,6 @@
 # 手段 A：改源模型 + codegen（model-first）
 
-> 归属：`erp-dev-guide/README.md`。决策链第一优先。
+> 归属：[[erp-dev-guide/README.md](README.md)](README.md)。决策链第一优先。
 
 ## 适用
 

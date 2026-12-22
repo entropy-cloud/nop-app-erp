@@ -89,7 +89,7 @@ Exit Criteria:
 ### Phase 2 — 默认 BOM 选择 + 多级展开（phantom/环/深度）+ 测试
 
 Status: completed
-Targets: `module-manufacturing/erp-mfg-service/.../entity/ErpMfgBomBizModel.java`(扩)、`IErpMfgBomBiz.java`(扩)、`BomExpander.java`(新)、`ErpMfgErrors.java`(扩)、`ErpMfgConstants.java`(扩)、beans.xml
+Targets: `module-manufacturing/erp-mfg-service/.../entity/ErpMfgBomBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->(扩)、`IErpMfgBomBiz.java`(扩)、`BomExpander.java`(新)、`ErpMfgErrors.java`(扩)、`ErpMfgConstants.java`(扩)、beans.xml
 Skill: `nop-backend-dev`
 
 - Item Types: `Add | Decision | Proof`
@@ -115,7 +115,7 @@ Exit Criteria:
 ### Phase 3 — 成本卷算 → ErpMfgCostRollup/Line + 端到端 + 文档/日志
 
 Status: completed
-Targets: `module-manufacturing/erp-mfg-service/.../entity/ErpMfgBomBizModel.java`(扩 rollupCost)、`IErpMfgCostRollupBiz.java`(扩)、`CostRollupService.java`(新)、`docs/logs/2026/{执行当日}.md`、`docs/backlog/extended-roadmap.md`、`docs/design/manufacturing/bom-and-routing.md`(偏离补注)
+Targets: `module-manufacturing/erp-mfg-service/.../entity/ErpMfgBomBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->(扩 rollupCost)、`IErpMfgCostRollupBiz.java`(扩)、`CostRollupService.java`(新)、`docs/logs/2026/{执行当日}.md`、`docs/backlog/extended-roadmap.md`、`docs/design/manufacturing/bom-and-routing.md`(偏离补注)
 Skill: `nop-backend-dev`
 
 - Item Types: `Add | Decision | Proof`

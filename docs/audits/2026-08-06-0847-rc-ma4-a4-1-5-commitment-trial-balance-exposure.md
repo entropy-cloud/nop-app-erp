@@ -58,7 +58,7 @@
 
 ### 2.0 承付凭证结构（L3 实测，复核 A1.2 §5.2 caveat ③）
 
-`module-finance/erp-fin-service/.../service/budget/CommitmentVoucherGenerator.java` `writeCommitmentVoucher:119-182`：
+`module-finance/erp-fin-service/.../service/budget/CommitmentVoucherGenerator.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> `writeCommitmentVoucher:119-182`：
 
 - `setPostingType(POSTING_TYPE_COMMITMENT)`（:135）
 - `voucher.setDocStatus(VOUCHER_STATUS_POSTED)`（:149）— **POSTED 状态**

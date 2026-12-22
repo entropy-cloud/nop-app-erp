@@ -12,10 +12,10 @@
 
 （实时核实于 2026-07-05）
 
-- **月度结账已全链落地（基线）**：`ErpFinAccountingPeriodBizModel` + `ErpFinAccountingPeriodProcessor`（`module-finance/erp-fin-service/.../processor/`）已实现期间状态机（OPEN→CLOSING→CLOSED→CLOSED_FINAL + 反结账）、前置检查、AR→AP→INV→AST→GL 模块关账编排、损益结转（收入/费用/成本三类 PERIOD_CLOSING 凭证）、汇兑重估（EXCHANGE_GAIN_LOSS 承接 0300-3）、折旧集成门控、试算平衡表快照（1000-3 Closure，93 测试全绿）。
+- **月度结账已全链落地（基线）**：`ErpFinAccountingPeriodBizModel` + `ErpFinAccountingPeriodProcessor`（`module-finance/erp-fin-service/.../processor/` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->）已实现期间状态机（OPEN→CLOSING→CLOSED→CLOSED_FINAL + 反结账）、前置检查、AR→AP→INV→AST→GL 模块关账编排、损益结转（收入/费用/成本三类 PERIOD_CLOSING 凭证）、汇兑重估（EXCHANGE_GAIN_LOSS 承接 0300-3）、折旧集成门控、试算平衡表快照（1000-3 Closure，93 测试全绿）。
 - **年度结转设计已就绪但未实现**：`period-close.md` §年度结转规则（`:231-271`）定义 6 步——(1) 常规期末结账[已有] (2) 损益结转[月度已做收入/费用/成本三类] (3) 本年利润→未分配利润 (4) 辅助账跨年结转（存货余额/AR-AP 未清项/资产净值） (5) 新开次年 12 期间 (6) 年度报表[nop-report，Non-Goal]。其中 **(3)(5) 零实现**，`ErpFinAccountingPeriodBizModel.closePeriod` 无年度分支；`ErpFinAccountingPeriod` 实体有 `year`（propId 5）/`startDate`/`endDate` 字段（`app-erp-finance.orm.xml:419,421,422`），可判定"是否 12 月/年末"。
 - **年初余额字段已预留但未填充**：`app-erp-finance.orm.xml:605-606` 试算/科目余额实体已有 `yearOpeningDebit`/`yearOpeningCredit`（年初借/贷）字段，年度结转时需 populate（当前结账未写入年初余额）。
-- **汇兑重估当前仅覆盖 AR/AP 往来**：`ExchangeRevaluationService`（1000-3 Phase 3，`module-finance/erp-fin-service/.../ExchangeRevaluationService.java:36` 自述 Non-Goal「不重估货币性科目余额」）按 `ErpFinArApItem.currencyId != functionalCurrency` 重估未核销往来项；**银行存款（`ErpFinFundAccount`，有 `currencyId` propId 9，`app-erp-finance.orm.xml:691`，实体定义 `:679`）外币余额未重估**——1000-3 显式 Non-Goal「银行存款外币重估需科目级币种标记」。
+- **汇兑重估当前仅覆盖 AR/AP 往来**：`ExchangeRevaluationService`（1000-3 Phase 3，`module-finance/erp-fin-service/.../ExchangeRevaluationService.java:36` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> 自述 Non-Goal「不重估货币性科目余额」）按 `ErpFinArApItem.currencyId != functionalCurrency` 重估未核销往来项；**银行存款（`ErpFinFundAccount`，有 `currencyId` propId 9，`app-erp-finance.orm.xml:691`，实体定义 `:679`）外币余额未重估**——1000-3 显式 Non-Goal「银行存款外币重估需科目级币种标记」。
 - **次年期间创建无自动化**：次年会计期间需手工创建；`ErpFinAccountingPeriodBizModel` 无"批量生成年期间"入口。
 
 剩余差距：年度结转 (3) 本年利润→未分配利润 + (5) 次年期间自动创建 + 年初余额 populate 缺失；银行存款外币余额期末未重估。
@@ -184,7 +184,7 @@ Closure Audit Evidence:
 
 - Auditor / Agent: 独立结束审计子代理（closure-audit 新会话，不复用执行者上下文）
 - Evidence: 
-  - 实现：`module-finance/erp-fin-service/.../annualclose/AnnualCloseService.java`、`.../processor/ErpFinAccountingPeriodProcessor.java`（closeAnnual/isYearEnd/hasNextYearPeriods/reverseClose 年度覆盖/generateNextYearPeriods）、`.../fx/ExchangeRevaluationService.java`（revalueBankDeposits）、`.../entity/ErpFinAccountingPeriodBizModel.java` + `module-finance/erp-fin-dao/.../biz/IErpFinPeriodCloseBiz.java`（generateNextYearPeriods 契约）、`.../dao/ErpFinBusinessType.java`（PROFIT_TO_RETAINED_EARNINGS=380）、`module-finance/model/app-erp-finance.orm.xml`（business-type dict）、`.../service/ErpFinErrors.java` + `ErpFinConstants.java`、`.../beans/app-service.beans.xml`（AnnualCloseService bean）
+  - 实现：`module-finance/erp-fin-service/.../annualclose/AnnualCloseService.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->、`.../processor/ErpFinAccountingPeriodProcessor.java`（closeAnnual/isYearEnd/hasNextYearPeriods/reverseClose 年度覆盖/generateNextYearPeriods）、`.../fx/ExchangeRevaluationService.java`（revalueBankDeposits）、`.../entity/ErpFinAccountingPeriodBizModel.java` + `module-finance/erp-fin-dao/.../biz/IErpFinPeriodCloseBiz.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（generateNextYearPeriods 契约）、`.../dao/ErpFinBusinessType.java`（PROFIT_TO_RETAINED_EARNINGS=380）、`module-finance/model/app-erp-finance.orm.xml`（business-type dict）、`.../service/ErpFinErrors.java` + `ErpFinConstants.java`、`.../beans/app-service.beans.xml`（AnnualCloseService bean）
   - 测试：`TestErpFinAnnualClose`（6 case：年度结转清零+未分配利润累计+次年期间+yearOpening / 反结账次年存在阻止 / 年度凭证生成 / 次年期间幂等抛错 / 银行外币重估 / 本位币无重估）、`TestErpFinAuxiliaryReconGate`（1 case：辅助账不一致阻止）、`TestErpFinReverseClose` 调整为 6 月隔离月度反结账
   - 验证：`mvn clean install -DskipTests`（全仓 146 模块）BUILD SUCCESS；`mvn test -pl module-finance/erp-fin-service -am` Tests run: 162, Failures: 0, Errors: 0；全仓 `mvn test` BUILD SUCCESS
 

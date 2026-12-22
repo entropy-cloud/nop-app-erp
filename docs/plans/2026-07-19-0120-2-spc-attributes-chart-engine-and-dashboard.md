@@ -17,8 +17,8 @@
 - **`SpcControlLimitCalculator.recalculate`**（`module-quality/erp-qa-service/src/main/java/app/erp/qa/service/spc/SpcControlLimitCalculator.java:36-147`）：仅按 X̄̄-R 范式计算（grandMean = mean(sample.mean)，sigmaHat = R̄/d2，UCL/LCL = cl ± 3σ̂），**不分支 chartType**——对 P/NP/C/U chartType 输入会产出错误结果（mean=缺陷率可能，但 sigma 估计用 R̄/d2 不适用二项/泊松分布）。
 - **`SpcCapabilityCalculator.calculateCapability`**（`SpcCapabilityCalculator.java:49-151`）：仅按计量型公式（Cp=(USL−LSL)/6σ̂̂，Cpk=min((USL−X̄̄),(X̄̄−LSL))/3σ̂），**计数型无对应能力指数**（行业惯例计数型用 Ppk/DPMO/sigma level，不直接产 Cp/Cpk）。
 - **`SpcSamplingService.collectSamples`**（`module-quality/erp-qa-service/src/main/java/app/erp/qa/service/spc/SpcSamplingService.java`）：聚合 `ErpQaInspectionLine.measuredValue` 为连续值 JSON 数组——**计数型需要的 defectCount/inspectedCount 聚合完全缺失**。
-- **`ErpQaDashboardBizModel.getSpcControlChartData`**（`module-quality/erp-qa-service/.../dashboard/ErpQaDashboardBizModel.java:228-280`，2010-1 落地）：顶层响应**已含 `chartType` 字段**（`:269`，iter-1 审查 B3 核实，本计划不重复添加），per-sample 行返回 `subgroupNo/mean/isOutOfControl/violatedRules`（`:308-313`）——**计数型需要 defectRate/defectCount/inspectedCount 字段未在 per-sample 响应中**。
-- **看板 echarts 渲染**（2010-1 落地）：`erp-qa-web/_vfs/.../pages/dashboard/page.yaml` 的 `spcControlChart` 配置为 line+markLine 渲染 sample.mean + UCL/LCL/CL——**计数型（P 图等）需要 defectRate 纵轴语义**（前端响应字段未含 defectRate 时图表对计数型数据语义错误）。
+- **`ErpQaDashboardBizModel.getSpcControlChartData`**（`module-quality/erp-qa-service/.../dashboard/ErpQaDashboardBizModel.java:228-280` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->，2010-1 落地）：顶层响应**已含 `chartType` 字段**（`:269`，iter-1 审查 B3 核实，本计划不重复添加），per-sample 行返回 `subgroupNo/mean/isOutOfControl/violatedRules`（`:308-313`）——**计数型需要 defectRate/defectCount/inspectedCount 字段未在 per-sample 响应中**。
+- **看板 echarts 渲染**（2010-1 落地）：`erp-qa-web/_vfs/.../pages/dashboard/page.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> 的 `spcControlChart` 配置为 line+markLine 渲染 sample.mean + UCL/LCL/CL——**计数型（P 图等）需要 defectRate 纵轴语义**（前端响应字段未含 defectRate 时图表对计数型数据语义错误）。
 
 ### 计数型设计已就绪（**iter-1 审查核实：dict valueType=string 非 numeric**）
 
@@ -224,7 +224,7 @@ Skill: none
 - Item Types: `Add | Proof`
 - Prereqs: Phase 3
 
-- [x] `Add`：`qa-spc-attributes-chart.action.spec.ts`——经 GraphQL `/graphql` 调 **`ErpQaSpcChart__recalculateControlLimit`** `@BizMutation`（`module-quality/erp-qa-service/.../ErpQaSpcChartBizModel.java:69`，iter-1 审查 B4 核实实际方法名）对 4 计数型 chartType 各 1 用例；断言 cl/ucl/lcl 经 `verifyState` `__get` 独立断言（数值 + scale=6 精确）+ assert UCL ≥ CL ≥ LCL 不变量。
+- [x] `Add`：`qa-spc-attributes-chart.action.spec.ts`——经 GraphQL `/graphql` 调 **`ErpQaSpcChart__recalculateControlLimit`** `@BizMutation`（`module-quality/erp-qa-service/.../ErpQaSpcChartBizModel.java:69` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->，iter-1 审查 B4 核实实际方法名）对 4 计数型 chartType 各 1 用例；断言 cl/ucl/lcl 经 `verifyState` `__get` 独立断言（数值 + scale=6 精确）+ assert UCL ≥ CL ≥ LCL 不变量。
   - Skill: none
   - **执行结果**：4 用例（P/NP/C/U 各 1），每用例建 chart + 20 sample → raw GraphQL mutation `ErpQaSpcChart__recalculateControlLimit(chartId:X)`（mutation 返回 Boolean 非实体，用 raw 避免字段选择）→ verifyState `__get` 独立断言 calcStatus/cl/ucl/lcl + UCL ≥ CL ≥ LCL 不变量 + P 图 CL ∈ (0,1) / NP 图 CL ∈ (0, n=100) 语义边界。4 passed。
 - [x] `Add`：`qa-dashboard-spc-attributes.value.spec.ts`（`tests/e2e/dashboards/`，iter-2 审查 MINOR-3 修正路径）——经 GraphQL `ErpQaDashboard__getSpcControlChartData(chartId=...@chartType="P")` 取响应 + 断言 **顶层 chartType 字段 + per-sample defectRate/defectCount/inspectedCount 字段非空** + cl/ucl/lcl 一致性（不需经 AMIS 渲染层，纯 @BizQuery 数据断言，对齐 1430-1 范式）。

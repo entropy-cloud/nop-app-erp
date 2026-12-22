@@ -88,4 +88,4 @@ finance `ErpFinPostingException` 工作台 IGNORED 状态是「显式放弃处�
 - 修复证据：roadmap R1.16（plan `2026-07-29-2322-*` 家族）done
 - owner doc：`docs/design/finance/posting-log.md` + 各域 `depreciation-and-posting.md` / `payroll.md`
 - 关联速查：`docs/context/project-context.md` §已知失败模式
-- 平台规则：异常必须扩展 `NopException` + `ErrorCode`（见 `docs-for-ai/00-start-here/ai-defaults.md`）
+- 平台规则：异常必须扩展 `NopException` + `ErrorCode`（见 `../nop-entropy/docs-for-ai/00-start-here/ai-defaults.md`）

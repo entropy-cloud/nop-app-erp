@@ -131,7 +131,7 @@
 
 ### 4.1 编排时序（lock → check，同事务）
 
-`module-inventory/erp-inv-service/.../processor/ErpInvLandedCostApproveProcessor.java`（approve per-mutation Processor，`@BizMutation` 单事务）：
+`module-inventory/erp-inv-service/.../processor/ErpInvLandedCostApproveProcessor.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（approve per-mutation Processor，`@BizMutation` 单事务）：
 
 - `:37` `requireLandedCost` → `getEntityById`（**非锁读**，`erp_inv_landed_cost`）← **事务 MVCC 读视图在此首次建立**（MySQL RR）
 - `:44` `loadCostLines` → `findAllByQuery`（非锁读）

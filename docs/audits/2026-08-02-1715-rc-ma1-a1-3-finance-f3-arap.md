@@ -64,13 +64,13 @@
 
 | 组件 | 文件:行 | 审计状态 |
 |---|---|---|
-| 核销聚合根 Facade | `module-finance/erp-fin-service/.../service/entity/ErpFinReconciliationBizModel.java` create:68-75 / post:78-81 / reverse:84-87 / previewReverse:94-120 / runAutoReconciliation:125-131 / checkDualSideConsistency:134-140 | ✅ |
-| 核销过账编排 | `module-finance/erp-fin-service/.../service/processor/ErpFinReconciliationPostProcessor.java` post:21-50（requireHead :22 → docStatus==DRAFT 守卫 :23-25 → loadLines :26 → validateLine 循环 :33-35 → **FX 门控** :37-42 [isReconFxGainLossEnabled ? settleWithFx+generateReconFxVoucher : settle] → POSTED :43 → postedAt/By :44-45 → flushBeforeBalance :47 → partnerBalanceUpdater.refresh :48） | ✅ |
+| 核销聚合根 Facade | `module-finance/erp-fin-service/.../service/entity/ErpFinReconciliationBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> create:68-75 / post:78-81 / reverse:84-87 / previewReverse:94-120 / runAutoReconciliation:125-131 / checkDualSideConsistency:134-140 | ✅ |
+| 核销过账编排 | `module-finance/erp-fin-service/.../service/processor/ErpFinReconciliationPostProcessor.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> post:21-50（requireHead :22 → docStatus==DRAFT 守卫 :23-25 → loadLines :26 → validateLine 循环 :33-35 → **FX 门控** :37-42 [isReconFxGainLossEnabled ? settleWithFx+generateReconFxVoucher : settle] → POSTED :43 → postedAt/By :44-45 → flushBeforeBalance :47 → partnerBalanceUpdater.refresh :48） | ✅ |
 | 核销红冲编排 | `ErpFinReconciliationReverseProcessor.java`（reverse：reverseSettle + REVERSED + refresh） | ✅ |
 | 自动核销编排 | `ErpFinReconciliationRunAutoReconciliationProcessor.java:27`（class decl，extends AbstractErpFinReconciliationProcessor）→ `AutoReconciliationEngine.java:40`（class）/ matchFifo:98 / matchByAmount:142 / matchByRatio:169（三策略） | ✅ |
-| 结算状态机 | `module-finance/erp-fin-service/.../service/reconciliation/ReconciliationSettler.java` settle:32-47（applySettlement 双方辅助账回写 + 头合计）/ settleWithFx:58-80（per-item functional 折算 + fxGainLoss）/ reverseSettle:97-105（相反数恢复）/ applySettlement:107-126（settled/open 回写 + resolveStatus）/ **resolveStatus:128-138**（settled≤0→OPEN / settled≥total→SETTLED / 否则 PARTIAL） | ✅ |
+| 结算状态机 | `module-finance/erp-fin-service/.../service/reconciliation/ReconciliationSettler.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> settle:32-47（applySettlement 双方辅助账回写 + 头合计）/ settleWithFx:58-80（per-item functional 折算 + fxGainLoss）/ reverseSettle:97-105（相反数恢复）/ applySettlement:107-126（settled/open 回写 + resolveStatus）/ **resolveStatus:128-138**（settled≤0→OPEN / settled≥total→SETTLED / 否则 PARTIAL） | ✅ |
 | 双边一致性 | `DualSideConsistencyChecker.java` check:52-102（finSettled[辅助账 settledAmountFunctional] vs domSettled[ErpSalInvoice.receivedAmount / ErpPurInvoice.paidAmount] 差异报告，只读 @BizQuery） | ✅ |
-| 往来余额刷新 | `module-finance/erp-fin-service/.../service/reconciliation/PartnerBalanceUpdater.java` refresh:33-44（partner.receivableBalance = sumOpen(RECEIVABLE) / payableBalance = sumOpen(PAYABLE)）/ sumOpen:46-62（**notIn(status, [SETTLED, CANCELLED])** :51-52，Σ openAmountFunctional） | ✅（机制 B，javadoc:22-23 自述） |
+| 往来余额刷新 | `module-finance/erp-fin-service/.../service/reconciliation/PartnerBalanceUpdater.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> refresh:33-44（partner.receivableBalance = sumOpen(RECEIVABLE) / payableBalance = sumOpen(PAYABLE)）/ sumOpen:46-62（**notIn(status, [SETTLED, CANCELLED])** :51-52，Σ openAmountFunctional） | ✅（机制 B，javadoc:22-23 自述） |
 | 核销行实体（验收①承载） | `ErpFinReconciliationLine`（ORM）：`paymentItemId`↔`invoiceItemId`（均指向 `ErpFinArApItem`）+ `settledAmountSource/Functional` | ✅ |
 | 核销本身不写 GL 凭证 | `ErpFinReconciliationBizModel.java` javadoc:46（"核销不直接生成 GL 凭证（凭证由收付款审核时生成）"）+ `ErpFinReconciliationPostProcessor.java:37-42`（唯一 GL 影响 = 可选汇兑损益凭证，gated by `isReconFxGainLossEnabled`，默认 false） | ✅（设计一致，见 §5 注意点①） |
 
@@ -78,11 +78,11 @@
 
 | 组件 | 文件:行 | 审计状态 |
 |---|---|---|
-| 坏账 Facade | `module-finance/erp-fin-service/.../service/entity/ErpFinBadDebtBizModel.java` writeOff:55 / reverseApprove:83（→ reverseApproveProcessor）/ reverseBadDebtProvision:101（→ badDebtProvisionService） | ✅ |
-| 坏账核销生效（W1） | `module-finance/erp-fin-service/.../service/processor/ErpFinBadDebtProcessor.java` executeWriteOff:163-182（validateAmount :165 → settled+=amount :166-167 → **open-=amount :168-169** → **status=WRITTEN_OFF :170** → BAD_DEBT_WRITE_OFF 凭证 借Allowance/贷AR :173-181） | ✅ |
+| 坏账 Facade | `module-finance/erp-fin-service/.../service/entity/ErpFinBadDebtBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> writeOff:55 / reverseApprove:83（→ reverseApproveProcessor）/ reverseBadDebtProvision:101（→ badDebtProvisionService） | ✅ |
+| 坏账核销生效（W1） | `module-finance/erp-fin-service/.../service/processor/ErpFinBadDebtProcessor.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> executeWriteOff:163-182（validateAmount :165 → settled+=amount :166-167 → **open-=amount :168-169** → **status=WRITTEN_OFF :170** → BAD_DEBT_WRITE_OFF 凭证 借Allowance/贷AR :173-181） | ✅ |
 | 坏账收回生效（W2） | `ErpFinBadDebtProcessor.java` executeRecovery:188-206（settled-=amount :190-191 → open+=amount :192-193 → **status=OPEN :194** → BAD_DEBT_RECOVERY 凭证 借AR/贷Allowance :197-205） | ✅ |
 | 坏账反审核红冲闭环（W3） | `ErpFinBadDebtProcessor.java` executeReverseApprove:111-144（step1 红冲凭证 finPostingExecutor.reverse :116 → step2 ArApItem 对称回退 :118-138 [writeOff 反向: WRITTEN_OFF→OPEN / recovery 反向: OPEN→WRITTEN_OFF] → step3 APPROVED→REJECTED :141） | ✅ |
-| 坏账准备计提（W4） | `module-finance/erp-fin-service/.../service/baddebt/BadDebtProvisionCalculator.java` calculate:37-81（账龄 5 桶 × lossRate → requiredProvision；**排除 SETTLED/CANCELLED/WRITTEN_OFF :55-58** + 排除 open≤0 :51-53）+ `BadDebtProvisionService.java` findReceivableOpenItems:288-297（**notIn(status, [SETTLED, CANCELLED, WRITTEN_OFF])** :292-295） | ✅ |
+| 坏账准备计提（W4） | `module-finance/erp-fin-service/.../service/baddebt/BadDebtProvisionCalculator.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> calculate:37-81（账龄 5 桶 × lossRate → requiredProvision；**排除 SETTLED/CANCELLED/WRITTEN_OFF :55-58** + 排除 open≤0 :51-53）+ `BadDebtProvisionService.java` findReceivableOpenItems:288-297（**notIn(status, [SETTLED, CANCELLED, WRITTEN_OFF])** :292-295） | ✅ |
 
 ### 2.3 WRITTEN_OFF 一致排除（命题 W4 + 注意点③）
 

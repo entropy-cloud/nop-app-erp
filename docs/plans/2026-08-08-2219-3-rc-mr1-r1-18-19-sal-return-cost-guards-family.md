@@ -20,7 +20,7 @@
   - `ErpSalErrors`：需新增 `ERR_RETURN_INVOICE_SETTLED` + `ERR_RETURN_PERIOD_CLOSED`（含 ARG_* 参数，中文描述）——零 ORM。
   - **测试基线**：`TestErpSalReturnRefund`（已核销发票反向）+ `TestErpSalReturnQty`（数量守卫）+ `TestErpSalReturnPosting`（过账）——新增守卫后既有测试须零回归（种子场景发票未核销/期间 OPEN）。
 - **预授权判据**（第一批纯预授权）：纯 BizModel/Processor + ErrorCode + config key 修复，**不触 ORM 结构/会计过账核心路径（VoucherFact/PostingProcessor 引擎不动——P1-RC-028 守卫为销售域审核侧控制点，P1-RC-026 为移动单请求组装）/删除**；**无 ask-first checkbox**（P1-RC-028 经 A4.2.43 证过账侧已有间接拦截，本行补审核侧显式守卫属收敛性修复）。roadmap RC-R1.18/RC-R1.19 行 `todo`，Deps（R1.0 done）已满足。
-- **涉及文件**：`module-sales/erp-sal-service/.../entity/ReturnStockMoveBuilder.java`；`.../posting/SalReturnPostingDispatcher.java`（computeTotalCost 同源对齐）；`.../processor/ErpSalReturnProcessor.java`；`ErpSalConstants.java`；`ErpSalErrors.java`；测试类 1 个新增 + `_cases/` 快照。
+- **涉及文件**：`module-sales/erp-sal-service/.../entity/ReturnStockMoveBuilder.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->；`.../posting/SalReturnPostingDispatcher.java`（computeTotalCost 同源对齐）；`.../processor/ErpSalReturnProcessor.java`；`ErpSalConstants.java`；`ErpSalErrors.java`；测试类 1 个新增 + `_cases/` 快照。
 
 ## Goals
 

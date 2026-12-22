@@ -82,7 +82,7 @@
 ### Phase 1 - ErpQaRecall 域 per-mutation 填充（4 delegation + 1 withdrawApproval inline 提取）
 
 Status: completed
-Targets: `module-quality/erp-qa-service/.../processor/ErpQaRecall*{SubmitForApproval,Approve,Reject,ReverseApprove,WithdrawApproval}Processor.java`、`.../_vfs/erp/qa/model/ErpQaRecall/ErpQaRecall.xbiz`、`ErpQaRecallProcessor.java`（facade，读不改）
+Targets: `module-quality/erp-qa-service/.../processor/ErpQaRecall*{SubmitForApproval,Approve,Reject,ReverseApprove,WithdrawApproval}Processor.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->、`.../_vfs/erp/qa/model/ErpQaRecall/ErpQaRecall.xbiz`、`ErpQaRecallProcessor.java`（facade，读不改）
 Skill: `nop-backend-dev`
 
 - Item Types: `Add | Decision | Proof`
@@ -116,7 +116,7 @@ Exit Criteria:
 ### Phase 2 - ErpPrjProjectSettlement + ErpCrmLead 孤儿 per-mutation 填充（5 文件，静态 parity）
 
 Status: completed
-Targets: `module-projects/erp-prj-service/.../processor/ErpPrjProjectSettlement*{SubmitForApproval,Approve,Reject,Cancel}Processor.java`、`module-crm/erp-crm-service/.../processor/ErpCrmLeadCancelProcessor.java`、各 facade（读不改）
+Targets: `module-projects/erp-prj-service/.../processor/ErpPrjProjectSettlement*{SubmitForApproval,Approve,Reject,Cancel}Processor.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->、`module-crm/erp-crm-service/.../processor/ErpCrmLeadCancelProcessor.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->、各 facade（读不改）
 Skill: `nop-backend-dev`
 
 - Item Types: `Add | Proof`

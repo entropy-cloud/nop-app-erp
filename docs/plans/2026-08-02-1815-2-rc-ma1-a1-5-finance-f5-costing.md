@@ -83,7 +83,7 @@ Skill: `docs/skills/multi-dimensional-audit-prompt.md`
 - Item Types: `Proof | Decision`
 - Prereqs: M0.1 + M0.2 done（方法论契约 + UC 锚点就绪）
 
-- [x] `Proof` 对 UC-FIN-10 **一矩阵行**填 L1-L5（§1 格式）：L1 逐字引用 `use-cases.md:183` 验收标准原文（FIFO 出库三条 + 到岸成本三条，禁止转述）；L2 引用 `costing-methods.md` 对应 section（§FIFO 队列/出库/到岸成本分摊/算例/成本调整，标注"设计参考，冲突以 L1 为准"，记录 StockQueue↔ErpInvCostLayer 命名漂移）；L3 引用 `module-inventory/erp-inv-service/.../<file>:line`（含 `FifoCostingStrategy`/`StockMoveBookkeeper`/`LandedCostAllocationEngine`/`ErpInvLandedCostProcessor`/`CostAdjustmentService` 跨模块调用链列全）；L4 引用 `Test*.java#method`（注明断言强度，引用 MA5 评级）；L5 复用 A2.4 costing 审计已证实行为 + 本切片差异。
+- [x] `Proof` 对 UC-FIN-10 **一矩阵行**填 L1-L5（§1 格式）：L1 逐字引用 `use-cases.md:183` 验收标准原文（FIFO 出库三条 + 到岸成本三条，禁止转述）；L2 引用 `costing-methods.md` 对应 section（§FIFO 队列/出库/到岸成本分摊/算例/成本调整，标注"设计参考，冲突以 L1 为准"，记录 StockQueue↔ErpInvCostLayer 命名漂移）；L3 引用 `module-inventory/erp-inv-service/.../<file>:line` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（含 `FifoCostingStrategy`/`StockMoveBookkeeper`/`LandedCostAllocationEngine`/`ErpInvLandedCostProcessor`/`CostAdjustmentService` 跨模块调用链列全）；L4 引用 `Test*.java#method`（注明断言强度，引用 MA5 评级）；L5 复用 A2.4 costing 审计已证实行为 + 本切片差异。
       - Skill: `docs/skills/multi-dimensional-audit-prompt.md`
 - [x] `Proof` 重点核验**需求↔实现逐条对照**（逐条验收标准）：①FIFO 按 incomingDate 升序消耗（`FifoCostingStrategy:202-203`）；②队列不足跨队列消耗（`:105-120`）；③出库成本 = Σ(消耗量×单价)（`:114/118`）；④到岸成本按金额比例分摊（`LandedCostAllocationEngine:108-109/:76-78`）；⑤入库成本 += 分摊（`:82-88`）；⑥后续出库按更新单价（`CostAdjustmentService.appendFifoAdjustLayer:149-171` 追加 delta 层 + FIFO 出库消耗）。
       - Skill: `docs/skills/multi-dimensional-audit-prompt.md`

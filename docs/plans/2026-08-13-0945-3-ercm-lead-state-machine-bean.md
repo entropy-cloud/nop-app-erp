@@ -70,7 +70,7 @@
 ### Phase 1 - ErpCrmLeadStateMachine Bean + 接线 + 跨实体 Decision 固化
 
 Status: completed
-Targets: `module-crm/erp-crm-service/src/main/java/app/erp/crm/service/statemachine/ErpCrmLeadStateMachine.java`、`.../beans/app-service.beans.xml`、`.../processor/ErpCrmLead{Qualify,Lose,Cancel}Processor.java`、Conversion 接线路径（`IErpCrmConversionBiz` 实现或其委托）、`module-crm/erp-crm-service/src/test/.../TestErpCrmLeadStateMachineMatrix.java`
+Targets: `module-crm/erp-crm-service/src/main/java/app/erp/crm/service/statemachine/ErpCrmLeadStateMachine.java`、`.../beans/app-service.beans.xml`、`.../processor/ErpCrmLead{Qualify,Lose,Cancel}Processor.java`、Conversion 接线路径（`IErpCrmConversionBiz` 实现或其委托）、`module-crm/erp-crm-service/src/test/.../TestErpCrmLeadStateMachineMatrix.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->
 Skill: `nop-backend-dev` + `nop-testing`
 
 - Item Types: `Add | Decision | Proof`

@@ -114,7 +114,7 @@ Skill: `nop-backend-dev`
   - Skill: `nop-backend-dev`
 
 - [x] **Add: 为 sales 域创建 dao 层状态常量接口**
-  - 同上模式，文件：`module-sales/erp-sal-dao/.../constants/ErpSalDocStatus.java`
+  - 同上模式，文件：`module-sales/erp-sal-dao/.../constants/ErpSalDocStatus.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->
   - `ErpSalConstants` extends `ErpSalDocStatus`
   - Skill: `nop-backend-dev`
 
@@ -128,7 +128,7 @@ Exit Criteria:
 ### Phase 2 - 实体状态方法上提：purchase + sales（12 Processor）
 
 Status: completed
-Targets: `module-purchase/erp-pur-dao/src/main/java/.../entity/ErpPur*.java`（6 实体）、`module-sales/erp-sal-dao/.../entity/ErpSal*.java`（6 实体）、对应的 12 个 Processor
+Targets: `module-purchase/erp-pur-dao/src/main/java/.../entity/ErpPur*.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（6 实体）、`module-sales/erp-sal-dao/.../entity/ErpSal*.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（6 实体）、对应的 12 个 Processor
 Skill: `nop-backend-dev`
 
 - Item Types: `Add | Fix`
@@ -183,7 +183,7 @@ Exit Criteria:
 ### Phase 3 - 实体状态方法上提：finance + assets + inventory（9 Processor）
 
 Status: completed
-Targets: `module-finance/erp-fin-dao/.../entity/ErpFin*.java`（2-3 实体）、`module-assets/erp-ast-dao/.../entity/ErpAst*.java`（5 实体）、`module-inventory/erp-inv-dao/.../entity/ErpInv*.java`（1 实体）、对应的 9 个 Processor
+Targets: `module-finance/erp-fin-dao/.../entity/ErpFin*.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（2-3 实体）、`module-assets/erp-ast-dao/.../entity/ErpAst*.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（5 实体）、`module-inventory/erp-inv-dao/.../entity/ErpInv*.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（1 实体）、对应的 9 个 Processor
 Skill: `nop-backend-dev`
 
 - Item Types: `Add | Fix`
@@ -259,7 +259,7 @@ Exit Criteria:
 ### Phase 5 - daoFor() Type 4 边界修复 + new Erp*() 违规修复
 
 Status: completed
-Targets: `module-cs/erp-cs-service/.../ErpCsSurveyBizModel.java`、~4-5 处 `new Erp*()` 违规文件
+Targets: `module-cs/erp-cs-service/.../ErpCsSurveyBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->、~4-5 处 `new Erp*()` 违规文件
 Skill: `nop-backend-dev`
 
 - Item Types: `Fix`

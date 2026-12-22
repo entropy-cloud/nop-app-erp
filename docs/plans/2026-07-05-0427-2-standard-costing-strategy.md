@@ -64,7 +64,7 @@
 ### Phase 1 - 标准成本解析 + CostingStrategy 接入
 
 Status: completed
-Targets: `module-inventory/erp-inv-service/.../costing/StandardCostResolver.java`；`StandardCostingStrategy.java`；`CostMethodResolver.java`；`ErpInvErrors`（新 ErrorCode）
+Targets: `module-inventory/erp-inv-service/.../costing/StandardCostResolver.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->；`StandardCostingStrategy.java`；`CostMethodResolver.java`；`ErpInvErrors`（新 ErrorCode）
 Skill: `nop-backend-dev`
 
 - Item Types: `Add | Decision`

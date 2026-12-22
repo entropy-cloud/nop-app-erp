@@ -1,3 +1,4 @@
+<!-- timeliness: allow reason="规范性机制文档内嵌 gotcha/演进时间线，与机制正文强耦合；历史条目经 WI17 盘点豁免，时间线正文不可迁移（迁移会断开机制上下文）" -->
 # 配送时间窗口管理（Delivery Time Window）
 
 > 客户特定配送时间段管理、时段预约、容量控制与超时处理。
@@ -122,5 +123,5 @@
 
 - `carrier-shipment.md` — 发运单与承运商派发
 - `use-cases.md` UC-LOG-01 — 发运单创建流程
-- `../inventory/warehouse-slot.md` — 仓库月台预约（可扩展对接）
-- `../sales/customer-integration.md` — 客户主数据对接
+- `docs/design/inventory/warehouse-slot.md` <!-- doc-ref: example reason="规划中文档，尚未创建" -->（目标待建，历史引用） — 仓库月台预约（可扩展对接）
+- `docs/design/sales/contract.md`（原 customer-integration 已归并） — 客户主数据对接

@@ -161,7 +161,7 @@ Exit Criteria:
 ### Phase 3 — purchase 三单匹配联查页面
 
 Status: completed
-Targets: `module-purchase/erp-pur-web/.../pages/dashboard/three-way-match.page.yaml`（**NEW** 独立页面）+ `erp-pur.action-auth.xml` 菜单
+Targets: `module-purchase/erp-pur-web/.../pages/dashboard/three-way-match.page.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（**NEW** 独立页面）+ `erp-pur.action-auth.xml` 菜单
 Skill: `nop-frontend-dev`
 
 - Item Types: `Add-heavy`

@@ -60,7 +60,7 @@ Skill: `nop-backend-dev`
       - Skill: `nop-backend-dev`
 - [x] `Fix` `ErpHrAttendanceClockOutProcessor.clockOut` 回退分支：today 记录可用（clockIn 非空）→ 既有路径；否则回退探查 yesterday（含排班校验）→ 命中则 `setClockOut(now)` + `computeWorkHours` + `saveOrUpdateAttendance`；未命中 → 抛 `ERR_NOT_CLOCKED_IN`（与现状一致）。
       - Skill: `nop-backend-dev`
-- [x] `Fix` 跨天排班校验 helper：优先注入 `IErpHrShiftAssignmentBiz` 并复用既有 `findByEmployeeAndDate(employeeId, assignmentDate, context)`（`module-hr/erp-hr-dao/.../IErpHrShiftAssignmentBiz.java:52-55` 已存在，恰好匹配本查找需求）→ 取关联 `ErpHrShift` → `ShiftAttendanceCalculator.isCrossDayShift(shift)`；仅当 I*Biz 无法满足时回落 `daoProvider.daoFor(ErpHrShift.class)`（注释记录原因，对齐 AGENTS.md 跨实体访问规则）。**执行期决策（偏离注记）**：shift 关联未随查询加载时的回落采用 `IErpHrShiftBiz.get(shiftId, false, context)`（同域 I*Biz，返回 null 语义同 daoFor）而非 `daoProvider.daoFor(ErpHrShift.class)`——实跑 checker 验证 daoFor 回落使 R2c actual 1383→1384 超基线（已知失败模式「Compliance 基线漂移」，project-context.md），I*Biz 可完全满足查找需求故按「I*Biz 优先」原则全程零 daoFor，checker actual==baseline 零漂移。
+- [x] `Fix` 跨天排班校验 helper：优先注入 `IErpHrShiftAssignmentBiz` 并复用既有 `findByEmployeeAndDate(employeeId, assignmentDate, context)`（`module-hr/erp-hr-dao/.../IErpHrShiftAssignmentBiz.java:52-55` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> 已存在，恰好匹配本查找需求）→ 取关联 `ErpHrShift` → `ShiftAttendanceCalculator.isCrossDayShift(shift)`；仅当 I*Biz 无法满足时回落 `daoProvider.daoFor(ErpHrShift.class)`（注释记录原因，对齐 AGENTS.md 跨实体访问规则）。**执行期决策（偏离注记）**：shift 关联未随查询加载时的回落采用 `IErpHrShiftBiz.get(shiftId, false, context)`（同域 I*Biz，返回 null 语义同 daoFor）而非 `daoProvider.daoFor(ErpHrShift.class)`——实跑 checker 验证 daoFor 回落使 R2c actual 1383→1384 超基线（已知失败模式「Compliance 基线漂移」，project-context.md），I*Biz 可完全满足查找需求故按「I*Biz 优先」原则全程零 daoFor，checker actual==baseline 零漂移。
       - Skill: `nop-backend-dev`
 
 Exit Criteria:

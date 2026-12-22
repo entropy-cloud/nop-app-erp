@@ -10,7 +10,7 @@
 
 - **质检数据源已就绪**：`ErpQaInspection`（4 态状态机 posted）+ `ErpQaInspectionLine.measuredValue`（实测值，计量型数据）done 计划 2237-3。`ErpQaInspectionTemplate/TemplateLine`（parameterId 关联被控质量特性）存在。
 - **NCR/CAPA 级联机制就绪**：`ErpQaNonConformance`（5 态状态机）+ `ErpQaAction`（CAPA 生命周期含效果验证门控）done 计划 2237-3；`ErpQaNonConformance.actions` to-many cascade-delete 已在 orm 中。NCR 财务过账 done 计划 2352-2（SCRAP/RETURN 处置）。失控预警可复用 `createForBusinessBill` 范式。
-- **nop-job 已接线**：`app-erp-all/.../scheduler.yaml` 11 个 job，cron 经配置键门控范式已验证。
+- **nop-job 已接线**：`app-erp-all/.../scheduler.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> 11 个 job，cron 经配置键门控范式已验证。
 - **设计文档完整**：`docs/design/quality/spc.md`（106 行）定义三实体完整字段清单（`ErpQaSpcChart`/`ErpQaSpcSample`/`ErpQaSpcCapability`）+ 4 步流程 + 3 新字典 + 关键决策（从 InspectionLine 聚合不重复存原始值）。
 - **三实体均未物化**：`grep ErpQaSpc module-quality/model` 返回 0 命中。`ErpQaDashboardBizModel`（1606-1）因 `ErpQaSpcSample` 缺失，SPC 失控预警指标裁定为 Non-Goal。
 - **辅助实体存在性确认**：`ErpQaQualityGoal`（currentValue 回写）+ `ErpQaRiskRegister`（风险登记）存在（quality 域 CRUD 已 done）。

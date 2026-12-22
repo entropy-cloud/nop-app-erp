@@ -1,3 +1,4 @@
+<!-- timeliness: allow reason="规范性机制文档内嵌 gotcha/演进时间线，与机制正文强耦合；历史条目经 WI17 盘点豁免，时间线正文不可迁移（迁移会断开机制上下文）" -->
 # 合同仓库与全文检索设计
 
 ## 目的
@@ -260,7 +261,7 @@ fullTextSearch = concat(
 
 ## 参考
 
-- `contract/README.md`（合同域概览）
-- `contract/use-cases.md` §UC-CT-10 仓库搜索
-- `contract/state-machine.md`（合同状态机）
+- `docs/design/contract/README.md`（合同域概览）
+- `docs/design/contract/use-cases.md` §UC-CT-10 仓库搜索
+- `docs/design/contract/state-machine.md`（合同状态机）
 - `model/app-erp-contract.orm.xml`（ORM 模型）

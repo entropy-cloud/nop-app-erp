@@ -116,23 +116,23 @@ Skill: nop-testing
 
 - [x] Proof: **finance G1/G2（A3-unit）**——`NotesPostingDispatcher`（或 `ErpFinPostingProcessor`），Proxy 桩 `IErpFinVoucherBiz.post` 抛 → 断言 posted=false（A1）+ dispatcher catch 非完全静默（A2，LOG/alert）。**注**：finance sweep 完整链路（Recorder 记录 + 重试 + MANUAL 升级）由引擎内部承载，Facade 桩绕过 Recorder → A3-integration successor，**不在 unit harness**。
       - Skill: nop-testing
-      - 落盘：`module-finance/erp-fin-service/src/test/.../TestFinPostingFaultInjection.java`（1 test，assertFalse(tryPostReceivable 返回 false)）
+      - 落盘：`module-finance/erp-fin-service/src/test/.../TestFinPostingFaultInjection.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（1 test，assertFalse(tryPostReceivable 返回 false)）
 - [x] Proof: **assets G4（A4-alert）**——`DepreciationPostingDispatcher`（设计文档 §4.2：折旧 G4，非 Cap/Disposal G1/G2），Proxy 桩 `IErpFinVoucherBiz.post` 抛 + Proxy 桩 `IErpSysNotificationBiz` 录制 → 断言 captured event type `ast.depreciation-posting-failure`（A4）+ posted=false 但可恢复（恢复经期末前置检查兜底，line 127-136）
       - 复用既有先例 `TestDepreciationPostingFailureAlert` 范式
       - Skill: nop-testing
-      - 落盘：`module-assets/erp-ast-service/src/test/.../TestAstPostingFaultInjection.java`（2 tests：tryPost 返回 null + alert captured；null-graceful）
+      - 落盘：`module-assets/erp-ast-service/src/test/.../TestAstPostingFaultInjection.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（2 tests：tryPost 返回 null + alert captured；null-graceful）
 - [x] Proof: **projects G4（A4-alert）**——`TimesheetPostingDispatcher`/`ProjectPostingExecutor.postEvent` 抛 → 断言告警 + posted=false（恢复经告警 + 试算平衡，无前置检查）。复用 `TestTimesheetPostingFailureAlert` 范式。
       - Skill: nop-testing
-      - 落盘：`module-projects/erp-prj-service/src/test/.../TestPrjPostingFaultInjection.java`（1 test：dispatchFailureAlert event type captured，harness 消费证明）
+      - 落盘：`module-projects/erp-prj-service/src/test/.../TestPrjPostingFaultInjection.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（1 test：dispatchFailureAlert event type captured，harness 消费证明）
 - [x] Proof: **hr G4（A4-alert）**——`SalaryPostingDispatcher`/`SalaryPostingExecutor`，harness 首次覆盖 → 断言告警 + posted=false（恢复经告警 + 试算平衡）
       - Skill: nop-testing
-      - 落盘：`module-hr/erp-hr-service/src/test/.../TestHrPostingFaultInjection.java`（2 tests：tryPostPayment 返回 false + alert；dispatchFailureAlert 直接断言）
+      - 落盘：`module-hr/erp-hr-service/src/test/.../TestHrPostingFaultInjection.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（2 tests：tryPostPayment 返回 false + alert；dispatchFailureAlert 直接断言）
 - [x] Proof: **qa G4（A4-alert）**——`NcrPostingDispatcher`，A2.12 MANUAL_POST 路径，harness 首次覆盖 → 断言告警 + posted=false
       - Skill: nop-testing
-      - 落盘：`module-quality/erp-qa-service/src/test/.../TestQaPostingFaultInjection.java`（1 test：dispatchScrap 异常传播 + posted 不被置 true。注：NcrPostingDispatcher 是 6 域唯一无 try-catch 的过账路径——异常传播即 A2 可观测）
+      - 落盘：`module-quality/erp-qa-service/src/test/.../TestQaPostingFaultInjection.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（1 test：dispatchScrap 异常传播 + posted 不被置 true。注：NcrPostingDispatcher 是 6 域唯一无 try-catch 的过账路径——异常传播即 A2 可观测）
 - [x] Proof: **maintenance G4（A4-alert）**——`MaintenanceLaborPostingDispatcher`/`MaintenanceIssuePostingDispatcher`，harness 首次覆盖 → 断言告警 + posted=false
       - Skill: nop-testing
-      - 落盘：`module-maintenance/erp-mnt-service/src/test/.../TestMntPostingFaultInjection.java`（2 tests：labor + issue dispatchFailureAlert event type captured）
+      - 落盘：`module-maintenance/erp-mnt-service/src/test/.../TestMntPostingFaultInjection.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（2 tests：labor + issue dispatchFailureAlert event type captured）
 - [x] Proof: 与 Q6 协同——故障注入测试的 Proxy stub / 子类 override 须是测试内局部实例（不全局替换 IoC bean / 不改全局静态状态，设计文档 §6 验收 4），确保与 Q6 thread-local clock 并行隔离无冲突
       - Skill: nop-testing
       - 核验：所有 6 域测试 `new Dispatcher()` + 局部 stub field 赋值，不经 `CoreMetrics.registerClock` / 不替换全局 bean

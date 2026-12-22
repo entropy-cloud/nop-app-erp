@@ -389,12 +389,12 @@
 
 ## 参考
 
-- `logistics/README.md`（模块总述）
-- `logistics/state-machine.md`（发运单状态机）
-- `logistics/use-cases.md`（用例说明）
-- `logistics/carrier-integration.md`（承运商网关集成）
+- `docs/design/logistics/README.md`（模块总述）
+- `docs/design/logistics/state-machine.md`（发运单状态机）
+- `docs/design/logistics/use-cases.md`（用例说明）
+- `docs/design/logistics/carrier-integration.md`（承运商网关集成）
 - `model/app-erp-logistics.orm.xml`（权威 ORM 模型）
-- `quality/ui-patterns.md`（同域 UI 设计范式样板）
+- `docs/design/quality/ui-patterns.md`（同域 UI 设计范式样板）
 
 ## 主交易实体 form 布局分组
 

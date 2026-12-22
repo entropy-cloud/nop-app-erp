@@ -10,7 +10,7 @@
 
 ## Current Baseline
 
-- **finding P1-RC-050（arm-index:221，UC-PRJ-09 AC-①）**：L1（`use-cases.md:153`）逐字「OPEN → ON_HOLD(暂停): 拒绝新费用归集(工时/采购/报销)」——ON_HOLD/COMPLETED/CANCELLED 项目必须拒绝新费用归集。L3 实仓（HEAD 核查）：`ExpenseCostAggregator.refreshExpenseCost:60-64`（`module-projects/erp-prj-service/.../cost/ExpenseCostAggregator.java`）仅查 `project==null`（缺失抛 `ERR_PROJECT_NOT_REFERENCEABLE`），**从不校验项目状态**——ON_HOLD/COMPLETED/CANCELLED 项目的报销行仍被归集。owner doc `state-machine.md §1:15` + `§4:53` 明确「暂停项目拒绝新费用归集」**未声明 Deferred**。
+- **finding P1-RC-050（arm-index:221，UC-PRJ-09 AC-①）**：L1（`use-cases.md:153`）逐字「OPEN → ON_HOLD(暂停): 拒绝新费用归集(工时/采购/报销)」——ON_HOLD/COMPLETED/CANCELLED 项目必须拒绝新费用归集。L3 实仓（HEAD 核查）：`ExpenseCostAggregator.refreshExpenseCost:60-64`（`module-projects/erp-prj-service/.../cost/ExpenseCostAggregator.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->）仅查 `project==null`（缺失抛 `ERR_PROJECT_NOT_REFERENCEABLE`），**从不校验项目状态**——ON_HOLD/COMPLETED/CANCELLED 项目的报销行仍被归集。owner doc `state-machine.md §1:15` + `§4:53` 明确「暂停项目拒绝新费用归集」**未声明 Deferred**。
 - **finding P1-RC-051（arm-index:223，UC-PRJ-04 AC-①）**：L1（`use-cases.md:71`）逐字「检查时机: 工时提交 / 采购审核 / 报销审核(标注项目时)」——三时机。L3 实仓：projects `BudgetChecker.check(projectId, addAmount)`（`BudgetChecker.java:44-69`）**唯一调用点** = `ErpPrjTimesheetSubmitProcessor.runBudgetCheckHook:107-108`（`budgetChecker.check(timesheet.getProjectId(), costAmount)`）——报销审核路径零 projects BudgetChecker 调用（finance `ErpFinExpenseClaimProcessor.runBudgetCheckHook` 调 finance `IErpFinBudgetControlBiz` 是财务预算，不同控制点）。
 - **A4.2.113 运行时确认（2026-08-07，维持 P1 双缺口）**：`refreshExpenseCost:60-64` 仅查 project==null 不校验状态 + 全方法体 :66-126 **无 budgetChecker.check 调用**（同站点双缺口确认活跃），违规归集累积 GL 不破坏。
 - **同站点修复协同（G9 归集族，expander 合并先例）**：P1-RC-050（状态门控）+ P1-RC-051（报销路径预算检查）同站点 `ExpenseCostAggregator.refreshExpenseCost`，**一次性协同修复**（arm-index 两 finding 修复注记 + expander G9 行「同根因同控制点…plan 明确合并先例」）。
@@ -56,7 +56,7 @@
 ### Phase 1 - 守卫接入裁决（Decision）
 
 Status: completed
-Targets: `module-projects/erp-prj-service/.../cost/ExpenseCostAggregator.java`、`module-projects/erp-prj-service/.../entity/ErpPrjProjectBizModel.java`（只读）、`docs/design/projects/state-machine.md`
+Targets: `module-projects/erp-prj-service/.../cost/ExpenseCostAggregator.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->、`module-projects/erp-prj-service/.../entity/ErpPrjProjectBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（只读）、`docs/design/projects/state-machine.md`
 Skill: `nop-backend-dev`
 Item Types: `Decision`
 
@@ -79,7 +79,7 @@ Exit Criteria:
 ### Phase 2 - 守卫实现（Add）
 
 Status: completed
-Targets: `module-projects/erp-prj-service/.../cost/ExpenseCostAggregator.java`
+Targets: `module-projects/erp-prj-service/.../cost/ExpenseCostAggregator.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->
 Skill: `nop-backend-dev`
 Item Types: `Add`
 

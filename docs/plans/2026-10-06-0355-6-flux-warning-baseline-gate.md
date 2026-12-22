@@ -8,7 +8,7 @@
 
 ## Current Baseline
 
-- `npm run validate:flux` → `_tmp/flux-page-validation-report.json`：per-file 完整（totals{files:856, validated:856, errors:325, warnings:21254}，perFile[i].warnings[] 逐条含 path/code/message）——app 侧消费该 JSON 无需动保护区验证器（`nop-chaos-flux/flux-guide/scripts/validate-pages.mjs` 提供 --pattern/--level/--report/--max-errors，无 app 侧基线选项）。warning message 形态稳定可解析：`Unknown property "prop" for renderer type "renderer".`
+- `npm run validate:flux` → `_tmp/flux-page-validation-report.json` <!-- doc-ref: example reason="运行期产物，不入仓库" -->：per-file 完整（totals{files:856, validated:856, errors:325, warnings:21254}，perFile[i].warnings[] 逐条含 path/code/message）——app 侧消费该 JSON 无需动保护区验证器（`nop-chaos-flux/flux-guide/scripts/validate-pages.mjs` 提供 --pattern/--level/--report/--max-errors，无 app 侧基线选项）。warning message 形态稳定可解析：`Unknown property "prop" for renderer type "renderer".`
 - app `package.json` 无 yaml 解析库——parse 检查需新增 devDependency（js-yaml）。
 - 7 手写页 warning 基线：103 条 100% unknown-property、0 error、接线族零残留（round-3 §2 D2 数据）。但批次 1-4 修复将进一步消灭 hybrid/download/level/labelField 族 warning——**冻结基线须在本 plan 执行时（批次 1-4 之后）新鲜测取**。
 - warning 池漂移未裁决入档：18494→21254，新码 `unvalidated-component-target`×1154（生成层信息族）+ `duplicate-schema-id`×7（生成层）；files 856 vs `flux-page-export-and-validation.md:273` 记载 855。
@@ -16,7 +16,7 @@
 
 ## Goals
 
-- app 侧新增门禁脚本（消费 `_tmp/flux-page-validation-report.json` + 全量 yaml parse）：
+- app 侧新增门禁脚本（消费 `_tmp/flux-page-validation-report.json` <!-- doc-ref: example reason="运行期产物，不入仓库" --> + 全量 yaml parse）：
   ①7 手写页 warning **多重集冻结**（语义=禁止新增、允许收缩——上游 i18nEn 白名单化时降数不误报）；
   ②**全部被服务手写页**接线族零容忍——精确匹配规则：解析 message 中引号内 (prop, renderer)，fail 当 `prop ∈ {actionType, api, onEvent}`，或 `renderer == "button" 且 prop ∈ {action, args}`（子串匹配弃用；批次 1 改写后 25 个 report 页与 16 个孪生页的 api/actionType 族应归零，此规则防回归）；
   ③`totals.errors` 钉住 325（漂移即 fail，对齐既有 tools/validate-flux-fresh.sh 口径）；

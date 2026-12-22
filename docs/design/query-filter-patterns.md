@@ -4,7 +4,7 @@
 > 只读实体清单与「搜索 → 行点击 → 详情 dialog」范式。
 >
 > 关联文档：`docs/architecture/view-and-page-strategy.md`、各域 `docs/design/<domain>/ui-patterns.md`、
-> `../nop-entropy/docs-for-ai/02-core-guides/page-customization.md`。
+> `../nop-entropy/docs-for-ai/02-core-guides/page-customization.md` <!-- doc-ref: example reason="上游模板/引擎路径，非本仓文件" -->。
 
 ## 1. 双筛选面架构（codegen 默认）
 

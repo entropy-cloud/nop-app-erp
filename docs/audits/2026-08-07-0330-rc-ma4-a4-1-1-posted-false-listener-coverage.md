@@ -55,7 +55,7 @@
 
 ### 2.1 引擎派发点（复用 A1.1，不重核）
 
-- `module-finance/erp-fin-service/.../service/posting/ErpFinPostingProcessor.java` `dispatchReversalEvent`（A1.1 实测 :376-401）：红字凭证落库后按配置（默认 SYNC / ASYNC `txn().afterCommit`）派发 `VoucherReversedEvent`。引擎**自身不回写各域 posted**——回写责任在各域 `IErpFinVoucherReversedListener`（`posting.md §反写契约` + 引擎 javadoc 明示）。
+- `module-finance/erp-fin-service/.../service/posting/ErpFinPostingProcessor.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> `dispatchReversalEvent`（A1.1 实测 :376-401）：红字凭证落库后按配置（默认 SYNC / ASYNC `txn().afterCommit`）派发 `VoucherReversedEvent`。引擎**自身不回写各域 posted**——回写责任在各域 `IErpFinVoucherReversedListener`（`posting.md §反写契约` + 引擎 javadoc 明示）。
 - 聚合注册中心 `ErpFinReversalListenerRegistry`（`@Inject List` 聚合，镜像 `ErpFinAcctDocRegistry` 范式）：启动期 collect-beans 收集所有 `IErpFinVoucherReversedListener` Bean，dispatch 循环 try/catch 隔离（单监听者抛错不阻断其他 + 不回滚红字凭证，失败入 5.1 异常工作台）。
 
 ### 2.2 方向二 listener 全集枚举（Phase 1 item 1，grep 实测，禁止凑足「8」）
@@ -64,10 +64,10 @@ grep `implements IErpFinVoucherReversedListener`（生产代码，排除 test）
 
 | # | 域 | listener 文件 | 监听 businessType | 设计对照（`posting.md §裁决4 回退目标态表`） |
 |---|----|--------------|-------------------|----------------------------------------------|
-| 1 | purchase | `module-purchase/erp-pur-service/.../posting/PurReversalListener.java` | AP_INVOICE / PAYMENT / PURCHASE_RETURN / PURCHASE_INPUT | `posting.md:371-372`（purchase 两行，回退 approveStatus APPROVED→REJECTED + posted=false） |
-| 2 | sales | `module-sales/erp-sal-service/.../posting/SalReversalListener.java` | AR_INVOICE / RECEIPT / SALES_RETURN / SALES_OUTPUT | `posting.md:373-374`（sales 两行，回退 approveStatus + posted=false；SALES_OUTPUT 仅 posted=false） |
-| 3 | inventory | `module-inventory/erp-inv-service/.../posting/InvReversalListener.java` | OWNERSHIP_TRANSFER / INTER_TRANSFER | `posting.md:375`（inventory 行，无 approveStatus 轴，仅 posted=false） |
-| 4 | manufacturing | `module-manufacturing/erp-mfg-service/.../posting/MfgSubcontractReversalListener.java` | SUBCONTRACT_ISSUE / SUBCONTRACT_RECEIPT / SUBCONTRACT_FEE | `posting.md:376`（manufacturing 行，回退 docStatus→CANCELLED + posted=false） |
+| 1 | purchase | `module-purchase/erp-pur-service/.../posting/PurReversalListener.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> | AP_INVOICE / PAYMENT / PURCHASE_RETURN / PURCHASE_INPUT | `posting.md:371-372`（purchase 两行，回退 approveStatus APPROVED→REJECTED + posted=false） |
+| 2 | sales | `module-sales/erp-sal-service/.../posting/SalReversalListener.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> | AR_INVOICE / RECEIPT / SALES_RETURN / SALES_OUTPUT | `posting.md:373-374`（sales 两行，回退 approveStatus + posted=false；SALES_OUTPUT 仅 posted=false） |
+| 3 | inventory | `module-inventory/erp-inv-service/.../posting/InvReversalListener.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> | OWNERSHIP_TRANSFER / INTER_TRANSFER | `posting.md:375`（inventory 行，无 approveStatus 轴，仅 posted=false） |
+| 4 | manufacturing | `module-manufacturing/erp-mfg-service/.../posting/MfgSubcontractReversalListener.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> | SUBCONTRACT_ISSUE / SUBCONTRACT_RECEIPT / SUBCONTRACT_FEE | `posting.md:376`（manufacturing 行，回退 docStatus→CANCELLED + posted=false） |
 
 **与 `flow-overview.md` 业财回链图对照**：flow-overview §4.1/§5.2 描述业财回链主链路（业务审核→过账→凭证→posted=true；作废→红冲→posted=false），回退目标态权威定义在 `posting.md §裁决4`（仅 4 域），与本 grep 结果一致。
 

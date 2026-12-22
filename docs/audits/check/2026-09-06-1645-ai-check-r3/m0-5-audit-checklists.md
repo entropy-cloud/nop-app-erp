@@ -26,7 +26,7 @@
 - `docs/skills/nop-platform-conformance-audit-prompt.md` — **15 维度**：①决策顺序 Model→Delta→Java ②跨实体访问规则 ③异常处理 ④IoC 与事务 ⑤平台辅助工具 ⑥标准服务模式 ⑦跨模块外部实体引用（机制 B）⑧状态机与规则引擎 ⑨审批流与作业 ⑩定制能力使用顺序 ⑪多租户与本地化 ⑫测试与验证 ⑬Codegen 产物安全意识 ⑭聚合完整性检查 ⑮Owner-doc→代码关键断言抽样核查（漂移检测）
 - `docs/audits/nop-compliance-checker.sh` — R1-R12 数值门控（R1a-d / R2a-d / R3-R8 / R10-R12a-c）
 - `docs/audits/compliance-baseline.md` §BASELINE (machine-readable) — 基线块；冻结现值快照：R2c=1542（known-good-baselines 2026-09-06 `ai-check-r3-m0` 行，全表 R1d=14/R2a=34/R2b=242/R2c=1542/R2d=38/R3=5/R6=2/R10=14/R12a=71/R12b=66/R12c=42，其余 0）
-- 平台判定依据：`../nop-entropy/docs-for-ai/00-start-here/ai-defaults.md` + `04-reference/safe-api-reference.md` + `04-reference/common-java-helpers.md`
+- 平台判定依据：`../nop-entropy/docs-for-ai/00-start-here/ai-defaults.md` + `../nop-entropy/docs-for-ai/04-reference/safe-api-reference.md` + `../nop-entropy/docs-for-ai/04-reference/common-java-helpers.md`
 - 项目架构：`docs/architecture/processor-extension-pattern.md`、`docs/architecture/module-boundaries.md`、`docs/architecture/system-baseline.md`
 
 **判定标准**：

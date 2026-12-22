@@ -21,7 +21,7 @@
   - crm 转化 3 步向导（`crm/ui-patterns.md` + `crm/cpq.md` wizardLayout 模型；后端 `ErpCrmLeadBizModel.moveStage` :105 + LeadProcessor 已实现）
   - cs 知识库管理（`customer-service/ui-patterns.md`；后端 ErpCsKnowledgeBase 实体已存在）
 - **Flux 能力**：**SPC 控制图——flux chart 扩展已由 nop-chaos-flux 于 2026-08-03 实现**：`referenceLines`（UCL/LCL/CL 参考线）、`band`（上下界阴影带）、`markers`（失控点标记，dataKey 读 isOutOfControl）+ 9 单测 + schema.d.ts 重生成（ChartSchema +3）+ chart.md「SPC 控制图」示例（nop-chaos-flux `docs/logs/2026/08-03.md`）——**SPC 三件套可直接用完整能力，无需近似**
-- **向导能力**：flux `wizard` 模式已文档化（`design-patterns/wizard.md` + `examples/wizard-values-path.md`）；P3（1232-3）计划重写 2 向导（**尚未执行**，本计划以 flux-guide 文档为依据复用模式）
+<!-- doc-ref: external reason="amis 时代模板路径，目标已不存在" --> - **向导能力**：flux `wizard` 模式已文档化（`design-patterns/wizard.md` + `examples/wizard-values-path.md`）；P3（1232-3）计划重写 2 向导（**尚未执行**，本计划以 flux-guide 文档为依据复用模式）
 - **后端**：4 个未实现项的处置/转化/审批后端链已实现（除盘点盘盈/盘亏生成待核实）；SPC 后端完整（ErpQaSpcChartBizModel ✓、getSpcControlChartData ✓、4 processor ✓、5 计算器 ✓）
 
 ## Goals
@@ -248,7 +248,7 @@ Closure Audit Evidence:
 - Evidence:
   - 实时仓库交叉验证（grep/glob/read，非信任 `[x]`）：
     - **12 落地页 main.page.yaml 全部存在**：`module-quality/.../spc-{chart,capability,sample}/`、`module-finance/.../{expense-claim,budget-scenario,bank-statement,bank-reconciliation}/`（注：budget-control-log 经 ErpFinBudgetControlLog 实体 CRUD 覆盖）、`module-projects/.../{project-pnl,project-settlement}/`、`module-master-data/.../cost-center/`、`module-assets/.../{asset-stocktake,disposal-wizard}/`、`module-inventory/.../stock-take-flow/`、`module-crm/.../lead-conversion/`。
-    - **4 Deferred 页 alert 已落地**（抽检 `module-assets/.../asset-repair/main.page.yaml`：明确标注 Deferred + 理由「无 ErpAstRepair 实体」+ 触发条件 + 当前由 ErpAstMaintenance 承载）。
+    - **4 Deferred 页 alert 已落地**（抽检 `module-assets/.../asset-repair/main.page.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->：明确标注 Deferred + 理由「无 ErpAstRepair 实体」+ 触发条件 + 当前由 ErpAstMaintenance 承载）。
     - **E2E 证据真实**：`tests/e2e/crud/placeholder-pages.smoke.spec.ts` 存在，15 spec 全部对应 12 落地页（SPC 3 + finance 5 + wizards 3 + 其余 4），断言层级合理（渲染 50+ 字符 + 关键词 + 数据请求 200）。
     - **日志已记录**：`docs/logs/2026/08-05.md` Phase 0-4 全阶段条目，含验证命令实证（`mvn clean install -DskipTests` BUILD SUCCESS、`ErpAllFluxPagesTest FLUX_PAGE_ERROR_COUNT=0`、15 spec 全绿 7.2s/spec）。
   - Anti-Hollow 检查：E2E spec 覆盖运行时渲染 + 数据 200，非仅文件存在；CS 知识库经既有 ErpCsKnowledgeBase CRUD（非空壳）；Deferred 页 alert 含具体理由与触发条件（非空 stub）。

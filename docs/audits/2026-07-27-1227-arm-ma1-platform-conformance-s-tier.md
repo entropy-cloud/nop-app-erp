@@ -173,7 +173,7 @@
 
 #### `P2-MA1-020` hr — 残留 orphan dict `erp-hr/salary-approval-status`（Minor）
 
-- **位置**：`module-hr/model/app-erp-hr.orm.xml:77-83` dict 定义 + `module-hr/erp-hr-meta/.../i18n/en/_erp-hr.i18n.yaml:923,1008` i18n
+- **位置**：`module-hr/model/app-erp-hr.orm.xml:77-83` dict 定义 + `module-hr/erp-hr-meta/.../i18n/en/_erp-hr.i18n.yaml:923,1008` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> i18n
 - **现象**：dict `erp-hr/salary-approval-status` 仍含 owner doc `payroll.md §审批状态标准化` 明示已废弃的 6 态（PENDING/REVIEWED/APPROVED_FINANCE/APPROVED_MANAGER/PAID/VOID）；实际 `ErpHrSalary.approveStatus` 列正确引用 `wf/approve-status`（4 态）。该 dict 是 orphan——无任何 column 引用，仅在 i18n + `ErpHrConstants.java:5` javadoc 中残留引用
 - **影响**：纯文档/代码冗余，无运行时影响；但与 owner doc 决策不一致，长期会让审计者困惑「为何 dict 还在」
 - **处置**：watch-only，MR1 顺手清理（删除 orm.xml 中 orphan dict 定义 + i18n 条目 + javadoc 引用）

@@ -2,7 +2,7 @@
 
 > 审计对象：nop-app-erp 全部 18 业务域 + notify 子系统 + common 共享模块（生产代码 `*/src/main/java` + `_vfs` 资源，排除 `_gen/`、`_` 前缀生成物、`target/`、test）
 > 审计方法：`Skill: nop-platform-conformance-audit-prompt`（15 维度）+ `nop-compliance-checker.sh` 复跑（19 规则）+ 5 个独立子代理分域定性深扫（每条发现附 file:line，经 grep/read 核实）
-> 权威基线：`../nop-entropy/docs-for-ai/00-start-here/ai-defaults.md`、`04-reference/safe-api-reference.md`、`02-core-guides/domain-logic-and-ddd.md`、`02-core-guides/service-layer.md`；项目 owner docs `docs/architecture/processor-extension-pattern.md`、`entity-state-machine-bean.md`、`docs/audits/compliance-baseline.md`
+> 权威基线：`../nop-entropy/docs-for-ai/00-start-here/ai-defaults.md`、`../nop-entropy/docs-for-ai/04-reference/safe-api-reference.md`、`../nop-entropy/docs-for-ai/02-core-guides/domain-logic-and-ddd.md`、`../nop-entropy/docs-for-ai/02-core-guides/service-layer.md`；项目 owner docs `docs/architecture/processor-extension-pattern.md`、`entity-state-machine-bean.md`、`docs/audits/compliance-baseline.md`
 > HEAD at audit: `dc31a2555`；checker 漂移锚点：`060ddab0a`（2026-09-09-2100-1 基线裁决点）。审计窗口内有并行 mission（ai-check-r3 M2.8，plan 2026-09-10-1141-3）修改 web 层 action-auth 文件——不触及本审计的 service 层 Java 代码，发现不受影响；该 M2.8 变更自身的 compliance 影响未在本审计范围内，其 closure 须自行复跑 checker。
 
 ## 裁决：失败（条件性，需修复后复验）

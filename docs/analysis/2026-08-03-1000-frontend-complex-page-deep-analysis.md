@@ -167,7 +167,7 @@ nop-app-erp 前端实现遵循「codegen 骨架 + 手写定制」双层结构：
 ### 4.1 finance：期末结账向导（全库最复杂页面）
 
 - **设计文档**：`docs/design/page-structure-patterns.md` §5（wizard 范式：select 置于 page body 共享 scope、预渲染 HTML 步骤指示器、`actionType:ajax` + reload、adaptor 探测 errors）；`docs/design/finance/period-close.md`（8 步概念）；`docs/design/finance/ui-patterns.md`（结账入口）
-- **实现**：`module-finance/erp-fin-web/.../pages/period-close-wizard/main.page.yaml`（416 行）
+- **实现**：`module-finance/erp-fin-web/.../pages/period-close-wizard/main.page.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（416 行）
 - **复杂度特征**：零后端 delta 编排 4 个 @BizMutation；反结账 dialog 内二次确认（红冲影响预览）；年度结转仅 12 月可见（visibleOn 分支）；per-module 关账状态卡（arStatus/apStatus/invStatus/glStatus/assetStatus）
 - **关注点**：财务保护区域；`@BizQuery` 复杂返回必须显式 field selection；`hasIssues()` 等 has* 方法不被暴露为 GraphQL 字段（§5 反模式表）；12 月分支与年度结转联动是回归高发区；**反结账/反审核属高危操作，按钮可见性与确认流受 `docs/design/roles-and-permissions.md` 高危操作权限表约束**（需管理员或额外审批），前端 visibleOn 仅预拦截
 
@@ -362,10 +362,10 @@ nop-app-erp 前端实现遵循「codegen 骨架 + 手写定制」双层结构：
 - `backlog/frontend-ui-roadmap.md` — F1–F16 路线图（F12/F13/F16 定义）
 
 ### 实现文件索引（代表性）
-- 向导：`module-finance/erp-fin-web/.../period-close-wizard/main.page.yaml`、`module-maintenance/erp-mnt-web/.../visit-wizard/main.page.yaml`
-- 看板：`module-{qa,fin,inv,mfg,prj,pur,sal,ast,mnt,md}-*/.../dashboard/main.page.yaml`、`module-cs/erp-cs-web/.../ErpCsQualityDashboard/main.page.yaml`
-- 非标准视图：`module-{prj,cs,crm}-*/.../kanban|timeline|calendar.page.yaml`、`module-hr/.../team-vacation-calendar.page.yaml`
-- 特殊页：`module-aps/.../dashboard/schedule-gantt.page.yaml`、`module-mfg/.../dashboard/bom-tree.page.yaml`、`module-pur/.../dashboard/three-way-match.page.yaml`、`module-hr/.../dashboard/{org-chart,payroll-approval}.page.yaml`、`module-ct/.../dashboard/version-diff.page.yaml`、`module-b2b/.../dashboard/{asn-flow,edi-detail}.page.yaml`、`module-drp/.../dashboard/net-requirement.page.yaml`、`module-log/.../dashboard/shipment-tracking.page.yaml`
-- 收件箱/联查/picker：`module-notify/.../ErpSysNotification/inbox.page.yaml`、`module-finance/.../ErpFinVoucherBillR/*.page.yaml`、`module-master-data/.../party-search/main.picker.page.yaml`
+- 向导：`module-finance/erp-fin-web/.../period-close-wizard/main.page.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->、`module-maintenance/erp-mnt-web/.../visit-wizard/main.page.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->
+- 看板：`module-{qa,fin,inv,mfg,prj,pur,sal,ast,mnt,md}-*/.../dashboard/main.page.yaml`、`module-cs/erp-cs-web/.../ErpCsQualityDashboard/main.page.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->
+- 非标准视图：`module-{prj,cs,crm}-*/.../kanban|timeline|calendar.page.yaml`、`module-hr/.../team-vacation-calendar.page.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->
+- 特殊页：`module-aps/.../dashboard/schedule-gantt.page.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->、`module-mfg/.../dashboard/bom-tree.page.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->、`module-pur/.../dashboard/three-way-match.page.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->、`module-hr/.../dashboard/{org-chart,payroll-approval}.page.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->、`module-ct/.../dashboard/version-diff.page.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->、`module-b2b/.../dashboard/{asn-flow,edi-detail}.page.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->、`module-drp/.../dashboard/net-requirement.page.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->、`module-log/.../dashboard/shipment-tracking.page.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->
+- 收件箱/联查/picker：`module-notify/.../ErpSysNotification/inbox.page.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->、`module-finance/.../ErpFinVoucherBillR/*.page.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->、`module-master-data/.../party-search/main.picker.page.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->
 - 报表：各域 `pages/report/*.page.yaml`（24 页）+ `_vfs/nop/main/report/{domain}/*.xpt.xml`（25 模板）
 - ref drawer：各域 `ref-*.page.yaml`（38 页）

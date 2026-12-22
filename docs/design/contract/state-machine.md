@@ -173,8 +173,8 @@ DRAFT（草稿）
 
 ### 10. 与设计文档一致性
 
-- 合同状态定义见 `contract/README.md` §ErpCtContract。
-- 版本管理规则见 `contract/README.md` §业务规则。
+- 合同状态定义见 `docs/design/contract/README.md` §ErpCtContract。
+- 版本管理规则见 `docs/design/contract/README.md` §业务规则。
 - 状态码归 `module-contract/model/app-erp-contract.orm.xml`（dict: erp-ct/contract-status）。
 - 版本实体 ErpCtContractVersion 记录完整版本历史。
 

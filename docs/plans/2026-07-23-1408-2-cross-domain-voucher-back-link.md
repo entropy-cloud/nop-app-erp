@@ -187,8 +187,8 @@ Status Note: 执行完成（4 Phase 全 done + 验证全绿）+ 独立结束审�
 Closure Execution Evidence（执行者记录，2026-07-23）:
 
 - 落地文件：
-  - 新建 `module-finance/erp-fin-web/.../ErpFinVoucherBillR/voucher-by-bill.page.yaml`（业务→凭证，service + raw GraphQL + `$type:eq` filter + voucher relation selection + 红冲着色 table）
-  - 新建 `module-finance/erp-fin-web/.../ErpFinVoucherBillR/bills-by-voucher.page.yaml`（凭证→业务，`$type:eq` voucherId 反查 + billType→路由映射 + cleanCode + operation/link 跳转）
+  - 新建 `module-finance/erp-fin-web/.../ErpFinVoucherBillR/voucher-by-bill.page.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（业务→凭证，service + raw GraphQL + `$type:eq` filter + voucher relation selection + 红冲着色 table）
+  - 新建 `module-finance/erp-fin-web/.../ErpFinVoucherBillR/bills-by-voucher.page.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（凭证→业务，`$type:eq` voucherId 反查 + billType→路由映射 + cleanCode + operation/link 跳转）
   - 9 实体 view.xml row-action drawer：`ErpPurOrder/PurReceive/PurInvoice`、`ErpSalOrder/SalDelivery/SalInvoice`、`ErpInvStockMove`、`ErpMfgWorkOrder`、`ErpAstAsset`（`row-view-voucher-button`，drawer data `<billCode>${code}</billCode>`）
   - `ErpFinVoucher.view.xml` row-action `row-view-source-bills-button`（drawer data `<voucherId>${id}</voucherId>`）
   - 新建 `docs/design/voucher-back-link-patterns.md`（范式 + billType→路由映射表 + 反模式自检）

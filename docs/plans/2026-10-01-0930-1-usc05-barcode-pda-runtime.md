@@ -46,7 +46,7 @@
 ### Phase 1 — 后端解析入口 + 配置接线 + 测试
 
 Status: completed
-Targets: `module-inventory/erp-inv-service/.../ErpInvBarcodeBizModel.java`（BizObj 名 `ErpInvBarcode`，沿 ErpInvReport 虚拟 BizObject 范式；**须在 `erp-inv-service/.../beans/app-service.beans.xml` 显式 `<bean>` 声明**[无 classpath 自动扫描，先例 ErpInvReportBizModel/ErpInvDashboardBizModel]）、`ErpInvConstants.java`、ERR 码/i18n、`module-inventory/erp-inv-service/src/test/.../TestErpInvBarcodeResolve.java`（SKU/pur/inv-take/mfg + 门控）+ `app-erp-all` 集成测试 Delivery 断言（B1 裁决）
+Targets: `module-inventory/erp-inv-service/.../ErpInvBarcodeBizModel.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（BizObj 名 `ErpInvBarcode`，沿 ErpInvReport 虚拟 BizObject 范式；**须在 `erp-inv-service/.../beans/app-service.beans.xml` 显式 `<bean>` 声明**[无 classpath 自动扫描，先例 ErpInvReportBizModel/ErpInvDashboardBizModel]）、`ErpInvConstants.java`、ERR 码/i18n、`module-inventory/erp-inv-service/src/test/.../TestErpInvBarcodeResolve.java` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->（SKU/pur/inv-take/mfg + 门控）+ `app-erp-all` 集成测试 Delivery 断言（B1 裁决）
 Skill: nop-backend-dev + nop-testing
 
 - Item Types: `Add | Decision`
@@ -65,7 +65,7 @@ Exit Criteria:
 ### Phase 2 — PDA 作业面页面（盘点扫码）+ 浏览器层验证
 
 Status: completed
-Targets: `module-inventory/erp-inv-web/.../pages/pda-stock-take/main.page.yaml`、菜单注册、E2E
+Targets: `module-inventory/erp-inv-web/.../pages/pda-stock-take/main.page.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" -->、菜单注册、E2E
 Skill: nop-frontend-dev
 
 - Item Types: `Add`

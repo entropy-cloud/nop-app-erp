@@ -26,7 +26,7 @@ F2 审计（HIGH）识别字典与状态枚举真相碎裂。`2026-07-24-0930-2`
 
 6 份 per-domain `doc-status.dict.yaml`（`erp-{pur,sal,ast,qa,mnt,cs}/doc-status.dict.yaml`）经逐文件 `diff` 核实**字节级完全相同**（DRAFT/ACTIVE/CANCELLED 三值 + zh-CN label 草稿/已生效/已作废）。
 
-**logistics 域 stale 残留**：`module-logistics/model/app-erp-logistics.orm.xml:58` 含内联 `<dict label="单据状态" name="erp-log/doc-status" valueType="string">` 定义 + `module-logistics/erp-log-meta/.../erp-log/doc-status.dict.yaml` 物理文件，但**全域 0 列** `ext:dict="erp-log/doc-status"` 消费者——dict 定义与 YAML 文件均为 stale，可安全删除（镜像 0930-2 approve-status 8 份零消费者 YAML 删除范式）。
+**logistics 域 stale 残留**：`module-logistics/model/app-erp-logistics.orm.xml:58` 含内联 `<dict label="单据状态" name="erp-log/doc-status" valueType="string">` 定义 + `module-logistics/erp-log-meta/.../erp-log/doc-status.dict.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> 物理文件，但**全域 0 列** `ext:dict="erp-log/doc-status"` 消费者——dict 定义与 YAML 文件均为 stale，可安全删除（镜像 0930-2 approve-status 8 份零消费者 YAML 删除范式）。
 
 **cs time-entry-approve-status（1 处特化保留，不在本计划范围）**：`erp-cs/time-entry-approve-status` 值集合 PENDING/APPROVED/REJECTED ≠ `wf/approve-status` UNSUBMITTED/SUBMITTED/APPROVED/REJECTED——值集合不同，为合法特化，0930-2 §Deferred 正确标「特化保留」。本计划 **Non-Goal** 不统一此项。
 
@@ -85,7 +85,7 @@ Skill: `nop-backend-dev`
       - Skill: `nop-backend-dev`
 - [x] `Add`：按 Phase 1 Decision 选址创建 `doc-status.dict.yaml`（内容 = 6 份 per-domain 字节级相同的 DRAFT/ACTIVE/CANCELLED 三值 + zh-CN label 草稿/已生效/已作废 + `__XGEN_FORCE_OVERRIDE__` 头）——**已创建** `module-common-service/src/main/resources/_vfs/dict/erp/doc-status.dict.yaml`（19 行，与 6 份 per-domain 字节级相同）
       - Skill: `nop-backend-dev`
-- [x] `Fix`：logistics stale 残留清理——删除 `module-logistics/model/app-erp-logistics.orm.xml:58` 内联 `<dict label="单据状态" name="erp-log/doc-status" ...>` 定义（0 列消费者）+ 删除 `module-logistics/erp-log-meta/.../erp-log/doc-status.dict.yaml` 物理文件 + 清理 logistics en i18n label 残留（`_erp-log.i18n.yaml:210,237-240`，iteration 3 Minor 闭环）
+- [x] `Fix`：logistics stale 残留清理——删除 `module-logistics/model/app-erp-logistics.orm.xml:58` 内联 `<dict label="单据状态" name="erp-log/doc-status" ...>` 定义（0 列消费者）+ 删除 `module-logistics/erp-log-meta/.../erp-log/doc-status.dict.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> 物理文件 + 清理 logistics en i18n label 残留（`_erp-log.i18n.yaml:210,237-240`，iteration 3 Minor 闭环）
       - Skill: `nop-backend-dev`
 - [x] `Proof`：共享 dict 选址可达性验证——`mvn clean install -DskipTests`（codegen 增量重新生成 + 154 模块 BUILD SUCCESS，01:36 min）+ 抽样 `mvn test -pl module-purchase/erp-pur-service -am`（单模块测试 dict 解析可达，BUILD SUCCESS 02:43 min）
       - Skill: none
@@ -127,7 +127,7 @@ Skill: `nop-backend-dev`
 Exit Criteria:
 
 - [x] 6 域 ORM 28 列 `ext:dict` 统一为 `erp/doc-status`（源模型 `_app.orm.xml` 0 处 `erp-[a-z]*/doc-status` stale ref）
-- [x] 6 份 per-domain doc-status.dict.yaml 已删除（`find module-* -name "doc-status.dict.yaml" -path "*/src/*"` 仅返回 `module-common-service/.../erp/doc-status.dict.yaml` 共享 dict）
+- [x] 6 份 per-domain doc-status.dict.yaml 已删除（`find module-* -name "doc-status.dict.yaml" -path "*/src/*"` 仅返回 `module-common-service/.../erp/doc-status.dict.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> 共享 dict）
 - [x] `mvn clean install -DskipTests` 154 模块 BUILD SUCCESS
 
 ### Phase 3 — 回归验证 + 文档对齐 + 基线同步
@@ -206,7 +206,7 @@ Closure Audit Evidence:
 - Live Repo Verification（逐项实时仓库核实结果）:
   - (1) 共享 dict：`module-common-service/src/main/resources/_vfs/dict/erp/doc-status.dict.yaml` 物理在位（19 行，`__XGEN_FORCE_OVERRIDE__` 头 + label 单据状态 + DRAFT/ACTIVE/CANCELLED 三值 + zh-CN label 草稿/已生效/已作废）✓
   - (2) ORM 源模型 ext:dict 统一：逐域 `rg -c 'ext:dict="erp/doc-status"' module-<domain>/model/` 输出 purchase 8 / sales 7 / assets 6 / quality 4 / maintenance 2 / cs 1 = 28 ✓；`rg 'ext:dict="erp-[a-z]+/doc-status"'` 源模型 0 stale ref ✓
-  - (3) YAML 删除：`find module-* -name "doc-status.dict.yaml" -path "*/src/*"` 仅返回 `module-common-service/.../erp/doc-status.dict.yaml` 共享 dict 1 份（6 per-domain + logistics stale 已删）✓
+  - (3) YAML 删除：`find module-* -name "doc-status.dict.yaml" -path "*/src/*"` 仅返回 `module-common-service/.../erp/doc-status.dict.yaml` <!-- doc-ref: example reason="缩略显示路径，非字面路径" --> 共享 dict 1 份（6 per-domain + logistics stale 已删）✓
   - (4) logistics stale 全清：ORM 内联 `<dict name="erp-log/doc-status">` = 0（`rg 'erp-log/doc-status' module-logistics/model/` exit 1）；meta YAML = 0；en i18n label = 0 ✓
   - (5) Java 兼容链：`module-maintenance/erp-mnt-dao/src/main/java/app/erp/mnt/dao/ErpMntDaoConstants.java` 内容为 `public interface ErpMntDaoConstants extends _ErpMntDaoConstants, ErpMntDocStatus {}`（镜像 inventory 1600-1 先例）✓；maintenance 域 13 处 `ErpMntDaoConstants.DOC_STATUS_*` 直接引用（ErpMntSparePartUsageBizModel 4 + 4 测试类 9）经继承链解析 ✓
   - (6) codegen 传播确认：`module-purchase/erp-pur-dao/target/classes/_vfs/erp/pur/orm/_app.orm.xml` 8 列 `ext:dict="erp/doc-status"` ✓；`_ErpPurDaoConstants.java` 0 处 DOC_STATUS（内联 dict 删除后 codegen 不再生成）✓
