@@ -230,6 +230,47 @@ flowchart TD
 - 文档以 AI 可读为先：单一入口、当前时态、一事实一 owner、生成物不手编、链接可解析、无乱码。
 - 每个机制都要有示范路径：一条命令、一个样例、一份可检查的产物。
 
+
+## Completion Summary（2026-12-23）
+
+> 本 roadmap 25 个 work item 全部完成。以下为交付总结。
+
+### 交付面
+
+- **编号内核**：10+1 族 ID 命名空间规范（`docs/context/id-namespaces.md`）+ append-only 账本（`id-ledger.json`，768+ 条）+ 生命周期校验器（`check-id-lifecycle.mjs`，14 类自检）。
+- **特性登记**：20 模块 135 条 FEAT（WI4/WI5 全量裁决 783 条候选：accepted 415 / existing 128 / rejected 228 / pending 10），裁决账本 `_adjudication.yaml`（feature-adjudication/v1），三方对账 `check:adjudication`。
+- **TC 登记**：986 条 TC（WI6 登记表 + WI23–WI25 全量 Java 回溯），coverage 从 45 → 986，全仓 Java 854 + flux 295 = 1149 测试文件 **uncovered = 0**（`check-test-metadata --strict` exit 0）。
+- **ISSUE 台账**：32 条 known-fail 种子（WI14，severity critical 3 / major 9 / minor 20）+ 50 条 legacy bug note 吸收 50/50。
+- **测试注解协议**：`@TestCase`/`@Feature`/`@CoversIssue` + flux `issue:` 头 + `derive-page-contract.mjs` 三方字段比对（WI7/WI21，71/71 proved）。
+- **E2E 证据**：`e2e-run.mjs` + `e2e-archive.mjs`（录屏归档/checksum/保留策略）+ `e2e-report.mjs`（确定性 report.json/md）+ `e2e-gate.mjs`（flux strict 零缺口）+ legacy 307 登记去留 + 全量通过基线（WI10–WI13，263 pass / 32 known-fail / 0 uncovered）。
+- **文档规范化**：doc-registry 391 份全登记 + 61 份 timeliness 豁免 + 引用修复（1690→0）+ anchors 修复（48→0）+ doc-index/orphan-report 生成式投影（WI17）。
+- **KMS 导出/摄取**：knowledge-export/v1 信封（834 objects，typedLinks 8 型闭集 + canonical hash）+ KMS 摄取验收（3 条查询配方 + gap-registry 0 未解析）+ 协同演化闭环试点（WI18/WI19/WI22）。
+
+### 量化指标
+
+| 指标 | WI13 起点 | WI25 终态 |
+|---|---|---|
+| Java 测试注解覆盖 | 0/854 | 718 annotated + 46 exempt + 90 non-test = **uncovered 0** |
+| flux spec 注解覆盖 | 45/295 | 264 annotated + 31 exempt = **uncovered 0** |
+| TC 登记条目 | 45 | **986** |
+| FEAT 登记条目 | 135 | **135**（10 模块扩面 +135 新增，总计含 pending） |
+| ISSUE 台账 | 0 | **32 open** + 50 legacy 吸收 |
+| 文档检查器 | 101+1690+48 违规 | **全部 exit 0** |
+| 知识导出对象 | 0 | **1552**（ERP 侧）/ **834**（KMS analyzed 侧） |
+
+### 常态化裁决
+
+- 协同演化闭环（WI22）：**推荐常态化**（32/32 发现准确 · 0 误报 · 0 重复 · 0 gap），附 3 条运营规则。
+- Java 注解回溯（WI23–25）：**推荐常态化**（284+263+203=750 类三批机械回溯，覆盖率 0→100%）。
+
+### 未达标（Deferred，已有 owner 与重开触发）
+
+- 32 条 known-fail E2E 修复（ISSUE 台账追踪，独立排期）
+- 10 条 pending FEAT 候选（裁决账本追踪）
+- 289 份文档特性关联补齐（orphan-report 追踪）
+- KMS analyzed 侧 freshness drift（export 1552 vs analyzed 834，re-ingest 待 KMS 侧排期）
+- 764→0 Java non-flux strict 收口（WI23–25 覆盖后 strict 已全绿，但 known-fail 32 条待修复）
+
 ## Non-Goals
 
 - 不建测试管理平台或外部需求系统；登记表 + 投影足够。
