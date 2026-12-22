@@ -1985,5 +1985,10 @@ documents:
     status: active
     owner: common
     features: []
+  - id: DOC-0371
+    path: docs/guides/e2e-evidence.md
+    status: active
+    owner: common
+    features: []
 tombstones: []
 aliases: []

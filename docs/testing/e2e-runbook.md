@@ -142,6 +142,10 @@ bash scripts/run-flux-test.sh --spec tests/e2e/flux/crud/cs-kb-suggestion.smoke.
 
 `BASE_URL` 缺省 `http://127.0.0.1:8011`。flux-test runner 不自启 server；先启动后端。多 spec 批跑前执行 `flux-test daemon stop`（helper 改动不改变 spec mtime，daemon 可能回喂旧 bundle）。
 
+## 结果契约与 RUN 目录（WI10）
+
+带证据的运行入口是 `tools/e2e-run.mjs`（`scripts/run-flux-test.sh` 的薄包装）：强制 JSON + JUnit reporter，产物落 `docs/testing/e2e-runs/<RUN-ID>/`（`results.json` / `junit.xml` / `manifest.json` / `unregistered.json`），spec 头 `tc:`/`feat:` 作为 TC 证据入口校验，无头 spec 显式列入 unregistered 清单。目录布局、manifest 字段、退出码语义与 `--check`/`--self-test` 用法的**唯一契约表述**见 `docs/guides/e2e-evidence.md`；离线校验入口 `npm run check:e2e-evidence`。本节不复制契约细节。
+
 ### 种子库启动（演示 / 数据可见性）
 
 > **自 plan `2026-08-31-1143-1-app-erp-all-default-seed-loading` 起，`app-erp-all` 默认开启 seed 装载**——`application.yaml:18` 含 `init-database-data: true`（位于 `init-database-schema: true` 后一行）。启动入口首选 `scripts/start-app.sh`（含 fresh-DB 重置）；手动启动仍需先 `rm -f db/erp.mv.db db/erp.trace.db` 后 `java -jar`（seed 非幂等）。
