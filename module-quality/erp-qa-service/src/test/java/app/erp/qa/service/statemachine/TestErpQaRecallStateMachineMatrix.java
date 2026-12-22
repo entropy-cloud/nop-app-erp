@@ -1,4 +1,6 @@
 package app.erp.qa.service.statemachine;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.qa.service.ErpQaErrors;
 import app.erp.qa.service.ErpQaConstants;
@@ -33,6 +35,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  *
  * <p>Bean 严格无状态，直接 {@code new} 实例化测试，无需 IoC 容器。
  */
+@TestCase("TC-QA-0053")
+@Feature("QA-STATE-003")
 public class TestErpQaRecallStateMachineMatrix {
 
     private static final List<String> ALL_RECALL_STATUSES = Arrays.asList(

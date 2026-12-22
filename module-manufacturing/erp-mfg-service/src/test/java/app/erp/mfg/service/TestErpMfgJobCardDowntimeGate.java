@@ -1,4 +1,6 @@
 package app.erp.mfg.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.mfg.biz.ApsLoadSlot;
 import app.erp.mfg.dao.entity.ErpMfgJobCard;
@@ -52,6 +54,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE,
         testBeansFile = "/erp/mfg/beans/test-aps-load-source.beans.xml")
+@TestCase("TC-MFG-0037")
+@Feature("MFG-STATE-003")
 public class TestErpMfgJobCardDowntimeGate extends JunitAutoTestCase {
 
     static final String UOM_ID = "5101";

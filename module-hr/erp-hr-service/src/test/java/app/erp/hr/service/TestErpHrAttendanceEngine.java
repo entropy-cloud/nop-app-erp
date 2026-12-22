@@ -1,4 +1,6 @@
 package app.erp.hr.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.hr.biz.IErpHrAttendanceBiz;
 import app.erp.hr.dao.entity.ErpHrAttendance;
@@ -41,6 +43,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-HR-0020")
+@Feature("HR-ATTENDANCE-005")
 public class TestErpHrAttendanceEngine extends JunitAutoTestCase {
 
     @RegisterExtension

@@ -1,4 +1,6 @@
 package app.erp.inv.service.barcode;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.inv.dao.entity.ErpInvStockTake;
 import app.erp.inv.service.ErpInvConstants;
@@ -32,6 +34,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * （先例 TestErpInvStockTakeCompleteDiffMove seedTake）。
  */
 @NopTestConfig(initDatabaseSchema = OptionalBoolean.TRUE, enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-INV-0049")
+@Feature("INV-MOVE-001")
 public class TestErpInvBarcodeResolve extends JunitAutoTestCase {
     @Inject
     ErpInvBarcodeBizModel barcodeBizModel;

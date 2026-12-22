@@ -1,4 +1,6 @@
 package app.erp.inv.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.inv.service.costing.LandedCostAllocationEngine;
 import app.erp.inv.service.costing.LandedCostAllocationEngine.AllocationResult;
@@ -18,6 +20,8 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
  * <p>验证三种分摊方法 + costing-methods.md:341-365 算例。
  * 不依赖 Spring/ORM，直接构造输入 DTO。
  */
+@TestCase("TC-INV-0027")
+@Feature("INV-LANDED_COST-010")
 public class TestErpInvLandedCostAllocationEngine {
 
     private final LandedCostAllocationEngine engine = new LandedCostAllocationEngine();

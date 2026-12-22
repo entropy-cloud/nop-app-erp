@@ -1,4 +1,6 @@
 package app.erp.mfg.service.processor;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.inv.biz.IErpInvStockMoveBiz;
 import app.erp.inv.dao.entity.ErpInvStockMove;
@@ -17,6 +19,8 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
  * 后续报工拼接键超过 relatedBillCode VARCHAR(50) 上限时显式抛
  * {@code ERR_COMPLETION_MOVE_BILL_CODE_TOO_LONG}（显式失败优于静默截断——计划 R3 裁决）。
  */
+@TestCase("TC-MFG-0061")
+@Feature("MFG-STATE-003")
 public class TestCompletionMoveBillCodeGuard {
 
     private static IErpInvStockMoveBiz existingMoveStub() {

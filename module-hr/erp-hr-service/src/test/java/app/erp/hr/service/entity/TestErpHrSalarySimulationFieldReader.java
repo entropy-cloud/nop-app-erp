@@ -1,4 +1,6 @@
 package app.erp.hr.service.entity;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.hr.dao.entity.ErpHrSalary;
 import org.junit.jupiter.api.Test;
@@ -14,6 +16,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * 修复前 5 派生项落 default 分支恒返回 0，getComparison 对比视图合计/扣款五行数据错误
  * （plan 2026-09-11-1530-1 Phase 2）。
  */
+@TestCase("TC-HR-0039")
+@Feature("HR-PAYROLL_SIM-006")
 public class TestErpHrSalarySimulationFieldReader {
 
     private ErpHrSalary newFullyPopulatedSalary() {

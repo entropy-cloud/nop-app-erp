@@ -1,4 +1,6 @@
 package app.erp.crm.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.crm.dao.entity.ErpCrmConfigRule;
 import app.erp.crm.service.support.ProductConfigRuleEngine;
@@ -27,6 +29,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-CRM-0028")
+@Feature("CRM-CPQ-001")
 public class TestProductConfigRuleEngine extends JunitAutoTestCase {
 
     private final ProductConfigRuleEngine engine = new ProductConfigRuleEngine();

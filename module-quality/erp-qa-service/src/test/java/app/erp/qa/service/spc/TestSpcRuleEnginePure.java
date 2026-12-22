@@ -1,4 +1,6 @@
 package app.erp.qa.service.spc;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import org.junit.jupiter.api.Test;
 
@@ -17,6 +19,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * <p>{@link SpcRuleEngine#evaluateRules} 为纯函数，独立构造违规序列验证 4 条规则命中、ruleSet 子集过滤、
  * 受控序列 violatedRules 为空。
  */
+@TestCase("TC-QA-0047")
+@Feature("QA-INSPECTION-002")
 public class TestSpcRuleEnginePure {
 
     private final SpcRuleEngine engine = new SpcRuleEngine();

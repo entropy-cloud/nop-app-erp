@@ -1,4 +1,6 @@
 package app.erp.aps.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.aps.dao.entity.ErpApsOpRouting;
 import io.nop.api.core.annotations.autotest.NopTestConfig;
@@ -34,6 +36,9 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-APS-0008")
+@Feature("APS-ROUTING-005")
+@Feature("APS-SCHEDULING-001")
 public class TestErpApsAlternativeRouting extends JunitAutoTestCase {
 
     @Inject

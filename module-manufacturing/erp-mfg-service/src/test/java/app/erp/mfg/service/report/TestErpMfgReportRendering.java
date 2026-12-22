@@ -1,4 +1,6 @@
 package app.erp.mfg.service.report;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.mfg.biz.IErpMfgCrpLoadBiz;
 import app.erp.mfg.dao.entity.ErpMfgCostVariance;
@@ -52,6 +54,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-MFG-0062")
+@Feature("MFG-DASHBOARD-001")
 public class TestErpMfgReportRendering extends JunitAutoTestCase {
 
     private static final io.nop.core.context.IServiceContext CTX = new io.nop.core.context.ServiceContextImpl();

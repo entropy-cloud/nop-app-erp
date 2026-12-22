@@ -1,4 +1,6 @@
 package app.erp.inv.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.inv.dao.ErpInvDaoConstants;
 import app.erp.inv.dao.entity.ErpInvSerialNumber;
@@ -49,6 +51,8 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-INV-0036")
+@Feature("INV-MOVE-001")
 public class TestErpInvSerialNumberOutboundGuard extends JunitAutoTestCase {
 
     static final String ORG_ID = "1001";

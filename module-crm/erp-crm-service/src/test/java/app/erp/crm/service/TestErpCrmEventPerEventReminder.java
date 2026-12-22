@@ -1,4 +1,6 @@
 package app.erp.crm.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.crm.dao.entity.ErpCrmEvent;
 import io.nop.api.core.annotations.autotest.NopTestConfig;
@@ -35,6 +37,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-CRM-0013")
+@Feature("CRM-EVENT-010")
 public class TestErpCrmEventPerEventReminder extends JunitAutoTestCase {
 
     static final String ORG_ID = "1301";

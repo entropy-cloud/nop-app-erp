@@ -1,4 +1,6 @@
 package app.erp.aps.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.aps.biz.IErpApsOperationOrderBiz;
 import app.erp.aps.dao.entity.ErpApsOperationOrder;
@@ -52,6 +54,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-APS-0020")
+@Feature("APS-OPERATION_ORDER-002")
 public class TestErpApsWorkOrderToOperationOrder extends JunitAutoTestCase {
 
     @Inject

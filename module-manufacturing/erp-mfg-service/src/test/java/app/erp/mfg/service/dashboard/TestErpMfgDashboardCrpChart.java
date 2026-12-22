@@ -1,4 +1,6 @@
 package app.erp.mfg.service.dashboard;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.mfg.dao.entity.ErpMfgRouting;
 import app.erp.mfg.dao.entity.ErpMfgRoutingOperation;
@@ -42,6 +44,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-MFG-0058")
+@Feature("MFG-DASHBOARD-001")
 public class TestErpMfgDashboardCrpChart extends JunitAutoTestCase {
 
     private static final IServiceContext CTX = new ServiceContextImpl();

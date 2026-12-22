@@ -1,4 +1,6 @@
 package app.erp.ast.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.ast.biz.IErpAstDepreciationScheduleBiz;
 import app.erp.ast.dao.entity.ErpAstAsset;
@@ -50,6 +52,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-AST-0024")
+@Feature("AST-DEPRECIATION-001")
 public class TestErpAstCatchUpReversal extends JunitAutoTestCase {
 
     private static final IServiceContext CTX = new ServiceContextImpl();

@@ -1,4 +1,6 @@
 package app.erp.crm.service.statemachine;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.crm.service.ErpCrmConstants;
 import app.erp.crm.service.ErpCrmErrors;
@@ -33,6 +35,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  *
  * <p>Bean 严格无状态，直接 {@code new} 实例化测试，无需 IoC 容器。
  */
+@TestCase("TC-CRM-0037")
+@Feature("CRM-EVENT-010")
 public class TestErpCrmEventStateMachineMatrix {
 
     /** dict {@code erp-crm/event-status} 的 3 值。 */

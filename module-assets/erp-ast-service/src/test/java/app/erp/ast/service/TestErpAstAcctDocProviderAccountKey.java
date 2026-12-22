@@ -1,4 +1,6 @@
 package app.erp.ast.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.ast.service.posting.AssetInventoryAcctDocProvider;
 import app.erp.ast.service.posting.AssetMergeAcctDocProvider;
@@ -28,6 +30,9 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
  * assets 域 9 Provider GL 映射 accountKey 接入单元测试（plan 2026-07-24-1351-1 Phase 3 抽样）。
  * 命中/fallback/strict 三路径由 resolver 承担（{@code TestErpFinGlMappingResolver}）。
  */
+@TestCase("TC-AST-0020")
+@Feature("AST-DEPRECIATION-001")
+@Feature("AST-STATE-004")
 public class TestErpAstAcctDocProviderAccountKey extends BaseTestCase {
 
     private static final BigDecimal AMT = new BigDecimal("100");

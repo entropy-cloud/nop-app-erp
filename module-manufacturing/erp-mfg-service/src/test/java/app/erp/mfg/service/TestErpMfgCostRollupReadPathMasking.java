@@ -1,4 +1,6 @@
 package app.erp.mfg.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.common.service.MaskAuditRecorder;
 import app.erp.common.service.MaskHelper;
@@ -56,6 +58,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-MFG-0029")
+@Feature("MFG-VARIANCE-002")
 public class TestErpMfgCostRollupReadPathMasking extends JunitAutoTestCase {
 
     private static final io.nop.core.context.IServiceContext CTX = new io.nop.core.context.ServiceContextImpl();

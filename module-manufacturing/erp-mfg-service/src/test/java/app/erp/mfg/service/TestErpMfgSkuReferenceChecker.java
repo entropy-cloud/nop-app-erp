@@ -1,4 +1,6 @@
 package app.erp.mfg.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.md.dao.entity.ErpMdMaterialSku;
 import app.erp.mfg.dao.ErpMfgDaoConstants;
@@ -33,6 +35,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-MFG-0048")
+@Feature("MFG-BOM-005")
 public class TestErpMfgSkuReferenceChecker extends JunitAutoTestCase {
 
     static final String PRODUCT_ID = "9401";

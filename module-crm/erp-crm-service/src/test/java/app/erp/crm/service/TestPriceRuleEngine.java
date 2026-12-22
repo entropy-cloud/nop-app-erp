@@ -1,4 +1,6 @@
 package app.erp.crm.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.crm.dao.entity.ErpCrmPriceRule;
 import app.erp.crm.service.support.PriceRuleEngine;
@@ -21,6 +23,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * <p>覆盖：三 ruleType 优先级（CUSTOMER_SPECIFIC > PROMOTIONAL > VOLUME）、priority 平局（数值小者优先）、
  * 期间失效、数量区间边界、无匹配回退标准定价（basePrice）。
  */
+@TestCase("TC-CRM-0027")
+@Feature("CRM-CPQ-001")
 public class TestPriceRuleEngine extends BaseTestCase {
 
     private final PriceRuleEngine engine = new PriceRuleEngine();

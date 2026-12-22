@@ -1,4 +1,6 @@
 package app.erp.inv.service.metrics;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import io.micrometer.core.instrument.Counter;
 import io.micrometer.core.instrument.MeterRegistry;
@@ -17,6 +19,8 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
  *
  * <p>不依赖 IoC 容器——直接传 {@link SimpleMeterRegistry} 验证 SPI 接入语义。
  */
+@TestCase("TC-INV-0052")
+@Feature("INV-CONCURRENCY-013")
 public class TestErpInvConcurrencyMetricsUnit {
 
     @Test

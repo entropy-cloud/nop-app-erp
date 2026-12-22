@@ -1,4 +1,6 @@
 package app.erp.inv.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.fin.dao.entity.ErpFinVoucherBillR;
 import app.erp.inv.dao.entity.ErpInvStockBalance;
@@ -54,6 +56,9 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-INV-0046")
+@Feature("INV-COUNT-005")
+@Feature("INV-MOVE-001")
 public class TestErpInvStockTakeCompleteDiffMove extends JunitAutoTestCase {
 
     static final String ORG_ID = "1051";

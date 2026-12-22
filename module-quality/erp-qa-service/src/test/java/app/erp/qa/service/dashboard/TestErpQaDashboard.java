@@ -1,4 +1,6 @@
 package app.erp.qa.service.dashboard;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.qa.dao.entity.ErpQaAction;
 import app.erp.qa.dao.entity.ErpQaInspection;
@@ -33,6 +35,8 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-QA-0034")
+@Feature("QA-DASHBOARD-001")
 public class TestErpQaDashboard extends JunitAutoTestCase {
 
     @RegisterExtension

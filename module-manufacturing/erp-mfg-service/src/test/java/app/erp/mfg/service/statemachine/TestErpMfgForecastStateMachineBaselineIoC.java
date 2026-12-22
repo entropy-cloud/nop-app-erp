@@ -1,4 +1,6 @@
 package app.erp.mfg.service.statemachine;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.mfg.service.ErpMfgConstants;
 import app.erp.mfg.service.ErpMfgErrors;
@@ -27,6 +29,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-MFG-0063")
+@Feature("MFG-STATE-003")
 public class TestErpMfgForecastStateMachineBaselineIoC extends JunitAutoTestCase {
 
     @Inject

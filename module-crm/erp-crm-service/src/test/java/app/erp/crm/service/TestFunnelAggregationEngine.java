@@ -1,4 +1,6 @@
 package app.erp.crm.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.crm.dao.entity.ErpCrmFunnelStageMetrics;
 import app.erp.crm.dao.entity.ErpCrmLead;
@@ -32,6 +34,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  *
  * <p>覆盖：头度量 + 阶段明细（进入/流出/转化率/流失率/停留天数）+ 丢失原因 TOP N + stageName 快照 + 空数据零值 + 非法期间拒绝。
  */
+@TestCase("TC-CRM-0026")
+@Feature("CRM-FUNNEL-005")
 public class TestFunnelAggregationEngine extends BaseTestCase {
 
     private final FunnelAggregationEngine engine = new FunnelAggregationEngine();

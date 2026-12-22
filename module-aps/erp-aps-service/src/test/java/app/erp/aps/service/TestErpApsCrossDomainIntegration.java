@@ -1,4 +1,6 @@
 package app.erp.aps.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.aps.service.loadsource.ApsLoadSourceProvider;
 import app.erp.mfg.biz.ApsLoadSlot;
@@ -27,6 +29,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-APS-0012")
+@Feature("APS-SCHEDULING-001")
 public class TestErpApsCrossDomainIntegration extends JunitAutoTestCase {
 
     @Inject

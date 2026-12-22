@@ -1,4 +1,6 @@
 package app.erp.mfg.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.fin.dao.ErpFinBusinessType;
 import app.erp.fin.dao.entity.ErpFinAccountingPeriod;
@@ -58,6 +60,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-MFG-0039")
+@Feature("MFG-STATE-003")
 public class TestErpMfgMaterialIssueReversal extends JunitAutoTestCase {
 
     static final String ORG_ID = "1851";

@@ -1,4 +1,6 @@
 package app.erp.ast.service.dashboard;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.ast.dao.entity.ErpAstAsset;
 import app.erp.ast.dao.entity.ErpAstAssetCategory;
@@ -34,6 +36,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-AST-0040")
+@Feature("AST-CARD-005")
 public class TestErpAstDashboard extends JunitAutoTestCase {
 
     @RegisterExtension

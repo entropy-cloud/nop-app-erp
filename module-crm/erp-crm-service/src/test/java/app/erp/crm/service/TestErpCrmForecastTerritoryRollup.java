@@ -1,4 +1,6 @@
 package app.erp.crm.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.crm.dao.entity.ErpCrmForecast;
 import app.erp.crm.dao.entity.ErpCrmForecastPeriod;
@@ -50,6 +52,9 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-CRM-0018")
+@Feature("CRM-FORECAST-006")
+@Feature("CRM-TERRITORY-008")
 public class TestErpCrmForecastTerritoryRollup extends JunitAutoTestCase {
 
     static final String ORG_ID = "1301";

@@ -1,4 +1,6 @@
 package app.erp.hr.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.hr.biz.IErpHrCompetencyBiz;
 import app.erp.hr.biz.IErpHrDevelopmentPlanBiz;
@@ -56,6 +58,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-HR-0022")
+@Feature("HR-COMPETENCY-004")
 public class TestErpHrCompetencyManagement extends JunitAutoTestCase {
 
     @RegisterExtension

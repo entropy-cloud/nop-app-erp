@@ -1,4 +1,6 @@
 package app.erp.hr.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.hr.biz.IErpHrShiftAssignmentBiz;
 import app.erp.hr.biz.IErpHrShiftBiz;
@@ -58,6 +60,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-HR-0033")
+@Feature("HR-SHIFT-010")
 public class TestErpHrShiftScheduling extends JunitAutoTestCase {
 
     private static final IServiceContext CTX = new ServiceContextImpl();

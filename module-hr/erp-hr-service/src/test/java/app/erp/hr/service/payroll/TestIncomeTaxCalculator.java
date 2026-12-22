@@ -1,4 +1,6 @@
 package app.erp.hr.service.payroll;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.hr.service.ErpHrErrors;
 import io.nop.api.core.exceptions.NopException;
@@ -22,6 +24,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  *   <li>{@link IncomeTaxCalculator#parseCumulativeData}：累计薪酬 JSON 解析（P1-MA4-018 移除静默吞）。</li>
  * </ul>
  */
+@TestCase("TC-HR-0043")
+@Feature("HR-PAYROLL-001")
 public class TestIncomeTaxCalculator {
 
     /** 构建七级超额累进税率表（对齐 seedTaxConfig + seed erp_hr_tax_config，末档 null 表「无上限」）。 */

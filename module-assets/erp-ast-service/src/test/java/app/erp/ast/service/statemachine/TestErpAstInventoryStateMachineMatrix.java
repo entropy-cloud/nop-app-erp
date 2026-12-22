@@ -1,4 +1,6 @@
 package app.erp.ast.service.statemachine;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.ast.service.ErpAstConstants;
 import app.erp.ast.service.ErpAstErrors;
@@ -36,6 +38,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  *
  * <p>Bean 严格无状态，直接 {@code new} 实例化测试，无需 IoC 容器。
  */
+@TestCase("TC-AST-0052")
+@Feature("AST-INVENTORY-002")
 public class TestErpAstInventoryStateMachineMatrix {
 
     /** dict erp-ast/inventory-status 全 5 值。 */

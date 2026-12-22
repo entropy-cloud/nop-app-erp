@@ -1,4 +1,6 @@
 package app.erp.ast.service.property;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.ast.service.ErpAstConstants;
 import app.erp.ast.service.service.DepreciationCalculator;
@@ -50,6 +52,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  *
  * <p><b>种子固定</b>（设计文档 §8 C-1 + R7）：每 {@code @Property} 经 {@code seed} 固化。
  */
+@TestCase("TC-AST-0043")
+@Feature("AST-DEPRECIATION-001")
 class PropertyErpAstDepreciationResidual {
 
     /**

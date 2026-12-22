@@ -1,4 +1,6 @@
 package app.erp.aps.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import io.nop.api.core.annotations.autotest.NopTestConfig;
 import io.nop.api.core.annotations.core.OptionalBoolean;
@@ -25,6 +27,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-APS-0010")
+@Feature("APS-SCHEDULING-001")
 public class TestErpApsBatchScheduleIsolation extends JunitAutoTestCase {
 
     private static final String MACHINE_A = "100";

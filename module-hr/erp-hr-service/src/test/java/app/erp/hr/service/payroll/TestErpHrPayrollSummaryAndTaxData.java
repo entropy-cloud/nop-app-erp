@@ -1,4 +1,6 @@
 package app.erp.hr.service.payroll;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.hr.dao.entity.ErpHrSalary;
 import app.erp.hr.service.ErpHrConstants;
@@ -33,6 +35,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-HR-0042")
+@Feature("HR-PAYROLL-001")
 public class TestErpHrPayrollSummaryAndTaxData extends JunitAutoTestCase {
 
     private static final String EMPLOYEE_ID = "900901";

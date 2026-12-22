@@ -1,4 +1,6 @@
 package app.erp.qa.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.common.auth.ErpRoleDataAuthChecker;
 import app.erp.common.auth.ErpRoleDataAuthConstants;
@@ -53,6 +55,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * 后端 Proof 不依赖 action-auth（enableActionAuth=FALSE）。
  */
 @NopTestConfig(localDb = true, initDatabaseSchema = OptionalBoolean.TRUE, enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-QA-0024")
+@Feature("QA-INSPECTION-002")
 public class TestErpQaEmployeeIdRowFilterIsolation extends JunitAutoTestCase {
 
     private static final String CFG_ENABLED = ErpRoleDataAuthConstants.CONFIG_ROLE_ROW_FILTER_ENABLED;

@@ -1,4 +1,6 @@
 package app.erp.ast.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.ast.biz.IErpAstCipBiz;
 import app.erp.ast.dao.entity.ErpAstAsset;
@@ -48,6 +50,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-AST-0025")
+@Feature("AST-CARD-005")
 public class TestErpAstCipTransfer extends JunitAutoTestCase {
 
     private static final IServiceContext CTX = new ServiceContextImpl();

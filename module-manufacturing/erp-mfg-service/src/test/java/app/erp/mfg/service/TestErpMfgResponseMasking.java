@@ -1,4 +1,6 @@
 package app.erp.mfg.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.common.service.MaskHelper;
 import app.erp.mfg.dao.entity.ErpMfgCostRollupLine;
@@ -30,6 +32,8 @@ import static org.junit.jupiter.api.Assertions.assertNull;
  * <p>E3.2 取值豁免不变量复跑在独立守卫测试 {@code TestErpMfgCostRollupValueExemptionInvariant}
  * （反射断言 CostRollupService @Inject 不含 user-context 类型，published=false 不破坏服务端跨域取值）。
  */
+@TestCase("TC-MFG-0045")
+@Feature("MFG-VARIANCE-002")
 public class TestErpMfgResponseMasking extends BaseTestCase {
 
     private static final BigDecimal COST = new BigDecimal("789.0123");

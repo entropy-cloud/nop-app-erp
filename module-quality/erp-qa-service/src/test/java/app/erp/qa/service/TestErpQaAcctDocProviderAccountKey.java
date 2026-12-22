@@ -1,4 +1,6 @@
 package app.erp.qa.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.fin.dao.ErpFinBusinessType;
 import app.erp.fin.dao.PostingEvent;
@@ -18,6 +20,8 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
  * NcrScrapAcctDocProvider GL 映射 accountKey 接入单元测试（plan 2026-07-24-1351-1 Phase 3 抽样）。
  * 命中/fallback/strict 三路径由 resolver 承担（{@code TestErpFinGlMappingResolver}）。
  */
+@TestCase("TC-QA-0021")
+@Feature("QA-INSPECTION-002")
 public class TestErpQaAcctDocProviderAccountKey extends BaseTestCase {
 
     @Test

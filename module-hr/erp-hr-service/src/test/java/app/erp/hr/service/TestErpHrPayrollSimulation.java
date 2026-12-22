@@ -1,4 +1,6 @@
 package app.erp.hr.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.hr.biz.IErpHrSalaryBiz;
 import app.erp.hr.biz.IErpHrSalarySimulationBiz;
@@ -56,6 +58,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-HR-0028")
+@Feature("HR-PAYROLL_SIM-006")
 public class TestErpHrPayrollSimulation extends JunitAutoTestCase {
 
     private static final IServiceContext CTX = new ServiceContextImpl();

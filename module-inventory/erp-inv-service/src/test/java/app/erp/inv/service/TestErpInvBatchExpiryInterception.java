@@ -1,4 +1,6 @@
 package app.erp.inv.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.inv.dao.entity.ErpInvBatch;
 import app.erp.inv.dao.entity.ErpInvStockBalance;
@@ -57,6 +59,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-INV-0019")
+@Feature("INV-TRACE-006")
 public class TestErpInvBatchExpiryInterception extends JunitAutoTestCase {
 
     @RegisterExtension

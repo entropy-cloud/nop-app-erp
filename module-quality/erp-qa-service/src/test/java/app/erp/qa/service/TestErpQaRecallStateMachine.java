@@ -1,4 +1,6 @@
 package app.erp.qa.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.qa.dao.entity.ErpQaRecall;
 import io.nop.api.core.annotations.autotest.NopTestConfig;
@@ -35,6 +37,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-QA-0033")
+@Feature("QA-STATE-003")
 public class TestErpQaRecallStateMachine extends JunitAutoTestCase {
 
     static final String MATERIAL_ID = "7401";

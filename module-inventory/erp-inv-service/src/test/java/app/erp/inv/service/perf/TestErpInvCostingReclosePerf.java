@@ -1,4 +1,6 @@
 package app.erp.inv.service.perf;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.common.test.PerfTiming;
 import app.erp.fin.dao.entity.ErpFinAccountingPeriod;
@@ -79,6 +81,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-INV-0053")
+@Feature("INV-LEDGER-002")
 public class TestErpInvCostingReclosePerf extends JunitAutoTestCase {
 
     @RegisterExtension

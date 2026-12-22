@@ -1,4 +1,6 @@
 package app.erp.hr.service.statemachine;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.hr.service.ErpHrConstants;
 import app.erp.hr.service.ErpHrErrors;
@@ -38,6 +40,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
 @NopTestProperty(name = "nop.core.vfs.delta-layer-ids", value = "default,test-hr-delta")
+@TestCase("TC-HR-0051")
+@Feature("HR-LEAVE-007")
 public class TestErpHrLeaveRequestStateMachineDeltaOverride extends JunitAutoTestCase {
 
     /**

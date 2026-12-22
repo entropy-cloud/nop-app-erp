@@ -1,4 +1,6 @@
 package app.erp.inv.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.fin.dao.entity.ErpFinAccountingPeriod;
 import app.erp.fin.dao.entity.ErpFinVoucher;
@@ -56,6 +58,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-INV-0021")
+@Feature("INV-LEDGER-002")
 public class TestErpInvCostAdjust extends JunitAutoTestCase {
 
     static final String ORG_ID = "1501";

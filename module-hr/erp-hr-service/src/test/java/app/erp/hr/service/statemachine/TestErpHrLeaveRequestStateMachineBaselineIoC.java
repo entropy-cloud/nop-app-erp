@@ -1,4 +1,6 @@
 package app.erp.hr.service.statemachine;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.hr.service.ErpHrConstants;
 import app.erp.hr.service.ErpHrErrors;
@@ -26,6 +28,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-HR-0050")
+@Feature("HR-LEAVE-007")
 public class TestErpHrLeaveRequestStateMachineBaselineIoC extends JunitAutoTestCase {
 
     @Inject

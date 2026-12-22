@@ -1,4 +1,6 @@
 package app.erp.qa.service.spc;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.qa.dao.entity.ErpQaInspection;
 import app.erp.qa.dao.entity.ErpQaInspectionLine;
@@ -44,6 +46,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-QA-0044")
+@Feature("QA-INSPECTION-002")
 public class TestErpQaSpcSamplingBatchFaultIsolation extends JunitAutoTestCase {
 
     @RegisterExtension

@@ -2,6 +2,753 @@
   "_generated": "DO NOT EDIT — 生成物，手编辑将被 --check 拒绝。再生成：node tools/gen-test-index.mjs（spec 见 docs/guides/test-annotation.md）",
   "unitTests": [
     {
+      "file": "module-aps/erp-aps-service/src/test/java/app/erp/aps/service/TestErpApsAlternativeRouting.java",
+      "className": "app.erp.aps.service.TestErpApsAlternativeRouting",
+      "tc": "TC-APS-0008",
+      "feat": [
+        "APS-ROUTING-005",
+        "APS-SCHEDULING-001"
+      ]
+    },
+    {
+      "file": "module-aps/erp-aps-service/src/test/java/app/erp/aps/service/TestErpApsAutoDispatch.java",
+      "className": "app.erp.aps.service.TestErpApsAutoDispatch",
+      "tc": "TC-APS-0009",
+      "feat": [
+        "APS-DISPATCH-006"
+      ]
+    },
+    {
+      "file": "module-aps/erp-aps-service/src/test/java/app/erp/aps/service/TestErpApsBatchScheduleIsolation.java",
+      "className": "app.erp.aps.service.TestErpApsBatchScheduleIsolation",
+      "tc": "TC-APS-0010",
+      "feat": [
+        "APS-SCHEDULING-001"
+      ]
+    },
+    {
+      "file": "module-aps/erp-aps-service/src/test/java/app/erp/aps/service/TestErpApsCapacityReservation.java",
+      "className": "app.erp.aps.service.TestErpApsCapacityReservation",
+      "tc": "TC-APS-0011",
+      "feat": [
+        "APS-CONSTRAINT-003",
+        "APS-SCHEDULING-001"
+      ]
+    },
+    {
+      "file": "module-aps/erp-aps-service/src/test/java/app/erp/aps/service/TestErpApsCrossDomainIntegration.java",
+      "className": "app.erp.aps.service.TestErpApsCrossDomainIntegration",
+      "tc": "TC-APS-0012",
+      "feat": [
+        "APS-SCHEDULING-001"
+      ]
+    },
+    {
+      "file": "module-aps/erp-aps-service/src/test/java/app/erp/aps/service/TestErpApsDemandPlanning.java",
+      "className": "app.erp.aps.service.TestErpApsDemandPlanning",
+      "tc": "TC-APS-0013",
+      "feat": [
+        "APS-ATP-004"
+      ]
+    },
+    {
+      "file": "module-aps/erp-aps-service/src/test/java/app/erp/aps/service/TestErpApsOperationOrderCrudSmoke.java",
+      "className": "app.erp.aps.service.TestErpApsOperationOrderCrudSmoke",
+      "tc": "TC-APS-0014",
+      "feat": [
+        "APS-OPERATION_ORDER-002"
+      ]
+    },
+    {
+      "file": "module-aps/erp-aps-service/src/test/java/app/erp/aps/service/TestErpApsOperationOrderStateGuards.java",
+      "className": "app.erp.aps.service.TestErpApsOperationOrderStateGuards",
+      "tc": "TC-APS-0015",
+      "feat": [
+        "APS-OPERATION_ORDER-002"
+      ]
+    },
+    {
+      "file": "module-aps/erp-aps-service/src/test/java/app/erp/aps/service/TestErpApsPublicActionCoverage.java",
+      "className": "app.erp.aps.service.TestErpApsPublicActionCoverage",
+      "tc": "TC-APS-0016",
+      "feat": [
+        "APS-SCHEDULING-001"
+      ]
+    },
+    {
+      "file": "module-aps/erp-aps-service/src/test/java/app/erp/aps/service/TestErpApsScheduleManagement.java",
+      "className": "app.erp.aps.service.TestErpApsScheduleManagement",
+      "tc": "TC-APS-0017",
+      "feat": [
+        "APS-SCHEDULING-001"
+      ]
+    },
+    {
+      "file": "module-aps/erp-aps-service/src/test/java/app/erp/aps/service/TestErpApsSchedulingEngine.java",
+      "className": "app.erp.aps.service.TestErpApsSchedulingEngine",
+      "tc": "TC-APS-0018",
+      "feat": [
+        "APS-ATP-004",
+        "APS-SCHEDULING-001"
+      ]
+    },
+    {
+      "file": "module-aps/erp-aps-service/src/test/java/app/erp/aps/service/TestErpApsSchedulingToc.java",
+      "className": "app.erp.aps.service.TestErpApsSchedulingToc",
+      "tc": "TC-APS-0019",
+      "feat": [
+        "APS-CONSTRAINT-003"
+      ]
+    },
+    {
+      "file": "module-aps/erp-aps-service/src/test/java/app/erp/aps/service/TestErpApsWorkOrderToOperationOrder.java",
+      "className": "app.erp.aps.service.TestErpApsWorkOrderToOperationOrder",
+      "tc": "TC-APS-0020",
+      "feat": [
+        "APS-OPERATION_ORDER-002"
+      ]
+    },
+    {
+      "file": "module-aps/erp-aps-service/src/test/java/app/erp/aps/service/processor/TestErpApsHorizonConstraintLoad.java",
+      "className": "app.erp.aps.service.processor.TestErpApsHorizonConstraintLoad",
+      "tc": "TC-APS-0021",
+      "feat": [
+        "APS-CONSTRAINT-003"
+      ]
+    },
+    {
+      "file": "module-aps/erp-aps-service/src/test/java/app/erp/aps/service/statemachine/TestErpApsOperationOrderStateMachineBaselineIoC.java",
+      "className": "app.erp.aps.service.statemachine.TestErpApsOperationOrderStateMachineBaselineIoC",
+      "tc": "TC-APS-0022",
+      "feat": [
+        "APS-OPERATION_ORDER-002"
+      ]
+    },
+    {
+      "file": "module-aps/erp-aps-service/src/test/java/app/erp/aps/service/statemachine/TestErpApsOperationOrderStateMachineDeltaOverride.java",
+      "className": "app.erp.aps.service.statemachine.TestErpApsOperationOrderStateMachineDeltaOverride",
+      "tc": "TC-APS-0023",
+      "feat": [
+        "APS-OPERATION_ORDER-002"
+      ]
+    },
+    {
+      "file": "module-aps/erp-aps-service/src/test/java/app/erp/aps/service/statemachine/TestErpApsOperationOrderStateMachineMatrix.java",
+      "className": "app.erp.aps.service.statemachine.TestErpApsOperationOrderStateMachineMatrix",
+      "tc": "TC-APS-0024",
+      "feat": [
+        "APS-OPERATION_ORDER-002"
+      ]
+    },
+    {
+      "file": "module-aps/erp-aps-service/src/test/java/app/erp/aps/service/statemachine/TestErpStateMachineGuardTable.java",
+      "className": "app.erp.aps.service.statemachine.TestErpStateMachineGuardTable",
+      "tc": "TC-APS-0025",
+      "feat": [
+        "APS-OPERATION_ORDER-002"
+      ]
+    },
+    {
+      "file": "module-assets/erp-ast-service/src/test/java/app/erp/ast/service/TestErpAstAcctDocProviderAccountKey.java",
+      "className": "app.erp.ast.service.TestErpAstAcctDocProviderAccountKey",
+      "tc": "TC-AST-0020",
+      "feat": [
+        "AST-DEPRECIATION-001",
+        "AST-STATE-004"
+      ]
+    },
+    {
+      "file": "module-assets/erp-ast-service/src/test/java/app/erp/ast/service/TestErpAstAssetCrudSmoke.java",
+      "className": "app.erp.ast.service.TestErpAstAssetCrudSmoke",
+      "tc": "TC-AST-0021",
+      "feat": [
+        "AST-CARD-005"
+      ]
+    },
+    {
+      "file": "module-assets/erp-ast-service/src/test/java/app/erp/ast/service/TestErpAstCapitalization.java",
+      "className": "app.erp.ast.service.TestErpAstCapitalization",
+      "tc": "TC-AST-0022",
+      "feat": [
+        "AST-CARD-005",
+        "AST-DEPRECIATION-001"
+      ]
+    },
+    {
+      "file": "module-assets/erp-ast-service/src/test/java/app/erp/ast/service/TestErpAstCatchUpDepreciation.java",
+      "className": "app.erp.ast.service.TestErpAstCatchUpDepreciation",
+      "tc": "TC-AST-0023",
+      "feat": [
+        "AST-DEPRECIATION-001"
+      ]
+    },
+    {
+      "file": "module-assets/erp-ast-service/src/test/java/app/erp/ast/service/TestErpAstCatchUpReversal.java",
+      "className": "app.erp.ast.service.TestErpAstCatchUpReversal",
+      "tc": "TC-AST-0024",
+      "feat": [
+        "AST-DEPRECIATION-001"
+      ]
+    },
+    {
+      "file": "module-assets/erp-ast-service/src/test/java/app/erp/ast/service/TestErpAstCipTransfer.java",
+      "className": "app.erp.ast.service.TestErpAstCipTransfer",
+      "tc": "TC-AST-0025",
+      "feat": [
+        "AST-CARD-005"
+      ]
+    },
+    {
+      "file": "module-assets/erp-ast-service/src/test/java/app/erp/ast/service/TestErpAstDepreciation.java",
+      "className": "app.erp.ast.service.TestErpAstDepreciation",
+      "tc": "TC-AST-0026",
+      "feat": [
+        "AST-DEPRECIATION-001"
+      ]
+    },
+    {
+      "file": "module-assets/erp-ast-service/src/test/java/app/erp/ast/service/TestErpAstDisposal.java",
+      "className": "app.erp.ast.service.TestErpAstDisposal",
+      "tc": "TC-AST-0027",
+      "feat": [
+        "AST-DEPRECIATION-001",
+        "AST-STATE-004"
+      ]
+    },
+    {
+      "file": "module-assets/erp-ast-service/src/test/java/app/erp/ast/service/TestErpAstDisposalEquipmentLinkage.java",
+      "className": "app.erp.ast.service.TestErpAstDisposalEquipmentLinkage",
+      "tc": "TC-AST-0028",
+      "feat": [
+        "AST-MAINTENANCE-003",
+        "AST-STATE-004"
+      ]
+    },
+    {
+      "file": "module-assets/erp-ast-service/src/test/java/app/erp/ast/service/TestErpAstDisposalWorkflowApproval.java",
+      "className": "app.erp.ast.service.TestErpAstDisposalWorkflowApproval",
+      "tc": "TC-AST-0029",
+      "feat": [
+        "AST-STATE-004"
+      ]
+    },
+    {
+      "file": "module-assets/erp-ast-service/src/test/java/app/erp/ast/service/TestErpAstExtFieldsAndAuditTrail.java",
+      "className": "app.erp.ast.service.TestErpAstExtFieldsAndAuditTrail",
+      "tc": "TC-AST-0030",
+      "feat": [
+        "AST-CARD-005"
+      ]
+    },
+    {
+      "file": "module-assets/erp-ast-service/src/test/java/app/erp/ast/service/TestErpAstIdleStateMachine.java",
+      "className": "app.erp.ast.service.TestErpAstIdleStateMachine",
+      "tc": "TC-AST-0031",
+      "feat": [
+        "AST-STATE-004"
+      ]
+    },
+    {
+      "file": "module-assets/erp-ast-service/src/test/java/app/erp/ast/service/TestErpAstInventory.java",
+      "className": "app.erp.ast.service.TestErpAstInventory",
+      "tc": "TC-AST-0032",
+      "feat": [
+        "AST-INVENTORY-002"
+      ]
+    },
+    {
+      "file": "module-assets/erp-ast-service/src/test/java/app/erp/ast/service/TestErpAstMaintenance.java",
+      "className": "app.erp.ast.service.TestErpAstMaintenance",
+      "tc": "TC-AST-0033",
+      "feat": [
+        "AST-MAINTENANCE-003"
+      ]
+    },
+    {
+      "file": "module-assets/erp-ast-service/src/test/java/app/erp/ast/service/TestErpAstMaintenanceDisposalAuditEvents.java",
+      "className": "app.erp.ast.service.TestErpAstMaintenanceDisposalAuditEvents",
+      "tc": "TC-AST-0034",
+      "feat": [
+        "AST-MAINTENANCE-003",
+        "AST-STATE-004"
+      ]
+    },
+    {
+      "file": "module-assets/erp-ast-service/src/test/java/app/erp/ast/service/TestErpAstMergeSourceValidation.java",
+      "className": "app.erp.ast.service.processor.TestErpAstMergeSourceValidation",
+      "tc": "TC-AST-0035",
+      "feat": [
+        "AST-CARD-005"
+      ]
+    },
+    {
+      "file": "module-assets/erp-ast-service/src/test/java/app/erp/ast/service/TestErpAstMovementReverseApprove.java",
+      "className": "app.erp.ast.service.TestErpAstMovementReverseApprove",
+      "tc": "TC-AST-0036",
+      "feat": [
+        "AST-STATE-004"
+      ]
+    },
+    {
+      "file": "module-assets/erp-ast-service/src/test/java/app/erp/ast/service/TestErpAstPostingReverse.java",
+      "className": "app.erp.ast.service.TestErpAstPostingReverse",
+      "tc": "TC-AST-0037",
+      "feat": [
+        "AST-DEPRECIATION-001",
+        "AST-STATE-004"
+      ]
+    },
+    {
+      "file": "module-assets/erp-ast-service/src/test/java/app/erp/ast/service/TestErpAstSplitMerge.java",
+      "className": "app.erp.ast.service.TestErpAstSplitMerge",
+      "tc": "TC-AST-0038",
+      "feat": [
+        "AST-CARD-005"
+      ]
+    },
+    {
+      "file": "module-assets/erp-ast-service/src/test/java/app/erp/ast/service/TestErpAstValueAdjustment.java",
+      "className": "app.erp.ast.service.TestErpAstValueAdjustment",
+      "tc": "TC-AST-0039",
+      "feat": [
+        "AST-CARD-005",
+        "AST-STATE-004"
+      ]
+    },
+    {
+      "file": "module-assets/erp-ast-service/src/test/java/app/erp/ast/service/dashboard/TestErpAstDashboard.java",
+      "className": "app.erp.ast.service.dashboard.TestErpAstDashboard",
+      "tc": "TC-AST-0040",
+      "feat": [
+        "AST-CARD-005"
+      ]
+    },
+    {
+      "file": "module-assets/erp-ast-service/src/test/java/app/erp/ast/service/posting/TestAstPostingFaultInjection.java",
+      "className": "app.erp.ast.service.posting.TestAstPostingFaultInjection",
+      "tc": "TC-AST-0041",
+      "feat": [
+        "AST-DEPRECIATION-001",
+        "AST-MAINTENANCE-003"
+      ]
+    },
+    {
+      "file": "module-assets/erp-ast-service/src/test/java/app/erp/ast/service/posting/TestDepreciationPostingFailureAlert.java",
+      "className": "app.erp.ast.service.posting.TestDepreciationPostingFailureAlert",
+      "tc": "TC-AST-0042",
+      "feat": [
+        "AST-DEPRECIATION-001"
+      ]
+    },
+    {
+      "file": "module-assets/erp-ast-service/src/test/java/app/erp/ast/service/property/PropertyErpAstDepreciationResidual.java",
+      "className": "app.erp.ast.service.property.PropertyErpAstDepreciationResidual",
+      "tc": "TC-AST-0043",
+      "feat": [
+        "AST-DEPRECIATION-001"
+      ]
+    },
+    {
+      "file": "module-assets/erp-ast-service/src/test/java/app/erp/ast/service/report/TestErpAstReportRendering.java",
+      "className": "app.erp.ast.service.report.TestErpAstReportRendering",
+      "tc": "TC-AST-0044",
+      "feat": [
+        "AST-CARD-005"
+      ]
+    },
+    {
+      "file": "module-assets/erp-ast-service/src/test/java/app/erp/ast/service/service/TestDepreciationCalculator.java",
+      "className": "app.erp.ast.service.service.TestDepreciationCalculator",
+      "tc": "TC-AST-0045",
+      "feat": [
+        "AST-DEPRECIATION-001"
+      ]
+    },
+    {
+      "file": "module-assets/erp-ast-service/src/test/java/app/erp/ast/service/statemachine/TestErpAstAssetCapitalizationApprovalStateMachineMatrix.java",
+      "className": "app.erp.ast.service.statemachine.TestErpAstAssetCapitalizationApprovalStateMachineMatrix",
+      "tc": "TC-AST-0046",
+      "feat": [
+        "AST-STATE-004"
+      ]
+    },
+    {
+      "file": "module-assets/erp-ast-service/src/test/java/app/erp/ast/service/statemachine/TestErpAstAssetCapitalizationDocumentStateMachineMatrix.java",
+      "className": "app.erp.ast.service.statemachine.TestErpAstAssetCapitalizationDocumentStateMachineMatrix",
+      "tc": "TC-AST-0047",
+      "feat": [
+        "AST-STATE-004"
+      ]
+    },
+    {
+      "file": "module-assets/erp-ast-service/src/test/java/app/erp/ast/service/statemachine/TestErpAstAssetStateMachineMatrix.java",
+      "className": "app.erp.ast.service.statemachine.TestErpAstAssetStateMachineMatrix",
+      "tc": "TC-AST-0048",
+      "feat": [
+        "AST-STATE-004"
+      ]
+    },
+    {
+      "file": "module-assets/erp-ast-service/src/test/java/app/erp/ast/service/statemachine/TestErpAstDepreciationScheduleStateMachineMatrix.java",
+      "className": "app.erp.ast.service.statemachine.TestErpAstDepreciationScheduleStateMachineMatrix",
+      "tc": "TC-AST-0049",
+      "feat": [
+        "AST-DEPRECIATION-001"
+      ]
+    },
+    {
+      "file": "module-assets/erp-ast-service/src/test/java/app/erp/ast/service/statemachine/TestErpAstDisposalApprovalStateMachineMatrix.java",
+      "className": "app.erp.ast.service.statemachine.TestErpAstDisposalApprovalStateMachineMatrix",
+      "tc": "TC-AST-0050",
+      "feat": [
+        "AST-STATE-004"
+      ]
+    },
+    {
+      "file": "module-assets/erp-ast-service/src/test/java/app/erp/ast/service/statemachine/TestErpAstDisposalDocumentStateMachineMatrix.java",
+      "className": "app.erp.ast.service.statemachine.TestErpAstDisposalDocumentStateMachineMatrix",
+      "tc": "TC-AST-0051",
+      "feat": [
+        "AST-STATE-004"
+      ]
+    },
+    {
+      "file": "module-assets/erp-ast-service/src/test/java/app/erp/ast/service/statemachine/TestErpAstInventoryStateMachineMatrix.java",
+      "className": "app.erp.ast.service.statemachine.TestErpAstInventoryStateMachineMatrix",
+      "tc": "TC-AST-0052",
+      "feat": [
+        "AST-INVENTORY-002"
+      ]
+    },
+    {
+      "file": "module-assets/erp-ast-service/src/test/java/app/erp/ast/service/statemachine/TestErpAstMaintenanceStateMachineMatrix.java",
+      "className": "app.erp.ast.service.statemachine.TestErpAstMaintenanceStateMachineMatrix",
+      "tc": "TC-AST-0053",
+      "feat": [
+        "AST-MAINTENANCE-003"
+      ]
+    },
+    {
+      "file": "module-assets/erp-ast-service/src/test/java/app/erp/ast/service/statemachine/TestErpAstMergeApprovalStateMachineMatrix.java",
+      "className": "app.erp.ast.service.statemachine.TestErpAstMergeApprovalStateMachineMatrix",
+      "tc": "TC-AST-0054",
+      "feat": [
+        "AST-STATE-004"
+      ]
+    },
+    {
+      "file": "module-assets/erp-ast-service/src/test/java/app/erp/ast/service/statemachine/TestErpAstMergeDocumentStateMachineMatrix.java",
+      "className": "app.erp.ast.service.statemachine.TestErpAstMergeDocumentStateMachineMatrix",
+      "tc": "TC-AST-0055",
+      "feat": [
+        "AST-STATE-004"
+      ]
+    },
+    {
+      "file": "module-assets/erp-ast-service/src/test/java/app/erp/ast/service/statemachine/TestErpAstMovementStateMachines.java",
+      "className": "app.erp.ast.service.statemachine.TestErpAstMovementStateMachines",
+      "tc": "TC-AST-0056",
+      "feat": [
+        "AST-STATE-004"
+      ]
+    },
+    {
+      "file": "module-assets/erp-ast-service/src/test/java/app/erp/ast/service/statemachine/TestErpAstSplitApprovalStateMachineMatrix.java",
+      "className": "app.erp.ast.service.statemachine.TestErpAstSplitApprovalStateMachineMatrix",
+      "tc": "TC-AST-0057",
+      "feat": [
+        "AST-STATE-004"
+      ]
+    },
+    {
+      "file": "module-assets/erp-ast-service/src/test/java/app/erp/ast/service/statemachine/TestErpAstSplitDocumentStateMachineMatrix.java",
+      "className": "app.erp.ast.service.statemachine.TestErpAstSplitDocumentStateMachineMatrix",
+      "tc": "TC-AST-0058",
+      "feat": [
+        "AST-STATE-004"
+      ]
+    },
+    {
+      "file": "module-assets/erp-ast-service/src/test/java/app/erp/ast/service/statemachine/TestErpAstValueAdjustmentApprovalStateMachineMatrix.java",
+      "className": "app.erp.ast.service.statemachine.TestErpAstValueAdjustmentApprovalStateMachineMatrix",
+      "tc": "TC-AST-0059",
+      "feat": [
+        "AST-STATE-004"
+      ]
+    },
+    {
+      "file": "module-assets/erp-ast-service/src/test/java/app/erp/ast/service/statemachine/TestErpAstValueAdjustmentDocumentStateMachineMatrix.java",
+      "className": "app.erp.ast.service.statemachine.TestErpAstValueAdjustmentDocumentStateMachineMatrix",
+      "tc": "TC-AST-0060",
+      "feat": [
+        "AST-STATE-004"
+      ]
+    },
+    {
+      "file": "module-assets/erp-ast-service/src/test/java/app/erp/ast/service/statemachine/TestErpStateMachineGuardTable.java",
+      "className": "app.erp.ast.service.statemachine.TestErpStateMachineGuardTable",
+      "tc": "TC-AST-0061",
+      "feat": [
+        "AST-STATE-004"
+      ]
+    },
+    {
+      "file": "module-crm/erp-crm-service/src/test/java/app/erp/crm/service/TestBundlePricingCalculator.java",
+      "className": "app.erp.crm.service.TestBundlePricingCalculator",
+      "tc": "TC-CRM-0009",
+      "feat": [
+        "CRM-CPQ-001"
+      ]
+    },
+    {
+      "file": "module-crm/erp-crm-service/src/test/java/app/erp/crm/service/TestErpCrmBundlePricingCrudSmoke.java",
+      "className": "app.erp.crm.service.TestErpCrmBundlePricingCrudSmoke",
+      "tc": "TC-CRM-0010",
+      "feat": [
+        "CRM-CPQ-001"
+      ]
+    },
+    {
+      "file": "module-crm/erp-crm-service/src/test/java/app/erp/crm/service/TestErpCrmConversionGuards.java",
+      "className": "app.erp.crm.service.TestErpCrmConversionGuards",
+      "tc": "TC-CRM-0011",
+      "feat": [
+        "CRM-CONVERSION-009"
+      ]
+    },
+    {
+      "file": "module-crm/erp-crm-service/src/test/java/app/erp/crm/service/TestErpCrmCpqGenerateQuote.java",
+      "className": "app.erp.crm.service.TestErpCrmCpqGenerateQuote",
+      "tc": "TC-CRM-0012",
+      "feat": [
+        "CRM-CPQ-001"
+      ]
+    },
+    {
+      "file": "module-crm/erp-crm-service/src/test/java/app/erp/crm/service/TestErpCrmEventPerEventReminder.java",
+      "className": "app.erp.crm.service.TestErpCrmEventPerEventReminder",
+      "tc": "TC-CRM-0013",
+      "feat": [
+        "CRM-EVENT-010"
+      ]
+    },
+    {
+      "file": "module-crm/erp-crm-service/src/test/java/app/erp/crm/service/TestErpCrmEventReminderDisabled.java",
+      "className": "app.erp.crm.service.TestErpCrmEventReminderDisabled",
+      "tc": "TC-CRM-0014",
+      "feat": [
+        "CRM-EVENT-010"
+      ]
+    },
+    {
+      "file": "module-crm/erp-crm-service/src/test/java/app/erp/crm/service/TestErpCrmEventReminderTimeline.java",
+      "className": "app.erp.crm.service.TestErpCrmEventReminderTimeline",
+      "tc": "TC-CRM-0015",
+      "feat": [
+        "CRM-EVENT-010"
+      ]
+    },
+    {
+      "file": "module-crm/erp-crm-service/src/test/java/app/erp/crm/service/TestErpCrmForecastAndScoring.java",
+      "className": "app.erp.crm.service.TestErpCrmForecastAndScoring",
+      "tc": "TC-CRM-0016",
+      "feat": [
+        "CRM-FORECAST-006",
+        "CRM-LEAD_SCORE-004"
+      ]
+    },
+    {
+      "file": "module-crm/erp-crm-service/src/test/java/app/erp/crm/service/TestErpCrmForecastPeriodCreateGuard.java",
+      "className": "app.erp.crm.service.TestErpCrmForecastPeriodCreateGuard",
+      "tc": "TC-CRM-0017",
+      "feat": [
+        "CRM-FORECAST-006"
+      ]
+    },
+    {
+      "file": "module-crm/erp-crm-service/src/test/java/app/erp/crm/service/TestErpCrmForecastTerritoryRollup.java",
+      "className": "app.erp.crm.service.TestErpCrmForecastTerritoryRollup",
+      "tc": "TC-CRM-0018",
+      "feat": [
+        "CRM-FORECAST-006",
+        "CRM-TERRITORY-008"
+      ]
+    },
+    {
+      "file": "module-crm/erp-crm-service/src/test/java/app/erp/crm/service/TestErpCrmLeadConversion.java",
+      "className": "app.erp.crm.service.TestErpCrmLeadConversion",
+      "tc": "TC-CRM-0019",
+      "feat": [
+        "CRM-CONVERSION-009",
+        "CRM-LEAD-003"
+      ]
+    },
+    {
+      "file": "module-crm/erp-crm-service/src/test/java/app/erp/crm/service/TestErpCrmSequenceAndFunnel.java",
+      "className": "app.erp.crm.service.TestErpCrmSequenceAndFunnel",
+      "tc": "TC-CRM-0020",
+      "feat": [
+        "CRM-FUNNEL-005",
+        "CRM-SEQUENCE-007"
+      ]
+    },
+    {
+      "file": "module-crm/erp-crm-service/src/test/java/app/erp/crm/service/TestErpCrmStageDirectionGuard.java",
+      "className": "app.erp.crm.service.TestErpCrmStageDirectionGuard",
+      "tc": "TC-CRM-0021",
+      "feat": [
+        "CRM-FUNNEL-005"
+      ]
+    },
+    {
+      "file": "module-crm/erp-crm-service/src/test/java/app/erp/crm/service/TestErpCrmStageDirectionGuardAllowBackward.java",
+      "className": "app.erp.crm.service.TestErpCrmStageDirectionGuardAllowBackward",
+      "tc": "TC-CRM-0022",
+      "feat": [
+        "CRM-FUNNEL-005"
+      ]
+    },
+    {
+      "file": "module-crm/erp-crm-service/src/test/java/app/erp/crm/service/TestErpCrmTerritoryAssignment.java",
+      "className": "app.erp.crm.service.TestErpCrmTerritoryAssignment",
+      "tc": "TC-CRM-0023",
+      "feat": [
+        "CRM-TERRITORY-008"
+      ]
+    },
+    {
+      "file": "module-crm/erp-crm-service/src/test/java/app/erp/crm/service/TestErpCrmTerritoryQuota.java",
+      "className": "app.erp.crm.service.TestErpCrmTerritoryQuota",
+      "tc": "TC-CRM-0024",
+      "feat": [
+        "CRM-QUOTA-011",
+        "CRM-TERRITORY-008"
+      ]
+    },
+    {
+      "file": "module-crm/erp-crm-service/src/test/java/app/erp/crm/service/TestErpCrmUtmAttribution.java",
+      "className": "app.erp.crm.service.TestErpCrmUtmAttribution",
+      "tc": "TC-CRM-0025",
+      "feat": [
+        "CRM-LEAD-003",
+        "CRM-MARKETING-002"
+      ]
+    },
+    {
+      "file": "module-crm/erp-crm-service/src/test/java/app/erp/crm/service/TestFunnelAggregationEngine.java",
+      "className": "app.erp.crm.service.TestFunnelAggregationEngine",
+      "tc": "TC-CRM-0026",
+      "feat": [
+        "CRM-FUNNEL-005"
+      ]
+    },
+    {
+      "file": "module-crm/erp-crm-service/src/test/java/app/erp/crm/service/TestPriceRuleEngine.java",
+      "className": "app.erp.crm.service.TestPriceRuleEngine",
+      "tc": "TC-CRM-0027",
+      "feat": [
+        "CRM-CPQ-001"
+      ]
+    },
+    {
+      "file": "module-crm/erp-crm-service/src/test/java/app/erp/crm/service/TestProductConfigRuleEngine.java",
+      "className": "app.erp.crm.service.TestProductConfigRuleEngine",
+      "tc": "TC-CRM-0028",
+      "feat": [
+        "CRM-CPQ-001"
+      ]
+    },
+    {
+      "file": "module-crm/erp-crm-service/src/test/java/app/erp/crm/service/TestSequenceAssignmentEngine.java",
+      "className": "app.erp.crm.service.TestSequenceAssignmentEngine",
+      "tc": "TC-CRM-0029",
+      "feat": [
+        "CRM-SEQUENCE-007"
+      ]
+    },
+    {
+      "file": "module-crm/erp-crm-service/src/test/java/app/erp/crm/service/TestSequenceStepAdvancer.java",
+      "className": "app.erp.crm.service.TestSequenceStepAdvancer",
+      "tc": "TC-CRM-0030",
+      "feat": [
+        "CRM-SEQUENCE-007"
+      ]
+    },
+    {
+      "file": "module-crm/erp-crm-service/src/test/java/app/erp/crm/service/job/TestErpCrmEventReminderJob.java",
+      "className": "app.erp.crm.service.job.TestErpCrmEventReminderJob",
+      "tc": "TC-CRM-0031",
+      "feat": [
+        "CRM-EVENT-010"
+      ]
+    },
+    {
+      "file": "module-crm/erp-crm-service/src/test/java/app/erp/crm/service/job/TestErpCrmForecastRecalcJob.java",
+      "className": "app.erp.crm.service.job.TestErpCrmForecastRecalcJob",
+      "tc": "TC-CRM-0032",
+      "feat": [
+        "CRM-FORECAST-006"
+      ]
+    },
+    {
+      "file": "module-crm/erp-crm-service/src/test/java/app/erp/crm/service/job/TestErpCrmLeadScoringRecalcJob.java",
+      "className": "app.erp.crm.service.job.TestErpCrmLeadScoringRecalcJob",
+      "tc": "TC-CRM-0033",
+      "feat": [
+        "CRM-LEAD_SCORE-004"
+      ]
+    },
+    {
+      "file": "module-crm/erp-crm-service/src/test/java/app/erp/crm/service/report/TestErpCrmReportRendering.java",
+      "className": "app.erp.crm.service.report.TestErpCrmReportRendering",
+      "tc": "TC-CRM-0034",
+      "feat": [
+        "CRM-FORECAST-006",
+        "CRM-FUNNEL-005"
+      ]
+    },
+    {
+      "file": "module-crm/erp-crm-service/src/test/java/app/erp/crm/service/statemachine/TestErpCrmEventStateMachineBaselineIoC.java",
+      "className": "app.erp.crm.service.statemachine.TestErpCrmEventStateMachineBaselineIoC",
+      "tc": "TC-CRM-0035",
+      "feat": [
+        "CRM-EVENT-010"
+      ]
+    },
+    {
+      "file": "module-crm/erp-crm-service/src/test/java/app/erp/crm/service/statemachine/TestErpCrmEventStateMachineDeltaOverride.java",
+      "className": "app.erp.crm.service.statemachine.TestErpCrmEventStateMachineDeltaOverride",
+      "tc": "TC-CRM-0036",
+      "feat": [
+        "CRM-EVENT-010"
+      ]
+    },
+    {
+      "file": "module-crm/erp-crm-service/src/test/java/app/erp/crm/service/statemachine/TestErpCrmEventStateMachineMatrix.java",
+      "className": "app.erp.crm.service.statemachine.TestErpCrmEventStateMachineMatrix",
+      "tc": "TC-CRM-0037",
+      "feat": [
+        "CRM-EVENT-010"
+      ]
+    },
+    {
+      "file": "module-crm/erp-crm-service/src/test/java/app/erp/crm/service/statemachine/TestErpCrmLeadStateMachineMatrix.java",
+      "className": "app.erp.crm.service.statemachine.TestErpCrmLeadStateMachineMatrix",
+      "tc": "TC-CRM-0038",
+      "feat": [
+        "CRM-LEAD-003"
+      ]
+    },
+    {
+      "file": "module-crm/erp-crm-service/src/test/java/app/erp/crm/service/statemachine/TestErpStateMachineGuardTable.java",
+      "className": "app.erp.crm.service.statemachine.TestErpStateMachineGuardTable",
+      "tc": "TC-CRM-0039",
+      "feat": [
+        "CRM-EVENT-010",
+        "CRM-LEAD-003"
+      ]
+    },
+    {
       "file": "module-finance/erp-fin-service/src/test/java/app/erp/common/org/TestErpOrgIsolation.java",
       "className": "app.erp.common.org.TestErpOrgIsolation",
       "tc": "TC-FIN-0056",
@@ -922,6 +1669,1128 @@
       ]
     },
     {
+      "file": "module-hr/erp-hr-service/src/test/java/app/erp/hr/service/TestErpHrAttendanceCrossDayClockOut.java",
+      "className": "app.erp.hr.service.TestErpHrAttendanceCrossDayClockOut",
+      "tc": "TC-HR-0019",
+      "feat": [
+        "HR-ATTENDANCE-005"
+      ]
+    },
+    {
+      "file": "module-hr/erp-hr-service/src/test/java/app/erp/hr/service/TestErpHrAttendanceEngine.java",
+      "className": "app.erp.hr.service.TestErpHrAttendanceEngine",
+      "tc": "TC-HR-0020",
+      "feat": [
+        "HR-ATTENDANCE-005"
+      ]
+    },
+    {
+      "file": "module-hr/erp-hr-service/src/test/java/app/erp/hr/service/TestErpHrAttendanceMakeUp.java",
+      "className": "app.erp.hr.service.TestErpHrAttendanceMakeUp",
+      "tc": "TC-HR-0021",
+      "feat": [
+        "HR-ATTENDANCE-005"
+      ]
+    },
+    {
+      "file": "module-hr/erp-hr-service/src/test/java/app/erp/hr/service/TestErpHrCompetencyManagement.java",
+      "className": "app.erp.hr.service.TestErpHrCompetencyManagement",
+      "tc": "TC-HR-0022",
+      "feat": [
+        "HR-COMPETENCY-004"
+      ]
+    },
+    {
+      "file": "module-hr/erp-hr-service/src/test/java/app/erp/hr/service/TestErpHrDepartmentPositionDeleteGuard.java",
+      "className": "app.erp.hr.service.TestErpHrDepartmentPositionDeleteGuard",
+      "tc": "TC-HR-0023",
+      "feat": [
+        "HR-EMPLOYEE-002"
+      ]
+    },
+    {
+      "file": "module-hr/erp-hr-service/src/test/java/app/erp/hr/service/TestErpHrEmployeeReferences.java",
+      "className": "app.erp.hr.service.TestErpHrEmployeeReferences",
+      "tc": "TC-HR-0024",
+      "feat": [
+        "HR-EMPLOYEE-002"
+      ]
+    },
+    {
+      "file": "module-hr/erp-hr-service/src/test/java/app/erp/hr/service/TestErpHrEmployeeTransfer.java",
+      "className": "app.erp.hr.service.TestErpHrEmployeeTransfer",
+      "tc": "TC-HR-0025",
+      "feat": [
+        "HR-EMPLOYEE-002"
+      ]
+    },
+    {
+      "file": "module-hr/erp-hr-service/src/test/java/app/erp/hr/service/TestErpHrLeaveEngine.java",
+      "className": "app.erp.hr.service.TestErpHrLeaveEngine",
+      "tc": "TC-HR-0026",
+      "feat": [
+        "HR-LEAVE-007"
+      ]
+    },
+    {
+      "file": "module-hr/erp-hr-service/src/test/java/app/erp/hr/service/TestErpHrPayrollEngine.java",
+      "className": "app.erp.hr.service.TestErpHrPayrollEngine",
+      "tc": "TC-HR-0027",
+      "feat": [
+        "HR-PAYROLL-001"
+      ]
+    },
+    {
+      "file": "module-hr/erp-hr-service/src/test/java/app/erp/hr/service/TestErpHrPayrollSimulation.java",
+      "className": "app.erp.hr.service.TestErpHrPayrollSimulation",
+      "tc": "TC-HR-0028",
+      "feat": [
+        "HR-PAYROLL_SIM-006"
+      ]
+    },
+    {
+      "file": "module-hr/erp-hr-service/src/test/java/app/erp/hr/service/TestErpHrRecruitmentEngine.java",
+      "className": "app.erp.hr.service.TestErpHrRecruitmentEngine",
+      "tc": "TC-HR-0029",
+      "feat": [
+        "HR-RECRUITMENT-009"
+      ]
+    },
+    {
+      "file": "module-hr/erp-hr-service/src/test/java/app/erp/hr/service/TestErpHrResponseMasking.java",
+      "className": "app.erp.hr.service.TestErpHrResponseMasking",
+      "tc": "TC-HR-0030",
+      "feat": [
+        "HR-PAYROLL-001"
+      ]
+    },
+    {
+      "file": "module-hr/erp-hr-service/src/test/java/app/erp/hr/service/TestErpHrSalaryPostingChain.java",
+      "className": "app.erp.hr.service.TestErpHrSalaryPostingChain",
+      "tc": "TC-HR-0031",
+      "feat": [
+        "HR-PAYROLL-001"
+      ]
+    },
+    {
+      "file": "module-hr/erp-hr-service/src/test/java/app/erp/hr/service/TestErpHrSalaryWorkflowApproval.java",
+      "className": "app.erp.hr.service.TestErpHrSalaryWorkflowApproval",
+      "tc": "TC-HR-0032",
+      "feat": [
+        "HR-PAYROLL-001"
+      ]
+    },
+    {
+      "file": "module-hr/erp-hr-service/src/test/java/app/erp/hr/service/TestErpHrShiftScheduling.java",
+      "className": "app.erp.hr.service.TestErpHrShiftScheduling",
+      "tc": "TC-HR-0033",
+      "feat": [
+        "HR-SHIFT-010"
+      ]
+    },
+    {
+      "file": "module-hr/erp-hr-service/src/test/java/app/erp/hr/service/TestErpHrSurveyCrudSmoke.java",
+      "className": "app.erp.hr.service.TestErpHrSurveyCrudSmoke",
+      "tc": "TC-HR-0034",
+      "feat": [
+        "HR-SURVEY-003"
+      ]
+    },
+    {
+      "file": "module-hr/erp-hr-service/src/test/java/app/erp/hr/service/TestErpHrSurveyLifecycle.java",
+      "className": "app.erp.hr.service.TestErpHrSurveyLifecycle",
+      "tc": "TC-HR-0035",
+      "feat": [
+        "HR-SURVEY-003"
+      ]
+    },
+    {
+      "file": "module-hr/erp-hr-service/src/test/java/app/erp/hr/service/TestErpHrTimesheetFamily.java",
+      "className": "app.erp.hr.service.TestErpHrTimesheetFamily",
+      "tc": "TC-HR-0036",
+      "feat": [
+        "HR-TIMESHEET-008"
+      ]
+    },
+    {
+      "file": "module-hr/erp-hr-service/src/test/java/app/erp/hr/service/competency/TestAssessmentAggregator.java",
+      "className": "app.erp.hr.service.competency.TestAssessmentAggregator",
+      "tc": "TC-HR-0037",
+      "feat": [
+        "HR-COMPETENCY-004"
+      ]
+    },
+    {
+      "file": "module-hr/erp-hr-service/src/test/java/app/erp/hr/service/competency/TestGapAnalysisCalculator.java",
+      "className": "app.erp.hr.service.competency.TestGapAnalysisCalculator",
+      "tc": "TC-HR-0038",
+      "feat": [
+        "HR-COMPETENCY-004"
+      ]
+    },
+    {
+      "file": "module-hr/erp-hr-service/src/test/java/app/erp/hr/service/entity/TestErpHrSalarySimulationFieldReader.java",
+      "className": "app.erp.hr.service.entity.TestErpHrSalarySimulationFieldReader",
+      "tc": "TC-HR-0039",
+      "feat": [
+        "HR-PAYROLL_SIM-006"
+      ]
+    },
+    {
+      "file": "module-hr/erp-hr-service/src/test/java/app/erp/hr/service/job/TestErpHrContractExpiry.java",
+      "className": "app.erp.hr.service.job.TestErpHrContractExpiry",
+      "tc": "TC-HR-0040",
+      "feat": [
+        "HR-EMPLOYEE-002"
+      ]
+    },
+    {
+      "file": "module-hr/erp-hr-service/src/test/java/app/erp/hr/service/job/TestErpHrLeaveApproverTimeoutJob.java",
+      "className": "app.erp.hr.service.job.TestErpHrLeaveApproverTimeoutJob",
+      "tc": "TC-HR-0041",
+      "feat": [
+        "HR-LEAVE-007"
+      ]
+    },
+    {
+      "file": "module-hr/erp-hr-service/src/test/java/app/erp/hr/service/payroll/TestErpHrPayrollSummaryAndTaxData.java",
+      "className": "app.erp.hr.service.payroll.TestErpHrPayrollSummaryAndTaxData",
+      "tc": "TC-HR-0042",
+      "feat": [
+        "HR-PAYROLL-001"
+      ]
+    },
+    {
+      "file": "module-hr/erp-hr-service/src/test/java/app/erp/hr/service/payroll/TestIncomeTaxCalculator.java",
+      "className": "app.erp.hr.service.payroll.TestIncomeTaxCalculator",
+      "tc": "TC-HR-0043",
+      "feat": [
+        "HR-PAYROLL-001"
+      ]
+    },
+    {
+      "file": "module-hr/erp-hr-service/src/test/java/app/erp/hr/service/posting/TestHrPostingFaultInjection.java",
+      "className": "app.erp.hr.service.posting.TestHrPostingFaultInjection",
+      "tc": "TC-HR-0044",
+      "feat": [
+        "HR-PAYROLL-001"
+      ]
+    },
+    {
+      "file": "module-hr/erp-hr-service/src/test/java/app/erp/hr/service/processor/TestErpHrSalarySimulationProcessorFieldReader.java",
+      "className": "app.erp.hr.service.processor.TestErpHrSalarySimulationProcessorFieldReader",
+      "tc": "TC-HR-0045",
+      "feat": [
+        "HR-PAYROLL_SIM-006"
+      ]
+    },
+    {
+      "file": "module-hr/erp-hr-service/src/test/java/app/erp/hr/service/report/TestErpHrPayrollReportReadPathMasking.java",
+      "className": "app.erp.hr.service.report.TestErpHrPayrollReportReadPathMasking",
+      "tc": "TC-HR-0046",
+      "feat": [
+        "HR-PAYROLL-001"
+      ]
+    },
+    {
+      "file": "module-hr/erp-hr-service/src/test/java/app/erp/hr/service/report/TestErpHrReportRendering.java",
+      "className": "app.erp.hr.service.report.TestErpHrReportRendering",
+      "tc": "TC-HR-0047",
+      "feat": [
+        "HR-EMPLOYEE-002",
+        "HR-PAYROLL_SIM-006"
+      ]
+    },
+    {
+      "file": "module-hr/erp-hr-service/src/test/java/app/erp/hr/service/statemachine/TestErpHrEmployeeStateMachineMatrix.java",
+      "className": "app.erp.hr.service.statemachine.TestErpHrEmployeeStateMachineMatrix",
+      "tc": "TC-HR-0048",
+      "feat": [
+        "HR-EMPLOYEE-002"
+      ]
+    },
+    {
+      "file": "module-hr/erp-hr-service/src/test/java/app/erp/hr/service/statemachine/TestErpHrEmploymentContractStateMachineMatrix.java",
+      "className": "app.erp.hr.service.statemachine.TestErpHrEmploymentContractStateMachineMatrix",
+      "tc": "TC-HR-0049",
+      "feat": [
+        "HR-EMPLOYEE-002"
+      ]
+    },
+    {
+      "file": "module-hr/erp-hr-service/src/test/java/app/erp/hr/service/statemachine/TestErpHrLeaveRequestStateMachineBaselineIoC.java",
+      "className": "app.erp.hr.service.statemachine.TestErpHrLeaveRequestStateMachineBaselineIoC",
+      "tc": "TC-HR-0050",
+      "feat": [
+        "HR-LEAVE-007"
+      ]
+    },
+    {
+      "file": "module-hr/erp-hr-service/src/test/java/app/erp/hr/service/statemachine/TestErpHrLeaveRequestStateMachineDeltaOverride.java",
+      "className": "app.erp.hr.service.statemachine.TestErpHrLeaveRequestStateMachineDeltaOverride",
+      "tc": "TC-HR-0051",
+      "feat": [
+        "HR-LEAVE-007"
+      ]
+    },
+    {
+      "file": "module-hr/erp-hr-service/src/test/java/app/erp/hr/service/statemachine/TestErpHrLeaveRequestStateMachineMatrix.java",
+      "className": "app.erp.hr.service.statemachine.TestErpHrLeaveRequestStateMachineMatrix",
+      "tc": "TC-HR-0052",
+      "feat": [
+        "HR-LEAVE-007"
+      ]
+    },
+    {
+      "file": "module-hr/erp-hr-service/src/test/java/app/erp/hr/service/statemachine/TestErpHrSalaryApprovalStateMachineMatrix.java",
+      "className": "app.erp.hr.service.statemachine.TestErpHrSalaryApprovalStateMachineMatrix",
+      "tc": "TC-HR-0053",
+      "feat": [
+        "HR-PAYROLL-001"
+      ]
+    },
+    {
+      "file": "module-hr/erp-hr-service/src/test/java/app/erp/hr/service/statemachine/TestErpHrSalaryPaymentStateMachineMatrix.java",
+      "className": "app.erp.hr.service.statemachine.TestErpHrSalaryPaymentStateMachineMatrix",
+      "tc": "TC-HR-0054",
+      "feat": [
+        "HR-PAYROLL-001"
+      ]
+    },
+    {
+      "file": "module-hr/erp-hr-service/src/test/java/app/erp/hr/service/statemachine/TestErpHrTimesheetStateMachineMatrix.java",
+      "className": "app.erp.hr.service.statemachine.TestErpHrTimesheetStateMachineMatrix",
+      "tc": "TC-HR-0055",
+      "feat": [
+        "HR-TIMESHEET-008"
+      ]
+    },
+    {
+      "file": "module-hr/erp-hr-service/src/test/java/app/erp/hr/service/statemachine/TestErpStateMachineGuardTable.java",
+      "className": "app.erp.hr.service.statemachine.TestErpStateMachineGuardTable",
+      "tc": "TC-HR-0056",
+      "feat": [
+        "HR-EMPLOYEE-002",
+        "HR-LEAVE-007",
+        "HR-PAYROLL-001"
+      ]
+    },
+    {
+      "file": "module-inventory/erp-inv-service/src/test/java/app/erp/inv/service/TestErpInvAcctDocProviderAccountKey.java",
+      "className": "app.erp.inv.service.TestErpInvAcctDocProviderAccountKey",
+      "tc": "TC-INV-0017",
+      "feat": [
+        "INV-MOVE-001"
+      ]
+    },
+    {
+      "file": "module-inventory/erp-inv-service/src/test/java/app/erp/inv/service/TestErpInvBatchCosting.java",
+      "className": "app.erp.inv.service.TestErpInvBatchCosting",
+      "tc": "TC-INV-0018",
+      "feat": [
+        "INV-LEDGER-002"
+      ]
+    },
+    {
+      "file": "module-inventory/erp-inv-service/src/test/java/app/erp/inv/service/TestErpInvBatchExpiryInterception.java",
+      "className": "app.erp.inv.service.TestErpInvBatchExpiryInterception",
+      "tc": "TC-INV-0019",
+      "feat": [
+        "INV-TRACE-006"
+      ]
+    },
+    {
+      "file": "module-inventory/erp-inv-service/src/test/java/app/erp/inv/service/TestErpInvConcurrentDeduct.java",
+      "className": "app.erp.inv.service.TestErpInvConcurrentDeduct",
+      "tc": "TC-INV-0020",
+      "feat": [
+        "INV-BALANCE-003",
+        "INV-CONCURRENCY-013"
+      ]
+    },
+    {
+      "file": "module-inventory/erp-inv-service/src/test/java/app/erp/inv/service/TestErpInvCostAdjust.java",
+      "className": "app.erp.inv.service.TestErpInvCostAdjust",
+      "tc": "TC-INV-0021",
+      "feat": [
+        "INV-LEDGER-002"
+      ]
+    },
+    {
+      "file": "module-inventory/erp-inv-service/src/test/java/app/erp/inv/service/TestErpInvCostingDispatch.java",
+      "className": "app.erp.inv.service.TestErpInvCostingDispatch",
+      "tc": "TC-INV-0022",
+      "feat": [
+        "INV-LEDGER-002"
+      ]
+    },
+    {
+      "file": "module-inventory/erp-inv-service/src/test/java/app/erp/inv/service/TestErpInvFifoCosting.java",
+      "className": "app.erp.inv.service.TestErpInvFifoCosting",
+      "tc": "TC-INV-0023",
+      "feat": [
+        "INV-LEDGER-002"
+      ]
+    },
+    {
+      "file": "module-inventory/erp-inv-service/src/test/java/app/erp/inv/service/TestErpInvFifoCostingEndToEnd.java",
+      "className": "app.erp.inv.service.TestErpInvFifoCostingEndToEnd",
+      "tc": "TC-INV-0024",
+      "feat": [
+        "INV-LEDGER-002",
+        "INV-MOVE-001"
+      ]
+    },
+    {
+      "file": "module-inventory/erp-inv-service/src/test/java/app/erp/inv/service/TestErpInvFinanceReversalWriteback.java",
+      "className": "app.erp.inv.service.TestErpInvFinanceReversalWriteback",
+      "tc": "TC-INV-0025",
+      "feat": [
+        "INV-LEDGER-002",
+        "INV-MOVE-001"
+      ]
+    },
+    {
+      "file": "module-inventory/erp-inv-service/src/test/java/app/erp/inv/service/TestErpInvImmutableSaveChannel.java",
+      "className": "app.erp.inv.service.TestErpInvImmutableSaveChannel",
+      "tc": "TC-INV-0026",
+      "feat": [
+        "INV-LEDGER-002"
+      ]
+    },
+    {
+      "file": "module-inventory/erp-inv-service/src/test/java/app/erp/inv/service/TestErpInvLandedCostAllocationEngine.java",
+      "className": "app.erp.inv.service.TestErpInvLandedCostAllocationEngine",
+      "tc": "TC-INV-0027",
+      "feat": [
+        "INV-LANDED_COST-010"
+      ]
+    },
+    {
+      "file": "module-inventory/erp-inv-service/src/test/java/app/erp/inv/service/TestErpInvLandedCostEndToEnd.java",
+      "className": "app.erp.inv.service.TestErpInvLandedCostEndToEnd",
+      "tc": "TC-INV-0028",
+      "feat": [
+        "INV-LANDED_COST-010"
+      ]
+    },
+    {
+      "file": "module-inventory/erp-inv-service/src/test/java/app/erp/inv/service/TestErpInvLandedCostReversal.java",
+      "className": "app.erp.inv.service.TestErpInvLandedCostReversal",
+      "tc": "TC-INV-0029",
+      "feat": [
+        "INV-LANDED_COST-010"
+      ]
+    },
+    {
+      "file": "module-inventory/erp-inv-service/src/test/java/app/erp/inv/service/TestErpInvLedgerImmutable.java",
+      "className": "app.erp.inv.service.TestErpInvLedgerImmutable",
+      "tc": "TC-INV-0030",
+      "feat": [
+        "INV-LEDGER-002"
+      ]
+    },
+    {
+      "file": "module-inventory/erp-inv-service/src/test/java/app/erp/inv/service/TestErpInvLifoCosting.java",
+      "className": "app.erp.inv.service.TestErpInvLifoCosting",
+      "tc": "TC-INV-0031",
+      "feat": [
+        "INV-LEDGER-002"
+      ]
+    },
+    {
+      "file": "module-inventory/erp-inv-service/src/test/java/app/erp/inv/service/TestErpInvOwnershipTransfer.java",
+      "className": "app.erp.inv.service.TestErpInvOwnershipTransfer",
+      "tc": "TC-INV-0032",
+      "feat": [
+        "INV-TRANSFER-004"
+      ]
+    },
+    {
+      "file": "module-inventory/erp-inv-service/src/test/java/app/erp/inv/service/TestErpInvPosting.java",
+      "className": "app.erp.inv.service.TestErpInvPosting",
+      "tc": "TC-INV-0033",
+      "feat": [
+        "INV-MOVE-001"
+      ]
+    },
+    {
+      "file": "module-inventory/erp-inv-service/src/test/java/app/erp/inv/service/TestErpInvReservationWriteApi.java",
+      "className": "app.erp.inv.service.TestErpInvReservationWriteApi",
+      "tc": "TC-INV-0034",
+      "feat": [
+        "INV-RESERVATION-012"
+      ]
+    },
+    {
+      "file": "module-inventory/erp-inv-service/src/test/java/app/erp/inv/service/TestErpInvResolverRawValueAfterReadPathMasking.java",
+      "className": "app.erp.inv.service.TestErpInvResolverRawValueAfterReadPathMasking",
+      "tc": "TC-INV-0035",
+      "feat": [
+        "INV-LEDGER-002"
+      ]
+    },
+    {
+      "file": "module-inventory/erp-inv-service/src/test/java/app/erp/inv/service/TestErpInvSerialNumberOutboundGuard.java",
+      "className": "app.erp.inv.service.TestErpInvSerialNumberOutboundGuard",
+      "tc": "TC-INV-0036",
+      "feat": [
+        "INV-MOVE-001"
+      ]
+    },
+    {
+      "file": "module-inventory/erp-inv-service/src/test/java/app/erp/inv/service/TestErpInvSkuReferenceChecker.java",
+      "className": "app.erp.inv.service.TestErpInvSkuReferenceChecker",
+      "tc": "TC-INV-0037",
+      "feat": [
+        "INV-BALANCE-003"
+      ]
+    },
+    {
+      "file": "module-inventory/erp-inv-service/src/test/java/app/erp/inv/service/TestErpInvSnapshotAndStockCheck.java",
+      "className": "app.erp.inv.service.TestErpInvSnapshotAndStockCheck",
+      "tc": "TC-INV-0038",
+      "feat": [
+        "INV-AUDIT-007"
+      ]
+    },
+    {
+      "file": "module-inventory/erp-inv-service/src/test/java/app/erp/inv/service/TestErpInvSpecificCosting.java",
+      "className": "app.erp.inv.service.TestErpInvSpecificCosting",
+      "tc": "TC-INV-0039",
+      "feat": [
+        "INV-LEDGER-002"
+      ]
+    },
+    {
+      "file": "module-inventory/erp-inv-service/src/test/java/app/erp/inv/service/TestErpInvStandardCostResolverValueExemptionInvariant.java",
+      "className": "app.erp.inv.service.TestErpInvStandardCostResolverValueExemptionInvariant",
+      "tc": "TC-INV-0040",
+      "feat": [
+        "INV-LEDGER-002"
+      ]
+    },
+    {
+      "file": "module-inventory/erp-inv-service/src/test/java/app/erp/inv/service/TestErpInvStandardCosting.java",
+      "className": "app.erp.inv.service.TestErpInvStandardCosting",
+      "tc": "TC-INV-0041",
+      "feat": [
+        "INV-LEDGER-002"
+      ]
+    },
+    {
+      "file": "module-inventory/erp-inv-service/src/test/java/app/erp/inv/service/TestErpInvStockMoveBizModel.java",
+      "className": "app.erp.inv.service.TestErpInvStockMoveBizModel",
+      "tc": "TC-INV-0042",
+      "feat": [
+        "INV-MOVE-001",
+        "INV-STATE-011"
+      ]
+    },
+    {
+      "file": "module-inventory/erp-inv-service/src/test/java/app/erp/inv/service/TestErpInvStockMoveBookkeeping.java",
+      "className": "app.erp.inv.service.TestErpInvStockMoveBookkeeping",
+      "tc": "TC-INV-0043",
+      "feat": [
+        "INV-BALANCE-003",
+        "INV-LEDGER-002",
+        "INV-MOVE-001"
+      ]
+    },
+    {
+      "file": "module-inventory/erp-inv-service/src/test/java/app/erp/inv/service/TestErpInvStockMoveCrudSmoke.java",
+      "className": "app.erp.inv.service.TestErpInvStockMoveCrudSmoke",
+      "tc": "TC-INV-0044",
+      "feat": [
+        "INV-MOVE-001"
+      ]
+    },
+    {
+      "file": "module-inventory/erp-inv-service/src/test/java/app/erp/inv/service/TestErpInvStockMoveGraphQL.java",
+      "className": "app.erp.inv.service.TestErpInvStockMoveGraphQL",
+      "tc": "TC-INV-0045",
+      "feat": [
+        "INV-MOVE-001"
+      ]
+    },
+    {
+      "file": "module-inventory/erp-inv-service/src/test/java/app/erp/inv/service/TestErpInvStockTakeCompleteDiffMove.java",
+      "className": "app.erp.inv.service.TestErpInvStockTakeCompleteDiffMove",
+      "tc": "TC-INV-0046",
+      "feat": [
+        "INV-COUNT-005",
+        "INV-MOVE-001"
+      ]
+    },
+    {
+      "file": "module-inventory/erp-inv-service/src/test/java/app/erp/inv/service/TestErpInvTraceChain.java",
+      "className": "app.erp.inv.service.TestErpInvTraceChain",
+      "tc": "TC-INV-0047",
+      "feat": [
+        "INV-TRACE-006"
+      ]
+    },
+    {
+      "file": "module-inventory/erp-inv-service/src/test/java/app/erp/inv/service/TestErpInvWeightedAverageCosting.java",
+      "className": "app.erp.inv.service.TestErpInvWeightedAverageCosting",
+      "tc": "TC-INV-0048",
+      "feat": [
+        "INV-LEDGER-002"
+      ]
+    },
+    {
+      "file": "module-inventory/erp-inv-service/src/test/java/app/erp/inv/service/barcode/TestErpInvBarcodeResolve.java",
+      "className": "app.erp.inv.service.barcode.TestErpInvBarcodeResolve",
+      "tc": "TC-INV-0049",
+      "feat": [
+        "INV-MOVE-001"
+      ]
+    },
+    {
+      "file": "module-inventory/erp-inv-service/src/test/java/app/erp/inv/service/dashboard/TestErpInvDashboard.java",
+      "className": "app.erp.inv.service.dashboard.TestErpInvDashboard",
+      "tc": "TC-INV-0050",
+      "feat": [
+        "INV-DASHBOARD-008"
+      ]
+    },
+    {
+      "file": "module-inventory/erp-inv-service/src/test/java/app/erp/inv/service/entity/TestErpInvStockTakeLineScanSave.java",
+      "className": "app.erp.inv.service.entity.TestErpInvStockTakeLineScanSave",
+      "tc": "TC-INV-0051",
+      "feat": [
+        "INV-COUNT-005"
+      ]
+    },
+    {
+      "file": "module-inventory/erp-inv-service/src/test/java/app/erp/inv/service/metrics/TestErpInvConcurrencyMetricsUnit.java",
+      "className": "app.erp.inv.service.metrics.TestErpInvConcurrencyMetricsUnit",
+      "tc": "TC-INV-0052",
+      "feat": [
+        "INV-CONCURRENCY-013"
+      ]
+    },
+    {
+      "file": "module-inventory/erp-inv-service/src/test/java/app/erp/inv/service/perf/TestErpInvCostingReclosePerf.java",
+      "className": "app.erp.inv.service.perf.TestErpInvCostingReclosePerf",
+      "tc": "TC-INV-0053",
+      "feat": [
+        "INV-LEDGER-002"
+      ]
+    },
+    {
+      "file": "module-inventory/erp-inv-service/src/test/java/app/erp/inv/service/posting/TestErpInvPostingDispatcherFailureHangs.java",
+      "className": "app.erp.inv.service.posting.TestErpInvPostingDispatcherFailureHangs",
+      "tc": "TC-INV-0054",
+      "feat": [
+        "INV-MOVE-001"
+      ]
+    },
+    {
+      "file": "module-inventory/erp-inv-service/src/test/java/app/erp/inv/service/posting/TestInvPostedListenerWriteback.java",
+      "className": "app.erp.inv.service.posting.TestInvPostedListenerWriteback",
+      "tc": "TC-INV-0055",
+      "feat": [
+        "INV-MOVE-001"
+      ]
+    },
+    {
+      "file": "module-inventory/erp-inv-service/src/test/java/app/erp/inv/service/processor/TestErpInvLandedCostAllocatedGuard.java",
+      "className": "app.erp.inv.service.processor.TestErpInvLandedCostAllocatedGuard",
+      "tc": "TC-INV-0056",
+      "feat": [
+        "INV-LANDED_COST-010"
+      ]
+    },
+    {
+      "file": "module-inventory/erp-inv-service/src/test/java/app/erp/inv/service/processor/TestErpInvLandedCostReceiveMutex.java",
+      "className": "app.erp.inv.service.processor.TestErpInvLandedCostReceiveMutex",
+      "tc": "TC-INV-0057",
+      "feat": [
+        "INV-CONCURRENCY-013",
+        "INV-LANDED_COST-010"
+      ]
+    },
+    {
+      "file": "module-inventory/erp-inv-service/src/test/java/app/erp/inv/service/processor/TestErpInvLandedCostReverseFailureAlert.java",
+      "className": "app.erp.inv.service.processor.TestErpInvLandedCostReverseFailureAlert",
+      "tc": "TC-INV-0058",
+      "feat": [
+        "INV-LANDED_COST-010"
+      ]
+    },
+    {
+      "file": "module-inventory/erp-inv-service/src/test/java/app/erp/inv/service/property/PropertyErpInvCostLayerAccumulation.java",
+      "className": "app.erp.inv.service.property.PropertyErpInvCostLayerAccumulation",
+      "tc": "TC-INV-0059",
+      "feat": [
+        "INV-LEDGER-002"
+      ]
+    },
+    {
+      "file": "module-inventory/erp-inv-service/src/test/java/app/erp/inv/service/property/PropertyErpInvStandardRevaluation.java",
+      "className": "app.erp.inv.service.property.PropertyErpInvStandardRevaluation",
+      "tc": "TC-INV-0060",
+      "feat": [
+        "INV-LEDGER-002"
+      ]
+    },
+    {
+      "file": "module-inventory/erp-inv-service/src/test/java/app/erp/inv/service/report/TestErpInvReportRendering.java",
+      "className": "app.erp.inv.service.report.TestErpInvReportRendering",
+      "tc": "TC-INV-0061",
+      "feat": [
+        "INV-DASHBOARD-008"
+      ]
+    },
+    {
+      "file": "module-inventory/erp-inv-service/src/test/java/app/erp/inv/service/statemachine/TestErpInvStockMoveAndStockTakeStateMachines.java",
+      "className": "app.erp.inv.service.statemachine.TestErpInvStockMoveAndStockTakeStateMachines",
+      "tc": "TC-INV-0062",
+      "feat": [
+        "INV-COUNT-005",
+        "INV-MOVE-001",
+        "INV-STATE-011"
+      ]
+    },
+    {
+      "file": "module-inventory/erp-inv-service/src/test/java/app/erp/inv/service/statemachine/TestErpInvTransferOwnershipCostAdjustLandedCostStateMachines.java",
+      "className": "app.erp.inv.service.statemachine.TestErpInvTransferOwnershipCostAdjustLandedCostStateMachines",
+      "tc": "TC-INV-0063",
+      "feat": [
+        "INV-LANDED_COST-010",
+        "INV-STATE-011",
+        "INV-TRANSFER-004"
+      ]
+    },
+    {
+      "file": "module-inventory/erp-inv-service/src/test/java/app/erp/inv/service/statemachine/TestErpStateMachineGuardTable.java",
+      "className": "app.erp.inv.service.statemachine.TestErpStateMachineGuardTable",
+      "tc": "TC-INV-0064",
+      "feat": [
+        "INV-STATE-011"
+      ]
+    },
+    {
+      "file": "module-manufacturing/erp-mfg-service/src/test/java/app/erp/mfg/service/TestErpMfgAcctDocProviderAccountKey.java",
+      "className": "app.erp.mfg.service.TestErpMfgAcctDocProviderAccountKey",
+      "tc": "TC-MFG-0022",
+      "feat": [
+        "MFG-STATE-003"
+      ]
+    },
+    {
+      "file": "module-manufacturing/erp-mfg-service/src/test/java/app/erp/mfg/service/TestErpMfgBatchGenealogy.java",
+      "className": "app.erp.mfg.service.TestErpMfgBatchGenealogy",
+      "tc": "TC-MFG-0023",
+      "feat": [
+        "MFG-BATCH_TRACE-004"
+      ]
+    },
+    {
+      "file": "module-manufacturing/erp-mfg-service/src/test/java/app/erp/mfg/service/TestErpMfgBomExplosion.java",
+      "className": "app.erp.mfg.service.TestErpMfgBomExplosion",
+      "tc": "TC-MFG-0024",
+      "feat": [
+        "MFG-BOM-005"
+      ]
+    },
+    {
+      "file": "module-manufacturing/erp-mfg-service/src/test/java/app/erp/mfg/service/TestErpMfgBomSnapshot.java",
+      "className": "app.erp.mfg.service.TestErpMfgBomSnapshot",
+      "tc": "TC-MFG-0025",
+      "feat": [
+        "MFG-BOM-005",
+        "MFG-STATE-003"
+      ]
+    },
+    {
+      "file": "module-manufacturing/erp-mfg-service/src/test/java/app/erp/mfg/service/TestErpMfgCompletionPosting.java",
+      "className": "app.erp.mfg.service.TestErpMfgCompletionPosting",
+      "tc": "TC-MFG-0026",
+      "feat": [
+        "MFG-STATE-003"
+      ]
+    },
+    {
+      "file": "module-manufacturing/erp-mfg-service/src/test/java/app/erp/mfg/service/TestErpMfgCostFlowEndToEnd.java",
+      "className": "app.erp.mfg.service.TestErpMfgCostFlowEndToEnd",
+      "tc": "TC-MFG-0027",
+      "feat": [
+        "MFG-STATE-003"
+      ]
+    },
+    {
+      "file": "module-manufacturing/erp-mfg-service/src/test/java/app/erp/mfg/service/TestErpMfgCostRollup.java",
+      "className": "app.erp.mfg.service.TestErpMfgCostRollup",
+      "tc": "TC-MFG-0028",
+      "feat": [
+        "MFG-BOM-005"
+      ]
+    },
+    {
+      "file": "module-manufacturing/erp-mfg-service/src/test/java/app/erp/mfg/service/TestErpMfgCostRollupReadPathMasking.java",
+      "className": "app.erp.mfg.service.TestErpMfgCostRollupReadPathMasking",
+      "tc": "TC-MFG-0029",
+      "feat": [
+        "MFG-VARIANCE-002"
+      ]
+    },
+    {
+      "file": "module-manufacturing/erp-mfg-service/src/test/java/app/erp/mfg/service/TestErpMfgCostRollupValueExemptionInvariant.java",
+      "className": "app.erp.mfg.service.TestErpMfgCostRollupValueExemptionInvariant",
+      "tc": "TC-MFG-0030",
+      "feat": [
+        "MFG-VARIANCE-002"
+      ]
+    },
+    {
+      "file": "module-manufacturing/erp-mfg-service/src/test/java/app/erp/mfg/service/TestErpMfgCrpLoad.java",
+      "className": "app.erp.mfg.service.TestErpMfgCrpLoad",
+      "tc": "TC-MFG-0031",
+      "feat": [
+        "MFG-STATE-003"
+      ]
+    },
+    {
+      "file": "module-manufacturing/erp-mfg-service/src/test/java/app/erp/mfg/service/TestErpMfgCrpLoadSource.java",
+      "className": "app.erp.mfg.service.TestErpMfgCrpLoadSource",
+      "tc": "TC-MFG-0032",
+      "feat": [
+        "MFG-STATE-003"
+      ]
+    },
+    {
+      "file": "module-manufacturing/erp-mfg-service/src/test/java/app/erp/mfg/service/TestErpMfgF310Proofs.java",
+      "className": "app.erp.mfg.service.TestErpMfgF310Proofs",
+      "tc": "TC-MFG-0033",
+      "feat": [
+        "MFG-KITTING-006",
+        "MFG-STATE-003"
+      ]
+    },
+    {
+      "file": "module-manufacturing/erp-mfg-service/src/test/java/app/erp/mfg/service/TestErpMfgForecastCrudSmoke.java",
+      "className": "app.erp.mfg.service.TestErpMfgForecastCrudSmoke",
+      "tc": "TC-MFG-0034",
+      "feat": [
+        "MFG-STATE-003"
+      ]
+    },
+    {
+      "file": "module-manufacturing/erp-mfg-service/src/test/java/app/erp/mfg/service/TestErpMfgForecastSource.java",
+      "className": "app.erp.mfg.service.TestErpMfgForecastSource",
+      "tc": "TC-MFG-0035",
+      "feat": [
+        "MFG-STATE-003"
+      ]
+    },
+    {
+      "file": "module-manufacturing/erp-mfg-service/src/test/java/app/erp/mfg/service/TestErpMfgIssuePosting.java",
+      "className": "app.erp.mfg.service.TestErpMfgIssuePosting",
+      "tc": "TC-MFG-0036",
+      "feat": [
+        "MFG-STATE-003"
+      ]
+    },
+    {
+      "file": "module-manufacturing/erp-mfg-service/src/test/java/app/erp/mfg/service/TestErpMfgJobCardDowntimeGate.java",
+      "className": "app.erp.mfg.service.TestErpMfgJobCardDowntimeGate",
+      "tc": "TC-MFG-0037",
+      "feat": [
+        "MFG-STATE-003"
+      ]
+    },
+    {
+      "file": "module-manufacturing/erp-mfg-service/src/test/java/app/erp/mfg/service/TestErpMfgMaterialIssue.java",
+      "className": "app.erp.mfg.service.TestErpMfgMaterialIssue",
+      "tc": "TC-MFG-0038",
+      "feat": [
+        "MFG-STATE-003"
+      ]
+    },
+    {
+      "file": "module-manufacturing/erp-mfg-service/src/test/java/app/erp/mfg/service/TestErpMfgMaterialIssueReversal.java",
+      "className": "app.erp.mfg.service.TestErpMfgMaterialIssueReversal",
+      "tc": "TC-MFG-0039",
+      "feat": [
+        "MFG-STATE-003"
+      ]
+    },
+    {
+      "file": "module-manufacturing/erp-mfg-service/src/test/java/app/erp/mfg/service/TestErpMfgMrpEndToEnd.java",
+      "className": "app.erp.mfg.service.TestErpMfgMrpEndToEnd",
+      "tc": "TC-MFG-0040",
+      "feat": [
+        "MFG-BOM-005"
+      ]
+    },
+    {
+      "file": "module-manufacturing/erp-mfg-service/src/test/java/app/erp/mfg/service/TestErpMfgMrpEngine.java",
+      "className": "app.erp.mfg.service.TestErpMfgMrpEngine",
+      "tc": "TC-MFG-0041",
+      "feat": [
+        "MFG-BOM-005"
+      ]
+    },
+    {
+      "file": "module-manufacturing/erp-mfg-service/src/test/java/app/erp/mfg/service/TestErpMfgMrpSimulation.java",
+      "className": "app.erp.mfg.service.TestErpMfgMrpSimulation",
+      "tc": "TC-MFG-0042",
+      "feat": [
+        "MFG-BOM-005"
+      ]
+    },
+    {
+      "file": "module-manufacturing/erp-mfg-service/src/test/java/app/erp/mfg/service/TestErpMfgProductionVariance.java",
+      "className": "app.erp.mfg.service.TestErpMfgProductionVariance",
+      "tc": "TC-MFG-0043",
+      "feat": [
+        "MFG-VARIANCE-002"
+      ]
+    },
+    {
+      "file": "module-manufacturing/erp-mfg-service/src/test/java/app/erp/mfg/service/TestErpMfgReservationLifecycle.java",
+      "className": "app.erp.mfg.service.TestErpMfgReservationLifecycle",
+      "tc": "TC-MFG-0044",
+      "feat": [
+        "MFG-KITTING-006"
+      ]
+    },
+    {
+      "file": "module-manufacturing/erp-mfg-service/src/test/java/app/erp/mfg/service/TestErpMfgResponseMasking.java",
+      "className": "app.erp.mfg.service.TestErpMfgResponseMasking",
+      "tc": "TC-MFG-0045",
+      "feat": [
+        "MFG-VARIANCE-002"
+      ]
+    },
+    {
+      "file": "module-manufacturing/erp-mfg-service/src/test/java/app/erp/mfg/service/TestErpMfgRoutingCrudSmoke.java",
+      "className": "app.erp.mfg.service.TestErpMfgRoutingCrudSmoke",
+      "tc": "TC-MFG-0046",
+      "feat": [
+        "MFG-BOM-005"
+      ]
+    },
+    {
+      "file": "module-manufacturing/erp-mfg-service/src/test/java/app/erp/mfg/service/TestErpMfgScheduleToJobCard.java",
+      "className": "app.erp.mfg.service.TestErpMfgScheduleToJobCard",
+      "tc": "TC-MFG-0047",
+      "feat": [
+        "MFG-STATE-003"
+      ]
+    },
+    {
+      "file": "module-manufacturing/erp-mfg-service/src/test/java/app/erp/mfg/service/TestErpMfgSkuReferenceChecker.java",
+      "className": "app.erp.mfg.service.TestErpMfgSkuReferenceChecker",
+      "tc": "TC-MFG-0048",
+      "feat": [
+        "MFG-BOM-005"
+      ]
+    },
+    {
+      "file": "module-manufacturing/erp-mfg-service/src/test/java/app/erp/mfg/service/TestErpMfgSubcontractReverse.java",
+      "className": "app.erp.mfg.service.TestErpMfgSubcontractReverse",
+      "tc": "TC-MFG-0049",
+      "feat": [
+        "MFG-STATE-003"
+      ]
+    },
+    {
+      "file": "module-manufacturing/erp-mfg-service/src/test/java/app/erp/mfg/service/TestErpMfgSubcontracting.java",
+      "className": "app.erp.mfg.service.TestErpMfgSubcontracting",
+      "tc": "TC-MFG-0050",
+      "feat": [
+        "MFG-STATE-003"
+      ]
+    },
+    {
+      "file": "module-manufacturing/erp-mfg-service/src/test/java/app/erp/mfg/service/TestErpMfgVarianceAlert.java",
+      "className": "app.erp.mfg.service.TestErpMfgVarianceAlert",
+      "tc": "TC-MFG-0051",
+      "feat": [
+        "MFG-VARIANCE-002"
+      ]
+    },
+    {
+      "file": "module-manufacturing/erp-mfg-service/src/test/java/app/erp/mfg/service/TestErpMfgVarianceRecomputeReversal.java",
+      "className": "app.erp.mfg.service.TestErpMfgVarianceRecomputeReversal",
+      "tc": "TC-MFG-0052",
+      "feat": [
+        "MFG-VARIANCE-002"
+      ]
+    },
+    {
+      "file": "module-manufacturing/erp-mfg-service/src/test/java/app/erp/mfg/service/TestErpMfgWorkOrderCancelInspectionLinkage.java",
+      "className": "app.erp.mfg.service.TestErpMfgWorkOrderCancelInspectionLinkage",
+      "tc": "TC-MFG-0053",
+      "feat": [
+        "MFG-STATE-003"
+      ]
+    },
+    {
+      "file": "module-manufacturing/erp-mfg-service/src/test/java/app/erp/mfg/service/TestErpMfgWorkOrderEndToEnd.java",
+      "className": "app.erp.mfg.service.TestErpMfgWorkOrderEndToEnd",
+      "tc": "TC-MFG-0054",
+      "feat": [
+        "MFG-KITTING-006",
+        "MFG-STATE-003"
+      ]
+    },
+    {
+      "file": "module-manufacturing/erp-mfg-service/src/test/java/app/erp/mfg/service/TestErpMfgWorkOrderStateMachine.java",
+      "className": "app.erp.mfg.service.TestErpMfgWorkOrderStateMachine",
+      "tc": "TC-MFG-0055",
+      "feat": [
+        "MFG-STATE-003"
+      ]
+    },
+    {
+      "file": "module-manufacturing/erp-mfg-service/src/test/java/app/erp/mfg/service/bom/TestErpMfgBomTreeNavigation.java",
+      "className": "app.erp.mfg.service.bom.TestErpMfgBomTreeNavigation",
+      "tc": "TC-MFG-0056",
+      "feat": [
+        "MFG-BOM-005"
+      ]
+    },
+    {
+      "file": "module-manufacturing/erp-mfg-service/src/test/java/app/erp/mfg/service/dashboard/TestErpMfgDashboard.java",
+      "className": "app.erp.mfg.service.dashboard.TestErpMfgDashboard",
+      "tc": "TC-MFG-0057",
+      "feat": [
+        "MFG-DASHBOARD-001"
+      ]
+    },
+    {
+      "file": "module-manufacturing/erp-mfg-service/src/test/java/app/erp/mfg/service/dashboard/TestErpMfgDashboardCrpChart.java",
+      "className": "app.erp.mfg.service.dashboard.TestErpMfgDashboardCrpChart",
+      "tc": "TC-MFG-0058",
+      "feat": [
+        "MFG-DASHBOARD-001"
+      ]
+    },
+    {
+      "file": "module-manufacturing/erp-mfg-service/src/test/java/app/erp/mfg/service/job/TestErpMfgCrpRunJob.java",
+      "className": "app.erp.mfg.service.job.TestErpMfgCrpRunJob",
+      "tc": "TC-MFG-0059",
+      "feat": [
+        "MFG-STATE-003"
+      ]
+    },
+    {
+      "file": "module-manufacturing/erp-mfg-service/src/test/java/app/erp/mfg/service/posting/TestMfgPostedListenerWriteback.java",
+      "className": "app.erp.mfg.service.posting.TestMfgPostedListenerWriteback",
+      "tc": "TC-MFG-0060",
+      "feat": [
+        "MFG-STATE-003"
+      ]
+    },
+    {
+      "file": "module-manufacturing/erp-mfg-service/src/test/java/app/erp/mfg/service/processor/TestCompletionMoveBillCodeGuard.java",
+      "className": "app.erp.mfg.service.processor.TestCompletionMoveBillCodeGuard",
+      "tc": "TC-MFG-0061",
+      "feat": [
+        "MFG-STATE-003"
+      ]
+    },
+    {
+      "file": "module-manufacturing/erp-mfg-service/src/test/java/app/erp/mfg/service/report/TestErpMfgReportRendering.java",
+      "className": "app.erp.mfg.service.report.TestErpMfgReportRendering",
+      "tc": "TC-MFG-0062",
+      "feat": [
+        "MFG-DASHBOARD-001"
+      ]
+    },
+    {
+      "file": "module-manufacturing/erp-mfg-service/src/test/java/app/erp/mfg/service/statemachine/TestErpMfgForecastStateMachineBaselineIoC.java",
+      "className": "app.erp.mfg.service.statemachine.TestErpMfgForecastStateMachineBaselineIoC",
+      "tc": "TC-MFG-0063",
+      "feat": [
+        "MFG-STATE-003"
+      ]
+    },
+    {
+      "file": "module-manufacturing/erp-mfg-service/src/test/java/app/erp/mfg/service/statemachine/TestErpMfgForecastStateMachineDeltaOverride.java",
+      "className": "app.erp.mfg.service.statemachine.TestErpMfgForecastStateMachineDeltaOverride",
+      "tc": "TC-MFG-0064",
+      "feat": [
+        "MFG-STATE-003"
+      ]
+    },
+    {
+      "file": "module-manufacturing/erp-mfg-service/src/test/java/app/erp/mfg/service/statemachine/TestErpMfgForecastStateMachineMatrix.java",
+      "className": "app.erp.mfg.service.statemachine.TestErpMfgForecastStateMachineMatrix",
+      "tc": "TC-MFG-0065",
+      "feat": [
+        "MFG-STATE-003"
+      ]
+    },
+    {
+      "file": "module-manufacturing/erp-mfg-service/src/test/java/app/erp/mfg/service/statemachine/TestErpMfgJobCardStateMachineMatrix.java",
+      "className": "app.erp.mfg.service.statemachine.TestErpMfgJobCardStateMachineMatrix",
+      "tc": "TC-MFG-0066",
+      "feat": [
+        "MFG-STATE-003"
+      ]
+    },
+    {
+      "file": "module-manufacturing/erp-mfg-service/src/test/java/app/erp/mfg/service/statemachine/TestErpMfgMaterialIssueStateMachineMatrix.java",
+      "className": "app.erp.mfg.service.statemachine.TestErpMfgMaterialIssueStateMachineMatrix",
+      "tc": "TC-MFG-0067",
+      "feat": [
+        "MFG-STATE-003"
+      ]
+    },
+    {
+      "file": "module-manufacturing/erp-mfg-service/src/test/java/app/erp/mfg/service/statemachine/TestErpMfgMrpPlanStateMachineMatrix.java",
+      "className": "app.erp.mfg.service.statemachine.TestErpMfgMrpPlanStateMachineMatrix",
+      "tc": "TC-MFG-0068",
+      "feat": [
+        "MFG-STATE-003"
+      ]
+    },
+    {
+      "file": "module-manufacturing/erp-mfg-service/src/test/java/app/erp/mfg/service/statemachine/TestErpMfgSubcontractOrderApprovalStateMachineMatrix.java",
+      "className": "app.erp.mfg.service.statemachine.TestErpMfgSubcontractOrderApprovalStateMachineMatrix",
+      "tc": "TC-MFG-0069",
+      "feat": [
+        "MFG-STATE-003"
+      ]
+    },
+    {
+      "file": "module-manufacturing/erp-mfg-service/src/test/java/app/erp/mfg/service/statemachine/TestErpMfgSubcontractOrderDocumentStateMachineMatrix.java",
+      "className": "app.erp.mfg.service.statemachine.TestErpMfgSubcontractOrderDocumentStateMachineMatrix",
+      "tc": "TC-MFG-0070",
+      "feat": [
+        "MFG-STATE-003"
+      ]
+    },
+    {
+      "file": "module-manufacturing/erp-mfg-service/src/test/java/app/erp/mfg/service/statemachine/TestErpMfgWorkOrderApprovalStateMachineMatrix.java",
+      "className": "app.erp.mfg.service.statemachine.TestErpMfgWorkOrderApprovalStateMachineMatrix",
+      "tc": "TC-MFG-0071",
+      "feat": [
+        "MFG-STATE-003"
+      ]
+    },
+    {
+      "file": "module-manufacturing/erp-mfg-service/src/test/java/app/erp/mfg/service/statemachine/TestErpMfgWorkOrderDocumentStateMachineMatrix.java",
+      "className": "app.erp.mfg.service.statemachine.TestErpMfgWorkOrderDocumentStateMachineMatrix",
+      "tc": "TC-MFG-0072",
+      "feat": [
+        "MFG-STATE-003"
+      ]
+    },
+    {
+      "file": "module-manufacturing/erp-mfg-service/src/test/java/app/erp/mfg/service/statemachine/TestErpStateMachineGuardTable.java",
+      "className": "app.erp.mfg.service.statemachine.TestErpStateMachineGuardTable",
+      "tc": "TC-MFG-0073",
+      "feat": [
+        "MFG-STATE-003"
+      ]
+    },
+    {
       "file": "module-master-data/erp-md-service/src/test/java/app/erp/md/service/TestErpMdDateRangePilots.java",
       "className": "app.erp.md.service.TestErpMdDateRangePilots",
       "tc": "TC-MD-0014",
@@ -1735,6 +3604,279 @@
       "tc": "TC-PUR-0081",
       "feat": [
         "PUR-STATE-005"
+      ]
+    },
+    {
+      "file": "module-quality/erp-qa-service/src/test/java/app/erp/qa/service/TestErpQaAcctDocProviderAccountKey.java",
+      "className": "app.erp.qa.service.TestErpQaAcctDocProviderAccountKey",
+      "tc": "TC-QA-0021",
+      "feat": [
+        "QA-INSPECTION-002"
+      ]
+    },
+    {
+      "file": "module-quality/erp-qa-service/src/test/java/app/erp/qa/service/TestErpQaBusinessCancelLinkage.java",
+      "className": "app.erp.qa.service.TestErpQaBusinessCancelLinkage",
+      "tc": "TC-QA-0022",
+      "feat": [
+        "QA-INSPECTION-002"
+      ]
+    },
+    {
+      "file": "module-quality/erp-qa-service/src/test/java/app/erp/qa/service/TestErpQaCriticalItemVeto.java",
+      "className": "app.erp.qa.service.TestErpQaCriticalItemVeto",
+      "tc": "TC-QA-0023",
+      "feat": [
+        "QA-INSPECTION-002"
+      ]
+    },
+    {
+      "file": "module-quality/erp-qa-service/src/test/java/app/erp/qa/service/TestErpQaEmployeeIdRowFilterIsolation.java",
+      "className": "app.erp.qa.service.TestErpQaEmployeeIdRowFilterIsolation",
+      "tc": "TC-QA-0024",
+      "feat": [
+        "QA-INSPECTION-002"
+      ]
+    },
+    {
+      "file": "module-quality/erp-qa-service/src/test/java/app/erp/qa/service/TestErpQaInspectionStateMachine.java",
+      "className": "app.erp.qa.service.TestErpQaInspectionStateMachine",
+      "tc": "TC-QA-0025",
+      "feat": [
+        "QA-INSPECTION-002",
+        "QA-STATE-003"
+      ]
+    },
+    {
+      "file": "module-quality/erp-qa-service/src/test/java/app/erp/qa/service/TestErpQaInspectionTemplateCrudSmoke.java",
+      "className": "app.erp.qa.service.TestErpQaInspectionTemplateCrudSmoke",
+      "tc": "TC-QA-0026",
+      "feat": [
+        "QA-INSPECTION-002"
+      ]
+    },
+    {
+      "file": "module-quality/erp-qa-service/src/test/java/app/erp/qa/service/TestErpQaInspectionTrigger.java",
+      "className": "app.erp.qa.service.TestErpQaInspectionTrigger",
+      "tc": "TC-QA-0027",
+      "feat": [
+        "QA-INSPECTION-002"
+      ]
+    },
+    {
+      "file": "module-quality/erp-qa-service/src/test/java/app/erp/qa/service/TestErpQaNcrCapaEndToEnd.java",
+      "className": "app.erp.qa.service.TestErpQaNcrCapaEndToEnd",
+      "tc": "TC-QA-0028",
+      "feat": [
+        "QA-STATE-003"
+      ]
+    },
+    {
+      "file": "module-quality/erp-qa-service/src/test/java/app/erp/qa/service/TestErpQaNcrPosting.java",
+      "className": "app.erp.qa.service.TestErpQaNcrPosting",
+      "tc": "TC-QA-0029",
+      "feat": [
+        "QA-STATE-003"
+      ]
+    },
+    {
+      "file": "module-quality/erp-qa-service/src/test/java/app/erp/qa/service/TestErpQaNcrUpgradeToRecallSeverity.java",
+      "className": "app.erp.qa.service.TestErpQaNcrUpgradeToRecallSeverity",
+      "tc": "TC-QA-0030",
+      "feat": [
+        "QA-STATE-003"
+      ]
+    },
+    {
+      "file": "module-quality/erp-qa-service/src/test/java/app/erp/qa/service/TestErpQaRecallE2E.java",
+      "className": "app.erp.qa.service.TestErpQaRecallE2E",
+      "tc": "TC-QA-0031",
+      "feat": [
+        "QA-STATE-003"
+      ]
+    },
+    {
+      "file": "module-quality/erp-qa-service/src/test/java/app/erp/qa/service/TestErpQaRecallLocateNotifyReturn.java",
+      "className": "app.erp.qa.service.TestErpQaRecallLocateNotifyReturn",
+      "tc": "TC-QA-0032",
+      "feat": [
+        "QA-STATE-003"
+      ]
+    },
+    {
+      "file": "module-quality/erp-qa-service/src/test/java/app/erp/qa/service/TestErpQaRecallStateMachine.java",
+      "className": "app.erp.qa.service.TestErpQaRecallStateMachine",
+      "tc": "TC-QA-0033",
+      "feat": [
+        "QA-STATE-003"
+      ]
+    },
+    {
+      "file": "module-quality/erp-qa-service/src/test/java/app/erp/qa/service/dashboard/TestErpQaDashboard.java",
+      "className": "app.erp.qa.service.dashboard.TestErpQaDashboard",
+      "tc": "TC-QA-0034",
+      "feat": [
+        "QA-DASHBOARD-001"
+      ]
+    },
+    {
+      "file": "module-quality/erp-qa-service/src/test/java/app/erp/qa/service/dashboard/TestErpQaDashboardSpc.java",
+      "className": "app.erp.qa.service.dashboard.TestErpQaDashboardSpc",
+      "tc": "TC-QA-0035",
+      "feat": [
+        "QA-DASHBOARD-001"
+      ]
+    },
+    {
+      "file": "module-quality/erp-qa-service/src/test/java/app/erp/qa/service/dashboard/TestErpQaDashboardSpcChart.java",
+      "className": "app.erp.qa.service.dashboard.TestErpQaDashboardSpcChart",
+      "tc": "TC-QA-0036",
+      "feat": [
+        "QA-DASHBOARD-001"
+      ]
+    },
+    {
+      "file": "module-quality/erp-qa-service/src/test/java/app/erp/qa/service/posting/TestQaPostingFaultInjection.java",
+      "className": "app.erp.qa.service.posting.TestQaPostingFaultInjection",
+      "tc": "TC-QA-0037",
+      "feat": [
+        "QA-STATE-003"
+      ]
+    },
+    {
+      "file": "module-quality/erp-qa-service/src/test/java/app/erp/qa/service/report/TestErpQaReportRendering.java",
+      "className": "app.erp.qa.service.report.TestErpQaReportRendering",
+      "tc": "TC-QA-0038",
+      "feat": [
+        "QA-DASHBOARD-001"
+      ]
+    },
+    {
+      "file": "module-quality/erp-qa-service/src/test/java/app/erp/qa/service/spc/TestErpQaSpcAttributesControlLimit.java",
+      "className": "app.erp.qa.service.spc.TestErpQaSpcAttributesControlLimit",
+      "tc": "TC-QA-0039",
+      "feat": [
+        "QA-INSPECTION-002"
+      ]
+    },
+    {
+      "file": "module-quality/erp-qa-service/src/test/java/app/erp/qa/service/spc/TestErpQaSpcAttributesSampling.java",
+      "className": "app.erp.qa.service.spc.TestErpQaSpcAttributesSampling",
+      "tc": "TC-QA-0040",
+      "feat": [
+        "QA-INSPECTION-002"
+      ]
+    },
+    {
+      "file": "module-quality/erp-qa-service/src/test/java/app/erp/qa/service/spc/TestErpQaSpcCapability.java",
+      "className": "app.erp.qa.service.spc.TestErpQaSpcCapability",
+      "tc": "TC-QA-0041",
+      "feat": [
+        "QA-INSPECTION-002"
+      ]
+    },
+    {
+      "file": "module-quality/erp-qa-service/src/test/java/app/erp/qa/service/spc/TestErpQaSpcOutOfControl.java",
+      "className": "app.erp.qa.service.spc.TestErpQaSpcOutOfControl",
+      "tc": "TC-QA-0042",
+      "feat": [
+        "QA-INSPECTION-002"
+      ]
+    },
+    {
+      "file": "module-quality/erp-qa-service/src/test/java/app/erp/qa/service/spc/TestErpQaSpcSampling.java",
+      "className": "app.erp.qa.service.spc.TestErpQaSpcSampling",
+      "tc": "TC-QA-0043",
+      "feat": [
+        "QA-INSPECTION-002"
+      ]
+    },
+    {
+      "file": "module-quality/erp-qa-service/src/test/java/app/erp/qa/service/spc/TestErpQaSpcSamplingBatchFaultIsolation.java",
+      "className": "app.erp.qa.service.spc.TestErpQaSpcSamplingBatchFaultIsolation",
+      "tc": "TC-QA-0044",
+      "feat": [
+        "QA-INSPECTION-002"
+      ]
+    },
+    {
+      "file": "module-quality/erp-qa-service/src/test/java/app/erp/qa/service/spc/TestErpQaSpcSamplingEvaluateBatch.java",
+      "className": "app.erp.qa.service.spc.TestErpQaSpcSamplingEvaluateBatch",
+      "tc": "TC-QA-0045",
+      "feat": [
+        "QA-INSPECTION-002"
+      ]
+    },
+    {
+      "file": "module-quality/erp-qa-service/src/test/java/app/erp/qa/service/spc/TestSpcCapabilityFormulas.java",
+      "className": "app.erp.qa.service.spc.TestSpcCapabilityFormulas",
+      "tc": "TC-QA-0046",
+      "feat": [
+        "QA-INSPECTION-002"
+      ]
+    },
+    {
+      "file": "module-quality/erp-qa-service/src/test/java/app/erp/qa/service/spc/TestSpcRuleEnginePure.java",
+      "className": "app.erp.qa.service.spc.TestSpcRuleEnginePure",
+      "tc": "TC-QA-0047",
+      "feat": [
+        "QA-INSPECTION-002"
+      ]
+    },
+    {
+      "file": "module-quality/erp-qa-service/src/test/java/app/erp/qa/service/spc/TestSpcStatistics.java",
+      "className": "app.erp.qa.service.spc.TestSpcStatistics",
+      "tc": "TC-QA-0048",
+      "feat": [
+        "QA-INSPECTION-002"
+      ]
+    },
+    {
+      "file": "module-quality/erp-qa-service/src/test/java/app/erp/qa/service/statemachine/TestErpQaInspectionApprovalStateMachineMatrix.java",
+      "className": "app.erp.qa.service.statemachine.TestErpQaInspectionApprovalStateMachineMatrix",
+      "tc": "TC-QA-0049",
+      "feat": [
+        "QA-STATE-003"
+      ]
+    },
+    {
+      "file": "module-quality/erp-qa-service/src/test/java/app/erp/qa/service/statemachine/TestErpQaInspectionResultStateMachineMatrix.java",
+      "className": "app.erp.qa.service.statemachine.TestErpQaInspectionResultStateMachineMatrix",
+      "tc": "TC-QA-0050",
+      "feat": [
+        "QA-STATE-003"
+      ]
+    },
+    {
+      "file": "module-quality/erp-qa-service/src/test/java/app/erp/qa/service/statemachine/TestErpQaNonConformanceStateMachineMatrix.java",
+      "className": "app.erp.qa.service.statemachine.TestErpQaNonConformanceStateMachineMatrix",
+      "tc": "TC-QA-0051",
+      "feat": [
+        "QA-STATE-003"
+      ]
+    },
+    {
+      "file": "module-quality/erp-qa-service/src/test/java/app/erp/qa/service/statemachine/TestErpQaRecallApprovalStateMachineMatrix.java",
+      "className": "app.erp.qa.service.statemachine.TestErpQaRecallApprovalStateMachineMatrix",
+      "tc": "TC-QA-0052",
+      "feat": [
+        "QA-STATE-003"
+      ]
+    },
+    {
+      "file": "module-quality/erp-qa-service/src/test/java/app/erp/qa/service/statemachine/TestErpQaRecallStateMachineMatrix.java",
+      "className": "app.erp.qa.service.statemachine.TestErpQaRecallStateMachineMatrix",
+      "tc": "TC-QA-0053",
+      "feat": [
+        "QA-STATE-003"
+      ]
+    },
+    {
+      "file": "module-quality/erp-qa-service/src/test/java/app/erp/qa/service/statemachine/TestErpStateMachineGuardTable.java",
+      "className": "app.erp.qa.service.statemachine.TestErpStateMachineGuardTable",
+      "tc": "TC-QA-0054",
+      "feat": [
+        "QA-STATE-003"
       ]
     },
     {

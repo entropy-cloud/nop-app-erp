@@ -1,4 +1,6 @@
 package app.erp.ast.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.ast.dao.entity.ErpAstAsset;
 import app.erp.ast.dao.entity.ErpAstDisposal;
@@ -46,6 +48,9 @@ import static org.junit.jupiter.api.Assertions.assertNull;
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE,
         testBeansFile = "/erp/ast/beans/test-mock-mnt.beans.xml")
+@TestCase("TC-AST-0028")
+@Feature("AST-STATE-004")
+@Feature("AST-MAINTENANCE-003")
 public class TestErpAstDisposalEquipmentLinkage extends JunitAutoTestCase {
 
     @Inject

@@ -1,4 +1,6 @@
 package app.erp.hr.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.hr.biz.IErpHrLeaveRequestBiz;
 import app.erp.hr.biz.IErpHrShiftAssignmentBiz;
@@ -47,6 +49,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-HR-0026")
+@Feature("HR-LEAVE-007")
 public class TestErpHrLeaveEngine extends JunitAutoTestCase {
 
     private static final IServiceContext CTX = new ServiceContextImpl();

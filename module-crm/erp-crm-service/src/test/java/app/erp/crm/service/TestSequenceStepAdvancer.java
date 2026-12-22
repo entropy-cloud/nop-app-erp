@@ -1,4 +1,6 @@
 package app.erp.crm.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.crm.dao.entity.ErpCrmEvent;
 import app.erp.crm.dao.entity.ErpCrmLeadSequenceProgress;
@@ -26,6 +28,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * <p>覆盖：各 completionCondition 满足/不满足、末步完成、autoCreateEvent 建下一步、EMAIL_* 降级、
  * TASK 字典口径映射、非法状态拒绝。
  */
+@TestCase("TC-CRM-0030")
+@Feature("CRM-SEQUENCE-007")
 public class TestSequenceStepAdvancer extends BaseTestCase {
 
     private final SequenceStepAdvancer advancer = new SequenceStepAdvancer();

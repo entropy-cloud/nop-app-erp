@@ -1,4 +1,6 @@
 package app.erp.crm.service.job;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.crm.dao.entity.ErpCrmLead;
 import app.erp.crm.dao.entity.ErpCrmLeadScore;
@@ -51,6 +53,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-CRM-0033")
+@Feature("CRM-LEAD_SCORE-004")
 public class TestErpCrmLeadScoringRecalcJob extends JunitAutoTestCase {
     static final String ORG_ID = "1601";
     static final String SCORE_CONFIG_ID = "6201";

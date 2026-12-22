@@ -1,4 +1,6 @@
 package app.erp.inv.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.inv.biz.IErpInvReservationBiz;
 import app.erp.inv.biz.ReservationConsumeLine;
@@ -56,6 +58,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-INV-0034")
+@Feature("INV-RESERVATION-012")
 public class TestErpInvReservationWriteApi extends JunitBaseTestCase {
 
     static final String ORG_ID = "10101";

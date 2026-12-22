@@ -1,4 +1,6 @@
 package app.erp.hr.service.job;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.hr.biz.IErpHrDepartmentBiz;
 import app.erp.hr.biz.IErpHrEmployeeBiz;
@@ -58,6 +60,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-HR-0041")
+@Feature("HR-LEAVE-007")
 public class TestErpHrLeaveApproverTimeoutJob extends JunitAutoTestCase {
 
     @RegisterExtension

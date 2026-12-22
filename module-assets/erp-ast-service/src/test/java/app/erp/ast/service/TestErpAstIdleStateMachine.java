@@ -1,4 +1,6 @@
 package app.erp.ast.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.ast.biz.IErpAstAssetBiz;
 import app.erp.ast.biz.IErpAstDepreciationScheduleBiz;
@@ -48,6 +50,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-AST-0031")
+@Feature("AST-STATE-004")
 public class TestErpAstIdleStateMachine extends JunitAutoTestCase {
 
     @RegisterExtension

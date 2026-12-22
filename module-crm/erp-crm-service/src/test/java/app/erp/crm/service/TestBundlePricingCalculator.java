@@ -1,4 +1,6 @@
 package app.erp.crm.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.crm.dao.entity.ErpCrmBundlePricing;
 import app.erp.crm.dao.entity.ErpCrmBundlePricingLine;
@@ -19,6 +21,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  *
  * <p>覆盖：PERCENTAGE/FIXED 折扣、bundleAmount 覆盖、空行处理。
  */
+@TestCase("TC-CRM-0009")
+@Feature("CRM-CPQ-001")
 public class TestBundlePricingCalculator extends BaseTestCase {
 
     private final BundlePricingCalculator calculator = new BundlePricingCalculator();

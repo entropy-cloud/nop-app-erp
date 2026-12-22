@@ -1,4 +1,6 @@
 package app.erp.qa.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import io.nop.api.core.annotations.autotest.NopTestConfig;
 import io.nop.api.core.annotations.core.OptionalBoolean;
@@ -31,6 +33,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-QA-0026")
+@Feature("QA-INSPECTION-002")
 public class TestErpQaInspectionTemplateCrudSmoke extends JunitAutoTestCase {
 
     @Inject

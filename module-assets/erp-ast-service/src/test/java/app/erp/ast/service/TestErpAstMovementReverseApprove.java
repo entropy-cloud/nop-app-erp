@@ -1,4 +1,6 @@
 package app.erp.ast.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.ast.dao.entity.ErpAstAsset;
 import app.erp.ast.dao.entity.ErpAstMovement;
@@ -36,6 +38,8 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-AST-0036")
+@Feature("AST-STATE-004")
 public class TestErpAstMovementReverseApprove extends JunitAutoTestCase {
 
     static final String ORG_ID = "1";

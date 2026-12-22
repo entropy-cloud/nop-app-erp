@@ -1,4 +1,6 @@
 package app.erp.inv.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.inv.service.costing.StandardCostResolver;
 import app.erp.mfg.dao.entity.ErpMfgCostRollup;
@@ -34,6 +36,8 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-INV-0035")
+@Feature("INV-LEDGER-002")
 public class TestErpInvResolverRawValueAfterReadPathMasking extends JunitAutoTestCase {
 
     private static final String MATERIAL_ID = "3401";

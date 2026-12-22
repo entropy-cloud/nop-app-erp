@@ -1,4 +1,6 @@
 package app.erp.mfg.service.statemachine;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.common.test.StateMachineGuardTableHarness;
 import app.erp.mfg.service.ErpMfgConstants;
@@ -15,6 +17,8 @@ import java.util.Map;
  * 缺省 service Constants）+ 轴前缀过滤 + 输出路径 {@code target/guard-table/d-mfg.json}。
  * Bean 清单按 main 源码 find *StateMachine.java 实测登记，非报告转抄。
  */
+@TestCase("TC-MFG-0073")
+@Feature("MFG-STATE-003")
 public class TestErpStateMachineGuardTable {
 
     @Test

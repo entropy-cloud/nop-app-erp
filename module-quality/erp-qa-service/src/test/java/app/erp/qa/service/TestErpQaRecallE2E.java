@@ -1,4 +1,6 @@
 package app.erp.qa.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.inv.dao.entity.ErpInvBatch;
 import app.erp.inv.dao.entity.ErpInvStockMove;
@@ -55,6 +57,8 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE,
         testBeansFile = "/erp/qa/beans/test-mock-sales.beans.xml")
+@TestCase("TC-QA-0031")
+@Feature("QA-STATE-003")
 public class TestErpQaRecallE2E extends JunitAutoTestCase {
 
     @RegisterExtension

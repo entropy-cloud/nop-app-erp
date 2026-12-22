@@ -1,4 +1,6 @@
 package app.erp.ast.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.ast.biz.IErpAstValueAdjustmentBiz;
 import app.erp.ast.dao.entity.ErpAstAsset;
@@ -41,6 +43,9 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-AST-0039")
+@Feature("AST-CARD-005")
+@Feature("AST-STATE-004")
 public class TestErpAstValueAdjustment extends JunitAutoTestCase {
 
     private static final IServiceContext CTX = new ServiceContextImpl();

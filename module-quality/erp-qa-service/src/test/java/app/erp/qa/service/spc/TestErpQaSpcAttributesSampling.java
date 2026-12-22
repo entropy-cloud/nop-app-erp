@@ -1,4 +1,6 @@
 package app.erp.qa.service.spc;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.qa.biz.IErpQaSpcChartBiz;
 import app.erp.qa.dao.entity.ErpQaInspection;
@@ -41,6 +43,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-QA-0040")
+@Feature("QA-INSPECTION-002")
 public class TestErpQaSpcAttributesSampling extends JunitAutoTestCase {
 
     static final String MATERIAL_ID = "7701";

@@ -1,4 +1,6 @@
 package app.erp.ast.service.posting;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.ast.dao.entity.ErpAstAsset;
 import app.erp.ast.dao.entity.ErpAstDepreciationSchedule;
@@ -25,6 +27,9 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * <p>纯单元测试：{@code orgId=null} 跳过 {@code AcctSchemaResolver}；{@code category=null} 使科目解析回退默认值（不触及 daoProvider）。
  * 恢复路径：告警 + 期末前置检查兜底（{@code ErpAstDepreciationSchedule} posted=false 扫描阻断结账）。
  */
+@TestCase("TC-AST-0041")
+@Feature("AST-MAINTENANCE-003")
+@Feature("AST-DEPRECIATION-001")
 public class TestAstPostingFaultInjection {
 
     @Test

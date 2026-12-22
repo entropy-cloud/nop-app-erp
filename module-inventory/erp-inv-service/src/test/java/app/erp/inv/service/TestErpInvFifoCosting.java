@@ -1,4 +1,6 @@
 package app.erp.inv.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.inv.dao.entity.ErpInvCostLayer;
 import app.erp.inv.dao.entity.ErpInvStockBalance;
@@ -43,6 +45,8 @@ import static org.junit.jupiter.api.Assertions.fail;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-INV-0023")
+@Feature("INV-LEDGER-002")
 public class TestErpInvFifoCosting extends JunitAutoTestCase {
 
     @RegisterExtension

@@ -1,4 +1,6 @@
 package app.erp.crm.service.statemachine;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.crm.service.ErpCrmConstants;
 import app.erp.crm.service.ErpCrmErrors;
@@ -26,6 +28,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-CRM-0035")
+@Feature("CRM-EVENT-010")
 public class TestErpCrmEventStateMachineBaselineIoC extends JunitAutoTestCase {
 
     @Inject

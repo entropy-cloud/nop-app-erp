@@ -1,4 +1,6 @@
 package app.erp.inv.service.posting;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.fin.biz.IErpFinVoucherBiz;
 import app.erp.fin.dao.PostingEvent;
@@ -34,6 +36,8 @@ import static org.junit.jupiter.api.Assertions.assertNull;
  * <p>范式对齐 R1.16 {@code TestDepreciationPostingFailureAlert}（无 Mockito，Proxy/子类桩直调）。注：{@code InvPosting}
  * 移动单悬挂已由 {@code TestErpInvPosting.testPostingFailureLeavesMoveDonePostedFalse} 覆盖，不在本计划范围。
  */
+@TestCase("TC-INV-0054")
+@Feature("INV-MOVE-001")
 public class TestErpInvPostingDispatcherFailureHangs {
 
     /** Proxy 桩 IErpFinVoucherBiz：post 抛 NopException 模拟财务过账引擎宕机（其它方法返回默认值）。 */

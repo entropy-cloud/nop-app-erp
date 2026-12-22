@@ -29,7 +29,7 @@ audit-rounds: 0
 - [x] WI8 复杂业务用例文档模板与首批试点：定义外部视角模板（角色、前置数据、入口、步骤、可观察期望、清理、复测频率、自动化/录屏指针、关联 issue、评审状态），在 fin/sal/pur 选高价值用例试点 (Owner: `docs/design/use-case-authoring-guide.md`; Deliverable: `docs/design/test-case-authoring-guide.md` + `docs/testing/cases/{fin,sal,pur}.test-cases.md`; deps: WI6)
 - [x] WI9 UC/US 遗产归并与引用完整性：保留既有 UC/US 编号不重排，建立到 FEAT/TC 的 crosswalk，修正未定义引用、错误命名空间与孤儿用例；旧编号只 deprecated 不删除 (Owner: `docs/design/use-case-authoring-guide.md`; Deliverable: `docs/testing/use-case-crosswalk.yaml` + `tools/check-use-case-refs.mjs`; deps: WI6)
 - [x] WI23 Java 存量测试注解回溯 A（fin/pur/sal/md/notify/common-service/common-test）：每个测试类落 `@TestCase` + `@Feature` 或登记豁免，批末零 uncovered (Owner: `docs/guides/test-metadata.md`; Deliverable: 批次注解 + 登记表条目; deps: WI7)
-- [ ] WI24 Java 存量测试注解回溯 B（mfg/inv/ast/hr/qa/crm/aps）：口径同 WI23 (Owner: `docs/guides/test-metadata.md`; Deliverable: 批次注解 + 登记表条目; deps: WI7)
+- [x] WI24 Java 存量测试注解回溯 B（mfg/inv/ast/hr/qa/crm/aps）：口径同 WI23 (Owner: `docs/guides/test-metadata.md`; Deliverable: 批次注解 + 登记表条目; deps: WI7)
 - [ ] WI25 Java 存量测试注解回溯 C（app-erp-all/prj/ct/mnt/cs/drp/log/b2b）+ 零缺口收口：口径同 WI23，并以严格模式证明全体测试有 TC 或豁免 (Owner: `docs/guides/test-metadata.md`; Deliverable: 批次注解 + 零缺口证明; deps: WI7)
 
 ### M4 — E2E 证据、录屏与报告

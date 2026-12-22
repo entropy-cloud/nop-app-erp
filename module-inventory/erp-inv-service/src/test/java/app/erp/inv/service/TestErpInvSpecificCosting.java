@@ -1,4 +1,6 @@
 package app.erp.inv.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.inv.dao.entity.ErpInvCostLayer;
 import app.erp.inv.dao.entity.ErpInvStockLedger;
@@ -41,6 +43,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-INV-0039")
+@Feature("INV-LEDGER-002")
 public class TestErpInvSpecificCosting extends JunitAutoTestCase {
 
     static final String ORG_ID = "1201";

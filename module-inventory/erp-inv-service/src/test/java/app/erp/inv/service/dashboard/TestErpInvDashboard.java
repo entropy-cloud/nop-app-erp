@@ -1,4 +1,6 @@
 package app.erp.inv.service.dashboard;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.inv.dao.entity.ErpInvBatch;
 import app.erp.inv.dao.entity.ErpInvStockBalance;
@@ -37,6 +39,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-INV-0050")
+@Feature("INV-DASHBOARD-008")
 public class TestErpInvDashboard extends JunitAutoTestCase {
 
     @RegisterExtension

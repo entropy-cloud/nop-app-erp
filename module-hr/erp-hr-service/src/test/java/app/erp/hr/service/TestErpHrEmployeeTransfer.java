@@ -1,4 +1,6 @@
 package app.erp.hr.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.hr.biz.IErpHrEmployeeBiz;
 import app.erp.hr.dao.entity.ErpHrDepartment;
@@ -45,6 +47,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-HR-0025")
+@Feature("HR-EMPLOYEE-002")
 public class TestErpHrEmployeeTransfer extends JunitAutoTestCase {
 
     private static final IServiceContext CTX = new ServiceContextImpl();

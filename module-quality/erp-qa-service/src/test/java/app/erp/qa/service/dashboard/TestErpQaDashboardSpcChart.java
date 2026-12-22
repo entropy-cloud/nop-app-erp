@@ -1,4 +1,6 @@
 package app.erp.qa.service.dashboard;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.qa.dao.entity.ErpQaSpcChart;
 import app.erp.qa.dao.entity.ErpQaSpcSample;
@@ -35,6 +37,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-QA-0036")
+@Feature("QA-DASHBOARD-001")
 public class TestErpQaDashboardSpcChart extends JunitAutoTestCase {
 
     private static final IServiceContext CTX = new ServiceContextImpl();

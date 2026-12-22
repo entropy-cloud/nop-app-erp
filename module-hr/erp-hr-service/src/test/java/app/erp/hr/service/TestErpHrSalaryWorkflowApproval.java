@@ -1,4 +1,6 @@
 package app.erp.hr.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.hr.dao.entity.ErpHrSalary;
 import io.nop.api.core.annotations.autotest.NopTestConfig;
@@ -35,6 +37,8 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-HR-0032")
+@Feature("HR-PAYROLL-001")
 public class TestErpHrSalaryWorkflowApproval extends JunitAutoTestCase {
 
     static final String EMPLOYEE_ID = "8001";

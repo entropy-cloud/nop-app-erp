@@ -1,4 +1,6 @@
 package app.erp.aps.service.statemachine;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.aps.service.ErpApsConstants;
 import app.erp.aps.service.ErpApsErrors;
@@ -26,6 +28,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-APS-0022")
+@Feature("APS-OPERATION_ORDER-002")
 public class TestErpApsOperationOrderStateMachineBaselineIoC extends JunitAutoTestCase {
 
     @Inject

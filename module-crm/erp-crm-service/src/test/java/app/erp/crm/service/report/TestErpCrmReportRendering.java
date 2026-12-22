@@ -1,4 +1,6 @@
 package app.erp.crm.service.report;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.crm.dao.entity.ErpCrmForecast;
 import app.erp.crm.dao.entity.ErpCrmForecastLine;
@@ -35,6 +37,9 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-CRM-0034")
+@Feature("CRM-FUNNEL-005")
+@Feature("CRM-FORECAST-006")
 public class TestErpCrmReportRendering extends JunitAutoTestCase {
 
     private static final io.nop.core.context.IServiceContext CTX = new io.nop.core.context.ServiceContextImpl();

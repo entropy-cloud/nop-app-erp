@@ -1,4 +1,6 @@
 package app.erp.inv.service.processor;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.inv.dao.entity.ErpInvLandedCost;
 import app.erp.inv.service.ErpInvConstants;
@@ -56,6 +58,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-INV-0056")
+@Feature("INV-LANDED_COST-010")
 public class TestErpInvLandedCostAllocatedGuard extends JunitAutoTestCase {
 
     @Inject

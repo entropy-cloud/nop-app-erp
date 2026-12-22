@@ -1,4 +1,6 @@
 package app.erp.qa.service.spc;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.qa.service.ErpQaConstants;
 import org.junit.jupiter.api.Test;
@@ -14,6 +16,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  *
  * <p>{@link SpcCapabilityCalculator} 的 Cp/Cpk/Cpm 公式与 capabilityLevel 分档为静态纯函数，独立单测无 DB 依赖。
  */
+@TestCase("TC-QA-0046")
+@Feature("QA-INSPECTION-002")
 public class TestSpcCapabilityFormulas {
 
     private static final BigDecimal USL = new BigDecimal("13");

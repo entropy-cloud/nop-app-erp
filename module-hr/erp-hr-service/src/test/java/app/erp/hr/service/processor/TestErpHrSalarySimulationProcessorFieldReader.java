@@ -1,4 +1,6 @@
 package app.erp.hr.service.processor;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.hr.dao.entity.ErpHrSalary;
 import org.junit.jupiter.api.Test;
@@ -13,6 +15,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * 同患派生字段 default-ZERO 缺陷（adjustItem/convertToFormal/applyBatchAdjustment 消费面），
  * 与 BizModel 副本同步修（plan 2026-09-11-1530-1 Phase 2 单源收敛）。
  */
+@TestCase("TC-HR-0045")
+@Feature("HR-PAYROLL_SIM-006")
 public class TestErpHrSalarySimulationProcessorFieldReader {
 
     /** 与 ErpHrSalarySimulationBizModel.SALARY_ITEM_CODES 13 项保持一致（跨包不可见故内联）。 */

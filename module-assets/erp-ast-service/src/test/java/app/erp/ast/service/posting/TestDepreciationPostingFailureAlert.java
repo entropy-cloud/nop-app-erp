@@ -1,4 +1,6 @@
 package app.erp.ast.service.posting;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.ast.dao.entity.ErpAstAsset;
 import app.erp.ast.dao.entity.ErpAstAssetCategory;
@@ -23,6 +25,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * <p>单元测试直接构造 dispatcher + Proxy 桩 notificationBiz，验证告警派发而非端到端 GL 故障（与 mfg
  * TestErpMfgVarianceAlert 的端到端范式互补——这里聚焦 catch-swallow→告警 闭环的 dispatchFailureAlert 路径）。
  */
+@TestCase("TC-AST-0042")
+@Feature("AST-DEPRECIATION-001")
 public class TestDepreciationPostingFailureAlert {
 
     @SuppressWarnings("unchecked")

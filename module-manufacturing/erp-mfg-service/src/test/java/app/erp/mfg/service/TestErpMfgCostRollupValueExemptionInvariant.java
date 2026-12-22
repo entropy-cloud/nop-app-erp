@@ -1,4 +1,6 @@
 package app.erp.mfg.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.mfg.service.bom.BomExpander;
 import app.erp.mfg.service.costing.CostRollupService;
@@ -37,6 +39,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * IOrmTemplate session-context 等非常规向量（CostRollupService 类级 Javadoc 文本约束更宽，守卫为
  * 最佳effort 拦截）。
  */
+@TestCase("TC-MFG-0030")
+@Feature("MFG-VARIANCE-002")
 public class TestErpMfgCostRollupValueExemptionInvariant extends BaseTestCase {
 
     private static final Set<String> FORBIDDEN_FQNS = Set.of(

@@ -1,4 +1,6 @@
 package app.erp.qa.service.spc;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import org.junit.jupiter.api.Test;
 
@@ -19,6 +21,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  *
  * <p>{@link Statistics} 为纯函数，独立单测无 DB 依赖。
  */
+@TestCase("TC-QA-0048")
+@Feature("QA-INSPECTION-002")
 public class TestSpcStatistics {
 
     @Test

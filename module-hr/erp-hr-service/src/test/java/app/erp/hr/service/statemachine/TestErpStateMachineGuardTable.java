@@ -1,4 +1,6 @@
 package app.erp.hr.service.statemachine;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.common.test.StateMachineGuardTableHarness;
 import app.erp.hr.service.ErpHrConstants;
@@ -15,6 +17,10 @@ import java.util.Map;
  * 缺省 service Constants）+ 轴前缀过滤 + 输出路径 {@code target/guard-table/d-hr.json}。
  * Bean 清单按 main 源码 find *StateMachine.java 实测登记，非报告转抄。
  */
+@TestCase("TC-HR-0056")
+@Feature("HR-PAYROLL-001")
+@Feature("HR-LEAVE-007")
+@Feature("HR-EMPLOYEE-002")
 public class TestErpStateMachineGuardTable {
 
     @Test

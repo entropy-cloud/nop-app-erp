@@ -1,4 +1,6 @@
 package app.erp.inv.service.posting;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.fin.service.posting.VoucherPostedEvent;
 import app.erp.inv.dao.entity.ErpInvStockMove;
@@ -28,6 +30,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-INV-0055")
+@Feature("INV-MOVE-001")
 public class TestInvPostedListenerWriteback extends JunitAutoTestCase {
 
     private static final IServiceContext CTX = new ServiceContextImpl();

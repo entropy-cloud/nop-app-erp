@@ -1,4 +1,6 @@
 package app.erp.ast.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.ast.dao.entity.ErpAstAsset;
 import app.erp.ast.dao.entity.ErpAstAssetCapitalization;
@@ -49,6 +51,9 @@ import io.nop.core.context.ServiceContextImpl;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-AST-0022")
+@Feature("AST-CARD-005")
+@Feature("AST-DEPRECIATION-001")
 public class TestErpAstCapitalization extends JunitAutoTestCase {
 
     @Inject

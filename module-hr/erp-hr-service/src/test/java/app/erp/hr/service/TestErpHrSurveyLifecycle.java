@@ -1,4 +1,6 @@
 package app.erp.hr.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.hr.biz.IErpHrSurveyBiz;
 import app.erp.hr.biz.IErpHrSurveyQuestionBiz;
@@ -69,6 +71,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-HR-0035")
+@Feature("HR-SURVEY-003")
 public class TestErpHrSurveyLifecycle extends JunitAutoTestCase {
 
     @RegisterExtension

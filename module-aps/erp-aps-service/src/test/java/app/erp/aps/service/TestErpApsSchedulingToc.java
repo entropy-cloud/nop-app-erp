@@ -1,4 +1,6 @@
 package app.erp.aps.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.aps.service.scheduling.ApsBottleneckDetector;
 import app.erp.aps.service.scheduling.ApsSchedulingRequest;
@@ -42,6 +44,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-APS-0019")
+@Feature("APS-CONSTRAINT-003")
 public class TestErpApsSchedulingToc extends JunitAutoTestCase {
 
     @Inject

@@ -1,4 +1,6 @@
 package app.erp.qa.service.posting;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.common.test.FaultInjectionStubs;
 import app.erp.qa.dao.entity.ErpQaNonConformance;
@@ -25,6 +27,8 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
  *
  * <p>纯单元测试：{@code materialId=null} 使 {@code resolveStockBalance} 直接返回 null（不触及 daoProvider）。
  */
+@TestCase("TC-QA-0037")
+@Feature("QA-STATE-003")
 public class TestQaPostingFaultInjection {
 
     @Test

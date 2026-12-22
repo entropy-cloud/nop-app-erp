@@ -1,4 +1,6 @@
 package app.erp.mfg.service.statemachine;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.mfg.service.ErpMfgConstants;
 import app.erp.mfg.service.ErpMfgErrors;
@@ -39,6 +41,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
 @NopTestProperty(name = "nop.core.vfs.delta-layer-ids", value = "test-mfg-delta")
+@TestCase("TC-MFG-0064")
+@Feature("MFG-STATE-003")
 public class TestErpMfgForecastStateMachineDeltaOverride extends JunitAutoTestCase {
 
     /**

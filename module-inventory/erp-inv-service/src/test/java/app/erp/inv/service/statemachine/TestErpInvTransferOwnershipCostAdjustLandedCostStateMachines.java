@@ -1,4 +1,6 @@
 package app.erp.inv.service.statemachine;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.inv.dao.constants.ErpInvDocStatus;
 import app.erp.inv.service.ErpInvConstants;
@@ -40,6 +42,10 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * DRAFT/CONFIRMED/DONE/CANCELLED；OwnershipTransfer 用独立 dict {@code erp-inv/ownership-transfer-status}
  * （值相同 DRAFT/CONFIRMED/DONE/CANCELLED，常量 {@code OWNERSHIP_TRANSFER_STATUS_*} 非 {@code DOC_STATUS_*}）。
  */
+@TestCase("TC-INV-0063")
+@Feature("INV-STATE-011")
+@Feature("INV-TRANSFER-004")
+@Feature("INV-LANDED_COST-010")
 public class TestErpInvTransferOwnershipCostAdjustLandedCostStateMachines {
 
     // erp-inv/move-status 字典四态（TransferOrder/CostAdjust/LandedCost 共享）

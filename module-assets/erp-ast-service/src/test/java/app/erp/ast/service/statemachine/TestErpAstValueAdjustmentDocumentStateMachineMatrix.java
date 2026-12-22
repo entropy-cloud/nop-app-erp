@@ -1,4 +1,6 @@
 package app.erp.ast.service.statemachine;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.ast.service.ErpAstConstants;
 import app.erp.ast.service.ErpAstErrors;
@@ -39,6 +41,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  *
  * <p>Bean 严格无状态，直接 {@code new} 实例化测试，无需 IoC 容器。
  */
+@TestCase("TC-AST-0060")
+@Feature("AST-STATE-004")
 public class TestErpAstValueAdjustmentDocumentStateMachineMatrix {
 
     private static final List<String> ALL_DOC_STATUSES = Arrays.asList(

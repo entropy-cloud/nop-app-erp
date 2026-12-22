@@ -1,4 +1,6 @@
 package app.erp.aps.service.processor;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.aps.dao.entity.ErpApsConstraint;
 import app.erp.aps.dao.entity.ErpApsSchedule;
@@ -24,6 +26,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-APS-0021")
+@Feature("APS-CONSTRAINT-003")
 public class TestErpApsHorizonConstraintLoad extends JunitAutoTestCase {
 
     private static final String MACHINE = "900";

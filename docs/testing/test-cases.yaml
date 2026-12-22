@@ -48,6 +48,171 @@ testCases:
     owner: aps
     issue: []
     status: active
+  - id: TC-APS-0008
+    features:
+      - APS-ROUTING-005
+      - APS-SCHEDULING-001
+    type: integration
+    automation: automated
+    owner: aps
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpApsAlternativeRouting'
+  - id: TC-APS-0009
+    features:
+      - APS-DISPATCH-006
+    type: integration
+    automation: automated
+    owner: aps
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpApsAutoDispatch'
+  - id: TC-APS-0010
+    features:
+      - APS-SCHEDULING-001
+    type: integration
+    automation: automated
+    owner: aps
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpApsBatchScheduleIsolation'
+  - id: TC-APS-0011
+    features:
+      - APS-CONSTRAINT-003
+      - APS-SCHEDULING-001
+    type: integration
+    automation: automated
+    owner: aps
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpApsCapacityReservation'
+  - id: TC-APS-0012
+    features:
+      - APS-SCHEDULING-001
+    type: integration
+    automation: automated
+    owner: aps
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpApsCrossDomainIntegration'
+  - id: TC-APS-0013
+    features:
+      - APS-ATP-004
+    type: integration
+    automation: automated
+    owner: aps
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpApsDemandPlanning'
+  - id: TC-APS-0014
+    features:
+      - APS-OPERATION_ORDER-002
+    type: integration
+    automation: automated
+    owner: aps
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpApsOperationOrderCrudSmoke'
+  - id: TC-APS-0015
+    features:
+      - APS-OPERATION_ORDER-002
+    type: integration
+    automation: automated
+    owner: aps
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpApsOperationOrderStateGuards'
+  - id: TC-APS-0016
+    features:
+      - APS-SCHEDULING-001
+    type: integration
+    automation: automated
+    owner: aps
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpApsPublicActionCoverage'
+  - id: TC-APS-0017
+    features:
+      - APS-SCHEDULING-001
+    type: integration
+    automation: automated
+    owner: aps
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpApsScheduleManagement'
+  - id: TC-APS-0018
+    features:
+      - APS-ATP-004
+      - APS-SCHEDULING-001
+    type: integration
+    automation: automated
+    owner: aps
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpApsSchedulingEngine'
+  - id: TC-APS-0019
+    features:
+      - APS-CONSTRAINT-003
+    type: unit
+    automation: automated
+    owner: aps
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpApsSchedulingToc'
+  - id: TC-APS-0020
+    features:
+      - APS-OPERATION_ORDER-002
+    type: integration
+    automation: automated
+    owner: aps
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpApsWorkOrderToOperationOrder'
+  - id: TC-APS-0021
+    features:
+      - APS-CONSTRAINT-003
+    type: integration
+    automation: automated
+    owner: aps
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpApsHorizonConstraintLoad'
+  - id: TC-APS-0022
+    features:
+      - APS-OPERATION_ORDER-002
+    type: integration
+    automation: automated
+    owner: aps
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpApsOperationOrderStateMachineBaselineIoC'
+  - id: TC-APS-0023
+    features:
+      - APS-OPERATION_ORDER-002
+    type: integration
+    automation: automated
+    owner: aps
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpApsOperationOrderStateMachineDeltaOverride'
+  - id: TC-APS-0024
+    features:
+      - APS-OPERATION_ORDER-002
+    type: integration
+    automation: automated
+    owner: aps
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpApsOperationOrderStateMachineMatrix'
+  - id: TC-APS-0025
+    features:
+      - APS-OPERATION_ORDER-002
+    type: integration
+    automation: automated
+    owner: aps
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpStateMachineGuardTable'
   - id: TC-AST-0003
     features:
       - AST-CARD-005
@@ -184,6 +349,392 @@ testCases:
     owner: ast
     issue: []
     status: active
+  - id: TC-AST-0020
+    features:
+      - AST-DEPRECIATION-001
+      - AST-STATE-004
+    type: unit
+    automation: automated
+    owner: ast
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpAstAcctDocProviderAccountKey'
+  - id: TC-AST-0021
+    features:
+      - AST-CARD-005
+    type: integration
+    automation: automated
+    owner: ast
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpAstAssetCrudSmoke'
+  - id: TC-AST-0022
+    features:
+      - AST-CARD-005
+      - AST-DEPRECIATION-001
+    type: integration
+    automation: automated
+    owner: ast
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpAstCapitalization'
+  - id: TC-AST-0023
+    features:
+      - AST-DEPRECIATION-001
+    type: integration
+    automation: automated
+    owner: ast
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpAstCatchUpDepreciation'
+  - id: TC-AST-0024
+    features:
+      - AST-DEPRECIATION-001
+    type: integration
+    automation: automated
+    owner: ast
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpAstCatchUpReversal'
+  - id: TC-AST-0025
+    features:
+      - AST-CARD-005
+    type: integration
+    automation: automated
+    owner: ast
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpAstCipTransfer'
+  - id: TC-AST-0026
+    features:
+      - AST-DEPRECIATION-001
+    type: integration
+    automation: automated
+    owner: ast
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpAstDepreciation'
+  - id: TC-AST-0027
+    features:
+      - AST-DEPRECIATION-001
+      - AST-STATE-004
+    type: integration
+    automation: automated
+    owner: ast
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpAstDisposal'
+  - id: TC-AST-0028
+    features:
+      - AST-MAINTENANCE-003
+      - AST-STATE-004
+    type: integration
+    automation: automated
+    owner: ast
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpAstDisposalEquipmentLinkage'
+  - id: TC-AST-0029
+    features:
+      - AST-STATE-004
+    type: integration
+    automation: automated
+    owner: ast
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpAstDisposalWorkflowApproval'
+  - id: TC-AST-0030
+    features:
+      - AST-CARD-005
+    type: integration
+    automation: automated
+    owner: ast
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpAstExtFieldsAndAuditTrail'
+  - id: TC-AST-0031
+    features:
+      - AST-STATE-004
+    type: integration
+    automation: automated
+    owner: ast
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpAstIdleStateMachine'
+  - id: TC-AST-0032
+    features:
+      - AST-INVENTORY-002
+    type: integration
+    automation: automated
+    owner: ast
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpAstInventory'
+  - id: TC-AST-0033
+    features:
+      - AST-MAINTENANCE-003
+    type: integration
+    automation: automated
+    owner: ast
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpAstMaintenance'
+  - id: TC-AST-0034
+    features:
+      - AST-MAINTENANCE-003
+      - AST-STATE-004
+    type: integration
+    automation: automated
+    owner: ast
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpAstMaintenanceDisposalAuditEvents'
+  - id: TC-AST-0035
+    features:
+      - AST-CARD-005
+    type: unit
+    automation: automated
+    owner: ast
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpAstMergeSourceValidation'
+  - id: TC-AST-0036
+    features:
+      - AST-STATE-004
+    type: integration
+    automation: automated
+    owner: ast
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpAstMovementReverseApprove'
+  - id: TC-AST-0037
+    features:
+      - AST-DEPRECIATION-001
+      - AST-STATE-004
+    type: integration
+    automation: automated
+    owner: ast
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpAstPostingReverse'
+  - id: TC-AST-0038
+    features:
+      - AST-CARD-005
+    type: integration
+    automation: automated
+    owner: ast
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpAstSplitMerge'
+  - id: TC-AST-0039
+    features:
+      - AST-CARD-005
+      - AST-STATE-004
+    type: integration
+    automation: automated
+    owner: ast
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpAstValueAdjustment'
+  - id: TC-AST-0040
+    features:
+      - AST-CARD-005
+    type: integration
+    automation: automated
+    owner: ast
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpAstDashboard'
+  - id: TC-AST-0041
+    features:
+      - AST-DEPRECIATION-001
+      - AST-MAINTENANCE-003
+    type: integration
+    automation: automated
+    owner: ast
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestAstPostingFaultInjection'
+  - id: TC-AST-0042
+    features:
+      - AST-DEPRECIATION-001
+    type: integration
+    automation: automated
+    owner: ast
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestDepreciationPostingFailureAlert'
+  - id: TC-AST-0043
+    features:
+      - AST-DEPRECIATION-001
+    type: unit
+    automation: automated
+    owner: ast
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: PropertyErpAstDepreciationResidual'
+  - id: TC-AST-0044
+    features:
+      - AST-CARD-005
+    type: integration
+    automation: automated
+    owner: ast
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpAstReportRendering'
+  - id: TC-AST-0045
+    features:
+      - AST-DEPRECIATION-001
+    type: unit
+    automation: automated
+    owner: ast
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestDepreciationCalculator'
+  - id: TC-AST-0046
+    features:
+      - AST-STATE-004
+    type: integration
+    automation: automated
+    owner: ast
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpAstAssetCapitalizationApprovalStateMachineMatrix'
+  - id: TC-AST-0047
+    features:
+      - AST-STATE-004
+    type: integration
+    automation: automated
+    owner: ast
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpAstAssetCapitalizationDocumentStateMachineMatrix'
+  - id: TC-AST-0048
+    features:
+      - AST-STATE-004
+    type: integration
+    automation: automated
+    owner: ast
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpAstAssetStateMachineMatrix'
+  - id: TC-AST-0049
+    features:
+      - AST-DEPRECIATION-001
+    type: integration
+    automation: automated
+    owner: ast
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpAstDepreciationScheduleStateMachineMatrix'
+  - id: TC-AST-0050
+    features:
+      - AST-STATE-004
+    type: integration
+    automation: automated
+    owner: ast
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpAstDisposalApprovalStateMachineMatrix'
+  - id: TC-AST-0051
+    features:
+      - AST-STATE-004
+    type: integration
+    automation: automated
+    owner: ast
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpAstDisposalDocumentStateMachineMatrix'
+  - id: TC-AST-0052
+    features:
+      - AST-INVENTORY-002
+    type: integration
+    automation: automated
+    owner: ast
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpAstInventoryStateMachineMatrix'
+  - id: TC-AST-0053
+    features:
+      - AST-MAINTENANCE-003
+    type: integration
+    automation: automated
+    owner: ast
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpAstMaintenanceStateMachineMatrix'
+  - id: TC-AST-0054
+    features:
+      - AST-STATE-004
+    type: integration
+    automation: automated
+    owner: ast
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpAstMergeApprovalStateMachineMatrix'
+  - id: TC-AST-0055
+    features:
+      - AST-STATE-004
+    type: integration
+    automation: automated
+    owner: ast
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpAstMergeDocumentStateMachineMatrix'
+  - id: TC-AST-0056
+    features:
+      - AST-STATE-004
+    type: integration
+    automation: automated
+    owner: ast
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpAstMovementStateMachines'
+  - id: TC-AST-0057
+    features:
+      - AST-STATE-004
+    type: integration
+    automation: automated
+    owner: ast
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpAstSplitApprovalStateMachineMatrix'
+  - id: TC-AST-0058
+    features:
+      - AST-STATE-004
+    type: integration
+    automation: automated
+    owner: ast
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpAstSplitDocumentStateMachineMatrix'
+  - id: TC-AST-0059
+    features:
+      - AST-STATE-004
+    type: integration
+    automation: automated
+    owner: ast
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpAstValueAdjustmentApprovalStateMachineMatrix'
+  - id: TC-AST-0060
+    features:
+      - AST-STATE-004
+    type: integration
+    automation: automated
+    owner: ast
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpAstValueAdjustmentDocumentStateMachineMatrix'
+  - id: TC-AST-0061
+    features:
+      - AST-STATE-004
+    type: integration
+    automation: automated
+    owner: ast
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpStateMachineGuardTable'
   - id: TC-B2B-0002
     features:
       - B2B-ASN-002
@@ -304,6 +855,293 @@ testCases:
     owner: crm
     issue: []
     status: active
+  - id: TC-CRM-0009
+    features:
+      - CRM-CPQ-001
+    type: unit
+    automation: automated
+    owner: crm
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestBundlePricingCalculator'
+  - id: TC-CRM-0010
+    features:
+      - CRM-CPQ-001
+    type: integration
+    automation: automated
+    owner: crm
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpCrmBundlePricingCrudSmoke'
+  - id: TC-CRM-0011
+    features:
+      - CRM-CONVERSION-009
+    type: integration
+    automation: automated
+    owner: crm
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpCrmConversionGuards'
+  - id: TC-CRM-0012
+    features:
+      - CRM-CPQ-001
+    type: integration
+    automation: automated
+    owner: crm
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpCrmCpqGenerateQuote'
+  - id: TC-CRM-0013
+    features:
+      - CRM-EVENT-010
+    type: integration
+    automation: automated
+    owner: crm
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpCrmEventPerEventReminder'
+  - id: TC-CRM-0014
+    features:
+      - CRM-EVENT-010
+    type: integration
+    automation: automated
+    owner: crm
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpCrmEventReminderDisabled'
+  - id: TC-CRM-0015
+    features:
+      - CRM-EVENT-010
+    type: integration
+    automation: automated
+    owner: crm
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpCrmEventReminderTimeline'
+  - id: TC-CRM-0016
+    features:
+      - CRM-FORECAST-006
+      - CRM-LEAD_SCORE-004
+    type: integration
+    automation: automated
+    owner: crm
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpCrmForecastAndScoring'
+  - id: TC-CRM-0017
+    features:
+      - CRM-FORECAST-006
+    type: integration
+    automation: automated
+    owner: crm
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpCrmForecastPeriodCreateGuard'
+  - id: TC-CRM-0018
+    features:
+      - CRM-FORECAST-006
+      - CRM-TERRITORY-008
+    type: integration
+    automation: automated
+    owner: crm
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpCrmForecastTerritoryRollup'
+  - id: TC-CRM-0019
+    features:
+      - CRM-CONVERSION-009
+      - CRM-LEAD-003
+    type: integration
+    automation: automated
+    owner: crm
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpCrmLeadConversion'
+  - id: TC-CRM-0020
+    features:
+      - CRM-FUNNEL-005
+      - CRM-SEQUENCE-007
+    type: integration
+    automation: automated
+    owner: crm
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpCrmSequenceAndFunnel'
+  - id: TC-CRM-0021
+    features:
+      - CRM-FUNNEL-005
+    type: integration
+    automation: automated
+    owner: crm
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpCrmStageDirectionGuard'
+  - id: TC-CRM-0022
+    features:
+      - CRM-FUNNEL-005
+    type: integration
+    automation: automated
+    owner: crm
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpCrmStageDirectionGuardAllowBackward'
+  - id: TC-CRM-0023
+    features:
+      - CRM-TERRITORY-008
+    type: unit
+    automation: automated
+    owner: crm
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpCrmTerritoryAssignment'
+  - id: TC-CRM-0024
+    features:
+      - CRM-QUOTA-011
+      - CRM-TERRITORY-008
+    type: integration
+    automation: automated
+    owner: crm
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpCrmTerritoryQuota'
+  - id: TC-CRM-0025
+    features:
+      - CRM-LEAD-003
+      - CRM-MARKETING-002
+    type: integration
+    automation: automated
+    owner: crm
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpCrmUtmAttribution'
+  - id: TC-CRM-0026
+    features:
+      - CRM-FUNNEL-005
+    type: unit
+    automation: automated
+    owner: crm
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestFunnelAggregationEngine'
+  - id: TC-CRM-0027
+    features:
+      - CRM-CPQ-001
+    type: unit
+    automation: automated
+    owner: crm
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestPriceRuleEngine'
+  - id: TC-CRM-0028
+    features:
+      - CRM-CPQ-001
+    type: unit
+    automation: automated
+    owner: crm
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestProductConfigRuleEngine'
+  - id: TC-CRM-0029
+    features:
+      - CRM-SEQUENCE-007
+    type: unit
+    automation: automated
+    owner: crm
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestSequenceAssignmentEngine'
+  - id: TC-CRM-0030
+    features:
+      - CRM-SEQUENCE-007
+    type: unit
+    automation: automated
+    owner: crm
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestSequenceStepAdvancer'
+  - id: TC-CRM-0031
+    features:
+      - CRM-EVENT-010
+    type: integration
+    automation: automated
+    owner: crm
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpCrmEventReminderJob'
+  - id: TC-CRM-0032
+    features:
+      - CRM-FORECAST-006
+    type: integration
+    automation: automated
+    owner: crm
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpCrmForecastRecalcJob'
+  - id: TC-CRM-0033
+    features:
+      - CRM-LEAD_SCORE-004
+    type: integration
+    automation: automated
+    owner: crm
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpCrmLeadScoringRecalcJob'
+  - id: TC-CRM-0034
+    features:
+      - CRM-FORECAST-006
+      - CRM-FUNNEL-005
+    type: integration
+    automation: automated
+    owner: crm
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpCrmReportRendering'
+  - id: TC-CRM-0035
+    features:
+      - CRM-EVENT-010
+    type: integration
+    automation: automated
+    owner: crm
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpCrmEventStateMachineBaselineIoC'
+  - id: TC-CRM-0036
+    features:
+      - CRM-EVENT-010
+    type: integration
+    automation: automated
+    owner: crm
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpCrmEventStateMachineDeltaOverride'
+  - id: TC-CRM-0037
+    features:
+      - CRM-EVENT-010
+    type: integration
+    automation: automated
+    owner: crm
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpCrmEventStateMachineMatrix'
+  - id: TC-CRM-0038
+    features:
+      - CRM-LEAD-003
+    type: integration
+    automation: automated
+    owner: crm
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpCrmLeadStateMachineMatrix'
+  - id: TC-CRM-0039
+    features:
+      - CRM-EVENT-010
+      - CRM-LEAD-003
+    type: integration
+    automation: automated
+    owner: crm
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpStateMachineGuardTable'
   - id: TC-CS-0001
     features:
       - CS-KB-007
@@ -2086,6 +2924,351 @@ testCases:
     owner: hr
     issue: []
     status: active
+  - id: TC-HR-0019
+    features:
+      - HR-ATTENDANCE-005
+    type: integration
+    automation: automated
+    owner: hr
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpHrAttendanceCrossDayClockOut'
+  - id: TC-HR-0020
+    features:
+      - HR-ATTENDANCE-005
+    type: integration
+    automation: automated
+    owner: hr
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpHrAttendanceEngine'
+  - id: TC-HR-0021
+    features:
+      - HR-ATTENDANCE-005
+    type: integration
+    automation: automated
+    owner: hr
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpHrAttendanceMakeUp'
+  - id: TC-HR-0022
+    features:
+      - HR-COMPETENCY-004
+    type: integration
+    automation: automated
+    owner: hr
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpHrCompetencyManagement'
+  - id: TC-HR-0023
+    features:
+      - HR-EMPLOYEE-002
+    type: integration
+    automation: automated
+    owner: hr
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpHrDepartmentPositionDeleteGuard'
+  - id: TC-HR-0024
+    features:
+      - HR-EMPLOYEE-002
+    type: integration
+    automation: automated
+    owner: hr
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpHrEmployeeReferences'
+  - id: TC-HR-0025
+    features:
+      - HR-EMPLOYEE-002
+    type: integration
+    automation: automated
+    owner: hr
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpHrEmployeeTransfer'
+  - id: TC-HR-0026
+    features:
+      - HR-LEAVE-007
+    type: integration
+    automation: automated
+    owner: hr
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpHrLeaveEngine'
+  - id: TC-HR-0027
+    features:
+      - HR-PAYROLL-001
+    type: integration
+    automation: automated
+    owner: hr
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpHrPayrollEngine'
+  - id: TC-HR-0028
+    features:
+      - HR-PAYROLL_SIM-006
+    type: integration
+    automation: automated
+    owner: hr
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpHrPayrollSimulation'
+  - id: TC-HR-0029
+    features:
+      - HR-RECRUITMENT-009
+    type: integration
+    automation: automated
+    owner: hr
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpHrRecruitmentEngine'
+  - id: TC-HR-0030
+    features:
+      - HR-PAYROLL-001
+    type: integration
+    automation: automated
+    owner: hr
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpHrResponseMasking'
+  - id: TC-HR-0031
+    features:
+      - HR-PAYROLL-001
+    type: integration
+    automation: automated
+    owner: hr
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpHrSalaryPostingChain'
+  - id: TC-HR-0032
+    features:
+      - HR-PAYROLL-001
+    type: integration
+    automation: automated
+    owner: hr
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpHrSalaryWorkflowApproval'
+  - id: TC-HR-0033
+    features:
+      - HR-SHIFT-010
+    type: integration
+    automation: automated
+    owner: hr
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpHrShiftScheduling'
+  - id: TC-HR-0034
+    features:
+      - HR-SURVEY-003
+    type: integration
+    automation: automated
+    owner: hr
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpHrSurveyCrudSmoke'
+  - id: TC-HR-0035
+    features:
+      - HR-SURVEY-003
+    type: integration
+    automation: automated
+    owner: hr
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpHrSurveyLifecycle'
+  - id: TC-HR-0036
+    features:
+      - HR-TIMESHEET-008
+    type: integration
+    automation: automated
+    owner: hr
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpHrTimesheetFamily'
+  - id: TC-HR-0037
+    features:
+      - HR-COMPETENCY-004
+    type: unit
+    automation: automated
+    owner: hr
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestAssessmentAggregator'
+  - id: TC-HR-0038
+    features:
+      - HR-COMPETENCY-004
+    type: unit
+    automation: automated
+    owner: hr
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestGapAnalysisCalculator'
+  - id: TC-HR-0039
+    features:
+      - HR-PAYROLL_SIM-006
+    type: unit
+    automation: automated
+    owner: hr
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpHrSalarySimulationFieldReader'
+  - id: TC-HR-0040
+    features:
+      - HR-EMPLOYEE-002
+    type: integration
+    automation: automated
+    owner: hr
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpHrContractExpiry'
+  - id: TC-HR-0041
+    features:
+      - HR-LEAVE-007
+    type: integration
+    automation: automated
+    owner: hr
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpHrLeaveApproverTimeoutJob'
+  - id: TC-HR-0042
+    features:
+      - HR-PAYROLL-001
+    type: integration
+    automation: automated
+    owner: hr
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpHrPayrollSummaryAndTaxData'
+  - id: TC-HR-0043
+    features:
+      - HR-PAYROLL-001
+    type: unit
+    automation: automated
+    owner: hr
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestIncomeTaxCalculator'
+  - id: TC-HR-0044
+    features:
+      - HR-PAYROLL-001
+    type: integration
+    automation: automated
+    owner: hr
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestHrPostingFaultInjection'
+  - id: TC-HR-0045
+    features:
+      - HR-PAYROLL_SIM-006
+    type: unit
+    automation: automated
+    owner: hr
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpHrSalarySimulationProcessorFieldReader'
+  - id: TC-HR-0046
+    features:
+      - HR-PAYROLL-001
+    type: integration
+    automation: automated
+    owner: hr
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpHrPayrollReportReadPathMasking'
+  - id: TC-HR-0047
+    features:
+      - HR-EMPLOYEE-002
+      - HR-PAYROLL_SIM-006
+    type: integration
+    automation: automated
+    owner: hr
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpHrReportRendering'
+  - id: TC-HR-0048
+    features:
+      - HR-EMPLOYEE-002
+    type: integration
+    automation: automated
+    owner: hr
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpHrEmployeeStateMachineMatrix'
+  - id: TC-HR-0049
+    features:
+      - HR-EMPLOYEE-002
+    type: integration
+    automation: automated
+    owner: hr
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpHrEmploymentContractStateMachineMatrix'
+  - id: TC-HR-0050
+    features:
+      - HR-LEAVE-007
+    type: integration
+    automation: automated
+    owner: hr
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpHrLeaveRequestStateMachineBaselineIoC'
+  - id: TC-HR-0051
+    features:
+      - HR-LEAVE-007
+    type: integration
+    automation: automated
+    owner: hr
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpHrLeaveRequestStateMachineDeltaOverride'
+  - id: TC-HR-0052
+    features:
+      - HR-LEAVE-007
+    type: integration
+    automation: automated
+    owner: hr
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpHrLeaveRequestStateMachineMatrix'
+  - id: TC-HR-0053
+    features:
+      - HR-PAYROLL-001
+    type: integration
+    automation: automated
+    owner: hr
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpHrSalaryApprovalStateMachineMatrix'
+  - id: TC-HR-0054
+    features:
+      - HR-PAYROLL-001
+    type: integration
+    automation: automated
+    owner: hr
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpHrSalaryPaymentStateMachineMatrix'
+  - id: TC-HR-0055
+    features:
+      - HR-TIMESHEET-008
+    type: integration
+    automation: automated
+    owner: hr
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpHrTimesheetStateMachineMatrix'
+  - id: TC-HR-0056
+    features:
+      - HR-EMPLOYEE-002
+      - HR-LEAVE-007
+      - HR-PAYROLL-001
+    type: integration
+    automation: automated
+    owner: hr
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpStateMachineGuardTable'
   - id: TC-INV-0001
     features:
       - INV-MOVE-001
@@ -2222,6 +3405,450 @@ testCases:
     owner: inv
     issue: []
     status: active
+  - id: TC-INV-0017
+    features:
+      - INV-MOVE-001
+    type: unit
+    automation: automated
+    owner: inv
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpInvAcctDocProviderAccountKey'
+  - id: TC-INV-0018
+    features:
+      - INV-LEDGER-002
+    type: integration
+    automation: automated
+    owner: inv
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpInvBatchCosting'
+  - id: TC-INV-0019
+    features:
+      - INV-TRACE-006
+    type: integration
+    automation: automated
+    owner: inv
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpInvBatchExpiryInterception'
+  - id: TC-INV-0020
+    features:
+      - INV-BALANCE-003
+      - INV-CONCURRENCY-013
+    type: integration
+    automation: automated
+    owner: inv
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpInvConcurrentDeduct'
+  - id: TC-INV-0021
+    features:
+      - INV-LEDGER-002
+    type: integration
+    automation: automated
+    owner: inv
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpInvCostAdjust'
+  - id: TC-INV-0022
+    features:
+      - INV-LEDGER-002
+    type: integration
+    automation: automated
+    owner: inv
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpInvCostingDispatch'
+  - id: TC-INV-0023
+    features:
+      - INV-LEDGER-002
+    type: integration
+    automation: automated
+    owner: inv
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpInvFifoCosting'
+  - id: TC-INV-0024
+    features:
+      - INV-LEDGER-002
+      - INV-MOVE-001
+    type: integration
+    automation: automated
+    owner: inv
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpInvFifoCostingEndToEnd'
+  - id: TC-INV-0025
+    features:
+      - INV-LEDGER-002
+      - INV-MOVE-001
+    type: integration
+    automation: automated
+    owner: inv
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpInvFinanceReversalWriteback'
+  - id: TC-INV-0026
+    features:
+      - INV-LEDGER-002
+    type: integration
+    automation: automated
+    owner: inv
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpInvImmutableSaveChannel'
+  - id: TC-INV-0027
+    features:
+      - INV-LANDED_COST-010
+    type: unit
+    automation: automated
+    owner: inv
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpInvLandedCostAllocationEngine'
+  - id: TC-INV-0028
+    features:
+      - INV-LANDED_COST-010
+    type: integration
+    automation: automated
+    owner: inv
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpInvLandedCostEndToEnd'
+  - id: TC-INV-0029
+    features:
+      - INV-LANDED_COST-010
+    type: integration
+    automation: automated
+    owner: inv
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpInvLandedCostReversal'
+  - id: TC-INV-0030
+    features:
+      - INV-LEDGER-002
+    type: integration
+    automation: automated
+    owner: inv
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpInvLedgerImmutable'
+  - id: TC-INV-0031
+    features:
+      - INV-LEDGER-002
+    type: integration
+    automation: automated
+    owner: inv
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpInvLifoCosting'
+  - id: TC-INV-0032
+    features:
+      - INV-TRANSFER-004
+    type: integration
+    automation: automated
+    owner: inv
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpInvOwnershipTransfer'
+  - id: TC-INV-0033
+    features:
+      - INV-MOVE-001
+    type: integration
+    automation: automated
+    owner: inv
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpInvPosting'
+  - id: TC-INV-0034
+    features:
+      - INV-RESERVATION-012
+    type: integration
+    automation: automated
+    owner: inv
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpInvReservationWriteApi'
+  - id: TC-INV-0035
+    features:
+      - INV-LEDGER-002
+    type: unit
+    automation: automated
+    owner: inv
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpInvResolverRawValueAfterReadPathMasking'
+  - id: TC-INV-0036
+    features:
+      - INV-MOVE-001
+    type: integration
+    automation: automated
+    owner: inv
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpInvSerialNumberOutboundGuard'
+  - id: TC-INV-0037
+    features:
+      - INV-BALANCE-003
+    type: integration
+    automation: automated
+    owner: inv
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpInvSkuReferenceChecker'
+  - id: TC-INV-0038
+    features:
+      - INV-AUDIT-007
+    type: integration
+    automation: automated
+    owner: inv
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpInvSnapshotAndStockCheck'
+  - id: TC-INV-0039
+    features:
+      - INV-LEDGER-002
+    type: integration
+    automation: automated
+    owner: inv
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpInvSpecificCosting'
+  - id: TC-INV-0040
+    features:
+      - INV-LEDGER-002
+    type: unit
+    automation: automated
+    owner: inv
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpInvStandardCostResolverValueExemptionInvariant'
+  - id: TC-INV-0041
+    features:
+      - INV-LEDGER-002
+    type: integration
+    automation: automated
+    owner: inv
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpInvStandardCosting'
+  - id: TC-INV-0042
+    features:
+      - INV-MOVE-001
+      - INV-STATE-011
+    type: integration
+    automation: automated
+    owner: inv
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpInvStockMoveBizModel'
+  - id: TC-INV-0043
+    features:
+      - INV-BALANCE-003
+      - INV-LEDGER-002
+      - INV-MOVE-001
+    type: integration
+    automation: automated
+    owner: inv
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpInvStockMoveBookkeeping'
+  - id: TC-INV-0044
+    features:
+      - INV-MOVE-001
+    type: integration
+    automation: automated
+    owner: inv
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpInvStockMoveCrudSmoke'
+  - id: TC-INV-0045
+    features:
+      - INV-MOVE-001
+    type: integration
+    automation: automated
+    owner: inv
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpInvStockMoveGraphQL'
+  - id: TC-INV-0046
+    features:
+      - INV-COUNT-005
+      - INV-MOVE-001
+    type: integration
+    automation: automated
+    owner: inv
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpInvStockTakeCompleteDiffMove'
+  - id: TC-INV-0047
+    features:
+      - INV-TRACE-006
+    type: integration
+    automation: automated
+    owner: inv
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpInvTraceChain'
+  - id: TC-INV-0048
+    features:
+      - INV-LEDGER-002
+    type: integration
+    automation: automated
+    owner: inv
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpInvWeightedAverageCosting'
+  - id: TC-INV-0049
+    features:
+      - INV-MOVE-001
+    type: integration
+    automation: automated
+    owner: inv
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpInvBarcodeResolve'
+  - id: TC-INV-0050
+    features:
+      - INV-DASHBOARD-008
+    type: integration
+    automation: automated
+    owner: inv
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpInvDashboard'
+  - id: TC-INV-0051
+    features:
+      - INV-COUNT-005
+    type: integration
+    automation: automated
+    owner: inv
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpInvStockTakeLineScanSave'
+  - id: TC-INV-0052
+    features:
+      - INV-CONCURRENCY-013
+    type: unit
+    automation: automated
+    owner: inv
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpInvConcurrencyMetricsUnit'
+  - id: TC-INV-0053
+    features:
+      - INV-LEDGER-002
+    type: integration
+    automation: automated
+    owner: inv
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpInvCostingReclosePerf'
+  - id: TC-INV-0054
+    features:
+      - INV-MOVE-001
+    type: integration
+    automation: automated
+    owner: inv
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpInvPostingDispatcherFailureHangs'
+  - id: TC-INV-0055
+    features:
+      - INV-MOVE-001
+    type: unit
+    automation: automated
+    owner: inv
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestInvPostedListenerWriteback'
+  - id: TC-INV-0056
+    features:
+      - INV-LANDED_COST-010
+    type: integration
+    automation: automated
+    owner: inv
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpInvLandedCostAllocatedGuard'
+  - id: TC-INV-0057
+    features:
+      - INV-CONCURRENCY-013
+      - INV-LANDED_COST-010
+    type: integration
+    automation: automated
+    owner: inv
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpInvLandedCostReceiveMutex'
+  - id: TC-INV-0058
+    features:
+      - INV-LANDED_COST-010
+    type: integration
+    automation: automated
+    owner: inv
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpInvLandedCostReverseFailureAlert'
+  - id: TC-INV-0059
+    features:
+      - INV-LEDGER-002
+    type: unit
+    automation: automated
+    owner: inv
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: PropertyErpInvCostLayerAccumulation'
+  - id: TC-INV-0060
+    features:
+      - INV-LEDGER-002
+    type: unit
+    automation: automated
+    owner: inv
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: PropertyErpInvStandardRevaluation'
+  - id: TC-INV-0061
+    features:
+      - INV-DASHBOARD-008
+    type: integration
+    automation: automated
+    owner: inv
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpInvReportRendering'
+  - id: TC-INV-0062
+    features:
+      - INV-COUNT-005
+      - INV-MOVE-001
+      - INV-STATE-011
+    type: integration
+    automation: automated
+    owner: inv
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpInvStockMoveAndStockTakeStateMachines'
+  - id: TC-INV-0063
+    features:
+      - INV-LANDED_COST-010
+      - INV-STATE-011
+      - INV-TRANSFER-004
+    type: integration
+    automation: automated
+    owner: inv
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpInvTransferOwnershipCostAdjustLandedCostStateMachines'
+  - id: TC-INV-0064
+    features:
+      - INV-STATE-011
+    type: integration
+    automation: automated
+    owner: inv
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpStateMachineGuardTable'
   - id: TC-LOG-0001
     features:
       - LOG-SHIPMENT-001
@@ -2780,6 +4407,477 @@ testCases:
     owner: mfg
     issue: []
     status: active
+  - id: TC-MFG-0022
+    features:
+      - MFG-STATE-003
+    type: unit
+    automation: automated
+    owner: mfg
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpMfgAcctDocProviderAccountKey'
+  - id: TC-MFG-0023
+    features:
+      - MFG-BATCH_TRACE-004
+    type: integration
+    automation: automated
+    owner: mfg
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpMfgBatchGenealogy'
+  - id: TC-MFG-0024
+    features:
+      - MFG-BOM-005
+    type: integration
+    automation: automated
+    owner: mfg
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpMfgBomExplosion'
+  - id: TC-MFG-0025
+    features:
+      - MFG-BOM-005
+      - MFG-STATE-003
+    type: integration
+    automation: automated
+    owner: mfg
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpMfgBomSnapshot'
+  - id: TC-MFG-0026
+    features:
+      - MFG-STATE-003
+    type: integration
+    automation: automated
+    owner: mfg
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpMfgCompletionPosting'
+  - id: TC-MFG-0027
+    features:
+      - MFG-STATE-003
+    type: integration
+    automation: automated
+    owner: mfg
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpMfgCostFlowEndToEnd'
+  - id: TC-MFG-0028
+    features:
+      - MFG-BOM-005
+    type: integration
+    automation: automated
+    owner: mfg
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpMfgCostRollup'
+  - id: TC-MFG-0029
+    features:
+      - MFG-VARIANCE-002
+    type: integration
+    automation: automated
+    owner: mfg
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpMfgCostRollupReadPathMasking'
+  - id: TC-MFG-0030
+    features:
+      - MFG-VARIANCE-002
+    type: unit
+    automation: automated
+    owner: mfg
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpMfgCostRollupValueExemptionInvariant'
+  - id: TC-MFG-0031
+    features:
+      - MFG-STATE-003
+    type: integration
+    automation: automated
+    owner: mfg
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpMfgCrpLoad'
+  - id: TC-MFG-0032
+    features:
+      - MFG-STATE-003
+    type: integration
+    automation: automated
+    owner: mfg
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpMfgCrpLoadSource'
+  - id: TC-MFG-0033
+    features:
+      - MFG-KITTING-006
+      - MFG-STATE-003
+    type: integration
+    automation: automated
+    owner: mfg
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpMfgF310Proofs'
+  - id: TC-MFG-0034
+    features:
+      - MFG-STATE-003
+    type: integration
+    automation: automated
+    owner: mfg
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpMfgForecastCrudSmoke'
+  - id: TC-MFG-0035
+    features:
+      - MFG-STATE-003
+    type: integration
+    automation: automated
+    owner: mfg
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpMfgForecastSource'
+  - id: TC-MFG-0036
+    features:
+      - MFG-STATE-003
+    type: integration
+    automation: automated
+    owner: mfg
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpMfgIssuePosting'
+  - id: TC-MFG-0037
+    features:
+      - MFG-STATE-003
+    type: integration
+    automation: automated
+    owner: mfg
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpMfgJobCardDowntimeGate'
+  - id: TC-MFG-0038
+    features:
+      - MFG-STATE-003
+    type: integration
+    automation: automated
+    owner: mfg
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpMfgMaterialIssue'
+  - id: TC-MFG-0039
+    features:
+      - MFG-STATE-003
+    type: integration
+    automation: automated
+    owner: mfg
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpMfgMaterialIssueReversal'
+  - id: TC-MFG-0040
+    features:
+      - MFG-BOM-005
+    type: integration
+    automation: automated
+    owner: mfg
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpMfgMrpEndToEnd'
+  - id: TC-MFG-0041
+    features:
+      - MFG-BOM-005
+    type: integration
+    automation: automated
+    owner: mfg
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpMfgMrpEngine'
+  - id: TC-MFG-0042
+    features:
+      - MFG-BOM-005
+    type: integration
+    automation: automated
+    owner: mfg
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpMfgMrpSimulation'
+  - id: TC-MFG-0043
+    features:
+      - MFG-VARIANCE-002
+    type: integration
+    automation: automated
+    owner: mfg
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpMfgProductionVariance'
+  - id: TC-MFG-0044
+    features:
+      - MFG-KITTING-006
+    type: integration
+    automation: automated
+    owner: mfg
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpMfgReservationLifecycle'
+  - id: TC-MFG-0045
+    features:
+      - MFG-VARIANCE-002
+    type: integration
+    automation: automated
+    owner: mfg
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpMfgResponseMasking'
+  - id: TC-MFG-0046
+    features:
+      - MFG-BOM-005
+    type: integration
+    automation: automated
+    owner: mfg
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpMfgRoutingCrudSmoke'
+  - id: TC-MFG-0047
+    features:
+      - MFG-STATE-003
+    type: integration
+    automation: automated
+    owner: mfg
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpMfgScheduleToJobCard'
+  - id: TC-MFG-0048
+    features:
+      - MFG-BOM-005
+    type: integration
+    automation: automated
+    owner: mfg
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpMfgSkuReferenceChecker'
+  - id: TC-MFG-0049
+    features:
+      - MFG-STATE-003
+    type: integration
+    automation: automated
+    owner: mfg
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpMfgSubcontractReverse'
+  - id: TC-MFG-0050
+    features:
+      - MFG-STATE-003
+    type: integration
+    automation: automated
+    owner: mfg
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpMfgSubcontracting'
+  - id: TC-MFG-0051
+    features:
+      - MFG-VARIANCE-002
+    type: integration
+    automation: automated
+    owner: mfg
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpMfgVarianceAlert'
+  - id: TC-MFG-0052
+    features:
+      - MFG-VARIANCE-002
+    type: integration
+    automation: automated
+    owner: mfg
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpMfgVarianceRecomputeReversal'
+  - id: TC-MFG-0053
+    features:
+      - MFG-STATE-003
+    type: integration
+    automation: automated
+    owner: mfg
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpMfgWorkOrderCancelInspectionLinkage'
+  - id: TC-MFG-0054
+    features:
+      - MFG-KITTING-006
+      - MFG-STATE-003
+    type: integration
+    automation: automated
+    owner: mfg
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpMfgWorkOrderEndToEnd'
+  - id: TC-MFG-0055
+    features:
+      - MFG-STATE-003
+    type: integration
+    automation: automated
+    owner: mfg
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpMfgWorkOrderStateMachine'
+  - id: TC-MFG-0056
+    features:
+      - MFG-BOM-005
+    type: unit
+    automation: automated
+    owner: mfg
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpMfgBomTreeNavigation'
+  - id: TC-MFG-0057
+    features:
+      - MFG-DASHBOARD-001
+    type: integration
+    automation: automated
+    owner: mfg
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpMfgDashboard'
+  - id: TC-MFG-0058
+    features:
+      - MFG-DASHBOARD-001
+    type: integration
+    automation: automated
+    owner: mfg
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpMfgDashboardCrpChart'
+  - id: TC-MFG-0059
+    features:
+      - MFG-STATE-003
+    type: integration
+    automation: automated
+    owner: mfg
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpMfgCrpRunJob'
+  - id: TC-MFG-0060
+    features:
+      - MFG-STATE-003
+    type: unit
+    automation: automated
+    owner: mfg
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestMfgPostedListenerWriteback'
+  - id: TC-MFG-0061
+    features:
+      - MFG-STATE-003
+    type: unit
+    automation: automated
+    owner: mfg
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestCompletionMoveBillCodeGuard'
+  - id: TC-MFG-0062
+    features:
+      - MFG-DASHBOARD-001
+    type: integration
+    automation: automated
+    owner: mfg
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpMfgReportRendering'
+  - id: TC-MFG-0063
+    features:
+      - MFG-STATE-003
+    type: integration
+    automation: automated
+    owner: mfg
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpMfgForecastStateMachineBaselineIoC'
+  - id: TC-MFG-0064
+    features:
+      - MFG-STATE-003
+    type: integration
+    automation: automated
+    owner: mfg
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpMfgForecastStateMachineDeltaOverride'
+  - id: TC-MFG-0065
+    features:
+      - MFG-STATE-003
+    type: integration
+    automation: automated
+    owner: mfg
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpMfgForecastStateMachineMatrix'
+  - id: TC-MFG-0066
+    features:
+      - MFG-STATE-003
+    type: integration
+    automation: automated
+    owner: mfg
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpMfgJobCardStateMachineMatrix'
+  - id: TC-MFG-0067
+    features:
+      - MFG-STATE-003
+    type: integration
+    automation: automated
+    owner: mfg
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpMfgMaterialIssueStateMachineMatrix'
+  - id: TC-MFG-0068
+    features:
+      - MFG-STATE-003
+    type: integration
+    automation: automated
+    owner: mfg
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpMfgMrpPlanStateMachineMatrix'
+  - id: TC-MFG-0069
+    features:
+      - MFG-STATE-003
+    type: integration
+    automation: automated
+    owner: mfg
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpMfgSubcontractOrderApprovalStateMachineMatrix'
+  - id: TC-MFG-0070
+    features:
+      - MFG-STATE-003
+    type: integration
+    automation: automated
+    owner: mfg
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpMfgSubcontractOrderDocumentStateMachineMatrix'
+  - id: TC-MFG-0071
+    features:
+      - MFG-STATE-003
+    type: integration
+    automation: automated
+    owner: mfg
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpMfgWorkOrderApprovalStateMachineMatrix'
+  - id: TC-MFG-0072
+    features:
+      - MFG-STATE-003
+    type: integration
+    automation: automated
+    owner: mfg
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpMfgWorkOrderDocumentStateMachineMatrix'
+  - id: TC-MFG-0073
+    features:
+      - MFG-STATE-003
+    type: integration
+    automation: automated
+    owner: mfg
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpStateMachineGuardTable'
   - id: TC-MNT-0001
     features:
       - MNT-EQUIPMENT-001
@@ -4027,6 +6125,313 @@ testCases:
     owner: qa
     issue: []
     status: active
+  - id: TC-QA-0021
+    features:
+      - QA-INSPECTION-002
+    type: unit
+    automation: automated
+    owner: qa
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpQaAcctDocProviderAccountKey'
+  - id: TC-QA-0022
+    features:
+      - QA-INSPECTION-002
+    type: integration
+    automation: automated
+    owner: qa
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpQaBusinessCancelLinkage'
+  - id: TC-QA-0023
+    features:
+      - QA-INSPECTION-002
+    type: integration
+    automation: automated
+    owner: qa
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpQaCriticalItemVeto'
+  - id: TC-QA-0024
+    features:
+      - QA-INSPECTION-002
+    type: integration
+    automation: automated
+    owner: qa
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpQaEmployeeIdRowFilterIsolation'
+  - id: TC-QA-0025
+    features:
+      - QA-INSPECTION-002
+      - QA-STATE-003
+    type: integration
+    automation: automated
+    owner: qa
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpQaInspectionStateMachine'
+  - id: TC-QA-0026
+    features:
+      - QA-INSPECTION-002
+    type: integration
+    automation: automated
+    owner: qa
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpQaInspectionTemplateCrudSmoke'
+  - id: TC-QA-0027
+    features:
+      - QA-INSPECTION-002
+    type: integration
+    automation: automated
+    owner: qa
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpQaInspectionTrigger'
+  - id: TC-QA-0028
+    features:
+      - QA-STATE-003
+    type: integration
+    automation: automated
+    owner: qa
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpQaNcrCapaEndToEnd'
+  - id: TC-QA-0029
+    features:
+      - QA-STATE-003
+    type: integration
+    automation: automated
+    owner: qa
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpQaNcrPosting'
+  - id: TC-QA-0030
+    features:
+      - QA-STATE-003
+    type: integration
+    automation: automated
+    owner: qa
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpQaNcrUpgradeToRecallSeverity'
+  - id: TC-QA-0031
+    features:
+      - QA-STATE-003
+    type: integration
+    automation: automated
+    owner: qa
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpQaRecallE2E'
+  - id: TC-QA-0032
+    features:
+      - QA-STATE-003
+    type: integration
+    automation: automated
+    owner: qa
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpQaRecallLocateNotifyReturn'
+  - id: TC-QA-0033
+    features:
+      - QA-STATE-003
+    type: integration
+    automation: automated
+    owner: qa
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpQaRecallStateMachine'
+  - id: TC-QA-0034
+    features:
+      - QA-DASHBOARD-001
+    type: integration
+    automation: automated
+    owner: qa
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpQaDashboard'
+  - id: TC-QA-0035
+    features:
+      - QA-DASHBOARD-001
+    type: integration
+    automation: automated
+    owner: qa
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpQaDashboardSpc'
+  - id: TC-QA-0036
+    features:
+      - QA-DASHBOARD-001
+    type: integration
+    automation: automated
+    owner: qa
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpQaDashboardSpcChart'
+  - id: TC-QA-0037
+    features:
+      - QA-STATE-003
+    type: integration
+    automation: automated
+    owner: qa
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestQaPostingFaultInjection'
+  - id: TC-QA-0038
+    features:
+      - QA-DASHBOARD-001
+    type: integration
+    automation: automated
+    owner: qa
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpQaReportRendering'
+  - id: TC-QA-0039
+    features:
+      - QA-INSPECTION-002
+    type: unit
+    automation: automated
+    owner: qa
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpQaSpcAttributesControlLimit'
+  - id: TC-QA-0040
+    features:
+      - QA-INSPECTION-002
+    type: integration
+    automation: automated
+    owner: qa
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpQaSpcAttributesSampling'
+  - id: TC-QA-0041
+    features:
+      - QA-INSPECTION-002
+    type: integration
+    automation: automated
+    owner: qa
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpQaSpcCapability'
+  - id: TC-QA-0042
+    features:
+      - QA-INSPECTION-002
+    type: integration
+    automation: automated
+    owner: qa
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpQaSpcOutOfControl'
+  - id: TC-QA-0043
+    features:
+      - QA-INSPECTION-002
+    type: integration
+    automation: automated
+    owner: qa
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpQaSpcSampling'
+  - id: TC-QA-0044
+    features:
+      - QA-INSPECTION-002
+    type: integration
+    automation: automated
+    owner: qa
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpQaSpcSamplingBatchFaultIsolation'
+  - id: TC-QA-0045
+    features:
+      - QA-INSPECTION-002
+    type: integration
+    automation: automated
+    owner: qa
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpQaSpcSamplingEvaluateBatch'
+  - id: TC-QA-0046
+    features:
+      - QA-INSPECTION-002
+    type: unit
+    automation: automated
+    owner: qa
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestSpcCapabilityFormulas'
+  - id: TC-QA-0047
+    features:
+      - QA-INSPECTION-002
+    type: unit
+    automation: automated
+    owner: qa
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestSpcRuleEnginePure'
+  - id: TC-QA-0048
+    features:
+      - QA-INSPECTION-002
+    type: unit
+    automation: automated
+    owner: qa
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestSpcStatistics'
+  - id: TC-QA-0049
+    features:
+      - QA-STATE-003
+    type: integration
+    automation: automated
+    owner: qa
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpQaInspectionApprovalStateMachineMatrix'
+  - id: TC-QA-0050
+    features:
+      - QA-STATE-003
+    type: integration
+    automation: automated
+    owner: qa
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpQaInspectionResultStateMachineMatrix'
+  - id: TC-QA-0051
+    features:
+      - QA-STATE-003
+    type: integration
+    automation: automated
+    owner: qa
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpQaNonConformanceStateMachineMatrix'
+  - id: TC-QA-0052
+    features:
+      - QA-STATE-003
+    type: integration
+    automation: automated
+    owner: qa
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpQaRecallApprovalStateMachineMatrix'
+  - id: TC-QA-0053
+    features:
+      - QA-STATE-003
+    type: integration
+    automation: automated
+    owner: qa
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpQaRecallStateMachineMatrix'
+  - id: TC-QA-0054
+    features:
+      - QA-STATE-003
+    type: integration
+    automation: automated
+    owner: qa
+    issue: []
+    status: active
+    rationale: 'WI24 java backfill: TestErpStateMachineGuardTable'
   - id: TC-SAL-0001
     features:
       - SAL-RETURN-005

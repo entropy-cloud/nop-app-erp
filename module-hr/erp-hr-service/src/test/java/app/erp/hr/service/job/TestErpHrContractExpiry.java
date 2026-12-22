@@ -1,4 +1,6 @@
 package app.erp.hr.service.job;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.hr.biz.IErpHrEmploymentContractBiz;
 import app.erp.hr.dao.entity.ErpHrEmployee;
@@ -43,6 +45,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-HR-0040")
+@Feature("HR-EMPLOYEE-002")
 public class TestErpHrContractExpiry extends JunitAutoTestCase {
 
     @RegisterExtension

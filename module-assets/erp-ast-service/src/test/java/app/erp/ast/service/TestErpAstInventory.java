@@ -1,4 +1,6 @@
 package app.erp.ast.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.ast.biz.IErpAstInventoryBiz;
 import app.erp.ast.dao.entity.ErpAstAsset;
@@ -44,6 +46,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-AST-0032")
+@Feature("AST-INVENTORY-002")
 public class TestErpAstInventory extends JunitAutoTestCase {
 
     private static final IServiceContext CTX = new ServiceContextImpl();

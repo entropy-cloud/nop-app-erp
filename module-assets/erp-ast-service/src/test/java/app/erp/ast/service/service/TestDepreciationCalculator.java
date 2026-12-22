@@ -1,4 +1,6 @@
 package app.erp.ast.service.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.ast.service.ErpAstConstants;
 import io.nop.core.unittest.BaseTestCase;
@@ -23,6 +25,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * <p>P2-CK-ast-016≡ast2-010（分支 A）净值轨迹口径回归：直线法改 (净值−残值)/剩余期——A3 双夹具尺度声明
  * （整除夹具精确相等 + 舍入反馈夹具 1e-4 容差）见 ast016 前缀用例。
  */
+@TestCase("TC-AST-0045")
+@Feature("AST-DEPRECIATION-001")
 public class TestDepreciationCalculator extends BaseTestCase {
 
     private static final String SL = ErpAstConstants.DEPRECIATION_METHOD_STRAIGHT_LINE;

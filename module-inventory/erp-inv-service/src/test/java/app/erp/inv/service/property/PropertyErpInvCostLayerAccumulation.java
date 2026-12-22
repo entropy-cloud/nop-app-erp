@@ -1,4 +1,6 @@
 package app.erp.inv.service.property;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import net.jqwik.api.Arbitraries;
 import net.jqwik.api.Arbitrary;
@@ -54,6 +56,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  *
  * <p><b>种子固定</b>（设计文档 §8 C-1 + R7）：每 {@code @Property} 经 {@code seed} 固化。
  */
+@TestCase("TC-INV-0059")
+@Feature("INV-LEDGER-002")
 class PropertyErpInvCostLayerAccumulation {
 
     private static final LocalDate BASE_DATE = LocalDate.of(2026, 7, 1);

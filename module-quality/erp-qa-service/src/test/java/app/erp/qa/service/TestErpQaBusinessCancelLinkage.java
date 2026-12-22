@@ -1,4 +1,6 @@
 package app.erp.qa.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.qa.dao.entity.ErpQaInspection;
 import io.nop.api.core.annotations.autotest.NopTestConfig;
@@ -41,6 +43,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-QA-0022")
+@Feature("QA-INSPECTION-002")
 public class TestErpQaBusinessCancelLinkage extends JunitAutoTestCase {
 
     @RegisterExtension

@@ -1,4 +1,6 @@
 package app.erp.qa.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.qa.dao.entity.ErpQaInspection;
 import app.erp.qa.dao.entity.ErpQaInspectionLine;
@@ -45,6 +47,9 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-QA-0025")
+@Feature("QA-INSPECTION-002")
+@Feature("QA-STATE-003")
 public class TestErpQaInspectionStateMachine extends JunitAutoTestCase {
 
     @RegisterExtension

@@ -1,4 +1,6 @@
 package app.erp.mfg.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.inv.dao.entity.ErpInvStockBalance;
 import app.erp.mfg.dao.entity.ErpMfgBom;
@@ -44,6 +46,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-MFG-0055")
+@Feature("MFG-STATE-003")
 public class TestErpMfgWorkOrderStateMachine extends JunitAutoTestCase {
 
     @RegisterExtension

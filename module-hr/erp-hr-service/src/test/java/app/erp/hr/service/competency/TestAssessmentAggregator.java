@@ -1,4 +1,6 @@
 package app.erp.hr.service.competency;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.hr.dao.entity.ErpHrAssessmentDetail;
 import app.erp.hr.service.ErpHrConstants;
@@ -32,6 +34,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-HR-0037")
+@Feature("HR-COMPETENCY-004")
 public class TestAssessmentAggregator extends JunitAutoTestCase {
 
     @Inject

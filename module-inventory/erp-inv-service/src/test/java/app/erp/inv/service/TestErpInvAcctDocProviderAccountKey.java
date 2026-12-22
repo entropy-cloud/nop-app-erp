@@ -1,4 +1,6 @@
 package app.erp.inv.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.fin.dao.ErpFinBusinessType;
 import app.erp.fin.dao.PostingEvent;
@@ -25,6 +27,8 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
  * <p>纯单元测试：直接 new Provider 构造 PostingEvent 断言每条 fact accountKey 非空且语义正确。
  * 命中覆盖/fallback/strict 三路径由 resolver 承担（{@code TestErpFinGlMappingResolver}）。
  */
+@TestCase("TC-INV-0017")
+@Feature("INV-MOVE-001")
 public class TestErpInvAcctDocProviderAccountKey extends BaseTestCase {
 
     @Test

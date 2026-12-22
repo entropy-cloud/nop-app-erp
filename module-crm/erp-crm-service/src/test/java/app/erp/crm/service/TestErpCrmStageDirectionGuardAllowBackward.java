@@ -1,4 +1,6 @@
 package app.erp.crm.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.crm.dao.entity.ErpCrmLead;
 import app.erp.crm.dao.entity.ErpCrmLeadConvLog;
@@ -35,6 +37,8 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE,
         testConfigFile = "classpath:allow-stage-backward-test.yaml")
+@TestCase("TC-CRM-0022")
+@Feature("CRM-FUNNEL-005")
 public class TestErpCrmStageDirectionGuardAllowBackward extends JunitAutoTestCase {
 
     static final String ORG_ID = "1301";

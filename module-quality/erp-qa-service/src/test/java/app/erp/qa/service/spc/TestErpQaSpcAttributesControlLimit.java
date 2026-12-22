@@ -1,4 +1,6 @@
 package app.erp.qa.service.spc;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import org.junit.jupiter.api.Test;
 
@@ -17,6 +19,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * <p>{@link AttributesControlLimitFormulas} 4 公式（P/NP/C/U）+ 负数下限钳 0 边界场景。
  * 纯函数无 DB 依赖，HALF_UP scale=6 精确数值断言。
  */
+@TestCase("TC-QA-0039")
+@Feature("QA-INSPECTION-002")
 public class TestErpQaSpcAttributesControlLimit {
 
     @Test

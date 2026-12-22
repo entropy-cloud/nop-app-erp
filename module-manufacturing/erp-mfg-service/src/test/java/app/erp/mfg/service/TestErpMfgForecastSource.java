@@ -1,4 +1,6 @@
 package app.erp.mfg.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.inv.dao.entity.ErpInvStockBalance;
 import app.erp.mfg.dao.entity.ErpMfgForecast;
@@ -44,6 +46,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @io.nop.api.core.annotations.autotest.NopTestConfig(localDb = true,
         initDatabaseSchema = io.nop.api.core.annotations.core.OptionalBoolean.TRUE,
         enableActionAuth = io.nop.api.core.annotations.core.OptionalBoolean.FALSE)
+@TestCase("TC-MFG-0035")
+@Feature("MFG-STATE-003")
 public class TestErpMfgForecastSource extends JunitAutoTestCase {
 
     static final String ORG_ID = "9401";

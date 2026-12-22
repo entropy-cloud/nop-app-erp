@@ -1,4 +1,6 @@
 package app.erp.inv.service.statemachine;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.inv.dao.constants.ErpInvDocStatus;
 import app.erp.inv.service.ErpInvErrors;
@@ -34,6 +36,10 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * <b>无 COUNTING</b>；盘点单「盘点中」实际复用 CONFIRMED（{@link ErpInvStockTakeStateMachine#startTakeTargetStatus()}
  * 返回 CONFIRMED）。
  */
+@TestCase("TC-INV-0062")
+@Feature("INV-STATE-011")
+@Feature("INV-MOVE-001")
+@Feature("INV-COUNT-005")
 public class TestErpInvStockMoveAndStockTakeStateMachines {
 
     // erp-inv/move-status 字典四态（移动单与盘点单共享；无 COUNTING 值）

@@ -1,4 +1,6 @@
 package app.erp.aps.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.aps.biz.IErpApsOperationOrderBiz;
 import app.erp.aps.dao.entity.ErpApsDispatchLog;
@@ -53,6 +55,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-APS-0009")
+@Feature("APS-DISPATCH-006")
 public class TestErpApsAutoDispatch extends JunitAutoTestCase {
 
     @Inject

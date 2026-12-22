@@ -1,4 +1,6 @@
 package app.erp.mfg.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.mfg.dao.entity.ErpMfgWorkOrder;
 import app.erp.qa.dao.entity.ErpQaInspection;
@@ -42,6 +44,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-MFG-0053")
+@Feature("MFG-STATE-003")
 public class TestErpMfgWorkOrderCancelInspectionLinkage extends JunitAutoTestCase {
 
     @RegisterExtension

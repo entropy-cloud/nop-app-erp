@@ -1,4 +1,6 @@
 package app.erp.inv.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.inv.biz.IErpInvStockLedgerBiz;
 import app.erp.inv.dao.entity.ErpInvStockBalance;
@@ -34,6 +36,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-INV-0038")
+@Feature("INV-AUDIT-007")
 public class TestErpInvSnapshotAndStockCheck extends JunitAutoTestCase {
 
     private static final IServiceContext CTX = new ServiceContextImpl();

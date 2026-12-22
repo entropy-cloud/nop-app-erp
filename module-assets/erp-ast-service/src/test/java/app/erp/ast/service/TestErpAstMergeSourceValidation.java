@@ -1,4 +1,6 @@
 package app.erp.ast.service.processor;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.ast.dao.entity.ErpAstAsset;
 import app.erp.ast.dao.entity.ErpAstMerge;
@@ -26,6 +28,8 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
  * 不可达；本载体在 processor 同包直调 protected validateSources，锁定修复新增的 null 分支与去重分支
  * 本身（IoC 无需：两分支不触 dao）。
  */
+@TestCase("TC-AST-0035")
+@Feature("AST-CARD-005")
 public class TestErpAstMergeSourceValidation extends BaseTestCase {
 
     private ErpAstMergeProcessor newProcessor() {

@@ -8,7 +8,9 @@
           "status": "accepted",
           "impl": [],
           "tests": [
-            "TC-CRM-0006"
+            "TC-CRM-0006",
+            "TC-CRM-0011",
+            "TC-CRM-0019"
           ],
           "coverage": "test-only"
         },
@@ -18,15 +20,30 @@
           "impl": [
             "module-crm/erp-crm-service/src/main/resources/_vfs/erp/crm/model/ErpCrmProductConfigurator/ErpCrmProductConfigurator.xbiz"
           ],
-          "tests": [],
-          "coverage": "impl-only"
+          "tests": [
+            "TC-CRM-0009",
+            "TC-CRM-0010",
+            "TC-CRM-0012",
+            "TC-CRM-0027",
+            "TC-CRM-0028"
+          ],
+          "coverage": "full"
         },
         {
           "id": "CRM-EVENT-010",
           "status": "accepted",
           "impl": [],
-          "tests": [],
-          "coverage": "none"
+          "tests": [
+            "TC-CRM-0013",
+            "TC-CRM-0014",
+            "TC-CRM-0015",
+            "TC-CRM-0031",
+            "TC-CRM-0035",
+            "TC-CRM-0036",
+            "TC-CRM-0037",
+            "TC-CRM-0039"
+          ],
+          "coverage": "test-only"
         },
         {
           "id": "CRM-FORECAST-006",
@@ -34,7 +51,12 @@
           "impl": [],
           "tests": [
             "TC-CRM-0004",
-            "TC-CRM-0005"
+            "TC-CRM-0005",
+            "TC-CRM-0016",
+            "TC-CRM-0017",
+            "TC-CRM-0018",
+            "TC-CRM-0032",
+            "TC-CRM-0034"
           ],
           "coverage": "test-only"
         },
@@ -43,7 +65,12 @@
           "status": "accepted",
           "impl": [],
           "tests": [
-            "TC-CRM-0007"
+            "TC-CRM-0007",
+            "TC-CRM-0020",
+            "TC-CRM-0021",
+            "TC-CRM-0022",
+            "TC-CRM-0026",
+            "TC-CRM-0034"
           ],
           "coverage": "test-only"
         },
@@ -55,7 +82,11 @@
             "TC-CRM-0001",
             "TC-CRM-0002",
             "TC-CRM-0003",
-            "TC-CRM-0008"
+            "TC-CRM-0008",
+            "TC-CRM-0019",
+            "TC-CRM-0025",
+            "TC-CRM-0038",
+            "TC-CRM-0039"
           ],
           "coverage": "test-only"
         },
@@ -63,41 +94,56 @@
           "id": "CRM-LEAD_SCORE-004",
           "status": "accepted",
           "impl": [],
-          "tests": [],
-          "coverage": "none"
+          "tests": [
+            "TC-CRM-0016",
+            "TC-CRM-0033"
+          ],
+          "coverage": "test-only"
         },
         {
           "id": "CRM-MARKETING-002",
           "status": "accepted",
           "impl": [],
-          "tests": [],
-          "coverage": "none"
+          "tests": [
+            "TC-CRM-0025"
+          ],
+          "coverage": "test-only"
         },
         {
           "id": "CRM-QUOTA-011",
           "status": "accepted",
           "impl": [],
-          "tests": [],
-          "coverage": "none"
+          "tests": [
+            "TC-CRM-0024"
+          ],
+          "coverage": "test-only"
         },
         {
           "id": "CRM-SEQUENCE-007",
           "status": "accepted",
           "impl": [],
-          "tests": [],
-          "coverage": "none"
+          "tests": [
+            "TC-CRM-0020",
+            "TC-CRM-0029",
+            "TC-CRM-0030"
+          ],
+          "coverage": "test-only"
         },
         {
           "id": "CRM-TERRITORY-008",
           "status": "accepted",
           "impl": [],
-          "tests": [],
-          "coverage": "none"
+          "tests": [
+            "TC-CRM-0018",
+            "TC-CRM-0023",
+            "TC-CRM-0024"
+          ],
+          "coverage": "test-only"
         }
       ],
       "orphanImplIds": [],
       "orphanTestIds": [],
-      "specCount": 8
+      "specCount": 39
     },
     "fin": {
       "features": [
@@ -410,8 +456,10 @@
           "impl": [
             "module-inventory/erp-inv-service/src/main/resources/_vfs/erp/inv/model/ErpInvStockLedger/ErpInvStockLedger.xbiz"
           ],
-          "tests": [],
-          "coverage": "impl-only"
+          "tests": [
+            "TC-INV-0038"
+          ],
+          "coverage": "full"
         },
         {
           "id": "INV-BALANCE-003",
@@ -422,7 +470,10 @@
           "tests": [
             "TC-INV-0003",
             "TC-INV-0004",
-            "TC-INV-0005"
+            "TC-INV-0005",
+            "TC-INV-0020",
+            "TC-INV-0037",
+            "TC-INV-0043"
           ],
           "coverage": "full"
         },
@@ -430,8 +481,12 @@
           "id": "INV-CONCURRENCY-013",
           "status": "accepted",
           "impl": [],
-          "tests": [],
-          "coverage": "none"
+          "tests": [
+            "TC-INV-0020",
+            "TC-INV-0052",
+            "TC-INV-0057"
+          ],
+          "coverage": "test-only"
         },
         {
           "id": "INV-COUNT-005",
@@ -441,7 +496,10 @@
           ],
           "tests": [
             "TC-INV-0009",
-            "TC-INV-0013"
+            "TC-INV-0013",
+            "TC-INV-0046",
+            "TC-INV-0051",
+            "TC-INV-0062"
           ],
           "coverage": "full"
         },
@@ -452,7 +510,9 @@
           "tests": [
             "TC-INV-0006",
             "TC-INV-0007",
-            "TC-INV-0008"
+            "TC-INV-0008",
+            "TC-INV-0050",
+            "TC-INV-0061"
           ],
           "coverage": "test-only"
         },
@@ -462,7 +522,14 @@
           "impl": [],
           "tests": [
             "TC-INV-0014",
-            "TC-INV-0015"
+            "TC-INV-0015",
+            "TC-INV-0027",
+            "TC-INV-0028",
+            "TC-INV-0029",
+            "TC-INV-0056",
+            "TC-INV-0057",
+            "TC-INV-0058",
+            "TC-INV-0063"
           ],
           "coverage": "test-only"
         },
@@ -475,7 +542,25 @@
           "tests": [
             "TC-INV-0003",
             "TC-INV-0004",
-            "TC-INV-0005"
+            "TC-INV-0005",
+            "TC-INV-0018",
+            "TC-INV-0021",
+            "TC-INV-0022",
+            "TC-INV-0023",
+            "TC-INV-0024",
+            "TC-INV-0025",
+            "TC-INV-0026",
+            "TC-INV-0030",
+            "TC-INV-0031",
+            "TC-INV-0035",
+            "TC-INV-0039",
+            "TC-INV-0040",
+            "TC-INV-0041",
+            "TC-INV-0043",
+            "TC-INV-0048",
+            "TC-INV-0053",
+            "TC-INV-0059",
+            "TC-INV-0060"
           ],
           "coverage": "full"
         },
@@ -491,7 +576,21 @@
             "TC-INV-0003",
             "TC-INV-0004",
             "TC-INV-0005",
-            "TC-INV-0010"
+            "TC-INV-0010",
+            "TC-INV-0017",
+            "TC-INV-0024",
+            "TC-INV-0025",
+            "TC-INV-0033",
+            "TC-INV-0036",
+            "TC-INV-0042",
+            "TC-INV-0043",
+            "TC-INV-0044",
+            "TC-INV-0045",
+            "TC-INV-0046",
+            "TC-INV-0049",
+            "TC-INV-0054",
+            "TC-INV-0055",
+            "TC-INV-0062"
           ],
           "coverage": "full"
         },
@@ -506,15 +605,22 @@
           "id": "INV-RESERVATION-012",
           "status": "accepted",
           "impl": [],
-          "tests": [],
-          "coverage": "none"
+          "tests": [
+            "TC-INV-0034"
+          ],
+          "coverage": "test-only"
         },
         {
           "id": "INV-STATE-011",
           "status": "accepted",
           "impl": [],
-          "tests": [],
-          "coverage": "none"
+          "tests": [
+            "TC-INV-0042",
+            "TC-INV-0062",
+            "TC-INV-0063",
+            "TC-INV-0064"
+          ],
+          "coverage": "test-only"
         },
         {
           "id": "INV-TRACE-006",
@@ -522,7 +628,9 @@
           "impl": [],
           "tests": [
             "TC-INV-0011",
-            "TC-INV-0012"
+            "TC-INV-0012",
+            "TC-INV-0019",
+            "TC-INV-0047"
           ],
           "coverage": "test-only"
         },
@@ -533,14 +641,16 @@
             "module-inventory/erp-inv-service/src/main/resources/_vfs/erp/inv/model/ErpInvTransferOrder/ErpInvTransferOrder.xbiz"
           ],
           "tests": [
-            "TC-INV-0016"
+            "TC-INV-0016",
+            "TC-INV-0032",
+            "TC-INV-0063"
           ],
           "coverage": "full"
         }
       ],
       "orphanImplIds": [],
       "orphanTestIds": [],
-      "specCount": 16
+      "specCount": 64
     },
     "sal": {
       "features": [
@@ -705,29 +815,20 @@
     }
   },
   "gaps": [
-    "CRM-EVENT-010",
-    "CRM-LEAD_SCORE-004",
-    "CRM-MARKETING-002",
-    "CRM-QUOTA-011",
-    "CRM-SEQUENCE-007",
-    "CRM-TERRITORY-008",
-    "INV-CONCURRENCY-013",
-    "INV-NEGATIVE_STOCK-009",
-    "INV-RESERVATION-012",
-    "INV-STATE-011"
+    "INV-NEGATIVE_STOCK-009"
   ],
   "summary": {
     "modules": 4,
     "features": 46,
     "coverage": {
-      "full": 18,
-      "impl-only": 2,
-      "test-only": 16,
-      "none": 10
+      "full": 20,
+      "impl-only": 0,
+      "test-only": 25,
+      "none": 1
     },
     "orphanImpl": 0,
     "orphanTest": 0,
     "fluxSpecs": 264,
-    "unitTests": 274
+    "unitTests": 537
   }
 }

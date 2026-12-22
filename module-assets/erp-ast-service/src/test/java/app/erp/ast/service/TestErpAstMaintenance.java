@@ -1,4 +1,6 @@
 package app.erp.ast.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.ast.biz.IErpAstMaintenanceBiz;
 import app.erp.ast.dao.entity.ErpAstAsset;
@@ -48,6 +50,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-AST-0033")
+@Feature("AST-MAINTENANCE-003")
 public class TestErpAstMaintenance extends JunitAutoTestCase {
 
     // 冻结时钟（bug 2026-09-01-0058）：折旧计划重算基数月经 CoreMetrics 派生，快照对齐参考日 2026-07

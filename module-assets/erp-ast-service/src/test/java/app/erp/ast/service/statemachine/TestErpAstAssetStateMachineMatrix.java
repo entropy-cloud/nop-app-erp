@@ -1,4 +1,6 @@
 package app.erp.ast.service.statemachine;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.ast.service.ErpAstConstants;
 import app.erp.ast.service.ErpAstErrors;
@@ -38,6 +40,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  *
  * <p>Bean 严格无状态，直接 {@code new} 实例化测试，无需 IoC 容器。
  */
+@TestCase("TC-AST-0048")
+@Feature("AST-STATE-004")
 public class TestErpAstAssetStateMachineMatrix {
 
     /** dict erp-ast/asset-status 全 6 值（DISPOSED 由拆分/合并写入，归计划 3 范围，本 Bean 一律拒绝）。 */

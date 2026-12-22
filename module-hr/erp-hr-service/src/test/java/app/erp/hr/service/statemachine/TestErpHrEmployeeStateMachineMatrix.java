@@ -1,4 +1,6 @@
 package app.erp.hr.service.statemachine;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.hr.service.ErpHrConstants;
 import org.junit.jupiter.api.Test;
@@ -28,6 +30,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  *
  * <p>Bean 严格无状态，直接 {@code new} 实例化测试，无需 IoC 容器。
  */
+@TestCase("TC-HR-0048")
+@Feature("HR-EMPLOYEE-002")
 public class TestErpHrEmployeeStateMachineMatrix {
 
     /** dict 全集（erp-hr/employment-status 5 值）。 */

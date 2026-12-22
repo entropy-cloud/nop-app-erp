@@ -1,4 +1,6 @@
 package app.erp.inv.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.inv.dao.ErpInvDaoConstants;
 import app.erp.inv.dao.entity.ErpInvSerialNumber;
@@ -30,6 +32,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-INV-0037")
+@Feature("INV-BALANCE-003")
 public class TestErpInvSkuReferenceChecker extends JunitAutoTestCase {
 
     static final String WAREHOUSE_ID = "9301";

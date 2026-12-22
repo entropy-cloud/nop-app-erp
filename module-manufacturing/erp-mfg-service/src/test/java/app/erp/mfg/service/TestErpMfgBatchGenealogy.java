@@ -1,4 +1,6 @@
 package app.erp.mfg.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.inv.dao.entity.ErpInvBatch;
 import app.erp.mfg.dao.entity.ErpMfgBatchGenealogy;
@@ -60,6 +62,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-MFG-0023")
+@Feature("MFG-BATCH_TRACE-004")
 public class TestErpMfgBatchGenealogy extends JunitAutoTestCase {
 
     @RegisterExtension

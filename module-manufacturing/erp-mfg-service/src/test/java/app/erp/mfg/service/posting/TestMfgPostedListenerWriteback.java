@@ -1,4 +1,6 @@
 package app.erp.mfg.service.posting;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.fin.service.posting.VoucherPostedEvent;
 import app.erp.mfg.dao.entity.ErpMfgCostVariance;
@@ -31,6 +33,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-MFG-0060")
+@Feature("MFG-STATE-003")
 public class TestMfgPostedListenerWriteback extends JunitAutoTestCase {
 
     private static final IServiceContext CTX = new ServiceContextImpl();

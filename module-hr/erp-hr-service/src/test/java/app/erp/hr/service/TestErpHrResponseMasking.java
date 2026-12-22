@@ -1,4 +1,6 @@
 package app.erp.hr.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.common.service.MaskHelper;
 import app.erp.hr.dao.entity.ErpHrEmployee;
@@ -37,6 +39,8 @@ import static org.junit.jupiter.api.Assertions.assertNull;
  * <p>纯逻辑测试：无 DB / 无 IoC，BizModel 直接实例化（loader 方法仅依赖 {@link MaskHelper} + 实体 getter，
  * 不触 @Inject 字段）。role 注入经 {@link IUserContext#set}（同 {@code TestErpHrAttendanceMakeUp} 范式）。
  */
+@TestCase("TC-HR-0030")
+@Feature("HR-PAYROLL-001")
 public class TestErpHrResponseMasking extends BaseTestCase {
 
     private static final BigDecimal AMOUNT = new BigDecimal("12345.67");

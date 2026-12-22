@@ -1,4 +1,6 @@
 package app.erp.ast.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.ast.biz.IErpAstAssetBiz;
 import app.erp.ast.biz.IErpAstAssetModelBiz;
@@ -52,6 +54,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-AST-0030")
+@Feature("AST-CARD-005")
 public class TestErpAstExtFieldsAndAuditTrail extends JunitAutoTestCase {
 
     private static final IServiceContext CTX = new ServiceContextImpl();

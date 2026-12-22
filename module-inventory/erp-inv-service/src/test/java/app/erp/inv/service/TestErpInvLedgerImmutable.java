@@ -1,4 +1,6 @@
 package app.erp.inv.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.common.service.ErpCommonErrors;
 import app.erp.inv.dao.entity.ErpInvStockLedger;
@@ -27,6 +29,8 @@ import static org.junit.jupiter.api.Assertions.assertNotEquals;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-INV-0030")
+@Feature("INV-LEDGER-002")
 public class TestErpInvLedgerImmutable extends JunitAutoTestCase {
 
     @Inject

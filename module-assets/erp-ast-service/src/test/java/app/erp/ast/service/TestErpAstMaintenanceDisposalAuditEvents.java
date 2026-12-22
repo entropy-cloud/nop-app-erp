@@ -1,4 +1,6 @@
 package app.erp.ast.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.ast.dao.entity.ErpAstAssetActionLog;
 import app.erp.ast.dao.entity.ErpAstDisposal;
@@ -43,6 +45,9 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-AST-0034")
+@Feature("AST-MAINTENANCE-003")
+@Feature("AST-STATE-004")
 public class TestErpAstMaintenanceDisposalAuditEvents extends JunitAutoTestCase {
 
     private static final IServiceContext CTX = new ServiceContextImpl();

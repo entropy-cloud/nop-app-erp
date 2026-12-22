@@ -1,4 +1,6 @@
 package app.erp.inv.service.processor;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.pur.dao.entity.ErpPurReceive;
 import io.nop.api.core.annotations.autotest.NopTestConfig;
@@ -37,6 +39,9 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-INV-0057")
+@Feature("INV-LANDED_COST-010")
+@Feature("INV-CONCURRENCY-013")
 public class TestErpInvLandedCostReceiveMutex extends JunitAutoTestCase {
 
     @Inject

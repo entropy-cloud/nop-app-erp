@@ -1,4 +1,6 @@
 package app.erp.hr.service.competency;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.hr.dao.entity.ErpHrGapAnalysis;
 import app.erp.hr.dao.entity.ErpHrRoleCompetency;
@@ -29,6 +31,8 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-HR-0038")
+@Feature("HR-COMPETENCY-004")
 public class TestGapAnalysisCalculator extends JunitAutoTestCase {
 
     @Inject

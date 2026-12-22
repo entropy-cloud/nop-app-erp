@@ -1,4 +1,6 @@
 package app.erp.aps.service.statemachine;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.aps.service.ErpApsConstants;
 import app.erp.aps.service.ErpApsErrors;
@@ -36,6 +38,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  *
  * <p>Bean 严格无状态，直接 {@code new} 实例化测试，无需 IoC 容器。
  */
+@TestCase("TC-APS-0024")
+@Feature("APS-OPERATION_ORDER-002")
 public class TestErpApsOperationOrderStateMachineMatrix {
 
     /** dict {@code erp-aps/operation-order-status} 的 8 值（RC-R1.87/88 增 UNSCHEDULABLE/HOLD/ON_HOLD）。 */

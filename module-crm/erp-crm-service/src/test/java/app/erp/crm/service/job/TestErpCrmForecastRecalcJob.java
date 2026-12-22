@@ -1,4 +1,6 @@
 package app.erp.crm.service.job;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.crm.dao.entity.ErpCrmForecastPeriod;
 import io.nop.api.core.annotations.autotest.NopTestConfig;
@@ -24,6 +26,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-CRM-0032")
+@Feature("CRM-FORECAST-006")
 public class TestErpCrmForecastRecalcJob extends JunitAutoTestCase {
     private static final IServiceContext CTX = new ServiceContextImpl();
 

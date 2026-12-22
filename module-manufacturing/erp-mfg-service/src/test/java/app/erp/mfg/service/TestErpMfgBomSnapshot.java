@@ -1,4 +1,6 @@
 package app.erp.mfg.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.inv.dao.entity.ErpInvReservation;
 import app.erp.inv.dao.entity.ErpInvReservationLine;
@@ -67,6 +69,9 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-MFG-0025")
+@Feature("MFG-BOM-005")
+@Feature("MFG-STATE-003")
 public class TestErpMfgBomSnapshot extends JunitAutoTestCase {
 
     static final String ORG_ID = "1401";

@@ -1,4 +1,6 @@
 package app.erp.inv.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.inv.service.costing.StandardCostResolver;
 import io.nop.core.unittest.BaseTestCase;
@@ -37,6 +39,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * IOrmTemplate session-context 等非常规向量（StandardCostResolver 类级 Javadoc 文本约束更宽，守卫为
  * 最佳effort 拦截）。
  */
+@TestCase("TC-INV-0040")
+@Feature("INV-LEDGER-002")
 public class TestErpInvStandardCostResolverValueExemptionInvariant extends BaseTestCase {
 
     private static final Set<String> FORBIDDEN_FQNS = Set.of(

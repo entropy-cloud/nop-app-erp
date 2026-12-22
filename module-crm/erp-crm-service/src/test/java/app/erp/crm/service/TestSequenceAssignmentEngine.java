@@ -1,4 +1,6 @@
 package app.erp.crm.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.crm.dao.entity.ErpCrmLead;
 import app.erp.crm.dao.entity.ErpCrmSequenceAssignment;
@@ -23,6 +25,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * <p>覆盖：四 conditionType 匹配（LEAD_SOURCE/TERRITORY/PRODUCT_LINE/CUSTOM_FIELD）+ priority 平局（数值小者优先）+
  * default 兜底 + 无匹配不分配。
  */
+@TestCase("TC-CRM-0029")
+@Feature("CRM-SEQUENCE-007")
 public class TestSequenceAssignmentEngine extends BaseTestCase {
 
     private final SequenceAssignmentEngine engine = new SequenceAssignmentEngine();
