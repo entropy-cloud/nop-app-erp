@@ -41,7 +41,7 @@
 | FEAT | `registry`（`<mod>.features.yaml#<id>`）· `ownerDoc` | features 登记行 + `owner-doc` 字段 |
 | TC | `registry`（`test-cases.yaml#<id>`）· `spec` | TC 登记行 + `docs/testing/test-index.json` 投影的 spec 路径（无登记 spec 为 null） |
 | ISSUE | `registry`（`<mod>.issues.yaml#<id>`）· `foundBy` | issues 登记行 + `foundBy` 字段 |
-| RUN | `registry`（`e2e-runs/registry.yaml#<id>`）· `manifest` | RUN 登记行 + `reportPath` |
+| RUN | `registry`（`e2e-runs/registry.yaml` <!-- doc-ref: example reason="RUN id 为运行期分配，非仓库字面路径" -->）· `manifest` | RUN 登记行 + `reportPath` |
 | ANN | `registry`（`<mod>.annotations.yaml#<id>`）· `featureId` · `entity` · `stateId` · `sourceFile` · `sourceAnchor` | 注解登记行 + 注解自身 `anchors` / `source`（缺省值为 null，不虚构） |
 | DOC | `registry`（`doc-registry.yaml#<id>`）· `path` | doc-registry 登记行 + `path` |
 
