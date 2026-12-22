@@ -39,8 +39,8 @@
 | ISSUE | `^ISSUE-[A-Z][A-Z0-9]*-\d{4}$` | MOD ∈ 前缀表 | issue 登记人（WI14 起） | `docs/issues/<mod>.issues.yaml`（WI14 交付，尚未存在；当前引用载体：flux 头 `issue:`、Java `@CoversIssue`，只校验语法） | `open → in-progress → resolved → closed → retired`（`retired` 为墓碑终态） | `docs/context/id-ledger.json`（WI14 登记表墓碑区落地后优先）；登记表交付前不入账本 | `declared` | `gen-test-index.mjs` · `check-test-metadata.mjs` · `check-issues.mjs`（WI14）· `trace-query.mjs`（WI16） |
 | RUN | `^RUN-\d{8}T\d{6}Z(?:-[a-z0-9]+(?:-[a-z0-9]+)*)?$` | 无模块段（运行级 id）；跨仓引用 `<repo>:RUN-…` | 运行工具自动分配（WI12 `e2e-run.mjs`） | `test-results/<RUN-ID>/manifest.json`（WI12 交付） | `recorded → archived → retired`（`retired` 为墓碑终态） | `docs/context/id-ledger.json`（WI12 登记表墓碑区落地后优先）；登记表交付前不入账本 | `declared` | `e2e-run.mjs`（WI12）· `e2e-report.mjs`（WI12）· `trace-query.mjs`（WI16） |
 | ANN | `^ANN-[A-Z][A-Z0-9]*-\d{3}$` | MOD ∈ 前缀表 | 注解作者（AI/人）；模块内顺序分配 | `docs/annotations/<mod>.annotations.yaml`（4 表） | `pending → approved → retired`（`retired` 为墓碑终态） | `docs/annotations/<mod>.annotations.yaml` 的 `tombstones` 区（优先）；`docs/context/id-ledger.json` 为历史记录（旧顶层 `retired` 区已由信封取代） | `enforced` | `check-ai-annotations.mjs` · kms `ingest-annotations.mjs` |
-| UC | `^UC-[A-Z][A-Z0-9]*-\d{2,3}$` | DOMAIN ∈ 前缀表 token（大写）或已登记 legacy scope token（§3）；canonical 两位，三位为 legacy | 域设计者；在 `docs/design/<domain>/use-cases.md` 顺序分配 | `docs/design/<domain>/use-cases.md` 的 `## UC-…` 定义行（19 份） | `defined → deprecated → retired`（`retired` 为墓碑终态） | `docs/context/id-ledger.json`（use-cases.md 无墓碑区） | `enforced` | `tools/use-case-map.cjs` · `action-auth.xml` 的 `app:useCases` · 测试注释 |
-| US | `^US-[A-Z][A-Z0-9]*-\d{2}$` | 域缩写（12 个已登记 legacy token，§3）；canonical MOD crosswalk 归 WI9 | 需求作者；在定义表内顺序分配 | `docs/requirements/2026-09-22-erp-user-stories.md` 定义表 | `defined → deprecated → retired`（`retired` 为墓碑终态） | `docs/context/id-ledger.json` | `enforced` | `docs/analysis/2026-09-22-erp-user-story-gap-analysis.md` · 各域 design/plan 引用 |
+| UC | `^UC-[A-Z][A-Z0-9]*-\d{2,3}$` | DOMAIN ∈ 前缀表 token（大写）或已登记 legacy scope token（§3）；canonical 两位，三位为 legacy | 域设计者；在 `docs/design/<domain>/use-cases.md` 顺序分配 | `docs/design/<domain>/use-cases.md` 的 `## UC-…` 定义行（19 份）；关系登记面 = `docs/testing/use-case-crosswalk.yaml`（WI9） | `defined → deprecated → retired`（`retired` 为墓碑终态） | `docs/context/id-ledger.json`（use-cases.md 无墓碑区） | `enforced` | `tools/use-case-map.cjs` · `tools/check-use-case-refs.mjs`（WI9 crosswalk 门禁） · `action-auth.xml` 的 `app:useCases` · 测试注释 |
+| US | `^US-[A-Z][A-Z0-9]*-\d{2}$` | 域缩写（12 个已登记 legacy token，§3）；legacy token（OP/PL）的 MOD 归一由 `use-case-crosswalk.yaml` 的 `domain` 字段承载（WI9 交付，不改 id） | 需求作者；在定义表内顺序分配 | `docs/requirements/2026-09-22-erp-user-stories.md` 定义表；关系登记面 = `docs/testing/use-case-crosswalk.yaml`（WI9） | `defined → deprecated → retired`（`retired` 为墓碑终态） | `docs/context/id-ledger.json` | `enforced` | `tools/check-use-case-refs.mjs`（WI9 crosswalk 门禁） · `docs/analysis/2026-09-22-erp-user-story-gap-analysis.md` · 各域 design/plan 引用 |
 | WI | `^(?:WI\d+\|WI-[A-Z][A-Z0-9]*)$` | roadmap 文件内序号；无模块段 | roadmap 作者；文件内递增（跨 milestone 不重置） | `docs/roadmaps/*.md` 的工作项行/标题（4 份） | `open → closed（[x]）→ retired`（`retired` 为墓碑终态） | `docs/context/id-ledger.json`（键 `<roadmap-stem>:<label>`） | `enforced` | `plan-status.mjs --roadmap` · `commit-plan.mjs` · `docs/plans/**` frontmatter `work-item:`（report-only） |
 | MC | `^MC-\d{2}$` | external（kms 仓登记；本仓只引用） | kms 模型一致性工具/分析流程 | `nop-app-kms` consistency-report（external） | `open → resolved → retired`（由 kms 定义） | external（kms 登记表） | `external` | kms `check-model-consistency` · `docs/audits/` 引用 |
 | GAP | `^GAP-[a-z0-9][a-z0-9-]*$` | external（kms `gap-registry.json`；本仓只引用） | kms gap 分析 | `nop-app-kms docs/reports/model-knowledge-ingestion/gap-registry.json`（external） | `open → resolved → retired`（由 kms 定义） | external（kms 登记表） | `external` | kms gap 查询 · `docs/analysis/` 引用 |
@@ -61,20 +61,20 @@
 | UC | scope-token | `MAIN` | `mnt` | resolved |
 | UC | scope-token | `MD` | `md` | resolved |
 | UC | scope-token | `SYS` | `notify` | resolved |
-| UC | shape | `UC-<scope>-<NNN>`（b2b 三位） | 两位 canonical（不补零、不重编号） | crosswalk-pending（WI9） |
+| UC | shape | `UC-<scope>-<NNN>`（b2b 三位） | 两位 canonical（不补零、不重编号） | resolved（编号不重排；三位 legacy 形态由 `use-case-crosswalk.yaml` 原样登记，id 不改） |
 | US | scope-token | `MD` | `md` | resolved |
 | US | scope-token | `PO` | `pur` | resolved |
 | US | scope-token | `SO` | `sal` | resolved |
 | US | scope-token | `IV` | `inv` | resolved |
 | US | scope-token | `FN` | `fin` | resolved |
 | US | scope-token | `MF` | `mfg` | resolved |
-| US | scope-token | `OP` | `crosswalk` | crosswalk-pending（WI9） |
+| US | scope-token | `OP` | `crosswalk` | resolved（`use-case-crosswalk.yaml` 逐条 `domain` 字段承载：US-OP-01→ast、US-OP-02→mnt、US-OP-03→prj；id 不改） |
 | US | scope-token | `HR` | `hr` | resolved |
 | US | scope-token | `CT` | `ct` | resolved |
 | US | scope-token | `B2` | `b2b` | resolved |
 | US | scope-token | `LG` | `log` | resolved |
-| US | scope-token | `PL` | `crosswalk` | crosswalk-pending（WI9） |
-| WI | shape | `WI-F<n>` / `WI-T<n>` 等 legacy label | `WI<n>` crosswalk | crosswalk-pending（WI9） |
+| US | scope-token | `PL` | `crosswalk` | resolved（`use-case-crosswalk.yaml` 逐条 `domain: common` 承载，横切平台故事；id 不改） |
+| WI | shape | `WI-F<n>` / `WI-T<n>` 等 legacy label | `WI<n>`（账本键 `<roadmap-stem>:<label>` roadmap 全限定承载，见 §5.2；非 UC/US crosswalk） | resolved |
 | ISSUE | carrier | `docs/bugs/YYYY-MM-DD-*.md` | `ISSUE-<MOD>-<NNNN>` | absorbed（WI14） |
 | ISSUE | carrier | `P<n>-MA<n>-<NNN>` 审计 finding id | `ISSUE-<MOD>-<NNNN>` | absorbed（WI14） |
 | ISSUE | carrier | `GAP-<kebab>`（kms） | `ISSUE-<MOD>-<NNNN>` | absorbed（WI14） |

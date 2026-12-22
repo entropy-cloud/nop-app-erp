@@ -146,6 +146,8 @@ npm run check:test-registry:self-test
 
 退出码：0 = 通过（report-only 计数如实打印）；1 = 结构性违规；2 = 用法错或操作性失败。
 
+> UC↔TC 关系的登记面是 `docs/testing/use-case-crosswalk.yaml`（WI9，信封 `use-case-crosswalk/v1`）：`TC`→`UC` 不反向写进本登记表（本表 schema 无 UC 字段）；crosswalk 侧出现的 TC 必须已在本表登记且 `active`，由 `node tools/check-use-case-refs.mjs` 单向核对（Decision 4，见 WI9 计划）。
+
 ## 8. 分配器：`tools/alloc-test-case.mjs`
 
 新编号的**唯一写入口**：

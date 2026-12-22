@@ -93,7 +93,7 @@ canonical 顶层键序：`schema` → payload 键（保持既有顺序：`module
 | `docs/context/doc-registry.yaml` | `doc-registry/v1` | `documents` | `id` | 登记表 `tombstones`；账本为历史记录 | YAML | adopted |
 | TC 登记表（WI6，`docs/testing/test-cases.yaml`） | `test-case-registry/v1` | `testCases` | `id` | 登记表 `tombstones` | YAML | adopted |
 | `docs/testing/test-exemptions.yaml`（WI7） | `test-exemption-registry/v1` | `exemptions` | `pattern` | — | YAML | excluded：非 ID 登记表（以文件路径/glob 为键，不引入 `EXEMPT-*` ID 族；schema 归 `docs/guides/test-metadata.md` §5） |
-| UC/US crosswalk（WI9） | `use-case-crosswalk/v1` | `crosswalk` | `id` | 登记表 `tombstones` | YAML | planned |
+| UC/US crosswalk（WI9，`docs/testing/use-case-crosswalk.yaml`） | `use-case-crosswalk/v1` | `useCases`, `userStories` | `id` | 登记表 `tombstones` | YAML | adopted |
 | ISSUE 登记表（WI14，`docs/issues/<mod>.issues.yaml`） | `issue-registry/v1` | `issues` | `id` | 登记表 `tombstones` | YAML | planned |
 | `docs/testing/test-index.json` | — | — | — | — | JSON | excluded：生成投影（自有 `_generated` 头，C2 禁止双写） |
 | `docs/context/id-ledger.json` | `id-ledger/v1` | `families` | 每族 `issued` | 每族 `tombstones` / `aliases` | JSON | excluded：治理账本；只参与共享库的**记录级** schema，不套顶层 payload 信封 |

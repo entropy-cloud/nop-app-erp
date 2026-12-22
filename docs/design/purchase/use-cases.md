@@ -226,6 +226,32 @@ paidStatus:     NONE / PARTIAL / SETTLED             // 付款轴(仅发票)
 
 ---
 
+## UC-PUR-09 采购概览(看板)
+
+**场景**:采购员/管理层需要一屏掌握采购域 KPI、趋势与异常预警,无需逐单翻查。
+
+**前置**:期间内存在采购订单/入库/发票单据;查看人具备采购员角色(菜单 roles)。
+
+**行为链路**:采购概览菜单(pur-dashboard-main,`/erp/pur/pages/dashboard/main.page.yaml`)→ KPI 卡 + 趋势图 + TOP10 供应商 + 三单匹配差异预警 + 应付超期预警;数据全部来自 `ErpPurDashboard__*` 聚合查询(见 dashboard 页面文件头注释),机制规则见 `three-way-match.md`。
+
+**可验证断言**:
+```
+// KPI 与明细单据聚合口径一致
+KPI.在途订单金额 == Σ(未关闭订单.未入库金额)
+
+// 三单匹配差异预警
+差异预警行集合 == {发票 | |发票单价 − 订单单价|×数量 超容差(erp-pur.match-price-tolerance,默认 5%)}
+
+// 应付超期预警
+超期预警行集合 == {发票 | 到期日 < 今天 且 未核销完}
+
+// 趋势/TOP10 与明细单据聚合一致(同期间过滤条件)
+```
+
+**涉及机制**:three-way-match.md、`erp-pur/pages/dashboard/main.page.yaml`(页面载体)
+
+---
+
 ## 用例与测试的衔接
 
 - 每条断言可直接转测试期望:查实体字段/查凭证存在性/比较金额/验证状态迁移

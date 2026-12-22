@@ -1,0 +1,1965 @@
+schema: use-case-crosswalk/v1
+useCases:
+  - id: UC-APS-01
+    domain: aps
+    features: []
+    tcs: []
+    menus:
+      - ErpApsOperationOrder-main
+    status: active
+  - id: UC-APS-02
+    domain: aps
+    features: []
+    tcs: []
+    menus:
+      - ErpApsOperationOrder-main
+      - ErpApsSchedule-main
+    status: active
+  - id: UC-APS-03
+    domain: aps
+    features: []
+    tcs: []
+    menus:
+      - ErpApsOperationOrder-main
+      - ErpApsSchedule-main
+    status: active
+  - id: UC-APS-04
+    domain: aps
+    features: []
+    tcs: []
+    menus:
+      - ErpApsOperationOrder-main
+      - ErpApsSchedule-main
+    status: active
+  - id: UC-APS-05
+    domain: aps
+    features:
+      - APS-ATP-004
+    tcs: []
+    menus:
+      - ErpApsOperationOrder-main
+    status: active
+  - id: UC-APS-06
+    domain: aps
+    features: []
+    tcs: []
+    menus:
+      - ErpApsOperationOrder-main
+    status: active
+  - id: UC-APS-07
+    domain: aps
+    features: []
+    tcs: []
+    menus:
+      - ErpApsDispatchRule-main
+    status: active
+  - id: UC-AST-01
+    domain: ast
+    features: []
+    tcs: []
+    menus:
+      - ErpAstAsset-main
+      - ErpAstAssetCapitalization-main
+      - ErpAstAssetCategory-main
+    status: active
+  - id: UC-AST-02
+    domain: ast
+    features: []
+    tcs: []
+    menus:
+      - ErpAstAsset-main
+      - ErpAstDepreciationSchedule-main
+      - ErpAstValueAdjustment-main
+      - asset-depreciation-detail
+    status: active
+  - id: UC-AST-03
+    domain: ast
+    features: []
+    tcs: []
+    menus:
+      - ErpAstAsset-main
+      - ErpAstMovement-main
+    status: active
+  - id: UC-AST-04
+    domain: ast
+    features: []
+    tcs: []
+    menus:
+      - ErpAstAsset-main
+      - ErpAstDisposal-main
+      - asset-disposal-detail
+      - disposal-wizard
+    status: active
+  - id: UC-AST-05
+    domain: ast
+    features: []
+    tcs: []
+    menus:
+      - ErpAstAsset-main
+      - ErpAstDisposal-main
+    status: active
+  - id: UC-AST-06
+    domain: ast
+    features: []
+    tcs: []
+    menus:
+      - ErpAstAssetCapitalization-main
+      - ErpAstCip-main
+    status: active
+  - id: UC-AST-07
+    domain: ast
+    features: []
+    tcs: []
+    menus:
+      - ErpAstDepreciationSchedule-main
+      - asset-depreciation-detail
+    status: active
+  - id: UC-AST-08
+    domain: ast
+    features: []
+    tcs: []
+    menus:
+      - ErpAstDepreciationSchedule-main
+    status: active
+  - id: UC-AST-09
+    domain: ast
+    features: []
+    tcs: []
+    menus:
+      - ErpAstInventory-main
+    status: active
+  - id: UC-AST-10
+    domain: ast
+    features: []
+    tcs: []
+    menus:
+      - ErpAstMaintenance-main
+      - ErpAstMaintenanceCost-main
+    status: active
+  - id: UC-AST-11
+    domain: ast
+    features: []
+    tcs: []
+    menus:
+      - ErpAstMerge-main
+      - ErpAstSplit-main
+    status: active
+  - id: UC-AST-12
+    domain: ast
+    features: []
+    tcs: []
+    menus:
+      - asset-depreciation-detail
+      - asset-disposal-detail
+      - ast-dashboard-main
+    status: active
+  - id: UC-B2B-001
+    domain: b2b
+    features: []
+    tcs: []
+    menus:
+      - ErpB2bEdiFormat-main
+    status: active
+  - id: UC-B2B-002
+    domain: b2b
+    features: []
+    tcs: []
+    menus:
+      - ErpB2bEdiDoc-main
+      - b2b-edi-detail
+    status: active
+  - id: UC-B2B-003
+    domain: b2b
+    features: []
+    tcs: []
+    menus:
+      - ErpB2bAsn-main
+      - b2b-asn-flow
+    status: active
+  - id: UC-B2B-004
+    domain: b2b
+    features: []
+    tcs: []
+    menus:
+      - ErpB2bCodeMapping-main
+    status: active
+  - id: UC-B2B-005
+    domain: b2b
+    features: []
+    tcs: []
+    menus:
+      - ErpB2bEdiLog-main
+      - b2b-edi-detail
+    status: active
+  - id: UC-B2B-006
+    domain: b2b
+    features: []
+    tcs: []
+    menus:
+      - ErpB2bEdiDoc-main
+      - ErpB2bEdiLog-main
+      - b2b-edi-detail
+    status: active
+  - id: UC-B2B-007
+    domain: b2b
+    features: []
+    tcs: []
+    menus:
+      - ErpB2bPartnerProfile-main
+    status: active
+  - id: UC-B2B-008
+    domain: b2b
+    features: []
+    tcs: []
+    menus:
+      - ErpB2bMftCertificate-main
+      - ErpB2bMftConfig-main
+      - ErpB2bMftLog-main
+    status: active
+  - id: UC-CRM-01
+    domain: crm
+    features: []
+    tcs: []
+    menus:
+      - ErpCrmLead-main
+      - ErpCrmSource-main
+    status: active
+  - id: UC-CRM-02
+    domain: crm
+    features: []
+    tcs: []
+    menus:
+      - ErpCrmLead-main
+    status: active
+  - id: UC-CRM-03
+    domain: crm
+    features: []
+    tcs: []
+    menus:
+      - ErpCrmLead-main
+      - crm-opportunity-kanban
+    status: active
+  - id: UC-CRM-04
+    domain: crm
+    features: []
+    tcs: []
+    menus:
+      - ErpCrmLead-main
+      - ErpCrmLostReason-main
+    status: active
+  - id: UC-CRM-05
+    domain: crm
+    features: []
+    tcs: []
+    menus:
+      - ErpCrmActivity-main
+      - ErpCrmEvent-main
+      - crm-activity-calendar
+      - crm-activity-timeline
+    status: active
+  - id: UC-CRM-06
+    domain: crm
+    features: []
+    tcs: []
+    menus:
+      - ErpCrmLead-main
+      - ErpCrmLeadConvLog-main
+      - ErpCrmStage-main
+      - crm-opportunity-kanban
+      - lead-conversion
+      - lead-conversion-funnel
+    status: active
+  - id: UC-CRM-07
+    domain: crm
+    features: []
+    tcs: []
+    menus:
+      - ErpCrmCampaign-main
+      - campaign-attribution
+    status: active
+  - id: UC-CRM-08
+    domain: crm
+    features: []
+    tcs: []
+    menus:
+      - ErpCrmEvent-main
+    status: active
+  - id: UC-CRM-09
+    domain: crm
+    features: []
+    tcs: []
+    menus:
+      - ErpCrmLeadScore-main
+    status: active
+  - id: UC-CRM-10
+    domain: crm
+    features: []
+    tcs: []
+    menus:
+      - ErpCrmForecast-main
+      - ErpCrmForecastPeriod-main
+      - forecast-accuracy
+    status: active
+  - id: UC-CRM-11
+    domain: crm
+    features: []
+    tcs: []
+    menus:
+      - ErpCrmTerritory-main
+    status: active
+  - id: UC-CRM-12
+    domain: crm
+    features: []
+    tcs: []
+    menus:
+      - ErpCrmQuota-main
+    status: active
+  - id: UC-CRM-13
+    domain: crm
+    features: []
+    tcs: []
+    menus:
+      - ErpCrmBundlePricing-main
+      - ErpCrmPriceRule-main
+      - ErpCrmProductConfigurator-main
+      - ErpCrmQuoteTemplate-main
+    status: active
+  - id: UC-CRM-14
+    domain: crm
+    features: []
+    tcs: []
+    menus:
+      - ErpCrmSequence-main
+    status: active
+  - id: UC-CRM-15
+    domain: crm
+    features: []
+    tcs: []
+    menus:
+      - ErpCrmLeadFunnel-main
+      - lead-conversion-funnel
+    status: active
+  - id: UC-CS-01
+    domain: cs
+    features: []
+    tcs: []
+    menus:
+      - ErpCsTicket-main
+      - cs-ticket-kanban
+    status: active
+  - id: UC-CS-02
+    domain: cs
+    features: []
+    tcs: []
+    menus:
+      - ErpCsTicket-main
+      - cs-ticket-kanban
+    status: active
+  - id: UC-CS-03
+    domain: cs
+    features: []
+    tcs: []
+    menus:
+      - ErpCsTicket-main
+    status: active
+  - id: UC-CS-04
+    domain: cs
+    features: []
+    tcs: []
+    menus:
+      - ErpCsSlaPolicy-main
+      - ErpCsTicket-main
+      - ticket-sla-csat-summary
+    status: active
+  - id: UC-CS-05
+    domain: cs
+    features: []
+    tcs: []
+    menus:
+      - ErpCsKnowledgeBase-main
+    status: active
+  - id: UC-CS-06
+    domain: cs
+    features: []
+    tcs: []
+    menus:
+      - ErpCsTicket-main
+      - cs-ticket-kanban
+    status: active
+  - id: UC-CS-07
+    domain: cs
+    features: []
+    tcs: []
+    menus:
+      - ErpCsCannedResponse-main
+    status: active
+  - id: UC-CS-08
+    domain: cs
+    features: []
+    tcs: []
+    menus:
+      - ErpCsSurvey-main
+      - ticket-sla-csat-summary
+    status: active
+  - id: UC-CS-09
+    domain: cs
+    features: []
+    tcs: []
+    menus:
+      - ErpCsEntitlement-main
+    status: active
+  - id: UC-CS-10
+    domain: cs
+    features: []
+    tcs: []
+    menus:
+      - ErpCsServiceCatalogItem-main
+    status: active
+  - id: UC-CS-11
+    domain: cs
+    features: []
+    tcs: []
+    menus:
+      - ErpCsTimeEntry-main
+    status: active
+  - id: UC-CS-12
+    domain: cs
+    features: []
+    tcs: []
+    menus:
+      - ErpCsCatalogFulfillment-main
+    status: active
+  - id: UC-CT-01
+    domain: ct
+    features: []
+    tcs: []
+    menus:
+      - ErpCtContract-main
+    status: active
+  - id: UC-CT-02
+    domain: ct
+    features: []
+    tcs: []
+    menus:
+      - ErpCtContract-main
+      - ct-version-diff
+    status: active
+  - id: UC-CT-03
+    domain: ct
+    features: []
+    tcs: []
+    menus:
+      - ErpCtInvoicePlan-main
+    status: active
+  - id: UC-CT-04
+    domain: ct
+    features: []
+    tcs: []
+    menus:
+      - ErpCtConsumptionLine-main
+    status: active
+  - id: UC-CT-05
+    domain: ct
+    features: []
+    tcs: []
+    menus:
+      - ErpCtContract-main
+    status: active
+  - id: UC-CT-06
+    domain: ct
+    features: []
+    tcs: []
+    menus:
+      - ErpCtContract-main
+      - ct-version-diff
+    status: active
+  - id: UC-CT-07
+    domain: ct
+    features: []
+    tcs: []
+    menus:
+      - ErpCtApprovalMatrix-main
+      - ErpCtApprovalRecord-main
+    status: active
+  - id: UC-CT-08
+    domain: ct
+    features: []
+    tcs: []
+    menus:
+      - ErpCtRebateAgreement-main
+      - ErpCtRebateSettlement-main
+      - ErpCtVolumeDiscount-main
+    status: active
+  - id: UC-CT-09
+    domain: ct
+    features: []
+    tcs: []
+    menus:
+      - ErpCtSignatureRequest-main
+    status: active
+  - id: UC-CT-10
+    domain: ct
+    features: []
+    tcs: []
+    menus:
+      - ErpCtDocument-main
+    status: active
+  - id: UC-DRP-01
+    domain: drp
+    features: []
+    tcs: []
+    menus:
+      - ErpDrpPlan-main
+    status: active
+  - id: UC-DRP-02
+    domain: drp
+    features: []
+    tcs: []
+    menus:
+      - ErpDrpLine-main
+      - ErpDrpPlan-main
+      - drp-net-requirement
+    status: active
+  - id: UC-DRP-03
+    domain: drp
+    features: []
+    tcs: []
+    menus:
+      - ErpDrpLine-main
+      - ErpInvDrpCrossDock-main
+    status: active
+  - id: UC-DRP-04
+    domain: drp
+    features: []
+    tcs: []
+    menus:
+      - ErpDrpLine-main
+      - drp-net-requirement
+    status: active
+  - id: UC-DRP-05
+    domain: drp
+    features: []
+    tcs: []
+    menus:
+      - ErpDrpParameter-main
+    status: active
+  - id: UC-DRP-06
+    domain: drp
+    features: []
+    tcs: []
+    menus:
+      - ErpDrpParameter-main
+      - ErpInvDrpSafetyStockCalc-main
+    status: active
+  - id: UC-DRP-07
+    domain: drp
+    features: []
+    tcs: []
+    menus:
+      - ErpDrpParameter-main
+    status: active
+  - id: UC-DRP-08
+    domain: drp
+    features: []
+    tcs: []
+    menus:
+      - ErpInvDrpLeadTimeRecord-main
+    status: active
+  - id: UC-FIN-01
+    domain: fin
+    features: []
+    tcs: []
+    menus:
+      - ErpFinTrialBalance-main
+      - ErpFinVoucher-main
+      - ErpFinVoucherBillR-main
+      - ErpFinVoucherTemplate-main
+    status: active
+  - id: UC-FIN-02
+    domain: fin
+    features: []
+    tcs: []
+    menus:
+      - ErpFinVoucher-main
+      - ErpFinVoucherBillR-main
+    status: active
+  - id: UC-FIN-03
+    domain: fin
+    features: []
+    tcs: []
+    menus:
+      - ErpFinVoucher-main
+    status: active
+  - id: UC-FIN-04
+    domain: fin
+    features: []
+    tcs: []
+    menus:
+      - ErpFinVoucher-main
+      - gl-distribution
+    status: active
+  - id: UC-FIN-05
+    domain: fin
+    features: []
+    tcs: []
+    menus:
+      - ErpFinGlBalance-main
+    status: active
+  - id: UC-FIN-06
+    domain: fin
+    features: []
+    tcs: []
+    menus:
+      - ErpFinAccountingPeriod-main
+      - ErpFinAccountingPeriodStatus-main
+      - fin-period-close-wizard
+      - period-close-report
+    status: active
+  - id: UC-FIN-07
+    domain: fin
+    features: []
+    tcs: []
+    menus:
+      - ErpFinAccountingPeriod-main
+      - ErpFinAccountingPeriodStatus-main
+      - fin-period-close-wizard
+    status: active
+  - id: UC-FIN-08
+    domain: fin
+    features: []
+    tcs: []
+    menus:
+      - ErpFinArApItem-main
+      - ErpFinReconciliation-main
+      - ar-ap-aging
+    status: active
+  - id: UC-FIN-09
+    domain: fin
+    features: []
+    tcs: []
+    menus:
+      - ErpFinFundAccount-main
+    status: active
+  - id: UC-FIN-10
+    domain: fin
+    features: []
+    tcs: []
+    menus:
+      - ErpInvCostLayer-main
+    status: active
+  - id: UC-FIN-11
+    domain: fin
+    features: []
+    tcs: []
+    menus:
+      - ErpFinGlBalance-main
+    status: active
+  - id: UC-FIN-12
+    domain: fin
+    features: []
+    tcs: []
+    menus:
+      - ErpFinVoucher-main
+    status: active
+  - id: UC-FIN-13
+    domain: fin
+    features: []
+    tcs: []
+    menus:
+      - budget-carry-forward-log
+      - budget-control-log
+      - budget-rollforward-log
+      - budget-scenario
+    status: active
+  - id: UC-FIN-14
+    domain: fin
+    features: []
+    tcs: []
+    menus:
+      - bank-ledger-line
+      - bank-reconciliation
+      - bank-statement
+    status: active
+  - id: UC-FIN-15
+    domain: fin
+    features: []
+    tcs: []
+    menus:
+      - gl-distribution
+    status: active
+  - id: UC-FIN-16
+    domain: fin
+    features: []
+    tcs: []
+    menus:
+      - ar-ap-aging
+      - balance-sheet
+      - cash-flow
+      - employee-net-balance
+      - expense-claim
+      - income-statement
+      - period-close-report
+    status: active
+  - id: UC-FIN-17
+    domain: fin
+    features: []
+    tcs: []
+    menus:
+      - fin-dashboard-main
+    status: active
+  - id: UC-HR-01
+    domain: hr
+    features: []
+    tcs: []
+    menus:
+      - ErpHrEmployee-main
+    status: active
+  - id: UC-HR-02
+    domain: hr
+    features: []
+    tcs: []
+    menus:
+      - ErpHrLeaveRequest-main
+      - hr-team-vacation-calendar
+    status: active
+  - id: UC-HR-03
+    domain: hr
+    features: []
+    tcs: []
+    menus:
+      - ErpHrTimesheet-main
+      - ErpHrTimesheetLine-main
+    status: active
+  - id: UC-HR-04
+    domain: hr
+    features: []
+    tcs: []
+    menus:
+      - ErpHrSalary-main
+      - employee-net-balance
+      - hr-payroll-approval
+    status: active
+  - id: UC-HR-05
+    domain: hr
+    features: []
+    tcs: []
+    menus:
+      - ErpHrRecruitment-main
+    status: active
+  - id: UC-HR-06
+    domain: hr
+    features: []
+    tcs: []
+    menus:
+      - ErpHrAttendance-main
+    status: active
+  - id: UC-HR-07
+    domain: hr
+    features: []
+    tcs: []
+    menus:
+      - ErpHrEmploymentContract-main
+    status: active
+  - id: UC-HR-08
+    domain: hr
+    features: []
+    tcs: []
+    menus:
+      - ErpHrDepartment-main
+      - ErpHrEmployee-main
+      - hr-org-chart
+    status: active
+  - id: UC-HR-09
+    domain: hr
+    features: []
+    tcs: []
+    menus:
+      - ErpHrShift-main
+      - ErpHrShiftAssignment-main
+    status: active
+  - id: UC-HR-10
+    domain: hr
+    features: []
+    tcs: []
+    menus:
+      - ErpHrSalary-main
+      - ErpHrSalarySimulation-main
+      - hr-payroll-approval
+      - payroll-simulation-comparison
+    status: active
+  - id: UC-HR-11
+    domain: hr
+    features: []
+    tcs: []
+    menus:
+      - ErpHrSurvey-main
+      - ErpHrSurveyResponse-main
+      - ErpHrSurveyResult-main
+    status: active
+  - id: UC-HR-12
+    domain: hr
+    features: []
+    tcs: []
+    menus:
+      - ErpHrCompetency-main
+      - ErpHrDevelopmentPlan-main
+      - ErpHrEmployeeAssessment-main
+      - ErpHrGapAnalysis-main
+      - ErpHrRoleCompetency-main
+    status: active
+  - id: UC-INV-01
+    domain: inv
+    features: []
+    tcs: []
+    menus:
+      - ErpInvPickingOrder-main
+      - ErpInvStockBalance-main
+      - ErpInvStockLedger-main
+      - ErpInvStockMove-main
+    status: active
+  - id: UC-INV-02
+    domain: inv
+    features: []
+    tcs: []
+    menus:
+      - ErpInvReservation-main
+      - ErpInvStockBalance-main
+    status: active
+  - id: UC-INV-03
+    domain: inv
+    features: []
+    tcs: []
+    menus:
+      - ErpInvStockLedger-main
+      - ErpInvStockMove-main
+    status: active
+  - id: UC-INV-04
+    domain: inv
+    features: []
+    tcs: []
+    menus:
+      - ErpInvOwnershipTransfer-main
+      - ErpInvStockMove-main
+      - ErpInvTransferOrder-main
+    status: active
+  - id: UC-INV-05
+    domain: inv
+    features: []
+    tcs: []
+    menus:
+      - ErpPurReturn-main
+      - ErpSalReturn-main
+      - pda-stock-take
+    status: active
+  - id: UC-INV-06
+    domain: inv
+    features: []
+    tcs: []
+    menus:
+      - ErpInvBatch-main
+      - ErpInvSerialNumber-main
+      - inventory-trace-report
+    status: active
+  - id: UC-INV-07
+    domain: inv
+    features: []
+    tcs: []
+    menus:
+      - ErpInvStockTake-main
+      - stock-take-flow
+    status: active
+  - id: UC-INV-08
+    domain: inv
+    features: []
+    tcs: []
+    menus:
+      - ErpInvStockMove-main
+      - ErpSalDelivery-main
+    status: active
+  - id: UC-INV-09
+    domain: inv
+    features: []
+    tcs: []
+    menus:
+      - ErpInvStockMove-main
+    status: active
+  - id: UC-INV-10
+    domain: inv
+    features: []
+    tcs: []
+    menus:
+      - ErpInvCostAdjust-main
+      - ErpInvCostLayer-main
+      - ErpInvLandedCost-main
+      - ErpInvStockMove-main
+    status: active
+  - id: UC-INV-11
+    domain: inv
+    features: []
+    tcs: []
+    menus:
+      - inv-dashboard-main
+      - inventory-trace-report
+    status: active
+  - id: UC-LOG-01
+    domain: log
+    features: []
+    tcs: []
+    menus:
+      - ErpLogShipment-main
+    status: active
+  - id: UC-LOG-02
+    domain: log
+    features: []
+    tcs: []
+    menus:
+      - ErpLogShipment-main
+      - log-shipment-tracking
+    status: active
+  - id: UC-LOG-03
+    domain: log
+    features: []
+    tcs: []
+    menus:
+      - ErpLogShipment-main
+      - log-shipment-tracking
+    status: active
+  - id: UC-LOG-04
+    domain: log
+    features: []
+    tcs: []
+    menus: []
+    status: orphan-accepted
+    reason: logistics 域菜单均为单据 CRUD 维护页（发运明细/承运商/承运商配置），运费过账场景无独立业务页面可关联
+    closingCondition: logistics 域新增运费过账业务菜单并关联本用例，或本用例转 deprecated 时重裁
+  - id: UC-LOG-05
+    domain: log
+    features: []
+    tcs: []
+    menus: []
+    status: orphan-accepted
+    reason: 承运商集成（外部对接）场景未建独立业务菜单，现有承运商菜单仅为 CRUD 维护页
+    closingCondition: logistics 域新增承运商集成业务菜单并关联本用例，或本用例转 deprecated 时重裁
+  - id: UC-LOG-06
+    domain: log
+    features: []
+    tcs: []
+    menus: []
+    status: orphan-accepted
+    reason: 签收确认场景未建独立业务菜单，现有发运明细菜单仅为 CRUD 维护页
+    closingCondition: logistics 域新增签收确认业务菜单并关联本用例，或本用例转 deprecated 时重裁
+  - id: UC-LOG-07
+    domain: log
+    features: []
+    tcs: []
+    menus:
+      - ErpLogDeliveryWindow-main
+    status: active
+  - id: UC-MAIN-01
+    domain: mnt
+    features: []
+    tcs: []
+    menus:
+      - ErpMntCalibration-main
+      - ErpMntSchedule-main
+    status: active
+  - id: UC-MAIN-02
+    domain: mnt
+    features: []
+    tcs: []
+    menus:
+      - ErpMntSchedule-main
+    status: active
+  - id: UC-MAIN-03
+    domain: mnt
+    features: []
+    tcs: []
+    menus:
+      - ErpMntEquipment-main
+      - ErpMntVisit-main
+      - maintenance-history
+      - mnt-visit-wizard
+    status: active
+  - id: UC-MAIN-04
+    domain: mnt
+    features: []
+    tcs: []
+    menus:
+      - ErpMntSparePartUsage-main
+      - ErpMntVisit-main
+      - maintenance-history
+      - mnt-visit-wizard
+    status: active
+  - id: UC-MAIN-05
+    domain: mnt
+    features: []
+    tcs: []
+    menus:
+      - ErpMntRequest-main
+    status: active
+  - id: UC-MAIN-06
+    domain: mnt
+    features: []
+    tcs: []
+    menus:
+      - ErpMntDowntimeEntry-main
+      - ErpMntEquipment-main
+      - downtime-summary
+    status: active
+  - id: UC-MAIN-07
+    domain: mnt
+    features: []
+    tcs: []
+    menus:
+      - ErpMntVisit-main
+      - mnt-visit-wizard
+    status: active
+  - id: UC-MAIN-08
+    domain: mnt
+    features: []
+    tcs: []
+    menus:
+      - ErpMntEquipment-main
+      - ErpMntEquipmentCategory-main
+    status: active
+  - id: UC-MAIN-09
+    domain: mnt
+    features: []
+    tcs: []
+    menus:
+      - ErpMntVisit-main
+      - mnt-visit-wizard
+    status: active
+  - id: UC-MAIN-10
+    domain: mnt
+    features: []
+    tcs: []
+    menus:
+      - ErpMntDowntimeEntry-main
+      - ErpMntEquipment-main
+      - downtime-summary
+    status: active
+  - id: UC-MAIN-11
+    domain: mnt
+    features: []
+    tcs: []
+    menus:
+      - downtime-summary
+      - maintenance-history
+      - mnt-dashboard-main
+    status: active
+  - id: UC-MD-01
+    domain: md
+    features: []
+    tcs: []
+    menus:
+      - ErpPurOrder-main
+      - ErpSalOrder-main
+    status: active
+  - id: UC-MD-02
+    domain: md
+    features: []
+    tcs: []
+    menus:
+      - ErpInvStockMove-main
+      - ErpPurOrder-main
+      - ErpSalOrder-main
+    status: active
+  - id: UC-MD-03
+    domain: md
+    features: []
+    tcs: []
+    menus:
+      - ErpSalOrder-main
+    status: active
+  - id: UC-MD-04
+    domain: md
+    features: []
+    tcs: []
+    menus:
+      - ErpSalOrder-main
+    status: active
+  - id: UC-MD-05
+    domain: md
+    features: []
+    tcs: []
+    menus:
+      - ErpPurOrder-main
+      - ErpSalOrder-main
+    status: active
+  - id: UC-MD-06
+    domain: md
+    features: []
+    tcs: []
+    menus:
+      - ErpMdMaterial-main
+      - ErpMdMaterialSku-main
+      - material-price-list
+    status: active
+  - id: UC-MD-07
+    domain: md
+    features:
+      - MD-DASHBOARD-001
+    tcs: []
+    menus:
+      - material-price-list
+      - md-dashboard-main
+      - partner-list
+    status: active
+  - id: UC-MFG-01
+    domain: mfg
+    features: []
+    tcs: []
+    menus:
+      - ErpMfgJobCard-main
+      - ErpMfgSubcontractOrder-main
+      - ErpMfgWorkOrder-main
+    status: active
+  - id: UC-MFG-02
+    domain: mfg
+    features: []
+    tcs: []
+    menus:
+      - ErpMfgBom-main
+      - ErpMfgProductionVersion-main
+      - mfg-bom-tree
+    status: active
+  - id: UC-MFG-03
+    domain: mfg
+    features: []
+    tcs: []
+    menus:
+      - ErpMfgMrpPlan-main
+      - ErpMfgWorkOrder-main
+      - crp-load-report
+      - forecast-variance-report
+    status: active
+  - id: UC-MFG-04
+    domain: mfg
+    features: []
+    tcs: []
+    menus:
+      - ErpMfgWorkOrder-main
+    status: active
+  - id: UC-MFG-05
+    domain: mfg
+    features: []
+    tcs: []
+    menus:
+      - ErpMfgWorkOrder-main
+    status: active
+  - id: UC-MFG-06
+    domain: mfg
+    features: []
+    tcs: []
+    menus:
+      - ErpMfgMaterialIssue-main
+    status: active
+  - id: UC-MFG-07
+    domain: mfg
+    features: []
+    tcs: []
+    menus:
+      - ErpMfgCostRollup-main
+      - ErpMfgJobCard-main
+      - ErpMfgRouting-main
+      - ErpMfgWorkOrder-main
+      - ErpMfgWorkcenter-main
+    status: active
+  - id: UC-MFG-08
+    domain: mfg
+    features: []
+    tcs: []
+    menus:
+      - ErpMfgWorkOrder-main
+    status: active
+  - id: UC-MFG-09
+    domain: mfg
+    features: []
+    tcs: []
+    menus:
+      - ErpMfgWorkOrder-main
+    status: active
+  - id: UC-MFG-10
+    domain: mfg
+    features: []
+    tcs: []
+    menus:
+      - ErpMfgBom-main
+      - ErpMfgWorkOrder-main
+      - mfg-bom-tree
+    status: active
+  - id: UC-MFG-11
+    domain: mfg
+    features: []
+    tcs: []
+    menus:
+      - crp-load-report
+      - forecast-variance-report
+      - mfg-dashboard-main
+    status: active
+  - id: UC-MFG-12
+    domain: mfg
+    features: []
+    tcs: []
+    menus:
+      - ErpMfgCostVariance-main
+      - production-variance-report
+    status: active
+  - id: UC-MFG-13
+    domain: mfg
+    features: []
+    tcs: []
+    menus:
+      - ErpMfgBatchGenealogy-main
+    status: active
+  - id: UC-PRJ-01
+    domain: prj
+    features: []
+    tcs: []
+    menus:
+      - ErpPrjProject-main
+      - ErpPrjProjectUser-main
+    status: active
+  - id: UC-PRJ-02
+    domain: prj
+    features: []
+    tcs: []
+    menus:
+      - ErpPrjTimesheet-main
+      - timesheet-detail
+    status: active
+  - id: UC-PRJ-03
+    domain: prj
+    features: []
+    tcs: []
+    menus:
+      - ErpPrjCostCollection-main
+      - project-cost-summary
+    status: active
+  - id: UC-PRJ-04
+    domain: prj
+    features: []
+    tcs: []
+    menus:
+      - ErpPrjBudget-main
+    status: active
+  - id: UC-PRJ-05
+    domain: prj
+    features: []
+    tcs: []
+    menus:
+      - ErpPrjTask-main
+      - prj-task-kanban
+    status: active
+  - id: UC-PRJ-06
+    domain: prj
+    features: []
+    tcs: []
+    menus:
+      - ErpPrjBilling-main
+      - ErpPrjCostCollection-main
+      - ErpPrjProject-main
+      - project-cost-summary
+      - project-pnl
+    status: active
+  - id: UC-PRJ-07
+    domain: prj
+    features: []
+    tcs: []
+    menus:
+      - ErpPrjMilestone-main
+      - ErpPrjProject-main
+    status: active
+  - id: UC-PRJ-08
+    domain: prj
+    features: []
+    tcs: []
+    menus:
+      - project-settlement
+    status: active
+  - id: UC-PRJ-09
+    domain: prj
+    features: []
+    tcs: []
+    menus:
+      - ErpPrjProject-main
+    status: active
+  - id: UC-PRJ-10
+    domain: prj
+    features: []
+    tcs: []
+    menus:
+      - prj-dashboard-main
+      - project-cost-summary
+      - timesheet-detail
+    status: active
+  - id: UC-PUR-01
+    domain: pur
+    features: []
+    tcs: []
+    menus:
+      - ErpPurInvoice-main
+      - ErpPurOrder-main
+      - ErpPurPayment-main
+      - ErpPurQuotation-main
+      - ErpPurReceive-main
+      - ErpPurRequisition-main
+      - ErpPurRfq-main
+    status: active
+  - id: UC-PUR-02
+    domain: pur
+    features: []
+    tcs: []
+    menus:
+      - ErpPurInvoice-main
+      - ErpPurOrder-main
+      - ErpPurReceive-main
+      - pur-three-way-match
+    status: active
+  - id: UC-PUR-03
+    domain: pur
+    features: []
+    tcs:
+      - TC-PUR-0001
+    menus:
+      - ErpPurOrder-main
+      - ErpPurReceive-main
+    status: active
+  - id: UC-PUR-04
+    domain: pur
+    features: []
+    tcs: []
+    menus:
+      - ErpPurReturn-main
+    status: active
+  - id: UC-PUR-05
+    domain: pur
+    features: []
+    tcs:
+      - TC-PUR-0002
+    menus:
+      - ErpPurInvoice-main
+      - ErpPurOrder-main
+      - ErpPurSupplierPriceList-main
+      - ErpPurSupplierScorecard-main
+    status: active
+  - id: UC-PUR-06
+    domain: pur
+    features: []
+    tcs:
+      - TC-PUR-0003
+    menus:
+      - ErpPurOrder-main
+    status: active
+  - id: UC-PUR-07
+    domain: pur
+    features: []
+    tcs: []
+    menus:
+      - ErpPurInvoice-main
+      - ErpPurOrder-main
+      - ErpPurReceive-main
+    status: active
+  - id: UC-PUR-08
+    domain: pur
+    features: []
+    tcs:
+      - TC-PUR-0004
+    menus:
+      - ErpPurOrder-main
+      - ErpPurRequisition-main
+    status: active
+  - id: UC-PUR-09
+    domain: pur
+    features: []
+    tcs: []
+    menus:
+      - pur-dashboard-main
+    status: active
+  - id: UC-QA-01
+    domain: qa
+    features: []
+    tcs: []
+    menus:
+      - ErpQaCalibration-main
+      - ErpQaInspection-main
+      - ErpQaSamplingPlan-main
+      - inspection-summary
+    status: active
+  - id: UC-QA-02
+    domain: qa
+    features: []
+    tcs: []
+    menus:
+      - ErpQaInspection-main
+      - ErpQaNonConformance-main
+      - ncr-disposal
+    status: active
+  - id: UC-QA-03
+    domain: qa
+    features: []
+    tcs: []
+    menus:
+      - ErpQaInspection-main
+      - inspection-summary
+    status: active
+  - id: UC-QA-04
+    domain: qa
+    features: []
+    tcs: []
+    menus:
+      - ErpQaInspection-main
+    status: active
+  - id: UC-QA-05
+    domain: qa
+    features: []
+    tcs: []
+    menus:
+      - ErpQaAction-main
+      - ErpQaNonConformance-main
+      - ErpQaRecall-main
+      - ErpQaReview-main
+      - ncr-capa-summary
+      - ncr-disposal
+    status: active
+  - id: UC-QA-06
+    domain: qa
+    features: []
+    tcs: []
+    menus:
+      - ErpQaInspection-main
+    status: active
+  - id: UC-QA-07
+    domain: qa
+    features: []
+    tcs: []
+    menus:
+      - ErpQaInspectionTemplate-main
+    status: active
+  - id: UC-QA-08
+    domain: qa
+    features: []
+    tcs: []
+    menus:
+      - ErpQaInspection-main
+    status: active
+  - id: UC-QA-09
+    domain: qa
+    features: []
+    tcs: []
+    menus:
+      - ErpQaAction-main
+      - ErpQaNonConformance-main
+      - ErpQaRecall-main
+      - ncr-capa-summary
+      - spc-chart
+      - spc-sample
+    status: active
+  - id: UC-QA-10
+    domain: qa
+    features: []
+    tcs: []
+    menus:
+      - ErpQaQualityGoal-main
+      - ErpQaRiskRegister-main
+      - spc-capability
+      - spc-chart
+    status: active
+  - id: UC-QA-11
+    domain: qa
+    features: []
+    tcs: []
+    menus:
+      - ErpQaInspection-main
+      - spc-chart
+      - spc-sample
+    status: active
+  - id: UC-QA-12
+    domain: qa
+    features: []
+    tcs: []
+    menus:
+      - inspection-summary
+      - ncr-capa-summary
+      - qa-dashboard-main
+    status: active
+  - id: UC-SAL-01
+    domain: sal
+    features: []
+    tcs: []
+    menus:
+      - ErpSalContract-main
+      - ErpSalDelivery-main
+      - ErpSalInvoice-main
+      - ErpSalOrder-main
+      - ErpSalQuotation-main
+      - ErpSalReceipt-main
+    status: active
+  - id: UC-SAL-02
+    domain: sal
+    features: []
+    tcs: []
+    menus:
+      - ErpSalDelivery-main
+      - ErpSalOrder-main
+    status: active
+  - id: UC-SAL-03
+    domain: sal
+    features: []
+    tcs: []
+    menus:
+      - ErpSalDelivery-main
+      - ErpSalInvoice-main
+      - ErpSalOrder-main
+      - ErpSalReceipt-main
+    status: active
+  - id: UC-SAL-04
+    domain: sal
+    features: []
+    tcs: []
+    menus:
+      - ErpSalInvoice-main
+      - ErpSalReceipt-main
+      - ErpSalReturn-main
+    status: active
+  - id: UC-SAL-05
+    domain: sal
+    features: []
+    tcs: []
+    menus:
+      - ErpSalInvoice-main
+      - ErpSalReturn-main
+    status: active
+  - id: UC-SAL-06
+    domain: sal
+    features: []
+    tcs: []
+    menus:
+      - ErpSalReturn-main
+    status: active
+  - id: UC-SAL-07
+    domain: sal
+    features: []
+    tcs: []
+    menus:
+      - ErpSalReturn-main
+    status: active
+  - id: UC-SAL-08
+    domain: sal
+    features: []
+    tcs: []
+    menus:
+      - ErpSalDelivery-main
+      - ErpSalOrder-main
+    status: active
+  - id: UC-SAL-09
+    domain: sal
+    features: []
+    tcs: []
+    menus:
+      - ErpSalReturn-main
+    status: active
+  - id: UC-SAL-10
+    domain: sal
+    features: []
+    tcs: []
+    menus:
+      - ErpSalDelivery-main
+      - ErpSalOrder-main
+    status: active
+  - id: UC-SAL-11
+    domain: sal
+    features:
+      - SAL-PRICE-009
+    tcs: []
+    menus:
+      - pricing-rule
+      - sales-price-list
+    status: active
+  - id: UC-SAL-12
+    domain: sal
+    features: []
+    tcs: []
+    menus:
+      - sal-dashboard-main
+    status: active
+  - id: UC-SYS-01
+    domain: notify
+    features: []
+    tcs: []
+    menus: []
+    status: orphan-accepted
+    reason: notify（跨域通知派发子系统）菜单未使用 app:useCases 关联用例（按权限而非用例场景组织菜单），属登记面差异而非设计缺陷
+    closingCondition: notify 域菜单补充 app:useCases 关联时按实际承载重裁
+  - id: UC-SYS-02
+    domain: notify
+    features: []
+    tcs: []
+    menus: []
+    status: orphan-accepted
+    reason: notify（跨域通知派发子系统）菜单未使用 app:useCases 关联用例（按权限而非用例场景组织菜单），属登记面差异而非设计缺陷
+    closingCondition: notify 域菜单补充 app:useCases 关联时按实际承载重裁
+  - id: UC-SYS-03
+    domain: notify
+    features: []
+    tcs: []
+    menus: []
+    status: orphan-accepted
+    reason: notify（跨域通知派发子系统）菜单未使用 app:useCases 关联用例（按权限而非用例场景组织菜单），属登记面差异而非设计缺陷
+    closingCondition: notify 域菜单补充 app:useCases 关联时按实际承载重裁
+  - id: UC-SYS-04
+    domain: notify
+    features: []
+    tcs: []
+    menus: []
+    status: orphan-accepted
+    reason: notify（跨域通知派发子系统）菜单未使用 app:useCases 关联用例（按权限而非用例场景组织菜单），属登记面差异而非设计缺陷
+    closingCondition: notify 域菜单补充 app:useCases 关联时按实际承载重裁
+  - id: UC-SYS-05
+    domain: notify
+    features: []
+    tcs: []
+    menus: []
+    status: orphan-accepted
+    reason: notify（跨域通知派发子系统）菜单未使用 app:useCases 关联用例（按权限而非用例场景组织菜单），属登记面差异而非设计缺陷
+    closingCondition: notify 域菜单补充 app:useCases 关联时按实际承载重裁
+  - id: UC-SYS-06
+    domain: notify
+    features: []
+    tcs: []
+    menus: []
+    status: orphan-accepted
+    reason: notify（跨域通知派发子系统）菜单未使用 app:useCases 关联用例（按权限而非用例场景组织菜单），属登记面差异而非设计缺陷
+    closingCondition: notify 域菜单补充 app:useCases 关联时按实际承载重裁
+  - id: UC-SYS-07
+    domain: notify
+    features: []
+    tcs: []
+    menus: []
+    status: orphan-accepted
+    reason: notify（跨域通知派发子系统）菜单未使用 app:useCases 关联用例（按权限而非用例场景组织菜单），属登记面差异而非设计缺陷
+    closingCondition: notify 域菜单补充 app:useCases 关联时按实际承载重裁
+userStories:
+  - id: US-B2-01
+    domain: b2b
+    features: []
+    ucs: none
+    tcs: none
+    note: 调研性故事（需求侧综合，非实现就绪需求），本实现无直接对应用例/TC；实现裁决归 docs/analysis/2026-09-22-erp-user-story-gap-analysis.md 与各域 owner doc
+  - id: US-CT-01
+    domain: ct
+    features: []
+    ucs: none
+    tcs: none
+    note: 调研性故事（需求侧综合，非实现就绪需求），本实现无直接对应用例/TC；实现裁决归 docs/analysis/2026-09-22-erp-user-story-gap-analysis.md 与各域 owner doc
+  - id: US-FN-01
+    domain: fin
+    features: []
+    ucs: none
+    tcs: none
+    note: 调研性故事（需求侧综合，非实现就绪需求），本实现无直接对应用例/TC；实现裁决归 docs/analysis/2026-09-22-erp-user-story-gap-analysis.md 与各域 owner doc
+  - id: US-FN-02
+    domain: fin
+    features: []
+    ucs: none
+    tcs: none
+    note: 调研性故事（需求侧综合，非实现就绪需求），本实现无直接对应用例/TC；实现裁决归 docs/analysis/2026-09-22-erp-user-story-gap-analysis.md 与各域 owner doc
+  - id: US-FN-03
+    domain: fin
+    features: []
+    ucs: none
+    tcs: none
+    note: 调研性故事（需求侧综合，非实现就绪需求），本实现无直接对应用例/TC；实现裁决归 docs/analysis/2026-09-22-erp-user-story-gap-analysis.md 与各域 owner doc
+  - id: US-FN-04
+    domain: fin
+    features: []
+    ucs: none
+    tcs: none
+    note: 调研性故事（需求侧综合，非实现就绪需求），本实现无直接对应用例/TC；实现裁决归 docs/analysis/2026-09-22-erp-user-story-gap-analysis.md 与各域 owner doc
+  - id: US-FN-05
+    domain: fin
+    features: []
+    ucs: none
+    tcs: none
+    note: 调研性故事（需求侧综合，非实现就绪需求），本实现无直接对应用例/TC；实现裁决归 docs/analysis/2026-09-22-erp-user-story-gap-analysis.md 与各域 owner doc
+  - id: US-FN-06
+    domain: fin
+    features: []
+    ucs: none
+    tcs: none
+    note: 调研性故事（需求侧综合，非实现就绪需求），本实现无直接对应用例/TC；实现裁决归 docs/analysis/2026-09-22-erp-user-story-gap-analysis.md 与各域 owner doc
+  - id: US-FN-07
+    domain: fin
+    features: []
+    ucs: none
+    tcs: none
+    note: 调研性故事（需求侧综合，非实现就绪需求），本实现无直接对应用例/TC；实现裁决归 docs/analysis/2026-09-22-erp-user-story-gap-analysis.md 与各域 owner doc
+  - id: US-FN-08
+    domain: fin
+    features: []
+    ucs: none
+    tcs: none
+    note: 调研性故事（需求侧综合，非实现就绪需求），本实现无直接对应用例/TC；实现裁决归 docs/analysis/2026-09-22-erp-user-story-gap-analysis.md 与各域 owner doc
+  - id: US-HR-01
+    domain: hr
+    features: []
+    ucs: none
+    tcs: none
+    note: 调研性故事（需求侧综合，非实现就绪需求），本实现无直接对应用例/TC；实现裁决归 docs/analysis/2026-09-22-erp-user-story-gap-analysis.md 与各域 owner doc
+  - id: US-HR-02
+    domain: hr
+    features: []
+    ucs: none
+    tcs: none
+    note: 调研性故事（需求侧综合，非实现就绪需求），本实现无直接对应用例/TC；实现裁决归 docs/analysis/2026-09-22-erp-user-story-gap-analysis.md 与各域 owner doc
+  - id: US-HR-03
+    domain: hr
+    features: []
+    ucs: none
+    tcs: none
+    note: 调研性故事（需求侧综合，非实现就绪需求），本实现无直接对应用例/TC；实现裁决归 docs/analysis/2026-09-22-erp-user-story-gap-analysis.md 与各域 owner doc
+  - id: US-IV-01
+    domain: inv
+    features: []
+    ucs: none
+    tcs: none
+    note: 调研性故事（需求侧综合，非实现就绪需求），本实现无直接对应用例/TC；实现裁决归 docs/analysis/2026-09-22-erp-user-story-gap-analysis.md 与各域 owner doc
+  - id: US-IV-02
+    domain: inv
+    features: []
+    ucs: none
+    tcs: none
+    note: 调研性故事（需求侧综合，非实现就绪需求），本实现无直接对应用例/TC；实现裁决归 docs/analysis/2026-09-22-erp-user-story-gap-analysis.md 与各域 owner doc
+  - id: US-IV-03
+    domain: inv
+    features: []
+    ucs: none
+    tcs: none
+    note: 调研性故事（需求侧综合，非实现就绪需求），本实现无直接对应用例/TC；实现裁决归 docs/analysis/2026-09-22-erp-user-story-gap-analysis.md 与各域 owner doc
+  - id: US-IV-04
+    domain: inv
+    features: []
+    ucs: none
+    tcs: none
+    note: 调研性故事（需求侧综合，非实现就绪需求），本实现无直接对应用例/TC；实现裁决归 docs/analysis/2026-09-22-erp-user-story-gap-analysis.md 与各域 owner doc
+  - id: US-IV-05
+    domain: inv
+    features: []
+    ucs:
+      - UC-INV-05
+    tcs:
+      - TC-INV-0009
+    note: PDA 盘点扫码菜单（pda-stock-take）实际承载 UC-INV-05（盘点），对应盘点 TC（INV-COUNT-005 特性）；US-IV-05 原 menu 引用已从命名空间错误面移除（WI9 缺陷修正）
+  - id: US-IV-06
+    domain: inv
+    features: []
+    ucs: none
+    tcs: none
+    note: 调研性故事（需求侧综合，非实现就绪需求），本实现无直接对应用例/TC；实现裁决归 docs/analysis/2026-09-22-erp-user-story-gap-analysis.md 与各域 owner doc
+  - id: US-LG-01
+    domain: log
+    features: []
+    ucs: none
+    tcs: none
+    note: 调研性故事（需求侧综合，非实现就绪需求），本实现无直接对应用例/TC；实现裁决归 docs/analysis/2026-09-22-erp-user-story-gap-analysis.md 与各域 owner doc
+  - id: US-MD-01
+    domain: md
+    features: []
+    ucs: none
+    tcs: none
+    note: 调研性故事（需求侧综合，非实现就绪需求），本实现无直接对应用例/TC；实现裁决归 docs/analysis/2026-09-22-erp-user-story-gap-analysis.md 与各域 owner doc
+  - id: US-MD-02
+    domain: md
+    features: []
+    ucs: none
+    tcs: none
+    note: 调研性故事（需求侧综合，非实现就绪需求），本实现无直接对应用例/TC；实现裁决归 docs/analysis/2026-09-22-erp-user-story-gap-analysis.md 与各域 owner doc
+  - id: US-MD-03
+    domain: md
+    features: []
+    ucs: none
+    tcs: none
+    note: 调研性故事（需求侧综合，非实现就绪需求），本实现无直接对应用例/TC；实现裁决归 docs/analysis/2026-09-22-erp-user-story-gap-analysis.md 与各域 owner doc
+  - id: US-MD-04
+    domain: md
+    features: []
+    ucs: none
+    tcs: none
+    note: 调研性故事（需求侧综合，非实现就绪需求），本实现无直接对应用例/TC；实现裁决归 docs/analysis/2026-09-22-erp-user-story-gap-analysis.md 与各域 owner doc
+  - id: US-MF-01
+    domain: mfg
+    features: []
+    ucs: none
+    tcs: none
+    note: 调研性故事（需求侧综合，非实现就绪需求），本实现无直接对应用例/TC；实现裁决归 docs/analysis/2026-09-22-erp-user-story-gap-analysis.md 与各域 owner doc
+  - id: US-MF-02
+    domain: mfg
+    features: []
+    ucs: none
+    tcs: none
+    note: 调研性故事（需求侧综合，非实现就绪需求），本实现无直接对应用例/TC；实现裁决归 docs/analysis/2026-09-22-erp-user-story-gap-analysis.md 与各域 owner doc
+  - id: US-MF-03
+    domain: mfg
+    features: []
+    ucs: none
+    tcs: none
+    note: 调研性故事（需求侧综合，非实现就绪需求），本实现无直接对应用例/TC；实现裁决归 docs/analysis/2026-09-22-erp-user-story-gap-analysis.md 与各域 owner doc
+  - id: US-MF-04
+    domain: mfg
+    features: []
+    ucs: none
+    tcs: none
+    note: 调研性故事（需求侧综合，非实现就绪需求），本实现无直接对应用例/TC；实现裁决归 docs/analysis/2026-09-22-erp-user-story-gap-analysis.md 与各域 owner doc
+  - id: US-MF-05
+    domain: mfg
+    features: []
+    ucs: none
+    tcs: none
+    note: 调研性故事（需求侧综合，非实现就绪需求），本实现无直接对应用例/TC；实现裁决归 docs/analysis/2026-09-22-erp-user-story-gap-analysis.md 与各域 owner doc
+  - id: US-MF-06
+    domain: mfg
+    features: []
+    ucs: none
+    tcs: none
+    note: 调研性故事（需求侧综合，非实现就绪需求），本实现无直接对应用例/TC；实现裁决归 docs/analysis/2026-09-22-erp-user-story-gap-analysis.md 与各域 owner doc
+  - id: US-OP-01
+    domain: ast
+    features: []
+    ucs: none
+    tcs: none
+    note: 调研性故事（需求侧综合，非实现就绪需求），本实现无直接对应用例/TC；实现裁决归 docs/analysis/2026-09-22-erp-user-story-gap-analysis.md 与各域 owner doc
+  - id: US-OP-02
+    domain: mnt
+    features: []
+    ucs: none
+    tcs: none
+    note: 调研性故事（需求侧综合，非实现就绪需求），本实现无直接对应用例/TC；实现裁决归 docs/analysis/2026-09-22-erp-user-story-gap-analysis.md 与各域 owner doc
+  - id: US-OP-03
+    domain: prj
+    features: []
+    ucs: none
+    tcs: none
+    note: 调研性故事（需求侧综合，非实现就绪需求），本实现无直接对应用例/TC；实现裁决归 docs/analysis/2026-09-22-erp-user-story-gap-analysis.md 与各域 owner doc
+  - id: US-PL-01
+    domain: common
+    features: []
+    ucs: none
+    tcs: none
+    note: 调研性故事（需求侧综合，非实现就绪需求），本实现无直接对应用例/TC；实现裁决归 docs/analysis/2026-09-22-erp-user-story-gap-analysis.md 与各域 owner doc
+  - id: US-PL-02
+    domain: common
+    features: []
+    ucs: none
+    tcs: none
+    note: 调研性故事（需求侧综合，非实现就绪需求），本实现无直接对应用例/TC；实现裁决归 docs/analysis/2026-09-22-erp-user-story-gap-analysis.md 与各域 owner doc
+  - id: US-PL-03
+    domain: common
+    features: []
+    ucs: none
+    tcs: none
+    note: 调研性故事（需求侧综合，非实现就绪需求），本实现无直接对应用例/TC；实现裁决归 docs/analysis/2026-09-22-erp-user-story-gap-analysis.md 与各域 owner doc
+  - id: US-PL-04
+    domain: common
+    features: []
+    ucs: none
+    tcs: none
+    note: 调研性故事（需求侧综合，非实现就绪需求），本实现无直接对应用例/TC；实现裁决归 docs/analysis/2026-09-22-erp-user-story-gap-analysis.md 与各域 owner doc
+  - id: US-PL-05
+    domain: common
+    features: []
+    ucs: none
+    tcs: none
+    note: 调研性故事（需求侧综合，非实现就绪需求），本实现无直接对应用例/TC；实现裁决归 docs/analysis/2026-09-22-erp-user-story-gap-analysis.md 与各域 owner doc
+  - id: US-PL-06
+    domain: common
+    features: []
+    ucs: none
+    tcs: none
+    note: 调研性故事（需求侧综合，非实现就绪需求），本实现无直接对应用例/TC；实现裁决归 docs/analysis/2026-09-22-erp-user-story-gap-analysis.md 与各域 owner doc
+  - id: US-PL-07
+    domain: common
+    features: []
+    ucs: none
+    tcs: none
+    note: 调研性故事（需求侧综合，非实现就绪需求），本实现无直接对应用例/TC；实现裁决归 docs/analysis/2026-09-22-erp-user-story-gap-analysis.md 与各域 owner doc
+  - id: US-PL-08
+    domain: common
+    features: []
+    ucs: none
+    tcs: none
+    note: 调研性故事（需求侧综合，非实现就绪需求），本实现无直接对应用例/TC；实现裁决归 docs/analysis/2026-09-22-erp-user-story-gap-analysis.md 与各域 owner doc
+  - id: US-PO-01
+    domain: pur
+    features: []
+    ucs: none
+    tcs: none
+    note: 调研性故事（需求侧综合，非实现就绪需求），本实现无直接对应用例/TC；实现裁决归 docs/analysis/2026-09-22-erp-user-story-gap-analysis.md 与各域 owner doc
+  - id: US-PO-02
+    domain: pur
+    features: []
+    ucs: none
+    tcs: none
+    note: 调研性故事（需求侧综合，非实现就绪需求），本实现无直接对应用例/TC；实现裁决归 docs/analysis/2026-09-22-erp-user-story-gap-analysis.md 与各域 owner doc
+  - id: US-PO-03
+    domain: pur
+    features: []
+    ucs: none
+    tcs: none
+    note: 调研性故事（需求侧综合，非实现就绪需求），本实现无直接对应用例/TC；实现裁决归 docs/analysis/2026-09-22-erp-user-story-gap-analysis.md 与各域 owner doc
+  - id: US-PO-04
+    domain: pur
+    features: []
+    ucs: none
+    tcs: none
+    note: 调研性故事（需求侧综合，非实现就绪需求），本实现无直接对应用例/TC；实现裁决归 docs/analysis/2026-09-22-erp-user-story-gap-analysis.md 与各域 owner doc
+  - id: US-PO-05
+    domain: pur
+    features: []
+    ucs: none
+    tcs: none
+    note: 调研性故事（需求侧综合，非实现就绪需求），本实现无直接对应用例/TC；实现裁决归 docs/analysis/2026-09-22-erp-user-story-gap-analysis.md 与各域 owner doc
+  - id: US-PO-06
+    domain: pur
+    features: []
+    ucs: none
+    tcs: none
+    note: 调研性故事（需求侧综合，非实现就绪需求），本实现无直接对应用例/TC；实现裁决归 docs/analysis/2026-09-22-erp-user-story-gap-analysis.md 与各域 owner doc
+  - id: US-SO-01
+    domain: sal
+    features: []
+    ucs: none
+    tcs: none
+    note: 调研性故事（需求侧综合，非实现就绪需求），本实现无直接对应用例/TC；实现裁决归 docs/analysis/2026-09-22-erp-user-story-gap-analysis.md 与各域 owner doc
+  - id: US-SO-02
+    domain: sal
+    features: []
+    ucs: none
+    tcs: none
+    note: 调研性故事（需求侧综合，非实现就绪需求），本实现无直接对应用例/TC；实现裁决归 docs/analysis/2026-09-22-erp-user-story-gap-analysis.md 与各域 owner doc
+  - id: US-SO-03
+    domain: sal
+    features: []
+    ucs: none
+    tcs: none
+    note: 调研性故事（需求侧综合，非实现就绪需求），本实现无直接对应用例/TC；实现裁决归 docs/analysis/2026-09-22-erp-user-story-gap-analysis.md 与各域 owner doc
+  - id: US-SO-04
+    domain: sal
+    features: []
+    ucs: none
+    tcs: none
+    note: 调研性故事（需求侧综合，非实现就绪需求），本实现无直接对应用例/TC；实现裁决归 docs/analysis/2026-09-22-erp-user-story-gap-analysis.md 与各域 owner doc
+  - id: US-SO-05
+    domain: sal
+    features: []
+    ucs: none
+    tcs: none
+    note: 调研性故事（需求侧综合，非实现就绪需求），本实现无直接对应用例/TC；实现裁决归 docs/analysis/2026-09-22-erp-user-story-gap-analysis.md 与各域 owner doc
+  - id: US-SO-06
+    domain: sal
+    features: []
+    ucs: none
+    tcs: none
+    note: 调研性故事（需求侧综合，非实现就绪需求），本实现无直接对应用例/TC；实现裁决归 docs/analysis/2026-09-22-erp-user-story-gap-analysis.md 与各域 owner doc
+tombstones: []
+aliases: []
