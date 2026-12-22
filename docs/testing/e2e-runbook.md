@@ -146,6 +146,10 @@ bash scripts/run-flux-test.sh --spec tests/e2e/flux/crud/cs-kb-suggestion.smoke.
 
 带证据的运行入口是 `tools/e2e-run.mjs`（`scripts/run-flux-test.sh` 的薄包装）：强制 JSON + JUnit reporter，产物落 `docs/testing/e2e-runs/<RUN-ID>/`（`results.json` / `junit.xml` / `manifest.json` / `unregistered.json`），spec 头 `tc:`/`feat:` 作为 TC 证据入口校验，无头 spec 显式列入 unregistered 清单。目录布局、manifest 字段、退出码语义与 `--check`/`--self-test` 用法的**唯一契约表述**见 `docs/guides/e2e-evidence.md`；离线校验入口 `npm run check:e2e-evidence`。本节不复制契约细节。
 
+## 录屏归档与回放（WI11）
+
+`tools/e2e-run.mjs --video[=keep-failure|keep-all]` 在 flux-test 透传 `--video` 后自动把 keyframe JSON / 失败 trace 归档进 RUN 目录 `videos/`（文件级 SHA-256 checksum，默认 keep=failure 只保留失败/超时 spec 产物），并再生成确定性回放索引 `docs/generated/e2e-recordings/index.html`（双击打开，逐帧步进/播放 keyframe；trace/console/network 链接原始 JSON）。离线校验 `npm run check:e2e-archive`；布局、checksum、保留策略与退出码的**唯一契约表述**见 `docs/guides/e2e-evidence.md` §8。本节不复制契约细节。
+
 ### 种子库启动（演示 / 数据可见性）
 
 > **自 plan `2026-08-31-1143-1-app-erp-all-default-seed-loading` 起，`app-erp-all` 默认开启 seed 装载**——`application.yaml:18` 含 `init-database-data: true`（位于 `init-database-schema: true` 后一行）。启动入口首选 `scripts/start-app.sh`（含 fresh-DB 重置）；手动启动仍需先 `rm -f db/erp.mv.db db/erp.trace.db` 后 `java -jar`（seed 非幂等）。

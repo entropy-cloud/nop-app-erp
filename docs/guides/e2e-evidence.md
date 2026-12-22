@@ -32,6 +32,7 @@ RUN-ID = `RUN-<UTC yyyyMMddTHHmmssZ>[-slug]`，grammar 与 `docs/context/id-name
 | `specMap` | 有头 spec 的 `{spec, tc, feat[]}` 数组（TC 证据入口；无头 spec 不入此表） |
 | `unregistered` | 无头 spec 清单（与 `unregistered.json` 同内容） |
 | `artifacts` | 产物指针 `{name, path}` |
+| `video` | WI11 扩展：`{enabled: boolean, keep: "failure"\|"all"\|null}`（`--video` 透传时 `enabled=true`；keep 策略语义见 §8） |
 
 ## 3. spec 头 = TC 证据入口（Decision 3）
 
@@ -57,10 +58,12 @@ node tools/e2e-run.mjs --spec tests/e2e/flux/business-actions/sal-return.action.
 node tools/e2e-run.mjs --dir tests/e2e/flux/visual
 node tools/e2e-run.mjs --spec <path> --dry-run   # 组装参数 + manifest 预览，不落盘
 node tools/e2e-run.mjs --check                   # 离线校验 docs/testing/e2e-runs/（npm run check:e2e-evidence）
+node tools/e2e-run.mjs --spec tests/e2e/flux/business-actions/sal-return.action.flux-spec.ts --video   # 录屏透传 + 自动归档（keep=failure 默认）
+node tools/e2e-run.mjs --spec <path> --video=keep-all                                                  # 显式全量归档
 node tools/e2e-run.mjs --self-test               # 故障注入自检（fixture 驱动，不跑真实测试）
 ```
 
-npm 别名：`npm run e2e:run`（透传参数）· `npm run check:e2e-evidence`（已接入 `check:traceability`）· `npm run check:e2e-evidence:self-test`。
+npm 别名：`npm run e2e:run`（透传参数）· `npm run check:e2e-evidence`（已接入 `check:traceability`）· `npm run check:e2e-evidence:self-test`；WI11 归档别名 `npm run e2e:archive` / `npm run check:e2e-archive` / `npm run check:e2e-archive:self-test`（均已接入 `check:traceability`）。
 
 ## 6. results.json 消费边界
 
@@ -68,6 +71,75 @@ npm 别名：`npm run e2e:run`（透传参数）· `npm run check:e2e-evidence`�
 
 ## 7. 与后续 WI 的边界
 
-- **WI11**：`--video` keyframe 与失败 `session.json` 按 RUN/TC 归档，本目录加 `videos/`。
+- **WI11**：已交付，见 §8（`videos/` 归档 + checksum + 回放索引）。
 - **WI12**：RUN 登记表与确定性 `report.md/report.json`；RUN 目录 SSOT（本目录 vs `test-results/<RUN-ID>/`）须在 WI12 计划中二选一（见计划 Deferred）。
 - **WI13**：250 个无头 spec 回溯补头后，`unregistered.json` 计数自然收敛。
+
+## 8. 录屏归档与回放（WI11）
+
+> 工具：`tools/e2e-archive.mjs`（本节是归档契约的唯一表述）。录屏**不是视频文件**，是 flux-test `--video` 采集的 JPEG keyframe JSON（base64 帧）；采集/截断/解码语义在 flux-test 仓（`packages/flux-test-server/dist/artifacts.js`，只读参照），本工具只做**移动 + 校验 + 索引**。
+
+### 8.1 归档布局与产物文件名（固定 pattern）
+
+```text
+docs/testing/e2e-runs/<RUN-ID>/
+├── videos/
+│   ├── archive.json                     # 归档清单（schema e2e-archive/v1）
+│   └── <specBase>/<specBase>.<ext>      # 归档产物（自源目录移动而来）
+docs/generated/e2e-recordings/index.html # 确定性回放索引（生成物，勿手编辑）
+```
+
+源目录产物 pattern（唯一事实源 artifacts.js `finalizeSpecCapture`；`specBase` = spec 文件名去 `.flux-spec.ts` 后按 `[A-Za-z0-9._-]` 规范化）：
+
+| pattern | kind | 说明 |
+| --- | --- | --- |
+| `<specBase>.video.json` | `keyframes` | JPEG keyframe JSON（`--video` 开启时对所有 spec 落盘） |
+| `<specBase>.session.json` | `trace` | 失败/超时 spec trace（checkpoint <5 时内容 `state:"missing"`，文件仍归档） |
+| `<specBase>.frame-<n>.jpeg` | `frame` | 失败 spec 解码帧 |
+| `<specBase>.console.json` | `console` | 失败 spec console 记录 |
+| `<specBase>.network.json` | `network` | 失败 spec network 记录 |
+| `<specBase>.failed.png` | `screenshot` | 失败边界截图 |
+
+kind 枚举**显式覆盖全部 on-disk 类型**（含 console/network/screenshot）；契约外文件名不被移动、不报错。
+
+### 8.2 keep 保留策略（Decision 3）
+
+- `--video`（默认 `keep=failure`）：**失败/超时 spec** 的产物归档进 `videos/`；成功 spec 的产物**丢弃**（"不落帧文件"按"不归档"执行，丢弃清单记入 `archive.json.discarded`）。
+- `--video=keep-all`：显式全量归档。
+- pass/fail verdict **从 RUN 的 `results.json` 推导**（WI10 契约；宽容识别 spec 名字段 `spec|specName|file` 与结果字段 `status|outcome|result`/`ok|passed`）。推导不出时：存在失败专属产物（trace/frame/console/network/screenshot）判 `failure-inferred` 并**保守归档**（不丢证据）；仅剩 keyframes 且无 verdict 时判 `unknown` 并归档。只有显式推导为 passed 才丢弃。
+
+### 8.3 archive.json（checksum，Decision 2）
+
+```json
+{ "schema": "e2e-archive/v1", "runId": "RUN-…", "keep": "failure",
+  "specs":  [ { "specBase": "…", "verdict": "failed", "frames": 3, "videoTruncated": false,
+                "files": [ { "path": "videos/<specBase>/<file>", "sha256": "…", "bytes": 123, "kind": "keyframes" } ] } ],
+  "discarded": [ { "specBase": "…", "reason": "keep=failure: passed spec 产物已丢弃" } ] }
+```
+
+每个归档文件一条 SHA-256 + 字节数 + kind；spec 级 `frames`/`videoTruncated` 取自 keyframes JSON 本身（可复算）。多次归档合并既有条目（同 specBase 新条目胜出）。
+
+### 8.4 回放索引
+
+`docs/generated/e2e-recordings/index.html` 由归档器内置生成：按 RUN → spec 列出条目（kind、frames、截断标志、sha256 前 12 位），vanilla JS 逐帧步进/播放器按需 fetch keyframes JSON（base64 不内嵌 HTML），trace/console/network 链接原始文件。**确定性输出**（无时间戳；两次生成逐字节一致），`DO NOT EDIT` 头。
+
+### 8.5 命令与退出码（Decision 5）
+
+```bash
+node tools/e2e-archive.mjs --run <RUN目录> [--from <artifacts目录>] [--keep failure|all]   # 归档（缺省 --from=RUN 目录；索引自动再生成）
+node tools/e2e-archive.mjs --prune <RUN目录>        # keep=failure 策略清理（清除 passed spec 归档）+ checksum 复算 + 索引再生成
+node tools/e2e-archive.mjs --check [<RUN目录|runsRoot>]   # 离线校验（npm run check:e2e-archive）
+node tools/e2e-archive.mjs --self-test              # fixture 自检（npm run check:e2e-archive:self-test）
+```
+
+| 场景 | 退出码 |
+| --- | --- |
+| `--check`/`--prune` 结构违规（checksum 不符、归档文件缺失、归档目录存在未登记文件、frames/truncated 与 keyframes JSON 不符、存在归档但 manifest.video.enabled != true、keep 不一致、索引与再生成输出不一致） | 1 |
+| 无产物/空目录/无归档目录 | 0（不虚报证据，与 WI10 口径一致） |
+| IO/用法错 | 2 |
+
+`--check` 同时在内存再生成索引并逐字节比对（确定性 + 过期检测）。`e2e-run.mjs --video` 运行成功后自动归档：归档结构违规透传 exit 1、IO 错 exit 2，不掩盖 flux-test 退出码（非 0 时 flux-test 码优先）。
+
+### 8.6 验收口径（Decision 4）
+
+真实运行需后端；不可达时验收 = fixture 驱动 `--self-test`（截断、checksum 不符、trace missing 状态、prune 归零、索引悬空、空目录等逐类故障注入 + 绿色 fixture 零误报）+ 离线 `--check`。真实录屏证据随后端可用随时可补（`node tools/e2e-run.mjs --spec <spec> --video`）。

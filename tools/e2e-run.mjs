@@ -7,7 +7,7 @@
 // ID 规范: docs/context/id-namespaces.md（RUN 族 grammar 的唯一书写处；本工具经 parseSpecDoc 复用，不内嵌第二份 RUN 正则）
 //
 // Usage:
-//   node tools/e2e-run.mjs --spec <path> [透传 run-flux-test.sh 参数]
+//   node tools/e2e-run.mjs --spec <path> [--video[=keep-failure|keep-all]] [透传 run-flux-test.sh 参数]
 //   node tools/e2e-run.mjs --dir <dir>   [透传 run-flux-test.sh 参数]
 //   node tools/e2e-run.mjs --spec <path> --dry-run     # 组装参数 + manifest 预览，不落盘
 //   node tools/e2e-run.mjs --check [runsRoot]          # 离线校验 RUN 目录（check:e2e-evidence）
@@ -27,6 +27,7 @@ import { fileURLToPath } from 'url';
 import { parseSpecDoc } from './check-id-lifecycle.mjs';
 import { parseRegistry } from './lib/registry.mjs';
 import { parseFluxHeader } from './gen-test-index.mjs';
+import { archiveRun } from './e2e-archive.mjs';
 
 const __dirname = fileURLToPath(new URL('.', import.meta.url));
 const rootDir = path.join(__dirname, '..');
@@ -211,7 +212,7 @@ function gitInfo() {
 }
 import { execSync as execSyncShim } from 'child_process';
 
-function buildManifest({ runId, startedAt, specMap, unregistered, runDir }) {
+function buildManifest({ runId, startedAt, specMap, unregistered, runDir, video = { enabled: false, keep: null } }) {
   const git = gitInfo();
   return {
     runId,
@@ -230,7 +231,23 @@ function buildManifest({ runId, startedAt, specMap, unregistered, runDir }) {
       { name: 'results.json', path: path.join(runDir, 'results.json') },
       { name: 'junit.xml', path: path.join(runDir, 'junit.xml') },
     ],
+    video,
   };
+}
+
+// WI11：--video 透传（bare --video → CLI 开录屏；keep 策略是本仓归档器参数，不透传）。
+// CLI 在 --video 开启时对所有 spec 落 video.json（artifacts.js）；keep=failure 由归档器
+// 依据 results.json verdict 丢弃成功 spec 产物（review note 4："不落帧文件"按"不归档"执行）。
+export function parseVideoFlag(args) {
+  let video = null;
+  const rest = [];
+  for (const a of args) {
+    if (a === '--video') { video = 'failure'; continue; }
+    const m = /^--video=(keep-failure|keep-all)$/.exec(a);
+    if (m) { video = m[1] === 'keep-all' ? 'all' : 'failure'; continue; }
+    rest.push(a);
+  }
+  return { video, rest };
 }
 
 // ---------------- 真实执行（可注入 spawnFn 供自检透传用例） ----------------
@@ -247,14 +264,15 @@ export function runFluxTest(args, { spawnFn = spawn, cwd = rootDir } = {}) {
 
 function usage() {
   console.error(`Usage:
-  node tools/e2e-run.mjs --spec <path> [--dry-run] [透传参数]
-  node tools/e2e-run.mjs --dir <dir> [--dry-run] [透传参数]
+  node tools/e2e-run.mjs --spec <path> [--dry-run] [--video[=keep-failure|keep-all]] [透传参数]
+  node tools/e2e-run.mjs --dir <dir> [--dry-run] [--video[=keep-failure|keep-all]] [透传参数]
   node tools/e2e-run.mjs --check [runsRoot]
   node tools/e2e-run.mjs --self-test`);
 }
 
 function parseArgs(argv) {
-  const out = { spec: null, dir: null, dryRun: false, selfTest: false, check: null, passThrough: [] };
+  const out = { spec: null, dir: null, dryRun: false, selfTest: false, check: null, video: null, passThrough: [] };
+  const rest = [];
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === '--spec') out.spec = argv[++i];
@@ -262,8 +280,11 @@ function parseArgs(argv) {
     else if (a === '--dry-run') out.dryRun = true;
     else if (a === '--self-test') out.selfTest = true;
     else if (a === '--check') out.check = argv[i + 1] && !argv[i + 1].startsWith('--') ? argv[++i] : RUNS_ROOT;
-    else out.passThrough.push(a);
+    else rest.push(a);
   }
+  const pv = parseVideoFlag(rest);
+  out.video = pv.video;
+  out.passThrough = pv.rest;
   return out;
 }
 
@@ -319,9 +340,9 @@ async function runWrapper(opts) {
   const slug = opts.spec ? slugify(path.basename(opts.spec)) : slugify(path.basename(opts.dir.replace(/\/$/, '')));
   const runId = makeRunId(new Date(), slug);
   const runDir = path.join(rootDir, RUNS_ROOT, runId);
-  const scriptArgs = [...opts.passThrough, ...(opts.spec ? ['--spec', opts.spec] : ['--dir', opts.dir]), ...buildReporterArgs(path.join(RUNS_ROOT, runId))];
+  const scriptArgs = [...opts.passThrough, ...(opts.video ? ['--video'] : []), ...(opts.spec ? ['--spec', opts.spec] : ['--dir', opts.dir]), ...buildReporterArgs(path.join(RUNS_ROOT, runId))];
 
-  const manifest = buildManifest({ runId, startedAt: new Date().toISOString(), specMap: ctx.specMap, unregistered: ctx.unregistered, runDir: path.join(RUNS_ROOT, runId) });
+  const manifest = buildManifest({ runId, startedAt: new Date().toISOString(), specMap: ctx.specMap, unregistered: ctx.unregistered, runDir: path.join(RUNS_ROOT, runId), video: { enabled: !!opts.video, keep: opts.video ?? null } });
 
   if (opts.dryRun) {
     console.log('[e2e-run] dry-run（不落盘）');
@@ -330,6 +351,7 @@ async function runWrapper(opts) {
     console.log(`command: bash ${RUN_SCRIPT} ${scriptArgs.join(' ')}`);
     console.log(`specMap（${ctx.specMap.length}）: ${JSON.stringify(ctx.specMap)}`);
     console.log(`unregistered（${ctx.unregistered.length}）: ${JSON.stringify(ctx.unregistered)}`);
+  console.log(`video: ${JSON.stringify(manifest.video)}`);
     console.log(`manifest 预览: ${JSON.stringify(manifest, null, 2)}`);
     return 0;
   }
@@ -357,6 +379,17 @@ async function runWrapper(opts) {
     return 2;
   }
   console.log(`[e2e-run] RUN ${runId} 完成: specMap ${ctx.specMap.length} · unregistered ${ctx.unregistered.length}`);
+
+  // WI11：--video 开启时运行后自动归档（Decision 1：归档器只移动+校验+索引）
+  if (opts.video) {
+    const fromDir = process.env.FLUX_ARTIFACTS_DIR ? path.resolve(process.env.FLUX_ARTIFACTS_DIR) : runDir;
+    const ar = archiveRun({ runDir, fromDir, keep: opts.video });
+    if (ar.error) {
+      console.error(`[e2e-run] 自动归档${ar.code === 1 ? '结构违规' : '失败'}: ${ar.error}`);
+      return ar.code;
+    }
+    console.log(`[e2e-run] 自动归档完成: ${ar.archived} spec 归档, ${ar.discarded ?? 0} spec 丢弃（keep=${opts.video}）；索引 docs/generated/e2e-recordings/index.html`);
+  }
   return 0;
 }
 
@@ -478,6 +511,16 @@ function selfTest() {
   });
   const unregOk = ctx.unregistered.length === 1 && ctx.unregistered[0].reason === 'no-header' && ctx.specMap.length === 1;
   cases.push({ label: '无头 spec 显式列 unregistered', caught: unregOk });
+
+  // 15) WI11 --video 透传组装（parseVideoFlag 纯函数）
+  const pv1 = parseVideoFlag(['--headful', '--video', '--spec', 'x']);
+  const pv2 = parseVideoFlag(['--video=keep-all']);
+  const pv3 = parseVideoFlag(['--video=keep-failure']);
+  const pv4 = parseVideoFlag(['--no-video']);
+  cases.push({ label: '--video 裸旗提取为 keep=failure 且其余透传', caught: pv1.video === 'failure' && JSON.stringify(pv1.rest) === JSON.stringify(['--headful', '--spec', 'x']) });
+  cases.push({ label: '--video=keep-all → keep=all', caught: pv2.video === 'all' && pv2.rest.length === 0 });
+  cases.push({ label: '--video=keep-failure → keep=failure', caught: pv3.video === 'failure' });
+  cases.push({ label: '非 --video 旗不动', caught: pv4.video === null && pv4.rest[0] === '--no-video' });
 
   // 同步项先判（含透传的异步项在下一轮判定）
   let failed = 0;
