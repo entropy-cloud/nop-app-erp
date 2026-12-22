@@ -3,7 +3,7 @@
 # 文档索引（生成式投影）
 
 > 权威源：`docs/context/doc-registry.yaml`（登记表）。本文件是投影，禁止手编辑；再生成：`node tools/wi17-doc-index.mjs`。
-> 文档总数：391 · 状态：active=391
+> 文档总数：392 · 状态：active=392
 
 ## 按 owner（域）
 
@@ -247,7 +247,7 @@
 - [`docs/design/notify/seed-data.md`](../../docs/design/notify/seed-data.md) — DOC-0233
 - [`docs/design/notify/use-cases.md`](../../docs/design/notify/use-cases.md) — DOC-0234
 
-### common（208 份）
+### common（209 份）
 
 - [`AGENTS.md`](../../AGENTS.md) — DOC-0001
 - [`docs/architecture/ai-annotation-protocol.md`](../../docs/architecture/ai-annotation-protocol.md) — DOC-0003
@@ -274,6 +274,7 @@
 - [`docs/architecture/integration-and-transaction-patterns.md`](../../docs/architecture/integration-and-transaction-patterns.md) — DOC-0024
 - [`docs/architecture/integration-pattern.md`](../../docs/architecture/integration-pattern.md) — DOC-0025
 - [`docs/architecture/job-scheduling.md`](../../docs/architecture/job-scheduling.md) — DOC-0026
+- [`docs/architecture/knowledge-export-envelope.md`](../../docs/architecture/knowledge-export-envelope.md) — DOC-0392
 - [`docs/architecture/l10n-strategy.md`](../../docs/architecture/l10n-strategy.md) — DOC-0027
 - [`docs/architecture/logistics-integration.md`](../../docs/architecture/logistics-integration.md) — DOC-0028
 - [`docs/architecture/module-boundaries.md`](../../docs/architecture/module-boundaries.md) — DOC-0029
@@ -487,6 +488,7 @@
 | [`docs/architecture/integration-and-transaction-patterns.md`](../../docs/architecture/integration-and-transaction-patterns.md) | DOC-0024 | common | active |
 | [`docs/architecture/integration-pattern.md`](../../docs/architecture/integration-pattern.md) | DOC-0025 | common | active |
 | [`docs/architecture/job-scheduling.md`](../../docs/architecture/job-scheduling.md) | DOC-0026 | common | active |
+| [`docs/architecture/knowledge-export-envelope.md`](../../docs/architecture/knowledge-export-envelope.md) | DOC-0392 | common | active |
 | [`docs/architecture/l10n-strategy.md`](../../docs/architecture/l10n-strategy.md) | DOC-0027 | common | active |
 | [`docs/architecture/logistics-integration.md`](../../docs/architecture/logistics-integration.md) | DOC-0028 | common | active |
 | [`docs/architecture/module-boundaries.md`](../../docs/architecture/module-boundaries.md) | DOC-0029 | common | active |

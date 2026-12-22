@@ -1,0 +1,69 @@
+{
+  "canonicalRule": "keys-sorted-utf8-byte-order-ascending; no-whitespace; contentHash=sha256-hex64; provenance.rowHash=sha256-hex16",
+  "families": {
+    "DOC": {
+      "file": "docs.json",
+      "count": 392
+    },
+    "FEAT": {
+      "file": "features.json",
+      "count": 135
+    },
+    "ISSUE": {
+      "file": "issues.json",
+      "count": 32
+    },
+    "RUN": {
+      "file": "runs.json",
+      "count": 2
+    },
+    "ANN": {
+      "file": "annotations.json",
+      "count": 5
+    },
+    "TC": {
+      "file": "test-cases.json",
+      "count": 268
+    }
+  },
+  "files": [
+    {
+      "file": "annotations.json",
+      "sha256": "5449f4c995ce6807b008d5422f15f645a4f2fd21d8cc38c0a569b50a9259b455"
+    },
+    {
+      "file": "docs.json",
+      "sha256": "3e3d27afcfd5edada74ddf6b8ff4083d0777b6dbce3f47fe9747fcb950c8f443"
+    },
+    {
+      "file": "features.json",
+      "sha256": "aaf94ae54a1ca73331581680ce378491504e01dd7aef01d4462caaa5bcc64d40"
+    },
+    {
+      "file": "issues.json",
+      "sha256": "e93046c5bd78517ffb2dceb7693d81e56a3b9b60b5b4d974d4ff034e7b637932"
+    },
+    {
+      "file": "runs.json",
+      "sha256": "1f9f69181fa0bda8526d13e3ae726b2cc6269ffad1d3b43dcb70726d16a979ce"
+    },
+    {
+      "file": "test-cases.json",
+      "sha256": "35577eac2844b073553b419bd7927c904aa45271913eebac0eb2deb7fa42a136"
+    }
+  ],
+  "generator": "tools/export-knowledge.mjs",
+  "schemaVersion": "knowledge-export/v1",
+  "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+  "typedLinkVocabulary": [
+    "covers",
+    "covered-by",
+    "tracks",
+    "tracked-by",
+    "evidenced-by",
+    "evidence-for",
+    "annotates",
+    "documented-in"
+  ],
+  "total": 834
+}

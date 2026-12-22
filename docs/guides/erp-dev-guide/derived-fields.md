@@ -9,11 +9,11 @@
 ## 机制与本项目当前路径
 
 - `@BizLoader`：BizModel 上的注解方法，返回值自动暴露为实体虚拟属性（GraphQL/API 可查询）。适合**需服务端聚合多表**的派生值。
-- 本项目当前优先路径（实证注记）：
+- 本项目当前用法（✅ 已业务启用，18 个非生成文件）：
+  - **响应层脱敏**（主范式）：`@BizLoader("totalAmount")` 按角色返回明文/打码值，fail-closed——见 `module-common-service/.../MaskHelper.java` 与 contract/hr 各 BizModel。
   - 前端可算的派生列 → `view.xml` 的 `<col custom="true"><gen-control>` 内联脚本（实例：`ErpFinVoucher.view.xml` 的借贷平衡展示）。
   - 需查询/复用的值 → 持久化字段（`balanceStatus` 类），先改模型（model-first.md）。
   - 未交量等多表聚合 → SQL 查询或 Processor 计算。
-- `@BizLoader` 为 ⚠️ 平台能力未启用；首客户出现"纯派生、服务端聚合、gen-control 不适合"场景时按 successor 约定补实证。
 
 ## 端点扩展
 

@@ -48,7 +48,7 @@ audit-rounds: 0
 ### M6 — 文档规范化与 KMS 就绪
 
 - [x] WI17 文档基线盘点与规范化（含设计/架构 owner docs）：按 normative/timeliness 与统一 rubric（owner/scope/不变量/model 指针/非目标/生成物标记）盘点全部 md，登记所有权与关联特性，合并重复、废弃过期、补 owner 指针，产出生成式文档索引与孤儿/过期报告；三个文档检查器零发现或逐条豁免登记；timeliness 记录可归并/归档但不篡改已发生事实，规范性文档可整体重写 (Owner: `docs/guides/doc-organization.md`; Deliverable: 文档登记表填充 + 合并/废弃清单 + `docs/generated/doc-index.md`; Deliverable+: `docs/generated/doc-index.md` + `docs/generated/orphan-report.md`（289 orphans）+ 61 文件 timeliness 豁免; deps: WI3)
-- [ ] WI18 KMS 导出信封：把 FEAT/TC/ISSUE/RUN/ANN/DOC 导出为带 schema 版本、source commit、provenance、content hash、typed links、anchors 的知识对象信封；对齐 `knowledge-report-v1` 四通道与 KMS `model-check-ingestion` 契约；导出物落 KMS `analyzed/`，KMS 只读文件 (Owner: `docs/architecture/ai-annotation-protocol.md`; Deliverable: `docs/architecture/knowledge-export-envelope.md` + `tools/export-knowledge.mjs`; deps: WI12 WI15)
+- [x] WI18 KMS 导出信封：把 FEAT/TC/ISSUE/RUN/ANN/DOC 导出为带 schema 版本、source commit、provenance、content hash、typed links、anchors 的知识对象信封；对齐 `knowledge-report-v1` 四通道与 KMS `model-check-ingestion` 契约；导出物落 KMS `analyzed/`，KMS 只读文件 (Owner: `docs/architecture/ai-annotation-protocol.md`; Deliverable: `docs/architecture/knowledge-export-envelope.md` + `tools/export-knowledge.mjs`; deps: WI12 WI15)
 - [ ] WI19 KMS 摄取与检索验收：在 KMS 侧接入新对象类型，跑 ingest 与查询配方（按 feature 查用例/issue/证据、按 issue 查回归、按 run 查录屏），未解析锚点进 gap-registry；未通过不勾 (Owner: nop-app-kms `docs/roadmaps/nop-platform-knowledge-governance-roadmap.md`（external）; Deliverable: KMS 摄取/查询验收记录 + `analyzed/erp-knowledge/`; deps: WI18)
 
 ### M7 — 推导与协同演化

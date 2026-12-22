@@ -1,0 +1,200 @@
+{
+  "schemaVersion": "knowledge-export/v1",
+  "objects": [
+    {
+      "id": "ANN-CT-001",
+      "family": "ANN",
+      "schemaVersion": "knowledge-export/v1",
+      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "provenance": {
+        "registry": "docs/annotations/ct.annotations.yaml",
+        "rowHash": "0b4ca670f35bb111"
+      },
+      "anchors": {
+        "registry": "docs/annotations/ct.annotations.yaml#ANN-CT-001",
+        "featureId": null,
+        "entity": "ErpCtContract",
+        "stateId": "SUSPENDED",
+        "sourceFile": "state-machines/ct-contract.fsm.xml",
+        "sourceAnchor": "SUSPENDED"
+      },
+      "typedLinks": [],
+      "payload": {
+        "kind": "risk",
+        "content": "合同 SUSPENDED（已中止）是可恢复中间态——唯一出边 resume → ACTIVE，无隐式自动恢复；terminate 出边只在 NEGOTIATION/ACTIVE，中止中的合同必须先恢复才能终止。暂停期间不应产生新的履约义务派生（开票/结算侧须检查 docStatus）。ct 模块登记表（ct.features.yaml）当前为 stub 空表，故本注记仅锚 entity+stateId，featureId 留待 WI-F4 排期盘点登记后补锚。",
+        "source": {
+          "file": "state-machines/ct-contract.fsm.xml",
+          "anchor": "SUSPENDED"
+        },
+        "provenance": {
+          "aiModel": "glm-5.3-flash",
+          "session": "f8-exec-20261220-1",
+          "date": "2026-12-20"
+        },
+        "review": {
+          "status": "pending"
+        }
+      },
+      "contentHash": "4da772d4ab0eb38921a5b37ad8234658aa6855f533c97a301e5866a93a8de6de"
+    },
+    {
+      "id": "ANN-FIN-001",
+      "family": "ANN",
+      "schemaVersion": "knowledge-export/v1",
+      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "provenance": {
+        "registry": "docs/annotations/fin.annotations.yaml",
+        "rowHash": "35e3ea9608e79110"
+      },
+      "anchors": {
+        "registry": "docs/annotations/fin.annotations.yaml#ANN-FIN-001",
+        "featureId": "FIN-POSTING-002",
+        "entity": "ErpFinVoucher",
+        "stateId": "POSTED",
+        "sourceFile": "state-machines/fin-voucher.fsm.xml",
+        "sourceAnchor": "post_POSTED"
+      },
+      "typedLinks": [
+        {
+          "type": "annotates",
+          "target": "FIN-POSTING-002"
+        }
+      ],
+      "payload": {
+        "kind": "derived",
+        "content": "凭证过账轴 DRAFT -> POSTED 单向且 POSTED final——过账单调性由三重守卫承载（借贷平衡 debitTotal == creditTotal、会计期间未关闭 periodStatus 不为 CLOSED/CLOSED_FINAL、科目有效）；冲销 = 新建反向凭证，不改原单，故原单永远可追溯。",
+        "source": {
+          "file": "state-machines/fin-voucher.fsm.xml",
+          "anchor": "post_POSTED"
+        },
+        "provenance": {
+          "aiModel": "glm-5.3-flash",
+          "session": "f8-exec-20261220-1",
+          "date": "2026-12-20"
+        },
+        "review": {
+          "status": "pending"
+        }
+      },
+      "contentHash": "046ecbe3f85b305106ba723e9d10f539d372573140deb52a88f9562ad3a45c16"
+    },
+    {
+      "id": "ANN-INV-001",
+      "family": "ANN",
+      "schemaVersion": "knowledge-export/v1",
+      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "provenance": {
+        "registry": "docs/annotations/inv.annotations.yaml",
+        "rowHash": "87b2dfbed061a459"
+      },
+      "anchors": {
+        "registry": "docs/annotations/inv.annotations.yaml#ANN-INV-001",
+        "featureId": "INV-MOVE-001",
+        "entity": null,
+        "stateId": "CONFIRMED",
+        "sourceFile": "state-machines/inv-move.fsm.xml",
+        "sourceAnchor": "confirm_CONFIRMED"
+      },
+      "typedLinks": [
+        {
+          "type": "annotates",
+          "target": "INV-MOVE-001"
+        }
+      ],
+      "payload": {
+        "kind": "rationale",
+        "content": "移库单确认守卫 ctx.allowNegativeStock || ctx.availableQty >= entity.totalQty——出库类确认要求可用量充足，配置开关 erp-inv.allow-negative-stock 是显式例外通道（跳过守卫而非静默负库存）；CONFIRMED 后已占预留，execute 才写不可变流水。",
+        "source": {
+          "file": "state-machines/inv-move.fsm.xml",
+          "anchor": "confirm_CONFIRMED"
+        },
+        "provenance": {
+          "aiModel": "glm-5.3-flash",
+          "session": "f8-exec-20261220-1",
+          "date": "2026-12-20"
+        },
+        "review": {
+          "status": "pending"
+        }
+      },
+      "contentHash": "075352be56d15279cdfa270dea45aedc7a2088e969decc8a5d4c28aea894f29d"
+    },
+    {
+      "id": "ANN-SAL-001",
+      "family": "ANN",
+      "schemaVersion": "knowledge-export/v1",
+      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "provenance": {
+        "registry": "docs/annotations/sal.annotations.yaml",
+        "rowHash": "f5b1f21afe65aa6a"
+      },
+      "anchors": {
+        "registry": "docs/annotations/sal.annotations.yaml#ANN-SAL-001",
+        "featureId": "SAL-STATE-006",
+        "entity": null,
+        "stateId": "APPROVED",
+        "sourceFile": "state-machines/sal-approval.fsm.xml",
+        "sourceAnchor": "reverseApprove_REJECTED"
+      },
+      "typedLinks": [
+        {
+          "type": "annotates",
+          "target": "SAL-STATE-006"
+        }
+      ],
+      "payload": {
+        "kind": "rationale",
+        "content": "审批通过 APPROVED 是可逆终态——仅 reverseApprove 事件可离开（回 REJECTED），保障审批后的更正路径不需要绕开状态机；与全仓 48 列 approveStatus 复用同一审批轴模式。",
+        "source": {
+          "file": "state-machines/sal-approval.fsm.xml",
+          "anchor": "reverseApprove_REJECTED"
+        },
+        "provenance": {
+          "aiModel": "glm-5.3-flash",
+          "session": "f8-exec-20261220-1",
+          "date": "2026-12-20"
+        },
+        "review": {
+          "status": "pending"
+        }
+      },
+      "contentHash": "09abf672ccb3fbda634808eaa2ac6758797a8efe34c8f4e4cd99d3e85597d4d5"
+    },
+    {
+      "id": "ANN-SAL-002",
+      "family": "ANN",
+      "schemaVersion": "knowledge-export/v1",
+      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "provenance": {
+        "registry": "docs/annotations/sal.annotations.yaml",
+        "rowHash": "cdd98b1f738c9cb5"
+      },
+      "anchors": {
+        "registry": "docs/annotations/sal.annotations.yaml#ANN-SAL-002",
+        "featureId": null,
+        "entity": null,
+        "stateId": "SUBMITTED",
+        "sourceFile": "state-machines/sal-approval.fsm.xml",
+        "sourceAnchor": "ctx.approver != entity.createdBy"
+      },
+      "typedLinks": [],
+      "payload": {
+        "kind": "risk",
+        "content": "审批通过转移携带 SoD 守卫 ctx.approver != entity.createdBy——守卫为白名单内谓词表达式，语义越界会被 proof 检查 FAIL；绕过 SoD 的新增转移必须同步该守卫面，否则审批人可自审。",
+        "source": {
+          "file": "state-machines/sal-approval.fsm.xml",
+          "anchor": "ctx.approver != entity.createdBy"
+        },
+        "provenance": {
+          "aiModel": "glm-5.3-flash",
+          "session": "f8-exec-20261220-1",
+          "date": "2026-12-20"
+        },
+        "review": {
+          "status": "pending"
+        }
+      },
+      "contentHash": "52cf0c5c60020ed1b0c23b4357ddfc2942f8b04da23efaf5d30b03533cee6b0e"
+    }
+  ]
+}

@@ -2090,5 +2090,10 @@ documents:
     status: active
     owner: common
     features: []
+  - id: DOC-0392
+    path: docs/architecture/knowledge-export-envelope.md
+    status: active
+    owner: common
+    features: []
 tombstones: []
 aliases: []

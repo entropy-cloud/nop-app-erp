@@ -24,7 +24,7 @@ nop-app-erp 的定制能力按"改动成本从低到高、灵活度从高到低"
 
 | 能力 | 改动成本 | 灵活度 | 适用场景 | 实际启用 | 平台文档 |
 |------|----------|--------|----------|----------|----------|
-| 配置驱动（字典/参数/编码规则） | 极低 | 低 | 选项值、编号规则、开关 | ✅ 广泛落地（19 ORM 全覆盖 `ext:dict` + 279 字典 yaml） | `../nop-entropy/docs-for-ai/03-modules/nop-sys.md` |
+| 配置驱动（字典/参数/编码规则） | 极低 | 低 | 选项值、编号规则、开关 | ✅ 广泛落地（19 ORM 全覆盖 `ext:dict` + 300 字典 yaml） | `../nop-entropy/docs-for-ai/03-modules/nop-sys.md` |
 | 扩展字段（EAV） | 低 | 中 | 加字段不改表结构 | ⚠️ 平台能力，本项目未启用（客户化字段经 codegen ORM 加列承载） | `../nop-entropy/docs-for-ai/03-modules/nop-sys.md`（NopSysExtField） |
 | nop-dyn 动态实体 | 低 | 高 | 运行时新增实体/页面/SQL，无需 codegen | ⚠️ 平台能力，本项目未启用（采用 codegen ORM，类型安全/性能优先） | `../nop-entropy/docs-for-ai/03-modules/nop-dyn.md` |
 | Delta 定制（含 task.xml） | 中 | 高 | 覆盖基线 ORM/beans/xbiz/view/task，升级兼容 | △ 平台机制可用，业务级零实证（仅 2 个平台层 nop-auth view delta） | `../nop-entropy/docs-for-ai/02-core-guides/delta-customization.md` |
@@ -33,7 +33,7 @@ nop-app-erp 的定制能力按"改动成本从低到高、灵活度从高到低"
 | 模块化组装 | 中 | 高 | 按需引入/裁剪业务域模块 | ✅ 已验证（DAG dao-only 依赖解耦 + app-erp-all 聚合） | `../nop-entropy/docs-for-ai/01-repo-map/domain-module-pattern.md` |
 | BizModel/Processor 手写 | 高 | 极高 | 复杂业务逻辑，无法用模型表达 | ✅ 广泛落地（Processor/Facade 两层 + per-mutation 子类） | `../nop-entropy/docs-for-ai/02-core-guides/domain-logic-and-ddd.md` |
 
-> **「实际启用」列说明（P1-MA3-059）**：8 能力中 4 项 ✅ 经项目实证落地 + 1 项 △ 平台机制可用但业务级零实证（Delta）+ 3 项 ⚠️ 平台能力本项目未启用（EAV/nop-dyn/task.xml）。BizLoader 计算字段作为 §能力六 独立章节声明，同样 ⚠️ 平台能力未启用（见 §能力六 实证注记）。未启用项均为**合理设计选择**（codegen ORM/Processor 模式更类型安全 + 性能 + codegen 纪律），非能力缺失；启用为 successor（首项客户化场景落地时验证）。
+> **「实际启用」列说明（P1-MA3-059）**：8 能力中 4 项 ✅ 经项目实证落地 + 1 项 △ 平台机制可用但业务级零实证（Delta）+ 3 项 ⚠️ 平台能力本项目未启用（EAV/nop-dyn/task.xml）。BizLoader 计算字段作为 §能力六 独立章节声明，✅ 已业务启用（E3.1 响应脱敏等 18 处，见 §能力六 实证注记）。未启用项均为**合理设计选择**（codegen ORM/Processor 模式更类型安全 + 性能 + codegen 纪律），非能力缺失；启用为 successor（首项客户化场景落地时验证）。
 
 > **BizModel/Processor 的配置余地细化**：拓扑稳定的复杂流程（流程骨架不可配、仅单步实现需按客户/行业覆盖）按 `processor-extension-pattern.md` 实现 Facade + Processor 两层结构，通过 protected 步骤 + 派生 bean 同名覆盖留配置余地；拓扑可变的编排仍首选 task.xml（见 `service-layer-orchestration.md`）。
 
@@ -192,12 +192,12 @@ assets/projects/manufacturing/quality/maintenance（扩展域）
 - 物料的"当前库存"——关联查询字段。
 - 凭证的"借贷平衡校验结果"——派生校验字段。
 
-> **实证状态注记（P1-MA3-060）**：本项目**未使用 `@BizLoader`**（19 service 模块零 `@BizLoader` 业务使用）。上述 3 业务示例的实际实现路径分别为：
+> **实证状态注记**：本项目**已业务启用 `@BizLoader`**——18 个非生成 Java 文件真实使用（contract 7、hr 6、manufacturing 1、master-data 1、purchase 1、common `MaskHelper` 1），主范式为 E3.1 后端响应层脱敏：`@BizLoader("totalAmount")` 方法按角色返回明文/打码值，fail-closed（无用户上下文 = 打码），不改 GraphQL schema（见 `module-common-service/.../MaskHelper.java` 与 contract/hr 各 BizModel）。上述 3 个业务示例的实际承载路径：
 > - **未交量** → 经 SQL 查询或 Processor 计算（未以 @BizLoader 落地）
 > - **当前库存** → 经 `ErpInvStockBalance` 实体查询（库存余额实体直接持久化，非派生字段）
 > - **借贷平衡校验结果** → 经 `ErpFinVoucher.balanceStatus` 持久化字段 + `ErpFinVoucher.view.xml` 的 `<col id="balanceStatus" custom="true"><gen-control>` 内联 AMIS 脚本计算
 >
-> @BizLoader 能力经平台可用，本项目选择持久化字段 / Processor / view.xml gen-control 是合理设计选择（派生值经实体字段或前端脚本承载更直观且可查询）。**@BizLoader 实证为 successor**：出现"不入库的纯派生展示字段，且不适合 view.xml gen-control（如需服务端聚合多表）"的场景时验证 @BizLoader 落地路径。
+> 路径选择口径不变：普通展示派生字段优先 `@BizLoader` 或 `view.xml gen-control`，持久化值走实体字段。全量使用面见 nop-app-kms 定制面普查（2026-12-22-2005）。
 
 **决策提示**：
 - 普通扩展字段优先用 `@BizLoader` 或 `view.xml gen-control`，本项目当前路径选择 gen-control / 持久化字段（见实证注记），而非先改 DTO 或 Delta（见 `../nop-entropy/docs-for-ai/03-runbooks/add-bizloader-field.md`）。

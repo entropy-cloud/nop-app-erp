@@ -2,7 +2,7 @@
 
 # Orphan 报告（无关联特性的文档）
 
-> 289 / 391 份文档暂无关联特性。这是增量登记线索（report-only），不是缺陷。
+> 290 / 392 份文档暂无关联特性。这是增量登记线索（report-only），不是缺陷。
 
 | 路径 | DOC id | owner |
 |---|---|---|
@@ -31,6 +31,7 @@
 | `docs/architecture/integration-and-transaction-patterns.md` | DOC-0024 | common |
 | `docs/architecture/integration-pattern.md` | DOC-0025 | common |
 | `docs/architecture/job-scheduling.md` | DOC-0026 | common |
+| `docs/architecture/knowledge-export-envelope.md` | DOC-0392 | common |
 | `docs/architecture/l10n-strategy.md` | DOC-0027 | common |
 | `docs/architecture/logistics-integration.md` | DOC-0028 | common |
 | `docs/architecture/module-boundaries.md` | DOC-0029 | common |
