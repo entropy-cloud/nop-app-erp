@@ -1,0 +1,27 @@
+# INV 域 ISSUE 登记表（issue-registry/v1）
+
+# 契约: docs/issues/README.md · 种子来源: e2e-run:RUN-20261222T035614Z-flux（known-fail 32 条，Decision 4）
+schema: issue-registry/v1
+issues:
+  - id: ISSUE-INV-0001
+    kind: defect
+    status: open
+    severity: major
+    owner: inv
+    affectedFeatures:
+      - INV-DASHBOARD-008
+    foundBy: e2e-run:RUN-20261222T035614Z-flux（failed）— tests/e2e/flux/dashboards/inventory.value.flux-spec.ts
+    links:
+      - TC-INV-0007
+  - id: ISSUE-INV-0002
+    kind: defect
+    status: open
+    severity: major
+    owner: inv
+    affectedFeatures:
+      - INV-DASHBOARD-008
+    foundBy: e2e-run:RUN-20261222T035614Z-flux（failed）— tests/e2e/flux/dashboards/inv-snapshot.value.flux-spec.ts
+    links:
+      - TC-INV-0008
+tombstones: []
+aliases: []

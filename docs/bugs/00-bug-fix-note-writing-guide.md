@@ -1,5 +1,9 @@
 # Bug 修复笔记编写指南
 
+## 新缺陷须开 ISSUE（WI14 起）
+
+`ISSUE-<MOD>-<NNNN>` 命名空间已 enforced（WI14 交付）：**仍在影响面的活缺陷必须先在 `docs/issues/<mod>.issues.yaml` 开 ISSUE**（契约与分配流程见 `docs/issues/README.md`），bug note 作为诊断/修复记录写入 `docs/bugs/`，并以 `ISSUE-<MOD>-NNNN` 条目的 `legacyAliases` 指向笔记文件名（或已修复且无回归义务缺口时记入 `docs/issues/legacy-map.yaml`）。历史遗留笔记的下落由 `node tools/check-issues.mjs` 把关（50/50 覆盖）。本指南其余规则（诊断过程、复现、验证证据）不变。
+
 ## 目的
 
 使用 `docs/bugs/` 存放非明显回归、微妙根本原因以及应影响未来审查的修复。

@@ -1,0 +1,17 @@
+# PRJ 域 ISSUE 登记表（issue-registry/v1）
+
+# 契约: docs/issues/README.md · 种子来源: e2e-run:RUN-20261222T035614Z-flux（known-fail 32 条，Decision 4）
+schema: issue-registry/v1
+issues:
+  - id: ISSUE-PRJ-0001
+    kind: defect
+    status: open
+    severity: minor
+    owner: prj
+    affectedFeatures:
+      - PRJ-SETTLEMENT-005
+    foundBy: e2e-run:RUN-20261222T035614Z-flux（timeout）— tests/e2e/flux/business-actions/projects-pnl-settlement.action.flux-spec.ts
+    links:
+      - TC-PRJ-0012
+tombstones: []
+aliases: []

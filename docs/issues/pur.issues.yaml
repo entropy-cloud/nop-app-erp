@@ -1,0 +1,29 @@
+# PUR 域 ISSUE 登记表（issue-registry/v1）
+
+# 契约: docs/issues/README.md · 种子来源: e2e-run:RUN-20261222T035614Z-flux（known-fail 32 条，Decision 4）
+schema: issue-registry/v1
+issues:
+  - id: ISSUE-PUR-0001
+    kind: defect
+    status: open
+    severity: critical
+    owner: pur
+    affectedFeatures:
+      - PUR-ORDER-007
+    foundBy: e2e-run:RUN-20261222T035614Z-flux（failed）— tests/e2e/flux/orchestration/p2p-chain.flux-spec.ts
+    links:
+      - TC-PUR-0011
+    legacyAliases:
+      - docs/bugs/2026-11-29-gl-mapping-cache-seeded-empty.md
+  - id: ISSUE-PUR-0002
+    kind: defect
+    status: open
+    severity: major
+    owner: pur
+    affectedFeatures:
+      - PUR-DASHBOARD-001
+    foundBy: e2e-run:RUN-20261222T035614Z-flux（failed）— tests/e2e/flux/dashboards/purchase.value.flux-spec.ts
+    links:
+      - TC-PUR-0006
+tombstones: []
+aliases: []

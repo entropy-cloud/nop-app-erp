@@ -1,0 +1,27 @@
+# CT 域 ISSUE 登记表（issue-registry/v1）
+
+# 契约: docs/issues/README.md · 种子来源: e2e-run:RUN-20261222T035614Z-flux（known-fail 32 条，Decision 4）
+schema: issue-registry/v1
+issues:
+  - id: ISSUE-CT-0001
+    kind: defect
+    status: open
+    severity: critical
+    owner: ct
+    affectedFeatures:
+      - CT-REBATE-005
+    foundBy: e2e-run:RUN-20261222T035614Z-flux（failed）— tests/e2e/flux/business-actions/ct-rebate-settlement.action.flux-spec.ts
+    links:
+      - TC-CT-0006
+  - id: ISSUE-CT-0002
+    kind: defect
+    status: open
+    severity: minor
+    owner: ct
+    affectedFeatures:
+      - CT-LIFECYCLE-003
+    foundBy: e2e-run:RUN-20261222T035614Z-flux（timeout）— tests/e2e/flux/business-actions/ct-contract-version.action.flux-spec.ts
+    links:
+      - TC-CT-0003
+tombstones: []
+aliases: []

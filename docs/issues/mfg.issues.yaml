@@ -1,0 +1,27 @@
+# MFG 域 ISSUE 登记表（issue-registry/v1）
+
+# 契约: docs/issues/README.md · 种子来源: e2e-run:RUN-20261222T035614Z-flux（known-fail 32 条，Decision 4）
+schema: issue-registry/v1
+issues:
+  - id: ISSUE-MFG-0001
+    kind: defect
+    status: open
+    severity: major
+    owner: mfg
+    affectedFeatures:
+      - MFG-DASHBOARD-001
+    foundBy: e2e-run:RUN-20261222T035614Z-flux（failed）— tests/e2e/flux/dashboards/manufacturing.value.flux-spec.ts
+    links:
+      - TC-MFG-0002
+  - id: ISSUE-MFG-0002
+    kind: defect
+    status: open
+    severity: major
+    owner: mfg
+    affectedFeatures:
+      - MFG-VARIANCE-002
+    foundBy: e2e-run:RUN-20261222T035614Z-flux（failed）— tests/e2e/flux/reports/mfg-forecast-variance.value.flux-spec.ts
+    links:
+      - TC-MFG-0014
+tombstones: []
+aliases: []
