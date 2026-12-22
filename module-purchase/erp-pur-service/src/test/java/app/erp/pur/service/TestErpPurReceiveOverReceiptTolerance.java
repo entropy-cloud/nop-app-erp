@@ -1,4 +1,6 @@
 package app.erp.pur.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.fin.dao.entity.ErpFinAccountingPeriod;
 import app.erp.md.dao.entity.ErpMdAcctSchema;
@@ -44,6 +46,8 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-PUR-0042")
+@Feature("PUR-RECEIVE-002")
 public class TestErpPurReceiveOverReceiptTolerance extends JunitAutoTestCase {
 
     static final String ORG_ID = "1801";

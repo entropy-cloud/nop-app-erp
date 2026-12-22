@@ -1,4 +1,6 @@
 package app.erp.md.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.md.biz.IErpMdSupplierApprovalBiz;
 import app.erp.md.dao.entity.ErpMdSupplierApproval;
@@ -33,6 +35,8 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-MD-0029")
+@Feature("MD-PARTY-008")
 public class TestErpMdSupplierApprovalStateMachine extends JunitAutoTestCase {
 
     static final String PARTNER_ID = "7001";

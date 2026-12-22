@@ -1,4 +1,6 @@
 package app.erp.pur.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.common.service.MaskHelper;
 import app.erp.pur.dao.entity.ErpPurSupplierPriceList;
@@ -22,6 +24,8 @@ import static org.junit.jupiter.api.Assertions.assertNull;
  * <p>覆盖 ErpPurSupplierPriceList.unitPrice：授权角色（采购员/管理员）见明文，非授权见 null，无上下文 fail-closed。
  * ErpMdMaterialSku 价格字段测试见 md-service {@code TestErpMdResponseMasking}（pur-service 不依赖 md-service）。
  */
+@TestCase("TC-PUR-0023")
+@Feature("PUR-SUPPLIER-006")
 public class TestErpPurMdResponseMasking extends BaseTestCase {
 
     private static final BigDecimal PRICE = new BigDecimal("123.4567");

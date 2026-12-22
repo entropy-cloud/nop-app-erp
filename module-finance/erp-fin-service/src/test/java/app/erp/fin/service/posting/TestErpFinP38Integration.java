@@ -1,4 +1,6 @@
 package app.erp.fin.service.posting;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.fin.dao.ErpFinBusinessType;
 import app.erp.fin.dao.PostingEvent;
@@ -50,6 +52,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-FIN-0132")
+@Feature("FIN-POSTING-002")
 public class TestErpFinP38Integration extends JunitAutoTestCase {
 
     @Inject

@@ -1,4 +1,6 @@
 package app.erp.fin.service.posting;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.fin.biz.IErpFinEmployeeAdvanceBiz;
 import app.erp.fin.dao.ErpFinBusinessType;
@@ -57,6 +59,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-FIN-0122")
+@Feature("FIN-POSTING-002")
 public class TestErpFinEmployeeAdvanceCashRepayReversal extends JunitAutoTestCase {
 
     // 冻结时钟硬化（plan 2026-08-01-1357-1 Phase 4 A 组）：seedCurrentMonthOpenPeriod 与

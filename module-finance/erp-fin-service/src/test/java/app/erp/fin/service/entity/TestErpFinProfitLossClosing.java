@@ -1,4 +1,6 @@
 package app.erp.fin.service.entity;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.fin.biz.IErpFinAccountingPeriodBiz;
 import app.erp.fin.dao.ErpFinBusinessType;
@@ -39,6 +41,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE,
         testConfigFile = "classpath:profit-loss-test.yaml")
+@TestCase("TC-FIN-0099")
+@Feature("FIN-CLOSE-005")
 public class TestErpFinProfitLossClosing extends JunitAutoTestCase {
 
     private static final IServiceContext CTX = new ServiceContextImpl();

@@ -1,4 +1,6 @@
 package app.erp.sal.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.fin.biz.IErpFinReconciliationBiz;
 import app.erp.fin.biz.IErpFinVoucherBiz;
@@ -54,6 +56,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-SAL-0027")
+@Feature("SAL-ORDER-002")
 public class TestErpSalMultiCurrencyReconFx extends JunitAutoTestCase {
 
     static final String ORG_ID = "1701";

@@ -1,4 +1,6 @@
 package app.erp.sal.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.fin.dao.entity.ErpFinAccountingPeriod;
 import app.erp.inv.dao.entity.ErpInvStockBalance;
@@ -51,6 +53,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-SAL-0048")
+@Feature("SAL-RETURN-005")
 public class TestErpSalReturnInventory extends JunitAutoTestCase {
 
     static final String ORG_ID = "3703";

@@ -1,4 +1,6 @@
 package app.erp.pur.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.contract.dao.entity.ErpCtContract;
 import app.erp.contract.dao.entity.ErpCtContractLine;
@@ -43,6 +45,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-PUR-0027")
+@Feature("PUR-ORDER-007")
 public class TestErpPurOrderCtDiscount extends JunitAutoTestCase {
 
     static final String SUPPLIER_ID = "2101";

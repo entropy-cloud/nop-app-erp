@@ -1,4 +1,6 @@
 package app.erp.sal.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.md.dao.entity.ErpMdPartner;
 import app.erp.sal.dao.entity.ErpSalInvoice;
@@ -36,6 +38,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-SAL-0042")
+@Feature("SAL-INVOICE-004")
 public class TestErpSalReceiptSettlement extends JunitAutoTestCase {
 
     static final String ORG_ID = "1205";

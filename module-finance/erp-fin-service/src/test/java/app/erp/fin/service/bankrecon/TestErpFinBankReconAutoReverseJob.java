@@ -1,4 +1,6 @@
 package app.erp.fin.service.bankrecon;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.fin.biz.IErpFinBankReconciliationBiz;
 import app.erp.fin.biz.IErpFinBankStatementBiz;
@@ -64,6 +66,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-FIN-0062")
+@Feature("FIN-RECON-003")
 public class TestErpFinBankReconAutoReverseJob extends JunitAutoTestCase {
     // reverseAll 扫描 cutoff 与 post voucherDate 均读 CoreMetrics 当前日期；冻结到 fin 参考日使
     // 「当月」seed 与扫描口径同源、输出确定性，消除月初翻车税（设计文档 §4.2）。

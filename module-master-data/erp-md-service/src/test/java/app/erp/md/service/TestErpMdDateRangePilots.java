@@ -1,4 +1,6 @@
 package app.erp.md.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.md.dao.entity.ErpMdCurrency;
 import app.erp.md.dao.entity.ErpMdExchangeRate;
@@ -46,6 +48,8 @@ import static org.junit.jupiter.api.Assertions.assertNotEquals;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-MD-0014")
+@Feature("MD-MATERIAL-005")
 public class TestErpMdDateRangePilots extends JunitAutoTestCase {
 
     @Inject

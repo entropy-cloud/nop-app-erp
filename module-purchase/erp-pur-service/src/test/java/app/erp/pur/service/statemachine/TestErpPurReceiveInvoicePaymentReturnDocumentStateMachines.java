@@ -1,4 +1,6 @@
 package app.erp.pur.service.statemachine;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.pur.dao.constants.ErpPurDocStatus;
 import app.erp.pur.service.ErpPurErrors;
@@ -38,6 +40,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * <p>ACTIVE 为 dict 存在但无生产 writer 的死状态（同 Order/Quotation M2 裁定，Decision 记录于本计划 Phase 1），
  * cancel 对 ACTIVE 合法（非终态放行）。Bean 严格无状态，直接 {@code new} 实例化测试，无需 IoC 容器。
  */
+@TestCase("TC-PUR-0075")
+@Feature("PUR-INVOICE-008")
 public class TestErpPurReceiveInvoicePaymentReturnDocumentStateMachines {
 
     /** 把 4 个同构 Bean 的方法统一适配，复用同一断言套件。 */

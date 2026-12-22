@@ -1,4 +1,6 @@
 package app.erp.fin.service.entity;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.fin.dao.entity.ErpFinVoucherTemplate;
 import app.erp.fin.dao.entity.ErpFinVoucherTemplateLine;
@@ -33,6 +35,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-FIN-0106")
+@Feature("FIN-VOUCHER-001")
 public class TestErpFinVoucherTemplateAuditLog extends JunitAutoTestCase {
 
     static final String BIZ_OBJ_TEMPLATE = "ErpFinVoucherTemplate";

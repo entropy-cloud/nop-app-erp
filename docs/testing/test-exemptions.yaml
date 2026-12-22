@@ -133,3 +133,15 @@ exemptions:
     reason: "全模块元数据诊断 spec（页面元/meta 覆盖体检），断言对象是元数据完备性而非业务状态"
     owner: wi13-executor
     closing-condition: "若该诊断转化为对已登记特性的业务断言用例，则为其分配 TC 并移除本条"
+  - pattern: module-*/erp-*-web/src/test/**/Erp*WebPagesTest.java
+    reason: "Web 页面结构 smoke（PageProvider.validateAllPages 遍历校验页面元），无业务状态断言；纯脚手架验证（WI23 Decision 1）"
+    owner: wi23-executor
+    closing-condition: "任一 Erp*WebPagesTest 改写为含业务状态断言的用例时，为该类分配 TC 并收窄本条 pattern（重审触发：对应模块 web 测试新增业务断言）"
+  - pattern: module-common-service/src/test/java/**
+    reason: "跨模块运行时基础设施测试（ErpOrgContext 上下文语义、ErpCrudStatusLock 状态锁、MaskAuditRecorder 脱敏审计、SubmitForApproval 期望态串契约）；特性登记表（docs/requirements/features/）的 COMMON-* 均为过程性特性，无运行时基础设施特性族可归属"
+    owner: wi23-executor
+    closing-condition: "特性登记表新增运行时基础设施特性族（如 COMMON-INFRA-*）后，为上述 4 类分配 TC 并收窄本条 pattern（重审触发：docs/requirements/features/common.features.yaml 新增基础设施特性）"
+  - pattern: module-common-test/src/test/java/**
+    reason: "测试基建模块自身行为 Proof（seq-string 主键形态三断言，载体为 module-common-test 测试专用 orm）；无业务特性可归属"
+    owner: wi23-executor
+    closing-condition: "平台 ORM 文档行为变更使该 Proof 失效或特性登记表新增可归属特性时，改分配 TC 并移除本条（重审触发：nop-entropy orm-model-design.md 主键方案 B 变更）"

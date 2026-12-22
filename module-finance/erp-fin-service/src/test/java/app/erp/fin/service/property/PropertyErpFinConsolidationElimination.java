@@ -1,4 +1,6 @@
 package app.erp.fin.service.property;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import net.jqwik.api.Arbitraries;
 import net.jqwik.api.Arbitrary;
@@ -53,6 +55,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  *
  * <p><b>种子固定</b>（设计文档 §8 C-1 + R7）：每 {@code @Property} 经 {@code seed} 固化。
  */
+@TestCase("TC-FIN-0149")
+@Feature("FIN-INTERCOMPANY-010")
 class PropertyErpFinConsolidationElimination {
 
     /** 抵消类型（镜像 ErpFinConstants.ELIMINATION_TYPE_*）。 */

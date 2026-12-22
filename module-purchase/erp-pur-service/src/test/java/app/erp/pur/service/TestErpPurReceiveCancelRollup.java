@@ -1,4 +1,6 @@
 package app.erp.pur.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.fin.dao.entity.ErpFinAccountingPeriod;
 import app.erp.md.dao.entity.ErpMdAcctSchema;
@@ -46,6 +48,8 @@ import static org.junit.jupiter.api.Assertions.assertNotEquals;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-PUR-0040")
+@Feature("PUR-RECEIVE-002")
 public class TestErpPurReceiveCancelRollup extends JunitAutoTestCase {
 
     static final String ORG_ID = "1802";

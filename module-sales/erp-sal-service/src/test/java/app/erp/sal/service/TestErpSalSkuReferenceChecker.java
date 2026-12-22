@@ -1,4 +1,6 @@
 package app.erp.sal.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.md.dao.entity.ErpMdMaterialSku;
 import app.erp.sal.dao.entity.ErpSalOrder;
@@ -30,6 +32,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-SAL-0054")
+@Feature("SAL-ORDER-002")
 public class TestErpSalSkuReferenceChecker extends JunitAutoTestCase {
 
     static final String CUSTOMER_ID = "9201";

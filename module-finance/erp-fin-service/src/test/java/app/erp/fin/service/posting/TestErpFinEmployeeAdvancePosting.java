@@ -1,4 +1,6 @@
 package app.erp.fin.service.posting;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.fin.dao.entity.ErpFinAccountingPeriod;
 import app.erp.fin.dao.entity.ErpFinArApItem;
@@ -43,6 +45,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-FIN-0123")
+@Feature("FIN-POSTING-002")
 public class TestErpFinEmployeeAdvancePosting extends JunitAutoTestCase {
 
     @Inject

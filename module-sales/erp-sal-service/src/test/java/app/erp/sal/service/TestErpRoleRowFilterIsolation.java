@@ -1,4 +1,6 @@
 package app.erp.sal.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.common.auth.ErpRoleDataAuthChecker;
 import app.erp.common.auth.ErpRoleDataAuthConstants;
@@ -54,6 +56,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * {@code DefaultDataAuthChecker} 的 data-auth-cache 全局重复注册。
  */
 @NopTestConfig(localDb = true, initDatabaseSchema = OptionalBoolean.TRUE, enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-SAL-0014")
+@Feature("SAL-ORDER-002")
 public class TestErpRoleRowFilterIsolation extends JunitAutoTestCase {
 
     private static final String CFG_ENABLED = ErpRoleDataAuthConstants.CONFIG_ROLE_ROW_FILTER_ENABLED;

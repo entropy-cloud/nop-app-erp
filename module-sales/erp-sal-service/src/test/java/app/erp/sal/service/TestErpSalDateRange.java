@@ -1,4 +1,6 @@
 package app.erp.sal.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.sal.dao.entity.ErpSalPriceList;
 import app.erp.sal.dao.entity.ErpSalPriceListLine;
@@ -38,6 +40,8 @@ import static org.junit.jupiter.api.Assertions.assertNotEquals;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-SAL-0020")
+@Feature("SAL-ORDER-002")
 public class TestErpSalDateRange extends JunitAutoTestCase {
 
     @Inject

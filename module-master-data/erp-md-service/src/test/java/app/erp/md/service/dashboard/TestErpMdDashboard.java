@@ -1,4 +1,6 @@
 package app.erp.md.service.dashboard;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.md.dao.entity.ErpMdMaterial;
 import app.erp.md.dao.entity.ErpMdMaterialSku;
@@ -27,6 +29,8 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-MD-0030")
+@Feature("MD-DASHBOARD-001")
 public class TestErpMdDashboard extends JunitAutoTestCase {
 
     private static final IServiceContext CTX = new ServiceContextImpl();

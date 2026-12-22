@@ -1,4 +1,6 @@
 package app.erp.sal.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.md.dao.entity.ErpMdPartner;
 import app.erp.notify.dao.entity.ErpSysNotification;
@@ -44,6 +46,8 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-SAL-0019")
+@Feature("SAL-ORDER-002")
 public class TestErpSalCreditNotify extends JunitAutoTestCase {
 
     static final String ORG_ID = "1301";

@@ -1,4 +1,6 @@
 package app.erp.fin.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.common.test.ThreadLocalFrozenClock;
 import io.nop.api.core.time.CoreMetrics;
@@ -24,6 +26,8 @@ import static org.junit.jupiter.api.Assertions.assertNotEquals;
  * <p>纯逻辑测试（无 DB/IoC），不依赖 Nop 测试基类。
  */
 @Timeout(value = 10, unit = TimeUnit.SECONDS)
+@TestCase("TC-FIN-0061")
+@Feature("FIN-POSTING-002")
 public class TestThreadLocalFrozenClockParallel {
 
     @AfterEach

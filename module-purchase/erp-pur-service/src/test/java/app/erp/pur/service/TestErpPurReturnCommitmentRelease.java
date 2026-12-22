@@ -1,4 +1,6 @@
 package app.erp.pur.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.fin.biz.IErpFinBudgetCommitmentBiz;
 import app.erp.fin.dao.entity.ErpFinAccountingPeriod;
@@ -60,6 +62,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE,
         testConfigFile = "classpath:return-commitment-test.yaml")
+@TestCase("TC-PUR-0049")
+@Feature("PUR-RETURN-003")
 public class TestErpPurReturnCommitmentRelease extends JunitAutoTestCase {
 
     private static final IServiceContext CTX = new ServiceContextImpl();

@@ -382,7 +382,8 @@ testCases:
     type: e2e
     automation: automated
     owner: ct
-    issue: [ISSUE-CT-0002]
+    issue:
+      - ISSUE-CT-0002
     status: active
   - id: TC-CT-0004
     features:
@@ -406,7 +407,8 @@ testCases:
     type: e2e
     automation: automated
     owner: ct
-    issue: [ISSUE-CT-0001]
+    issue:
+      - ISSUE-CT-0001
     status: active
   - id: TC-DRP-0001
     features:
@@ -760,7 +762,8 @@ testCases:
     type: e2e
     automation: automated
     owner: fin
-    issue: [ISSUE-FIN-0001]
+    issue:
+      - ISSUE-FIN-0001
     status: active
   - id: TC-FIN-0039
     features:
@@ -768,7 +771,8 @@ testCases:
     type: e2e
     automation: automated
     owner: fin
-    issue: [ISSUE-FIN-0002]
+    issue:
+      - ISSUE-FIN-0002
     status: active
   - id: TC-FIN-0040
     features:
@@ -776,7 +780,8 @@ testCases:
     type: e2e
     automation: automated
     owner: fin
-    issue: [ISSUE-FIN-0003]
+    issue:
+      - ISSUE-FIN-0003
     status: active
   - id: TC-FIN-0041
     features:
@@ -840,7 +845,8 @@ testCases:
     type: e2e
     automation: automated
     owner: fin
-    issue: [ISSUE-FIN-0004]
+    issue:
+      - ISSUE-FIN-0004
     status: active
   - id: TC-FIN-0049
     features:
@@ -848,7 +854,8 @@ testCases:
     type: e2e
     automation: automated
     owner: fin
-    issue: [ISSUE-FIN-0005]
+    issue:
+      - ISSUE-FIN-0005
     status: active
   - id: TC-FIN-0050
     features:
@@ -898,6 +905,1041 @@ testCases:
     owner: fin
     issue: []
     status: active
+  - id: TC-FIN-0056
+    features:
+      - FIN-MULTI_SCHEMA-009
+    type: integration
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpOrgIsolation
+  - id: TC-FIN-0057
+    features:
+      - FIN-MULTI_SCHEMA-009
+    type: integration
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpOrgIsolationFailClosed
+  - id: TC-FIN-0058
+    features:
+      - FIN-POSTING-002
+    type: integration
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestClockRolloverFinance
+  - id: TC-FIN-0059
+    features:
+      - FIN-RECON-003
+    type: integration
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpFinAging
+  - id: TC-FIN-0060
+    features:
+      - FIN-VOUCHER-001
+    type: integration
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpFinVoucherTemplateCrudSmoke
+  - id: TC-FIN-0061
+    features:
+      - FIN-POSTING-002
+    type: integration
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestThreadLocalFrozenClockParallel
+  - id: TC-FIN-0062
+    features:
+      - FIN-RECON-003
+    type: integration
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpFinBankReconAutoReverseJob
+  - id: TC-FIN-0063
+    features:
+      - FIN-RECON-003
+    type: integration
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpFinBankReconciliation
+  - id: TC-FIN-0064
+    features:
+      - FIN-RECON-003
+    type: integration
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpFinBankReconciliationEndToEnd
+  - id: TC-FIN-0065
+    features:
+      - FIN-POSTING-002
+    type: integration
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpFinBankStatementCounterpartyMatch
+  - id: TC-FIN-0066
+    features:
+      - FIN-POSTING-002
+    type: integration
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpFinBankStatementImport
+  - id: TC-FIN-0067
+    features:
+      - FIN-POSTING-002
+    type: integration
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpFinBankStatementMatch
+  - id: TC-FIN-0068
+    features:
+      - FIN-BUDGET-013
+    type: integration
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpFinBudgetResolutionAndCheckChain
+  - id: TC-FIN-0069
+    features:
+      - FIN-BUDGET-013
+    type: integration
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpFinP39BudgetProofs
+  - id: TC-FIN-0070
+    features:
+      - FIN-BUDGET-013
+    type: unit
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：PropertyErpFinBudgetCommitmentRelease
+  - id: TC-FIN-0071
+    features:
+      - FIN-POSTING-002
+    type: unit
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpFinApDocRuleClassifierDeterminism
+  - id: TC-FIN-0072
+    features:
+      - FIN-DASHBOARD-008
+    type: integration
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpFinDashboard
+  - id: TC-FIN-0073
+    features:
+      - FIN-CLOSE-005
+    type: integration
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpFinAnnualClose
+  - id: TC-FIN-0074
+    features:
+      - FIN-RECON-003
+    type: integration
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpFinAuxiliaryReconGate
+  - id: TC-FIN-0075
+    features:
+      - FIN-BADDEBT-004
+    type: integration
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpFinBadDebt
+  - id: TC-FIN-0076
+    features:
+      - FIN-BADDEBT-004
+    type: integration
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpFinBadDebtProvisionReversal
+  - id: TC-FIN-0077
+    features:
+      - FIN-BADDEBT-004
+    type: integration
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpFinBadDebtReversal
+  - id: TC-FIN-0078
+    features:
+      - FIN-BUDGET-013
+    type: integration
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpFinBudgetCarryForward
+  - id: TC-FIN-0079
+    features:
+      - FIN-BUDGET-013
+    type: integration
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpFinBudgetCommitment
+  - id: TC-FIN-0080
+    features:
+      - FIN-BUDGET-013
+    type: integration
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpFinBudgetEndToEnd
+  - id: TC-FIN-0081
+    features:
+      - FIN-BUDGET-013
+    type: integration
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpFinBudgetIsolation
+  - id: TC-FIN-0082
+    features:
+      - FIN-BUDGET-013
+    type: integration
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpFinBudgetRollForward
+  - id: TC-FIN-0083
+    features:
+      - FIN-TREASURY-007
+    type: integration
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpFinCashForecastRefresh
+  - id: TC-FIN-0084
+    features:
+      - FIN-CLOSE-005
+    type: integration
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpFinClosingMultiSchema
+  - id: TC-FIN-0085
+    features:
+      - FIN-COST-006
+    type: integration
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpFinDepreciationIntegration
+  - id: TC-FIN-0086
+    features:
+      - FIN-POSTING-002
+    type: integration
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpFinEmployeeAdvanceApproval
+  - id: TC-FIN-0087
+    features:
+      - FIN-TREASURY-007
+    type: integration
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpFinExchangeRevaluation
+  - id: TC-FIN-0088
+    features:
+      - FIN-POSTING-002
+    type: integration
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpFinExpenseClaimApproval
+  - id: TC-FIN-0089
+    features:
+      - FIN-INTERCOMPANY-010
+    type: integration
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpFinIntercompanyMatchingAndElimination
+  - id: TC-FIN-0090
+    features:
+      - FIN-CLOSE-005
+    type: integration
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpFinModuleCloseOrder
+  - id: TC-FIN-0091
+    features:
+      - FIN-STATE-011
+    type: unit
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpFinNotesPayableStateMachine
+  - id: TC-FIN-0092
+    features:
+      - FIN-STATE-011
+    type: unit
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpFinNotesReceivableStateMachine
+  - id: TC-FIN-0093
+    features:
+      - FIN-POSTING-002
+    type: integration
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpFinP38Batch
+  - id: TC-FIN-0094
+    features:
+      - FIN-CLOSE-005
+    type: integration
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpFinPeriodCloseEndToEnd
+  - id: TC-FIN-0095
+    features:
+      - FIN-CLOSE-005
+    type: integration
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpFinPeriodPreCheck
+  - id: TC-FIN-0096
+    features:
+      - FIN-CLOSE-005
+    type: unit
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpFinPeriodStateMachine
+  - id: TC-FIN-0097
+    features:
+      - FIN-POSTING-002
+    type: integration
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpFinPostingExceptionWorkbench
+  - id: TC-FIN-0098
+    features:
+      - FIN-POSTING-002
+    type: integration
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpFinPostingMetrics
+  - id: TC-FIN-0099
+    features:
+      - FIN-CLOSE-005
+    type: integration
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpFinProfitLossClosing
+  - id: TC-FIN-0100
+    features:
+      - FIN-CLOSE-005
+    type: integration
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpFinReverseClose
+  - id: TC-FIN-0101
+    features:
+      - FIN-CLOSE-005
+    type: integration
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpFinReverseCloseAuditTrail
+  - id: TC-FIN-0102
+    features:
+      - FIN-BUDGET-013
+    type: integration
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpFinTrialBalanceCommitmentExclusion
+  - id: TC-FIN-0103
+    features:
+      - FIN-VOUCHER-001
+    type: integration
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpFinVoucherBalanceAndSchemaFilter
+  - id: TC-FIN-0104
+    features:
+      - FIN-CLOSE-005
+    type: integration
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpFinVoucherPeriodLock
+  - id: TC-FIN-0105
+    features:
+      - FIN-VOUCHER-001
+    type: integration
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpFinVoucherReversePreview
+  - id: TC-FIN-0106
+    features:
+      - FIN-VOUCHER-001
+    type: integration
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpFinVoucherTemplateAuditLog
+  - id: TC-FIN-0107
+    features:
+      - FIN-VOUCHER-001
+    type: integration
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpFinVoucherTemplateExpr
+  - id: TC-FIN-0108
+    features:
+      - FIN-VOUCHER-001
+    type: integration
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpFinVoucherTemplateRender
+  - id: TC-FIN-0109
+    features:
+      - FIN-INTERCOMPANY-010
+    type: integration
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpFinIntercompanyEliminationDimension
+  - id: TC-FIN-0110
+    features:
+      - FIN-INTERCOMPANY-010
+    type: integration
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpFinIntercompanyTransfer
+  - id: TC-FIN-0111
+    features:
+      - FIN-POSTING-002
+    type: unit
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpFinBusinessMetricsUnit
+  - id: TC-FIN-0112
+    features:
+      - FIN-REPORT-012
+    type: integration
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpFinTextExtractOcrEngineObservability
+  - id: TC-FIN-0113
+    features:
+      - FIN-CLOSE-005
+    type: integration
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpFinPeriodClosePerf
+  - id: TC-FIN-0114
+    features:
+      - FIN-REPORT-012
+    type: integration
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpFinReportRenderPerf
+  - id: TC-FIN-0115
+    features:
+      - FIN-VOUCHER-001
+    type: integration
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpFinVoucherPostingPerf
+  - id: TC-FIN-0116
+    features:
+      - FIN-POSTING-002
+    type: unit
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：PropertyErpFinDebitCreditBalance
+  - id: TC-FIN-0117
+    features:
+      - FIN-POSTING-002
+    type: unit
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：PropertyErpFinMultiCurrencyBalance
+  - id: TC-FIN-0118
+    features:
+      - FIN-POSTING-002
+    type: integration
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpFinAcctDocProviderAccountKey
+  - id: TC-FIN-0119
+    features:
+      - FIN-POSTING-002
+    type: integration
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpFinAcctDocRegistry
+  - id: TC-FIN-0120
+    features:
+      - FIN-POSTING-002
+    type: integration
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpFinArApItemGeneration
+  - id: TC-FIN-0121
+    features:
+      - FIN-POSTING-002
+    type: integration
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpFinEmployeeAdvanceCashRepay
+  - id: TC-FIN-0122
+    features:
+      - FIN-POSTING-002
+    type: integration
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpFinEmployeeAdvanceCashRepayReversal
+  - id: TC-FIN-0123
+    features:
+      - FIN-POSTING-002
+    type: integration
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpFinEmployeeAdvancePosting
+  - id: TC-FIN-0124
+    features:
+      - FIN-POSTING-002
+    type: integration
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpFinExpenseClaimPosting
+  - id: TC-FIN-0125
+    features:
+      - FIN-POSTING-002
+    type: integration
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpFinExpenseOffsetAdvance
+  - id: TC-FIN-0126
+    features:
+      - FIN-POSTING-002
+    type: integration
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpFinFxRateGuard
+  - id: TC-FIN-0127
+    features:
+      - FIN-POSTING-002
+    type: integration
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpFinGlDistribution
+  - id: TC-FIN-0128
+    features:
+      - FIN-POSTING-002
+    type: unit
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpFinGlMappingResolver
+  - id: TC-FIN-0129
+    features:
+      - FIN-CLOSE-005
+    type: integration
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpFinMultiSchemaPosting
+  - id: TC-FIN-0130
+    features:
+      - FIN-POSTING-002
+    type: integration
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpFinNotesPayablePosting
+  - id: TC-FIN-0131
+    features:
+      - FIN-POSTING-002
+    type: integration
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpFinNotesReceivablePosting
+  - id: TC-FIN-0132
+    features:
+      - FIN-POSTING-002
+    type: integration
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpFinP38Integration
+  - id: TC-FIN-0133
+    features:
+      - FIN-POSTING-002
+    type: integration
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpFinP38ReversalProofs
+  - id: TC-FIN-0134
+    features:
+      - FIN-POSTING-002
+    type: integration
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpFinPartnerIdResolution
+  - id: TC-FIN-0135
+    features:
+      - FIN-POSTING-002
+    type: integration
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpFinPostedListenerRegistry
+  - id: TC-FIN-0136
+    features:
+      - FIN-POSTING-002
+    type: integration
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpFinPostingExceptionNotify
+  - id: TC-FIN-0137
+    features:
+      - FIN-POSTING-002
+    type: unit
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpFinPostingMetricsUnit
+  - id: TC-FIN-0138
+    features:
+      - FIN-POSTING-002
+    type: integration
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpFinPostingObservability
+  - id: TC-FIN-0139
+    features:
+      - FIN-POSTING-002
+    type: integration
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpFinPostingService
+  - id: TC-FIN-0140
+    features:
+      - FIN-POSTING-002
+    type: integration
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpFinReversalDispatch
+  - id: TC-FIN-0141
+    features:
+      - FIN-POSTING-002
+    type: integration
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpFinReversalListenerRegistry
+  - id: TC-FIN-0142
+    features:
+      - FIN-POSTING-002
+    type: unit
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpFinTransferPriceResolver
+  - id: TC-FIN-0143
+    features:
+      - FIN-POSTING-002
+    type: integration
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestFinPostedListenerWriteback
+  - id: TC-FIN-0144
+    features:
+      - FIN-POSTING-002
+    type: integration
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestFinPostingFaultInjection
+  - id: TC-FIN-0145
+    features:
+      - FIN-POSTING-002
+    type: integration
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestPostedListenerSuspensionRecovery
+  - id: TC-FIN-0146
+    features:
+      - FIN-POSTING-002
+    type: unit
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：JqwikSmokeTest
+  - id: TC-FIN-0147
+    features:
+      - FIN-POSTING-002
+    type: integration
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpFinP38Proofs
+  - id: TC-FIN-0148
+    features:
+      - FIN-VOUCHER-001
+    type: integration
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpFinVoucherTemplateActiveByDate
+  - id: TC-FIN-0149
+    features:
+      - FIN-INTERCOMPANY-010
+    type: unit
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：PropertyErpFinConsolidationElimination
+  - id: TC-FIN-0150
+    features:
+      - FIN-RECON-003
+    type: integration
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpFinAutoReconciliation
+  - id: TC-FIN-0151
+    features:
+      - FIN-RECON-003
+    type: integration
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpFinDualSideConsistency
+  - id: TC-FIN-0152
+    features:
+      - FIN-RECON-003
+    type: integration
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpFinPartnerBalance
+  - id: TC-FIN-0153
+    features:
+      - FIN-RECON-003
+    type: integration
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpFinReconciliation
+  - id: TC-FIN-0154
+    features:
+      - FIN-RECON-003
+    type: integration
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpFinReconciliationFxPath
+  - id: TC-FIN-0155
+    features:
+      - FIN-RECON-003
+    type: integration
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpFinReconciliationReversePreview
+  - id: TC-FIN-0156
+    features:
+      - FIN-CLOSE-005
+    type: integration
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpFinMultiSchemaReportIsolation
+  - id: TC-FIN-0157
+    features:
+      - FIN-REPORT-012
+    type: integration
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpFinReportRendering
+  - id: TC-FIN-0158
+    features:
+      - FIN-CLOSE-005
+    type: unit
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpFinAccountingPeriodStateMachineMatrix
+  - id: TC-FIN-0159
+    features:
+      - FIN-BADDEBT-004
+    type: unit
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpFinBadDebtStateMachineMatrix
+  - id: TC-FIN-0160
+    features:
+      - FIN-BUDGET-013
+    type: unit
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpFinBudgetScenarioStateMachines
+  - id: TC-FIN-0161
+    features:
+      - FIN-STATE-011
+    type: unit
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpFinEmployeeAdvanceApprovalStateMachineMatrix
+  - id: TC-FIN-0162
+    features:
+      - FIN-STATE-011
+    type: unit
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpFinEmployeeAdvanceDocumentStateMachineMatrix
+  - id: TC-FIN-0163
+    features:
+      - FIN-STATE-011
+    type: unit
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpFinExpenseClaimApprovalStateMachineMatrix
+  - id: TC-FIN-0164
+    features:
+      - FIN-STATE-011
+    type: unit
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpFinExpenseClaimDocumentStateMachineMatrix
+  - id: TC-FIN-0165
+    features:
+      - FIN-STATE-011
+    type: unit
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpFinNotesPayableStateMachineMatrix
+  - id: TC-FIN-0166
+    features:
+      - FIN-STATE-011
+    type: unit
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpFinNotesReceivableStateMachineMatrix
+  - id: TC-FIN-0167
+    features:
+      - FIN-RECON-003
+    type: unit
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpFinReconciliationStateMachineMatrix
+  - id: TC-FIN-0168
+    features:
+      - FIN-STATE-011
+    type: unit
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpFinVoucherDocumentStateMachineMatrix
+  - id: TC-FIN-0169
+    features:
+      - FIN-STATE-011
+    type: unit
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpStateMachineGuardTable
+  - id: TC-FIN-0170
+    features:
+      - FIN-TREASURY-007
+    type: integration
+    automation: automated
+    owner: fin
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpFinCreditFacilityInterest
   - id: TC-HR-0001
     features:
       - HR-LEAVE-007
@@ -1024,7 +2066,8 @@ testCases:
     type: e2e
     automation: automated
     owner: hr
-    issue: [ISSUE-HR-0001]
+    issue:
+      - ISSUE-HR-0001
     status: active
   - id: TC-HR-0017
     features:
@@ -1032,7 +2075,8 @@ testCases:
     type: e2e
     automation: automated
     owner: hr
-    issue: [ISSUE-HR-0002]
+    issue:
+      - ISSUE-HR-0002
     status: active
   - id: TC-HR-0018
     features:
@@ -1102,7 +2146,8 @@ testCases:
     type: e2e
     automation: automated
     owner: inv
-    issue: [ISSUE-INV-0001]
+    issue:
+      - ISSUE-INV-0001
     status: active
   - id: TC-INV-0008
     features:
@@ -1110,7 +2155,8 @@ testCases:
     type: e2e
     automation: automated
     owner: inv
-    issue: [ISSUE-INV-0002]
+    issue:
+      - ISSUE-INV-0002
     status: active
   - id: TC-INV-0009
     features:
@@ -1312,6 +2358,258 @@ testCases:
     owner: md
     issue: []
     status: active
+  - id: TC-MD-0014
+    features:
+      - MD-MATERIAL-005
+    type: integration
+    automation: automated
+    owner: md
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpMdDateRangePilots
+  - id: TC-MD-0015
+    features:
+      - MD-MATERIAL-005
+    type: integration
+    automation: automated
+    owner: md
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpMdFkNameLoader
+  - id: TC-MD-0016
+    features:
+      - MD-MATERIAL-005
+    type: integration
+    automation: automated
+    owner: md
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpMdMaterialBiz
+  - id: TC-MD-0017
+    features:
+      - MD-CROSS_BORDER-003
+    type: integration
+    automation: automated
+    owner: md
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpMdMaterialCustoms
+  - id: TC-MD-0018
+    features:
+      - MD-PARTY-008
+    type: integration
+    automation: automated
+    owner: md
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpMdOrganizationBiz
+  - id: TC-MD-0019
+    features:
+      - MD-PARTY-008
+    type: integration
+    automation: automated
+    owner: md
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpMdPartnerBiz
+  - id: TC-MD-0020
+    features:
+      - MD-PARTY-008
+    type: integration
+    automation: automated
+    owner: md
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpMdPartnerCrudSmoke
+  - id: TC-MD-0021
+    features:
+      - MD-MATERIAL-005
+    type: integration
+    automation: automated
+    owner: md
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpMdResponseMasking
+  - id: TC-MD-0022
+    features:
+      - MD-SKU-004
+    type: integration
+    automation: automated
+    owner: md
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpMdSkuPriceValidation
+  - id: TC-MD-0023
+    features:
+      - MD-SKU-004
+    type: integration
+    automation: automated
+    owner: md
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpMdSkuReferenceAggregationEmpty
+  - id: TC-MD-0024
+    features:
+      - MD-SKU-004
+    type: integration
+    automation: automated
+    owner: md
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpMdSkuReferenceAggregationMulti
+  - id: TC-MD-0025
+    features:
+      - MD-SKU-004
+    type: integration
+    automation: automated
+    owner: md
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpMdSkuServices
+  - id: TC-MD-0026
+    features:
+      - MD-SKU-004
+    type: integration
+    automation: automated
+    owner: md
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpMdSkuStatusConstraints
+  - id: TC-MD-0027
+    features:
+      - MD-MATERIAL-005
+    type: integration
+    automation: automated
+    owner: md
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpMdSubjectBiz
+  - id: TC-MD-0028
+    features:
+      - MD-PARTY-008
+    type: integration
+    automation: automated
+    owner: md
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpMdSupplierApprovalDefaultOrphan
+  - id: TC-MD-0029
+    features:
+      - MD-PARTY-008
+    type: unit
+    automation: automated
+    owner: md
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpMdSupplierApprovalStateMachine
+  - id: TC-MD-0030
+    features:
+      - MD-DASHBOARD-001
+    type: integration
+    automation: automated
+    owner: md
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpMdDashboard
+  - id: TC-MD-0031
+    features:
+      - MD-MATERIAL-005
+    type: integration
+    automation: automated
+    owner: md
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpDateRanges
+  - id: TC-MD-0032
+    features:
+      - MD-MATERIAL-005
+    type: integration
+    automation: automated
+    owner: md
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpMdExchangeRateApiClient
+  - id: TC-MD-0033
+    features:
+      - MD-PARTY-008
+    type: integration
+    automation: automated
+    owner: md
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpPartyBiz
+  - id: TC-MD-0034
+    features:
+      - MD-MATERIAL-005
+    type: integration
+    automation: automated
+    owner: md
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpMdCurrencyRefreshRatesDate
+  - id: TC-MD-0035
+    features:
+      - MD-PARTY-008
+    type: integration
+    automation: automated
+    owner: md
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpMdPublicActionCoverage
+  - id: TC-MD-0036
+    features:
+      - MD-MATERIAL-005
+    type: integration
+    automation: automated
+    owner: md
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpMdReportReadPathMasking
+  - id: TC-MD-0037
+    features:
+      - MD-MATERIAL-005
+    type: integration
+    automation: automated
+    owner: md
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpMdReportRendering
+  - id: TC-MD-0038
+    features:
+      - MD-PARTY-008
+    type: unit
+    automation: automated
+    owner: md
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpMdSupplierApprovalStateMachineBaselineIoC
+  - id: TC-MD-0039
+    features:
+      - MD-PARTY-008
+    type: unit
+    automation: automated
+    owner: md
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpMdSupplierApprovalStateMachineDeltaOverride
+  - id: TC-MD-0040
+    features:
+      - MD-PARTY-008
+    type: unit
+    automation: automated
+    owner: md
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpMdSupplierApprovalStateMachineMatrix
+  - id: TC-MD-0041
+    features:
+      - MD-PARTY-008
+    type: unit
+    automation: automated
+    owner: md
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpStateMachineGuardTable
   - id: TC-MFG-0001
     features:
       - MFG-DASHBOARD-001
@@ -1326,7 +2624,8 @@ testCases:
     type: e2e
     automation: automated
     owner: mfg
-    issue: [ISSUE-MFG-0001]
+    issue:
+      - ISSUE-MFG-0001
     status: active
   - id: TC-MFG-0003
     features:
@@ -1422,7 +2721,8 @@ testCases:
     type: e2e
     automation: automated
     owner: mfg
-    issue: [ISSUE-MFG-0002]
+    issue:
+      - ISSUE-MFG-0002
     status: active
   - id: TC-MFG-0015
     features:
@@ -1648,6 +2948,78 @@ testCases:
     owner: notify
     issue: []
     status: active
+  - id: TC-NOTIFY-0003
+    features:
+      - NOTIFY-NOTIFICATION-001
+    type: integration
+    automation: automated
+    owner: notify
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpSysNotificationCrossDomain
+  - id: TC-NOTIFY-0004
+    features:
+      - NOTIFY-NOTIFICATION-001
+    type: integration
+    automation: automated
+    owner: notify
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpSysNotificationDispatch
+  - id: TC-NOTIFY-0005
+    features:
+      - NOTIFY-NOTIFICATION-001
+    type: integration
+    automation: automated
+    owner: notify
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpSysNotificationFindRead
+  - id: TC-NOTIFY-0006
+    features:
+      - NOTIFY-NOTIFICATION-001
+    type: integration
+    automation: automated
+    owner: notify
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpSysNotificationReadIdentity
+  - id: TC-NOTIFY-0007
+    features:
+      - NOTIFY-NOTIFICATION-001
+    type: unit
+    automation: automated
+    owner: notify
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpSysNotificationRecipientResolverRuntime
+  - id: TC-NOTIFY-0008
+    features:
+      - NOTIFY-NOTIFICATION-001
+    type: integration
+    automation: automated
+    owner: notify
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpSysNotificationSeedTemplates
+  - id: TC-NOTIFY-0009
+    features:
+      - NOTIFY-NOTIFICATION-001
+    type: integration
+    automation: automated
+    owner: notify
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpSysNotificationSubscription
+  - id: TC-NOTIFY-0010
+    features:
+      - NOTIFY-NOTIFICATION-001
+    type: integration
+    automation: automated
+    owner: notify
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpSysNotificationTemplateLifecycle
   - id: TC-PRJ-0001
     features:
       - PRJ-DASHBOARD-001
@@ -1742,7 +3114,8 @@ testCases:
     type: e2e
     automation: automated
     owner: prj
-    issue: [ISSUE-PRJ-0001]
+    issue:
+      - ISSUE-PRJ-0001
     status: active
   - id: TC-PRJ-0013
     features:
@@ -1821,7 +3194,8 @@ testCases:
     type: e2e
     automation: automated
     owner: pur
-    issue: [ISSUE-PUR-0002]
+    issue:
+      - ISSUE-PUR-0002
     status: active
   - id: TC-PUR-0007
     features:
@@ -1861,7 +3235,8 @@ testCases:
     type: e2e
     automation: automated
     owner: pur
-    issue: [ISSUE-PUR-0001]
+    issue:
+      - ISSUE-PUR-0001
     status: active
   - id: TC-PUR-0012
     features:
@@ -1895,6 +3270,600 @@ testCases:
     owner: pur
     issue: []
     status: active
+  - id: TC-PUR-0016
+    features:
+      - PUR-ORDER-007
+    type: integration
+    automation: automated
+    owner: pur
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpPurBudgetControlIntegration
+  - id: TC-PUR-0017
+    features:
+      - PUR-ORDER-007
+    type: integration
+    automation: automated
+    owner: pur
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpPurCrudSaveChannel
+  - id: TC-PUR-0018
+    features:
+      - PUR-ORDER-007
+    type: integration
+    automation: automated
+    owner: pur
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpPurCrudStatusLock
+  - id: TC-PUR-0019
+    features:
+      - PUR-ORDER-007
+    type: integration
+    automation: automated
+    owner: pur
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpPurFinanceReversalWriteback
+  - id: TC-PUR-0020
+    features:
+      - PUR-INVOICE-008
+    type: integration
+    automation: automated
+    owner: pur
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpPurInvoiceApproval
+  - id: TC-PUR-0021
+    features:
+      - PUR-INVOICE-008
+    type: integration
+    automation: automated
+    owner: pur
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpPurInvoiceCommitmentRestore
+  - id: TC-PUR-0022
+    features:
+      - PUR-INVOICE-008
+    type: integration
+    automation: automated
+    owner: pur
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpPurInvoicePosting
+  - id: TC-PUR-0023
+    features:
+      - PUR-SUPPLIER-006
+    type: integration
+    automation: automated
+    owner: pur
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpPurMdResponseMasking
+  - id: TC-PUR-0024
+    features:
+      - PUR-INVOICE-008
+    type: integration
+    automation: automated
+    owner: pur
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpPurMultiCurrencyPosting
+  - id: TC-PUR-0025
+    features:
+      - PUR-ORDER-007
+    type: integration
+    automation: automated
+    owner: pur
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpPurOrderApproval
+  - id: TC-PUR-0026
+    features:
+      - PUR-ORDER-007
+    type: integration
+    automation: automated
+    owner: pur
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpPurOrderCommitment
+  - id: TC-PUR-0027
+    features:
+      - PUR-ORDER-007
+    type: integration
+    automation: automated
+    owner: pur
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpPurOrderCtDiscount
+  - id: TC-PUR-0028
+    features:
+      - PUR-RECEIVE-002
+    type: integration
+    automation: automated
+    owner: pur
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpPurOrderToReceiveEnd
+  - id: TC-PUR-0029
+    features:
+      - PUR-INVOICE-008
+    type: integration
+    automation: automated
+    owner: pur
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpPurPaymentApproval
+  - id: TC-PUR-0030
+    features:
+      - PUR-INVOICE-008
+    type: integration
+    automation: automated
+    owner: pur
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpPurPaymentApprovalNotifications
+  - id: TC-PUR-0031
+    features:
+      - PUR-INVOICE-008
+    type: integration
+    automation: automated
+    owner: pur
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpPurPaymentSettlement
+  - id: TC-PUR-0032
+    features:
+      - PUR-INVOICE-008
+    type: integration
+    automation: automated
+    owner: pur
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpPurPaymentSettlementCancelGuard
+  - id: TC-PUR-0033
+    features:
+      - PUR-INVOICE-008
+    type: integration
+    automation: automated
+    owner: pur
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpPurPaymentSettlementDocStatusGuard
+  - id: TC-PUR-0034
+    features:
+      - PUR-INVOICE-008
+    type: integration
+    automation: automated
+    owner: pur
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpPurPaymentWorkflowApproval
+  - id: TC-PUR-0035
+    features:
+      - PUR-INVOICE-008
+    type: integration
+    automation: automated
+    owner: pur
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpPurPriceVariancePosting
+  - id: TC-PUR-0036
+    features:
+      - PUR-ORDER-007
+    type: integration
+    automation: automated
+    owner: pur
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpPurProcureToPayEnd
+  - id: TC-PUR-0037
+    features:
+      - PUR-SOURCING-004
+    type: integration
+    automation: automated
+    owner: pur
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpPurQuotationRfqReverseApprove
+  - id: TC-PUR-0038
+    features:
+      - PUR-RECEIVE-002
+    type: integration
+    automation: automated
+    owner: pur
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpPurReceiveApproval
+  - id: TC-PUR-0039
+    features:
+      - PUR-RECEIVE-002
+    type: integration
+    automation: automated
+    owner: pur
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpPurReceiveCancelInspectionLinkage
+  - id: TC-PUR-0040
+    features:
+      - PUR-RECEIVE-002
+    type: integration
+    automation: automated
+    owner: pur
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpPurReceiveCancelRollup
+  - id: TC-PUR-0041
+    features:
+      - PUR-RECEIVE-002
+    type: integration
+    automation: automated
+    owner: pur
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpPurReceiveMaterialCostAggregation
+  - id: TC-PUR-0042
+    features:
+      - PUR-RECEIVE-002
+    type: integration
+    automation: automated
+    owner: pur
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpPurReceiveOverReceiptTolerance
+  - id: TC-PUR-0043
+    features:
+      - PUR-RECEIVE-002
+    type: integration
+    automation: automated
+    owner: pur
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpPurReceiveStockMove
+  - id: TC-PUR-0044
+    features:
+      - PUR-SOURCING-004
+    type: integration
+    automation: automated
+    owner: pur
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpPurRequisitionApproval
+  - id: TC-PUR-0045
+    features:
+      - PUR-INVOICE-008
+    type: integration
+    automation: automated
+    owner: pur
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpPurRequisitionConvertToOrder
+  - id: TC-PUR-0046
+    features:
+      - PUR-SOURCING-004
+    type: integration
+    automation: automated
+    owner: pur
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpPurRequisitionCrudSmoke
+  - id: TC-PUR-0047
+    features:
+      - PUR-SOURCING-004
+    type: integration
+    automation: automated
+    owner: pur
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpPurRequisitionToOrderEnd
+  - id: TC-PUR-0048
+    features:
+      - PUR-RETURN-003
+    type: integration
+    automation: automated
+    owner: pur
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpPurReturnApproval
+  - id: TC-PUR-0049
+    features:
+      - PUR-RETURN-003
+    type: integration
+    automation: automated
+    owner: pur
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpPurReturnCommitmentRelease
+  - id: TC-PUR-0050
+    features:
+      - PUR-RETURN-003
+    type: integration
+    automation: automated
+    owner: pur
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpPurReturnCommitmentRestore
+  - id: TC-PUR-0051
+    features:
+      - PUR-RETURN-003
+    type: integration
+    automation: automated
+    owner: pur
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpPurReturnInventory
+  - id: TC-PUR-0052
+    features:
+      - PUR-RETURN-003
+    type: integration
+    automation: automated
+    owner: pur
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpPurReturnPosting
+  - id: TC-PUR-0053
+    features:
+      - PUR-RETURN-003
+    type: integration
+    automation: automated
+    owner: pur
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpPurReturnQty
+  - id: TC-PUR-0054
+    features:
+      - PUR-RETURN-003
+    type: integration
+    automation: automated
+    owner: pur
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpPurReturnRefundEndToEnd
+  - id: TC-PUR-0055
+    features:
+      - PUR-RETURN-003
+    type: integration
+    automation: automated
+    owner: pur
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpPurReturnTrace
+  - id: TC-PUR-0056
+    features:
+      - PUR-SUPPLIER-006
+    type: integration
+    automation: automated
+    owner: pur
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpPurScorecardCalc
+  - id: TC-PUR-0057
+    features:
+      - PUR-SUPPLIER-006
+    type: integration
+    automation: automated
+    owner: pur
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpPurScorecardLinkage
+  - id: TC-PUR-0058
+    features:
+      - PUR-INVOICE-008
+    type: integration
+    automation: automated
+    owner: pur
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpPurSettleThreeWayMatchRecheck
+  - id: TC-PUR-0059
+    features:
+      - PUR-SUPPLIER-006
+    type: unit
+    automation: automated
+    owner: pur
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpPurSkuReferenceChecker
+  - id: TC-PUR-0060
+    features:
+      - PUR-SUPPLIER-006
+    type: unit
+    automation: automated
+    owner: pur
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpPurSupplierPriceResolver
+  - id: TC-PUR-0061
+    features:
+      - PUR-INVOICE-008
+    type: integration
+    automation: automated
+    owner: pur
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpPurThreeWayMatch
+  - id: TC-PUR-0062
+    features:
+      - PUR-ORDER-007
+    type: integration
+    automation: automated
+    owner: pur
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpPurToInvToFinPostingEnd
+  - id: TC-PUR-0063
+    features:
+      - PUR-DASHBOARD-001
+    type: integration
+    automation: automated
+    owner: pur
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpPurDashboard
+  - id: TC-PUR-0064
+    features:
+      - PUR-ORDER-007
+    type: integration
+    automation: automated
+    owner: pur
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpPurPostingDispatcherFailureHangs
+  - id: TC-PUR-0065
+    features:
+      - PUR-ORDER-007
+    type: integration
+    automation: automated
+    owner: pur
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestPurPostedListenerWriteback
+  - id: TC-PUR-0066
+    features:
+      - PUR-RECEIVE-002
+    type: integration
+    automation: automated
+    owner: pur
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestPurReversalListenerReceiveRollback
+  - id: TC-PUR-0067
+    features:
+      - PUR-INVOICE-008
+    type: integration
+    automation: automated
+    owner: pur
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpPurAggregationLock
+  - id: TC-PUR-0068
+    features:
+      - PUR-INVOICE-008
+    type: unit
+    automation: automated
+    owner: pur
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpPurInvoiceApprovalStateMachineMatrix
+  - id: TC-PUR-0069
+    features:
+      - PUR-STATE-005
+    type: unit
+    automation: automated
+    owner: pur
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpPurOrderApprovalStateMachineMatrix
+  - id: TC-PUR-0070
+    features:
+      - PUR-STATE-005
+    type: unit
+    automation: automated
+    owner: pur
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpPurOrderDocumentStateMachineMatrix
+  - id: TC-PUR-0071
+    features:
+      - PUR-INVOICE-008
+    type: unit
+    automation: automated
+    owner: pur
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpPurPaymentApprovalStateMachineMatrix
+  - id: TC-PUR-0072
+    features:
+      - PUR-SOURCING-004
+    type: unit
+    automation: automated
+    owner: pur
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpPurQuotationApprovalStateMachineMatrix
+  - id: TC-PUR-0073
+    features:
+      - PUR-SOURCING-004
+    type: unit
+    automation: automated
+    owner: pur
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpPurQuotationDocumentStateMachineMatrix
+  - id: TC-PUR-0074
+    features:
+      - PUR-RECEIVE-002
+    type: unit
+    automation: automated
+    owner: pur
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpPurReceiveApprovalStateMachineMatrix
+  - id: TC-PUR-0075
+    features:
+      - PUR-INVOICE-008
+    type: unit
+    automation: automated
+    owner: pur
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpPurReceiveInvoicePaymentReturnDocumentStateMachines
+  - id: TC-PUR-0076
+    features:
+      - PUR-SOURCING-004
+    type: unit
+    automation: automated
+    owner: pur
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpPurRequisitionApprovalStateMachineMatrix
+  - id: TC-PUR-0077
+    features:
+      - PUR-SOURCING-004
+    type: unit
+    automation: automated
+    owner: pur
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpPurRequisitionDocumentStateMachineMatrix
+  - id: TC-PUR-0078
+    features:
+      - PUR-RETURN-003
+    type: unit
+    automation: automated
+    owner: pur
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpPurReturnApprovalStateMachineMatrix
+  - id: TC-PUR-0079
+    features:
+      - PUR-SOURCING-004
+    type: unit
+    automation: automated
+    owner: pur
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpPurRfqApprovalStateMachineMatrix
+  - id: TC-PUR-0080
+    features:
+      - PUR-SOURCING-004
+    type: unit
+    automation: automated
+    owner: pur
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpPurRfqDocumentStateMachineMatrix
+  - id: TC-PUR-0081
+    features:
+      - PUR-STATE-005
+    type: unit
+    automation: automated
+    owner: pur
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpStateMachineGuardTable
   - id: TC-QA-0001
     features:
       - QA-DASHBOARD-001
@@ -1917,7 +3886,8 @@ testCases:
     type: e2e
     automation: automated
     owner: qa
-    issue: [ISSUE-QA-0002]
+    issue:
+      - ISSUE-QA-0002
     status: active
   - id: TC-QA-0004
     features:
@@ -1965,7 +3935,8 @@ testCases:
     type: e2e
     automation: automated
     owner: qa
-    issue: [ISSUE-QA-0001]
+    issue:
+      - ISSUE-QA-0001
     status: active
   - id: TC-QA-0010
     features:
@@ -1997,7 +3968,8 @@ testCases:
     type: e2e
     automation: automated
     owner: qa
-    issue: [ISSUE-QA-0003]
+    issue:
+      - ISSUE-QA-0003
     status: active
   - id: TC-QA-0014
     features:
@@ -2103,7 +4075,8 @@ testCases:
     type: e2e
     automation: automated
     owner: sal
-    issue: [ISSUE-SAL-0002]
+    issue:
+      - ISSUE-SAL-0002
     status: active
   - id: TC-SAL-0007
     features:
@@ -2121,7 +4094,8 @@ testCases:
     type: e2e
     automation: automated
     owner: sal
-    issue: [ISSUE-SAL-0001]
+    issue:
+      - ISSUE-SAL-0001
     status: active
   - id: TC-SAL-0009
     features:
@@ -2153,7 +4127,8 @@ testCases:
     type: e2e
     automation: automated
     owner: sal
-    issue: [ISSUE-SAL-0003]
+    issue:
+      - ISSUE-SAL-0003
     status: active
   - id: TC-SAL-0013
     features:
@@ -2163,5 +4138,518 @@ testCases:
     owner: sal
     issue: []
     status: active
+  - id: TC-SAL-0014
+    features:
+      - SAL-ORDER-002
+    type: integration
+    automation: automated
+    owner: sal
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpRoleRowFilterIsolation
+  - id: TC-SAL-0015
+    features:
+      - SAL-ORDER-002
+    type: integration
+    automation: automated
+    owner: sal
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpSalAcctDocProviderAccountKey
+  - id: TC-SAL-0016
+    features:
+      - SAL-ORDER-002
+    type: integration
+    automation: automated
+    owner: sal
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpSalContractReverseApprove
+  - id: TC-SAL-0017
+    features:
+      - SAL-SHIPMENT-003
+    type: integration
+    automation: automated
+    owner: sal
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpSalCreditHoldOnDelivery
+  - id: TC-SAL-0018
+    features:
+      - SAL-INVOICE-004
+    type: integration
+    automation: automated
+    owner: sal
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpSalCreditHoldOnInvoice
+  - id: TC-SAL-0019
+    features:
+      - SAL-ORDER-002
+    type: integration
+    automation: automated
+    owner: sal
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpSalCreditNotify
+  - id: TC-SAL-0020
+    features:
+      - SAL-ORDER-002
+    type: integration
+    automation: automated
+    owner: sal
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpSalDateRange
+  - id: TC-SAL-0021
+    features:
+      - SAL-SHIPMENT-003
+    type: integration
+    automation: automated
+    owner: sal
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpSalDeliveryApproval
+  - id: TC-SAL-0022
+    features:
+      - SAL-SHIPMENT-003
+    type: integration
+    automation: automated
+    owner: sal
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpSalDeliveryCancelInspectionLinkage
+  - id: TC-SAL-0023
+    features:
+      - SAL-SHIPMENT-003
+    type: integration
+    automation: automated
+    owner: sal
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpSalDeliveryStockMove
+  - id: TC-SAL-0024
+    features:
+      - SAL-ORDER-002
+    type: integration
+    automation: automated
+    owner: sal
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpSalFinanceReversalWriteback
+  - id: TC-SAL-0025
+    features:
+      - SAL-INVOICE-004
+    type: integration
+    automation: automated
+    owner: sal
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpSalInvoiceApproval
+  - id: TC-SAL-0026
+    features:
+      - SAL-INVOICE-004
+    type: integration
+    automation: automated
+    owner: sal
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpSalInvoicePosting
+  - id: TC-SAL-0027
+    features:
+      - SAL-ORDER-002
+    type: integration
+    automation: automated
+    owner: sal
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpSalMultiCurrencyReconFx
+  - id: TC-SAL-0028
+    features:
+      - SAL-ORDER-002
+    type: integration
+    automation: automated
+    owner: sal
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpSalOrderApproval
+  - id: TC-SAL-0029
+    features:
+      - SAL-ORDER-002
+    type: integration
+    automation: automated
+    owner: sal
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpSalOrderAvailabilityCheck
+  - id: TC-SAL-0030
+    features:
+      - SAL-ORDER-002
+    type: integration
+    automation: automated
+    owner: sal
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpSalOrderCommitment
+  - id: TC-SAL-0031
+    features:
+      - SAL-ORDER-002
+    type: integration
+    automation: automated
+    owner: sal
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpSalOrderCtDiscount
+  - id: TC-SAL-0032
+    features:
+      - SAL-USECASE-007
+    type: integration
+    automation: automated
+    owner: sal
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpSalOrderToCashEnd
+  - id: TC-SAL-0033
+    features:
+      - SAL-USECASE-007
+    type: integration
+    automation: automated
+    owner: sal
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpSalOrderToDeliveryEnd
+  - id: TC-SAL-0034
+    features:
+      - SAL-PRICE-009
+    type: integration
+    automation: automated
+    owner: sal
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpSalPriceListCrud
+  - id: TC-SAL-0035
+    features:
+      - SAL-PRICE-009
+    type: integration
+    automation: automated
+    owner: sal
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpSalPricingCompliance
+  - id: TC-SAL-0036
+    features:
+      - SAL-USECASE-007
+    type: integration
+    automation: automated
+    owner: sal
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpSalPricingEndToEnd
+  - id: TC-SAL-0037
+    features:
+      - SAL-PRICE-009
+    type: integration
+    automation: automated
+    owner: sal
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpSalPricingRuleCrud
+  - id: TC-SAL-0038
+    features:
+      - SAL-PRICE-009
+    type: integration
+    automation: automated
+    owner: sal
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpSalPricingRuleEngine
+  - id: TC-SAL-0039
+    features:
+      - SAL-QUOTATION-001
+    type: integration
+    automation: automated
+    owner: sal
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpSalQuotationCrudSmoke
+  - id: TC-SAL-0040
+    features:
+      - SAL-QUOTATION-001
+    type: integration
+    automation: automated
+    owner: sal
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpSalQuotationToOrder
+  - id: TC-SAL-0041
+    features:
+      - SAL-INVOICE-004
+    type: integration
+    automation: automated
+    owner: sal
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpSalReceiptApproval
+  - id: TC-SAL-0042
+    features:
+      - SAL-INVOICE-004
+    type: integration
+    automation: automated
+    owner: sal
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpSalReceiptSettlement
+  - id: TC-SAL-0043
+    features:
+      - SAL-INVOICE-004
+    type: integration
+    automation: automated
+    owner: sal
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpSalReceiptWorkflowApproval
+  - id: TC-SAL-0044
+    features:
+      - SAL-RETURN-005
+    type: integration
+    automation: automated
+    owner: sal
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpSalReturnApproval
+  - id: TC-SAL-0045
+    features:
+      - SAL-RETURN-005
+    type: integration
+    automation: automated
+    owner: sal
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpSalReturnCompliance
+  - id: TC-SAL-0046
+    features:
+      - SAL-RETURN-005
+    type: integration
+    automation: automated
+    owner: sal
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpSalReturnCostAndGuards
+  - id: TC-SAL-0047
+    features:
+      - SAL-RETURN-005
+    type: integration
+    automation: automated
+    owner: sal
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpSalReturnExchange
+  - id: TC-SAL-0048
+    features:
+      - SAL-RETURN-005
+    type: integration
+    automation: automated
+    owner: sal
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpSalReturnInventory
+  - id: TC-SAL-0049
+    features:
+      - SAL-RETURN-005
+    type: integration
+    automation: automated
+    owner: sal
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpSalReturnPosting
+  - id: TC-SAL-0050
+    features:
+      - SAL-RETURN-005
+    type: integration
+    automation: automated
+    owner: sal
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpSalReturnQty
+  - id: TC-SAL-0051
+    features:
+      - SAL-RETURN-005
+    type: integration
+    automation: automated
+    owner: sal
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpSalReturnRefund
+  - id: TC-SAL-0052
+    features:
+      - SAL-USECASE-007
+    type: integration
+    automation: automated
+    owner: sal
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpSalReturnRefundEndToEnd
+  - id: TC-SAL-0053
+    features:
+      - SAL-RETURN-005
+    type: integration
+    automation: automated
+    owner: sal
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpSalReturnTrace
+  - id: TC-SAL-0054
+    features:
+      - SAL-ORDER-002
+    type: unit
+    automation: automated
+    owner: sal
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpSalSkuReferenceChecker
+  - id: TC-SAL-0055
+    features:
+      - SAL-DASHBOARD-008
+    type: integration
+    automation: automated
+    owner: sal
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpSalDashboard
+  - id: TC-SAL-0056
+    features:
+      - SAL-DASHBOARD-008
+    type: integration
+    automation: automated
+    owner: sal
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpSalDashboardRowFilterCoverage
+  - id: TC-SAL-0057
+    features:
+      - SAL-ORDER-002
+    type: integration
+    automation: automated
+    owner: sal
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpSalPostingDispatcherFailureHangs
+  - id: TC-SAL-0058
+    features:
+      - SAL-ORDER-002
+    type: integration
+    automation: automated
+    owner: sal
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestSalPostedListenerWriteback
+  - id: TC-SAL-0059
+    features:
+      - SAL-ORDER-002
+    type: integration
+    automation: automated
+    owner: sal
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestSalReversalListenerRollback
+  - id: TC-SAL-0060
+    features:
+      - SAL-SHIPMENT-003
+    type: unit
+    automation: automated
+    owner: sal
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpSalDeliveryApprovalStateMachineMatrix
+  - id: TC-SAL-0061
+    features:
+      - SAL-INVOICE-004
+    type: unit
+    automation: automated
+    owner: sal
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpSalDeliveryInvoiceReceiptReturnDocumentStateMachines
+  - id: TC-SAL-0062
+    features:
+      - SAL-INVOICE-004
+    type: unit
+    automation: automated
+    owner: sal
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpSalInvoiceApprovalStateMachineMatrix
+  - id: TC-SAL-0063
+    features:
+      - SAL-STATE-006
+    type: unit
+    automation: automated
+    owner: sal
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpSalOrderApprovalStateMachineMatrix
+  - id: TC-SAL-0064
+    features:
+      - SAL-STATE-006
+    type: unit
+    automation: automated
+    owner: sal
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpSalOrderDocumentStateMachineMatrix
+  - id: TC-SAL-0065
+    features:
+      - SAL-QUOTATION-001
+    type: unit
+    automation: automated
+    owner: sal
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpSalQuotationApprovalStateMachineMatrix
+  - id: TC-SAL-0066
+    features:
+      - SAL-QUOTATION-001
+    type: unit
+    automation: automated
+    owner: sal
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpSalQuotationDocumentStateMachineMatrix
+  - id: TC-SAL-0067
+    features:
+      - SAL-INVOICE-004
+    type: unit
+    automation: automated
+    owner: sal
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpSalReceiptApprovalStateMachineMatrix
+  - id: TC-SAL-0068
+    features:
+      - SAL-RETURN-005
+    type: unit
+    automation: automated
+    owner: sal
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpSalReturnApprovalStateMachineMatrix
+  - id: TC-SAL-0069
+    features:
+      - SAL-STATE-006
+    type: unit
+    automation: automated
+    owner: sal
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpStateMachineGuardTable
+  - id: TC-SAL-0070
+    features:
+      - SAL-PRICE-009
+    type: unit
+    automation: automated
+    owner: sal
+    issue: []
+    status: active
+    rationale: WI23 Java 存量回溯 A：TestErpSalPriceLineDeterminism
 tombstones: []
 aliases: []

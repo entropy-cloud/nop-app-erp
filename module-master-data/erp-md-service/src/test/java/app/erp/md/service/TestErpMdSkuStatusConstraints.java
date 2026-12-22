@@ -1,4 +1,6 @@
 package app.erp.md.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.md.dao.entity.ErpMdMaterial;
 import app.erp.md.dao.entity.ErpMdMaterialSku;
@@ -49,6 +51,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE,
         testBeansFile = "/erp/md/beans/test-sku-reference-checker.beans.xml")
+@TestCase("TC-MD-0026")
+@Feature("MD-SKU-004")
 public class TestErpMdSkuStatusConstraints extends JunitAutoTestCase {
 
     @Inject

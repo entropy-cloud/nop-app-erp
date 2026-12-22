@@ -1,4 +1,6 @@
 package app.erp.fin.service.entity;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.fin.dao.entity.ErpFinAccountingPeriod;
 import app.erp.fin.service.ErpFinConstants;
@@ -24,6 +26,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE,
         testConfigFile = "classpath:auxiliary-recon-gate-test.yaml")
+@TestCase("TC-FIN-0074")
+@Feature("FIN-RECON-003")
 public class TestErpFinAuxiliaryReconGate extends PeriodCloseTestSupport {
 
     /** AR 辅助账开口合计 ≠ 总账 AR 科目余额 → 年度结账被阻止。 */

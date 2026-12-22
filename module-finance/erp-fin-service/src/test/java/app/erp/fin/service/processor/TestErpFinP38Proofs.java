@@ -1,4 +1,6 @@
 package app.erp.fin.service.processor;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 
 import app.erp.fin.service.ErpFinConstants;
@@ -22,6 +24,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * </ul>
  * 纯函数直接构造被测组件（无 IoC 依赖字段参与），同包访问 protected 方法。
  */
+@TestCase("TC-FIN-0147")
+@Feature("FIN-POSTING-002")
 public class TestErpFinP38Proofs {
 
     // ---------- fin-013：手动重试汇率透传 null ----------

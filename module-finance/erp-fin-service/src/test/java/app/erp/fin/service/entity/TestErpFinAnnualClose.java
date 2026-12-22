@@ -1,4 +1,6 @@
 package app.erp.fin.service.entity;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.fin.dao.ErpFinBusinessType;
 import app.erp.fin.dao.entity.ErpFinAccountingPeriod;
@@ -41,6 +43,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE,
         testConfigFile = "classpath:annual-close-test.yaml")
+@TestCase("TC-FIN-0073")
+@Feature("FIN-CLOSE-005")
 public class TestErpFinAnnualClose extends PeriodCloseTestSupport {
 
     /** 12 月年度结转全链：月度损益结转后 4103 有净贷方余额 → 年度结转清零 4103，累计 4104，生成凭证，次年期间 + yearOpening。 */

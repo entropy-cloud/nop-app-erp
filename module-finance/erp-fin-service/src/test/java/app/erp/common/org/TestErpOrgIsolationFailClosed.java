@@ -1,4 +1,6 @@
 package app.erp.common.org;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import io.nop.api.core.config.AppConfig;
 import io.nop.api.core.exceptions.NopException;
@@ -22,6 +24,8 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
  * config {@code erp.multi-company.org-isolation-fail-closed}=true 时解析失败抛
  * {@code ERR_ORG_ISOLATION_RESOLVE_FAILED}（拒答优于未隔离放行）；缺省 fail-open 保持兼容但可观测。
  */
+@TestCase("TC-FIN-0057")
+@Feature("FIN-MULTI_SCHEMA-009")
 public class TestErpOrgIsolationFailClosed {
 
     private static final String FAIL_CLOSED_KEY = ErpOrgIsolationConstants.CONFIG_ORG_ISOLATION_FAIL_CLOSED;

@@ -1,4 +1,6 @@
 package app.erp.fin.service.bankrecon;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.fin.biz.IErpFinBankReconciliationBiz;
 import app.erp.fin.biz.IErpFinBankStatementBiz;
@@ -49,6 +51,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-FIN-0063")
+@Feature("FIN-RECON-003")
 public class TestErpFinBankReconciliation extends JunitAutoTestCase {
     private static final IServiceContext CTX = new ServiceContextImpl();
 

@@ -5,7 +5,7 @@
       "id": "APS-ATP-004",
       "family": "FEAT",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "sourceCommit": "6fc8c5a82d6d3d8257c46eadb05bb9825b2ec55c",
       "provenance": {
         "registry": "docs/requirements/features/aps.features.yaml",
         "rowHash": "986fb115cf77278f"
@@ -20,13 +20,13 @@
         "status": "accepted",
         "acceptance": "销售订单审核时可经模拟排产获得 ATP/CTP 可承诺交期"
       },
-      "contentHash": "6c4b889de04ecbe8263d3a3c48ca8913412be18eb91efda6d848ec3328ae7e02"
+      "contentHash": "4d5579564a952454b692e58ae61fc4aba1eff36e81921ee8b5abde0d82564d5f"
     },
     {
       "id": "APS-CONSTRAINT-003",
       "family": "FEAT",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "sourceCommit": "6fc8c5a82d6d3d8257c46eadb05bb9825b2ec55c",
       "provenance": {
         "registry": "docs/requirements/features/aps.features.yaml",
         "rowHash": "2fc83619df601081"
@@ -46,13 +46,13 @@
         "status": "accepted",
         "acceptance": "工作中心停机/刀具寿命/人员等约束可维护并在排产时扣减可用时段，瓶颈识别与 TOC 拉动式排产可运行"
       },
-      "contentHash": "50823c90539ea36d0ce830e81b1d534d0a43d5ca676a940546c7d7d20ea12409"
+      "contentHash": "3cd0777e94ff9efc99d812a818fc5ef73c398731418b2ef16ead71fbd713fe5e"
     },
     {
       "id": "APS-DISPATCH-006",
       "family": "FEAT",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "sourceCommit": "6fc8c5a82d6d3d8257c46eadb05bb9825b2ec55c",
       "provenance": {
         "registry": "docs/requirements/features/aps.features.yaml",
         "rowHash": "aec2cea1f7f48fc0"
@@ -67,13 +67,13 @@
         "status": "accepted",
         "acceptance": "派工规则可配置并自动派工，齐套与操作工可用检查通过后写派工日志，支持保持与手动派工"
       },
-      "contentHash": "741cd990026319fe828f832efbed1fd2ff7756194c545bda50909824ba332e63"
+      "contentHash": "e290ce89fee03786cd39e752f225f88b7dfdda8a392b0a7cd2f3abff4d458e3d"
     },
     {
       "id": "APS-OPERATION_ORDER-002",
       "family": "FEAT",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "sourceCommit": "6fc8c5a82d6d3d8257c46eadb05bb9825b2ec55c",
       "provenance": {
         "registry": "docs/requirements/features/aps.features.yaml",
         "rowHash": "98480ab73a73de54"
@@ -93,13 +93,13 @@
         "status": "accepted",
         "acceptance": "工序工单可从主工单创建并按 DRAFT→PLANNED→IN_PROGRESS→FINISHED/CANCELLED 流转，排产结果回写时间字段"
       },
-      "contentHash": "d46a44014573834671e988de2562308bfa33db5613d4b55c2f2672580dfd6a67"
+      "contentHash": "bb897e9e0a58943ea3fe96c17024c691c7ecee3463739d10d6165fad7477d766"
     },
     {
       "id": "APS-ROUTING-005",
       "family": "FEAT",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "sourceCommit": "6fc8c5a82d6d3d8257c46eadb05bb9825b2ec55c",
       "provenance": {
         "registry": "docs/requirements/features/aps.features.yaml",
         "rowHash": "a80b1d53f7638297"
@@ -114,13 +114,13 @@
         "status": "accepted",
         "acceptance": "替代工艺路线可维护，排产时按主选/替代与换模差异自动选择或过载降级，并支持人工强制指定"
       },
-      "contentHash": "794b4c639065bf5bfdce96b13435cf6235e0aacbb649f9a6ae60a5a0cfc84f55"
+      "contentHash": "af84394fa3a6d7475d9cbd2fa379b54381a5f8505756c89117aaa69d1a7007c5"
     },
     {
       "id": "APS-SCHEDULING-001",
       "family": "FEAT",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "sourceCommit": "6fc8c5a82d6d3d8257c46eadb05bb9825b2ec55c",
       "provenance": {
         "registry": "docs/requirements/features/aps.features.yaml",
         "rowHash": "e5ba0b4d85206a7a"
@@ -152,13 +152,13 @@
         "status": "accepted",
         "acceptance": "前向/后向排产按有限产能与前置工序约束生成工序时间，插单/急单可区间重排，排产方案可发布归档"
       },
-      "contentHash": "0cbc88fd1704cc88c89cd0515e22bc05f6116e0ddc4b78c9c41de882dcc111db"
+      "contentHash": "e58682c9d2b2f138f1a3ac1b0bb251425ffb1b1cfa4e5b678d630bbf40c9688f"
     },
     {
       "id": "AST-CARD-005",
       "family": "FEAT",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "sourceCommit": "6fc8c5a82d6d3d8257c46eadb05bb9825b2ec55c",
       "provenance": {
         "registry": "docs/requirements/features/ast.features.yaml",
         "rowHash": "4d1484592c7371cb"
@@ -210,13 +210,13 @@
         "status": "accepted",
         "acceptance": "资产卡片可新增/变更/处置，折旧参数与设备映射完整"
       },
-      "contentHash": "d3acda13655445096c3c62905015f69e8d151f7e7e3918240697457debb1625c"
+      "contentHash": "5715e429b51e036fa8b8f758bc742b48be71d7990dcb06bd7365a1f7956ccb1f"
     },
     {
       "id": "AST-DEPRECIATION-001",
       "family": "FEAT",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "sourceCommit": "6fc8c5a82d6d3d8257c46eadb05bb9825b2ec55c",
       "provenance": {
         "registry": "docs/requirements/features/ast.features.yaml",
         "rowHash": "c555b9acfe3f0476"
@@ -244,13 +244,13 @@
         "status": "accepted",
         "acceptance": "折旧按资产卡片与折旧方法计算，批量折旧幂等，漏提可补提，生成折旧凭证并过账"
       },
-      "contentHash": "092a6f5e5fdd7e33c5f2d4edc44a8f1d55a53a746869e3caadb8ec8b37c6d942"
+      "contentHash": "7600fbad6b500e5b9000c263f73ddb9ef6c60fad52ccf47d965eeb9dae2301c3"
     },
     {
       "id": "AST-INVENTORY-002",
       "family": "FEAT",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "sourceCommit": "6fc8c5a82d6d3d8257c46eadb05bb9825b2ec55c",
       "provenance": {
         "registry": "docs/requirements/features/ast.features.yaml",
         "rowHash": "bda6977bc5fa275f"
@@ -274,13 +274,13 @@
         "status": "accepted",
         "acceptance": "资产盘点产生盘盈盘亏并调整资产状态/数量，差异留痕"
       },
-      "contentHash": "6b2ad6ccfea0880aeed8dcbde98ca6d6ff8fe5aca885de6104c55fa012074b32"
+      "contentHash": "a7b2c8957061a447d830203dfed2cd73580e0c4857ceff95c16a279edb3ee3c0"
     },
     {
       "id": "AST-MAINTENANCE-003",
       "family": "FEAT",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "sourceCommit": "6fc8c5a82d6d3d8257c46eadb05bb9825b2ec55c",
       "provenance": {
         "registry": "docs/requirements/features/ast.features.yaml",
         "rowHash": "3a0ac83a0481405b"
@@ -304,13 +304,13 @@
         "status": "accepted",
         "acceptance": "维修费用归集到资产并进入折旧计划重算，费用可过账"
       },
-      "contentHash": "627eb643d77e9f882a34baa03d9f7f7951fc7abdae21b3d9afedbf14afa0e542"
+      "contentHash": "28210540a8b81185fe46288a457c64c54c87077ea0136bb906b8a6bdc8717b6a"
     },
     {
       "id": "AST-STATE-004",
       "family": "FEAT",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "sourceCommit": "6fc8c5a82d6d3d8257c46eadb05bb9825b2ec55c",
       "provenance": {
         "registry": "docs/requirements/features/ast.features.yaml",
         "rowHash": "09e67814ea849813"
@@ -330,13 +330,13 @@
         "status": "accepted",
         "acceptance": "资产卡片/处置/折旧计划等对象迁移矩阵完备，非法迁移被拒绝"
       },
-      "contentHash": "fe47331b186632c82ecbd82fdcc41c589e2bf872c5e9fee051d2f262ee45d933"
+      "contentHash": "4866c35ed7ea6c94fbfe34bd44044f7afffaaa757e2a7c43186d77baf7db9b3d"
     },
     {
       "id": "B2B-ASN-002",
       "family": "FEAT",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "sourceCommit": "6fc8c5a82d6d3d8257c46eadb05bb9825b2ec55c",
       "provenance": {
         "registry": "docs/requirements/features/b2b.features.yaml",
         "rowHash": "d10fc7073e1e8efa"
@@ -364,13 +364,13 @@
         "status": "accepted",
         "acceptance": "入站 ASN 可解析并匹配采购订单，匹配成功后自动收货，失败可重试并留日志"
       },
-      "contentHash": "8d571af989ad6714eb2685b41574b98bbabf36ece5c9675926fb4f6132d1fe1a"
+      "contentHash": "3bcde1796d2ed7d825168372b6126d84d0e93e8866326a1062494c0e765a2b73"
     },
     {
       "id": "B2B-EDI-003",
       "family": "FEAT",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "sourceCommit": "6fc8c5a82d6d3d8257c46eadb05bb9825b2ec55c",
       "provenance": {
         "registry": "docs/requirements/features/b2b.features.yaml",
         "rowHash": "e2dc317110100887"
@@ -394,13 +394,13 @@
         "status": "accepted",
         "acceptance": "EDI 格式可配置，出入站报文可生成/解析并落 EDI 文档与日志，代码映射与 webhook 集成、错误重试可用"
       },
-      "contentHash": "399752b4b80d9e083dc4ed9740a29595f8bd62b55e8792d3dd3b36f5761d2c07"
+      "contentHash": "4c763ba3a5f2c66132649be5d690d546d995fbe367fc952ede0576b36f9bf885"
     },
     {
       "id": "B2B-PARTNER-001",
       "family": "FEAT",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "sourceCommit": "6fc8c5a82d6d3d8257c46eadb05bb9825b2ec55c",
       "provenance": {
         "registry": "docs/requirements/features/b2b.features.yaml",
         "rowHash": "24a5018d109d143a"
@@ -424,13 +424,13 @@
         "status": "accepted",
         "acceptance": "合作伙伴档案与凭证可维护，托管文件传输（MFT）配置与证书可用，上线流程可走通"
       },
-      "contentHash": "4e6d104262deaa0bfcc2e27cc4d092a2bdebe1649a273b3e497147b8ee7e6c47"
+      "contentHash": "e4322be15d484db63e81119c922dd608b204a32a059d91355a936914324f5bb3"
     },
     {
       "id": "COMMON-AI_AUTONOMY-001",
       "family": "FEAT",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "sourceCommit": "6fc8c5a82d6d3d8257c46eadb05bb9825b2ec55c",
       "provenance": {
         "registry": "docs/requirements/features/common.features.yaml",
         "rowHash": "0549addea72433ba"
@@ -445,13 +445,13 @@
         "status": "accepted",
         "acceptance": "代理按自主级别行动，保护区域内的操作必须先获批，审查者不可用时按政策降级或停止"
       },
-      "contentHash": "3773ebba752edc9ef0520d30e2c1673386832642ad810e7a3877010aec9c647f"
+      "contentHash": "aab487e6cf335ae063c2b4eae00f7853c8edf8ebbb11b0e4e88023ceb168db7e"
     },
     {
       "id": "COMMON-CONVENTIONS-002",
       "family": "FEAT",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "sourceCommit": "6fc8c5a82d6d3d8257c46eadb05bb9825b2ec55c",
       "provenance": {
         "registry": "docs/requirements/features/common.features.yaml",
         "rowHash": "2ffd5e4b9ed888c0"
@@ -466,13 +466,13 @@
         "status": "accepted",
         "acceptance": "文件输入输出、审查/Bug/注释/i18n/验证/时间 API 约定成文并可被评审与验证命令执行"
       },
-      "contentHash": "4363a4bcce42c1075f82a755130e7095aeba8a7ae01aa7eb03c11b5383f10413"
+      "contentHash": "5df5bddddc8ea91e2ccd69430fe217ff7f5d106530652c9c3593a9d892055f13"
     },
     {
       "id": "COMMON-ID_GOVERNANCE-005",
       "family": "FEAT",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "sourceCommit": "6fc8c5a82d6d3d8257c46eadb05bb9825b2ec55c",
       "provenance": {
         "registry": "docs/requirements/features/common.features.yaml",
         "rowHash": "6c4b9768b4c9afa0"
@@ -487,13 +487,13 @@
         "status": "accepted",
         "acceptance": "每个 ID 族有语法/owner/状态机/墓碑与别名规则，账本记录历史且校验器按族表强制执行"
       },
-      "contentHash": "2010d902ba0efddcc88fb017b54adf9749e5f243e838dbd54c1ab4e3c2921f02"
+      "contentHash": "8ae1708618b462e3ad8d0727a05b1f982e9812750252694c82e1894d4fe85e26"
     },
     {
       "id": "COMMON-PREFIX-003",
       "family": "FEAT",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "sourceCommit": "6fc8c5a82d6d3d8257c46eadb05bb9825b2ec55c",
       "provenance": {
         "registry": "docs/requirements/features/common.features.yaml",
         "rowHash": "a3b6b689c4483683"
@@ -508,13 +508,13 @@
         "status": "accepted",
         "acceptance": "特性 ID 的 MOD 段只能取前缀表的 20 个 token，登记表校验器按该表解析并通过"
       },
-      "contentHash": "81242e3363ae18b04b75c0abf32cbffff31178798ecb8ecd6ae2224d3a40c3b1"
+      "contentHash": "5bc40818933fd2939490f42835eb3014cf07e0dabe4607deb397f3442a400a30"
     },
     {
       "id": "COMMON-TRUTH_SOURCE-004",
       "family": "FEAT",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "sourceCommit": "6fc8c5a82d6d3d8257c46eadb05bb9825b2ec55c",
       "provenance": {
         "registry": "docs/requirements/features/common.features.yaml",
         "rowHash": "432a6b07f92476c1"
@@ -529,13 +529,13 @@
         "status": "accepted",
         "acceptance": "按问题类型可查到唯一 owner 文档，冲突按优先级解决，文档登记表与特性登记表保持一致"
       },
-      "contentHash": "f4a959501f4876b8c115b7cb8ff3443d6e05a701dd159986458103867002085c"
+      "contentHash": "27574d46e8c0c1d99738b068c688f3c2a366a4e27b1e2249498985355ce56707"
     },
     {
       "id": "CRM-CONVERSION-009",
       "family": "FEAT",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "sourceCommit": "6fc8c5a82d6d3d8257c46eadb05bb9825b2ec55c",
       "provenance": {
         "registry": "docs/requirements/features/crm.features.yaml",
         "rowHash": "b6b7bf29a9ff3565"
@@ -555,13 +555,13 @@
         "status": "accepted",
         "acceptance": "线索可转客户+商机或原地升格为商机，商机在 QUALIFIED、赢单阶段且客户齐全时可转报价单并以弱指针回写转化结果"
       },
-      "contentHash": "71cc824c464a7116cd69cfd892b14c4657a3eab6d378e87f4769bba642d99b16"
+      "contentHash": "3da1dde742f0c7e445ca2c05c94b831003233b19a922c2a4e50eab01f0d974a3"
     },
     {
       "id": "CRM-CPQ-001",
       "family": "FEAT",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "sourceCommit": "6fc8c5a82d6d3d8257c46eadb05bb9825b2ec55c",
       "provenance": {
         "registry": "docs/requirements/features/crm.features.yaml",
         "rowHash": "63682355b0d8ec95"
@@ -576,13 +576,13 @@
         "status": "proposed",
         "acceptance": "CPQ 配置规则引擎-引导式向导-捆绑/价格规则定价-跨域生成报价单（IErpSalQuotationBiz.save）链路可用"
       },
-      "contentHash": "eba92594fbcd3a5092847856ef26435d4c998b2fe62231e5c88aade6a0e0c3df"
+      "contentHash": "b3d3086540b4192c5bcadb94bc5a7f23fdaa4671bd0e27c5899e81326260c33f"
     },
     {
       "id": "CRM-EVENT-010",
       "family": "FEAT",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "sourceCommit": "6fc8c5a82d6d3d8257c46eadb05bb9825b2ec55c",
       "provenance": {
         "registry": "docs/requirements/features/crm.features.yaml",
         "rowHash": "52e648208107e289"
@@ -597,13 +597,13 @@
         "status": "accepted",
         "acceptance": "活动事件可排程并流转 PLANNED→COMPLETED/CANCELLED，到期提醒由定时任务发出，日历视图按日/周/月展示并回写线索最后联系与下次活动日期"
       },
-      "contentHash": "d0577da67c61940effe7829296c039f977fc70a148d5dad624fbb4b1a13f7030"
+      "contentHash": "0348f08550dea93744c4b26c0a6daac4d6b8b42be7b754643e177f07a6fd7384"
     },
     {
       "id": "CRM-FORECAST-006",
       "family": "FEAT",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "sourceCommit": "6fc8c5a82d6d3d8257c46eadb05bb9825b2ec55c",
       "provenance": {
         "registry": "docs/requirements/features/crm.features.yaml",
         "rowHash": "b0332ada3dba81c1"
@@ -627,13 +627,13 @@
         "status": "accepted",
         "acceptance": "预测按期间聚合商机管道并做个人/团队/区域/公司四级 rollup，期间可冻结/关闭，关闭后计算 commit/upside 准确率"
       },
-      "contentHash": "15422243298fb1b1086824a85a0c89f7768a1c972fd2a475813334128381107e"
+      "contentHash": "97682ae81e139f73abb394dc739874a907e38b7b637cc6e11f465bf703806768"
     },
     {
       "id": "CRM-FUNNEL-005",
       "family": "FEAT",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "sourceCommit": "6fc8c5a82d6d3d8257c46eadb05bb9825b2ec55c",
       "provenance": {
         "registry": "docs/requirements/features/crm.features.yaml",
         "rowHash": "49761a600b7fb6fc"
@@ -653,13 +653,13 @@
         "status": "accepted",
         "acceptance": "漏斗聚合按阶段输出停留时长、转化率与丢失原因归因，物化指标可刷新且按期间查询"
       },
-      "contentHash": "b2d50edac64a7bcc2813a1244489be095cadf68fe6f7b7b127afa1e12eb2d9e9"
+      "contentHash": "f17b2ec936005a1666c55d9e4d9fa4bb65e092b961e668fdab159ea2e2bb706c"
     },
     {
       "id": "CRM-LEAD-003",
       "family": "FEAT",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "sourceCommit": "6fc8c5a82d6d3d8257c46eadb05bb9825b2ec55c",
       "provenance": {
         "registry": "docs/requirements/features/crm.features.yaml",
         "rowHash": "8532290f693c9148"
@@ -691,13 +691,13 @@
         "status": "accepted",
         "acceptance": "线索可创建并查重，经 qualify/moveStage 推进漏斗，lose 必填丢单原因，cancel 置无效，docStatus 与 stageId 两轴状态保持一致"
       },
-      "contentHash": "f5a670fcceeff1cb673ae36dbd58d73f28e6780b32d6c427c13267f468a2b36b"
+      "contentHash": "b8984166bd2877e86d16b0e08a465f67bfd6af2636b8388e5d094ce68d150e4f"
     },
     {
       "id": "CRM-LEAD_SCORE-004",
       "family": "FEAT",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "sourceCommit": "6fc8c5a82d6d3d8257c46eadb05bb9825b2ec55c",
       "provenance": {
         "registry": "docs/requirements/features/crm.features.yaml",
         "rowHash": "cbd205576ef4ff31"
@@ -712,13 +712,13 @@
         "status": "accepted",
         "acceptance": "按评分规则配置计算线索得分并在相关字段变更后重算，达阈值按配置触发自动转商机等动作"
       },
-      "contentHash": "9d360a134a445a7714ae7dad9031317656baf6175bbff3dd76228725124c1c7e"
+      "contentHash": "392e18280791f767ca4eb94aae9fcda4c62edaa650981822950265331808a27e"
     },
     {
       "id": "CRM-MARKETING-002",
       "family": "FEAT",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "sourceCommit": "6fc8c5a82d6d3d8257c46eadb05bb9825b2ec55c",
       "provenance": {
         "registry": "docs/requirements/features/crm.features.yaml",
         "rowHash": "320db7af76add1e4"
@@ -733,13 +733,13 @@
         "status": "accepted",
         "acceptance": "营销活动按生命周期维护预算与成本，线索创建时按 campaign 复制 UTM medium/source，归因报表按活动聚合线索与实际收入并计算 ROI"
       },
-      "contentHash": "d3fab598ffbefc6d72df0bf0e656540eaf402062a2cea661234ed379e45c6a3a"
+      "contentHash": "df890c2a81ff3f9ee97e3412c93f8dae755d1e9ddbe1cf61da472cf7b445956c"
     },
     {
       "id": "CRM-QUOTA-011",
       "family": "FEAT",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "sourceCommit": "6fc8c5a82d6d3d8257c46eadb05bb9825b2ec55c",
       "provenance": {
         "registry": "docs/requirements/features/crm.features.yaml",
         "rowHash": "640f30e54f118ef8"
@@ -754,13 +754,13 @@
         "status": "accepted",
         "acceptance": "配额按期间与区域/团队/个人层级维护并支持年度配额向下分配，配额层级汇总与预测管道子树视图对账"
       },
-      "contentHash": "32ed57bc1de4b5f744bee21f7aeed105ddd68c5251f573cb937c79222f83e2d7"
+      "contentHash": "ce82790aca8f6b79eef151833c3cbd90578a07a0354b5911e152ee3bd23190d3"
     },
     {
       "id": "CRM-SEQUENCE-007",
       "family": "FEAT",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "sourceCommit": "6fc8c5a82d6d3d8257c46eadb05bb9825b2ec55c",
       "provenance": {
         "registry": "docs/requirements/features/crm.features.yaml",
         "rowHash": "f93dd24bbe5a9bda"
@@ -775,13 +775,13 @@
         "status": "accepted",
         "acceptance": "序列按分配规则挂到线索并逐步推进、超时处理与切换，线索序列进度可查询"
       },
-      "contentHash": "c475b600b4099396b9207b0d42498a87aef223cc18efdc62605065630d4c4bd6"
+      "contentHash": "e0c961bca129239ab70df2eebdc4756ac557764d6460921f40c4b61da3c345e6"
     },
     {
       "id": "CRM-TERRITORY-008",
       "family": "FEAT",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "sourceCommit": "6fc8c5a82d6d3d8257c46eadb05bb9825b2ec55c",
       "provenance": {
         "registry": "docs/requirements/features/crm.features.yaml",
         "rowHash": "9449ec2d3dcbc455"
@@ -796,13 +796,13 @@
         "status": "accepted",
         "acceptance": "区域树与分配规则可维护，线索按 ROUND_ROBIN/LOAD_BALANCED 等策略自动回写区域/团队/负责人，并支持手工重分配"
       },
-      "contentHash": "0d924c64fed66cb334ae0cdfed9722cb25db8f02f9c6448cfaf44da8a36916ce"
+      "contentHash": "92b891d8240c1bc1d835847a0092a4f2b058ee53baba6e71bc88299d76a34c2f"
     },
     {
       "id": "CS-CANNED-001",
       "family": "FEAT",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "sourceCommit": "6fc8c5a82d6d3d8257c46eadb05bb9825b2ec55c",
       "provenance": {
         "registry": "docs/requirements/features/cs.features.yaml",
         "rowHash": "b17afff9f86e8548"
@@ -822,13 +822,13 @@
         "status": "accepted",
         "acceptance": "预设应答模板与分类可维护，按工单上下文自动匹配宏并填充变量，客服应用后生成应答内容"
       },
-      "contentHash": "e2469b13c23bdcbc3fbc8d564bf3025bdcd89188045e2394da54476756d3eb80"
+      "contentHash": "1f175ed6bbca013d4cd683246c34f6926da2c4e9f3a185762341fef696fea7c4"
     },
     {
       "id": "CS-CATALOG-008",
       "family": "FEAT",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "sourceCommit": "6fc8c5a82d6d3d8257c46eadb05bb9825b2ec55c",
       "provenance": {
         "registry": "docs/requirements/features/cs.features.yaml",
         "rowHash": "1fe33226ff21d612"
@@ -843,13 +843,13 @@
         "status": "accepted",
         "acceptance": "服务目录项/分类可维护，自助或代客提交按 requestFormConfig 生成工单并执行目录履约步骤"
       },
-      "contentHash": "f2d9516e7bfb2eb0111117b81151cece710b6b2bd9040467c358fd3693e84eae"
+      "contentHash": "211ae9239ea50b569eee1bc1e33df604db6272526133b19d5e237c6aedfba6b0"
     },
     {
       "id": "CS-CSAT-002",
       "family": "FEAT",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "sourceCommit": "6fc8c5a82d6d3d8257c46eadb05bb9825b2ec55c",
       "provenance": {
         "registry": "docs/requirements/features/cs.features.yaml",
         "rowHash": "153cdd44a4af6569"
@@ -869,13 +869,13 @@
         "status": "accepted",
         "acceptance": "工单解决后按触发状态生成 CSAT/NPS/CES 问卷，延迟发送、超时提醒与过期处理可用，评分可聚合成报表"
       },
-      "contentHash": "ae64f14b2e622052a3413fb1066cb8737a69659ad5cb92647eb6cfaeb2f6087a"
+      "contentHash": "3b682e5d1158b21847923165ada338cba0ad044853ace21453a4fddd639d9489"
     },
     {
       "id": "CS-DASHBOARD-003",
       "family": "FEAT",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "sourceCommit": "6fc8c5a82d6d3d8257c46eadb05bb9825b2ec55c",
       "provenance": {
         "registry": "docs/requirements/features/cs.features.yaml",
         "rowHash": "294cb77a337652f1"
@@ -890,13 +890,13 @@
         "status": "accepted",
         "acceptance": "客服绩效看板按坐席/团队聚合工单量、解决时长与满意度指标并可下钻"
       },
-      "contentHash": "01324dd74db4c9749ea922b81ea1a5eb117877cd16a66ab569b60941d9561f45"
+      "contentHash": "d248bb41b0bfc41477e3a51556fe634373665c23e7e4a120ef22e3a8ebdb6c59"
     },
     {
       "id": "CS-ENTITLEMENT-004",
       "family": "FEAT",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "sourceCommit": "6fc8c5a82d6d3d8257c46eadb05bb9825b2ec55c",
       "provenance": {
         "registry": "docs/requirements/features/cs.features.yaml",
         "rowHash": "2173fa8de929e2ca"
@@ -911,13 +911,13 @@
         "status": "accepted",
         "acceptance": "权益按客户/合同维护并在建单时匹配扣减，到期自动停用，保修与按次计费规则可查询"
       },
-      "contentHash": "3d672de9ca876e1dba289330d6b37653be7e495cfc2e10a4b1e8861c6c3e4d57"
+      "contentHash": "629de65363dc8745369941331fcdb5101c21387cf2217a1fd4967d4c91c3f27a"
     },
     {
       "id": "CS-KB-007",
       "family": "FEAT",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "sourceCommit": "6fc8c5a82d6d3d8257c46eadb05bb9825b2ec55c",
       "provenance": {
         "registry": "docs/requirements/features/cs.features.yaml",
         "rowHash": "350d9bbdc9ec7c00"
@@ -937,13 +937,13 @@
         "status": "accepted",
         "acceptance": "知识库文章可发布检索，建单与处理时按主题推荐候选方案，采纳后可统计使用并触发新建建议"
       },
-      "contentHash": "c05ae51372540398dab228443a00c8e150a4352501c5b6a47031216ecb915097"
+      "contentHash": "dd8b3a0d1a3adc481a5331c591ac8fa64489c37f77bc159f9445634f1c05ff23"
     },
     {
       "id": "CS-QUALITY-010",
       "family": "FEAT",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "sourceCommit": "6fc8c5a82d6d3d8257c46eadb05bb9825b2ec55c",
       "provenance": {
         "registry": "docs/requirements/features/cs.features.yaml",
         "rowHash": "2b5cc9126ce089a5"
@@ -958,13 +958,13 @@
         "status": "accepted",
         "acceptance": "工单可升级为质量 NCR，携带物料与缺陷描述，强弱双指针可反查闭环结果"
       },
-      "contentHash": "e354de2f9273d77f9b7781b87aeb562da2618cdc515fde4541feb0e49fd42eeb"
+      "contentHash": "8dca414962d5c72a6162621a459bee6cde81fb7eb0550d60091b50a0167b0782"
     },
     {
       "id": "CS-SLA-009",
       "family": "FEAT",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "sourceCommit": "6fc8c5a82d6d3d8257c46eadb05bb9825b2ec55c",
       "provenance": {
         "registry": "docs/requirements/features/cs.features.yaml",
         "rowHash": "dea540af11a77780"
@@ -984,13 +984,13 @@
         "status": "accepted",
         "acceptance": "SLA 策略按工单类型/优先级/团队匹配并计算截止时间，首次处理起算、解决停止、超时多级升级与预警可用"
       },
-      "contentHash": "539f68a562aefcfdef8b793d1cacd671a4d5941f4deb053e986afc23c2e2dc14"
+      "contentHash": "503421b31cf0acf45fe9c0e159e05fa7a6e119350ee22d7d85061c2342165da7"
     },
     {
       "id": "CS-TICKET-005",
       "family": "FEAT",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "sourceCommit": "6fc8c5a82d6d3d8257c46eadb05bb9825b2ec55c",
       "provenance": {
         "registry": "docs/requirements/features/cs.features.yaml",
         "rowHash": "ca925aca451b6221"
@@ -1018,13 +1018,13 @@
         "status": "accepted",
         "acceptance": "工单可创建、自动匹配 SLA 与处理人、分派接受、解决关闭、重开与取消，状态机迁移与操作审计完整"
       },
-      "contentHash": "a8592f5d5a65179474fd769f594a4b651aa33f564279d0b429ae2250dc1367e8"
+      "contentHash": "6c713ce00f77bd41b47b33fecf6d0ce231de9f85b740776adc1bc7ff45874cc8"
     },
     {
       "id": "CS-TIME-006",
       "family": "FEAT",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "sourceCommit": "6fc8c5a82d6d3d8257c46eadb05bb9825b2ec55c",
       "provenance": {
         "registry": "docs/requirements/features/cs.features.yaml",
         "rowHash": "dca82d178ed8ef47"
@@ -1039,13 +1039,13 @@
         "status": "accepted",
         "acceptance": "客服可在工单上启动/暂停/恢复计时并录入工时条目，工单总耗时按条目聚合"
       },
-      "contentHash": "9155906fa4ce7e786472fa315750101b53315a38f17604e10151a5156ef5cf48"
+      "contentHash": "508776e2bd9d88fedd411ea5a0e91a17037ad07e81cc077112ea3d48c939e7e0"
     },
     {
       "id": "CT-APPROVAL-001",
       "family": "FEAT",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "sourceCommit": "6fc8c5a82d6d3d8257c46eadb05bb9825b2ec55c",
       "provenance": {
         "registry": "docs/requirements/features/ct.features.yaml",
         "rowHash": "6e6a76e11a9781a1"
@@ -1060,13 +1060,13 @@
         "status": "accepted",
         "acceptance": "合同审批矩阵可按金额/类型配置，审批记录逐级留痕，审批通过后合同可激活"
       },
-      "contentHash": "3821a51a1c71e847d4137fd58afbaf7259123f44341e885e0147028566ae40d4"
+      "contentHash": "ce734fee14a04af51be8a9b74df3e90e6be98947ea855c42efc6fb957f66aa43"
     },
     {
       "id": "CT-LIFECYCLE-003",
       "family": "FEAT",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "sourceCommit": "6fc8c5a82d6d3d8257c46eadb05bb9825b2ec55c",
       "provenance": {
         "registry": "docs/requirements/features/ct.features.yaml",
         "rowHash": "531a19fc02041952"
@@ -1098,13 +1098,13 @@
         "status": "accepted",
         "acceptance": "合同按起草→签署→执行→到期/终止流转，变更生成新版本并可 diff 对比，开票计划随版本联动"
       },
-      "contentHash": "7a03d29dba8ba61449ef756e2fab4309b1d867cba8725dc909d444069a97bfc8"
+      "contentHash": "9cf4315aa9f99d18ab19241fc0b115f411e068c651529bc8334d20b024108931"
     },
     {
       "id": "CT-REBATE-005",
       "family": "FEAT",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "sourceCommit": "6fc8c5a82d6d3d8257c46eadb05bb9825b2ec55c",
       "provenance": {
         "registry": "docs/requirements/features/ct.features.yaml",
         "rowHash": "f92cbe32bd06cda7"
@@ -1128,13 +1128,13 @@
         "status": "accepted",
         "acceptance": "返利协议按阶梯累计、按期计提并可结算过账，合同消费行可汇总"
       },
-      "contentHash": "3dc6a15acaca2e259a119f356f547db1437271a082eb380aa64f2e20cf4f62fb"
+      "contentHash": "f5e52fc56d82a8e76c27757434e0a2ab0f1856010dcb927ed3b89fb8a298c1aa"
     },
     {
       "id": "CT-REPOSITORY-002",
       "family": "FEAT",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "sourceCommit": "6fc8c5a82d6d3d8257c46eadb05bb9825b2ec55c",
       "provenance": {
         "registry": "docs/requirements/features/ct.features.yaml",
         "rowHash": "0b3b89a0dfdd8f67"
@@ -1149,13 +1149,13 @@
         "status": "accepted",
         "acceptance": "合同文档可归档存储并按全文检索命中，文档版本与合同版本可关联查询"
       },
-      "contentHash": "9d0f1f189d78787badaeaeff705fd2c9585281a14890ac615021b9a94f1b0439"
+      "contentHash": "40fae768245888c4eda416473f7afeeb1af984d14b59b9a9185ec7cf0ae869cf"
     },
     {
       "id": "CT-TEMPLATE-004",
       "family": "FEAT",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "sourceCommit": "6fc8c5a82d6d3d8257c46eadb05bb9825b2ec55c",
       "provenance": {
         "registry": "docs/requirements/features/ct.features.yaml",
         "rowHash": "34fd32427e7e3975"
@@ -1170,13 +1170,13 @@
         "status": "accepted",
         "acceptance": "合同模板可维护并用于生成合同正文与版本"
       },
-      "contentHash": "c5cd0e3454ce01b50df27a78ec8fd769b24c0b59dcda350210bcd33da1e443eb"
+      "contentHash": "98f965344f7fd431253ec7f3c851edc0260d7ce965527f12da2b5c71df6c5d12"
     },
     {
       "id": "DRP-CROSS_DOCK-001",
       "family": "FEAT",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "sourceCommit": "6fc8c5a82d6d3d8257c46eadb05bb9825b2ec55c",
       "provenance": {
         "registry": "docs/requirements/features/drp.features.yaml",
         "rowHash": "6febe34b58a02741"
@@ -1191,13 +1191,13 @@
         "status": "accepted",
         "acceptance": "DRP 计划行可标记越库并生成越库单，越库任务与预约可执行"
       },
-      "contentHash": "1d5346317737e3ad1066eebc66abc6d8ab4a109cfd148cf18d114694517fd411"
+      "contentHash": "3e29103e9092ab69157f619cf99a6f2a57a5d594f58678ad53a4dfcb5ef66219"
     },
     {
       "id": "DRP-PLAN-003",
       "family": "FEAT",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "sourceCommit": "6fc8c5a82d6d3d8257c46eadb05bb9825b2ec55c",
       "provenance": {
         "registry": "docs/requirements/features/drp.features.yaml",
         "rowHash": "4eb1da87e41f467f"
@@ -1229,13 +1229,13 @@
         "status": "accepted",
         "acceptance": "DRP 计划头/行按草稿→审批→释放流转，净需求计算生成补货建议并可自动生成补货单"
       },
-      "contentHash": "23bbabe726ca7b454d41aa917959ba04d408d045b07cd6e9a5c6317a606e705d"
+      "contentHash": "24a29c4b3105e68da21d717494b427ee849db03bdd64b6cf0fd0123cdb2d15bb"
     },
     {
       "id": "DRP-SAFETY_STOCK-002",
       "family": "FEAT",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "sourceCommit": "6fc8c5a82d6d3d8257c46eadb05bb9825b2ec55c",
       "provenance": {
         "registry": "docs/requirements/features/drp.features.yaml",
         "rowHash": "4f8f66a50757acaf"
@@ -1255,13 +1255,13 @@
         "status": "accepted",
         "acceptance": "按历史需求与提前期计算建议安全库存，可确认回写参数，并跟踪供应商提前期与评分"
       },
-      "contentHash": "754563f409357500f749a1dcdea87df510d7512271f7a1b3f856791645f466a3"
+      "contentHash": "61e4fda8cc481e376e97b84b17d835ab98e71f65a35e05f8fe4081acff175a80"
     },
     {
       "id": "DRP-SCENARIO-004",
       "family": "FEAT",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "sourceCommit": "6fc8c5a82d6d3d8257c46eadb05bb9825b2ec55c",
       "provenance": {
         "registry": "docs/requirements/features/drp.features.yaml",
         "rowHash": "5962f0f28e8321ea"
@@ -1281,13 +1281,13 @@
         "status": "accepted",
         "acceptance": "场景/版本/参数变体可维护并运行仿真，仿真结果可提升为正式计划"
       },
-      "contentHash": "c19a696e7d642c7b11b1a0870789a905392af1b9a2925c69378ca093b3cad05a"
+      "contentHash": "473b7a92d8b09db8036362b755d903fc913f72f1455b4da0980f3781cdab344d"
     },
     {
       "id": "FIN-BACKLINK-014",
       "family": "FEAT",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "sourceCommit": "6fc8c5a82d6d3d8257c46eadb05bb9825b2ec55c",
       "provenance": {
         "registry": "docs/requirements/features/fin.features.yaml",
         "rowHash": "0ef9ee16ece7aba0"
@@ -1311,13 +1311,13 @@
         "status": "accepted",
         "acceptance": "业务单据→关联凭证与凭证→来源单据双向可导航，红冲凭证可视化"
       },
-      "contentHash": "99ac2905d82989aae3f8bb46bce462202751688d722584fdb333e3797b5a2eec"
+      "contentHash": "1f75019f891d96f930cb8bdb4c0ec02e064dd86df6ec8711ec95b7963451cfa9"
     },
     {
       "id": "FIN-BADDEBT-004",
       "family": "FEAT",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "sourceCommit": "6fc8c5a82d6d3d8257c46eadb05bb9825b2ec55c",
       "provenance": {
         "registry": "docs/requirements/features/fin.features.yaml",
         "rowHash": "1a2f8c6b2fbc3785"
@@ -1338,6 +1338,22 @@
         {
           "type": "covers",
           "target": "TC-FIN-0006"
+        },
+        {
+          "type": "covers",
+          "target": "TC-FIN-0075"
+        },
+        {
+          "type": "covers",
+          "target": "TC-FIN-0076"
+        },
+        {
+          "type": "covers",
+          "target": "TC-FIN-0077"
+        },
+        {
+          "type": "covers",
+          "target": "TC-FIN-0159"
         }
       ],
       "payload": {
@@ -1345,13 +1361,13 @@
         "status": "accepted",
         "acceptance": "坏账计提与 NRV 呈现正确"
       },
-      "contentHash": "771d5290bfc61c300c3b71b0fe5034e4f7d1a9291eeb048d6c721bc33092beec"
+      "contentHash": "803c02239ff3c982ce7d2e59dd35930dd1d99ec80c93a973152b38245bc8565e"
     },
     {
       "id": "FIN-BUDGET-013",
       "family": "FEAT",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "sourceCommit": "6fc8c5a82d6d3d8257c46eadb05bb9825b2ec55c",
       "provenance": {
         "registry": "docs/requirements/features/fin.features.yaml",
         "rowHash": "502e15cb6b669ad3"
@@ -1384,6 +1400,46 @@
         {
           "type": "covers",
           "target": "TC-FIN-0048"
+        },
+        {
+          "type": "covers",
+          "target": "TC-FIN-0068"
+        },
+        {
+          "type": "covers",
+          "target": "TC-FIN-0069"
+        },
+        {
+          "type": "covers",
+          "target": "TC-FIN-0070"
+        },
+        {
+          "type": "covers",
+          "target": "TC-FIN-0078"
+        },
+        {
+          "type": "covers",
+          "target": "TC-FIN-0079"
+        },
+        {
+          "type": "covers",
+          "target": "TC-FIN-0080"
+        },
+        {
+          "type": "covers",
+          "target": "TC-FIN-0081"
+        },
+        {
+          "type": "covers",
+          "target": "TC-FIN-0082"
+        },
+        {
+          "type": "covers",
+          "target": "TC-FIN-0102"
+        },
+        {
+          "type": "covers",
+          "target": "TC-FIN-0160"
         }
       ],
       "payload": {
@@ -1391,13 +1447,13 @@
         "status": "accepted",
         "acceptance": "凭证注册时执行预算检查并拦截超预算，控制日志可追溯"
       },
-      "contentHash": "76e097c492e92ae6fe12b446046aa07e2c2f543844c8cfda95da3c5788a5f51a"
+      "contentHash": "86c0ba5b624a0970365e5c99fbbbe6cdfd9a26ff114f98576e10d571dc004372"
     },
     {
       "id": "FIN-CLOSE-005",
       "family": "FEAT",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "sourceCommit": "6fc8c5a82d6d3d8257c46eadb05bb9825b2ec55c",
       "provenance": {
         "registry": "docs/requirements/features/fin.features.yaml",
         "rowHash": "1f4a2722fb7f77b8"
@@ -1422,6 +1478,62 @@
         {
           "type": "covers",
           "target": "TC-FIN-0023"
+        },
+        {
+          "type": "covers",
+          "target": "TC-FIN-0073"
+        },
+        {
+          "type": "covers",
+          "target": "TC-FIN-0084"
+        },
+        {
+          "type": "covers",
+          "target": "TC-FIN-0090"
+        },
+        {
+          "type": "covers",
+          "target": "TC-FIN-0094"
+        },
+        {
+          "type": "covers",
+          "target": "TC-FIN-0095"
+        },
+        {
+          "type": "covers",
+          "target": "TC-FIN-0096"
+        },
+        {
+          "type": "covers",
+          "target": "TC-FIN-0099"
+        },
+        {
+          "type": "covers",
+          "target": "TC-FIN-0100"
+        },
+        {
+          "type": "covers",
+          "target": "TC-FIN-0101"
+        },
+        {
+          "type": "covers",
+          "target": "TC-FIN-0104"
+        },
+        {
+          "type": "covers",
+          "target": "TC-FIN-0113"
+        },
+        {
+          "type": "covers",
+          "target": "TC-FIN-0129"
+        },
+        {
+          "type": "covers",
+          "target": "TC-FIN-0156"
+        },
+        {
+          "type": "covers",
+          "target": "TC-FIN-0158"
         }
       ],
       "payload": {
@@ -1429,13 +1541,13 @@
         "status": "accepted",
         "acceptance": "期末结账门禁、反结账步骤与约束全场景覆盖"
       },
-      "contentHash": "a026b405004afcdc2c2a1e163902c08b00b4530975b6357d4afa7a96f31cc85f"
+      "contentHash": "5768ebe82ff8c3d63e3d26aab056456e993ab31e69ca53f7a6dfa925673e7991"
     },
     {
       "id": "FIN-COST-006",
       "family": "FEAT",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "sourceCommit": "6fc8c5a82d6d3d8257c46eadb05bb9825b2ec55c",
       "provenance": {
         "registry": "docs/requirements/features/fin.features.yaml",
         "rowHash": "ffcdc858102e0a40"
@@ -1444,19 +1556,24 @@
         "registry": "docs/requirements/features/fin.features.yaml#FIN-COST-006",
         "ownerDoc": "docs/design/finance/costing-methods.md"
       },
-      "typedLinks": [],
+      "typedLinks": [
+        {
+          "type": "covers",
+          "target": "TC-FIN-0085"
+        }
+      ],
       "payload": {
         "title": "成本核算与凭证",
         "status": "accepted",
         "acceptance": "成本结转凭证与存货估值一致"
       },
-      "contentHash": "f4a08214e0d355f6b5da974fc7bf38c110229a63c19f18db3adbe9e99e8638c5"
+      "contentHash": "e5cc80e1d8d0aebb87cfb1d64575d504926a739cea77ec733a600d2aef3c3af7"
     },
     {
       "id": "FIN-DASHBOARD-008",
       "family": "FEAT",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "sourceCommit": "6fc8c5a82d6d3d8257c46eadb05bb9825b2ec55c",
       "provenance": {
         "registry": "docs/requirements/features/fin.features.yaml",
         "rowHash": "0f429093bb3576ca"
@@ -1477,6 +1594,10 @@
         {
           "type": "covers",
           "target": "TC-FIN-0034"
+        },
+        {
+          "type": "covers",
+          "target": "TC-FIN-0072"
         }
       ],
       "payload": {
@@ -1484,13 +1605,13 @@
         "status": "accepted",
         "acceptance": "财务看板聚合 API 与页面数据一致"
       },
-      "contentHash": "11a53c691395bcfdc188b7c65cc50c0d3e1287806a4921b27a61981c5499c0f9"
+      "contentHash": "b210d3a9f363bc5ea5d27c6601d3e4322301144e87efdac8eafb111327030246"
     },
     {
       "id": "FIN-INTERCOMPANY-010",
       "family": "FEAT",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "sourceCommit": "6fc8c5a82d6d3d8257c46eadb05bb9825b2ec55c",
       "provenance": {
         "registry": "docs/requirements/features/fin.features.yaml",
         "rowHash": "4fddc1bbb09cc044"
@@ -1507,6 +1628,22 @@
         {
           "type": "covers",
           "target": "TC-FIN-0051"
+        },
+        {
+          "type": "covers",
+          "target": "TC-FIN-0089"
+        },
+        {
+          "type": "covers",
+          "target": "TC-FIN-0109"
+        },
+        {
+          "type": "covers",
+          "target": "TC-FIN-0110"
+        },
+        {
+          "type": "covers",
+          "target": "TC-FIN-0149"
         }
       ],
       "payload": {
@@ -1514,13 +1651,13 @@
         "status": "accepted",
         "acceptance": "跨法人调拨生成调出/调入双边内部交易凭证，内部往来科目按对方公司匹配并可抵消"
       },
-      "contentHash": "2cfe862c01b3db488474bb7e24d8000216fd7dae762ce8debdaa91131ce2c5d3"
+      "contentHash": "cc02647fbbf029af387c5d3a385c4a56b36be2efa11b7b6e746cd390a0530622"
     },
     {
       "id": "FIN-MULTI_SCHEMA-009",
       "family": "FEAT",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "sourceCommit": "6fc8c5a82d6d3d8257c46eadb05bb9825b2ec55c",
       "provenance": {
         "registry": "docs/requirements/features/fin.features.yaml",
         "rowHash": "03576bb35fef685e"
@@ -1529,19 +1666,28 @@
         "registry": "docs/requirements/features/fin.features.yaml#FIN-MULTI_SCHEMA-009",
         "ownerDoc": "docs/design/finance/multiple-accounting-schemas.md"
       },
-      "typedLinks": [],
+      "typedLinks": [
+        {
+          "type": "covers",
+          "target": "TC-FIN-0056"
+        },
+        {
+          "type": "covers",
+          "target": "TC-FIN-0057"
+        }
+      ],
       "payload": {
         "title": "多账套会计",
         "status": "accepted",
         "acceptance": "凭证生成、查询与期末结账写路径按账套隔离，同一业务在不同账套下互不串账"
       },
-      "contentHash": "fd5f5eec754f999a05bbcd9a6909631f6aed7c2a2d286d598fa69697a7658bd2"
+      "contentHash": "b0d890617dcf239207ef89110d4ea438c7be4bf9269a5d60c454dc7a1fd54fe3"
     },
     {
       "id": "FIN-POSTING-002",
       "family": "FEAT",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "sourceCommit": "6fc8c5a82d6d3d8257c46eadb05bb9825b2ec55c",
       "provenance": {
         "registry": "docs/requirements/features/fin.features.yaml",
         "rowHash": "ee7d73eeb6847dc5"
@@ -1562,6 +1708,178 @@
         {
           "type": "covers",
           "target": "TC-FIN-0036"
+        },
+        {
+          "type": "covers",
+          "target": "TC-FIN-0058"
+        },
+        {
+          "type": "covers",
+          "target": "TC-FIN-0061"
+        },
+        {
+          "type": "covers",
+          "target": "TC-FIN-0065"
+        },
+        {
+          "type": "covers",
+          "target": "TC-FIN-0066"
+        },
+        {
+          "type": "covers",
+          "target": "TC-FIN-0067"
+        },
+        {
+          "type": "covers",
+          "target": "TC-FIN-0071"
+        },
+        {
+          "type": "covers",
+          "target": "TC-FIN-0086"
+        },
+        {
+          "type": "covers",
+          "target": "TC-FIN-0088"
+        },
+        {
+          "type": "covers",
+          "target": "TC-FIN-0093"
+        },
+        {
+          "type": "covers",
+          "target": "TC-FIN-0097"
+        },
+        {
+          "type": "covers",
+          "target": "TC-FIN-0098"
+        },
+        {
+          "type": "covers",
+          "target": "TC-FIN-0111"
+        },
+        {
+          "type": "covers",
+          "target": "TC-FIN-0116"
+        },
+        {
+          "type": "covers",
+          "target": "TC-FIN-0117"
+        },
+        {
+          "type": "covers",
+          "target": "TC-FIN-0118"
+        },
+        {
+          "type": "covers",
+          "target": "TC-FIN-0119"
+        },
+        {
+          "type": "covers",
+          "target": "TC-FIN-0120"
+        },
+        {
+          "type": "covers",
+          "target": "TC-FIN-0121"
+        },
+        {
+          "type": "covers",
+          "target": "TC-FIN-0122"
+        },
+        {
+          "type": "covers",
+          "target": "TC-FIN-0123"
+        },
+        {
+          "type": "covers",
+          "target": "TC-FIN-0124"
+        },
+        {
+          "type": "covers",
+          "target": "TC-FIN-0125"
+        },
+        {
+          "type": "covers",
+          "target": "TC-FIN-0126"
+        },
+        {
+          "type": "covers",
+          "target": "TC-FIN-0127"
+        },
+        {
+          "type": "covers",
+          "target": "TC-FIN-0128"
+        },
+        {
+          "type": "covers",
+          "target": "TC-FIN-0130"
+        },
+        {
+          "type": "covers",
+          "target": "TC-FIN-0131"
+        },
+        {
+          "type": "covers",
+          "target": "TC-FIN-0132"
+        },
+        {
+          "type": "covers",
+          "target": "TC-FIN-0133"
+        },
+        {
+          "type": "covers",
+          "target": "TC-FIN-0134"
+        },
+        {
+          "type": "covers",
+          "target": "TC-FIN-0135"
+        },
+        {
+          "type": "covers",
+          "target": "TC-FIN-0136"
+        },
+        {
+          "type": "covers",
+          "target": "TC-FIN-0137"
+        },
+        {
+          "type": "covers",
+          "target": "TC-FIN-0138"
+        },
+        {
+          "type": "covers",
+          "target": "TC-FIN-0139"
+        },
+        {
+          "type": "covers",
+          "target": "TC-FIN-0140"
+        },
+        {
+          "type": "covers",
+          "target": "TC-FIN-0141"
+        },
+        {
+          "type": "covers",
+          "target": "TC-FIN-0142"
+        },
+        {
+          "type": "covers",
+          "target": "TC-FIN-0143"
+        },
+        {
+          "type": "covers",
+          "target": "TC-FIN-0144"
+        },
+        {
+          "type": "covers",
+          "target": "TC-FIN-0145"
+        },
+        {
+          "type": "covers",
+          "target": "TC-FIN-0146"
+        },
+        {
+          "type": "covers",
+          "target": "TC-FIN-0147"
         }
       ],
       "payload": {
@@ -1569,13 +1887,13 @@
         "status": "accepted",
         "acceptance": "业务单据过账按模板自动生成凭证"
       },
-      "contentHash": "de77bd2a8c432f0a855719359a1a20f30afc3a1522fca7417aa4ca9411b6e6cb"
+      "contentHash": "b26c083bcd00d8aa58c89cac7e5b121cb458bbe399cb3a8c7fab67cba0582834"
     },
     {
       "id": "FIN-RECON-003",
       "family": "FEAT",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "sourceCommit": "6fc8c5a82d6d3d8257c46eadb05bb9825b2ec55c",
       "provenance": {
         "registry": "docs/requirements/features/fin.features.yaml",
         "rowHash": "0954b606170900ef"
@@ -1616,6 +1934,54 @@
         {
           "type": "covers",
           "target": "TC-FIN-0022"
+        },
+        {
+          "type": "covers",
+          "target": "TC-FIN-0059"
+        },
+        {
+          "type": "covers",
+          "target": "TC-FIN-0062"
+        },
+        {
+          "type": "covers",
+          "target": "TC-FIN-0063"
+        },
+        {
+          "type": "covers",
+          "target": "TC-FIN-0064"
+        },
+        {
+          "type": "covers",
+          "target": "TC-FIN-0074"
+        },
+        {
+          "type": "covers",
+          "target": "TC-FIN-0150"
+        },
+        {
+          "type": "covers",
+          "target": "TC-FIN-0151"
+        },
+        {
+          "type": "covers",
+          "target": "TC-FIN-0152"
+        },
+        {
+          "type": "covers",
+          "target": "TC-FIN-0153"
+        },
+        {
+          "type": "covers",
+          "target": "TC-FIN-0154"
+        },
+        {
+          "type": "covers",
+          "target": "TC-FIN-0155"
+        },
+        {
+          "type": "covers",
+          "target": "TC-FIN-0167"
         }
       ],
       "payload": {
@@ -1623,13 +1989,13 @@
         "status": "accepted",
         "acceptance": "收款核销应收 / 付款核销应付流程可用"
       },
-      "contentHash": "521c642140b15d1a1a37aefafbb343b35db50ae47d1d43d034af2cf24ab3ead6"
+      "contentHash": "78e837cbeb361466e86000a891292f609a91348669f7c3adcea7805eb2d9d421"
     },
     {
       "id": "FIN-REPORT-012",
       "family": "FEAT",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "sourceCommit": "6fc8c5a82d6d3d8257c46eadb05bb9825b2ec55c",
       "provenance": {
         "registry": "docs/requirements/features/fin.features.yaml",
         "rowHash": "0fdf641564417d0c"
@@ -1674,6 +2040,18 @@
         {
           "type": "covers",
           "target": "TC-FIN-0033"
+        },
+        {
+          "type": "covers",
+          "target": "TC-FIN-0112"
+        },
+        {
+          "type": "covers",
+          "target": "TC-FIN-0114"
+        },
+        {
+          "type": "covers",
+          "target": "TC-FIN-0157"
         }
       ],
       "payload": {
@@ -1681,13 +2059,13 @@
         "status": "accepted",
         "acceptance": "总账/明细账可按科目与期间查询，三大报表从凭证数据渲染并导出"
       },
-      "contentHash": "5835b1c48dab809b174804363efef0d2d462b2266ff1e218eac35c84c4e59f52"
+      "contentHash": "879e9513fe1d1c40ddd261fc3872db786d00f8430d65564b431c41cb16480307"
     },
     {
       "id": "FIN-STATE-011",
       "family": "FEAT",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "sourceCommit": "6fc8c5a82d6d3d8257c46eadb05bb9825b2ec55c",
       "provenance": {
         "registry": "docs/requirements/features/fin.features.yaml",
         "rowHash": "dfbe3c279ca84773"
@@ -1696,19 +2074,60 @@
         "registry": "docs/requirements/features/fin.features.yaml#FIN-STATE-011",
         "ownerDoc": "docs/design/finance/state-machine.md"
       },
-      "typedLinks": [],
+      "typedLinks": [
+        {
+          "type": "covers",
+          "target": "TC-FIN-0091"
+        },
+        {
+          "type": "covers",
+          "target": "TC-FIN-0092"
+        },
+        {
+          "type": "covers",
+          "target": "TC-FIN-0161"
+        },
+        {
+          "type": "covers",
+          "target": "TC-FIN-0162"
+        },
+        {
+          "type": "covers",
+          "target": "TC-FIN-0163"
+        },
+        {
+          "type": "covers",
+          "target": "TC-FIN-0164"
+        },
+        {
+          "type": "covers",
+          "target": "TC-FIN-0165"
+        },
+        {
+          "type": "covers",
+          "target": "TC-FIN-0166"
+        },
+        {
+          "type": "covers",
+          "target": "TC-FIN-0168"
+        },
+        {
+          "type": "covers",
+          "target": "TC-FIN-0169"
+        }
+      ],
       "payload": {
         "title": "财务单据状态机",
         "status": "accepted",
         "acceptance": "凭证/票据等对象的状态迁移矩阵完备，非法迁移被拒绝"
       },
-      "contentHash": "e6e2d845d5f5a3b9f291406eb4c70a1d422771d519b50568a76e919d6505e649"
+      "contentHash": "d9e500b2d3d3027be914aa2718bf347dcd5080b6fe8a52af5e40eed34bf64542"
     },
     {
       "id": "FIN-TREASURY-007",
       "family": "FEAT",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "sourceCommit": "6fc8c5a82d6d3d8257c46eadb05bb9825b2ec55c",
       "provenance": {
         "registry": "docs/requirements/features/fin.features.yaml",
         "rowHash": "83dd55e4f7c212e8"
@@ -1749,6 +2168,18 @@
         {
           "type": "covers",
           "target": "TC-FIN-0053"
+        },
+        {
+          "type": "covers",
+          "target": "TC-FIN-0083"
+        },
+        {
+          "type": "covers",
+          "target": "TC-FIN-0087"
+        },
+        {
+          "type": "covers",
+          "target": "TC-FIN-0170"
         }
       ],
       "payload": {
@@ -1756,13 +2187,13 @@
         "status": "accepted",
         "acceptance": "票据状态机全场景覆盖"
       },
-      "contentHash": "ccef40cbb094da963ccc3351d9f78441989819fc46375b25cc812ea913cf7dc8"
+      "contentHash": "f9653e4db6bf1b9b72272984f576e0accbb557877e46427bb6a1215a41dde52f"
     },
     {
       "id": "FIN-VOUCHER-001",
       "family": "FEAT",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "sourceCommit": "6fc8c5a82d6d3d8257c46eadb05bb9825b2ec55c",
       "provenance": {
         "registry": "docs/requirements/features/fin.features.yaml",
         "rowHash": "504af7d14037f480"
@@ -1807,6 +2238,38 @@
         {
           "type": "covers",
           "target": "TC-FIN-0054"
+        },
+        {
+          "type": "covers",
+          "target": "TC-FIN-0060"
+        },
+        {
+          "type": "covers",
+          "target": "TC-FIN-0103"
+        },
+        {
+          "type": "covers",
+          "target": "TC-FIN-0105"
+        },
+        {
+          "type": "covers",
+          "target": "TC-FIN-0106"
+        },
+        {
+          "type": "covers",
+          "target": "TC-FIN-0107"
+        },
+        {
+          "type": "covers",
+          "target": "TC-FIN-0108"
+        },
+        {
+          "type": "covers",
+          "target": "TC-FIN-0115"
+        },
+        {
+          "type": "covers",
+          "target": "TC-FIN-0148"
         }
       ],
       "payload": {
@@ -1814,13 +2277,13 @@
         "status": "accepted",
         "acceptance": "凭证录入、查询、模板配置全链路可用"
       },
-      "contentHash": "333202a9b8a988906e32f59bbc950dffb9d45969fd05f00b5cbaf82cd3a39c4e"
+      "contentHash": "8816cb5e7a730d047e34cd94bda6c390d8e55074be5d3e8518c0c589ffb1ff5e"
     },
     {
       "id": "HR-ATTENDANCE-005",
       "family": "FEAT",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "sourceCommit": "6fc8c5a82d6d3d8257c46eadb05bb9825b2ec55c",
       "provenance": {
         "registry": "docs/requirements/features/hr.features.yaml",
         "rowHash": "850e9025d02e1186"
@@ -1835,13 +2298,13 @@
         "status": "accepted",
         "acceptance": "员工上下班打卡并计算考勤，工时表可提交审批，异常可查询"
       },
-      "contentHash": "cb7790131a65fa8ed83c83fbca482477989d5bb959b66d4d087e5ce6e99423c2"
+      "contentHash": "8604aa85a3d61da162a217dcee734dc338fdc53606780b9b12bc54612e62a563"
     },
     {
       "id": "HR-COMPETENCY-004",
       "family": "FEAT",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "sourceCommit": "6fc8c5a82d6d3d8257c46eadb05bb9825b2ec55c",
       "provenance": {
         "registry": "docs/requirements/features/hr.features.yaml",
         "rowHash": "d2bad323f1a0714d"
@@ -1861,13 +2324,13 @@
         "status": "accepted",
         "acceptance": "胜任力与等级可配置，员工评估产生明细与差距分析，并可生成发展计划"
       },
-      "contentHash": "a4057d82ee8fbc6bd29f4d369acea2245a23a8ed0c3d3e1b88146a43f19f3913"
+      "contentHash": "b4dda9cd42c77c5b7fc02b6ca6fa02869a7a60476a8d2a49a0355d85480129de"
     },
     {
       "id": "HR-EMPLOYEE-002",
       "family": "FEAT",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "sourceCommit": "6fc8c5a82d6d3d8257c46eadb05bb9825b2ec55c",
       "provenance": {
         "registry": "docs/requirements/features/hr.features.yaml",
         "rowHash": "1b78764ae2cb9f17"
@@ -1899,13 +2362,13 @@
         "status": "accepted",
         "acceptance": "员工主数据可维护，入职/部门调动/离职按雇佣状态机流转，员工列表与详情页可用"
       },
-      "contentHash": "80f02ed6a28d0780b0ea71e0e135f9c1417c391d91e97cd2732cf26dc172ea1c"
+      "contentHash": "9846c13305d186d19437da9ebb02ae4b959e15bad0ebfe911893c707491dc147"
     },
     {
       "id": "HR-LEAVE-007",
       "family": "FEAT",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "sourceCommit": "6fc8c5a82d6d3d8257c46eadb05bb9825b2ec55c",
       "provenance": {
         "registry": "docs/requirements/features/hr.features.yaml",
         "rowHash": "52e71bcdfd34ab64"
@@ -1933,13 +2396,13 @@
         "status": "accepted",
         "acceptance": "休假申请可提交/审批/取消，扣减假期余额并可撤销"
       },
-      "contentHash": "4974b544116fabd486708b6e7daf250bc9a813e3cba349768f5be686b191ef21"
+      "contentHash": "3494c79ff2c0f5b36271bd49e2a5bb946437a452804f3cfb052a8d8652e5ba1f"
     },
     {
       "id": "HR-PAYROLL-001",
       "family": "FEAT",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "sourceCommit": "6fc8c5a82d6d3d8257c46eadb05bb9825b2ec55c",
       "provenance": {
         "registry": "docs/requirements/features/hr.features.yaml",
         "rowHash": "9852e95efcf9ae2a"
@@ -1967,13 +2430,13 @@
         "status": "accepted",
         "acceptance": "薪酬周期内按薪酬项目与公式核算应发/实发、个税与社保，审批工作流通过后可生成银行文件并过账"
       },
-      "contentHash": "1d28fd8ac7a4cc961b266875e672cc13245360b94429ccd1a121e8814142d370"
+      "contentHash": "2a1a657dd18941a2e82f3594140bcc933c64cbb9342e34c9138994c419c4b338"
     },
     {
       "id": "HR-PAYROLL_SIM-006",
       "family": "FEAT",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "sourceCommit": "6fc8c5a82d6d3d8257c46eadb05bb9825b2ec55c",
       "provenance": {
         "registry": "docs/requirements/features/hr.features.yaml",
         "rowHash": "573c58d16cd860b6"
@@ -2001,13 +2464,13 @@
         "status": "accepted",
         "acceptance": "可创建多套薪酬模拟并对明细调整，批量调整后对比，确认后转为正式薪酬"
       },
-      "contentHash": "49f0f3a947acfa034944b7ff97c9e0d581764b910df8813094f5e648080fbc32"
+      "contentHash": "8fa8f7c87b963b0f199930f627d6510505dbadfab7597525bb8d434d356e1c91"
     },
     {
       "id": "HR-RECRUITMENT-009",
       "family": "FEAT",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "sourceCommit": "6fc8c5a82d6d3d8257c46eadb05bb9825b2ec55c",
       "provenance": {
         "registry": "docs/requirements/features/hr.features.yaml",
         "rowHash": "f70694cb3e21cdbe"
@@ -2027,13 +2490,13 @@
         "status": "accepted",
         "acceptance": "招聘需求可登记，候选人录用后生成员工记录"
       },
-      "contentHash": "2e23c23c7b02a6fa9fd85eb43aa370a4600a7cf446c5d30b7d5c1cf5431874fb"
+      "contentHash": "8a06ed75ad0da51e98bc2348ebeb39ed10889b298d7f5dbd7dfb38c93297ff5e"
     },
     {
       "id": "HR-SHIFT-010",
       "family": "FEAT",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "sourceCommit": "6fc8c5a82d6d3d8257c46eadb05bb9825b2ec55c",
       "provenance": {
         "registry": "docs/requirements/features/hr.features.yaml",
         "rowHash": "be84b0e399d8d41a"
@@ -2061,13 +2524,13 @@
         "status": "accepted",
         "acceptance": "班次与轮转模式可配置，排班批量/单条分配并可复制期间，员工换班可申请审批"
       },
-      "contentHash": "2018921bb5532938988f86562b4819cd8228752e2a7e0ab242103e73b58d4be3"
+      "contentHash": "04edfe40e8968b112626996ff601be7c94f1e2f1c165a684648ee691daa853b6"
     },
     {
       "id": "HR-SURVEY-003",
       "family": "FEAT",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "sourceCommit": "6fc8c5a82d6d3d8257c46eadb05bb9825b2ec55c",
       "provenance": {
         "registry": "docs/requirements/features/hr.features.yaml",
         "rowHash": "29df14a135685d95"
@@ -2082,13 +2545,13 @@
         "status": "accepted",
         "acceptance": "员工调研问卷可设计发布，答案按响应聚合出结果"
       },
-      "contentHash": "99aa96026428849c456b890769fea1c7e1361841f202ffbbee866330a3c11c6b"
+      "contentHash": "a374d77eaa3c4a890683662c6d13bdef99cb08e9c55cfd8a878dff35fe775a20"
     },
     {
       "id": "HR-TIMESHEET-008",
       "family": "FEAT",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "sourceCommit": "6fc8c5a82d6d3d8257c46eadb05bb9825b2ec55c",
       "provenance": {
         "registry": "docs/requirements/features/hr.features.yaml",
         "rowHash": "6876498598275c90"
@@ -2103,13 +2566,13 @@
         "status": "accepted",
         "acceptance": "工时表按行录入项目/任务工时，可提交审批"
       },
-      "contentHash": "1e32ae490b29d496136e1adf04f52f142599f04ba2aa73f68f3af267ec1e03c8"
+      "contentHash": "2f57c83a1f72d69afbb702a39e6e86c083563cc0ec7066deabc70b060304268a"
     },
     {
       "id": "INV-AUDIT-007",
       "family": "FEAT",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "sourceCommit": "6fc8c5a82d6d3d8257c46eadb05bb9825b2ec55c",
       "provenance": {
         "registry": "docs/requirements/features/inv.features.yaml",
         "rowHash": "b7744294f52ce87a"
@@ -2124,13 +2587,13 @@
         "status": "accepted",
         "acceptance": "快照与周期盘点闭环可用"
       },
-      "contentHash": "63151c1fe199cc1f7549cb534360ed148c5d3735cc6daac56aaf50e432728cf8"
+      "contentHash": "7905711926bf8f1523b8507db711cc194887d3a47f481c80a546cd3a46984414"
     },
     {
       "id": "INV-BALANCE-003",
       "family": "FEAT",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "sourceCommit": "6fc8c5a82d6d3d8257c46eadb05bb9825b2ec55c",
       "provenance": {
         "registry": "docs/requirements/features/inv.features.yaml",
         "rowHash": "201de52c7017a226"
@@ -2158,13 +2621,13 @@
         "status": "accepted",
         "acceptance": "余额与流水对账一致"
       },
-      "contentHash": "818436b4cda5f2a4d3c0e5cd92ebe04d5f99d308472fac3c6e96e31ede02edb1"
+      "contentHash": "8a04458b2b44b785af620facafd6896ac1bba23792b386d00963f88b22d99d28"
     },
     {
       "id": "INV-CONCURRENCY-013",
       "family": "FEAT",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "sourceCommit": "6fc8c5a82d6d3d8257c46eadb05bb9825b2ec55c",
       "provenance": {
         "registry": "docs/requirements/features/inv.features.yaml",
         "rowHash": "db3ee9781b9d4bed"
@@ -2179,13 +2642,13 @@
         "status": "accepted",
         "acceptance": "并发扣减同一批次不超扣：余额行唯一约束兜底 + 冲突重试上限，指标可观测"
       },
-      "contentHash": "4ee3d7500fb215d2ca50ad450baeb255b1303e4a1298dee2692cb108f139c00f"
+      "contentHash": "8ef8ae333d84cd1f33460fff447b61ef87e942dcb03c2ddd93d4f88f3ae6f78a"
     },
     {
       "id": "INV-COUNT-005",
       "family": "FEAT",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "sourceCommit": "6fc8c5a82d6d3d8257c46eadb05bb9825b2ec55c",
       "provenance": {
         "registry": "docs/requirements/features/inv.features.yaml",
         "rowHash": "50b40473594dd36c"
@@ -2209,13 +2672,13 @@
         "status": "accepted",
         "acceptance": "盘点差异生成移动单（UC-INV-07）"
       },
-      "contentHash": "99dfa9b1285e676a3e4c18b0b47e36510e8792429a79f532123af74f56ba6565"
+      "contentHash": "b963a2707c8dbf8d6e692d10049a35a61e796f49f42a88d907e6498b87cd6b94"
     },
     {
       "id": "INV-DASHBOARD-008",
       "family": "FEAT",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "sourceCommit": "6fc8c5a82d6d3d8257c46eadb05bb9825b2ec55c",
       "provenance": {
         "registry": "docs/requirements/features/inv.features.yaml",
         "rowHash": "705c7208238211ac"
@@ -2243,13 +2706,13 @@
         "status": "accepted",
         "acceptance": "库存看板聚合 API 与页面数据一致"
       },
-      "contentHash": "139ee0edf768312253b5a1d65caa302b88b8148bd465d6e9281c91ec1faf553d"
+      "contentHash": "a87b068ec73ed6f937ee49a084e8d3abbf931c228cb9e2248e32fbf826212a9f"
     },
     {
       "id": "INV-LANDED_COST-010",
       "family": "FEAT",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "sourceCommit": "6fc8c5a82d6d3d8257c46eadb05bb9825b2ec55c",
       "provenance": {
         "registry": "docs/requirements/features/inv.features.yaml",
         "rowHash": "bf88cd17f4627fbc"
@@ -2273,13 +2736,13 @@
         "status": "accepted",
         "acceptance": "到岸成本单审批后按分摊方法完成分摊、生成 LANDED_COST 凭证并更新成本层与余额总成本"
       },
-      "contentHash": "265bbf2b65745f319efb50ab2a6bae137edc6827ec430b17ab17444cb0d97a85"
+      "contentHash": "358d3fc583dba3f5414e40da0058d3e435b65e14e5a6a273b6aa0deee08b8149"
     },
     {
       "id": "INV-LEDGER-002",
       "family": "FEAT",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "sourceCommit": "6fc8c5a82d6d3d8257c46eadb05bb9825b2ec55c",
       "provenance": {
         "registry": "docs/requirements/features/inv.features.yaml",
         "rowHash": "993606cf97ec2837"
@@ -2307,13 +2770,13 @@
         "status": "accepted",
         "acceptance": "所有库存变动均可追溯至流水记录"
       },
-      "contentHash": "a4c32d33faa40e827db97b135b698325271e7de2b22e15957a3c468e017b1b2c"
+      "contentHash": "d5a8b1d6f54555a09d3b6bae4ff344679e9e82e7713966b81b2df0ccb94993ec"
     },
     {
       "id": "INV-MOVE-001",
       "family": "FEAT",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "sourceCommit": "6fc8c5a82d6d3d8257c46eadb05bb9825b2ec55c",
       "provenance": {
         "registry": "docs/requirements/features/inv.features.yaml",
         "rowHash": "878d453dafc6e524"
@@ -2353,13 +2816,13 @@
         "status": "accepted",
         "acceptance": "移动单过账生成库存流水并更新余额"
       },
-      "contentHash": "c2eb80c852fb838d32c8b542555edc0593ea3ccdd44c2e38d9782ad63fe6cc65"
+      "contentHash": "97ae9b14f1fb691e1d511a079d7b9950ab630a730c7d59acc2eb3335de1d0a36"
     },
     {
       "id": "INV-NEGATIVE_STOCK-009",
       "family": "FEAT",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "sourceCommit": "6fc8c5a82d6d3d8257c46eadb05bb9825b2ec55c",
       "provenance": {
         "registry": "docs/requirements/features/inv.features.yaml",
         "rowHash": "934528ada3126f57"
@@ -2374,13 +2837,13 @@
         "status": "accepted",
         "acceptance": "配置 erp-inv.allow-negative-stock=true 时可用量不足仍放行且余额可为负，false 时拒绝并回滚业务单据；负库存持续超阈值告警"
       },
-      "contentHash": "13a041819b99f7c462882451326961438665dabc3c4be50091c01455e02c4c07"
+      "contentHash": "006fc8ebb4ba4c49674bfe4f4d2a417a8983360c3ba2cbaaccfe2c298d74da34"
     },
     {
       "id": "INV-RESERVATION-012",
       "family": "FEAT",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "sourceCommit": "6fc8c5a82d6d3d8257c46eadb05bb9825b2ec55c",
       "provenance": {
         "registry": "docs/requirements/features/inv.features.yaml",
         "rowHash": "fb3ff84ed2a5f7e6"
@@ -2395,13 +2858,13 @@
         "status": "accepted",
         "acceptance": "出库确认占用预留量、取消或冲销释放；可用量 = 现有量 − 预留量，预留写 API 可查询"
       },
-      "contentHash": "de55899a54cd2ee8557ccfc2a19c2b0aaae6b2bb6dcb477ed52651a44577b1fc"
+      "contentHash": "9fc1a3094d801290d711108a75c3c6d3f5eebd6d755ec53e2edae675dbe0f911"
     },
     {
       "id": "INV-STATE-011",
       "family": "FEAT",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "sourceCommit": "6fc8c5a82d6d3d8257c46eadb05bb9825b2ec55c",
       "provenance": {
         "registry": "docs/requirements/features/inv.features.yaml",
         "rowHash": "a8bf77398c89e1b5"
@@ -2416,13 +2879,13 @@
         "status": "accepted",
         "acceptance": "移动/调拨/盘点/所有权转移/成本调整/到岸成本六个实体级状态机迁移矩阵完备，非法迁移被拒绝"
       },
-      "contentHash": "9296f787ac28833921fee1e501c052f50290b23a5da6387a1ef8994526ded836"
+      "contentHash": "725b223306a6a8590fd68505ac170be9a27e6f341674d2e47689b557dca76660"
     },
     {
       "id": "INV-TRACE-006",
       "family": "FEAT",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "sourceCommit": "6fc8c5a82d6d3d8257c46eadb05bb9825b2ec55c",
       "provenance": {
         "registry": "docs/requirements/features/inv.features.yaml",
         "rowHash": "f30407cc066108eb"
@@ -2446,13 +2909,13 @@
         "status": "accepted",
         "acceptance": "批次/序列号/效期全链路可追溯（UC-INV-06）"
       },
-      "contentHash": "aa150c48ac43d71644962d7287cb6d844652a324011c79c78e4d52af947f2c78"
+      "contentHash": "b42a39de117b910a7ad3603e4363bbcecccda9276b83d06da97661fff8f9caee"
     },
     {
       "id": "INV-TRANSFER-004",
       "family": "FEAT",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "sourceCommit": "6fc8c5a82d6d3d8257c46eadb05bb9825b2ec55c",
       "provenance": {
         "registry": "docs/requirements/features/inv.features.yaml",
         "rowHash": "70d320c1923d89c5"
@@ -2472,13 +2935,13 @@
         "status": "accepted",
         "acceptance": "调拨在途与收发两方余额正确"
       },
-      "contentHash": "c3f8bddf3550df36ebb86320f5512b5d7dd68ce23dc155765ef1e0db4b5bb94f"
+      "contentHash": "cd3daa1156794334e5f869989a9fa0067ed29ca5a85958ebf74b3198ecc509da"
     },
     {
       "id": "LOG-CARRIER-002",
       "family": "FEAT",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "sourceCommit": "6fc8c5a82d6d3d8257c46eadb05bb9825b2ec55c",
       "provenance": {
         "registry": "docs/requirements/features/log.features.yaml",
         "rowHash": "1a39db2b9c11090a"
@@ -2493,13 +2956,13 @@
         "status": "accepted",
         "acceptance": "承运商与凭证配置可维护，网关客户端/工厂按承运商路由，追踪 webhook 可回调更新发运单状态"
       },
-      "contentHash": "48270d0b919a7c19642e252fef62f41cf2bfe3b5a7d896dd1bbd837bed6ebb29"
+      "contentHash": "348fc28ffbe69c4b0313d8ec3e1d7f4c433046a2da7a1d055cd307037e01d3bb"
     },
     {
       "id": "LOG-SHIPMENT-001",
       "family": "FEAT",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "sourceCommit": "6fc8c5a82d6d3d8257c46eadb05bb9825b2ec55c",
       "provenance": {
         "registry": "docs/requirements/features/log.features.yaml",
         "rowHash": "e812fa72143bd5d5"
@@ -2531,13 +2994,13 @@
         "status": "accepted",
         "acceptance": "发运单可创建、派发、扫描追踪、签收完成或取消，状态机迁移与物流业务类型过账面一致"
       },
-      "contentHash": "292a0d3c2649314f242bd8d4b6fa1dfadf3cbe0c77fe3354f920819bfbabcc18"
+      "contentHash": "2cfb9aa5148f7a73b9bf8fd131b78a9658b5d8cc28f4953628583af2fd8bbaf5"
     },
     {
       "id": "MD-CATEGORY-006",
       "family": "FEAT",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "sourceCommit": "6fc8c5a82d6d3d8257c46eadb05bb9825b2ec55c",
       "provenance": {
         "registry": "docs/requirements/features/md.features.yaml",
         "rowHash": "10c1d98edb06b753"
@@ -2552,13 +3015,13 @@
         "status": "accepted",
         "acceptance": "分类树可增删改并拖拽移动，删除前校验子分类与物料引用"
       },
-      "contentHash": "f88d2eb4a29f15a0a2618de9c480215d21314f5b0095c27f495b760456cbc1fe"
+      "contentHash": "00bb28891ec4f2e0c5f76282822ce033a8eca168cf6714d30fa0a808feb3ffe3"
     },
     {
       "id": "MD-COST_CENTER-002",
       "family": "FEAT",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "sourceCommit": "6fc8c5a82d6d3d8257c46eadb05bb9825b2ec55c",
       "provenance": {
         "registry": "docs/requirements/features/md.features.yaml",
         "rowHash": "ec24388f10a191ee"
@@ -2573,13 +3036,13 @@
         "status": "accepted",
         "acceptance": "成本/利润中心按 parentId 层级维护，并被财务凭证与预算引用"
       },
-      "contentHash": "c516cae170be846d4f6b379f107058bc97ce99ccf684de07bc8fa1e9fff38cb8"
+      "contentHash": "3b3b8ec02cadc2d1d11a0160c75dc2b2ef6260adf33441627f3cd910ea19bafb"
     },
     {
       "id": "MD-CROSS_BORDER-003",
       "family": "FEAT",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "sourceCommit": "6fc8c5a82d6d3d8257c46eadb05bb9825b2ec55c",
       "provenance": {
         "registry": "docs/requirements/features/md.features.yaml",
         "rowHash": "b5557d4b7c545fe1"
@@ -2596,6 +3059,10 @@
         {
           "type": "covers",
           "target": "TC-MD-0011"
+        },
+        {
+          "type": "covers",
+          "target": "TC-MD-0017"
         }
       ],
       "payload": {
@@ -2603,13 +3070,13 @@
         "status": "accepted",
         "acceptance": "物料跨境字段可维护，报关记录保存时校验报关单号唯一、报关行类型与业务单据回链"
       },
-      "contentHash": "9113db27c32a0255d9f504bcec762bbdd4b5de3595fb98e60cabca52988d2ad6"
+      "contentHash": "16d2d90d97dbefff8dd05de7a0576c4f10b84660f96edcb81919430bf2e585ea"
     },
     {
       "id": "MD-DASHBOARD-001",
       "family": "FEAT",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "sourceCommit": "6fc8c5a82d6d3d8257c46eadb05bb9825b2ec55c",
       "provenance": {
         "registry": "docs/requirements/features/md.features.yaml",
         "rowHash": "3428203c8d8c7a2e"
@@ -2626,6 +3093,10 @@
         {
           "type": "covers",
           "target": "TC-MD-0002"
+        },
+        {
+          "type": "covers",
+          "target": "TC-MD-0030"
         }
       ],
       "payload": {
@@ -2633,13 +3104,13 @@
         "status": "accepted",
         "acceptance": "看板 KPI 与预警来自实时聚合且受行级权限约束（UC-MD-07）"
       },
-      "contentHash": "1d464225a320e77508fb02adcb2524b0466de3d3cc2e15737d169b3cdef2dc68"
+      "contentHash": "a4ad3e89798e3eb02c2a8d0d5e830b72d2423e4e707abe3a336f921fd687a9cc"
     },
     {
       "id": "MD-INTERACTION-007",
       "family": "FEAT",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "sourceCommit": "6fc8c5a82d6d3d8257c46eadb05bb9825b2ec55c",
       "provenance": {
         "registry": "docs/requirements/features/md.features.yaml",
         "rowHash": "33d0759fd42ebe88"
@@ -2659,13 +3130,13 @@
         "status": "accepted",
         "acceptance": "编码输入失焦即返回唯一性结果；删除/停用前展示跨域引用计数并阻断"
       },
-      "contentHash": "a8d21771b0b56eea0c89d52e192e4613f29cddf3e39489aede0416e4638676e8"
+      "contentHash": "a4b220791739cc9d3c9829815b28b15c056db936fb65ef716cd82ed701c5ba0a"
     },
     {
       "id": "MD-MATERIAL-005",
       "family": "FEAT",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "sourceCommit": "6fc8c5a82d6d3d8257c46eadb05bb9825b2ec55c",
       "provenance": {
         "registry": "docs/requirements/features/md.features.yaml",
         "rowHash": "d473168fc3b905fe"
@@ -2694,6 +3165,46 @@
         {
           "type": "covers",
           "target": "TC-MD-0007"
+        },
+        {
+          "type": "covers",
+          "target": "TC-MD-0014"
+        },
+        {
+          "type": "covers",
+          "target": "TC-MD-0015"
+        },
+        {
+          "type": "covers",
+          "target": "TC-MD-0016"
+        },
+        {
+          "type": "covers",
+          "target": "TC-MD-0021"
+        },
+        {
+          "type": "covers",
+          "target": "TC-MD-0027"
+        },
+        {
+          "type": "covers",
+          "target": "TC-MD-0031"
+        },
+        {
+          "type": "covers",
+          "target": "TC-MD-0032"
+        },
+        {
+          "type": "covers",
+          "target": "TC-MD-0034"
+        },
+        {
+          "type": "covers",
+          "target": "TC-MD-0036"
+        },
+        {
+          "type": "covers",
+          "target": "TC-MD-0037"
         }
       ],
       "payload": {
@@ -2701,13 +3212,13 @@
         "status": "accepted",
         "acceptance": "物料 CRUD、编码唯一性校验、启停与删除引用约束可用"
       },
-      "contentHash": "e0eb54c07e0f67a48f098a6b7ca411eb82dfdab87646bc22b67bcf613bf91fc3"
+      "contentHash": "ef97947e4eb2c147d31a1a2ea9e156f2d07e8f95a5a312711ce7d5872f5ab8cf"
     },
     {
       "id": "MD-PARTY-008",
       "family": "FEAT",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "sourceCommit": "6fc8c5a82d6d3d8257c46eadb05bb9825b2ec55c",
       "provenance": {
         "registry": "docs/requirements/features/md.features.yaml",
         "rowHash": "ace09b29e1a8cdab"
@@ -2728,6 +3239,50 @@
         {
           "type": "covers",
           "target": "TC-MD-0012"
+        },
+        {
+          "type": "covers",
+          "target": "TC-MD-0018"
+        },
+        {
+          "type": "covers",
+          "target": "TC-MD-0019"
+        },
+        {
+          "type": "covers",
+          "target": "TC-MD-0020"
+        },
+        {
+          "type": "covers",
+          "target": "TC-MD-0028"
+        },
+        {
+          "type": "covers",
+          "target": "TC-MD-0029"
+        },
+        {
+          "type": "covers",
+          "target": "TC-MD-0033"
+        },
+        {
+          "type": "covers",
+          "target": "TC-MD-0035"
+        },
+        {
+          "type": "covers",
+          "target": "TC-MD-0038"
+        },
+        {
+          "type": "covers",
+          "target": "TC-MD-0039"
+        },
+        {
+          "type": "covers",
+          "target": "TC-MD-0040"
+        },
+        {
+          "type": "covers",
+          "target": "TC-MD-0041"
         }
       ],
       "payload": {
@@ -2735,13 +3290,13 @@
         "status": "accepted",
         "acceptance": "单一关键字跨 Partner/Employee/Organization 检索，联合 picker 回填，引用计数按 partyType 分派"
       },
-      "contentHash": "726063c84255fb2145aa67e7e085f47dfc28646cc7f78fb32e1df27cc9852b3f"
+      "contentHash": "5d5fbdf13e43bcf17b2dd6accc34779b79ee8b2c90c8822e182d5f95887d2b41"
     },
     {
       "id": "MD-SKU-004",
       "family": "FEAT",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "sourceCommit": "6fc8c5a82d6d3d8257c46eadb05bb9825b2ec55c",
       "provenance": {
         "registry": "docs/requirements/features/md.features.yaml",
         "rowHash": "4de2233f1e26e38d"
@@ -2750,19 +3305,40 @@
         "registry": "docs/requirements/features/md.features.yaml#MD-SKU-004",
         "ownerDoc": "docs/design/master-data/sku-multi-unit.md"
       },
-      "typedLinks": [],
+      "typedLinks": [
+        {
+          "type": "covers",
+          "target": "TC-MD-0022"
+        },
+        {
+          "type": "covers",
+          "target": "TC-MD-0023"
+        },
+        {
+          "type": "covers",
+          "target": "TC-MD-0024"
+        },
+        {
+          "type": "covers",
+          "target": "TC-MD-0025"
+        },
+        {
+          "type": "covers",
+          "target": "TC-MD-0026"
+        }
+      ],
       "payload": {
         "title": "物料 SKU 管理",
         "status": "accepted",
         "acceptance": "条码反查 SKU、多单位换算落 baseQty、多档价格与最低价校验、默认 SKU 兜底、停用/删除守卫可用"
       },
-      "contentHash": "77aa22097e5e691f86a151495243adaf33f2972e2e7249416b0c74ef4b7a91ce"
+      "contentHash": "2bc06c70983eb0d3a1e6833ba25044581b988d3c341af4c7e7593002418378aa"
     },
     {
       "id": "MFG-BATCH_TRACE-004",
       "family": "FEAT",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "sourceCommit": "6fc8c5a82d6d3d8257c46eadb05bb9825b2ec55c",
       "provenance": {
         "registry": "docs/requirements/features/mfg.features.yaml",
         "rowHash": "89c21ffb82d49f20"
@@ -2782,13 +3358,13 @@
         "status": "accepted",
         "acceptance": "批次家谱记录投入产出关系，可正反向追溯并支撑召回"
       },
-      "contentHash": "57ed75792233287812c0d1b09829edc168eee78044eac465fabad3f385cac689"
+      "contentHash": "b5453eb8574f3e61caaf02026007939ec6a23d3c9efb6b4fdd14706040a21a39"
     },
     {
       "id": "MFG-BOM-005",
       "family": "FEAT",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "sourceCommit": "6fc8c5a82d6d3d8257c46eadb05bb9825b2ec55c",
       "provenance": {
         "registry": "docs/requirements/features/mfg.features.yaml",
         "rowHash": "0bd9cec545d2180c"
@@ -2803,13 +3379,13 @@
         "status": "accepted",
         "acceptance": "多级 BOM 展开（含 phantom）、工艺路线与联副产品可维护，版本快照可复现"
       },
-      "contentHash": "adef84e6314061d3c1e728f6a1d82335dd81b0bcf1904bc547e893b3ab42e82b"
+      "contentHash": "6521de08784d1c4d60f9d8100097386ea8e29879b8a9ced0cd0d9ed91e6e0caa"
     },
     {
       "id": "MFG-DASHBOARD-001",
       "family": "FEAT",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "sourceCommit": "6fc8c5a82d6d3d8257c46eadb05bb9825b2ec55c",
       "provenance": {
         "registry": "docs/requirements/features/mfg.features.yaml",
         "rowHash": "e2fb7b24254f31c2"
@@ -2833,13 +3409,13 @@
         "status": "accepted",
         "acceptance": "制造看板 KPI 与预警来自实时聚合，且受行级权限约束"
       },
-      "contentHash": "3f7cd6399200bbf61362b89d468bca252ec7a73a7ba55c564d0fc18217543ca8"
+      "contentHash": "8e2ebd8c2fc7a4c876ea9f9ac05f647a46fa3794dc1acb6fdeb89ec765bbdd09"
     },
     {
       "id": "MFG-KITTING-006",
       "family": "FEAT",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "sourceCommit": "6fc8c5a82d6d3d8257c46eadb05bb9825b2ec55c",
       "provenance": {
         "registry": "docs/requirements/features/mfg.features.yaml",
         "rowHash": "974b757597cc7766"
@@ -2859,13 +3435,13 @@
         "status": "accepted",
         "acceptance": "工单齐套检查按 BOM 计算缺料并驱动物料预留"
       },
-      "contentHash": "2c1944f291219f6954061a7f6fb0e178998be8261917878c8fd397f4481673bd"
+      "contentHash": "b9f91d785c9c36adbdbde1a93b69ddd20203780e0bab9b1b0f3f09766ceb3703"
     },
     {
       "id": "MFG-STATE-003",
       "family": "FEAT",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "sourceCommit": "6fc8c5a82d6d3d8257c46eadb05bb9825b2ec55c",
       "provenance": {
         "registry": "docs/requirements/features/mfg.features.yaml",
         "rowHash": "01a7aad6ef5725a8"
@@ -2925,13 +3501,13 @@
         "status": "accepted",
         "acceptance": "制造工单等对象状态迁移矩阵完备，非法迁移被拒绝"
       },
-      "contentHash": "187d566878c62468dee67aa8def6f712b0d2ea2b18cf42084067b08c4d973e6b"
+      "contentHash": "a3ed9396021f870a1050652ed142d6c921ec64fcb9fcb55a7cca8a6f2519157c"
     },
     {
       "id": "MFG-VARIANCE-002",
       "family": "FEAT",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "sourceCommit": "6fc8c5a82d6d3d8257c46eadb05bb9825b2ec55c",
       "provenance": {
         "registry": "docs/requirements/features/mfg.features.yaml",
         "rowHash": "7210550c9f1baaf2"
@@ -2971,13 +3547,13 @@
         "status": "accepted",
         "acceptance": "实际成本与标准成本差异按量差/价差分解，并可追溯到工单与成本卷算"
       },
-      "contentHash": "21687a2f2ce3480c048bcf4e1b9881e18c760a20a28486c861a3c9e439416b1c"
+      "contentHash": "01ca050e752d407c9c6b681a601196d8552f3d6e420be818273d84e2e50e2484"
     },
     {
       "id": "MNT-EQUIPMENT-001",
       "family": "FEAT",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "sourceCommit": "6fc8c5a82d6d3d8257c46eadb05bb9825b2ec55c",
       "provenance": {
         "registry": "docs/requirements/features/mnt.features.yaml",
         "rowHash": "61004c8bfa708b9f"
@@ -3049,13 +3625,13 @@
         "status": "accepted",
         "acceptance": "设备主数据与资产卡片映射、维修费用归集与停机记录可执行"
       },
-      "contentHash": "2e67f9c1d60fe1c399973f1582e0d6b7cb29265f020136d468206d1d3805624f"
+      "contentHash": "3a7af2c6cdd83557cf997efa0dc23a75b8bf3abeb9fd83aa0324d0e7c93e78c6"
     },
     {
       "id": "MNT-STATE-002",
       "family": "FEAT",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "sourceCommit": "6fc8c5a82d6d3d8257c46eadb05bb9825b2ec55c",
       "provenance": {
         "registry": "docs/requirements/features/mnt.features.yaml",
         "rowHash": "5599334315767aff"
@@ -3091,13 +3667,13 @@
         "status": "accepted",
         "acceptance": "维护请求/工单/计划等对象状态迁移矩阵完备，非法迁移被拒绝"
       },
-      "contentHash": "a8123062ef24294173d5801bb396fb06b42384b28f82d99e81760c8590245402"
+      "contentHash": "3fce9ff84b9c1d0501b22a4701a61c6af85d482065c319ce5dbbbcf0eecc874f"
     },
     {
       "id": "NOTIFY-NOTIFICATION-001",
       "family": "FEAT",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "sourceCommit": "6fc8c5a82d6d3d8257c46eadb05bb9825b2ec55c",
       "provenance": {
         "registry": "docs/requirements/features/notify.features.yaml",
         "rowHash": "c4e9f6dc6d7e0624"
@@ -3114,6 +3690,38 @@
         {
           "type": "covers",
           "target": "TC-NOTIFY-0002"
+        },
+        {
+          "type": "covers",
+          "target": "TC-NOTIFY-0003"
+        },
+        {
+          "type": "covers",
+          "target": "TC-NOTIFY-0004"
+        },
+        {
+          "type": "covers",
+          "target": "TC-NOTIFY-0005"
+        },
+        {
+          "type": "covers",
+          "target": "TC-NOTIFY-0006"
+        },
+        {
+          "type": "covers",
+          "target": "TC-NOTIFY-0007"
+        },
+        {
+          "type": "covers",
+          "target": "TC-NOTIFY-0008"
+        },
+        {
+          "type": "covers",
+          "target": "TC-NOTIFY-0009"
+        },
+        {
+          "type": "covers",
+          "target": "TC-NOTIFY-0010"
         }
       ],
       "payload": {
@@ -3121,13 +3729,13 @@
         "status": "accepted",
         "acceptance": "通知模板可维护并按事件查找，通知实例经派发链投递到收件箱且可标记已读/全部已读"
       },
-      "contentHash": "31c567e3a60f743bc0300cc8deaf467437ccadae1b847b8691d6eff9c1ecbd1d"
+      "contentHash": "3d432c75a275624eec9daf6bbde204f7e3857a864843148b1646769965a4fe9d"
     },
     {
       "id": "PRJ-BILLING-007",
       "family": "FEAT",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "sourceCommit": "6fc8c5a82d6d3d8257c46eadb05bb9825b2ec55c",
       "provenance": {
         "registry": "docs/requirements/features/prj.features.yaml",
         "rowHash": "01f1a95d7d952871"
@@ -3142,13 +3750,13 @@
         "status": "accepted",
         "acceptance": "项目开票单可生成并回链项目与合同"
       },
-      "contentHash": "b26e9b121f8b3e8313ad2b1fc321e83d4fb807d780fd817917fa510d7bddd391"
+      "contentHash": "026ecdd50569868863573565543a3f96da45723aba7514a9e4cab4cc3834b392"
     },
     {
       "id": "PRJ-BUDGET-003",
       "family": "FEAT",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "sourceCommit": "6fc8c5a82d6d3d8257c46eadb05bb9825b2ec55c",
       "provenance": {
         "registry": "docs/requirements/features/prj.features.yaml",
         "rowHash": "45bd3ca4656c8815"
@@ -3163,13 +3771,13 @@
         "status": "accepted",
         "acceptance": "STRICT 模式下超预算被拦截，预算行回链成本归集"
       },
-      "contentHash": "cccf087a60a0f41cf7a859b0025a959585919a08987f548d87988c5991c91429"
+      "contentHash": "75ddf3b6e4d00604f687bbd0bb9d24d6db891dd8d5573613d80ef35b14b16aae"
     },
     {
       "id": "PRJ-COST-002",
       "family": "FEAT",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "sourceCommit": "6fc8c5a82d6d3d8257c46eadb05bb9825b2ec55c",
       "provenance": {
         "registry": "docs/requirements/features/prj.features.yaml",
         "rowHash": "a0a685be18bdce00"
@@ -3197,13 +3805,13 @@
         "status": "accepted",
         "acceptance": "项目成本按辅助核算维度归集，项目关闭时结转，成本按规则资本化或费用化"
       },
-      "contentHash": "ce4758ae1a81a5acbdbec25d68d094e00739878a98e277db2a221509e043f7e1"
+      "contentHash": "f72a8c2de7ccec04467b9162b0e62470f2e1de06ec556245884394e28a083a84"
     },
     {
       "id": "PRJ-DASHBOARD-001",
       "family": "FEAT",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "sourceCommit": "6fc8c5a82d6d3d8257c46eadb05bb9825b2ec55c",
       "provenance": {
         "registry": "docs/requirements/features/prj.features.yaml",
         "rowHash": "151233fb81444efd"
@@ -3227,13 +3835,13 @@
         "status": "accepted",
         "acceptance": "项目看板 KPI 与预警来自实时聚合，且受行级权限约束"
       },
-      "contentHash": "3f5fa13ed1618dc7b3bb389dae3b3ff2b7b7855e0d64e9dc0205e7a9a96c4e9b"
+      "contentHash": "a92a4367c8e1b1c8bc856fa0f79da52c5d73c79020cf9e203c0fe8cb9cc9f14f"
     },
     {
       "id": "PRJ-LIFECYCLE-006",
       "family": "FEAT",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "sourceCommit": "6fc8c5a82d6d3d8257c46eadb05bb9825b2ec55c",
       "provenance": {
         "registry": "docs/requirements/features/prj.features.yaml",
         "rowHash": "890929456750f654"
@@ -3257,13 +3865,13 @@
         "status": "accepted",
         "acceptance": "立项/暂停/恢复/取消/关闭状态迁移完备，关闭受未结成本约束"
       },
-      "contentHash": "bbf63df56c7b86d157f9a413053874610c56bc2fcbf1edf960f2f21abe1a6643"
+      "contentHash": "dc7b54fb8750773ecb21f805ecc93edd7d010a96f70434fa566191802114ac2a"
     },
     {
       "id": "PRJ-PROFITABILITY-004",
       "family": "FEAT",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "sourceCommit": "6fc8c5a82d6d3d8257c46eadb05bb9825b2ec55c",
       "provenance": {
         "registry": "docs/requirements/features/prj.features.yaml",
         "rowHash": "96a5e6f2f068a2fc"
@@ -3278,13 +3886,13 @@
         "status": "accepted",
         "acceptance": "项目损益汇总（收入-成本-费用）与盈利分析可从单据重建"
       },
-      "contentHash": "8518489020fd3ee2ddc1cfe707d13825186f97b2ea27f878f7f6298ec193d63b"
+      "contentHash": "789940abefe9e7798f6d0c9bc6f4083ecfb8ef36654d0908ea3c1d7361d51927"
     },
     {
       "id": "PRJ-SETTLEMENT-005",
       "family": "FEAT",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "sourceCommit": "6fc8c5a82d6d3d8257c46eadb05bb9825b2ec55c",
       "provenance": {
         "registry": "docs/requirements/features/prj.features.yaml",
         "rowHash": "f9881672f7dcbb69"
@@ -3308,13 +3916,13 @@
         "status": "accepted",
         "acceptance": "项目结算单按双轴状态机审批，结算转固生成资产"
       },
-      "contentHash": "f81fe61772ab3060464e218962172ba765138ca0bf4b91ceac99a022c5128e5b"
+      "contentHash": "57dc229e563c3584fa00c25ced4529ad7b47b8b6db3aaf95a9ff74eaa7bfd6c9"
     },
     {
       "id": "PRJ-TASK-009",
       "family": "FEAT",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "sourceCommit": "6fc8c5a82d6d3d8257c46eadb05bb9825b2ec55c",
       "provenance": {
         "registry": "docs/requirements/features/prj.features.yaml",
         "rowHash": "73da8adf749e4115"
@@ -3342,13 +3950,13 @@
         "status": "accepted",
         "acceptance": "任务依赖 DAG 可校验（环检测、跨项目依赖），状态按依赖迁移"
       },
-      "contentHash": "f81d38dd418b34c44b44646c47689f0502a08868b104b21e44c2a2dde6a93e76"
+      "contentHash": "ebd6d16998ba972d47aac0454f5a750f8b8da3ea20186dd043a094bdd3fecb4d"
     },
     {
       "id": "PRJ-TIMESHEET-008",
       "family": "FEAT",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "sourceCommit": "6fc8c5a82d6d3d8257c46eadb05bb9825b2ec55c",
       "provenance": {
         "registry": "docs/requirements/features/prj.features.yaml",
         "rowHash": "b4c0820afcd65077"
@@ -3376,13 +3984,13 @@
         "status": "accepted",
         "acceptance": "工时录入-提交-审批链路可用，工时成本进入项目归集并生成凭证"
       },
-      "contentHash": "758343f26e5be253d413d26f298dc5600d5e47905bd6a632337de7d08b8d48bf"
+      "contentHash": "71b5aa034d6e325e96a949bcfc6d3a1ffc7276161055b130cccd0d71404499a6"
     },
     {
       "id": "PUR-DASHBOARD-001",
       "family": "FEAT",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "sourceCommit": "6fc8c5a82d6d3d8257c46eadb05bb9825b2ec55c",
       "provenance": {
         "registry": "docs/requirements/features/pur.features.yaml",
         "rowHash": "2534de9d1f7973e6"
@@ -3399,6 +4007,10 @@
         {
           "type": "covers",
           "target": "TC-PUR-0006"
+        },
+        {
+          "type": "covers",
+          "target": "TC-PUR-0063"
         }
       ],
       "payload": {
@@ -3406,13 +4018,13 @@
         "status": "accepted",
         "acceptance": "采购看板 KPI 与预警来自实时聚合，且受行级权限约束"
       },
-      "contentHash": "2443064dae8cc7db6813bf481c39f8ac760986b101c41dd64b61773568924ae6"
+      "contentHash": "628b7c0d41769f5972bed171dc00435dac8e202594c6b16dbc3219d6da9c38dc"
     },
     {
       "id": "PUR-INVOICE-008",
       "family": "FEAT",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "sourceCommit": "6fc8c5a82d6d3d8257c46eadb05bb9825b2ec55c",
       "provenance": {
         "registry": "docs/requirements/features/pur.features.yaml",
         "rowHash": "0a42daf69529b71a"
@@ -3437,6 +4049,78 @@
         {
           "type": "covers",
           "target": "TC-PUR-0013"
+        },
+        {
+          "type": "covers",
+          "target": "TC-PUR-0020"
+        },
+        {
+          "type": "covers",
+          "target": "TC-PUR-0021"
+        },
+        {
+          "type": "covers",
+          "target": "TC-PUR-0022"
+        },
+        {
+          "type": "covers",
+          "target": "TC-PUR-0024"
+        },
+        {
+          "type": "covers",
+          "target": "TC-PUR-0029"
+        },
+        {
+          "type": "covers",
+          "target": "TC-PUR-0030"
+        },
+        {
+          "type": "covers",
+          "target": "TC-PUR-0031"
+        },
+        {
+          "type": "covers",
+          "target": "TC-PUR-0032"
+        },
+        {
+          "type": "covers",
+          "target": "TC-PUR-0033"
+        },
+        {
+          "type": "covers",
+          "target": "TC-PUR-0034"
+        },
+        {
+          "type": "covers",
+          "target": "TC-PUR-0035"
+        },
+        {
+          "type": "covers",
+          "target": "TC-PUR-0045"
+        },
+        {
+          "type": "covers",
+          "target": "TC-PUR-0058"
+        },
+        {
+          "type": "covers",
+          "target": "TC-PUR-0061"
+        },
+        {
+          "type": "covers",
+          "target": "TC-PUR-0067"
+        },
+        {
+          "type": "covers",
+          "target": "TC-PUR-0068"
+        },
+        {
+          "type": "covers",
+          "target": "TC-PUR-0071"
+        },
+        {
+          "type": "covers",
+          "target": "TC-PUR-0075"
         }
       ],
       "payload": {
@@ -3444,13 +4128,13 @@
         "status": "accepted",
         "acceptance": "发票行回链入库行/订单行，数量与价格容差匹配，差异按策略处理"
       },
-      "contentHash": "0cd39fb8ba84ce45f385181e220b65261f2c33b57a2e59048ccd4b32ee071a82"
+      "contentHash": "18e6020b0cad239f737f3780696dce03b6710c0281a9c7a77aa881799580aa04"
     },
     {
       "id": "PUR-ORDER-007",
       "family": "FEAT",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "sourceCommit": "6fc8c5a82d6d3d8257c46eadb05bb9825b2ec55c",
       "provenance": {
         "registry": "docs/requirements/features/pur.features.yaml",
         "rowHash": "addf2341e776bc1b"
@@ -3487,6 +4171,50 @@
         {
           "type": "covers",
           "target": "TC-PUR-0014"
+        },
+        {
+          "type": "covers",
+          "target": "TC-PUR-0016"
+        },
+        {
+          "type": "covers",
+          "target": "TC-PUR-0017"
+        },
+        {
+          "type": "covers",
+          "target": "TC-PUR-0018"
+        },
+        {
+          "type": "covers",
+          "target": "TC-PUR-0019"
+        },
+        {
+          "type": "covers",
+          "target": "TC-PUR-0025"
+        },
+        {
+          "type": "covers",
+          "target": "TC-PUR-0026"
+        },
+        {
+          "type": "covers",
+          "target": "TC-PUR-0027"
+        },
+        {
+          "type": "covers",
+          "target": "TC-PUR-0036"
+        },
+        {
+          "type": "covers",
+          "target": "TC-PUR-0062"
+        },
+        {
+          "type": "covers",
+          "target": "TC-PUR-0064"
+        },
+        {
+          "type": "covers",
+          "target": "TC-PUR-0065"
         }
       ],
       "payload": {
@@ -3494,13 +4222,13 @@
         "status": "accepted",
         "acceptance": "采购订单 CRUD 与审批-部分入库-开票链路可用，未交量派生正确"
       },
-      "contentHash": "db99733429fb42ed7623e232cc079d1ac89e2d69c70436627a817f404793c1e6"
+      "contentHash": "4d96f83130a323422d920bbe811339eeba4648b830345341b35db82c8a8d45f7"
     },
     {
       "id": "PUR-RECEIVE-002",
       "family": "FEAT",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "sourceCommit": "6fc8c5a82d6d3d8257c46eadb05bb9825b2ec55c",
       "provenance": {
         "registry": "docs/requirements/features/pur.features.yaml",
         "rowHash": "5a5ca3bebe5a92d4"
@@ -3517,6 +4245,42 @@
         {
           "type": "covers",
           "target": "TC-PUR-0003"
+        },
+        {
+          "type": "covers",
+          "target": "TC-PUR-0028"
+        },
+        {
+          "type": "covers",
+          "target": "TC-PUR-0038"
+        },
+        {
+          "type": "covers",
+          "target": "TC-PUR-0039"
+        },
+        {
+          "type": "covers",
+          "target": "TC-PUR-0040"
+        },
+        {
+          "type": "covers",
+          "target": "TC-PUR-0041"
+        },
+        {
+          "type": "covers",
+          "target": "TC-PUR-0042"
+        },
+        {
+          "type": "covers",
+          "target": "TC-PUR-0043"
+        },
+        {
+          "type": "covers",
+          "target": "TC-PUR-0066"
+        },
+        {
+          "type": "covers",
+          "target": "TC-PUR-0074"
         }
       ],
       "payload": {
@@ -3524,13 +4288,13 @@
         "status": "accepted",
         "acceptance": "入库单审核生成库存入库移动单并更新可用量，来源订单行回链可追溯"
       },
-      "contentHash": "3a1f7a589a285a443e62cff6498f43f2ce9995917d49ae44af37fe94d6c80ee2"
+      "contentHash": "26b3459eff51adb31e7ce2a9726716cf3937c1dc46af3ecb9d8219d42688e04a"
     },
     {
       "id": "PUR-RETURN-003",
       "family": "FEAT",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "sourceCommit": "6fc8c5a82d6d3d8257c46eadb05bb9825b2ec55c",
       "provenance": {
         "registry": "docs/requirements/features/pur.features.yaml",
         "rowHash": "3fba91ebcc319558"
@@ -3543,6 +4307,42 @@
         {
           "type": "covers",
           "target": "TC-PUR-0015"
+        },
+        {
+          "type": "covers",
+          "target": "TC-PUR-0048"
+        },
+        {
+          "type": "covers",
+          "target": "TC-PUR-0049"
+        },
+        {
+          "type": "covers",
+          "target": "TC-PUR-0050"
+        },
+        {
+          "type": "covers",
+          "target": "TC-PUR-0051"
+        },
+        {
+          "type": "covers",
+          "target": "TC-PUR-0052"
+        },
+        {
+          "type": "covers",
+          "target": "TC-PUR-0053"
+        },
+        {
+          "type": "covers",
+          "target": "TC-PUR-0054"
+        },
+        {
+          "type": "covers",
+          "target": "TC-PUR-0055"
+        },
+        {
+          "type": "covers",
+          "target": "TC-PUR-0078"
         }
       ],
       "payload": {
@@ -3550,13 +4350,13 @@
         "status": "accepted",
         "acceptance": "退货单审核生成反向出库移动单、红冲原入库凭证，并处理已开票红冲或贷项"
       },
-      "contentHash": "ace575ae1ab22722fcb5915675566f5b484cd330034d978af8f08dc47e1d6d73"
+      "contentHash": "7242d25f14015f5c7d30ee0627da8dde9ebb4dd3271549af21c4df508c103c25"
     },
     {
       "id": "PUR-SOURCING-004",
       "family": "FEAT",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "sourceCommit": "6fc8c5a82d6d3d8257c46eadb05bb9825b2ec55c",
       "provenance": {
         "registry": "docs/requirements/features/pur.features.yaml",
         "rowHash": "46f1d400b600fed3"
@@ -3569,6 +4369,46 @@
         {
           "type": "covers",
           "target": "TC-PUR-0004"
+        },
+        {
+          "type": "covers",
+          "target": "TC-PUR-0037"
+        },
+        {
+          "type": "covers",
+          "target": "TC-PUR-0044"
+        },
+        {
+          "type": "covers",
+          "target": "TC-PUR-0046"
+        },
+        {
+          "type": "covers",
+          "target": "TC-PUR-0047"
+        },
+        {
+          "type": "covers",
+          "target": "TC-PUR-0072"
+        },
+        {
+          "type": "covers",
+          "target": "TC-PUR-0073"
+        },
+        {
+          "type": "covers",
+          "target": "TC-PUR-0076"
+        },
+        {
+          "type": "covers",
+          "target": "TC-PUR-0077"
+        },
+        {
+          "type": "covers",
+          "target": "TC-PUR-0079"
+        },
+        {
+          "type": "covers",
+          "target": "TC-PUR-0080"
         }
       ],
       "payload": {
@@ -3576,13 +4416,13 @@
         "status": "accepted",
         "acceptance": "请购可转询价或直转订单，多供应商拆分可执行，报价可回链"
       },
-      "contentHash": "9f9ab4cb4270cdf955d6c3117d9546c0e407c7e4f5016ce27325d4861ef1826c"
+      "contentHash": "7720d3a95d0e52fc3b2386297c4e1d260300febaeac92a4d40332f479d7bc8d5"
     },
     {
       "id": "PUR-STATE-005",
       "family": "FEAT",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "sourceCommit": "6fc8c5a82d6d3d8257c46eadb05bb9825b2ec55c",
       "provenance": {
         "registry": "docs/requirements/features/pur.features.yaml",
         "rowHash": "1a95aa7465053200"
@@ -3595,6 +4435,18 @@
         {
           "type": "covers",
           "target": "TC-PUR-0010"
+        },
+        {
+          "type": "covers",
+          "target": "TC-PUR-0069"
+        },
+        {
+          "type": "covers",
+          "target": "TC-PUR-0070"
+        },
+        {
+          "type": "covers",
+          "target": "TC-PUR-0081"
         }
       ],
       "payload": {
@@ -3602,13 +4454,13 @@
         "status": "accepted",
         "acceptance": "业务/审核/付款三轴状态矩阵完备，非法迁移被拒绝，付款进度由行级核销聚合"
       },
-      "contentHash": "5b4f683d6fc5912bb46fc877c6dfbfc190542e3a9a4ffab6c87a1cce2145c798"
+      "contentHash": "e247f59909d9a5b4f9d15220f187ca4f4b05bf519b62ab71e966882073ff2597"
     },
     {
       "id": "PUR-SUPPLIER-006",
       "family": "FEAT",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "sourceCommit": "6fc8c5a82d6d3d8257c46eadb05bb9825b2ec55c",
       "provenance": {
         "registry": "docs/requirements/features/pur.features.yaml",
         "rowHash": "0dec87f209d8d0d6"
@@ -3617,19 +4469,40 @@
         "registry": "docs/requirements/features/pur.features.yaml#PUR-SUPPLIER-006",
         "ownerDoc": "docs/design/purchase/supplier-evaluation.md"
       },
-      "typedLinks": [],
+      "typedLinks": [
+        {
+          "type": "covers",
+          "target": "TC-PUR-0023"
+        },
+        {
+          "type": "covers",
+          "target": "TC-PUR-0056"
+        },
+        {
+          "type": "covers",
+          "target": "TC-PUR-0057"
+        },
+        {
+          "type": "covers",
+          "target": "TC-PUR-0059"
+        },
+        {
+          "type": "covers",
+          "target": "TC-PUR-0060"
+        }
+      ],
       "payload": {
         "title": "供应商评估与准入",
         "status": "accepted",
         "acceptance": "评分卡按指标计算得分，AVL 准入资格按状态机审批并影响采购可用性"
       },
-      "contentHash": "4673234478f34496ee7e94c7dd2dec5abfb35f6e6b4da234c8c4a4dade5a6f08"
+      "contentHash": "46be350874215f37797254a43efdbe0d440430c895680bd36bd254cc03d52eb6"
     },
     {
       "id": "QA-DASHBOARD-001",
       "family": "FEAT",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "sourceCommit": "6fc8c5a82d6d3d8257c46eadb05bb9825b2ec55c",
       "provenance": {
         "registry": "docs/requirements/features/qa.features.yaml",
         "rowHash": "4c88f836389fcdea"
@@ -3657,13 +4530,13 @@
         "status": "accepted",
         "acceptance": "质量看板 KPI 与预警来自实时聚合，且受行级权限约束"
       },
-      "contentHash": "882c81b55b555aabe4a0635223bce43989ca8ee98491101fc89d02cfc72b2163"
+      "contentHash": "c78d1ec4ade4fd2900a0191df9bd12decdcc446391356afc078f403ea6d264a9"
     },
     {
       "id": "QA-INSPECTION-002",
       "family": "FEAT",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "sourceCommit": "6fc8c5a82d6d3d8257c46eadb05bb9825b2ec55c",
       "provenance": {
         "registry": "docs/requirements/features/qa.features.yaml",
         "rowHash": "102f5771f8de4353"
@@ -3707,13 +4580,13 @@
         "status": "accepted",
         "acceptance": "来料/完工检验按抽样规则判定读数，联动业务单据并产出质量指标与报表"
       },
-      "contentHash": "257c7a2111634e36fbca80b542aaa564e11845ddd537ae7cea16af61c87d8ba9"
+      "contentHash": "7616363d74b603637209d98075573915b347ae3e36e35c82185777201d562b42"
     },
     {
       "id": "QA-STATE-003",
       "family": "FEAT",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "sourceCommit": "6fc8c5a82d6d3d8257c46eadb05bb9825b2ec55c",
       "provenance": {
         "registry": "docs/requirements/features/qa.features.yaml",
         "rowHash": "0201cf388b3af1ba"
@@ -3769,13 +4642,13 @@
         "status": "accepted",
         "acceptance": "检验/不合格品等对象状态迁移矩阵完备，非法迁移被拒绝"
       },
-      "contentHash": "55b8e252250a79d36f096a22b5e172f54118d6c654962cdb71640c12fe6cf844"
+      "contentHash": "48d68d87025423d723abef0988c34d43133e1f29a7e2cff07b8f5a146c568904"
     },
     {
       "id": "SAL-DASHBOARD-008",
       "family": "FEAT",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "sourceCommit": "6fc8c5a82d6d3d8257c46eadb05bb9825b2ec55c",
       "provenance": {
         "registry": "docs/requirements/features/sal.features.yaml",
         "rowHash": "039dd0348d0ce9af"
@@ -3792,6 +4665,14 @@
         {
           "type": "covers",
           "target": "TC-SAL-0006"
+        },
+        {
+          "type": "covers",
+          "target": "TC-SAL-0055"
+        },
+        {
+          "type": "covers",
+          "target": "TC-SAL-0056"
         }
       ],
       "payload": {
@@ -3799,13 +4680,13 @@
         "status": "accepted",
         "acceptance": "销售看板聚合 API 与页面数据一致"
       },
-      "contentHash": "805546ae332e6f57fce0174f80424d488fb32a95e8eb62f47eba14a40f503cfd"
+      "contentHash": "2c85af2a59b9fa30acda28fa171c46f9856079c19a8a08b296c997a537993440"
     },
     {
       "id": "SAL-INVOICE-004",
       "family": "FEAT",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "sourceCommit": "6fc8c5a82d6d3d8257c46eadb05bb9825b2ec55c",
       "provenance": {
         "registry": "docs/requirements/features/sal.features.yaml",
         "rowHash": "5e9e627857ed1397"
@@ -3822,6 +4703,42 @@
         {
           "type": "covers",
           "target": "TC-SAL-0009"
+        },
+        {
+          "type": "covers",
+          "target": "TC-SAL-0018"
+        },
+        {
+          "type": "covers",
+          "target": "TC-SAL-0025"
+        },
+        {
+          "type": "covers",
+          "target": "TC-SAL-0026"
+        },
+        {
+          "type": "covers",
+          "target": "TC-SAL-0041"
+        },
+        {
+          "type": "covers",
+          "target": "TC-SAL-0042"
+        },
+        {
+          "type": "covers",
+          "target": "TC-SAL-0043"
+        },
+        {
+          "type": "covers",
+          "target": "TC-SAL-0061"
+        },
+        {
+          "type": "covers",
+          "target": "TC-SAL-0062"
+        },
+        {
+          "type": "covers",
+          "target": "TC-SAL-0067"
         }
       ],
       "payload": {
@@ -3829,13 +4746,13 @@
         "status": "accepted",
         "acceptance": "发票派生状态与收款核销联动正确"
       },
-      "contentHash": "f3a4ae3b4b3be73c11e4577d4b14362cddf8746497ccb9c8ef28651bfa3667eb"
+      "contentHash": "3251437a9b8a28c6022785d1779e7ed55a7ffc38c0e5de21fe4b34cdd60d8d7f"
     },
     {
       "id": "SAL-ORDER-002",
       "family": "FEAT",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "sourceCommit": "6fc8c5a82d6d3d8257c46eadb05bb9825b2ec55c",
       "provenance": {
         "registry": "docs/requirements/features/sal.features.yaml",
         "rowHash": "d2544d0cc8023e27"
@@ -3864,6 +4781,66 @@
         {
           "type": "covers",
           "target": "TC-SAL-0012"
+        },
+        {
+          "type": "covers",
+          "target": "TC-SAL-0014"
+        },
+        {
+          "type": "covers",
+          "target": "TC-SAL-0015"
+        },
+        {
+          "type": "covers",
+          "target": "TC-SAL-0016"
+        },
+        {
+          "type": "covers",
+          "target": "TC-SAL-0019"
+        },
+        {
+          "type": "covers",
+          "target": "TC-SAL-0020"
+        },
+        {
+          "type": "covers",
+          "target": "TC-SAL-0024"
+        },
+        {
+          "type": "covers",
+          "target": "TC-SAL-0027"
+        },
+        {
+          "type": "covers",
+          "target": "TC-SAL-0028"
+        },
+        {
+          "type": "covers",
+          "target": "TC-SAL-0029"
+        },
+        {
+          "type": "covers",
+          "target": "TC-SAL-0030"
+        },
+        {
+          "type": "covers",
+          "target": "TC-SAL-0031"
+        },
+        {
+          "type": "covers",
+          "target": "TC-SAL-0054"
+        },
+        {
+          "type": "covers",
+          "target": "TC-SAL-0057"
+        },
+        {
+          "type": "covers",
+          "target": "TC-SAL-0058"
+        },
+        {
+          "type": "covers",
+          "target": "TC-SAL-0059"
         }
       ],
       "payload": {
@@ -3871,13 +4848,13 @@
         "status": "accepted",
         "acceptance": "销售订单 CRUD 与审批-发货-开票链路可用"
       },
-      "contentHash": "61be3177f4871e76aee2e11fd17aa5dfcacf72aedcca3e1b2b299f87a6828b44"
+      "contentHash": "c1310d6e4bab82aedda9e84d85cfb7b2a381715f656865b99533d2b929d96c2e"
     },
     {
       "id": "SAL-PRICE-009",
       "family": "FEAT",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "sourceCommit": "6fc8c5a82d6d3d8257c46eadb05bb9825b2ec55c",
       "provenance": {
         "registry": "docs/requirements/features/sal.features.yaml",
         "rowHash": "bbe5d30ee3f375c0"
@@ -3886,19 +4863,40 @@
         "registry": "docs/requirements/features/sal.features.yaml#SAL-PRICE-009",
         "ownerDoc": "docs/design/sales/use-cases.md"
       },
-      "typedLinks": [],
+      "typedLinks": [
+        {
+          "type": "covers",
+          "target": "TC-SAL-0034"
+        },
+        {
+          "type": "covers",
+          "target": "TC-SAL-0035"
+        },
+        {
+          "type": "covers",
+          "target": "TC-SAL-0037"
+        },
+        {
+          "type": "covers",
+          "target": "TC-SAL-0038"
+        },
+        {
+          "type": "covers",
+          "target": "TC-SAL-0070"
+        }
+      ],
       "payload": {
         "title": "销售价格管理",
         "status": "accepted",
         "acceptance": "价格策略生效于订单取价"
       },
-      "contentHash": "b8f66fc25335e8e48900b45c61d5e88b6b7494c71884c4fd63bffb0522b1c485"
+      "contentHash": "817de9a0ebd5e6d6992824878507d2b9c01fb1e685fbac5b282790cb6c5ff388"
     },
     {
       "id": "SAL-QUOTATION-001",
       "family": "FEAT",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "sourceCommit": "6fc8c5a82d6d3d8257c46eadb05bb9825b2ec55c",
       "provenance": {
         "registry": "docs/requirements/features/sal.features.yaml",
         "rowHash": "e089bc072bebcb56"
@@ -3915,6 +4913,22 @@
         {
           "type": "covers",
           "target": "TC-SAL-0004"
+        },
+        {
+          "type": "covers",
+          "target": "TC-SAL-0039"
+        },
+        {
+          "type": "covers",
+          "target": "TC-SAL-0040"
+        },
+        {
+          "type": "covers",
+          "target": "TC-SAL-0065"
+        },
+        {
+          "type": "covers",
+          "target": "TC-SAL-0066"
         }
       ],
       "payload": {
@@ -3922,13 +4936,13 @@
         "status": "accepted",
         "acceptance": "报价单全生命周期可管理并转销售订单"
       },
-      "contentHash": "68ba96132e644bb9224a475a6e38fc84c19c64ebc979e029cc62bc89cfc7b5c7"
+      "contentHash": "48c47aa66414a9b2f3b8d35db8b268fe1b466856504cc7abb01d28dae649191b"
     },
     {
       "id": "SAL-RETURN-005",
       "family": "FEAT",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "sourceCommit": "6fc8c5a82d6d3d8257c46eadb05bb9825b2ec55c",
       "provenance": {
         "registry": "docs/requirements/features/sal.features.yaml",
         "rowHash": "4f51357f5ed640fa"
@@ -3945,6 +4959,46 @@
         {
           "type": "covers",
           "target": "TC-SAL-0002"
+        },
+        {
+          "type": "covers",
+          "target": "TC-SAL-0044"
+        },
+        {
+          "type": "covers",
+          "target": "TC-SAL-0045"
+        },
+        {
+          "type": "covers",
+          "target": "TC-SAL-0046"
+        },
+        {
+          "type": "covers",
+          "target": "TC-SAL-0047"
+        },
+        {
+          "type": "covers",
+          "target": "TC-SAL-0048"
+        },
+        {
+          "type": "covers",
+          "target": "TC-SAL-0049"
+        },
+        {
+          "type": "covers",
+          "target": "TC-SAL-0050"
+        },
+        {
+          "type": "covers",
+          "target": "TC-SAL-0051"
+        },
+        {
+          "type": "covers",
+          "target": "TC-SAL-0053"
+        },
+        {
+          "type": "covers",
+          "target": "TC-SAL-0068"
         }
       ],
       "payload": {
@@ -3952,13 +5006,13 @@
         "status": "accepted",
         "acceptance": "已开票退货退款流程走通并反向入库"
       },
-      "contentHash": "0b29b4396f32c884b3dd781dac669eeaa491b60fab840030c8e821b7b6fd63bc"
+      "contentHash": "8246a5c941d39d713fb99c13d2e57a1162b314fec3ee8ab187f221f08f9698b2"
     },
     {
       "id": "SAL-SHIPMENT-003",
       "family": "FEAT",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "sourceCommit": "6fc8c5a82d6d3d8257c46eadb05bb9825b2ec55c",
       "provenance": {
         "registry": "docs/requirements/features/sal.features.yaml",
         "rowHash": "c14c98254a1d715b"
@@ -3971,6 +5025,26 @@
         {
           "type": "covers",
           "target": "TC-SAL-0008"
+        },
+        {
+          "type": "covers",
+          "target": "TC-SAL-0017"
+        },
+        {
+          "type": "covers",
+          "target": "TC-SAL-0021"
+        },
+        {
+          "type": "covers",
+          "target": "TC-SAL-0022"
+        },
+        {
+          "type": "covers",
+          "target": "TC-SAL-0023"
+        },
+        {
+          "type": "covers",
+          "target": "TC-SAL-0060"
         }
       ],
       "payload": {
@@ -3978,13 +5052,13 @@
         "status": "accepted",
         "acceptance": "出库扣减可用量，可用量不足走审核回滚路径"
       },
-      "contentHash": "4f8188d74c47996a2fdcbe05317077891d8874641b9afa50000b467f9bec3276"
+      "contentHash": "572dab1b40b4e610253a291f9374ac885ca56b869b945baf556d5501e367b7ac"
     },
     {
       "id": "SAL-STATE-006",
       "family": "FEAT",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "sourceCommit": "6fc8c5a82d6d3d8257c46eadb05bb9825b2ec55c",
       "provenance": {
         "registry": "docs/requirements/features/sal.features.yaml",
         "rowHash": "f8198430d3fedcad"
@@ -4001,6 +5075,18 @@
         {
           "type": "covers",
           "target": "TC-SAL-0011"
+        },
+        {
+          "type": "covers",
+          "target": "TC-SAL-0063"
+        },
+        {
+          "type": "covers",
+          "target": "TC-SAL-0064"
+        },
+        {
+          "type": "covers",
+          "target": "TC-SAL-0069"
         }
       ],
       "payload": {
@@ -4008,13 +5094,13 @@
         "status": "accepted",
         "acceptance": "状态机全场景（happy path / 可用量不足 / 退货退款）覆盖"
       },
-      "contentHash": "455d96a245a3b452e77d4cacdd6b51bda5b6fd9d3a1ef52f8d6e39fdb45ae2a6"
+      "contentHash": "b80c93dd7285e29244a64ceff2d6bb8e0420c0dacc6ce4ac94c8c5457319b545"
     },
     {
       "id": "SAL-USECASE-007",
       "family": "FEAT",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "sourceCommit": "6fc8c5a82d6d3d8257c46eadb05bb9825b2ec55c",
       "provenance": {
         "registry": "docs/requirements/features/sal.features.yaml",
         "rowHash": "be603c5a6b4ee7f5"
@@ -4023,19 +5109,36 @@
         "registry": "docs/requirements/features/sal.features.yaml#SAL-USECASE-007",
         "ownerDoc": "docs/design/sales/use-cases.md"
       },
-      "typedLinks": [],
+      "typedLinks": [
+        {
+          "type": "covers",
+          "target": "TC-SAL-0032"
+        },
+        {
+          "type": "covers",
+          "target": "TC-SAL-0033"
+        },
+        {
+          "type": "covers",
+          "target": "TC-SAL-0036"
+        },
+        {
+          "type": "covers",
+          "target": "TC-SAL-0052"
+        }
+      ],
       "payload": {
         "title": "销售域用例规格",
         "status": "deprecated",
         "acceptance": "UC-SAL 用例逐条可执行验收"
       },
-      "contentHash": "13d8e3a8cf5d6f75319ee2c728d7240e0deaf6453d1ee496ea96cf5b1b6f6e60"
+      "contentHash": "8e69c90950bcf04017578a5c0605d2d4716a73728b4137d2c200472224b9c9e0"
     },
     {
       "id": "SAL-WIZARD-010",
       "family": "FEAT",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "sourceCommit": "6fc8c5a82d6d3d8257c46eadb05bb9825b2ec55c",
       "provenance": {
         "registry": "docs/requirements/features/sal.features.yaml",
         "rowHash": "3488ec0b69b16fa4"
@@ -4055,7 +5158,7 @@
         "status": "deprecated",
         "acceptance": "CPQ 向导选品-报价-下单链路可用"
       },
-      "contentHash": "72f40cc9d5525a1362b308df01486de5eafb64e5690fef0df737092387f106c3"
+      "contentHash": "00e832c81ddc02952d7afc260bd4cb331ba6dba66d304e1f9f228e77986997f6"
     }
   ]
 }

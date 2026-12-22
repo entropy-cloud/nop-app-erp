@@ -1,4 +1,6 @@
 package app.erp.fin.service.posting;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.fin.dao.api.IErpFinGlMappingResolver;
 import app.erp.fin.dao.dto.GlMappingDimensions;
@@ -31,6 +33,8 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-FIN-0128")
+@Feature("FIN-POSTING-002")
 public class TestErpFinGlMappingResolver extends JunitAutoTestCase {
 
     static final String BT = "AP_INVOICE";

@@ -1,4 +1,6 @@
 package app.erp.fin.service.posting;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import io.micrometer.core.instrument.Counter;
 import io.micrometer.core.instrument.MeterRegistry;
@@ -23,6 +25,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  *
  * <p>不依赖 IoC 容器——直接 {@code new ErpFinPostingMetrics(SimpleMeterRegistry)} 验证 SPI 接入语义。
  */
+@TestCase("TC-FIN-0137")
+@Feature("FIN-POSTING-002")
 public class TestErpFinPostingMetricsUnit {
 
     @Test

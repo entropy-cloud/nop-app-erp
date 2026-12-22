@@ -1,4 +1,6 @@
 package app.erp.sal.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.md.dao.entity.ErpMdMaterial;
 import app.erp.sal.dao.entity.ErpSalOrder;
@@ -26,6 +28,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * <p>覆盖：PERCENT_DISCOUNT 行级、AMOUNT_OFF 头级满减、GIFT 买赠、PRICE_OVERRIDE 覆盖、
  * stackable 叠加、非叠加排他、期间外不匹配、优先级。
  */
+@TestCase("TC-SAL-0038")
+@Feature("SAL-PRICE-009")
 public class TestErpSalPricingRuleEngine extends BaseTestCase {
 
     private final ErpSalPricingRuleEngine engine = new ErpSalPricingRuleEngine();

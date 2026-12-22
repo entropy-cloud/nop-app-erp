@@ -1,4 +1,6 @@
 package app.erp.fin.service.entity;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.fin.dao.ErpFinBusinessType;
 import app.erp.fin.dao.entity.ErpFinAccountingPeriod;
@@ -42,6 +44,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE,
         testConfigFile = "classpath:annual-close-test.yaml")
+@TestCase("TC-FIN-0084")
+@Feature("FIN-CLOSE-005")
 public class TestErpFinClosingMultiSchema extends PeriodCloseTestSupport {
 
     private static final String PRIMARY_SCHEMA_ID = "8001";   // FINANCIAL 主账套（isPropagate=true）

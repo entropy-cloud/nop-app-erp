@@ -1,4 +1,6 @@
 package app.erp.fin.service.entity;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.fin.biz.IErpFinPostingExceptionBiz;
 import app.erp.fin.biz.IErpFinVoucherBiz;
@@ -49,6 +51,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-FIN-0098")
+@Feature("FIN-POSTING-002")
 public class TestErpFinPostingMetrics extends JunitAutoTestCase {
     private static final IServiceContext CTX = new ServiceContextImpl();
 

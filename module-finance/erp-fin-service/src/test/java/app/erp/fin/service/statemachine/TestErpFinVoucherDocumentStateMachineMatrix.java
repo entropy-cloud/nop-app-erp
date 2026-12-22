@@ -1,4 +1,6 @@
 package app.erp.fin.service.statemachine;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.fin.service.ErpFinConstants;
 import app.erp.fin.service.ErpFinErrors;
@@ -35,6 +37,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  *
  * <p>Bean 严格无状态，直接 {@code new} 实例化测试，无需 IoC 容器。
  */
+@TestCase("TC-FIN-0168")
+@Feature("FIN-STATE-011")
 public class TestErpFinVoucherDocumentStateMachineMatrix {
 
     private static final List<String> ALL_DICT_STATUSES = Arrays.asList(

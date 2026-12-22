@@ -1,4 +1,6 @@
 package app.erp.fin.service.posting;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.common.test.FaultInjectionStubs;
 import app.erp.fin.dao.ErpFinBusinessType;
@@ -29,6 +31,8 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
  * <p>纯单元测试：{@code orgId=null} 使 {@code AcctSchemaResolver.resolvePrimarySchemaId} 直接返回 null
  *（不触及 {@code daoProvider}），{@code NOTES_RECEIVABLE_RECEIVED}（非 DISCOUNTED）跳过 {@code loadDiscount}。
  */
+@TestCase("TC-FIN-0144")
+@Feature("FIN-POSTING-002")
 public class TestFinPostingFaultInjection {
 
     @Test

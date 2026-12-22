@@ -1,4 +1,6 @@
 package app.erp.md.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.md.dao.entity.ErpMdPartner;
 import io.nop.api.core.annotations.autotest.NopTestConfig;
@@ -36,6 +38,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE,
         testBeansFile = "/erp/md/beans/test-partner-reference-checker.beans.xml")
+@TestCase("TC-MD-0019")
+@Feature("MD-PARTY-008")
 public class TestErpMdPartnerBiz extends JunitAutoTestCase {
 
     @Inject

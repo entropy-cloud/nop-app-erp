@@ -1,4 +1,6 @@
 package app.erp.md.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.md.dao.entity.ErpMdMaterial;
 import app.erp.md.dao.entity.ErpMdMaterialSku;
@@ -40,6 +42,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-MD-0025")
+@Feature("MD-SKU-004")
 public class TestErpMdSkuServices extends JunitAutoTestCase {
 
     static final String UOM_BOTTLE = "8001";   // 瓶（基本单位）

@@ -1,4 +1,6 @@
 package app.erp.md.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.md.biz.IErpMdOrganizationBiz;
 import app.erp.md.dao.entity.ErpMdEmployee;
@@ -29,6 +31,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-MD-0018")
+@Feature("MD-PARTY-008")
 public class TestErpMdOrganizationBiz extends JunitAutoTestCase {
 
     private static final IServiceContext CTX = new ServiceContextImpl();

@@ -1,4 +1,6 @@
 package app.erp.fin.service.entity;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.fin.service.processor.ErpFinVoucherTemplateRenderTemplateProcessor;
 import io.nop.api.core.exceptions.NopException;
@@ -23,6 +25,8 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
  *   <li>错误处理：除零 / 未定义变量 / 非白名单字符 / 括号不匹配。</li>
  * </ul>
  */
+@TestCase("TC-FIN-0107")
+@Feature("FIN-VOUCHER-001")
 public class TestErpFinVoucherTemplateExpr {
 
     private static BigDecimal eval(String expr, Map<String, Object> ctx) {

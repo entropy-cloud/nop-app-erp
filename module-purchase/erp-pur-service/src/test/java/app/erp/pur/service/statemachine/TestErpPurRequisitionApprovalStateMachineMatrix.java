@@ -1,4 +1,6 @@
 package app.erp.pur.service.statemachine;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.pur.dao.constants.ErpPurDocStatus;
 import app.erp.pur.service.ErpPurErrors;
@@ -21,6 +23,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * <p>针对 {@link ErpPurRequisitionApprovalStateMachine} Bean 的纯矩阵完备性遍历（不经 BizModel 入口）。
  * 矩阵与 {@code TestErpPurOrderApprovalStateMachineMatrix} 同构（共享 dict + 同 5 动作）。
  */
+@TestCase("TC-PUR-0076")
+@Feature("PUR-SOURCING-004")
 public class TestErpPurRequisitionApprovalStateMachineMatrix {
 
     private final ErpPurRequisitionApprovalStateMachine sm = new ErpPurRequisitionApprovalStateMachine();

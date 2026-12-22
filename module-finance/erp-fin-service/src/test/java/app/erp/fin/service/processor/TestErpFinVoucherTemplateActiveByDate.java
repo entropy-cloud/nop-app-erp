@@ -1,4 +1,6 @@
 package app.erp.fin.service.processor;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.common.test.ThreadLocalFrozenClock;
 import app.erp.fin.dao.entity.ErpFinVoucherTemplate;
@@ -45,6 +47,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-FIN-0148")
+@Feature("FIN-VOUCHER-001")
 public class TestErpFinVoucherTemplateActiveByDate extends JunitBaseTestCase {
 
     private static final LocalDate FROZEN = LocalDate.of(2026, 7, 17);

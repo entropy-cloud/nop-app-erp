@@ -1,4 +1,6 @@
 package app.erp.pur.service.dashboard;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.fin.dao.entity.ErpFinArApItem;
 import app.erp.fin.service.ErpFinConstants;
@@ -40,6 +42,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-PUR-0063")
+@Feature("PUR-DASHBOARD-001")
 public class TestErpPurDashboard extends JunitAutoTestCase {
 
     @RegisterExtension

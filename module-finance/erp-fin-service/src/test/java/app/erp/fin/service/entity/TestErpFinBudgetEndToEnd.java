@@ -1,4 +1,6 @@
 package app.erp.fin.service.entity;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.fin.biz.IErpFinBudgetControlBiz;
 import app.erp.fin.biz.IErpFinBudgetLineBiz;
@@ -52,6 +54,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE,
         testConfigFile = "classpath:budget-test.yaml")
+@TestCase("TC-FIN-0080")
+@Feature("FIN-BUDGET-013")
 public class TestErpFinBudgetEndToEnd extends JunitAutoTestCase {
 
     private static final IServiceContext CTX = new ServiceContextImpl();

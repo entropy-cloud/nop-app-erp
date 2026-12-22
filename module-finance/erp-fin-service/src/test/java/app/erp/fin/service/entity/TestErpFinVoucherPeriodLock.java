@@ -1,4 +1,6 @@
 package app.erp.fin.service.entity;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.fin.biz.IErpFinVoucherBiz;
 import app.erp.fin.dao.entity.ErpFinAccountingPeriod;
@@ -30,6 +32,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE,
         testConfigFile = "classpath:period-close-end-to-end-test.yaml")
+@TestCase("TC-FIN-0104")
+@Feature("FIN-CLOSE-005")
 public class TestErpFinVoucherPeriodLock extends PeriodCloseTestSupport {
 
     @Inject

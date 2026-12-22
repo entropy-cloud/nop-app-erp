@@ -1,4 +1,6 @@
 package app.erp.pur.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.fin.biz.IErpFinBudgetScenarioBiz;
 import app.erp.fin.dao.entity.ErpFinAccountingPeriod;
@@ -48,6 +50,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE,
         testConfigFile = "classpath:budget-control-test.yaml")
+@TestCase("TC-PUR-0016")
+@Feature("PUR-ORDER-007")
 public class TestErpPurBudgetControlIntegration extends JunitAutoTestCase {
 
     private static final IServiceContext CTX = new ServiceContextImpl();

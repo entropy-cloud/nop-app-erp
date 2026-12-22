@@ -1,4 +1,6 @@
 package app.erp.pur.service.processor;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.pur.dao.entity.ErpPurOrder;
 import app.erp.pur.service.ErpPurConstants;
@@ -27,6 +29,8 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-PUR-0067")
+@Feature("PUR-INVOICE-008")
 public class TestErpPurAggregationLock extends JunitAutoTestCase {
 
     static final String ORG_ID = "1901";

@@ -1,4 +1,6 @@
 package app.erp.fin.service.posting;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.fin.dao.ErpFinBusinessType;
 import app.erp.fin.dao.PostingEvent;
@@ -23,6 +25,8 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
  * BankReconAdjAcctDocProvider 已在 A1 接入（4 键），本测试仅复核新增 5 Provider。
  * 命中/fallback/strict 三路径由 resolver 承担（{@code TestErpFinGlMappingResolver}）。
  */
+@TestCase("TC-FIN-0118")
+@Feature("FIN-POSTING-002")
 public class TestErpFinAcctDocProviderAccountKey extends BaseTestCase {
 
     private static final BigDecimal AMT = new BigDecimal("100");

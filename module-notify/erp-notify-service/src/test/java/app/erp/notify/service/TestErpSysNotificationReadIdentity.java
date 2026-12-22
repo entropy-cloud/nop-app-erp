@@ -1,4 +1,6 @@
 package app.erp.notify.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.notify.dao.entity.ErpSysNotification;
 import io.nop.api.core.annotations.autotest.NopTestConfig;
@@ -32,6 +34,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-NOTIFY-0006")
+@Feature("NOTIFY-NOTIFICATION-001")
 public class TestErpSysNotificationReadIdentity extends JunitAutoTestCase {
 
     static final String USER_A = "read-identity-user-a";

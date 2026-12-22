@@ -1,4 +1,6 @@
 package app.erp.fin.service.posting;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.fin.dao.ErpFinBusinessType;
 import app.erp.fin.dao.PostingEvent;
@@ -20,6 +22,8 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
  *
  * <p>纯单元测试（不启动 IoC 容器），直接构造 Registry + 桩 Provider。
  */
+@TestCase("TC-FIN-0119")
+@Feature("FIN-POSTING-002")
 public class TestErpFinAcctDocRegistry {
 
     private static class DomainProvider implements IErpFinAcctDocProvider {

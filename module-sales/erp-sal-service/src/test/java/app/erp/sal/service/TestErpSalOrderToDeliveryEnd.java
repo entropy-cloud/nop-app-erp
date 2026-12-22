@@ -1,4 +1,6 @@
 package app.erp.sal.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.fin.dao.entity.ErpFinAccountingPeriod;
 import app.erp.fin.dao.entity.ErpFinVoucher;
@@ -49,6 +51,8 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-SAL-0033")
+@Feature("SAL-USECASE-007")
 public class TestErpSalOrderToDeliveryEnd extends JunitAutoTestCase {
 
     static final String ORG_ID = "1301";

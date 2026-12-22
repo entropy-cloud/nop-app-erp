@@ -1,4 +1,6 @@
 package app.erp.sal.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.fin.dao.ErpFinBusinessType;
 import app.erp.fin.dao.PostingEvent;
@@ -22,6 +24,8 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
  * {@code TestErpFinGlMappingResolver} 8 场景 + {@code TestErpPurInvoicePosting.testGlMappingRuleOverrideChangesSubjectCode}
  * 端到端；接入链路与试点一致），本测试聚焦「Provider 已为所有 fact 设置 accountKey 使 resolver 可达」。
  */
+@TestCase("TC-SAL-0015")
+@Feature("SAL-ORDER-002")
 public class TestErpSalAcctDocProviderAccountKey extends BaseTestCase {
 
     private final SalAcctDocProvider provider = new SalAcctDocProvider();

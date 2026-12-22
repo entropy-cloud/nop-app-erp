@@ -1,4 +1,6 @@
 package app.erp.pur.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.md.dao.entity.ErpMdMaterialSku;
 import app.erp.pur.dao.entity.ErpPurOrder;
@@ -30,6 +32,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-PUR-0059")
+@Feature("PUR-SUPPLIER-006")
 public class TestErpPurSkuReferenceChecker extends JunitAutoTestCase {
 
     static final String SUPPLIER_ID = "9101";

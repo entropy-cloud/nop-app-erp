@@ -1,4 +1,6 @@
 package app.erp.fin.service.entity;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.fin.dao.entity.ErpFinVoucher;
 import app.erp.fin.service.ErpFinConstants;
@@ -32,6 +34,8 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-FIN-0103")
+@Feature("FIN-VOUCHER-001")
 public class TestErpFinVoucherBalanceAndSchemaFilter extends PeriodCloseTestSupport {
 
     @Inject

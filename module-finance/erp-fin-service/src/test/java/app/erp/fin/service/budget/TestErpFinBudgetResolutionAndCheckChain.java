@@ -1,4 +1,6 @@
 package app.erp.fin.service.budget;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.fin.biz.IErpFinBudgetCommitmentBiz;
 import app.erp.fin.biz.IErpFinBudgetControlBiz;
@@ -55,6 +57,8 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE,
         testConfigFile = "classpath:budget-f319-test.yaml")
+@TestCase("TC-FIN-0068")
+@Feature("FIN-BUDGET-013")
 public class TestErpFinBudgetResolutionAndCheckChain extends JunitAutoTestCase {
 
     private static final IServiceContext CTX = new ServiceContextImpl();

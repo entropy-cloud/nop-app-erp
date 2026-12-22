@@ -1,4 +1,6 @@
 package app.erp.notify.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.notify.dao.entity.ErpSysNotification;
 import app.erp.notify.dao.entity.ErpSysNotificationTemplate;
@@ -40,6 +42,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-NOTIFY-0008")
+@Feature("NOTIFY-NOTIFICATION-001")
 public class TestErpSysNotificationSeedTemplates extends JunitAutoTestCase {
 
     static final String FINANCE_USER = "seed-finance-user";

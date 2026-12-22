@@ -1,4 +1,6 @@
 package app.erp.pur.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.common.service.ErpCommonErrors;
 import app.erp.pur.dao.entity.ErpPurInvoice;
@@ -32,6 +34,8 @@ import static org.junit.jupiter.api.Assertions.assertNotEquals;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-PUR-0018")
+@Feature("PUR-ORDER-007")
 public class TestErpPurCrudStatusLock extends JunitAutoTestCase {
 
     @Inject

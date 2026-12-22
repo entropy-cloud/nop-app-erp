@@ -1,4 +1,6 @@
 package app.erp.pur.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.md.dao.entity.ErpMdPartner;
 import app.erp.pur.dao.entity.ErpPurInvoice;
@@ -33,6 +35,8 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-PUR-0020")
+@Feature("PUR-INVOICE-008")
 public class TestErpPurInvoiceApproval extends JunitAutoTestCase {
 
     static final String ORG_ID = "1101";

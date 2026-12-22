@@ -1,4 +1,6 @@
 package app.erp.fin.service.entity;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.fin.dao.ErpFinBusinessType;
 import app.erp.fin.dao.entity.ErpFinAccountingPeriod;
@@ -42,6 +44,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE,
         testConfigFile = "classpath:exchange-revaluation-test.yaml")
+@TestCase("TC-FIN-0087")
+@Feature("FIN-TREASURY-007")
 public class TestErpFinExchangeRevaluation extends JunitAutoTestCase {
 
     private static final IServiceContext CTX = new ServiceContextImpl();

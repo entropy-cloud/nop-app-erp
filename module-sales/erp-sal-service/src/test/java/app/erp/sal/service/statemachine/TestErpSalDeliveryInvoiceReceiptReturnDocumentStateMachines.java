@@ -1,4 +1,6 @@
 package app.erp.sal.service.statemachine;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.sal.dao.constants.ErpSalDocStatus;
 import app.erp.sal.service.ErpSalErrors;
@@ -37,6 +39,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * <p>ACTIVE 为 dict 存在但无生产 writer 的死状态（同 Order/Quotation 裁定），cancel 对 ACTIVE 合法（非终态放行）。
  * Bean 严格无状态，直接 {@code new} 实例化测试，无需 IoC 容器。
  */
+@TestCase("TC-SAL-0061")
+@Feature("SAL-INVOICE-004")
 public class TestErpSalDeliveryInvoiceReceiptReturnDocumentStateMachines {
 
     /** 把 4 个同构 Bean 的方法统一适配，复用同一断言套件。 */

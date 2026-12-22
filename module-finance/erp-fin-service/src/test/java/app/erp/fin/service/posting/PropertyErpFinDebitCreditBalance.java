@@ -1,4 +1,6 @@
 package app.erp.fin.service.posting;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.fin.service.ErpFinConstants;
 import io.nop.api.core.exceptions.NopException;
@@ -45,6 +47,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  *
  * <p><b>种子固定</b>（设计文档 §8 C-1 + R7）：每 {@code @Property} 经 {@code seed} 固化，CI 确定性可复现，消除 flaky。
  */
+@TestCase("TC-FIN-0116")
+@Feature("FIN-POSTING-002")
 class PropertyErpFinDebitCreditBalance {
 
     private static final BigDecimal MAX_AMOUNT = new BigDecimal("1000000000");

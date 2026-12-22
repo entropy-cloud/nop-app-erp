@@ -1,4 +1,6 @@
 package app.erp.fin.service.entity;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.fin.biz.IErpFinCashForecastBiz;
 import app.erp.fin.dao.entity.ErpFinArApItem;
@@ -35,6 +37,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-FIN-0083")
+@Feature("FIN-TREASURY-007")
 public class TestErpFinCashForecastRefresh extends JunitAutoTestCase {
 
     private static final IServiceContext CTX = new ServiceContextImpl();

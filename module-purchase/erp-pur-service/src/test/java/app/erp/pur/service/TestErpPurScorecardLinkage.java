@@ -1,4 +1,6 @@
 package app.erp.pur.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.md.dao.entity.ErpMdSupplierApproval;
 import app.erp.pur.dao.entity.ErpPurQuotation;
@@ -43,6 +45,8 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-PUR-0057")
+@Feature("PUR-SUPPLIER-006")
 public class TestErpPurScorecardLinkage extends JunitAutoTestCase {
 
     @Inject

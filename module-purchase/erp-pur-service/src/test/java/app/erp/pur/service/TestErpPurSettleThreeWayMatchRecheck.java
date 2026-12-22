@@ -1,4 +1,6 @@
 package app.erp.pur.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.md.dao.entity.ErpMdPartner;
 import app.erp.pur.dao.entity.ErpPurInvoice;
@@ -54,6 +56,8 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE,
         testConfigFile = "classpath:settle-recheck-test.yaml")
+@TestCase("TC-PUR-0058")
+@Feature("PUR-INVOICE-008")
 public class TestErpPurSettleThreeWayMatchRecheck extends JunitAutoTestCase {
 
     static final String ORG_ID = "1601";

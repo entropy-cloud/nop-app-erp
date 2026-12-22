@@ -1,4 +1,6 @@
 package app.erp.sal.service.statemachine;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.sal.service.ErpSalErrors;
 import app.erp.sal.dao.constants.ErpSalDocStatus;
@@ -20,6 +22,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  *
  * <p>针对 {@link ErpSalReceiptApprovalStateMachine} Bean 的纯矩阵完备性遍历。Bean 严格无状态，直接 {@code new} 测试。
  */
+@TestCase("TC-SAL-0067")
+@Feature("SAL-INVOICE-004")
 public class TestErpSalReceiptApprovalStateMachineMatrix {
 
     private final ErpSalReceiptApprovalStateMachine sm = new ErpSalReceiptApprovalStateMachine();

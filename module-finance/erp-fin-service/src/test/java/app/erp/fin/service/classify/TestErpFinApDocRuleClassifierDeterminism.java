@@ -1,4 +1,6 @@
 package app.erp.fin.service.classify;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.fin.dao.entity.ErpFinApDocument;
 import app.erp.fin.service.ErpFinConfigs;
@@ -49,6 +51,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-FIN-0071")
+@Feature("FIN-POSTING-002")
 public class TestErpFinApDocRuleClassifierDeterminism extends JunitAutoTestCase {
 
     private static final IServiceContext CTX = new ServiceContextImpl();

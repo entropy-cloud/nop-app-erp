@@ -1,4 +1,6 @@
 package app.erp.fin.service.entity;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.fin.biz.IErpFinBadDebtBiz;
 import app.erp.fin.dao.ErpFinBusinessType;
@@ -54,6 +56,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE,
         testConfigFile = "classpath:bad-debt-test.yaml")
+@TestCase("TC-FIN-0077")
+@Feature("FIN-BADDEBT-004")
 public class TestErpFinBadDebtReversal extends JunitAutoTestCase {
 
     // 冻结时钟硬化（plan 2026-08-01-1357-1 Phase 4 A 组）：seedOpenPeriodCurrentMonth 与

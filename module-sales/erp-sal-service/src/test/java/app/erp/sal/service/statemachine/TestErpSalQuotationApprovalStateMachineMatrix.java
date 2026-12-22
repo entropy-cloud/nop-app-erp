@@ -1,4 +1,6 @@
 package app.erp.sal.service.statemachine;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.sal.service.ErpSalErrors;
 import app.erp.sal.dao.constants.ErpSalDocStatus;
@@ -25,6 +27,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  *
  * <p>Bean 严格无状态，直接 {@code new} 实例化测试，无需 IoC 容器。
  */
+@TestCase("TC-SAL-0065")
+@Feature("SAL-QUOTATION-001")
 public class TestErpSalQuotationApprovalStateMachineMatrix {
 
     private final ErpSalQuotationApprovalStateMachine sm = new ErpSalQuotationApprovalStateMachine();

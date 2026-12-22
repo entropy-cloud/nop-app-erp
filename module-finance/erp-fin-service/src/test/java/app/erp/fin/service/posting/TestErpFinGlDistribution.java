@@ -1,4 +1,6 @@
 package app.erp.fin.service.posting;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.fin.biz.IErpFinVoucherBiz;
 import app.erp.fin.dao.ErpFinBusinessType;
@@ -57,6 +59,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE,
         testBeansFile = "/erp/fin/beans/test-gl-distribution.beans.xml")
+@TestCase("TC-FIN-0127")
+@Feature("FIN-POSTING-002")
 public class TestErpFinGlDistribution extends JunitAutoTestCase {
     private static final IServiceContext CTX = new ServiceContextImpl();
 

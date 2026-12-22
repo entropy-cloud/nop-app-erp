@@ -1,4 +1,6 @@
 package app.erp.fin.service.entity;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.fin.biz.IErpFinAccountingPeriodBiz;
 import app.erp.fin.dao.PeriodPreCheckReport;
@@ -33,6 +35,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-FIN-0095")
+@Feature("FIN-CLOSE-005")
 public class TestErpFinPeriodPreCheck extends JunitAutoTestCase {
 
     private static final IServiceContext CTX = new ServiceContextImpl();

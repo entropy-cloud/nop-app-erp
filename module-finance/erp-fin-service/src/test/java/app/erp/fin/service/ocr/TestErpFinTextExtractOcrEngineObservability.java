@@ -1,4 +1,6 @@
 package app.erp.fin.service.ocr;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.fin.service.ErpFinConfigs;
 import ch.qos.logback.classic.Logger;
@@ -33,6 +35,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  *   <li>数字 PDF / txt 正常抽取回归（上限与日志不改变合法路径行为）。</li>
  * </ul>
  */
+@TestCase("TC-FIN-0112")
+@Feature("FIN-REPORT-012")
 public class TestErpFinTextExtractOcrEngineObservability extends BaseTestCase {
 
     private final ErpFinTextExtractOcrEngine engine = new ErpFinTextExtractOcrEngine();

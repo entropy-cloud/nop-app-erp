@@ -1,4 +1,6 @@
 package app.erp.pur.service.statemachine;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.pur.dao.constants.ErpPurDocStatus;
 import app.erp.pur.service.ErpPurErrors;
@@ -35,6 +37,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  *
  * <p>Bean 严格无状态，直接 {@code new} 实例化测试，无需 IoC 容器。
  */
+@TestCase("TC-PUR-0071")
+@Feature("PUR-INVOICE-008")
 public class TestErpPurPaymentApprovalStateMachineMatrix {
 
     private static final List<String> ALL_APPROVE_STATUSES = Arrays.asList(

@@ -1,4 +1,6 @@
 package app.erp.sal.service.posting;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.fin.service.posting.VoucherReversedEvent;
 import app.erp.sal.dao.entity.ErpSalDelivery;
@@ -41,6 +43,8 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-SAL-0059")
+@Feature("SAL-ORDER-002")
 public class TestSalReversalListenerRollback extends JunitAutoTestCase {
 
     private static final IServiceContext CTX = new ServiceContextImpl();

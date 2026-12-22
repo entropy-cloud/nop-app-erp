@@ -1,4 +1,6 @@
 package app.erp.md.service.daterange;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.md.dao.daterange.IDateRange;
 import io.nop.api.core.exceptions.ErrorCode;
@@ -31,6 +33,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  *
  * <p>纯函数 helper 无需 IoC 容器，直接 JUnit 测试（不入 JunitAutoTestCase 管道）。
  */
+@TestCase("TC-MD-0031")
+@Feature("MD-MATERIAL-005")
 public class TestErpDateRanges {
 
     // ---------- 测试用 IDateRange 实现 ----------

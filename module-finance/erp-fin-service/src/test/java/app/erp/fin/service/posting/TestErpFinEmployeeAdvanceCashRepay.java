@@ -1,4 +1,6 @@
 package app.erp.fin.service.posting;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.fin.biz.IErpFinEmployeeAdvanceBiz;
 import app.erp.fin.dao.ErpFinBusinessType;
@@ -63,6 +65,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-FIN-0121")
+@Feature("FIN-POSTING-002")
 public class TestErpFinEmployeeAdvanceCashRepay extends JunitAutoTestCase {
 
     // cashRepay 过账 voucherDate 读 CoreMetrics.today()，冻结到 fin 参考日使 seed 期间与过账同源、

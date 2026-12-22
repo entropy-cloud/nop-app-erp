@@ -1,4 +1,6 @@
 package app.erp.sal.service.support;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.sal.dao.entity.ErpSalPriceListLine;
 import org.junit.jupiter.api.Test;
@@ -14,6 +16,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * skuId 专属命中 > materialId 通用命中 > 更窄数量阶梯（minQuantity 更大）> validFrom 更晚 > id 兜底。
  * 修复原 matchLine 取 DB 返回序第一条的不确定性。
  */
+@TestCase("TC-SAL-0070")
+@Feature("SAL-PRICE-009")
 public class TestErpSalPriceLineDeterminism {
 
     private final ErpSalCustomerPriceResolver resolver = new ErpSalCustomerPriceResolver();

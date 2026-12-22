@@ -1,4 +1,6 @@
 package app.erp.fin.service.statemachine;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.fin.service.ErpFinConstants;
 import app.erp.fin.service.ErpFinErrors;
@@ -33,6 +35,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * <p><b>issue initial 写入</b>：{@code null}（初始写入 §9.2 选项 c）与 ISSUED（幂等）合法，
  * 其余来源态非法（issue 守卫有意收窄）。
  */
+@TestCase("TC-FIN-0165")
+@Feature("FIN-STATE-011")
 public class TestErpFinNotesPayableStateMachineMatrix {
 
     // erp-fin/notes-payable-status 字典四态

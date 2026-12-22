@@ -1,4 +1,6 @@
 package app.erp.sal.service.dashboard;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.common.auth.ErpRoleDataAuthChecker;
 import app.erp.common.auth.ErpRoleDataAuthConstants;
@@ -59,6 +61,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * config 路径指 sales 规则文件（erp-sal-service 测试 VFS 无聚合 app.data-auth.xml）。
  */
 @NopTestConfig(localDb = true, initDatabaseSchema = OptionalBoolean.TRUE, enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-SAL-0056")
+@Feature("SAL-DASHBOARD-008")
 public class TestErpSalDashboardRowFilterCoverage extends JunitAutoTestCase {
 
     private static final String CFG_ENABLED = ErpRoleDataAuthConstants.CONFIG_ROLE_ROW_FILTER_ENABLED;

@@ -1,4 +1,6 @@
 package app.erp.md.service.statemachine;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.md.service.ErpMdConstants;
 import app.erp.md.service.ErpMdErrors;
@@ -34,6 +36,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  *
  * <p>Bean 严格无状态，直接 {@code new} 实例化测试，无需 IoC 容器。
  */
+@TestCase("TC-MD-0040")
+@Feature("MD-PARTY-008")
 public class TestErpMdSupplierApprovalStateMachineMatrix {
 
     /** dict {@code erp-md/supplier-approval-status} 的 5 值。 */

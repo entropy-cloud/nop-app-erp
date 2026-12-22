@@ -1,4 +1,6 @@
 package app.erp.sal.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.fin.dao.entity.ErpFinAccountingPeriod;
 import app.erp.fin.dao.entity.ErpFinVoucher;
@@ -56,6 +58,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE,
         testConfigFile = "classpath:budget-commitment-sales-test.yaml")
+@TestCase("TC-SAL-0030")
+@Feature("SAL-ORDER-002")
 public class TestErpSalOrderCommitment extends JunitAutoTestCase {
 
     static final String ORG_ID = "1101";

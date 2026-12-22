@@ -1,4 +1,6 @@
 package app.erp.fin.service.reconciliation;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.fin.biz.IErpFinReconciliationBiz;
 import app.erp.fin.dao.dto.AutoReconResult;
@@ -34,6 +36,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE,
         testConfigFile = "classpath:auto-recon-test.yaml")
+@TestCase("TC-FIN-0150")
+@Feature("FIN-RECON-003")
 public class TestErpFinAutoReconciliation extends JunitAutoTestCase {
     private static final IServiceContext CTX = new ServiceContextImpl();
 

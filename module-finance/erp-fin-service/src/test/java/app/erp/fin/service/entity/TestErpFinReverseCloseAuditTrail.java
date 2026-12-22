@@ -1,4 +1,6 @@
 package app.erp.fin.service.entity;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.fin.dao.entity.ErpFinAccountingPeriod;
 import app.erp.fin.service.ErpFinConstants;
@@ -27,6 +29,8 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE,
         testConfigFile = "classpath:period-close-end-to-end-test.yaml")
+@TestCase("TC-FIN-0101")
+@Feature("FIN-CLOSE-005")
 public class TestErpFinReverseCloseAuditTrail extends PeriodCloseTestSupport {
 
     private static final String AUDIT_USER = "u-rc9-audit";

@@ -1,4 +1,6 @@
 package app.erp.fin.service.perf;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.common.test.PerfTiming;
 import app.erp.fin.biz.IErpFinVoucherBiz;
@@ -69,6 +71,8 @@ import static io.nop.api.core.beans.FilterBeans.eq;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-FIN-0115")
+@Feature("FIN-VOUCHER-001")
 public class TestErpFinVoucherPostingPerf extends JunitAutoTestCase {
 
     @RegisterExtension

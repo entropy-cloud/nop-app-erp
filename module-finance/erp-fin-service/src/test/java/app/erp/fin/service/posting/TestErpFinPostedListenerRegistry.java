@@ -1,4 +1,6 @@
 package app.erp.fin.service.posting;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import io.nop.api.core.exceptions.NopException;
 import io.nop.core.context.IServiceContext;
@@ -25,6 +27,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  *   <li>失败记录承载 listenerName/errorCode/errorMessage。</li>
  * </ul>
  */
+@TestCase("TC-FIN-0135")
+@Feature("FIN-POSTING-002")
 public class TestErpFinPostedListenerRegistry {
 
     private static final IServiceContext CTX = new ServiceContextImpl();

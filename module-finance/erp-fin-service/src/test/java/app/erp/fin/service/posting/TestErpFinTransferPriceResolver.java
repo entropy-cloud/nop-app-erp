@@ -1,4 +1,6 @@
 package app.erp.fin.service.posting;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.fin.dao.api.IErpFinTransferPriceResolver;
 import app.erp.fin.dao.dto.TransferPriceResult;
@@ -28,6 +30,8 @@ import static org.junit.jupiter.api.Assertions.assertNull;
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE,
         testConfigFile = "classpath:intercompany-test.yaml")
+@TestCase("TC-FIN-0142")
+@Feature("FIN-POSTING-002")
 public class TestErpFinTransferPriceResolver extends JunitAutoTestCase {
 
     @Inject

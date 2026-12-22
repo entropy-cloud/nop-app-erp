@@ -1,6 +1,2199 @@
 {
   "_generated": "DO NOT EDIT — 生成物，手编辑将被 --check 拒绝。再生成：node tools/gen-test-index.mjs（spec 见 docs/guides/test-annotation.md）",
-  "unitTests": [],
+  "unitTests": [
+    {
+      "file": "module-finance/erp-fin-service/src/test/java/app/erp/common/org/TestErpOrgIsolation.java",
+      "className": "app.erp.common.org.TestErpOrgIsolation",
+      "tc": "TC-FIN-0056",
+      "feat": [
+        "FIN-MULTI_SCHEMA-009"
+      ]
+    },
+    {
+      "file": "module-finance/erp-fin-service/src/test/java/app/erp/common/org/TestErpOrgIsolationFailClosed.java",
+      "className": "app.erp.common.org.TestErpOrgIsolationFailClosed",
+      "tc": "TC-FIN-0057",
+      "feat": [
+        "FIN-MULTI_SCHEMA-009"
+      ]
+    },
+    {
+      "file": "module-finance/erp-fin-service/src/test/java/app/erp/fin/service/TestClockRolloverFinance.java",
+      "className": "app.erp.fin.service.TestClockRolloverFinance",
+      "tc": "TC-FIN-0058",
+      "feat": [
+        "FIN-POSTING-002"
+      ]
+    },
+    {
+      "file": "module-finance/erp-fin-service/src/test/java/app/erp/fin/service/TestErpFinAging.java",
+      "className": "app.erp.fin.service.TestErpFinAging",
+      "tc": "TC-FIN-0059",
+      "feat": [
+        "FIN-RECON-003"
+      ]
+    },
+    {
+      "file": "module-finance/erp-fin-service/src/test/java/app/erp/fin/service/TestErpFinVoucherTemplateCrudSmoke.java",
+      "className": "app.erp.fin.service.TestErpFinVoucherTemplateCrudSmoke",
+      "tc": "TC-FIN-0060",
+      "feat": [
+        "FIN-VOUCHER-001"
+      ]
+    },
+    {
+      "file": "module-finance/erp-fin-service/src/test/java/app/erp/fin/service/TestThreadLocalFrozenClockParallel.java",
+      "className": "app.erp.fin.service.TestThreadLocalFrozenClockParallel",
+      "tc": "TC-FIN-0061",
+      "feat": [
+        "FIN-POSTING-002"
+      ]
+    },
+    {
+      "file": "module-finance/erp-fin-service/src/test/java/app/erp/fin/service/bankrecon/TestErpFinBankReconAutoReverseJob.java",
+      "className": "app.erp.fin.service.bankrecon.TestErpFinBankReconAutoReverseJob",
+      "tc": "TC-FIN-0062",
+      "feat": [
+        "FIN-RECON-003"
+      ]
+    },
+    {
+      "file": "module-finance/erp-fin-service/src/test/java/app/erp/fin/service/bankrecon/TestErpFinBankReconciliation.java",
+      "className": "app.erp.fin.service.bankrecon.TestErpFinBankReconciliation",
+      "tc": "TC-FIN-0063",
+      "feat": [
+        "FIN-RECON-003"
+      ]
+    },
+    {
+      "file": "module-finance/erp-fin-service/src/test/java/app/erp/fin/service/bankrecon/TestErpFinBankReconciliationEndToEnd.java",
+      "className": "app.erp.fin.service.bankrecon.TestErpFinBankReconciliationEndToEnd",
+      "tc": "TC-FIN-0064",
+      "feat": [
+        "FIN-RECON-003"
+      ]
+    },
+    {
+      "file": "module-finance/erp-fin-service/src/test/java/app/erp/fin/service/bankrecon/TestErpFinBankStatementCounterpartyMatch.java",
+      "className": "app.erp.fin.service.bankrecon.TestErpFinBankStatementCounterpartyMatch",
+      "tc": "TC-FIN-0065",
+      "feat": [
+        "FIN-POSTING-002"
+      ]
+    },
+    {
+      "file": "module-finance/erp-fin-service/src/test/java/app/erp/fin/service/bankrecon/TestErpFinBankStatementImport.java",
+      "className": "app.erp.fin.service.bankrecon.TestErpFinBankStatementImport",
+      "tc": "TC-FIN-0066",
+      "feat": [
+        "FIN-POSTING-002"
+      ]
+    },
+    {
+      "file": "module-finance/erp-fin-service/src/test/java/app/erp/fin/service/bankrecon/TestErpFinBankStatementMatch.java",
+      "className": "app.erp.fin.service.bankrecon.TestErpFinBankStatementMatch",
+      "tc": "TC-FIN-0067",
+      "feat": [
+        "FIN-POSTING-002"
+      ]
+    },
+    {
+      "file": "module-finance/erp-fin-service/src/test/java/app/erp/fin/service/budget/TestErpFinBudgetResolutionAndCheckChain.java",
+      "className": "app.erp.fin.service.budget.TestErpFinBudgetResolutionAndCheckChain",
+      "tc": "TC-FIN-0068",
+      "feat": [
+        "FIN-BUDGET-013"
+      ]
+    },
+    {
+      "file": "module-finance/erp-fin-service/src/test/java/app/erp/fin/service/budget/TestErpFinP39BudgetProofs.java",
+      "className": "app.erp.fin.service.budget.TestErpFinP39BudgetProofs",
+      "tc": "TC-FIN-0069",
+      "feat": [
+        "FIN-BUDGET-013"
+      ]
+    },
+    {
+      "file": "module-finance/erp-fin-service/src/test/java/app/erp/fin/service/budget/property/PropertyErpFinBudgetCommitmentRelease.java",
+      "className": "app.erp.fin.service.budget.property.PropertyErpFinBudgetCommitmentRelease",
+      "tc": "TC-FIN-0070",
+      "feat": [
+        "FIN-BUDGET-013"
+      ]
+    },
+    {
+      "file": "module-finance/erp-fin-service/src/test/java/app/erp/fin/service/classify/TestErpFinApDocRuleClassifierDeterminism.java",
+      "className": "app.erp.fin.service.classify.TestErpFinApDocRuleClassifierDeterminism",
+      "tc": "TC-FIN-0071",
+      "feat": [
+        "FIN-POSTING-002"
+      ]
+    },
+    {
+      "file": "module-finance/erp-fin-service/src/test/java/app/erp/fin/service/dashboard/TestErpFinDashboard.java",
+      "className": "app.erp.fin.service.dashboard.TestErpFinDashboard",
+      "tc": "TC-FIN-0072",
+      "feat": [
+        "FIN-DASHBOARD-008"
+      ]
+    },
+    {
+      "file": "module-finance/erp-fin-service/src/test/java/app/erp/fin/service/entity/TestErpFinAnnualClose.java",
+      "className": "app.erp.fin.service.entity.TestErpFinAnnualClose",
+      "tc": "TC-FIN-0073",
+      "feat": [
+        "FIN-CLOSE-005"
+      ]
+    },
+    {
+      "file": "module-finance/erp-fin-service/src/test/java/app/erp/fin/service/entity/TestErpFinAuxiliaryReconGate.java",
+      "className": "app.erp.fin.service.entity.TestErpFinAuxiliaryReconGate",
+      "tc": "TC-FIN-0074",
+      "feat": [
+        "FIN-RECON-003"
+      ]
+    },
+    {
+      "file": "module-finance/erp-fin-service/src/test/java/app/erp/fin/service/entity/TestErpFinBadDebt.java",
+      "className": "app.erp.fin.service.entity.TestErpFinBadDebt",
+      "tc": "TC-FIN-0075",
+      "feat": [
+        "FIN-BADDEBT-004"
+      ]
+    },
+    {
+      "file": "module-finance/erp-fin-service/src/test/java/app/erp/fin/service/entity/TestErpFinBadDebtProvisionReversal.java",
+      "className": "app.erp.fin.service.entity.TestErpFinBadDebtProvisionReversal",
+      "tc": "TC-FIN-0076",
+      "feat": [
+        "FIN-BADDEBT-004"
+      ]
+    },
+    {
+      "file": "module-finance/erp-fin-service/src/test/java/app/erp/fin/service/entity/TestErpFinBadDebtReversal.java",
+      "className": "app.erp.fin.service.entity.TestErpFinBadDebtReversal",
+      "tc": "TC-FIN-0077",
+      "feat": [
+        "FIN-BADDEBT-004"
+      ]
+    },
+    {
+      "file": "module-finance/erp-fin-service/src/test/java/app/erp/fin/service/entity/TestErpFinBudgetCarryForward.java",
+      "className": "app.erp.fin.service.entity.TestErpFinBudgetCarryForward",
+      "tc": "TC-FIN-0078",
+      "feat": [
+        "FIN-BUDGET-013"
+      ]
+    },
+    {
+      "file": "module-finance/erp-fin-service/src/test/java/app/erp/fin/service/entity/TestErpFinBudgetCommitment.java",
+      "className": "app.erp.fin.service.entity.TestErpFinBudgetCommitment",
+      "tc": "TC-FIN-0079",
+      "feat": [
+        "FIN-BUDGET-013"
+      ]
+    },
+    {
+      "file": "module-finance/erp-fin-service/src/test/java/app/erp/fin/service/entity/TestErpFinBudgetEndToEnd.java",
+      "className": "app.erp.fin.service.entity.TestErpFinBudgetEndToEnd",
+      "tc": "TC-FIN-0080",
+      "feat": [
+        "FIN-BUDGET-013"
+      ]
+    },
+    {
+      "file": "module-finance/erp-fin-service/src/test/java/app/erp/fin/service/entity/TestErpFinBudgetIsolation.java",
+      "className": "app.erp.fin.service.entity.TestErpFinBudgetIsolation",
+      "tc": "TC-FIN-0081",
+      "feat": [
+        "FIN-BUDGET-013"
+      ]
+    },
+    {
+      "file": "module-finance/erp-fin-service/src/test/java/app/erp/fin/service/entity/TestErpFinBudgetRollForward.java",
+      "className": "app.erp.fin.service.entity.TestErpFinBudgetRollForward",
+      "tc": "TC-FIN-0082",
+      "feat": [
+        "FIN-BUDGET-013"
+      ]
+    },
+    {
+      "file": "module-finance/erp-fin-service/src/test/java/app/erp/fin/service/entity/TestErpFinCashForecastRefresh.java",
+      "className": "app.erp.fin.service.entity.TestErpFinCashForecastRefresh",
+      "tc": "TC-FIN-0083",
+      "feat": [
+        "FIN-TREASURY-007"
+      ]
+    },
+    {
+      "file": "module-finance/erp-fin-service/src/test/java/app/erp/fin/service/entity/TestErpFinClosingMultiSchema.java",
+      "className": "app.erp.fin.service.entity.TestErpFinClosingMultiSchema",
+      "tc": "TC-FIN-0084",
+      "feat": [
+        "FIN-CLOSE-005"
+      ]
+    },
+    {
+      "file": "module-finance/erp-fin-service/src/test/java/app/erp/fin/service/entity/TestErpFinDepreciationIntegration.java",
+      "className": "app.erp.fin.service.entity.TestErpFinDepreciationIntegration",
+      "tc": "TC-FIN-0085",
+      "feat": [
+        "FIN-COST-006"
+      ]
+    },
+    {
+      "file": "module-finance/erp-fin-service/src/test/java/app/erp/fin/service/entity/TestErpFinEmployeeAdvanceApproval.java",
+      "className": "app.erp.fin.service.entity.TestErpFinEmployeeAdvanceApproval",
+      "tc": "TC-FIN-0086",
+      "feat": [
+        "FIN-POSTING-002"
+      ]
+    },
+    {
+      "file": "module-finance/erp-fin-service/src/test/java/app/erp/fin/service/entity/TestErpFinExchangeRevaluation.java",
+      "className": "app.erp.fin.service.entity.TestErpFinExchangeRevaluation",
+      "tc": "TC-FIN-0087",
+      "feat": [
+        "FIN-TREASURY-007"
+      ]
+    },
+    {
+      "file": "module-finance/erp-fin-service/src/test/java/app/erp/fin/service/entity/TestErpFinExpenseClaimApproval.java",
+      "className": "app.erp.fin.service.entity.TestErpFinExpenseClaimApproval",
+      "tc": "TC-FIN-0088",
+      "feat": [
+        "FIN-POSTING-002"
+      ]
+    },
+    {
+      "file": "module-finance/erp-fin-service/src/test/java/app/erp/fin/service/entity/TestErpFinIntercompanyMatchingAndElimination.java",
+      "className": "app.erp.fin.service.entity.TestErpFinIntercompanyMatchingAndElimination",
+      "tc": "TC-FIN-0089",
+      "feat": [
+        "FIN-INTERCOMPANY-010"
+      ]
+    },
+    {
+      "file": "module-finance/erp-fin-service/src/test/java/app/erp/fin/service/entity/TestErpFinModuleCloseOrder.java",
+      "className": "app.erp.fin.service.entity.TestErpFinModuleCloseOrder",
+      "tc": "TC-FIN-0090",
+      "feat": [
+        "FIN-CLOSE-005"
+      ]
+    },
+    {
+      "file": "module-finance/erp-fin-service/src/test/java/app/erp/fin/service/entity/TestErpFinNotesPayableStateMachine.java",
+      "className": "app.erp.fin.service.entity.TestErpFinNotesPayableStateMachine",
+      "tc": "TC-FIN-0091",
+      "feat": [
+        "FIN-STATE-011"
+      ]
+    },
+    {
+      "file": "module-finance/erp-fin-service/src/test/java/app/erp/fin/service/entity/TestErpFinNotesReceivableStateMachine.java",
+      "className": "app.erp.fin.service.entity.TestErpFinNotesReceivableStateMachine",
+      "tc": "TC-FIN-0092",
+      "feat": [
+        "FIN-STATE-011"
+      ]
+    },
+    {
+      "file": "module-finance/erp-fin-service/src/test/java/app/erp/fin/service/entity/TestErpFinP38Batch.java",
+      "className": "app.erp.fin.service.entity.TestErpFinP38Batch",
+      "tc": "TC-FIN-0093",
+      "feat": [
+        "FIN-POSTING-002"
+      ]
+    },
+    {
+      "file": "module-finance/erp-fin-service/src/test/java/app/erp/fin/service/entity/TestErpFinPeriodCloseEndToEnd.java",
+      "className": "app.erp.fin.service.entity.TestErpFinPeriodCloseEndToEnd",
+      "tc": "TC-FIN-0094",
+      "feat": [
+        "FIN-CLOSE-005"
+      ]
+    },
+    {
+      "file": "module-finance/erp-fin-service/src/test/java/app/erp/fin/service/entity/TestErpFinPeriodPreCheck.java",
+      "className": "app.erp.fin.service.entity.TestErpFinPeriodPreCheck",
+      "tc": "TC-FIN-0095",
+      "feat": [
+        "FIN-CLOSE-005"
+      ]
+    },
+    {
+      "file": "module-finance/erp-fin-service/src/test/java/app/erp/fin/service/entity/TestErpFinPeriodStateMachine.java",
+      "className": "app.erp.fin.service.entity.TestErpFinPeriodStateMachine",
+      "tc": "TC-FIN-0096",
+      "feat": [
+        "FIN-CLOSE-005"
+      ]
+    },
+    {
+      "file": "module-finance/erp-fin-service/src/test/java/app/erp/fin/service/entity/TestErpFinPostingExceptionWorkbench.java",
+      "className": "app.erp.fin.service.entity.TestErpFinPostingExceptionWorkbench",
+      "tc": "TC-FIN-0097",
+      "feat": [
+        "FIN-POSTING-002"
+      ]
+    },
+    {
+      "file": "module-finance/erp-fin-service/src/test/java/app/erp/fin/service/entity/TestErpFinPostingMetrics.java",
+      "className": "app.erp.fin.service.entity.TestErpFinPostingMetrics",
+      "tc": "TC-FIN-0098",
+      "feat": [
+        "FIN-POSTING-002"
+      ]
+    },
+    {
+      "file": "module-finance/erp-fin-service/src/test/java/app/erp/fin/service/entity/TestErpFinProfitLossClosing.java",
+      "className": "app.erp.fin.service.entity.TestErpFinProfitLossClosing",
+      "tc": "TC-FIN-0099",
+      "feat": [
+        "FIN-CLOSE-005"
+      ]
+    },
+    {
+      "file": "module-finance/erp-fin-service/src/test/java/app/erp/fin/service/entity/TestErpFinReverseClose.java",
+      "className": "app.erp.fin.service.entity.TestErpFinReverseClose",
+      "tc": "TC-FIN-0100",
+      "feat": [
+        "FIN-CLOSE-005"
+      ]
+    },
+    {
+      "file": "module-finance/erp-fin-service/src/test/java/app/erp/fin/service/entity/TestErpFinReverseCloseAuditTrail.java",
+      "className": "app.erp.fin.service.entity.TestErpFinReverseCloseAuditTrail",
+      "tc": "TC-FIN-0101",
+      "feat": [
+        "FIN-CLOSE-005"
+      ]
+    },
+    {
+      "file": "module-finance/erp-fin-service/src/test/java/app/erp/fin/service/entity/TestErpFinTrialBalanceCommitmentExclusion.java",
+      "className": "app.erp.fin.service.entity.TestErpFinTrialBalanceCommitmentExclusion",
+      "tc": "TC-FIN-0102",
+      "feat": [
+        "FIN-BUDGET-013"
+      ]
+    },
+    {
+      "file": "module-finance/erp-fin-service/src/test/java/app/erp/fin/service/entity/TestErpFinVoucherBalanceAndSchemaFilter.java",
+      "className": "app.erp.fin.service.entity.TestErpFinVoucherBalanceAndSchemaFilter",
+      "tc": "TC-FIN-0103",
+      "feat": [
+        "FIN-VOUCHER-001"
+      ]
+    },
+    {
+      "file": "module-finance/erp-fin-service/src/test/java/app/erp/fin/service/entity/TestErpFinVoucherPeriodLock.java",
+      "className": "app.erp.fin.service.entity.TestErpFinVoucherPeriodLock",
+      "tc": "TC-FIN-0104",
+      "feat": [
+        "FIN-CLOSE-005"
+      ]
+    },
+    {
+      "file": "module-finance/erp-fin-service/src/test/java/app/erp/fin/service/entity/TestErpFinVoucherReversePreview.java",
+      "className": "app.erp.fin.service.entity.TestErpFinVoucherReversePreview",
+      "tc": "TC-FIN-0105",
+      "feat": [
+        "FIN-VOUCHER-001"
+      ]
+    },
+    {
+      "file": "module-finance/erp-fin-service/src/test/java/app/erp/fin/service/entity/TestErpFinVoucherTemplateAuditLog.java",
+      "className": "app.erp.fin.service.entity.TestErpFinVoucherTemplateAuditLog",
+      "tc": "TC-FIN-0106",
+      "feat": [
+        "FIN-VOUCHER-001"
+      ]
+    },
+    {
+      "file": "module-finance/erp-fin-service/src/test/java/app/erp/fin/service/entity/TestErpFinVoucherTemplateExpr.java",
+      "className": "app.erp.fin.service.entity.TestErpFinVoucherTemplateExpr",
+      "tc": "TC-FIN-0107",
+      "feat": [
+        "FIN-VOUCHER-001"
+      ]
+    },
+    {
+      "file": "module-finance/erp-fin-service/src/test/java/app/erp/fin/service/entity/TestErpFinVoucherTemplateRender.java",
+      "className": "app.erp.fin.service.entity.TestErpFinVoucherTemplateRender",
+      "tc": "TC-FIN-0108",
+      "feat": [
+        "FIN-VOUCHER-001"
+      ]
+    },
+    {
+      "file": "module-finance/erp-fin-service/src/test/java/app/erp/fin/service/intercompany/TestErpFinIntercompanyEliminationDimension.java",
+      "className": "app.erp.fin.service.intercompany.TestErpFinIntercompanyEliminationDimension",
+      "tc": "TC-FIN-0109",
+      "feat": [
+        "FIN-INTERCOMPANY-010"
+      ]
+    },
+    {
+      "file": "module-finance/erp-fin-service/src/test/java/app/erp/fin/service/intercompany/TestErpFinIntercompanyTransfer.java",
+      "className": "app.erp.fin.service.intercompany.TestErpFinIntercompanyTransfer",
+      "tc": "TC-FIN-0110",
+      "feat": [
+        "FIN-INTERCOMPANY-010"
+      ]
+    },
+    {
+      "file": "module-finance/erp-fin-service/src/test/java/app/erp/fin/service/metrics/TestErpFinBusinessMetricsUnit.java",
+      "className": "app.erp.fin.service.metrics.TestErpFinBusinessMetricsUnit",
+      "tc": "TC-FIN-0111",
+      "feat": [
+        "FIN-POSTING-002"
+      ]
+    },
+    {
+      "file": "module-finance/erp-fin-service/src/test/java/app/erp/fin/service/ocr/TestErpFinTextExtractOcrEngineObservability.java",
+      "className": "app.erp.fin.service.ocr.TestErpFinTextExtractOcrEngineObservability",
+      "tc": "TC-FIN-0112",
+      "feat": [
+        "FIN-REPORT-012"
+      ]
+    },
+    {
+      "file": "module-finance/erp-fin-service/src/test/java/app/erp/fin/service/perf/TestErpFinPeriodClosePerf.java",
+      "className": "app.erp.fin.service.perf.TestErpFinPeriodClosePerf",
+      "tc": "TC-FIN-0113",
+      "feat": [
+        "FIN-CLOSE-005"
+      ]
+    },
+    {
+      "file": "module-finance/erp-fin-service/src/test/java/app/erp/fin/service/perf/TestErpFinReportRenderPerf.java",
+      "className": "app.erp.fin.service.perf.TestErpFinReportRenderPerf",
+      "tc": "TC-FIN-0114",
+      "feat": [
+        "FIN-REPORT-012"
+      ]
+    },
+    {
+      "file": "module-finance/erp-fin-service/src/test/java/app/erp/fin/service/perf/TestErpFinVoucherPostingPerf.java",
+      "className": "app.erp.fin.service.perf.TestErpFinVoucherPostingPerf",
+      "tc": "TC-FIN-0115",
+      "feat": [
+        "FIN-VOUCHER-001"
+      ]
+    },
+    {
+      "file": "module-finance/erp-fin-service/src/test/java/app/erp/fin/service/posting/PropertyErpFinDebitCreditBalance.java",
+      "className": "app.erp.fin.service.posting.PropertyErpFinDebitCreditBalance",
+      "tc": "TC-FIN-0116",
+      "feat": [
+        "FIN-POSTING-002"
+      ]
+    },
+    {
+      "file": "module-finance/erp-fin-service/src/test/java/app/erp/fin/service/posting/PropertyErpFinMultiCurrencyBalance.java",
+      "className": "app.erp.fin.service.posting.PropertyErpFinMultiCurrencyBalance",
+      "tc": "TC-FIN-0117",
+      "feat": [
+        "FIN-POSTING-002"
+      ]
+    },
+    {
+      "file": "module-finance/erp-fin-service/src/test/java/app/erp/fin/service/posting/TestErpFinAcctDocProviderAccountKey.java",
+      "className": "app.erp.fin.service.posting.TestErpFinAcctDocProviderAccountKey",
+      "tc": "TC-FIN-0118",
+      "feat": [
+        "FIN-POSTING-002"
+      ]
+    },
+    {
+      "file": "module-finance/erp-fin-service/src/test/java/app/erp/fin/service/posting/TestErpFinAcctDocRegistry.java",
+      "className": "app.erp.fin.service.posting.TestErpFinAcctDocRegistry",
+      "tc": "TC-FIN-0119",
+      "feat": [
+        "FIN-POSTING-002"
+      ]
+    },
+    {
+      "file": "module-finance/erp-fin-service/src/test/java/app/erp/fin/service/posting/TestErpFinArApItemGeneration.java",
+      "className": "app.erp.fin.service.posting.TestErpFinArApItemGeneration",
+      "tc": "TC-FIN-0120",
+      "feat": [
+        "FIN-POSTING-002"
+      ]
+    },
+    {
+      "file": "module-finance/erp-fin-service/src/test/java/app/erp/fin/service/posting/TestErpFinEmployeeAdvanceCashRepay.java",
+      "className": "app.erp.fin.service.posting.TestErpFinEmployeeAdvanceCashRepay",
+      "tc": "TC-FIN-0121",
+      "feat": [
+        "FIN-POSTING-002"
+      ]
+    },
+    {
+      "file": "module-finance/erp-fin-service/src/test/java/app/erp/fin/service/posting/TestErpFinEmployeeAdvanceCashRepayReversal.java",
+      "className": "app.erp.fin.service.posting.TestErpFinEmployeeAdvanceCashRepayReversal",
+      "tc": "TC-FIN-0122",
+      "feat": [
+        "FIN-POSTING-002"
+      ]
+    },
+    {
+      "file": "module-finance/erp-fin-service/src/test/java/app/erp/fin/service/posting/TestErpFinEmployeeAdvancePosting.java",
+      "className": "app.erp.fin.service.posting.TestErpFinEmployeeAdvancePosting",
+      "tc": "TC-FIN-0123",
+      "feat": [
+        "FIN-POSTING-002"
+      ]
+    },
+    {
+      "file": "module-finance/erp-fin-service/src/test/java/app/erp/fin/service/posting/TestErpFinExpenseClaimPosting.java",
+      "className": "app.erp.fin.service.posting.TestErpFinExpenseClaimPosting",
+      "tc": "TC-FIN-0124",
+      "feat": [
+        "FIN-POSTING-002"
+      ]
+    },
+    {
+      "file": "module-finance/erp-fin-service/src/test/java/app/erp/fin/service/posting/TestErpFinExpenseOffsetAdvance.java",
+      "className": "app.erp.fin.service.posting.TestErpFinExpenseOffsetAdvance",
+      "tc": "TC-FIN-0125",
+      "feat": [
+        "FIN-POSTING-002"
+      ]
+    },
+    {
+      "file": "module-finance/erp-fin-service/src/test/java/app/erp/fin/service/posting/TestErpFinFxRateGuard.java",
+      "className": "app.erp.fin.service.posting.TestErpFinFxRateGuard",
+      "tc": "TC-FIN-0126",
+      "feat": [
+        "FIN-POSTING-002"
+      ]
+    },
+    {
+      "file": "module-finance/erp-fin-service/src/test/java/app/erp/fin/service/posting/TestErpFinGlDistribution.java",
+      "className": "app.erp.fin.service.posting.TestErpFinGlDistribution",
+      "tc": "TC-FIN-0127",
+      "feat": [
+        "FIN-POSTING-002"
+      ]
+    },
+    {
+      "file": "module-finance/erp-fin-service/src/test/java/app/erp/fin/service/posting/TestErpFinGlMappingResolver.java",
+      "className": "app.erp.fin.service.posting.TestErpFinGlMappingResolver",
+      "tc": "TC-FIN-0128",
+      "feat": [
+        "FIN-POSTING-002"
+      ]
+    },
+    {
+      "file": "module-finance/erp-fin-service/src/test/java/app/erp/fin/service/posting/TestErpFinMultiSchemaPosting.java",
+      "className": "app.erp.fin.service.posting.TestErpFinMultiSchemaPosting",
+      "tc": "TC-FIN-0129",
+      "feat": [
+        "FIN-CLOSE-005"
+      ]
+    },
+    {
+      "file": "module-finance/erp-fin-service/src/test/java/app/erp/fin/service/posting/TestErpFinNotesPayablePosting.java",
+      "className": "app.erp.fin.service.posting.TestErpFinNotesPayablePosting",
+      "tc": "TC-FIN-0130",
+      "feat": [
+        "FIN-POSTING-002"
+      ]
+    },
+    {
+      "file": "module-finance/erp-fin-service/src/test/java/app/erp/fin/service/posting/TestErpFinNotesReceivablePosting.java",
+      "className": "app.erp.fin.service.posting.TestErpFinNotesReceivablePosting",
+      "tc": "TC-FIN-0131",
+      "feat": [
+        "FIN-POSTING-002"
+      ]
+    },
+    {
+      "file": "module-finance/erp-fin-service/src/test/java/app/erp/fin/service/posting/TestErpFinP38Integration.java",
+      "className": "app.erp.fin.service.posting.TestErpFinP38Integration",
+      "tc": "TC-FIN-0132",
+      "feat": [
+        "FIN-POSTING-002"
+      ]
+    },
+    {
+      "file": "module-finance/erp-fin-service/src/test/java/app/erp/fin/service/posting/TestErpFinP38ReversalProofs.java",
+      "className": "app.erp.fin.service.posting.TestErpFinP38ReversalProofs",
+      "tc": "TC-FIN-0133",
+      "feat": [
+        "FIN-POSTING-002"
+      ]
+    },
+    {
+      "file": "module-finance/erp-fin-service/src/test/java/app/erp/fin/service/posting/TestErpFinPartnerIdResolution.java",
+      "className": "app.erp.fin.service.posting.TestErpFinPartnerIdResolution",
+      "tc": "TC-FIN-0134",
+      "feat": [
+        "FIN-POSTING-002"
+      ]
+    },
+    {
+      "file": "module-finance/erp-fin-service/src/test/java/app/erp/fin/service/posting/TestErpFinPostedListenerRegistry.java",
+      "className": "app.erp.fin.service.posting.TestErpFinPostedListenerRegistry",
+      "tc": "TC-FIN-0135",
+      "feat": [
+        "FIN-POSTING-002"
+      ]
+    },
+    {
+      "file": "module-finance/erp-fin-service/src/test/java/app/erp/fin/service/posting/TestErpFinPostingExceptionNotify.java",
+      "className": "app.erp.fin.service.posting.TestErpFinPostingExceptionNotify",
+      "tc": "TC-FIN-0136",
+      "feat": [
+        "FIN-POSTING-002"
+      ]
+    },
+    {
+      "file": "module-finance/erp-fin-service/src/test/java/app/erp/fin/service/posting/TestErpFinPostingMetricsUnit.java",
+      "className": "app.erp.fin.service.posting.TestErpFinPostingMetricsUnit",
+      "tc": "TC-FIN-0137",
+      "feat": [
+        "FIN-POSTING-002"
+      ]
+    },
+    {
+      "file": "module-finance/erp-fin-service/src/test/java/app/erp/fin/service/posting/TestErpFinPostingObservability.java",
+      "className": "app.erp.fin.service.posting.TestErpFinPostingObservability",
+      "tc": "TC-FIN-0138",
+      "feat": [
+        "FIN-POSTING-002"
+      ]
+    },
+    {
+      "file": "module-finance/erp-fin-service/src/test/java/app/erp/fin/service/posting/TestErpFinPostingService.java",
+      "className": "app.erp.fin.service.posting.TestErpFinPostingService",
+      "tc": "TC-FIN-0139",
+      "feat": [
+        "FIN-POSTING-002"
+      ]
+    },
+    {
+      "file": "module-finance/erp-fin-service/src/test/java/app/erp/fin/service/posting/TestErpFinReversalDispatch.java",
+      "className": "app.erp.fin.service.posting.TestErpFinReversalDispatch",
+      "tc": "TC-FIN-0140",
+      "feat": [
+        "FIN-POSTING-002"
+      ]
+    },
+    {
+      "file": "module-finance/erp-fin-service/src/test/java/app/erp/fin/service/posting/TestErpFinReversalListenerRegistry.java",
+      "className": "app.erp.fin.service.posting.TestErpFinReversalListenerRegistry",
+      "tc": "TC-FIN-0141",
+      "feat": [
+        "FIN-POSTING-002"
+      ]
+    },
+    {
+      "file": "module-finance/erp-fin-service/src/test/java/app/erp/fin/service/posting/TestErpFinTransferPriceResolver.java",
+      "className": "app.erp.fin.service.posting.TestErpFinTransferPriceResolver",
+      "tc": "TC-FIN-0142",
+      "feat": [
+        "FIN-POSTING-002"
+      ]
+    },
+    {
+      "file": "module-finance/erp-fin-service/src/test/java/app/erp/fin/service/posting/TestFinPostedListenerWriteback.java",
+      "className": "app.erp.fin.service.posting.TestFinPostedListenerWriteback",
+      "tc": "TC-FIN-0143",
+      "feat": [
+        "FIN-POSTING-002"
+      ]
+    },
+    {
+      "file": "module-finance/erp-fin-service/src/test/java/app/erp/fin/service/posting/TestFinPostingFaultInjection.java",
+      "className": "app.erp.fin.service.posting.TestFinPostingFaultInjection",
+      "tc": "TC-FIN-0144",
+      "feat": [
+        "FIN-POSTING-002"
+      ]
+    },
+    {
+      "file": "module-finance/erp-fin-service/src/test/java/app/erp/fin/service/posting/TestPostedListenerSuspensionRecovery.java",
+      "className": "app.erp.fin.service.posting.TestPostedListenerSuspensionRecovery",
+      "tc": "TC-FIN-0145",
+      "feat": [
+        "FIN-POSTING-002"
+      ]
+    },
+    {
+      "file": "module-finance/erp-fin-service/src/test/java/app/erp/fin/service/posting/property/JqwikSmokeTest.java",
+      "className": "app.erp.fin.service.posting.property.JqwikSmokeTest",
+      "tc": "TC-FIN-0146",
+      "feat": [
+        "FIN-POSTING-002"
+      ]
+    },
+    {
+      "file": "module-finance/erp-fin-service/src/test/java/app/erp/fin/service/processor/TestErpFinP38Proofs.java",
+      "className": "app.erp.fin.service.processor.TestErpFinP38Proofs",
+      "tc": "TC-FIN-0147",
+      "feat": [
+        "FIN-POSTING-002"
+      ]
+    },
+    {
+      "file": "module-finance/erp-fin-service/src/test/java/app/erp/fin/service/processor/TestErpFinVoucherTemplateActiveByDate.java",
+      "className": "app.erp.fin.service.processor.TestErpFinVoucherTemplateActiveByDate",
+      "tc": "TC-FIN-0148",
+      "feat": [
+        "FIN-VOUCHER-001"
+      ]
+    },
+    {
+      "file": "module-finance/erp-fin-service/src/test/java/app/erp/fin/service/property/PropertyErpFinConsolidationElimination.java",
+      "className": "app.erp.fin.service.property.PropertyErpFinConsolidationElimination",
+      "tc": "TC-FIN-0149",
+      "feat": [
+        "FIN-INTERCOMPANY-010"
+      ]
+    },
+    {
+      "file": "module-finance/erp-fin-service/src/test/java/app/erp/fin/service/reconciliation/TestErpFinAutoReconciliation.java",
+      "className": "app.erp.fin.service.reconciliation.TestErpFinAutoReconciliation",
+      "tc": "TC-FIN-0150",
+      "feat": [
+        "FIN-RECON-003"
+      ]
+    },
+    {
+      "file": "module-finance/erp-fin-service/src/test/java/app/erp/fin/service/reconciliation/TestErpFinDualSideConsistency.java",
+      "className": "app.erp.fin.service.reconciliation.TestErpFinDualSideConsistency",
+      "tc": "TC-FIN-0151",
+      "feat": [
+        "FIN-RECON-003"
+      ]
+    },
+    {
+      "file": "module-finance/erp-fin-service/src/test/java/app/erp/fin/service/reconciliation/TestErpFinPartnerBalance.java",
+      "className": "app.erp.fin.service.reconciliation.TestErpFinPartnerBalance",
+      "tc": "TC-FIN-0152",
+      "feat": [
+        "FIN-RECON-003"
+      ]
+    },
+    {
+      "file": "module-finance/erp-fin-service/src/test/java/app/erp/fin/service/reconciliation/TestErpFinReconciliation.java",
+      "className": "app.erp.fin.service.reconciliation.TestErpFinReconciliation",
+      "tc": "TC-FIN-0153",
+      "feat": [
+        "FIN-RECON-003"
+      ]
+    },
+    {
+      "file": "module-finance/erp-fin-service/src/test/java/app/erp/fin/service/reconciliation/TestErpFinReconciliationFxPath.java",
+      "className": "app.erp.fin.service.reconciliation.TestErpFinReconciliationFxPath",
+      "tc": "TC-FIN-0154",
+      "feat": [
+        "FIN-RECON-003"
+      ]
+    },
+    {
+      "file": "module-finance/erp-fin-service/src/test/java/app/erp/fin/service/reconciliation/TestErpFinReconciliationReversePreview.java",
+      "className": "app.erp.fin.service.reconciliation.TestErpFinReconciliationReversePreview",
+      "tc": "TC-FIN-0155",
+      "feat": [
+        "FIN-RECON-003"
+      ]
+    },
+    {
+      "file": "module-finance/erp-fin-service/src/test/java/app/erp/fin/service/report/TestErpFinMultiSchemaReportIsolation.java",
+      "className": "app.erp.fin.service.report.TestErpFinMultiSchemaReportIsolation",
+      "tc": "TC-FIN-0156",
+      "feat": [
+        "FIN-CLOSE-005"
+      ]
+    },
+    {
+      "file": "module-finance/erp-fin-service/src/test/java/app/erp/fin/service/report/TestErpFinReportRendering.java",
+      "className": "app.erp.fin.service.report.TestErpFinReportRendering",
+      "tc": "TC-FIN-0157",
+      "feat": [
+        "FIN-REPORT-012"
+      ]
+    },
+    {
+      "file": "module-finance/erp-fin-service/src/test/java/app/erp/fin/service/statemachine/TestErpFinAccountingPeriodStateMachineMatrix.java",
+      "className": "app.erp.fin.service.statemachine.TestErpFinAccountingPeriodStateMachineMatrix",
+      "tc": "TC-FIN-0158",
+      "feat": [
+        "FIN-CLOSE-005"
+      ]
+    },
+    {
+      "file": "module-finance/erp-fin-service/src/test/java/app/erp/fin/service/statemachine/TestErpFinBadDebtStateMachineMatrix.java",
+      "className": "app.erp.fin.service.statemachine.TestErpFinBadDebtStateMachineMatrix",
+      "tc": "TC-FIN-0159",
+      "feat": [
+        "FIN-BADDEBT-004"
+      ]
+    },
+    {
+      "file": "module-finance/erp-fin-service/src/test/java/app/erp/fin/service/statemachine/TestErpFinBudgetScenarioStateMachines.java",
+      "className": "app.erp.fin.service.statemachine.TestErpFinBudgetScenarioStateMachines",
+      "tc": "TC-FIN-0160",
+      "feat": [
+        "FIN-BUDGET-013"
+      ]
+    },
+    {
+      "file": "module-finance/erp-fin-service/src/test/java/app/erp/fin/service/statemachine/TestErpFinEmployeeAdvanceApprovalStateMachineMatrix.java",
+      "className": "app.erp.fin.service.statemachine.TestErpFinEmployeeAdvanceApprovalStateMachineMatrix",
+      "tc": "TC-FIN-0161",
+      "feat": [
+        "FIN-STATE-011"
+      ]
+    },
+    {
+      "file": "module-finance/erp-fin-service/src/test/java/app/erp/fin/service/statemachine/TestErpFinEmployeeAdvanceDocumentStateMachineMatrix.java",
+      "className": "app.erp.fin.service.statemachine.TestErpFinEmployeeAdvanceDocumentStateMachineMatrix",
+      "tc": "TC-FIN-0162",
+      "feat": [
+        "FIN-STATE-011"
+      ]
+    },
+    {
+      "file": "module-finance/erp-fin-service/src/test/java/app/erp/fin/service/statemachine/TestErpFinExpenseClaimApprovalStateMachineMatrix.java",
+      "className": "app.erp.fin.service.statemachine.TestErpFinExpenseClaimApprovalStateMachineMatrix",
+      "tc": "TC-FIN-0163",
+      "feat": [
+        "FIN-STATE-011"
+      ]
+    },
+    {
+      "file": "module-finance/erp-fin-service/src/test/java/app/erp/fin/service/statemachine/TestErpFinExpenseClaimDocumentStateMachineMatrix.java",
+      "className": "app.erp.fin.service.statemachine.TestErpFinExpenseClaimDocumentStateMachineMatrix",
+      "tc": "TC-FIN-0164",
+      "feat": [
+        "FIN-STATE-011"
+      ]
+    },
+    {
+      "file": "module-finance/erp-fin-service/src/test/java/app/erp/fin/service/statemachine/TestErpFinNotesPayableStateMachineMatrix.java",
+      "className": "app.erp.fin.service.statemachine.TestErpFinNotesPayableStateMachineMatrix",
+      "tc": "TC-FIN-0165",
+      "feat": [
+        "FIN-STATE-011"
+      ]
+    },
+    {
+      "file": "module-finance/erp-fin-service/src/test/java/app/erp/fin/service/statemachine/TestErpFinNotesReceivableStateMachineMatrix.java",
+      "className": "app.erp.fin.service.statemachine.TestErpFinNotesReceivableStateMachineMatrix",
+      "tc": "TC-FIN-0166",
+      "feat": [
+        "FIN-STATE-011"
+      ]
+    },
+    {
+      "file": "module-finance/erp-fin-service/src/test/java/app/erp/fin/service/statemachine/TestErpFinReconciliationStateMachineMatrix.java",
+      "className": "app.erp.fin.service.statemachine.TestErpFinReconciliationStateMachineMatrix",
+      "tc": "TC-FIN-0167",
+      "feat": [
+        "FIN-RECON-003"
+      ]
+    },
+    {
+      "file": "module-finance/erp-fin-service/src/test/java/app/erp/fin/service/statemachine/TestErpFinVoucherDocumentStateMachineMatrix.java",
+      "className": "app.erp.fin.service.statemachine.TestErpFinVoucherDocumentStateMachineMatrix",
+      "tc": "TC-FIN-0168",
+      "feat": [
+        "FIN-STATE-011"
+      ]
+    },
+    {
+      "file": "module-finance/erp-fin-service/src/test/java/app/erp/fin/service/statemachine/TestErpStateMachineGuardTable.java",
+      "className": "app.erp.fin.service.statemachine.TestErpStateMachineGuardTable",
+      "tc": "TC-FIN-0169",
+      "feat": [
+        "FIN-STATE-011"
+      ]
+    },
+    {
+      "file": "module-finance/erp-fin-service/src/test/java/app/erp/fin/service/treasury/TestErpFinCreditFacilityInterest.java",
+      "className": "app.erp.fin.service.treasury.TestErpFinCreditFacilityInterest",
+      "tc": "TC-FIN-0170",
+      "feat": [
+        "FIN-TREASURY-007"
+      ]
+    },
+    {
+      "file": "module-master-data/erp-md-service/src/test/java/app/erp/md/service/TestErpMdDateRangePilots.java",
+      "className": "app.erp.md.service.TestErpMdDateRangePilots",
+      "tc": "TC-MD-0014",
+      "feat": [
+        "MD-MATERIAL-005"
+      ]
+    },
+    {
+      "file": "module-master-data/erp-md-service/src/test/java/app/erp/md/service/TestErpMdFkNameLoader.java",
+      "className": "app.erp.md.service.TestErpMdFkNameLoader",
+      "tc": "TC-MD-0015",
+      "feat": [
+        "MD-MATERIAL-005"
+      ]
+    },
+    {
+      "file": "module-master-data/erp-md-service/src/test/java/app/erp/md/service/TestErpMdMaterialBiz.java",
+      "className": "app.erp.md.service.TestErpMdMaterialBiz",
+      "tc": "TC-MD-0016",
+      "feat": [
+        "MD-MATERIAL-005"
+      ]
+    },
+    {
+      "file": "module-master-data/erp-md-service/src/test/java/app/erp/md/service/TestErpMdMaterialCustoms.java",
+      "className": "app.erp.md.service.TestErpMdMaterialCustoms",
+      "tc": "TC-MD-0017",
+      "feat": [
+        "MD-CROSS_BORDER-003"
+      ]
+    },
+    {
+      "file": "module-master-data/erp-md-service/src/test/java/app/erp/md/service/TestErpMdOrganizationBiz.java",
+      "className": "app.erp.md.service.TestErpMdOrganizationBiz",
+      "tc": "TC-MD-0018",
+      "feat": [
+        "MD-PARTY-008"
+      ]
+    },
+    {
+      "file": "module-master-data/erp-md-service/src/test/java/app/erp/md/service/TestErpMdPartnerBiz.java",
+      "className": "app.erp.md.service.TestErpMdPartnerBiz",
+      "tc": "TC-MD-0019",
+      "feat": [
+        "MD-PARTY-008"
+      ]
+    },
+    {
+      "file": "module-master-data/erp-md-service/src/test/java/app/erp/md/service/TestErpMdPartnerCrudSmoke.java",
+      "className": "app.erp.md.service.TestErpMdPartnerCrudSmoke",
+      "tc": "TC-MD-0020",
+      "feat": [
+        "MD-PARTY-008"
+      ]
+    },
+    {
+      "file": "module-master-data/erp-md-service/src/test/java/app/erp/md/service/TestErpMdResponseMasking.java",
+      "className": "app.erp.md.service.TestErpMdResponseMasking",
+      "tc": "TC-MD-0021",
+      "feat": [
+        "MD-MATERIAL-005"
+      ]
+    },
+    {
+      "file": "module-master-data/erp-md-service/src/test/java/app/erp/md/service/TestErpMdSkuPriceValidation.java",
+      "className": "app.erp.md.service.TestErpMdSkuPriceValidation",
+      "tc": "TC-MD-0022",
+      "feat": [
+        "MD-SKU-004"
+      ]
+    },
+    {
+      "file": "module-master-data/erp-md-service/src/test/java/app/erp/md/service/TestErpMdSkuReferenceAggregationEmpty.java",
+      "className": "app.erp.md.service.TestErpMdSkuReferenceAggregationEmpty",
+      "tc": "TC-MD-0023",
+      "feat": [
+        "MD-SKU-004"
+      ]
+    },
+    {
+      "file": "module-master-data/erp-md-service/src/test/java/app/erp/md/service/TestErpMdSkuReferenceAggregationMulti.java",
+      "className": "app.erp.md.service.TestErpMdSkuReferenceAggregationMulti",
+      "tc": "TC-MD-0024",
+      "feat": [
+        "MD-SKU-004"
+      ]
+    },
+    {
+      "file": "module-master-data/erp-md-service/src/test/java/app/erp/md/service/TestErpMdSkuServices.java",
+      "className": "app.erp.md.service.TestErpMdSkuServices",
+      "tc": "TC-MD-0025",
+      "feat": [
+        "MD-SKU-004"
+      ]
+    },
+    {
+      "file": "module-master-data/erp-md-service/src/test/java/app/erp/md/service/TestErpMdSkuStatusConstraints.java",
+      "className": "app.erp.md.service.TestErpMdSkuStatusConstraints",
+      "tc": "TC-MD-0026",
+      "feat": [
+        "MD-SKU-004"
+      ]
+    },
+    {
+      "file": "module-master-data/erp-md-service/src/test/java/app/erp/md/service/TestErpMdSubjectBiz.java",
+      "className": "app.erp.md.service.TestErpMdSubjectBiz",
+      "tc": "TC-MD-0027",
+      "feat": [
+        "MD-MATERIAL-005"
+      ]
+    },
+    {
+      "file": "module-master-data/erp-md-service/src/test/java/app/erp/md/service/TestErpMdSupplierApprovalDefaultOrphan.java",
+      "className": "app.erp.md.service.TestErpMdSupplierApprovalDefaultOrphan",
+      "tc": "TC-MD-0028",
+      "feat": [
+        "MD-PARTY-008"
+      ]
+    },
+    {
+      "file": "module-master-data/erp-md-service/src/test/java/app/erp/md/service/TestErpMdSupplierApprovalStateMachine.java",
+      "className": "app.erp.md.service.TestErpMdSupplierApprovalStateMachine",
+      "tc": "TC-MD-0029",
+      "feat": [
+        "MD-PARTY-008"
+      ]
+    },
+    {
+      "file": "module-master-data/erp-md-service/src/test/java/app/erp/md/service/dashboard/TestErpMdDashboard.java",
+      "className": "app.erp.md.service.dashboard.TestErpMdDashboard",
+      "tc": "TC-MD-0030",
+      "feat": [
+        "MD-DASHBOARD-001"
+      ]
+    },
+    {
+      "file": "module-master-data/erp-md-service/src/test/java/app/erp/md/service/daterange/TestErpDateRanges.java",
+      "className": "app.erp.md.service.daterange.TestErpDateRanges",
+      "tc": "TC-MD-0031",
+      "feat": [
+        "MD-MATERIAL-005"
+      ]
+    },
+    {
+      "file": "module-master-data/erp-md-service/src/test/java/app/erp/md/service/exchange/TestErpMdExchangeRateApiClient.java",
+      "className": "app.erp.md.service.exchange.TestErpMdExchangeRateApiClient",
+      "tc": "TC-MD-0032",
+      "feat": [
+        "MD-MATERIAL-005"
+      ]
+    },
+    {
+      "file": "module-master-data/erp-md-service/src/test/java/app/erp/md/service/party/TestErpPartyBiz.java",
+      "className": "app.erp.md.service.party.TestErpPartyBiz",
+      "tc": "TC-MD-0033",
+      "feat": [
+        "MD-PARTY-008"
+      ]
+    },
+    {
+      "file": "module-master-data/erp-md-service/src/test/java/app/erp/md/service/processor/TestErpMdCurrencyRefreshRatesDate.java",
+      "className": "app.erp.md.service.processor.TestErpMdCurrencyRefreshRatesDate",
+      "tc": "TC-MD-0034",
+      "feat": [
+        "MD-MATERIAL-005"
+      ]
+    },
+    {
+      "file": "module-master-data/erp-md-service/src/test/java/app/erp/md/service/report/TestErpMdPublicActionCoverage.java",
+      "className": "app.erp.md.service.report.TestErpMdPublicActionCoverage",
+      "tc": "TC-MD-0035",
+      "feat": [
+        "MD-PARTY-008"
+      ]
+    },
+    {
+      "file": "module-master-data/erp-md-service/src/test/java/app/erp/md/service/report/TestErpMdReportReadPathMasking.java",
+      "className": "app.erp.md.service.report.TestErpMdReportReadPathMasking",
+      "tc": "TC-MD-0036",
+      "feat": [
+        "MD-MATERIAL-005"
+      ]
+    },
+    {
+      "file": "module-master-data/erp-md-service/src/test/java/app/erp/md/service/report/TestErpMdReportRendering.java",
+      "className": "app.erp.md.service.report.TestErpMdReportRendering",
+      "tc": "TC-MD-0037",
+      "feat": [
+        "MD-MATERIAL-005"
+      ]
+    },
+    {
+      "file": "module-master-data/erp-md-service/src/test/java/app/erp/md/service/statemachine/TestErpMdSupplierApprovalStateMachineBaselineIoC.java",
+      "className": "app.erp.md.service.statemachine.TestErpMdSupplierApprovalStateMachineBaselineIoC",
+      "tc": "TC-MD-0038",
+      "feat": [
+        "MD-PARTY-008"
+      ]
+    },
+    {
+      "file": "module-master-data/erp-md-service/src/test/java/app/erp/md/service/statemachine/TestErpMdSupplierApprovalStateMachineDeltaOverride.java",
+      "className": "app.erp.md.service.statemachine.TestErpMdSupplierApprovalStateMachineDeltaOverride",
+      "tc": "TC-MD-0039",
+      "feat": [
+        "MD-PARTY-008"
+      ]
+    },
+    {
+      "file": "module-master-data/erp-md-service/src/test/java/app/erp/md/service/statemachine/TestErpMdSupplierApprovalStateMachineMatrix.java",
+      "className": "app.erp.md.service.statemachine.TestErpMdSupplierApprovalStateMachineMatrix",
+      "tc": "TC-MD-0040",
+      "feat": [
+        "MD-PARTY-008"
+      ]
+    },
+    {
+      "file": "module-master-data/erp-md-service/src/test/java/app/erp/md/service/statemachine/TestErpStateMachineGuardTable.java",
+      "className": "app.erp.md.service.statemachine.TestErpStateMachineGuardTable",
+      "tc": "TC-MD-0041",
+      "feat": [
+        "MD-PARTY-008"
+      ]
+    },
+    {
+      "file": "module-notify/erp-notify-service/src/test/java/app/erp/notify/service/TestErpSysNotificationCrossDomain.java",
+      "className": "app.erp.notify.service.TestErpSysNotificationCrossDomain",
+      "tc": "TC-NOTIFY-0003",
+      "feat": [
+        "NOTIFY-NOTIFICATION-001"
+      ]
+    },
+    {
+      "file": "module-notify/erp-notify-service/src/test/java/app/erp/notify/service/TestErpSysNotificationDispatch.java",
+      "className": "app.erp.notify.service.TestErpSysNotificationDispatch",
+      "tc": "TC-NOTIFY-0004",
+      "feat": [
+        "NOTIFY-NOTIFICATION-001"
+      ]
+    },
+    {
+      "file": "module-notify/erp-notify-service/src/test/java/app/erp/notify/service/TestErpSysNotificationFindRead.java",
+      "className": "app.erp.notify.service.TestErpSysNotificationFindRead",
+      "tc": "TC-NOTIFY-0005",
+      "feat": [
+        "NOTIFY-NOTIFICATION-001"
+      ]
+    },
+    {
+      "file": "module-notify/erp-notify-service/src/test/java/app/erp/notify/service/TestErpSysNotificationReadIdentity.java",
+      "className": "app.erp.notify.service.TestErpSysNotificationReadIdentity",
+      "tc": "TC-NOTIFY-0006",
+      "feat": [
+        "NOTIFY-NOTIFICATION-001"
+      ]
+    },
+    {
+      "file": "module-notify/erp-notify-service/src/test/java/app/erp/notify/service/TestErpSysNotificationRecipientResolverRuntime.java",
+      "className": "app.erp.notify.service.TestErpSysNotificationRecipientResolverRuntime",
+      "tc": "TC-NOTIFY-0007",
+      "feat": [
+        "NOTIFY-NOTIFICATION-001"
+      ]
+    },
+    {
+      "file": "module-notify/erp-notify-service/src/test/java/app/erp/notify/service/TestErpSysNotificationSeedTemplates.java",
+      "className": "app.erp.notify.service.TestErpSysNotificationSeedTemplates",
+      "tc": "TC-NOTIFY-0008",
+      "feat": [
+        "NOTIFY-NOTIFICATION-001"
+      ]
+    },
+    {
+      "file": "module-notify/erp-notify-service/src/test/java/app/erp/notify/service/TestErpSysNotificationSubscription.java",
+      "className": "app.erp.notify.service.TestErpSysNotificationSubscription",
+      "tc": "TC-NOTIFY-0009",
+      "feat": [
+        "NOTIFY-NOTIFICATION-001"
+      ]
+    },
+    {
+      "file": "module-notify/erp-notify-service/src/test/java/app/erp/notify/service/TestErpSysNotificationTemplateLifecycle.java",
+      "className": "app.erp.notify.service.TestErpSysNotificationTemplateLifecycle",
+      "tc": "TC-NOTIFY-0010",
+      "feat": [
+        "NOTIFY-NOTIFICATION-001"
+      ]
+    },
+    {
+      "file": "module-purchase/erp-pur-service/src/test/java/app/erp/pur/service/TestErpPurBudgetControlIntegration.java",
+      "className": "app.erp.pur.service.TestErpPurBudgetControlIntegration",
+      "tc": "TC-PUR-0016",
+      "feat": [
+        "PUR-ORDER-007"
+      ]
+    },
+    {
+      "file": "module-purchase/erp-pur-service/src/test/java/app/erp/pur/service/TestErpPurCrudSaveChannel.java",
+      "className": "app.erp.pur.service.TestErpPurCrudSaveChannel",
+      "tc": "TC-PUR-0017",
+      "feat": [
+        "PUR-ORDER-007"
+      ]
+    },
+    {
+      "file": "module-purchase/erp-pur-service/src/test/java/app/erp/pur/service/TestErpPurCrudStatusLock.java",
+      "className": "app.erp.pur.service.TestErpPurCrudStatusLock",
+      "tc": "TC-PUR-0018",
+      "feat": [
+        "PUR-ORDER-007"
+      ]
+    },
+    {
+      "file": "module-purchase/erp-pur-service/src/test/java/app/erp/pur/service/TestErpPurFinanceReversalWriteback.java",
+      "className": "app.erp.pur.service.TestErpPurFinanceReversalWriteback",
+      "tc": "TC-PUR-0019",
+      "feat": [
+        "PUR-ORDER-007"
+      ]
+    },
+    {
+      "file": "module-purchase/erp-pur-service/src/test/java/app/erp/pur/service/TestErpPurInvoiceApproval.java",
+      "className": "app.erp.pur.service.TestErpPurInvoiceApproval",
+      "tc": "TC-PUR-0020",
+      "feat": [
+        "PUR-INVOICE-008"
+      ]
+    },
+    {
+      "file": "module-purchase/erp-pur-service/src/test/java/app/erp/pur/service/TestErpPurInvoiceCommitmentRestore.java",
+      "className": "app.erp.pur.service.TestErpPurInvoiceCommitmentRestore",
+      "tc": "TC-PUR-0021",
+      "feat": [
+        "PUR-INVOICE-008"
+      ]
+    },
+    {
+      "file": "module-purchase/erp-pur-service/src/test/java/app/erp/pur/service/TestErpPurInvoicePosting.java",
+      "className": "app.erp.pur.service.TestErpPurInvoicePosting",
+      "tc": "TC-PUR-0022",
+      "feat": [
+        "PUR-INVOICE-008"
+      ]
+    },
+    {
+      "file": "module-purchase/erp-pur-service/src/test/java/app/erp/pur/service/TestErpPurMdResponseMasking.java",
+      "className": "app.erp.pur.service.TestErpPurMdResponseMasking",
+      "tc": "TC-PUR-0023",
+      "feat": [
+        "PUR-SUPPLIER-006"
+      ]
+    },
+    {
+      "file": "module-purchase/erp-pur-service/src/test/java/app/erp/pur/service/TestErpPurMultiCurrencyPosting.java",
+      "className": "app.erp.pur.service.TestErpPurMultiCurrencyPosting",
+      "tc": "TC-PUR-0024",
+      "feat": [
+        "PUR-INVOICE-008"
+      ]
+    },
+    {
+      "file": "module-purchase/erp-pur-service/src/test/java/app/erp/pur/service/TestErpPurOrderApproval.java",
+      "className": "app.erp.pur.service.TestErpPurOrderApproval",
+      "tc": "TC-PUR-0025",
+      "feat": [
+        "PUR-ORDER-007"
+      ]
+    },
+    {
+      "file": "module-purchase/erp-pur-service/src/test/java/app/erp/pur/service/TestErpPurOrderCommitment.java",
+      "className": "app.erp.pur.service.TestErpPurOrderCommitment",
+      "tc": "TC-PUR-0026",
+      "feat": [
+        "PUR-ORDER-007"
+      ]
+    },
+    {
+      "file": "module-purchase/erp-pur-service/src/test/java/app/erp/pur/service/TestErpPurOrderCtDiscount.java",
+      "className": "app.erp.pur.service.TestErpPurOrderCtDiscount",
+      "tc": "TC-PUR-0027",
+      "feat": [
+        "PUR-ORDER-007"
+      ]
+    },
+    {
+      "file": "module-purchase/erp-pur-service/src/test/java/app/erp/pur/service/TestErpPurOrderToReceiveEnd.java",
+      "className": "app.erp.pur.service.TestErpPurOrderToReceiveEnd",
+      "tc": "TC-PUR-0028",
+      "feat": [
+        "PUR-RECEIVE-002"
+      ]
+    },
+    {
+      "file": "module-purchase/erp-pur-service/src/test/java/app/erp/pur/service/TestErpPurPaymentApproval.java",
+      "className": "app.erp.pur.service.TestErpPurPaymentApproval",
+      "tc": "TC-PUR-0029",
+      "feat": [
+        "PUR-INVOICE-008"
+      ]
+    },
+    {
+      "file": "module-purchase/erp-pur-service/src/test/java/app/erp/pur/service/TestErpPurPaymentApprovalNotifications.java",
+      "className": "app.erp.pur.service.TestErpPurPaymentApprovalNotifications",
+      "tc": "TC-PUR-0030",
+      "feat": [
+        "PUR-INVOICE-008"
+      ]
+    },
+    {
+      "file": "module-purchase/erp-pur-service/src/test/java/app/erp/pur/service/TestErpPurPaymentSettlement.java",
+      "className": "app.erp.pur.service.TestErpPurPaymentSettlement",
+      "tc": "TC-PUR-0031",
+      "feat": [
+        "PUR-INVOICE-008"
+      ]
+    },
+    {
+      "file": "module-purchase/erp-pur-service/src/test/java/app/erp/pur/service/TestErpPurPaymentSettlementCancelGuard.java",
+      "className": "app.erp.pur.service.TestErpPurPaymentSettlementCancelGuard",
+      "tc": "TC-PUR-0032",
+      "feat": [
+        "PUR-INVOICE-008"
+      ]
+    },
+    {
+      "file": "module-purchase/erp-pur-service/src/test/java/app/erp/pur/service/TestErpPurPaymentSettlementDocStatusGuard.java",
+      "className": "app.erp.pur.service.TestErpPurPaymentSettlementDocStatusGuard",
+      "tc": "TC-PUR-0033",
+      "feat": [
+        "PUR-INVOICE-008"
+      ]
+    },
+    {
+      "file": "module-purchase/erp-pur-service/src/test/java/app/erp/pur/service/TestErpPurPaymentWorkflowApproval.java",
+      "className": "app.erp.pur.service.TestErpPurPaymentWorkflowApproval",
+      "tc": "TC-PUR-0034",
+      "feat": [
+        "PUR-INVOICE-008"
+      ]
+    },
+    {
+      "file": "module-purchase/erp-pur-service/src/test/java/app/erp/pur/service/TestErpPurPriceVariancePosting.java",
+      "className": "app.erp.pur.service.TestErpPurPriceVariancePosting",
+      "tc": "TC-PUR-0035",
+      "feat": [
+        "PUR-INVOICE-008"
+      ]
+    },
+    {
+      "file": "module-purchase/erp-pur-service/src/test/java/app/erp/pur/service/TestErpPurProcureToPayEnd.java",
+      "className": "app.erp.pur.service.TestErpPurProcureToPayEnd",
+      "tc": "TC-PUR-0036",
+      "feat": [
+        "PUR-ORDER-007"
+      ]
+    },
+    {
+      "file": "module-purchase/erp-pur-service/src/test/java/app/erp/pur/service/TestErpPurQuotationRfqReverseApprove.java",
+      "className": "app.erp.pur.service.TestErpPurQuotationRfqReverseApprove",
+      "tc": "TC-PUR-0037",
+      "feat": [
+        "PUR-SOURCING-004"
+      ]
+    },
+    {
+      "file": "module-purchase/erp-pur-service/src/test/java/app/erp/pur/service/TestErpPurReceiveApproval.java",
+      "className": "app.erp.pur.service.TestErpPurReceiveApproval",
+      "tc": "TC-PUR-0038",
+      "feat": [
+        "PUR-RECEIVE-002"
+      ]
+    },
+    {
+      "file": "module-purchase/erp-pur-service/src/test/java/app/erp/pur/service/TestErpPurReceiveCancelInspectionLinkage.java",
+      "className": "app.erp.pur.service.TestErpPurReceiveCancelInspectionLinkage",
+      "tc": "TC-PUR-0039",
+      "feat": [
+        "PUR-RECEIVE-002"
+      ]
+    },
+    {
+      "file": "module-purchase/erp-pur-service/src/test/java/app/erp/pur/service/TestErpPurReceiveCancelRollup.java",
+      "className": "app.erp.pur.service.TestErpPurReceiveCancelRollup",
+      "tc": "TC-PUR-0040",
+      "feat": [
+        "PUR-RECEIVE-002"
+      ]
+    },
+    {
+      "file": "module-purchase/erp-pur-service/src/test/java/app/erp/pur/service/TestErpPurReceiveMaterialCostAggregation.java",
+      "className": "app.erp.pur.service.TestErpPurReceiveMaterialCostAggregation",
+      "tc": "TC-PUR-0041",
+      "feat": [
+        "PUR-RECEIVE-002"
+      ]
+    },
+    {
+      "file": "module-purchase/erp-pur-service/src/test/java/app/erp/pur/service/TestErpPurReceiveOverReceiptTolerance.java",
+      "className": "app.erp.pur.service.TestErpPurReceiveOverReceiptTolerance",
+      "tc": "TC-PUR-0042",
+      "feat": [
+        "PUR-RECEIVE-002"
+      ]
+    },
+    {
+      "file": "module-purchase/erp-pur-service/src/test/java/app/erp/pur/service/TestErpPurReceiveStockMove.java",
+      "className": "app.erp.pur.service.TestErpPurReceiveStockMove",
+      "tc": "TC-PUR-0043",
+      "feat": [
+        "PUR-RECEIVE-002"
+      ]
+    },
+    {
+      "file": "module-purchase/erp-pur-service/src/test/java/app/erp/pur/service/TestErpPurRequisitionApproval.java",
+      "className": "app.erp.pur.service.TestErpPurRequisitionApproval",
+      "tc": "TC-PUR-0044",
+      "feat": [
+        "PUR-SOURCING-004"
+      ]
+    },
+    {
+      "file": "module-purchase/erp-pur-service/src/test/java/app/erp/pur/service/TestErpPurRequisitionConvertToOrder.java",
+      "className": "app.erp.pur.service.TestErpPurRequisitionConvertToOrder",
+      "tc": "TC-PUR-0045",
+      "feat": [
+        "PUR-INVOICE-008"
+      ]
+    },
+    {
+      "file": "module-purchase/erp-pur-service/src/test/java/app/erp/pur/service/TestErpPurRequisitionCrudSmoke.java",
+      "className": "app.erp.pur.service.TestErpPurRequisitionCrudSmoke",
+      "tc": "TC-PUR-0046",
+      "feat": [
+        "PUR-SOURCING-004"
+      ]
+    },
+    {
+      "file": "module-purchase/erp-pur-service/src/test/java/app/erp/pur/service/TestErpPurRequisitionToOrderEnd.java",
+      "className": "app.erp.pur.service.TestErpPurRequisitionToOrderEnd",
+      "tc": "TC-PUR-0047",
+      "feat": [
+        "PUR-SOURCING-004"
+      ]
+    },
+    {
+      "file": "module-purchase/erp-pur-service/src/test/java/app/erp/pur/service/TestErpPurReturnApproval.java",
+      "className": "app.erp.pur.service.TestErpPurReturnApproval",
+      "tc": "TC-PUR-0048",
+      "feat": [
+        "PUR-RETURN-003"
+      ]
+    },
+    {
+      "file": "module-purchase/erp-pur-service/src/test/java/app/erp/pur/service/TestErpPurReturnCommitmentRelease.java",
+      "className": "app.erp.pur.service.TestErpPurReturnCommitmentRelease",
+      "tc": "TC-PUR-0049",
+      "feat": [
+        "PUR-RETURN-003"
+      ]
+    },
+    {
+      "file": "module-purchase/erp-pur-service/src/test/java/app/erp/pur/service/TestErpPurReturnCommitmentRestore.java",
+      "className": "app.erp.pur.service.TestErpPurReturnCommitmentRestore",
+      "tc": "TC-PUR-0050",
+      "feat": [
+        "PUR-RETURN-003"
+      ]
+    },
+    {
+      "file": "module-purchase/erp-pur-service/src/test/java/app/erp/pur/service/TestErpPurReturnInventory.java",
+      "className": "app.erp.pur.service.TestErpPurReturnInventory",
+      "tc": "TC-PUR-0051",
+      "feat": [
+        "PUR-RETURN-003"
+      ]
+    },
+    {
+      "file": "module-purchase/erp-pur-service/src/test/java/app/erp/pur/service/TestErpPurReturnPosting.java",
+      "className": "app.erp.pur.service.TestErpPurReturnPosting",
+      "tc": "TC-PUR-0052",
+      "feat": [
+        "PUR-RETURN-003"
+      ]
+    },
+    {
+      "file": "module-purchase/erp-pur-service/src/test/java/app/erp/pur/service/TestErpPurReturnQty.java",
+      "className": "app.erp.pur.service.TestErpPurReturnQty",
+      "tc": "TC-PUR-0053",
+      "feat": [
+        "PUR-RETURN-003"
+      ]
+    },
+    {
+      "file": "module-purchase/erp-pur-service/src/test/java/app/erp/pur/service/TestErpPurReturnRefundEndToEnd.java",
+      "className": "app.erp.pur.service.TestErpPurReturnRefundEndToEnd",
+      "tc": "TC-PUR-0054",
+      "feat": [
+        "PUR-RETURN-003"
+      ]
+    },
+    {
+      "file": "module-purchase/erp-pur-service/src/test/java/app/erp/pur/service/TestErpPurReturnTrace.java",
+      "className": "app.erp.pur.service.TestErpPurReturnTrace",
+      "tc": "TC-PUR-0055",
+      "feat": [
+        "PUR-RETURN-003"
+      ]
+    },
+    {
+      "file": "module-purchase/erp-pur-service/src/test/java/app/erp/pur/service/TestErpPurScorecardCalc.java",
+      "className": "app.erp.pur.service.TestErpPurScorecardCalc",
+      "tc": "TC-PUR-0056",
+      "feat": [
+        "PUR-SUPPLIER-006"
+      ]
+    },
+    {
+      "file": "module-purchase/erp-pur-service/src/test/java/app/erp/pur/service/TestErpPurScorecardLinkage.java",
+      "className": "app.erp.pur.service.TestErpPurScorecardLinkage",
+      "tc": "TC-PUR-0057",
+      "feat": [
+        "PUR-SUPPLIER-006"
+      ]
+    },
+    {
+      "file": "module-purchase/erp-pur-service/src/test/java/app/erp/pur/service/TestErpPurSettleThreeWayMatchRecheck.java",
+      "className": "app.erp.pur.service.TestErpPurSettleThreeWayMatchRecheck",
+      "tc": "TC-PUR-0058",
+      "feat": [
+        "PUR-INVOICE-008"
+      ]
+    },
+    {
+      "file": "module-purchase/erp-pur-service/src/test/java/app/erp/pur/service/TestErpPurSkuReferenceChecker.java",
+      "className": "app.erp.pur.service.TestErpPurSkuReferenceChecker",
+      "tc": "TC-PUR-0059",
+      "feat": [
+        "PUR-SUPPLIER-006"
+      ]
+    },
+    {
+      "file": "module-purchase/erp-pur-service/src/test/java/app/erp/pur/service/TestErpPurSupplierPriceResolver.java",
+      "className": "app.erp.pur.service.TestErpPurSupplierPriceResolver",
+      "tc": "TC-PUR-0060",
+      "feat": [
+        "PUR-SUPPLIER-006"
+      ]
+    },
+    {
+      "file": "module-purchase/erp-pur-service/src/test/java/app/erp/pur/service/TestErpPurThreeWayMatch.java",
+      "className": "app.erp.pur.service.TestErpPurThreeWayMatch",
+      "tc": "TC-PUR-0061",
+      "feat": [
+        "PUR-INVOICE-008"
+      ]
+    },
+    {
+      "file": "module-purchase/erp-pur-service/src/test/java/app/erp/pur/service/TestErpPurToInvToFinPostingEnd.java",
+      "className": "app.erp.pur.service.TestErpPurToInvToFinPostingEnd",
+      "tc": "TC-PUR-0062",
+      "feat": [
+        "PUR-ORDER-007"
+      ]
+    },
+    {
+      "file": "module-purchase/erp-pur-service/src/test/java/app/erp/pur/service/dashboard/TestErpPurDashboard.java",
+      "className": "app.erp.pur.service.dashboard.TestErpPurDashboard",
+      "tc": "TC-PUR-0063",
+      "feat": [
+        "PUR-DASHBOARD-001"
+      ]
+    },
+    {
+      "file": "module-purchase/erp-pur-service/src/test/java/app/erp/pur/service/posting/TestErpPurPostingDispatcherFailureHangs.java",
+      "className": "app.erp.pur.service.posting.TestErpPurPostingDispatcherFailureHangs",
+      "tc": "TC-PUR-0064",
+      "feat": [
+        "PUR-ORDER-007"
+      ]
+    },
+    {
+      "file": "module-purchase/erp-pur-service/src/test/java/app/erp/pur/service/posting/TestPurPostedListenerWriteback.java",
+      "className": "app.erp.pur.service.posting.TestPurPostedListenerWriteback",
+      "tc": "TC-PUR-0065",
+      "feat": [
+        "PUR-ORDER-007"
+      ]
+    },
+    {
+      "file": "module-purchase/erp-pur-service/src/test/java/app/erp/pur/service/posting/TestPurReversalListenerReceiveRollback.java",
+      "className": "app.erp.pur.service.posting.TestPurReversalListenerReceiveRollback",
+      "tc": "TC-PUR-0066",
+      "feat": [
+        "PUR-RECEIVE-002"
+      ]
+    },
+    {
+      "file": "module-purchase/erp-pur-service/src/test/java/app/erp/pur/service/processor/TestErpPurAggregationLock.java",
+      "className": "app.erp.pur.service.processor.TestErpPurAggregationLock",
+      "tc": "TC-PUR-0067",
+      "feat": [
+        "PUR-INVOICE-008"
+      ]
+    },
+    {
+      "file": "module-purchase/erp-pur-service/src/test/java/app/erp/pur/service/statemachine/TestErpPurInvoiceApprovalStateMachineMatrix.java",
+      "className": "app.erp.pur.service.statemachine.TestErpPurInvoiceApprovalStateMachineMatrix",
+      "tc": "TC-PUR-0068",
+      "feat": [
+        "PUR-INVOICE-008"
+      ]
+    },
+    {
+      "file": "module-purchase/erp-pur-service/src/test/java/app/erp/pur/service/statemachine/TestErpPurOrderApprovalStateMachineMatrix.java",
+      "className": "app.erp.pur.service.statemachine.TestErpPurOrderApprovalStateMachineMatrix",
+      "tc": "TC-PUR-0069",
+      "feat": [
+        "PUR-STATE-005"
+      ]
+    },
+    {
+      "file": "module-purchase/erp-pur-service/src/test/java/app/erp/pur/service/statemachine/TestErpPurOrderDocumentStateMachineMatrix.java",
+      "className": "app.erp.pur.service.statemachine.TestErpPurOrderDocumentStateMachineMatrix",
+      "tc": "TC-PUR-0070",
+      "feat": [
+        "PUR-STATE-005"
+      ]
+    },
+    {
+      "file": "module-purchase/erp-pur-service/src/test/java/app/erp/pur/service/statemachine/TestErpPurPaymentApprovalStateMachineMatrix.java",
+      "className": "app.erp.pur.service.statemachine.TestErpPurPaymentApprovalStateMachineMatrix",
+      "tc": "TC-PUR-0071",
+      "feat": [
+        "PUR-INVOICE-008"
+      ]
+    },
+    {
+      "file": "module-purchase/erp-pur-service/src/test/java/app/erp/pur/service/statemachine/TestErpPurQuotationApprovalStateMachineMatrix.java",
+      "className": "app.erp.pur.service.statemachine.TestErpPurQuotationApprovalStateMachineMatrix",
+      "tc": "TC-PUR-0072",
+      "feat": [
+        "PUR-SOURCING-004"
+      ]
+    },
+    {
+      "file": "module-purchase/erp-pur-service/src/test/java/app/erp/pur/service/statemachine/TestErpPurQuotationDocumentStateMachineMatrix.java",
+      "className": "app.erp.pur.service.statemachine.TestErpPurQuotationDocumentStateMachineMatrix",
+      "tc": "TC-PUR-0073",
+      "feat": [
+        "PUR-SOURCING-004"
+      ]
+    },
+    {
+      "file": "module-purchase/erp-pur-service/src/test/java/app/erp/pur/service/statemachine/TestErpPurReceiveApprovalStateMachineMatrix.java",
+      "className": "app.erp.pur.service.statemachine.TestErpPurReceiveApprovalStateMachineMatrix",
+      "tc": "TC-PUR-0074",
+      "feat": [
+        "PUR-RECEIVE-002"
+      ]
+    },
+    {
+      "file": "module-purchase/erp-pur-service/src/test/java/app/erp/pur/service/statemachine/TestErpPurReceiveInvoicePaymentReturnDocumentStateMachines.java",
+      "className": "app.erp.pur.service.statemachine.TestErpPurReceiveInvoicePaymentReturnDocumentStateMachines",
+      "tc": "TC-PUR-0075",
+      "feat": [
+        "PUR-INVOICE-008"
+      ]
+    },
+    {
+      "file": "module-purchase/erp-pur-service/src/test/java/app/erp/pur/service/statemachine/TestErpPurRequisitionApprovalStateMachineMatrix.java",
+      "className": "app.erp.pur.service.statemachine.TestErpPurRequisitionApprovalStateMachineMatrix",
+      "tc": "TC-PUR-0076",
+      "feat": [
+        "PUR-SOURCING-004"
+      ]
+    },
+    {
+      "file": "module-purchase/erp-pur-service/src/test/java/app/erp/pur/service/statemachine/TestErpPurRequisitionDocumentStateMachineMatrix.java",
+      "className": "app.erp.pur.service.statemachine.TestErpPurRequisitionDocumentStateMachineMatrix",
+      "tc": "TC-PUR-0077",
+      "feat": [
+        "PUR-SOURCING-004"
+      ]
+    },
+    {
+      "file": "module-purchase/erp-pur-service/src/test/java/app/erp/pur/service/statemachine/TestErpPurReturnApprovalStateMachineMatrix.java",
+      "className": "app.erp.pur.service.statemachine.TestErpPurReturnApprovalStateMachineMatrix",
+      "tc": "TC-PUR-0078",
+      "feat": [
+        "PUR-RETURN-003"
+      ]
+    },
+    {
+      "file": "module-purchase/erp-pur-service/src/test/java/app/erp/pur/service/statemachine/TestErpPurRfqApprovalStateMachineMatrix.java",
+      "className": "app.erp.pur.service.statemachine.TestErpPurRfqApprovalStateMachineMatrix",
+      "tc": "TC-PUR-0079",
+      "feat": [
+        "PUR-SOURCING-004"
+      ]
+    },
+    {
+      "file": "module-purchase/erp-pur-service/src/test/java/app/erp/pur/service/statemachine/TestErpPurRfqDocumentStateMachineMatrix.java",
+      "className": "app.erp.pur.service.statemachine.TestErpPurRfqDocumentStateMachineMatrix",
+      "tc": "TC-PUR-0080",
+      "feat": [
+        "PUR-SOURCING-004"
+      ]
+    },
+    {
+      "file": "module-purchase/erp-pur-service/src/test/java/app/erp/pur/service/statemachine/TestErpStateMachineGuardTable.java",
+      "className": "app.erp.pur.service.statemachine.TestErpStateMachineGuardTable",
+      "tc": "TC-PUR-0081",
+      "feat": [
+        "PUR-STATE-005"
+      ]
+    },
+    {
+      "file": "module-sales/erp-sal-service/src/test/java/app/erp/sal/service/TestErpRoleRowFilterIsolation.java",
+      "className": "app.erp.sal.service.TestErpRoleRowFilterIsolation",
+      "tc": "TC-SAL-0014",
+      "feat": [
+        "SAL-ORDER-002"
+      ]
+    },
+    {
+      "file": "module-sales/erp-sal-service/src/test/java/app/erp/sal/service/TestErpSalAcctDocProviderAccountKey.java",
+      "className": "app.erp.sal.service.TestErpSalAcctDocProviderAccountKey",
+      "tc": "TC-SAL-0015",
+      "feat": [
+        "SAL-ORDER-002"
+      ]
+    },
+    {
+      "file": "module-sales/erp-sal-service/src/test/java/app/erp/sal/service/TestErpSalContractReverseApprove.java",
+      "className": "app.erp.sal.service.TestErpSalContractReverseApprove",
+      "tc": "TC-SAL-0016",
+      "feat": [
+        "SAL-ORDER-002"
+      ]
+    },
+    {
+      "file": "module-sales/erp-sal-service/src/test/java/app/erp/sal/service/TestErpSalCreditHoldOnDelivery.java",
+      "className": "app.erp.sal.service.TestErpSalCreditHoldOnDelivery",
+      "tc": "TC-SAL-0017",
+      "feat": [
+        "SAL-SHIPMENT-003"
+      ]
+    },
+    {
+      "file": "module-sales/erp-sal-service/src/test/java/app/erp/sal/service/TestErpSalCreditHoldOnInvoice.java",
+      "className": "app.erp.sal.service.TestErpSalCreditHoldOnInvoice",
+      "tc": "TC-SAL-0018",
+      "feat": [
+        "SAL-INVOICE-004"
+      ]
+    },
+    {
+      "file": "module-sales/erp-sal-service/src/test/java/app/erp/sal/service/TestErpSalCreditNotify.java",
+      "className": "app.erp.sal.service.TestErpSalCreditNotify",
+      "tc": "TC-SAL-0019",
+      "feat": [
+        "SAL-ORDER-002"
+      ]
+    },
+    {
+      "file": "module-sales/erp-sal-service/src/test/java/app/erp/sal/service/TestErpSalDateRange.java",
+      "className": "app.erp.sal.service.TestErpSalDateRange",
+      "tc": "TC-SAL-0020",
+      "feat": [
+        "SAL-ORDER-002"
+      ]
+    },
+    {
+      "file": "module-sales/erp-sal-service/src/test/java/app/erp/sal/service/TestErpSalDeliveryApproval.java",
+      "className": "app.erp.sal.service.TestErpSalDeliveryApproval",
+      "tc": "TC-SAL-0021",
+      "feat": [
+        "SAL-SHIPMENT-003"
+      ]
+    },
+    {
+      "file": "module-sales/erp-sal-service/src/test/java/app/erp/sal/service/TestErpSalDeliveryCancelInspectionLinkage.java",
+      "className": "app.erp.sal.service.TestErpSalDeliveryCancelInspectionLinkage",
+      "tc": "TC-SAL-0022",
+      "feat": [
+        "SAL-SHIPMENT-003"
+      ]
+    },
+    {
+      "file": "module-sales/erp-sal-service/src/test/java/app/erp/sal/service/TestErpSalDeliveryStockMove.java",
+      "className": "app.erp.sal.service.TestErpSalDeliveryStockMove",
+      "tc": "TC-SAL-0023",
+      "feat": [
+        "SAL-SHIPMENT-003"
+      ]
+    },
+    {
+      "file": "module-sales/erp-sal-service/src/test/java/app/erp/sal/service/TestErpSalFinanceReversalWriteback.java",
+      "className": "app.erp.sal.service.TestErpSalFinanceReversalWriteback",
+      "tc": "TC-SAL-0024",
+      "feat": [
+        "SAL-ORDER-002"
+      ]
+    },
+    {
+      "file": "module-sales/erp-sal-service/src/test/java/app/erp/sal/service/TestErpSalInvoiceApproval.java",
+      "className": "app.erp.sal.service.TestErpSalInvoiceApproval",
+      "tc": "TC-SAL-0025",
+      "feat": [
+        "SAL-INVOICE-004"
+      ]
+    },
+    {
+      "file": "module-sales/erp-sal-service/src/test/java/app/erp/sal/service/TestErpSalInvoicePosting.java",
+      "className": "app.erp.sal.service.TestErpSalInvoicePosting",
+      "tc": "TC-SAL-0026",
+      "feat": [
+        "SAL-INVOICE-004"
+      ]
+    },
+    {
+      "file": "module-sales/erp-sal-service/src/test/java/app/erp/sal/service/TestErpSalMultiCurrencyReconFx.java",
+      "className": "app.erp.sal.service.TestErpSalMultiCurrencyReconFx",
+      "tc": "TC-SAL-0027",
+      "feat": [
+        "SAL-ORDER-002"
+      ]
+    },
+    {
+      "file": "module-sales/erp-sal-service/src/test/java/app/erp/sal/service/TestErpSalOrderApproval.java",
+      "className": "app.erp.sal.service.TestErpSalOrderApproval",
+      "tc": "TC-SAL-0028",
+      "feat": [
+        "SAL-ORDER-002"
+      ]
+    },
+    {
+      "file": "module-sales/erp-sal-service/src/test/java/app/erp/sal/service/TestErpSalOrderAvailabilityCheck.java",
+      "className": "app.erp.sal.service.TestErpSalOrderAvailabilityCheck",
+      "tc": "TC-SAL-0029",
+      "feat": [
+        "SAL-ORDER-002"
+      ]
+    },
+    {
+      "file": "module-sales/erp-sal-service/src/test/java/app/erp/sal/service/TestErpSalOrderCommitment.java",
+      "className": "app.erp.sal.service.TestErpSalOrderCommitment",
+      "tc": "TC-SAL-0030",
+      "feat": [
+        "SAL-ORDER-002"
+      ]
+    },
+    {
+      "file": "module-sales/erp-sal-service/src/test/java/app/erp/sal/service/TestErpSalOrderCtDiscount.java",
+      "className": "app.erp.sal.service.TestErpSalOrderCtDiscount",
+      "tc": "TC-SAL-0031",
+      "feat": [
+        "SAL-ORDER-002"
+      ]
+    },
+    {
+      "file": "module-sales/erp-sal-service/src/test/java/app/erp/sal/service/TestErpSalOrderToCashEnd.java",
+      "className": "app.erp.sal.service.TestErpSalOrderToCashEnd",
+      "tc": "TC-SAL-0032",
+      "feat": [
+        "SAL-USECASE-007"
+      ]
+    },
+    {
+      "file": "module-sales/erp-sal-service/src/test/java/app/erp/sal/service/TestErpSalOrderToDeliveryEnd.java",
+      "className": "app.erp.sal.service.TestErpSalOrderToDeliveryEnd",
+      "tc": "TC-SAL-0033",
+      "feat": [
+        "SAL-USECASE-007"
+      ]
+    },
+    {
+      "file": "module-sales/erp-sal-service/src/test/java/app/erp/sal/service/TestErpSalPriceListCrud.java",
+      "className": "app.erp.sal.service.TestErpSalPriceListCrud",
+      "tc": "TC-SAL-0034",
+      "feat": [
+        "SAL-PRICE-009"
+      ]
+    },
+    {
+      "file": "module-sales/erp-sal-service/src/test/java/app/erp/sal/service/TestErpSalPricingCompliance.java",
+      "className": "app.erp.sal.service.TestErpSalPricingCompliance",
+      "tc": "TC-SAL-0035",
+      "feat": [
+        "SAL-PRICE-009"
+      ]
+    },
+    {
+      "file": "module-sales/erp-sal-service/src/test/java/app/erp/sal/service/TestErpSalPricingEndToEnd.java",
+      "className": "app.erp.sal.service.TestErpSalPricingEndToEnd",
+      "tc": "TC-SAL-0036",
+      "feat": [
+        "SAL-USECASE-007"
+      ]
+    },
+    {
+      "file": "module-sales/erp-sal-service/src/test/java/app/erp/sal/service/TestErpSalPricingRuleCrud.java",
+      "className": "app.erp.sal.service.TestErpSalPricingRuleCrud",
+      "tc": "TC-SAL-0037",
+      "feat": [
+        "SAL-PRICE-009"
+      ]
+    },
+    {
+      "file": "module-sales/erp-sal-service/src/test/java/app/erp/sal/service/TestErpSalPricingRuleEngine.java",
+      "className": "app.erp.sal.service.TestErpSalPricingRuleEngine",
+      "tc": "TC-SAL-0038",
+      "feat": [
+        "SAL-PRICE-009"
+      ]
+    },
+    {
+      "file": "module-sales/erp-sal-service/src/test/java/app/erp/sal/service/TestErpSalQuotationCrudSmoke.java",
+      "className": "app.erp.sal.service.TestErpSalQuotationCrudSmoke",
+      "tc": "TC-SAL-0039",
+      "feat": [
+        "SAL-QUOTATION-001"
+      ]
+    },
+    {
+      "file": "module-sales/erp-sal-service/src/test/java/app/erp/sal/service/TestErpSalQuotationToOrder.java",
+      "className": "app.erp.sal.service.TestErpSalQuotationToOrder",
+      "tc": "TC-SAL-0040",
+      "feat": [
+        "SAL-QUOTATION-001"
+      ]
+    },
+    {
+      "file": "module-sales/erp-sal-service/src/test/java/app/erp/sal/service/TestErpSalReceiptApproval.java",
+      "className": "app.erp.sal.service.TestErpSalReceiptApproval",
+      "tc": "TC-SAL-0041",
+      "feat": [
+        "SAL-INVOICE-004"
+      ]
+    },
+    {
+      "file": "module-sales/erp-sal-service/src/test/java/app/erp/sal/service/TestErpSalReceiptSettlement.java",
+      "className": "app.erp.sal.service.TestErpSalReceiptSettlement",
+      "tc": "TC-SAL-0042",
+      "feat": [
+        "SAL-INVOICE-004"
+      ]
+    },
+    {
+      "file": "module-sales/erp-sal-service/src/test/java/app/erp/sal/service/TestErpSalReceiptWorkflowApproval.java",
+      "className": "app.erp.sal.service.TestErpSalReceiptWorkflowApproval",
+      "tc": "TC-SAL-0043",
+      "feat": [
+        "SAL-INVOICE-004"
+      ]
+    },
+    {
+      "file": "module-sales/erp-sal-service/src/test/java/app/erp/sal/service/TestErpSalReturnApproval.java",
+      "className": "app.erp.sal.service.TestErpSalReturnApproval",
+      "tc": "TC-SAL-0044",
+      "feat": [
+        "SAL-RETURN-005"
+      ]
+    },
+    {
+      "file": "module-sales/erp-sal-service/src/test/java/app/erp/sal/service/TestErpSalReturnCompliance.java",
+      "className": "app.erp.sal.service.TestErpSalReturnCompliance",
+      "tc": "TC-SAL-0045",
+      "feat": [
+        "SAL-RETURN-005"
+      ]
+    },
+    {
+      "file": "module-sales/erp-sal-service/src/test/java/app/erp/sal/service/TestErpSalReturnCostAndGuards.java",
+      "className": "app.erp.sal.service.TestErpSalReturnCostAndGuards",
+      "tc": "TC-SAL-0046",
+      "feat": [
+        "SAL-RETURN-005"
+      ]
+    },
+    {
+      "file": "module-sales/erp-sal-service/src/test/java/app/erp/sal/service/TestErpSalReturnExchange.java",
+      "className": "app.erp.sal.service.TestErpSalReturnExchange",
+      "tc": "TC-SAL-0047",
+      "feat": [
+        "SAL-RETURN-005"
+      ]
+    },
+    {
+      "file": "module-sales/erp-sal-service/src/test/java/app/erp/sal/service/TestErpSalReturnInventory.java",
+      "className": "app.erp.sal.service.TestErpSalReturnInventory",
+      "tc": "TC-SAL-0048",
+      "feat": [
+        "SAL-RETURN-005"
+      ]
+    },
+    {
+      "file": "module-sales/erp-sal-service/src/test/java/app/erp/sal/service/TestErpSalReturnPosting.java",
+      "className": "app.erp.sal.service.TestErpSalReturnPosting",
+      "tc": "TC-SAL-0049",
+      "feat": [
+        "SAL-RETURN-005"
+      ]
+    },
+    {
+      "file": "module-sales/erp-sal-service/src/test/java/app/erp/sal/service/TestErpSalReturnQty.java",
+      "className": "app.erp.sal.service.TestErpSalReturnQty",
+      "tc": "TC-SAL-0050",
+      "feat": [
+        "SAL-RETURN-005"
+      ]
+    },
+    {
+      "file": "module-sales/erp-sal-service/src/test/java/app/erp/sal/service/TestErpSalReturnRefund.java",
+      "className": "app.erp.sal.service.TestErpSalReturnRefund",
+      "tc": "TC-SAL-0051",
+      "feat": [
+        "SAL-RETURN-005"
+      ]
+    },
+    {
+      "file": "module-sales/erp-sal-service/src/test/java/app/erp/sal/service/TestErpSalReturnRefundEndToEnd.java",
+      "className": "app.erp.sal.service.TestErpSalReturnRefundEndToEnd",
+      "tc": "TC-SAL-0052",
+      "feat": [
+        "SAL-USECASE-007"
+      ]
+    },
+    {
+      "file": "module-sales/erp-sal-service/src/test/java/app/erp/sal/service/TestErpSalReturnTrace.java",
+      "className": "app.erp.sal.service.TestErpSalReturnTrace",
+      "tc": "TC-SAL-0053",
+      "feat": [
+        "SAL-RETURN-005"
+      ]
+    },
+    {
+      "file": "module-sales/erp-sal-service/src/test/java/app/erp/sal/service/TestErpSalSkuReferenceChecker.java",
+      "className": "app.erp.sal.service.TestErpSalSkuReferenceChecker",
+      "tc": "TC-SAL-0054",
+      "feat": [
+        "SAL-ORDER-002"
+      ]
+    },
+    {
+      "file": "module-sales/erp-sal-service/src/test/java/app/erp/sal/service/dashboard/TestErpSalDashboard.java",
+      "className": "app.erp.sal.service.dashboard.TestErpSalDashboard",
+      "tc": "TC-SAL-0055",
+      "feat": [
+        "SAL-DASHBOARD-008"
+      ]
+    },
+    {
+      "file": "module-sales/erp-sal-service/src/test/java/app/erp/sal/service/dashboard/TestErpSalDashboardRowFilterCoverage.java",
+      "className": "app.erp.sal.service.dashboard.TestErpSalDashboardRowFilterCoverage",
+      "tc": "TC-SAL-0056",
+      "feat": [
+        "SAL-DASHBOARD-008"
+      ]
+    },
+    {
+      "file": "module-sales/erp-sal-service/src/test/java/app/erp/sal/service/posting/TestErpSalPostingDispatcherFailureHangs.java",
+      "className": "app.erp.sal.service.posting.TestErpSalPostingDispatcherFailureHangs",
+      "tc": "TC-SAL-0057",
+      "feat": [
+        "SAL-ORDER-002"
+      ]
+    },
+    {
+      "file": "module-sales/erp-sal-service/src/test/java/app/erp/sal/service/posting/TestSalPostedListenerWriteback.java",
+      "className": "app.erp.sal.service.posting.TestSalPostedListenerWriteback",
+      "tc": "TC-SAL-0058",
+      "feat": [
+        "SAL-ORDER-002"
+      ]
+    },
+    {
+      "file": "module-sales/erp-sal-service/src/test/java/app/erp/sal/service/posting/TestSalReversalListenerRollback.java",
+      "className": "app.erp.sal.service.posting.TestSalReversalListenerRollback",
+      "tc": "TC-SAL-0059",
+      "feat": [
+        "SAL-ORDER-002"
+      ]
+    },
+    {
+      "file": "module-sales/erp-sal-service/src/test/java/app/erp/sal/service/statemachine/TestErpSalDeliveryApprovalStateMachineMatrix.java",
+      "className": "app.erp.sal.service.statemachine.TestErpSalDeliveryApprovalStateMachineMatrix",
+      "tc": "TC-SAL-0060",
+      "feat": [
+        "SAL-SHIPMENT-003"
+      ]
+    },
+    {
+      "file": "module-sales/erp-sal-service/src/test/java/app/erp/sal/service/statemachine/TestErpSalDeliveryInvoiceReceiptReturnDocumentStateMachines.java",
+      "className": "app.erp.sal.service.statemachine.TestErpSalDeliveryInvoiceReceiptReturnDocumentStateMachines",
+      "tc": "TC-SAL-0061",
+      "feat": [
+        "SAL-INVOICE-004"
+      ]
+    },
+    {
+      "file": "module-sales/erp-sal-service/src/test/java/app/erp/sal/service/statemachine/TestErpSalInvoiceApprovalStateMachineMatrix.java",
+      "className": "app.erp.sal.service.statemachine.TestErpSalInvoiceApprovalStateMachineMatrix",
+      "tc": "TC-SAL-0062",
+      "feat": [
+        "SAL-INVOICE-004"
+      ]
+    },
+    {
+      "file": "module-sales/erp-sal-service/src/test/java/app/erp/sal/service/statemachine/TestErpSalOrderApprovalStateMachineMatrix.java",
+      "className": "app.erp.sal.service.statemachine.TestErpSalOrderApprovalStateMachineMatrix",
+      "tc": "TC-SAL-0063",
+      "feat": [
+        "SAL-STATE-006"
+      ]
+    },
+    {
+      "file": "module-sales/erp-sal-service/src/test/java/app/erp/sal/service/statemachine/TestErpSalOrderDocumentStateMachineMatrix.java",
+      "className": "app.erp.sal.service.statemachine.TestErpSalOrderDocumentStateMachineMatrix",
+      "tc": "TC-SAL-0064",
+      "feat": [
+        "SAL-STATE-006"
+      ]
+    },
+    {
+      "file": "module-sales/erp-sal-service/src/test/java/app/erp/sal/service/statemachine/TestErpSalQuotationApprovalStateMachineMatrix.java",
+      "className": "app.erp.sal.service.statemachine.TestErpSalQuotationApprovalStateMachineMatrix",
+      "tc": "TC-SAL-0065",
+      "feat": [
+        "SAL-QUOTATION-001"
+      ]
+    },
+    {
+      "file": "module-sales/erp-sal-service/src/test/java/app/erp/sal/service/statemachine/TestErpSalQuotationDocumentStateMachineMatrix.java",
+      "className": "app.erp.sal.service.statemachine.TestErpSalQuotationDocumentStateMachineMatrix",
+      "tc": "TC-SAL-0066",
+      "feat": [
+        "SAL-QUOTATION-001"
+      ]
+    },
+    {
+      "file": "module-sales/erp-sal-service/src/test/java/app/erp/sal/service/statemachine/TestErpSalReceiptApprovalStateMachineMatrix.java",
+      "className": "app.erp.sal.service.statemachine.TestErpSalReceiptApprovalStateMachineMatrix",
+      "tc": "TC-SAL-0067",
+      "feat": [
+        "SAL-INVOICE-004"
+      ]
+    },
+    {
+      "file": "module-sales/erp-sal-service/src/test/java/app/erp/sal/service/statemachine/TestErpSalReturnApprovalStateMachineMatrix.java",
+      "className": "app.erp.sal.service.statemachine.TestErpSalReturnApprovalStateMachineMatrix",
+      "tc": "TC-SAL-0068",
+      "feat": [
+        "SAL-RETURN-005"
+      ]
+    },
+    {
+      "file": "module-sales/erp-sal-service/src/test/java/app/erp/sal/service/statemachine/TestErpStateMachineGuardTable.java",
+      "className": "app.erp.sal.service.statemachine.TestErpStateMachineGuardTable",
+      "tc": "TC-SAL-0069",
+      "feat": [
+        "SAL-STATE-006"
+      ]
+    },
+    {
+      "file": "module-sales/erp-sal-service/src/test/java/app/erp/sal/service/support/TestErpSalPriceLineDeterminism.java",
+      "className": "app.erp.sal.service.support.TestErpSalPriceLineDeterminism",
+      "tc": "TC-SAL-0070",
+      "feat": [
+        "SAL-PRICE-009"
+      ]
+    }
+  ],
   "fluxSpecs": [
     {
       "file": "tests/e2e/flux/business-actions/ai-interface.value.flux-spec.ts",

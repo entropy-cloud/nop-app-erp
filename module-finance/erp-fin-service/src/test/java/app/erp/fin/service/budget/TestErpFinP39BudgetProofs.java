@@ -1,4 +1,6 @@
 package app.erp.fin.service.budget;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.fin.dao.entity.ErpFinBudgetLine;
 import app.erp.fin.dao.entity.ErpFinBudgetScenario;
@@ -43,6 +45,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-FIN-0069")
+@Feature("FIN-BUDGET-013")
 public class TestErpFinP39BudgetProofs extends JunitAutoTestCase {
 
     @Inject

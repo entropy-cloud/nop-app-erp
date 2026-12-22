@@ -1,4 +1,6 @@
 package app.erp.fin.service.reconciliation;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.fin.dao.entity.ErpFinArApItem;
 import app.erp.fin.dao.entity.ErpFinReconciliation;
@@ -28,6 +30,8 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-FIN-0154")
+@Feature("FIN-RECON-003")
 public class TestErpFinReconciliationFxPath extends JunitAutoTestCase {
 
     @Inject

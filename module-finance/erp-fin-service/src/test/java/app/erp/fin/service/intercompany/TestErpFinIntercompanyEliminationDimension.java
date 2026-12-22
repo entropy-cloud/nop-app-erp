@@ -1,4 +1,6 @@
 package app.erp.fin.service.intercompany;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.fin.biz.IErpFinConsolidationEliminationBiz;
 import app.erp.fin.biz.IErpFinIntercompanyMatchBiz;
@@ -51,6 +53,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE,
         testConfigFile = "classpath:intercompany-test.yaml")
+@TestCase("TC-FIN-0109")
+@Feature("FIN-INTERCOMPANY-010")
 public class TestErpFinIntercompanyEliminationDimension extends JunitAutoTestCase {
 
     private static final IServiceContext CTX = new ServiceContextImpl();

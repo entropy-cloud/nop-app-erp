@@ -1,4 +1,6 @@
 package app.erp.pur.service.posting;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.fin.service.posting.VoucherPostedEvent;
 import app.erp.pur.dao.entity.ErpPurInvoice;
@@ -29,6 +31,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-PUR-0065")
+@Feature("PUR-ORDER-007")
 public class TestPurPostedListenerWriteback extends JunitAutoTestCase {
 
     private static final IServiceContext CTX = new ServiceContextImpl();

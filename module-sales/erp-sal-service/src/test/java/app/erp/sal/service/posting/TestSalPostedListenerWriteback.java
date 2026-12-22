@@ -1,4 +1,6 @@
 package app.erp.sal.service.posting;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.fin.service.posting.VoucherPostedEvent;
 import app.erp.sal.dao.entity.ErpSalInvoice;
@@ -28,6 +30,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-SAL-0058")
+@Feature("SAL-ORDER-002")
 public class TestSalPostedListenerWriteback extends JunitAutoTestCase {
 
     private static final IServiceContext CTX = new ServiceContextImpl();

@@ -1,4 +1,6 @@
 package app.erp.sal.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.fin.biz.IErpFinReconciliationBiz;
 import app.erp.fin.dao.ErpFinBusinessType;
@@ -83,6 +85,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-SAL-0052")
+@Feature("SAL-USECASE-007")
 public class TestErpSalReturnRefundEndToEnd extends JunitAutoTestCase {
 
     static final String ORG_ID = "3701";

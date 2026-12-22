@@ -1,4 +1,6 @@
 package app.erp.pur.service.posting;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.fin.dao.PostingEvent;
 import app.erp.pur.dao.entity.ErpPurInvoice;
@@ -29,6 +31,8 @@ import static org.junit.jupiter.api.Assertions.assertNull;
  * 故 tryPost→false 即「posted=false 悬挂」的可观测契约（happy-path posted=true 由既有
  * {@code TestErpPurInvoicePosting}/{@code TestErpPurReturnPosting} 等集成测试覆盖）。
  */
+@TestCase("TC-PUR-0064")
+@Feature("PUR-ORDER-007")
 public class TestErpPurPostingDispatcherFailureHangs {
 
     /** 模拟财务过账引擎宕机：postEvent 抛 NopException 走 dispatcher 的 warn 吞咽分支。 */

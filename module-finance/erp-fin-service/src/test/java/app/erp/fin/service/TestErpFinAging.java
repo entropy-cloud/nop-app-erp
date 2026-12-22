@@ -1,4 +1,6 @@
 package app.erp.fin.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.fin.biz.IErpFinArApItemBiz;
 import app.erp.fin.dao.dto.ArApAgingRow;
@@ -30,6 +32,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-FIN-0059")
+@Feature("FIN-RECON-003")
 public class TestErpFinAging extends JunitAutoTestCase {
     private static final IServiceContext CTX = new ServiceContextImpl();
     private static final String PARTNER = "90";

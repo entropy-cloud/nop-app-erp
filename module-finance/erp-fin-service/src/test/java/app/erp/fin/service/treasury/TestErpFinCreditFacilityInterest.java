@@ -1,4 +1,6 @@
 package app.erp.fin.service.treasury;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.fin.biz.IErpFinCreditFacilityBiz;
 import app.erp.fin.dao.ErpFinBusinessType;
@@ -63,6 +65,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE,
         testConfigFile = "classpath:credit-facility-interest-test.yaml")
+@TestCase("TC-FIN-0170")
+@Feature("FIN-TREASURY-007")
 public class TestErpFinCreditFacilityInterest extends JunitAutoTestCase {
 
     private static final IServiceContext CTX = new ServiceContextImpl();

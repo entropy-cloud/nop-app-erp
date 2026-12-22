@@ -1,4 +1,6 @@
 package app.erp.fin.service.entity;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.fin.biz.IErpFinAccountingPeriodBiz;
 import app.erp.fin.dao.entity.ErpFinAccountingPeriod;
@@ -33,6 +35,8 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE,
         testConfigFile = "classpath:period-close-state-machine-test.yaml")
+@TestCase("TC-FIN-0096")
+@Feature("FIN-CLOSE-005")
 public class TestErpFinPeriodStateMachine extends JunitAutoTestCase {
 
     private static final IServiceContext CTX = new ServiceContextImpl();

@@ -1,4 +1,6 @@
 package app.erp.fin.service.posting;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.common.service.ErpCrudStatusLock;
 import app.erp.fin.biz.IErpFinVoucherBiz;
@@ -31,6 +33,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-FIN-0145")
+@Feature("FIN-POSTING-002")
 public class TestPostedListenerSuspensionRecovery extends app.erp.fin.service.entity.PeriodCloseTestSupport {
 
     static final IServiceContext CTX = new ServiceContextImpl();

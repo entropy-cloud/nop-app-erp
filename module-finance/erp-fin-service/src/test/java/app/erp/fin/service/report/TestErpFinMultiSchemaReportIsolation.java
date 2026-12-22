@@ -1,4 +1,6 @@
 package app.erp.fin.service.report;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.fin.dao.entity.ErpFinAccountingPeriod;
 import app.erp.fin.dao.entity.ErpFinGlBalance;
@@ -32,6 +34,8 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-FIN-0156")
+@Feature("FIN-CLOSE-005")
 public class TestErpFinMultiSchemaReportIsolation extends JunitAutoTestCase {
 
     private static final IServiceContext CTX = new ServiceContextImpl();

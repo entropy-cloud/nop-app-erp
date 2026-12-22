@@ -1,4 +1,6 @@
 package app.erp.pur.service.posting;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.fin.service.posting.VoucherReversedEvent;
 import app.erp.pur.dao.entity.ErpPurReceive;
@@ -29,6 +31,8 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-PUR-0066")
+@Feature("PUR-RECEIVE-002")
 public class TestPurReversalListenerReceiveRollback extends JunitAutoTestCase {
 
     private static final IServiceContext CTX = new ServiceContextImpl();

@@ -1,4 +1,6 @@
 package app.erp.md.service.statemachine;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.md.service.ErpMdConstants;
 import app.erp.md.service.ErpMdErrors;
@@ -35,6 +37,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
 @NopTestProperty(name = "nop.core.vfs.delta-layer-ids", value = "default,test-md-delta")
+@TestCase("TC-MD-0039")
+@Feature("MD-PARTY-008")
 public class TestErpMdSupplierApprovalStateMachineDeltaOverride extends JunitAutoTestCase {
 
     @Inject

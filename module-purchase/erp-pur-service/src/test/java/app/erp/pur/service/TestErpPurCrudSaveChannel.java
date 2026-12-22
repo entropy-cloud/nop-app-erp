@@ -1,4 +1,6 @@
 package app.erp.pur.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.common.service.ErpCrudStatusLock;
 import app.erp.md.dao.entity.ErpMdCurrency;
@@ -41,6 +43,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-PUR-0017")
+@Feature("PUR-ORDER-007")
 public class TestErpPurCrudSaveChannel extends JunitAutoTestCase {
 
     @Inject

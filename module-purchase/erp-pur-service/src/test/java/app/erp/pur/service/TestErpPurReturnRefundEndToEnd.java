@@ -1,4 +1,6 @@
 package app.erp.pur.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.fin.biz.IErpFinReconciliationBiz;
 import app.erp.fin.dao.ErpFinBusinessType;
@@ -81,6 +83,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-PUR-0054")
+@Feature("PUR-RETURN-003")
 public class TestErpPurReturnRefundEndToEnd extends JunitAutoTestCase {
 
     static final String ORG_ID = "3601";

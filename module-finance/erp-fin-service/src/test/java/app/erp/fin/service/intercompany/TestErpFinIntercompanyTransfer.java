@@ -1,4 +1,6 @@
 package app.erp.fin.service.intercompany;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.fin.biz.IErpFinIntercompanyTransferBiz;
 import app.erp.fin.dao.api.IErpFinTransferPriceResolver;
@@ -42,6 +44,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE,
         testConfigFile = "classpath:intercompany-test.yaml")
+@TestCase("TC-FIN-0110")
+@Feature("FIN-INTERCOMPANY-010")
 public class TestErpFinIntercompanyTransfer extends JunitAutoTestCase {
 
     private static final IServiceContext CTX = new ServiceContextImpl();

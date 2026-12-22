@@ -1,4 +1,6 @@
 package app.erp.fin.service.entity;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.fin.biz.IErpFinAccountingPeriodBiz;
 import app.erp.fin.biz.IErpFinBadDebtBiz;
@@ -55,6 +57,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE,
         testConfigFile = "classpath:bad-debt-test.yaml")
+@TestCase("TC-FIN-0075")
+@Feature("FIN-BADDEBT-004")
 public class TestErpFinBadDebt extends JunitAutoTestCase {
 
     private static final IServiceContext CTX = new ServiceContextImpl();

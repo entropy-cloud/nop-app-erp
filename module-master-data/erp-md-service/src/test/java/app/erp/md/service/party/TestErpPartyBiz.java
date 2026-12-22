@@ -1,4 +1,6 @@
 package app.erp.md.service.party;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.md.biz.IErpPartyBiz;
 import app.erp.md.dao.dto.ErpPartyType;
@@ -51,6 +53,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE,
         testBeansFile = "/erp/md/beans/test-partner-reference-checker.beans.xml")
+@TestCase("TC-MD-0033")
+@Feature("MD-PARTY-008")
 public class TestErpPartyBiz extends JunitAutoTestCase {
 
     private static final IServiceContext CTX = new ServiceContextImpl();

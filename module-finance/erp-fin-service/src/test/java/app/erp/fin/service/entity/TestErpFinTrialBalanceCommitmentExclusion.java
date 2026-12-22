@@ -1,4 +1,6 @@
 package app.erp.fin.service.entity;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.fin.biz.IErpFinAccountingPeriodBiz;
 import app.erp.fin.dao.ErpFinBusinessType;
@@ -52,6 +54,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE,
         testConfigFile = "classpath:trial-balance-commitment-test.yaml")
+@TestCase("TC-FIN-0102")
+@Feature("FIN-BUDGET-013")
 public class TestErpFinTrialBalanceCommitmentExclusion extends JunitAutoTestCase {
 
     private static final IServiceContext CTX = new ServiceContextImpl();

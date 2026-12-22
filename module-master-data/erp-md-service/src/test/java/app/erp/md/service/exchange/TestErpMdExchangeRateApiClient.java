@@ -1,4 +1,6 @@
 package app.erp.md.service.exchange;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.md.biz.IErpMdCurrencyBiz;
 import app.erp.md.dao.entity.ErpMdCurrency;
@@ -57,6 +59,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-MD-0032")
+@Feature("MD-MATERIAL-005")
 public class TestErpMdExchangeRateApiClient extends JunitAutoTestCase {
 
     private static final IServiceContext CTX = new ServiceContextImpl();

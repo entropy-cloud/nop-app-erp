@@ -1,4 +1,6 @@
 package app.erp.md.service.processor;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.common.test.ThreadLocalFrozenClock;
 import app.erp.md.biz.IErpMdCurrencyBiz;
@@ -48,6 +50,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-MD-0034")
+@Feature("MD-MATERIAL-005")
 public class TestErpMdCurrencyRefreshRatesDate extends JunitBaseTestCase {
 
     private static final IServiceContext CTX = new ServiceContextImpl();

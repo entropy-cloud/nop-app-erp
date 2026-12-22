@@ -1,4 +1,6 @@
 package app.erp.fin.service.posting;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.fin.dao.ErpFinBusinessType;
 import app.erp.fin.dao.entity.ErpFinVoucherLine;
@@ -15,6 +17,8 @@ import static org.junit.jupiter.api.Assertions.assertNull;
  * 原实现丢失 amountSource/amountFunctional 致多币种红冲行源币金额被本位币金额顶替。
  * 纯函数直测（buildReversalDraft 无 IoC 依赖字段），同包访问 protected。
  */
+@TestCase("TC-FIN-0133")
+@Feature("FIN-POSTING-002")
 public class TestErpFinP38ReversalProofs {
 
     @Test

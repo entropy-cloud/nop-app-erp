@@ -1,4 +1,6 @@
 package app.erp.md.service.statemachine;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.md.service.ErpMdConstants;
 import app.erp.md.service.ErpMdErrors;
@@ -26,6 +28,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-MD-0038")
+@Feature("MD-PARTY-008")
 public class TestErpMdSupplierApprovalStateMachineBaselineIoC extends JunitAutoTestCase {
 
     @Inject

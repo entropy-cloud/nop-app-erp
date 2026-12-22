@@ -5,7 +5,7 @@
       "id": "RUN-20261222T025526Z-sal-return-action",
       "family": "RUN",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "sourceCommit": "6fc8c5a82d6d3d8257c46eadb05bb9825b2ec55c",
       "provenance": {
         "registry": "docs/testing/e2e-runs/registry.yaml",
         "rowHash": "405faad828bf5bb0"
@@ -32,13 +32,13 @@
           "skipped": 0
         }
       },
-      "contentHash": "76cafdf06c082de4de06076468f241320620004f6d0c99a6cf28e110a339abe9"
+      "contentHash": "b797afd95af04026ff359e7f16a41c25f92083b3a22b9ca2d8238da4b4ec2c4c"
     },
     {
       "id": "RUN-20261222T035614Z-flux",
       "family": "RUN",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "050ea4f00253b856f6fd9b54f77b31247ba255bc",
+      "sourceCommit": "6fc8c5a82d6d3d8257c46eadb05bb9825b2ec55c",
       "provenance": {
         "registry": "docs/testing/e2e-runs/registry.yaml",
         "rowHash": "4393193781b916c3"
@@ -1117,7 +1117,7 @@
           "skipped": 0
         }
       },
-      "contentHash": "dc9010b27bfd651ef58967902c78843609525512ea990cfbb870fa1ca124ff13"
+      "contentHash": "7861e2eed3bc0bb074752c3cedc39e09446a9e8a122cd1de99b0c3c18a3273b4"
     }
   ]
 }

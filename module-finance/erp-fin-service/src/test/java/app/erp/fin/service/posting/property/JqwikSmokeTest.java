@@ -1,4 +1,6 @@
 package app.erp.fin.service.posting.property;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import net.jqwik.api.Arbitraries;
 import net.jqwik.api.Arbitrary;
@@ -17,6 +19,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * 且 jqwik 1.10.1 的字节码与本项目测试栈 JUnit Platform 6.0.3 二进制兼容。
  * 首跑绿即可保留作回归探针；不参与借贷平衡不变量断言（P1 见 {@code PropertyErpFinDebitCreditBalance}）。
  */
+@TestCase("TC-FIN-0146")
+@Feature("FIN-POSTING-002")
 class JqwikSmokeTest {
 
     @Property(tries = 20, seed = "101")

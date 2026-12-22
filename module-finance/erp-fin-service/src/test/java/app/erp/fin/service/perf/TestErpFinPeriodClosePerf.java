@@ -1,4 +1,6 @@
 package app.erp.fin.service.perf;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.common.test.PerfTiming;
 import app.erp.fin.biz.IErpFinAccountingPeriodBiz;
@@ -64,6 +66,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE,
         testConfigFile = "classpath:period-close-end-to-end-test.yaml")
+@TestCase("TC-FIN-0113")
+@Feature("FIN-CLOSE-005")
 public class TestErpFinPeriodClosePerf extends JunitAutoTestCase {
 
     @RegisterExtension

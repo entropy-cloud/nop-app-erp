@@ -1,4 +1,6 @@
 package app.erp.fin.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.common.test.ThreadLocalFrozenClock;
 import app.erp.fin.biz.IErpFinNotesPayableBiz;
@@ -38,6 +40,8 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-FIN-0058")
+@Feature("FIN-POSTING-002")
 public class TestClockRolloverFinance extends JunitBaseTestCase {
 
     private static final IServiceContext CTX = new ServiceContextImpl();

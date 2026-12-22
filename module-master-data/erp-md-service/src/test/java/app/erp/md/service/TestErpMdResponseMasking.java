@@ -1,4 +1,6 @@
 package app.erp.md.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.common.service.MaskHelper;
 import app.erp.md.dao.entity.ErpMdMaterialSku;
@@ -25,6 +27,8 @@ import static org.junit.jupiter.api.Assertions.assertNull;
  * <p>E3.2 取值豁免不变量（load-bearing）：@BizLoader 仅作用于 GraphQL/BizModel 边界，
  * CostRollupService/StandardCostResolver 经 DAO 直读不经此 loader（守卫测试复跑见 mfg-service Phase 4）。
  */
+@TestCase("TC-MD-0021")
+@Feature("MD-MATERIAL-005")
 public class TestErpMdResponseMasking extends BaseTestCase {
 
     private static final BigDecimal PRICE = new BigDecimal("456.7890");

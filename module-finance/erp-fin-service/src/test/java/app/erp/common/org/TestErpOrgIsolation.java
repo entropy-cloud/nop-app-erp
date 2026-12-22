@@ -1,4 +1,6 @@
 package app.erp.common.org;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.fin.biz.IErpFinArApItemBiz;
 import app.erp.fin.dao.entity.ErpFinArApItem;
@@ -39,6 +41,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-FIN-0056")
+@Feature("FIN-MULTI_SCHEMA-009")
 public class TestErpOrgIsolation extends JunitAutoTestCase {
 
     private static final String CONFIG_KEY = ErpOrgIsolationConstants.CONFIG_ORG_ISOLATION_ENABLED;
