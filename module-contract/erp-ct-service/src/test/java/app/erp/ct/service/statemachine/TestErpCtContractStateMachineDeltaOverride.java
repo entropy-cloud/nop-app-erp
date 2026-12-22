@@ -1,4 +1,6 @@
 package app.erp.ct.service.statemachine;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.ct.service.ErpCtConstants;
 import app.erp.ct.service.ErpCtErrors;
@@ -35,6 +37,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
 @NopTestProperty(name = "nop.core.vfs.delta-layer-ids", value = "default,test-ct-delta")
+@TestCase("TC-CT-0030")
+@Feature("CT-LIFECYCLE-003")
 public class TestErpCtContractStateMachineDeltaOverride extends JunitAutoTestCase {
 
     @Inject

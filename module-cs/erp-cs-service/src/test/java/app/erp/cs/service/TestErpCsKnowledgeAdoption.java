@@ -1,4 +1,6 @@
 package app.erp.cs.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.cs.dao.entity.ErpCsKnowledgeBase;
 import app.erp.cs.dao.entity.ErpCsSurvey;
@@ -49,6 +51,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-CS-0014")
+@Feature("CS-KB-007")
 public class TestErpCsKnowledgeAdoption extends JunitAutoTestCase {
 
     @RegisterExtension

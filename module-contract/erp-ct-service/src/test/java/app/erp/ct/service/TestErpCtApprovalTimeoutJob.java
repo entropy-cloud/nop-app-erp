@@ -1,4 +1,6 @@
 package app.erp.ct.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.contract.dao.entity.ErpCtApprovalMatrix;
 import app.erp.contract.dao.entity.ErpCtApprovalRecord;
@@ -50,6 +52,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-CT-0009")
+@Feature("CT-APPROVAL-001")
 public class TestErpCtApprovalTimeoutJob extends JunitAutoTestCase {
 
     static final String JOB_ENABLED_KEY = "nop.job.erp-ct-approval-timeout.enabled";

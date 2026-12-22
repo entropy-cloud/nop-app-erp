@@ -1,4 +1,6 @@
 package app.erp.mnt.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.fin.dao.ErpFinBusinessType;
 import app.erp.fin.dao.entity.ErpFinAccountingPeriod;
@@ -57,6 +59,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-MNT-0033")
+@Feature("MNT-EQUIPMENT-001")
 public class TestErpMntSparePartPosting extends JunitAutoTestCase {
 
     static final String ORG_ID = "1251";

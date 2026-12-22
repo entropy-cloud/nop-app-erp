@@ -1,4 +1,6 @@
 package app.erp.b2b.service.statemachine;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.b2b.service.ErpB2bConstants;
 import app.erp.b2b.service.ErpB2bErrors;
@@ -15,6 +17,8 @@ import java.util.Map;
  * 缺省 service Constants）+ 轴前缀过滤 + 输出路径 {@code target/guard-table/d-b2b.json}。
  * Bean 清单按 main 源码 find *StateMachine.java 实测登记，非报告转抄。
  */
+@TestCase("TC-B2B-0023")
+@Feature("B2B-ASN-002")
 public class TestErpStateMachineGuardTable {
 
     @Test

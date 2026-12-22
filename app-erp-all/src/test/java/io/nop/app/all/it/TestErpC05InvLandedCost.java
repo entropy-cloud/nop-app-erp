@@ -1,4 +1,6 @@
 package io.nop.app.all.it;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.fin.dao.entity.ErpFinVoucher;
 import app.erp.fin.dao.entity.ErpFinVoucherBillR;
@@ -56,6 +58,8 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
 @NopTestProperty(name = "nop.orm.init-database-data", value = "true")
+@TestCase("TC-INV-0067")
+@Feature("INV-LANDED_COST-010")
 public class TestErpC05InvLandedCost extends ErpIntegrationTestCase {
 
     static final BigDecimal RECEIVE_TOTAL = new BigDecimal("50");  // 10 × 5

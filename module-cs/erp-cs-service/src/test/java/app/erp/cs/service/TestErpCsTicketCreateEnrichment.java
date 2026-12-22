@@ -1,4 +1,6 @@
 package app.erp.cs.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.cs.dao.entity.ErpCsEntitlement;
 import app.erp.cs.dao.entity.ErpCsSlaPolicy;
@@ -64,6 +66,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-CS-0020")
+@Feature("CS-TICKET-005")
 public class TestErpCsTicketCreateEnrichment extends JunitAutoTestCase {
 
     // 冻结时钟（bug 2026-09-01-0058）：TK 月前缀/序列行名经 nopSysCalendar→CoreMetrics 联动冻结，

@@ -1,4 +1,6 @@
 package app.erp.drp.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.drp.dao.dto.DrpSimulationDiffResult;
 import app.erp.drp.dao.entity.ErpDrpLine;
@@ -51,6 +53,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-DRP-0019")
+@Feature("DRP-SCENARIO-004")
 public class TestErpDrpSimulation extends JunitAutoTestCase {
 
     static final String ORG_ID = "7401";

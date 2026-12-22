@@ -1,4 +1,6 @@
 package app.erp.drp.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.drp.dao.entity.ErpDrpLine;
 import app.erp.drp.dao.entity.ErpDrpParameter;
@@ -45,6 +47,8 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 @io.nop.api.core.annotations.autotest.NopTestConfig(localDb = true,
         initDatabaseSchema = io.nop.api.core.annotations.core.OptionalBoolean.TRUE,
         enableActionAuth = io.nop.api.core.annotations.core.OptionalBoolean.FALSE)
+@TestCase("TC-DRP-0012")
+@Feature("DRP-PLAN-003")
 public class TestErpDrpForecastSource extends JunitAutoTestCase {
 
     static final String ORG_ID = "6401";

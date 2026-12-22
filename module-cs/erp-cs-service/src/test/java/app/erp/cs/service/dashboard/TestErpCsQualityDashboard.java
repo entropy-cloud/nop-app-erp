@@ -1,4 +1,6 @@
 package app.erp.cs.service.dashboard;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.cs.dao.entity.ErpCsSlaPolicy;
 import app.erp.cs.dao.entity.ErpCsSurvey;
@@ -41,6 +43,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-CS-0024")
+@Feature("CS-DASHBOARD-003")
 public class TestErpCsQualityDashboard extends JunitAutoTestCase {
 
     private static final IServiceContext CTX = new ServiceContextImpl();

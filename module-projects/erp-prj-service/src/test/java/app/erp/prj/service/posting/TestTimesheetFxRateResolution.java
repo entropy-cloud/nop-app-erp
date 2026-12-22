@@ -1,4 +1,6 @@
 package app.erp.prj.service.posting;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import org.junit.jupiter.api.Test;
 
@@ -15,6 +17,8 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
  * e2e 侧 currencyId=null 的 PostingEvent 因 ErpFinVoucherLine.currencyId NOT NULL
  * （finance ORM 既有约束，先于本行的行为）无法落库，故该分支在派发器层覆盖。
  */
+@TestCase("TC-PRJ-0037")
+@Feature("PRJ-TIMESHEET-008")
 public class TestTimesheetFxRateResolution {
 
     @Test

@@ -1,4 +1,6 @@
 package app.erp.prj.service.statemachine;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.prj.service.ErpPrjConstants;
 import app.erp.prj.service.ErpPrjErrors;
@@ -26,6 +28,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-PRJ-0040")
+@Feature("PRJ-LIFECYCLE-006")
 public class TestErpPrjProjectStateMachineBaselineIoC extends JunitAutoTestCase {
 
     @Inject

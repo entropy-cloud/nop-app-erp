@@ -1,4 +1,6 @@
 package app.erp.cs.service.probe;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import io.nop.api.core.annotations.autotest.NopTestConfig;
 import io.nop.api.core.annotations.core.OptionalBoolean;
@@ -37,6 +39,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE,
         testBeansFile = "/erp/cs/beans/test-probe-statemachine.beans.xml")
+@TestCase("TC-CS-0030")
+@Feature("CS-TICKET-005")
 public class TestErpProbeStateMachineContract extends JunitAutoTestCase {
 
     @Inject

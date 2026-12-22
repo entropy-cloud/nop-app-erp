@@ -1,4 +1,6 @@
 package io.nop.app.all.it;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.fin.dao.entity.ErpFinVoucher;
 import app.erp.fin.dao.entity.ErpFinVoucherBillR;
@@ -65,6 +67,8 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
         enableActionAuth = OptionalBoolean.FALSE)
 @NopTestProperty(name = "nop.orm.init-database-data", value = "true")
 @NopTestProperty(name = "erp-mfg.variance-auto-calc-enabled", value = "true")
+@TestCase("TC-MFG-0075")
+@Feature("MFG-STATE-003")
 public class TestErpC07MfgWorkOrderLifecycle extends ErpIntegrationTestCase {
 
     static final String WO_CODE = "IT-C07-WO-001";

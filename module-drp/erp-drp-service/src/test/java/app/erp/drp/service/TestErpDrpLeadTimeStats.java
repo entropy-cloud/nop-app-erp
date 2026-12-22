@@ -1,4 +1,6 @@
 package app.erp.drp.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.drp.dao.entity.ErpDrpParameter;
 import app.erp.drp.dao.entity.ErpInvDrpLeadTimeRecord;
@@ -53,6 +55,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-DRP-0014")
+@Feature("DRP-PLAN-003")
 public class TestErpDrpLeadTimeStats extends JunitAutoTestCase {
 
     static final String ORG_ID = "8401";

@@ -1,4 +1,6 @@
 package io.nop.app.all.it;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.fin.dao.entity.ErpFinVoucher;
 import app.erp.fin.dao.entity.ErpFinVoucherBillR;
@@ -58,6 +60,8 @@ import static org.junit.jupiter.api.Assertions.assertNull;
         enableActionAuth = OptionalBoolean.FALSE)
 @NopTestProperty(name = "nop.orm.init-database-data", value = "true")
 @NopTestProperty(name = "erp-qua.mandatory-inspection-bill-types", value = "ERP_PUR_RECEIVE")
+@TestCase("TC-INV-0068")
+@Feature("INV-LEDGER-002")
 public class TestErpC06InvCostFlowCogs extends ErpIntegrationTestCase {
 
     static final BigDecimal UNIT_COST = new BigDecimal("8.5");   // 采购入库单价

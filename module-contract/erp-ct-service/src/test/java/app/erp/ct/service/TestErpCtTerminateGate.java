@@ -1,4 +1,6 @@
 package app.erp.ct.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.contract.dao.entity.ErpCtApprovalRecord;
 import app.erp.contract.dao.entity.ErpCtContract;
@@ -62,6 +64,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-CT-0026")
+@Feature("CT-LIFECYCLE-003")
 public class TestErpCtTerminateGate extends JunitAutoTestCase {
 
     static final String LEGAL_ROLE_NAME = "CT-LEGAL-ROLE";

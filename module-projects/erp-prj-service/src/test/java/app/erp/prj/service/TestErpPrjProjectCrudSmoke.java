@@ -1,4 +1,6 @@
 package app.erp.prj.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import io.nop.api.core.annotations.autotest.NopTestConfig;
 import io.nop.api.core.annotations.core.OptionalBoolean;
@@ -31,6 +33,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-PRJ-0026")
+@Feature("PRJ-LIFECYCLE-006")
 public class TestErpPrjProjectCrudSmoke extends JunitAutoTestCase {
 
     @Inject

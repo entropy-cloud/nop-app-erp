@@ -1,4 +1,6 @@
 package app.erp.prj.service.validator;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.prj.dao.entity.ErpPrjTask;
 import app.erp.prj.service.ErpPrjErrors;
@@ -21,6 +23,8 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
  * <p>纯逻辑、无 IoC 无 DB —— 直接构造 ErpPrjTask 实例（经 orm_internalSet 设置 id 与 dependsOnId），
  * 用 Map<String, ErpPrjTask> 模拟加载源。验证算法本身（自环/成环/深度上限/上行链收集）。
  */
+@TestCase("TC-PRJ-0046")
+@Feature("PRJ-TASK-009")
 public class TestTaskDependencyValidator {
 
     /**

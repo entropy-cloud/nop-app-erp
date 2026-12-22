@@ -1,4 +1,6 @@
 package io.nop.app.all.it;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.b2b.dao.entity.ErpB2bAsn;
 import app.erp.inv.dao.entity.ErpInvLandedCost;
@@ -83,6 +85,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestProperty(name = "erp-b2b.asn-auto-create-receive", value = "true")
 @NopTestProperty(name = "erp-log.webhook-signature-required", value = "false")
 @NopTestProperty(name = "erp-log.path2-landed-cost-auto-create", value = "true")
+@TestCase("TC-B2B-0010")
+@Feature("B2B-ASN-002")
 public class TestErpC19B2bAsnAutoReceiveLandedCost extends ErpIntegrationTestCase {
 
     static final String ASN_CODE = "IT-C19-ASN-001";

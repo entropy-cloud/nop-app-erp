@@ -1,4 +1,6 @@
 package app.erp.log.service.processor;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.common.test.FaultInjectionStubs;
 import app.erp.fin.dao.ErpFinBusinessType;
@@ -52,6 +54,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-LOG-0017")
+@Feature("LOG-SHIPMENT-001")
 public class TestErpLogSalesDeliveryLinkage extends JunitAutoTestCase {
 
     @RegisterExtension

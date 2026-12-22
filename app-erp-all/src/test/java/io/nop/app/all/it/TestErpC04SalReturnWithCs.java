@@ -1,4 +1,6 @@
 package io.nop.app.all.it;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.cs.dao.entity.ErpCsTicket;
 import app.erp.cs.service.ErpCsConstants;
@@ -62,6 +64,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
 @NopTestProperty(name = "nop.orm.init-database-data", value = "true")
+@TestCase("TC-SAL-0076")
+@Feature("SAL-RETURN-005")
 public class TestErpC04SalReturnWithCs extends ErpIntegrationTestCase {
 
     static final BigDecimal INVOICE_TOTAL_WITH_TAX = new BigDecimal("113"); // 10 × 10 + 13%

@@ -1,4 +1,6 @@
 package app.erp.log.service.statemachine;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.common.test.StateMachineGuardTableHarness;
 import app.erp.log.service.ErpLogConstants;
@@ -12,6 +14,8 @@ import org.junit.jupiter.api.Test;
  * 缺省 service Constants）+ 轴前缀过滤 + 输出路径 {@code target/guard-table/d-log.json}。
  * Bean 清单按 main 源码 find *StateMachine.java 实测登记，非报告转抄。
  */
+@TestCase("TC-LOG-0020")
+@Feature("LOG-SHIPMENT-001")
 public class TestErpStateMachineGuardTable {
 
     @Test

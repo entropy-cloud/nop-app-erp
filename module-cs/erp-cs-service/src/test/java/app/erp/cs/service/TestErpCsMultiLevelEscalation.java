@@ -1,4 +1,6 @@
 package app.erp.cs.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.common.test.ThreadLocalFrozenClock;
 import app.erp.cs.dao.entity.ErpCsSlaPolicy;
@@ -57,6 +59,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-CS-0016")
+@Feature("CS-TICKET-005")
 public class TestErpCsMultiLevelEscalation extends JunitAutoTestCase {
 
     @RegisterExtension

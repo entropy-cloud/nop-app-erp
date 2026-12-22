@@ -1,4 +1,6 @@
 package app.erp.cs.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.cs.dao.entity.ErpCsEntitlement;
 import app.erp.cs.dao.entity.ErpCsSlaPolicy;
@@ -49,6 +51,9 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-CS-0021")
+@Feature("CS-TICKET-005")
+@Feature("CS-CSAT-002")
 public class TestErpCsTicketSlaCsat extends JunitAutoTestCase {
 
     static final String CUSTOMER_ID = "5001";

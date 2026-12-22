@@ -1,4 +1,6 @@
 package app.erp.prj.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.ast.dao.entity.ErpAstAsset;
 import app.erp.fin.dao.entity.ErpFinAccountingPeriod;
@@ -59,6 +61,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-PRJ-0029")
+@Feature("PRJ-SETTLEMENT-005")
 public class TestErpPrjProjectSettlement extends JunitAutoTestCase {
 
     @RegisterExtension

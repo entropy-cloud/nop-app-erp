@@ -1,4 +1,6 @@
 package io.nop.app.all.it;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.crm.dao.entity.ErpCrmLead;
 import app.erp.crm.dao.entity.ErpCrmStage;
@@ -70,6 +72,9 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
 @NopTestProperty(name = "nop.orm.init-database-data", value = "true")
+@TestCase("TC-CRM-0041")
+@Feature("CRM-LEAD-003")
+@Feature("CRM-FORECAST-006")
 public class TestErpC15CrmLeadForecast extends ErpIntegrationTestCase {
 
     static final String LEAD_CODE = "IT-C15-LEAD-001";

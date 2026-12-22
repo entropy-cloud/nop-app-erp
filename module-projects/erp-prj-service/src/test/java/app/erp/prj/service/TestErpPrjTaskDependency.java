@@ -1,4 +1,6 @@
 package app.erp.prj.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.prj.biz.IErpPrjTaskBiz;
 import app.erp.prj.dao.entity.ErpPrjProject;
@@ -41,6 +43,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-PRJ-0031")
+@Feature("PRJ-TASK-009")
 public class TestErpPrjTaskDependency extends JunitAutoTestCase {
 
     @RegisterExtension

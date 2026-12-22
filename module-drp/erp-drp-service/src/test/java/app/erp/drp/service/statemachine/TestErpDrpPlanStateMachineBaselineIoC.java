@@ -1,4 +1,6 @@
 package app.erp.drp.service.statemachine;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.drp.service.ErpDrpConstants;
 import app.erp.drp.service.ErpDrpErrors;
@@ -26,6 +28,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-DRP-0022")
+@Feature("DRP-PLAN-003")
 public class TestErpDrpPlanStateMachineBaselineIoC extends JunitAutoTestCase {
 
     @Inject

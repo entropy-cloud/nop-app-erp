@@ -1,4 +1,6 @@
 package io.nop.app.all.it;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.cs.dao.entity.ErpCsCannedResponse;
 import app.erp.cs.dao.entity.ErpCsSlaPolicy;
@@ -74,6 +76,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
 @NopTestProperty(name = "nop.orm.init-database-data", value = "true")
+@TestCase("TC-CS-0009")
+@Feature("CS-SLA-009")
 public class TestErpC16CsSlaNotification extends ErpIntegrationTestCase {
 
     static final String TICKET_CODE = "IT-C16-TKT-001";

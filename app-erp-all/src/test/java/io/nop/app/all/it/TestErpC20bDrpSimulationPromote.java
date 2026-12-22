@@ -1,4 +1,6 @@
 package io.nop.app.all.it;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.drp.dao.entity.ErpDrpLine;
 import app.erp.drp.dao.entity.ErpDrpPlan;
@@ -68,6 +70,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
         enableActionAuth = OptionalBoolean.FALSE)
 @NopTestProperty(name = "nop.orm.init-database-data", value = "true")
 @NopTestProperty(name = "erp-drp.simulation-enabled", value = "true")
+@TestCase("TC-DRP-0008")
+@Feature("DRP-SCENARIO-004")
 public class TestErpC20bDrpSimulationPromote extends ErpIntegrationTestCase {
 
     static final String BASE_CODE = "IT-C20B-BASE-001";

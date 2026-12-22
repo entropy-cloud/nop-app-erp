@@ -1,4 +1,6 @@
 package io.nop.app.all.it;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.aps.dao.entity.ErpApsOperationOrder;
 import app.erp.aps.dao.entity.ErpApsSchedule;
@@ -57,6 +59,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
         enableActionAuth = OptionalBoolean.FALSE)
 @NopTestProperty(name = "nop.orm.init-database-data", value = "true")
 @NopTestProperty(name = "erp-mfg.simulation-enabled", value = "true")
+@TestCase("TC-APS-0027")
+@Feature("APS-SCHEDULING-001")
 public class TestErpC08MrpApsRelease extends ErpIntegrationTestCase {
 
     static final BigDecimal P_DEMAND = new BigDecimal("10");

@@ -1,4 +1,6 @@
 package app.erp.cs.service.job;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import io.nop.api.core.annotations.autotest.NopTestConfig;
 import io.nop.api.core.annotations.core.OptionalBoolean;
@@ -21,6 +23,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-CS-0028")
+@Feature("CS-SLA-009")
 public class TestErpCsSlaScanJob extends JunitAutoTestCase {
     private static final IServiceContext CTX = new ServiceContextImpl();
 

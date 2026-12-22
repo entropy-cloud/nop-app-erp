@@ -1,4 +1,6 @@
 package app.erp.cs.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import io.nop.api.core.exceptions.NopException;
 import org.junit.jupiter.api.Test;
@@ -16,6 +18,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  *
  * <p>不依赖 IoC/H2，纯 JUnit 5 — 验证变量替换 / 自定义覆盖 / 必填校验 / 无变量模板 / JSON variableDefs 解析。
  */
+@TestCase("TC-CS-0010")
+@Feature("CS-CANNED-001")
 public class TestCannedResponseRenderer {
 
     private static final String VAR_DEFS = "{\"variables\":[" +

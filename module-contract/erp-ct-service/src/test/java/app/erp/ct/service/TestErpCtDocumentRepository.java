@@ -1,4 +1,6 @@
 package app.erp.ct.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.ct.biz.IErpCtDocumentBiz;
 import app.erp.ct.dao.ErpCtDaoConstants;
@@ -53,6 +55,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE,
         testBeansFile = "/erp/ct/beans/test-mock.beans.xml")
+@TestCase("TC-CT-0020")
+@Feature("CT-REPOSITORY-002")
 public class TestErpCtDocumentRepository extends JunitAutoTestCase {
 
     @RegisterExtension

@@ -1,4 +1,6 @@
 package app.erp.ct.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.ct.biz.IErpCtSignatureRequestBiz;
 import app.erp.ct.service.entity.ErpCtSignatureRequestBizModel;
@@ -56,6 +58,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-CT-0021")
+@Feature("CT-LIFECYCLE-003")
 public class TestErpCtESignature extends JunitAutoTestCase {
 
     @RegisterExtension

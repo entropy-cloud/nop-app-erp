@@ -1,4 +1,6 @@
 package io.nop.app.all.it;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.drp.dao.entity.ErpDrpLine;
 import app.erp.drp.dao.entity.ErpDrpPlan;
@@ -69,6 +71,8 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
 @NopTestProperty(name = "nop.orm.init-database-data", value = "true")
+@TestCase("TC-DRP-0007")
+@Feature("DRP-PLAN-003")
 public class TestErpC20aDrpNetRequirementRelease extends ErpIntegrationTestCase {
 
     static final String PLAN_CODE = "IT-C20A-PLAN-001";

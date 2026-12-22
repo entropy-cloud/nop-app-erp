@@ -1,4 +1,6 @@
 package app.erp.prj.service.statemachine;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.prj.service.ErpPrjConstants;
 import app.erp.prj.service.ErpPrjErrors;
@@ -35,6 +37,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
 @NopTestProperty(name = "nop.core.vfs.delta-layer-ids", value = "test-prj-delta")
+@TestCase("TC-PRJ-0041")
+@Feature("PRJ-LIFECYCLE-006")
 public class TestErpPrjProjectStateMachineDeltaOverride extends JunitAutoTestCase {
 
     @Inject

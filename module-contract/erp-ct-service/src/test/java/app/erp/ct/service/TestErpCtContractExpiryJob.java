@@ -1,4 +1,6 @@
 package app.erp.ct.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.contract.dao.entity.ErpCtContract;
 import app.erp.contract.dao.entity.ErpCtContractLine;
@@ -64,6 +66,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-CT-0014")
+@Feature("CT-LIFECYCLE-003")
 public class TestErpCtContractExpiryJob extends JunitAutoTestCase {
 
     static final String JOB_ENABLED_KEY = "nop.job.erp-ct-contract-expiry.enabled";

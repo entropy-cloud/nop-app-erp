@@ -1,4 +1,6 @@
 package io.nop.app.all.it;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.fin.dao.entity.ErpFinVoucher;
 import app.erp.fin.dao.entity.ErpFinVoucherBillR;
@@ -75,6 +77,8 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
         enableActionAuth = OptionalBoolean.FALSE)
 @NopTestProperty(name = "nop.orm.init-database-data", value = "true")
 @NopTestProperty(name = "erp-mnt.spare-part-posting-enabled", value = "true")
+@TestCase("TC-MNT-0021")
+@Feature("MNT-EQUIPMENT-001")
 public class TestErpC10MntRequestSparePart extends ErpIntegrationTestCase {
 
     static final String REQ_CODE = "IT-C10-REQ-001";

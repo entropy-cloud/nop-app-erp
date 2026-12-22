@@ -1,4 +1,6 @@
 package app.erp.b2b.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.b2b.biz.IErpB2bEdiDocBiz;
 import app.erp.b2b.dao.entity.ErpB2bEdiDoc;
@@ -42,6 +44,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-B2B-0016")
+@Feature("B2B-EDI-003")
 public class TestErpB2bMftTransport extends JunitAutoTestCase {
 
     private static final IServiceContext CTX = new ServiceContextImpl();

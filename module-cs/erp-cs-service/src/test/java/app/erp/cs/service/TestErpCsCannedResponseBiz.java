@@ -1,4 +1,6 @@
 package app.erp.cs.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.cs.biz.IErpCsCannedResponseBiz;
 import app.erp.cs.dao.entity.ErpCsCannedResponse;
@@ -43,6 +45,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-CS-0011")
+@Feature("CS-CANNED-001")
 public class TestErpCsCannedResponseBiz extends JunitAutoTestCase {
 
     static final String PARTNER_ID = "9201";

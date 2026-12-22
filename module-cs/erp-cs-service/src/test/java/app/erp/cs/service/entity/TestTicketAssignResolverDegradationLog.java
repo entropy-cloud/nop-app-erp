@@ -1,4 +1,6 @@
 package app.erp.cs.service.entity;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.crm.biz.IErpCrmTeamBiz;
 import app.erp.crm.biz.IErpCrmTeamMemberBiz;
@@ -23,6 +25,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * P3-CK-cs-025-r3 工单自动分配降级可观测性回归：跨域解析失败降级返空池必须 LOG.warn
  * （降级原因 + teamCode，英文载体），与全域 notify「降级必 WARN」范式对齐；空池降级语义保持。
  */
+@TestCase("TC-CS-0026")
+@Feature("CS-TICKET-005")
 public class TestTicketAssignResolverDegradationLog {
 
     private ListAppender<ILoggingEvent> appender;

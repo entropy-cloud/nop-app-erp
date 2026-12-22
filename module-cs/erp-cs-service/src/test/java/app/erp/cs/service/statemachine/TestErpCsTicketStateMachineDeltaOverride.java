@@ -1,4 +1,6 @@
 package app.erp.cs.service.statemachine;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.cs.service.ErpCsConstants;
 import app.erp.cs.service.ErpCsErrors;
@@ -37,6 +39,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
 @NopTestProperty(name = "nop.core.vfs.delta-layer-ids", value = "default,test-cs-delta")
+@TestCase("TC-CS-0033")
+@Feature("CS-TICKET-005")
 public class TestErpCsTicketStateMachineDeltaOverride extends JunitAutoTestCase {
 
     @Inject

@@ -1,4 +1,6 @@
 package app.erp.ct.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.contract.dao.entity.ErpCtRebateAgreement;
 import app.erp.md.dao.entity.ErpMdCurrency;
@@ -34,6 +36,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-CT-0022")
+@Feature("CT-REBATE-005")
 public class TestErpCtRebateActivation extends JunitAutoTestCase {
 
     @RegisterExtension

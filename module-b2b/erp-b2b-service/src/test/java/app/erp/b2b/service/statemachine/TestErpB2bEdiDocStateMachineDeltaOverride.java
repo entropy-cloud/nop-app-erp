@@ -1,4 +1,6 @@
 package app.erp.b2b.service.statemachine;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.b2b.service.ErpB2bConstants;
 import app.erp.b2b.service.ErpB2bErrors;
@@ -36,6 +38,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
 @NopTestProperty(name = "nop.core.vfs.delta-layer-ids", value = "default,test-b2b-delta")
+@TestCase("TC-B2B-0020")
+@Feature("B2B-EDI-003")
 public class TestErpB2bEdiDocStateMachineDeltaOverride extends JunitAutoTestCase {
 
     @Inject

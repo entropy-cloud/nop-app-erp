@@ -1,4 +1,6 @@
 package app.erp.drp.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import io.nop.api.core.annotations.autotest.NopTestConfig;
 import io.nop.api.core.annotations.core.OptionalBoolean;
@@ -18,6 +20,8 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-DRP-0010")
+@Feature("DRP-CROSS_DOCK-001")
 public class TestErpDrpDockAppointmentDict extends JunitAutoTestCase {
 
     @Test

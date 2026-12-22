@@ -1,4 +1,6 @@
 package app.erp.drp.service.statemachine;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.drp.service.ErpDrpConstants;
 import app.erp.drp.service.ErpDrpErrors;
@@ -36,6 +38,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
 @NopTestProperty(name = "nop.core.vfs.delta-layer-ids", value = "test-drp-delta")
+@TestCase("TC-DRP-0023")
+@Feature("DRP-PLAN-003")
 public class TestErpDrpPlanStateMachineDeltaOverride extends JunitAutoTestCase {
 
     @Inject

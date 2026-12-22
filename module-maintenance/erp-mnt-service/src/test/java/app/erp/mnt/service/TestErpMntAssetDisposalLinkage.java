@@ -1,4 +1,6 @@
 package app.erp.mnt.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.mnt.dao.ErpMntDaoConstants;
 import app.erp.mnt.dao.entity.ErpMntEquipment;
@@ -40,6 +42,8 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-MNT-0023")
+@Feature("MNT-EQUIPMENT-001")
 public class TestErpMntAssetDisposalLinkage extends JunitAutoTestCase {
 
     static final String ASSET_ID = "4001";

@@ -1,4 +1,6 @@
 package io.nop.app.all.it;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.fin.dao.ErpFinBusinessType;
 import app.erp.fin.dao.entity.ErpFinVoucher;
@@ -93,6 +95,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
         enableActionAuth = OptionalBoolean.FALSE)
 @NopTestProperty(name = "nop.orm.init-database-data", value = "true")
 @NopTestProperty(name = "erp-hr.default-payroll-subject-id", value = "2211")
+@TestCase("TC-HR-0058")
+@Feature("HR-PAYROLL-001")
 public class TestErpC17HrSalaryPayment extends ErpIntegrationTestCase {
 
     static final String EMP1_ID = "1";   // seed HR-EMP-001 赵明（org 2）

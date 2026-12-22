@@ -1,4 +1,6 @@
 package app.erp.b2b.service.statemachine;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.b2b.service.ErpB2bConstants;
 import app.erp.b2b.service.ErpB2bErrors;
@@ -26,6 +28,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-B2B-0019")
+@Feature("B2B-EDI-003")
 public class TestErpB2bEdiDocStateMachineBaselineIoC extends JunitAutoTestCase {
 
     @Inject

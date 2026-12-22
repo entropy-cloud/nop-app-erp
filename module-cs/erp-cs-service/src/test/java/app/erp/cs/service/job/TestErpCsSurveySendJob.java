@@ -1,4 +1,6 @@
 package app.erp.cs.service.job;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.cs.dao.entity.ErpCsSurvey;
 import app.erp.cs.dao.entity.ErpCsTicket;
@@ -54,6 +56,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-CS-0029")
+@Feature("CS-CSAT-002")
 public class TestErpCsSurveySendJob extends JunitAutoTestCase {
 
     static final String CUSTOMER_ID = "9101";

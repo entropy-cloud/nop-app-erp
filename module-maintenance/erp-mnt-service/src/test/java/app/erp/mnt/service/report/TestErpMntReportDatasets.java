@@ -1,4 +1,6 @@
 package app.erp.mnt.service.report;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.mnt.dao.entity.ErpMntDowntimeEntry;
 import app.erp.mnt.dao.entity.ErpMntEquipment;
@@ -34,6 +36,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-MNT-0044")
+@Feature("MNT-EQUIPMENT-001")
 public class TestErpMntReportDatasets extends JunitAutoTestCase {
 
     private static final String EQUIPMENT_ID = "900801";

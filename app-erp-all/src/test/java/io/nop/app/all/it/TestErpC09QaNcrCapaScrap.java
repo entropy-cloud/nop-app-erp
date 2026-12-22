@@ -1,4 +1,6 @@
 package io.nop.app.all.it;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.fin.dao.entity.ErpFinVoucher;
 import app.erp.fin.dao.entity.ErpFinVoucherBillR;
@@ -86,6 +88,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestProperty(name = "nop.orm.init-database-data", value = "true")
 @NopTestProperty(name = "erp-mfg.inspection-gate-enabled", value = "true")
 @NopTestProperty(name = "erp-qua.ncr-default-acct-schema", value = "1")
+@TestCase("TC-QA-0056")
+@Feature("QA-INSPECTION-002")
 public class TestErpC09QaNcrCapaScrap extends ErpIntegrationTestCase {
 
     static final String P_CODE = "IT-C09-P-001";

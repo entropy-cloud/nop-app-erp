@@ -1,4 +1,6 @@
 package app.erp.prj.service.posting;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.prj.dao.entity.ErpPrjTimesheet;
 import app.erp.notify.biz.IErpSysNotificationBiz;
@@ -16,6 +18,8 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
  *
  * <p>单元测试直接构造 dispatcher + Proxy 桩 notificationBiz，验证 catch-swallow→告警 闭环。
  */
+@TestCase("TC-PRJ-0038")
+@Feature("PRJ-TIMESHEET-008")
 public class TestTimesheetPostingFailureAlert {
 
     @SuppressWarnings("unchecked")

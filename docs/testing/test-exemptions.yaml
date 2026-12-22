@@ -145,3 +145,35 @@ exemptions:
     reason: "测试基建模块自身行为 Proof（seq-string 主键形态三断言，载体为 module-common-test 测试专用 orm）；无业务特性可归属"
     owner: wi23-executor
     closing-condition: "平台 ORM 文档行为变更使该 Proof 失效或特性登记表新增可归属特性时，改分配 TC 并移除本条（重审触发：nop-entropy orm-model-design.md 主键方案 B 变更）"
+  - pattern: app-erp-all/src/test/java/io/nop/app/all/web/**
+    reason: "Web 页面结构 smoke 与 flux 渲染基建验证（PageProvider 页面元遍历校验、flux picker/diff/双文件演示页渲染、picker schema 契约），无业务状态断言（口径同 WI23 Erp*WebPagesTest）"
+    owner: wi25-executor
+    closing-condition: "任一类改写为含业务状态断言的用例时，为该类分配 TC 并收窄本条 pattern（重审触发：app-erp-all web 测试新增业务断言）"
+  - pattern: app-erp-all/src/test/java/io/nop/app/all/auth/**
+    reason: "认证/数据权限结构回归（动作鉴权合并、auth seed 编码与加载、数据授权结构、扩展域鉴权继承）；特性登记表（docs/requirements/features/）无 AUTH/PERM 特性族可归属（口径同 wi13 negative specs）"
+    owner: wi25-executor
+    closing-condition: "特性登记表新增 AUTH/PERM 类特性或由具体域特性承接后，改为分配 TC 并移除本条（重审触发：docs/requirements/features/ 出现 auth/permission 族）"
+  - pattern: app-erp-all/src/test/java/app/erp/all/meta/**
+    reason: "全模块元数据读取诊断（ModuleMetaReader 对页面元/meta 覆盖的完备性体检），断言对象是元数据完备性而非业务状态（口径同 wi13 business-actions 诊断）"
+    owner: wi25-executor
+    closing-condition: "若该诊断转化为对已登记特性的业务断言用例，则为其分配 TC 并移除本条"
+  - pattern: app-erp-all/src/test/java/io/nop/job/**
+    reason: "job yaml 装配加载验证（job 配置文件加载与 beans 装配回归），基础设施配置加载，无业务特性可归属"
+    owner: wi25-executor
+    closing-condition: "特性登记表新增 job/调度基建特性族后为该类分配 TC 并移除本条（重审触发：docs/requirements/features/common.features.yaml 新增基建特性）"
+  - pattern: app-erp-all/src/test/java/io/nop/app/all/seed/**
+    reason: "种子数据完整性体检（跨模块种子数据字典引用与完备性校验），断言对象是种子数据质量而非业务状态"
+    owner: wi25-executor
+    closing-condition: "种子数据校验转化为对已登记特性的业务断言用例时为其分配 TC 并移除本条"
+  - pattern: app-erp-all/src/test/java/io/nop/app/all/it/TestErpAiIntrospection*.java
+    reason: "AI introspection 开关配置回归（缺省关闭/显式开启的平台配置行为），平台配置基建验证，无业务特性可归属"
+    owner: wi25-executor
+    closing-condition: "特性登记表新增 AI/平台配置基建特性族后为该类分配 TC 并移除本条（重审触发：docs/requirements/features/common.features.yaml 新增基建特性）"
+  - pattern: app-erp-all/src/test/java/io/nop/app/all/it/TestErpAuditProductionPath.java
+    reason: "审计日志生产路径验证（可观测性基建自身的生产装配回归），无业务特性可归属"
+    owner: wi25-executor
+    closing-condition: "特性登记表新增可观测性/审计基建特性族后为该类分配 TC 并移除本条（重审触发：docs/requirements/features/common.features.yaml 新增基建特性）"
+  - pattern: app-erp-all/src/test/java/io/nop/app/all/it/TestErpFixtureBundle*.java
+    reason: "测试夹具装配基建自身回归（fixture bundle 批量装载/消费方/脏导入机制验证），测试基建而非业务特性"
+    owner: wi25-executor
+    closing-condition: "fixture bundle 机制变化使验证对象成为业务断言时为其分配 TC 并移除本条"

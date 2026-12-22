@@ -1,4 +1,6 @@
 package app.erp.log.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.log.biz.IErpLogShipmentBiz;
 import app.erp.log.dao.entity.ErpLogCarrier;
@@ -25,6 +27,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-LOG-0006")
+@Feature("LOG-CARRIER-002")
 public class TestErpLogCarrierGatewayIntegration extends JunitAutoTestCase {
 
     @RegisterExtension

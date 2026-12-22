@@ -1,4 +1,6 @@
 package app.erp.cs.service.job;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.cs.dao.entity.ErpCsSurvey;
 import io.nop.api.core.annotations.autotest.NopTestConfig;
@@ -26,6 +28,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-CS-0027")
+@Feature("CS-CSAT-002")
 public class TestErpCsCsatReminderJob extends JunitAutoTestCase {
     private static final IServiceContext CTX = new ServiceContextImpl();
 

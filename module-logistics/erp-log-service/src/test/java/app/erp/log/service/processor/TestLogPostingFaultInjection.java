@@ -1,4 +1,6 @@
 package app.erp.log.service.processor;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.common.test.FaultInjectionStubs;
 import app.erp.log.dao.entity.ErpLogShipment;
@@ -33,6 +35,8 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
  * <p>测试包：{@code app.erp.log.service.processor}（与 {@link AbstractErpLogShipmentDeliveredProcessor} 同包，
  * 经 package-private field 赋值注入桩，对齐 {@code FaultInjectionStubs} 的 harness 契约）。
  */
+@TestCase("TC-LOG-0018")
+@Feature("LOG-SHIPMENT-001")
 public class TestLogPostingFaultInjection {
 
     @Test

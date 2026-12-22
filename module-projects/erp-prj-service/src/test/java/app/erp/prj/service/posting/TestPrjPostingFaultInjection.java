@@ -1,4 +1,6 @@
 package app.erp.prj.service.posting;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.common.test.FaultInjectionStubs;
 import app.erp.prj.dao.entity.ErpPrjTimesheet;
@@ -21,6 +23,8 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
  *
  * <p>恢复路径：告警 + 期末试算平衡人工发现（不纳入前置检查，对齐 posting-log.md line 136）。
  */
+@TestCase("TC-PRJ-0036")
+@Feature("PRJ-COST-002")
 public class TestPrjPostingFaultInjection {
 
     @Test

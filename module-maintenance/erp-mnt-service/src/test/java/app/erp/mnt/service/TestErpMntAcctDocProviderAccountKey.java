@@ -1,4 +1,6 @@
 package app.erp.mnt.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.fin.dao.ErpFinBusinessType;
 import app.erp.fin.dao.PostingEvent;
@@ -21,6 +23,8 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
  * maintenance 域 2 Provider GL 映射 accountKey 接入单元测试（plan 2026-07-24-1351-1 Phase 3 抽样）。
  * 命中/fallback/strict 三路径由 resolver 承担（{@code TestErpFinGlMappingResolver}）。
  */
+@TestCase("TC-MNT-0022")
+@Feature("MNT-EQUIPMENT-001")
 public class TestErpMntAcctDocProviderAccountKey extends BaseTestCase {
 
     @Test

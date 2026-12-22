@@ -1,4 +1,6 @@
 package app.erp.ct.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.contract.dao.entity.ErpCtConsumptionLine;
 import app.erp.contract.dao.entity.ErpCtContract;
@@ -63,6 +65,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-CT-0011")
+@Feature("CT-LIFECYCLE-003")
 public class TestErpCtBillingFamily extends JunitAutoTestCase {
 
     static final String CONSUME_APPROVER = "ct-consume-approver";

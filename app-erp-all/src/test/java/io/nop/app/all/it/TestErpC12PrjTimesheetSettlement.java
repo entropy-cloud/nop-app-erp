@@ -1,4 +1,6 @@
 package io.nop.app.all.it;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.ast.dao.entity.ErpAstAsset;
 import app.erp.ast.service.ErpAstConstants;
@@ -80,6 +82,9 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
         enableActionAuth = OptionalBoolean.FALSE)
 @NopTestProperty(name = "nop.orm.init-database-data", value = "true")
 @NopTestProperty(name = "erp-prj.default-payroll-subject-id", value = "2211")
+@TestCase("TC-PRJ-0019")
+@Feature("PRJ-TIMESHEET-008")
+@Feature("PRJ-SETTLEMENT-005")
 public class TestErpC12PrjTimesheetSettlement extends ErpIntegrationTestCase {
 
     static final String PT_CODE = "IT-C12-PT-001";

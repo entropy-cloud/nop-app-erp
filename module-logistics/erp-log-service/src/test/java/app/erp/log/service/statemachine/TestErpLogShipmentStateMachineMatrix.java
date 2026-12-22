@@ -1,4 +1,6 @@
 package app.erp.log.service.statemachine;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.log.service.ErpLogConstants;
 import app.erp.log.service.ErpLogErrors;
@@ -33,6 +35,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * （排除 DRAFT/CANCELLED——code 原无来源态守卫，Bean 刻意收紧，四方对照登记 {@code intentional narrowing}）。
  * 5 动作 10 边：advise 1 + completeShipment 1 + advanceToInTransit 1 + advanceToDelivered 3 + cancelShipment 4。
  */
+@TestCase("TC-LOG-0019")
+@Feature("LOG-SHIPMENT-001")
 public class TestErpLogShipmentStateMachineMatrix {
 
     // erp-log/shipment-status 字典六态

@@ -1,4 +1,6 @@
 package app.erp.cs.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.cs.dao.entity.ErpCsCatalogCategory;
 import app.erp.cs.dao.entity.ErpCsCatalogFulfillment;
@@ -50,6 +52,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-CS-0018")
+@Feature("CS-CATALOG-008")
 public class TestErpCsServiceCatalog extends JunitAutoTestCase {
 
     @RegisterExtension

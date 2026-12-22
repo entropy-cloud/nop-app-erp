@@ -1,4 +1,6 @@
 package app.erp.drp.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.drp.dao.entity.ErpDrpLine;
 import app.erp.drp.dao.entity.ErpDrpParameter;
@@ -50,6 +52,8 @@ import static org.junit.jupiter.api.Assertions.assertNotEquals;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-DRP-0020")
+@Feature("DRP-PLAN-003")
 public class TestErpDrpWiringRegression extends JunitAutoTestCase {
 
     static final String ORG_ID = "7401";

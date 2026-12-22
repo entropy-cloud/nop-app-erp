@@ -1,4 +1,6 @@
 package app.erp.cs.service.statemachine;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.common.test.StateMachineGuardTableHarness;
 import app.erp.cs.service.ErpCsConstants;
@@ -12,6 +14,8 @@ import org.junit.jupiter.api.Test;
  * 缺省 service Constants）+ 轴前缀过滤 + 输出路径 {@code target/guard-table/d-cs.json}。
  * Bean 清单按 main 源码 find *StateMachine.java 实测登记，非报告转抄。
  */
+@TestCase("TC-CS-0035")
+@Feature("CS-TICKET-005")
 public class TestErpStateMachineGuardTable {
 
     @Test

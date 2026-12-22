@@ -1,4 +1,6 @@
 package io.nop.app.all.it;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.contract.dao.entity.ErpCtApprovalRecord;
 import app.erp.contract.dao.entity.ErpCtContract;
@@ -76,6 +78,9 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
 @NopTestProperty(name = "nop.orm.init-database-data", value = "true")
+@TestCase("TC-CT-0008")
+@Feature("CT-LIFECYCLE-003")
+@Feature("CT-REBATE-005")
 public class TestErpC18CtLifecycleRebate extends ErpIntegrationTestCase {
 
     static final String CUSTOMER_ID = "1";     // seed CUST-001 华东科技（ACTIVE）

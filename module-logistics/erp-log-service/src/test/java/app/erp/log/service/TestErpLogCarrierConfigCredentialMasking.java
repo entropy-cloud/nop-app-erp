@@ -1,4 +1,6 @@
 package app.erp.log.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import io.nop.api.core.annotations.autotest.NopTestConfig;
 import io.nop.api.core.annotations.core.OptionalBoolean;
@@ -24,6 +26,8 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-LOG-0005")
+@Feature("LOG-CARRIER-002")
 public class TestErpLogCarrierConfigCredentialMasking extends JunitAutoTestCase {
 
     private static final String SECRET_API_KEY = "SECRET-API-KEY-12345";

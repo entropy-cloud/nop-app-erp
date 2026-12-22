@@ -1,4 +1,6 @@
 package app.erp.drp.service.statemachine;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.drp.service.ErpDrpConstants;
 import app.erp.drp.service.ErpDrpErrors;
@@ -35,6 +37,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  *
  * <p>Bean 严格无状态，直接 {@code new} 实例化测试，无需 IoC 容器。
  */
+@TestCase("TC-DRP-0021")
+@Feature("DRP-PLAN-003")
 public class TestErpDrpLineStateMachineMatrix {
 
     private static final List<String> ALL_STATUSES = Arrays.asList(

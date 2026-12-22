@@ -1,4 +1,6 @@
 package io.nop.app.all.it;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.fin.biz.IErpFinArApItemBiz;
 import app.erp.fin.dao.entity.ErpFinArApItem;
@@ -51,6 +53,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
 @NopTestProperty(name = "nop.orm.init-database-data", value = "true")
+@TestCase("TC-PUR-0085")
+@Feature("PUR-RETURN-003")
 public class TestErpC02PurReturnRefund extends ErpIntegrationTestCase {
 
     static final BigDecimal INVOICE_TOTAL = new BigDecimal("56.5"); // 含税（10 × 5 + 13% 税）

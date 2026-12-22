@@ -1,4 +1,6 @@
 package io.nop.app.all.it;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.fin.biz.IErpFinReconciliationBiz;
 import app.erp.fin.dao.dto.ReconciliationLineInput;
@@ -63,6 +65,10 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
 @NopTestProperty(name = "nop.orm.init-database-data", value = "true")
+@TestCase("TC-PUR-0084")
+@Feature("PUR-ORDER-007")
+@Feature("PUR-RECEIVE-002")
+@Feature("PUR-INVOICE-008")
 public class TestErpC01P2pGoldenPath extends ErpIntegrationTestCase {
 
     static final BigDecimal LINE1_TOTAL = new BigDecimal("50");   // 10 × 5

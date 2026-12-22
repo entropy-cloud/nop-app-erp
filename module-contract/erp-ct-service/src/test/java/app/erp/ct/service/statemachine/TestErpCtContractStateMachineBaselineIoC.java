@@ -1,4 +1,6 @@
 package app.erp.ct.service.statemachine;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.ct.service.ErpCtConstants;
 import app.erp.ct.service.ErpCtErrors;
@@ -26,6 +28,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-CT-0029")
+@Feature("CT-LIFECYCLE-003")
 public class TestErpCtContractStateMachineBaselineIoC extends JunitAutoTestCase {
 
     @Inject

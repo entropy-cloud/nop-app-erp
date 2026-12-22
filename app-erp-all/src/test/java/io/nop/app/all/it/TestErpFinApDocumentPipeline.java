@@ -1,4 +1,6 @@
 package io.nop.app.all.it;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.fin.service.ErpFinConfigs;
 
@@ -62,6 +64,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
 @io.nop.api.core.annotations.autotest.NopTestProperty(name = "nop.file.store-dir", value = "./target/ap-doc-file-store")
+@TestCase("TC-FIN-0176")
+@Feature("FIN-VOUCHER-001")
 public class TestErpFinApDocumentPipeline extends JunitAutoTestCase {
 
     private static final IServiceContext CTX = new ServiceContextImpl();

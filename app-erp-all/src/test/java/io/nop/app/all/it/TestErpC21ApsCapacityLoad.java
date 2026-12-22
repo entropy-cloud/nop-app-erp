@@ -1,4 +1,6 @@
 package io.nop.app.all.it;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.aps.dao.entity.ErpApsOperationOrder;
 import app.erp.aps.dao.entity.ErpApsSchedule;
@@ -42,6 +44,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
 @NopTestProperty(name = "nop.orm.init-database-data", value = "true")
+@TestCase("TC-APS-0028")
+@Feature("APS-CONSTRAINT-003")
 public class TestErpC21ApsCapacityLoad extends ErpIntegrationTestCase {
 
     static final String OP_CODE = "IT-C21-OP-001";

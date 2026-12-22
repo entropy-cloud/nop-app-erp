@@ -1,4 +1,6 @@
 package app.erp.b2b.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.b2b.biz.IErpB2bEdiDocBiz;
 import app.erp.b2b.biz.IErpB2bEdiFormatBiz;
@@ -65,6 +67,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-B2B-0017")
+@Feature("B2B-PARTNER-001")
 public class TestErpB2bPartnerOnboarding extends JunitAutoTestCase {
 
     @RegisterExtension

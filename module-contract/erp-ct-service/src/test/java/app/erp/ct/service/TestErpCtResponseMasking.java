@@ -1,4 +1,6 @@
 package app.erp.ct.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.common.service.MaskHelper;
 import app.erp.contract.dao.entity.ErpCtConsumptionLine;
@@ -35,6 +37,8 @@ import static org.junit.jupiter.api.Assertions.assertNull;
  * ConsumptionLine.amount / RebateAgreement 2 / RebateAccrual 2 / RebateSettlement.totalRebateAmount）：
  * 授权角色（合同审批人/合同专员）见明文，非授权见 null，无上下文 fail-closed。
  */
+@TestCase("TC-CT-0024")
+@Feature("CT-LIFECYCLE-003")
 public class TestErpCtResponseMasking extends BaseTestCase {
 
     private static final BigDecimal AMOUNT = new BigDecimal("99999.50");

@@ -1,4 +1,6 @@
 package app.erp.prj.service.dashboard;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.prj.dao.entity.ErpPrjProjectPnl;
 import app.erp.prj.service.ErpPrjConstants;
@@ -26,6 +28,8 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-PRJ-0035")
+@Feature("PRJ-DASHBOARD-001")
 public class TestErpPrjDashboardGrossMargin extends JunitAutoTestCase {
 
     private static final IServiceContext CTX = new ServiceContextImpl();

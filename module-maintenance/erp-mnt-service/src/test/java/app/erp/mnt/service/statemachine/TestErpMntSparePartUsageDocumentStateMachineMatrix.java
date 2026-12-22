@@ -1,4 +1,6 @@
 package app.erp.mnt.service.statemachine;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.mnt.dao.ErpMntDaoConstants;
 import app.erp.mnt.service.ErpMntErrors;
@@ -34,6 +36,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  *
  * <p>Bean 严格无状态，直接 {@code new} 实例化测试，无需 IoC 容器。
  */
+@TestCase("TC-MNT-0048")
+@Feature("MNT-STATE-002")
 public class TestErpMntSparePartUsageDocumentStateMachineMatrix {
 
     private static final List<String> ALL_DOC_STATUSES = Arrays.asList(

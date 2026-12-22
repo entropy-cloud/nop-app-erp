@@ -1,4 +1,6 @@
 package io.nop.app.all.it;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.fin.dao.entity.ErpFinArApItem;
 import app.erp.fin.dao.entity.ErpFinBadDebt;
@@ -90,6 +92,9 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestProperty(name = "erp-fin.ar-subject-code", value = "1122")
 @NopTestProperty(name = "erp-fin.bad-debt-allowance-subject-code", value = "1231")
 @NopTestProperty(name = "erp-fin.bad-debt-expense-subject-code", value = "6701")
+@TestCase("TC-FIN-0174")
+@Feature("FIN-RECON-003")
+@Feature("FIN-BADDEBT-004")
 public class TestErpC14FinBankReconBadDebt extends ErpIntegrationTestCase {
 
     static final String ORG_ID = "2";

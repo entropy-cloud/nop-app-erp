@@ -1,4 +1,6 @@
 package io.nop.app.all.it;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.ast.dao.entity.ErpAstAsset;
 import app.erp.ast.dao.entity.ErpAstAssetCapitalization;
@@ -73,6 +75,8 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
 @NopTestProperty(name = "nop.orm.init-database-data", value = "true")
+@TestCase("TC-PRJ-0018")
+@Feature("PRJ-COST-002")
 public class TestErpC11PrjCipCapitalizeMnt extends ErpIntegrationTestCase {
 
     static final String CC_CODE = "IT-C11-CC-001";

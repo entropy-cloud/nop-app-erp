@@ -1,4 +1,6 @@
 package app.erp.prj.service.dashboard;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.prj.dao.entity.ErpPrjBudget;
 import app.erp.prj.dao.entity.ErpPrjCostCollection;
@@ -33,6 +35,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-PRJ-0034")
+@Feature("PRJ-DASHBOARD-001")
 public class TestErpPrjDashboard extends JunitAutoTestCase {
 
     @RegisterExtension

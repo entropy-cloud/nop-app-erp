@@ -1,4 +1,6 @@
 package app.erp.b2b.service.statemachine;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.b2b.service.ErpB2bConstants;
 import app.erp.b2b.service.ErpB2bErrors;
@@ -31,6 +33,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  *
  * <p>Bean 严格无状态，直接 {@code new} 实例化测试，无需 IoC 容器。
  */
+@TestCase("TC-B2B-0018")
+@Feature("B2B-ASN-002")
 public class TestErpB2bAsnStateMachineMatrix {
 
     private static final List<String> ALL_STATUSES = Arrays.asList(

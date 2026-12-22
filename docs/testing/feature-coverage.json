@@ -56,7 +56,8 @@
             "TC-CRM-0017",
             "TC-CRM-0018",
             "TC-CRM-0032",
-            "TC-CRM-0034"
+            "TC-CRM-0034",
+            "TC-CRM-0041"
           ],
           "coverage": "test-only"
         },
@@ -86,7 +87,8 @@
             "TC-CRM-0019",
             "TC-CRM-0025",
             "TC-CRM-0038",
-            "TC-CRM-0039"
+            "TC-CRM-0039",
+            "TC-CRM-0041"
           ],
           "coverage": "test-only"
         },
@@ -143,7 +145,7 @@
       ],
       "orphanImplIds": [],
       "orphanTestIds": [],
-      "specCount": 39
+      "specCount": 40
     },
     "fin": {
       "features": [
@@ -170,7 +172,8 @@
             "TC-FIN-0075",
             "TC-FIN-0076",
             "TC-FIN-0077",
-            "TC-FIN-0159"
+            "TC-FIN-0159",
+            "TC-FIN-0174"
           ],
           "coverage": "full"
         },
@@ -222,7 +225,8 @@
             "TC-FIN-0113",
             "TC-FIN-0129",
             "TC-FIN-0156",
-            "TC-FIN-0158"
+            "TC-FIN-0158",
+            "TC-FIN-0173"
           ],
           "coverage": "full"
         },
@@ -353,7 +357,8 @@
             "TC-FIN-0153",
             "TC-FIN-0154",
             "TC-FIN-0155",
-            "TC-FIN-0167"
+            "TC-FIN-0167",
+            "TC-FIN-0174"
           ],
           "coverage": "full"
         },
@@ -439,14 +444,16 @@
             "TC-FIN-0107",
             "TC-FIN-0108",
             "TC-FIN-0115",
-            "TC-FIN-0148"
+            "TC-FIN-0148",
+            "TC-FIN-0175",
+            "TC-FIN-0176"
           ],
           "coverage": "full"
         }
       ],
       "orphanImplIds": [],
       "orphanTestIds": [],
-      "specCount": 170
+      "specCount": 174
     },
     "inv": {
       "features": [
@@ -529,7 +536,8 @@
             "TC-INV-0056",
             "TC-INV-0057",
             "TC-INV-0058",
-            "TC-INV-0063"
+            "TC-INV-0063",
+            "TC-INV-0067"
           ],
           "coverage": "test-only"
         },
@@ -560,7 +568,8 @@
             "TC-INV-0048",
             "TC-INV-0053",
             "TC-INV-0059",
-            "TC-INV-0060"
+            "TC-INV-0060",
+            "TC-INV-0068"
           ],
           "coverage": "full"
         },
@@ -650,7 +659,7 @@
       ],
       "orphanImplIds": [],
       "orphanTestIds": [],
-      "specCount": 64
+      "specCount": 66
     },
     "sal": {
       "features": [
@@ -683,7 +692,8 @@
             "TC-SAL-0043",
             "TC-SAL-0061",
             "TC-SAL-0062",
-            "TC-SAL-0067"
+            "TC-SAL-0067",
+            "TC-SAL-0075"
           ],
           "coverage": "full"
         },
@@ -713,7 +723,8 @@
             "TC-SAL-0054",
             "TC-SAL-0057",
             "TC-SAL-0058",
-            "TC-SAL-0059"
+            "TC-SAL-0059",
+            "TC-SAL-0075"
           ],
           "coverage": "full"
         },
@@ -767,7 +778,8 @@
             "TC-SAL-0050",
             "TC-SAL-0051",
             "TC-SAL-0053",
-            "TC-SAL-0068"
+            "TC-SAL-0068",
+            "TC-SAL-0076"
           ],
           "coverage": "full"
         },
@@ -783,7 +795,8 @@
             "TC-SAL-0021",
             "TC-SAL-0022",
             "TC-SAL-0023",
-            "TC-SAL-0060"
+            "TC-SAL-0060",
+            "TC-SAL-0074"
           ],
           "coverage": "full"
         },
@@ -811,7 +824,7 @@
       ],
       "orphanImplIds": [],
       "orphanTestIds": [],
-      "specCount": 70
+      "specCount": 73
     }
   },
   "gaps": [
@@ -829,6 +842,6 @@
     "orphanImpl": 0,
     "orphanTest": 0,
     "fluxSpecs": 264,
-    "unitTests": 537
+    "unitTests": 718
   }
 }

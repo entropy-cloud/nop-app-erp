@@ -1,4 +1,6 @@
 package app.erp.mnt.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.mnt.dao.ErpMntDaoConstants;
 import app.erp.mnt.dao.entity.ErpMntEquipment;
@@ -31,6 +33,8 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-MNT-0026")
+@Feature("MNT-EQUIPMENT-001")
 public class TestErpMntDueVisitIdempotency extends JunitAutoTestCase {
 
     private static final IServiceContext CTX = new ServiceContextImpl();

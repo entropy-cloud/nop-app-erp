@@ -1,4 +1,6 @@
 package app.erp.mnt.service.dashboard;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.mnt.dao.ErpMntDaoConstants;
 import app.erp.mnt.dao.entity.ErpMntDowntimeEntry;
@@ -39,6 +41,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-MNT-0041")
+@Feature("MNT-EQUIPMENT-001")
 public class TestErpMntDashboard extends JunitAutoTestCase {
 
     @RegisterExtension

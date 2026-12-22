@@ -1,4 +1,6 @@
 package io.nop.app.all.it;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.inv.service.barcode.ErpInvBarcodeBizModel;
 import app.erp.sal.dao.entity.ErpSalDelivery;
@@ -17,6 +19,8 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
  * Delivery 反射解析在该层容错跳过；本测试在 app-erp-all 聚合 classpath（sal-dao 在）
  * 下补齐 SAL_DELIVERY 分支的运行时断言，使 D1 四类单据解析面 4/4 有运行时覆盖。
  */
+@TestCase("TC-SAL-0074")
+@Feature("SAL-SHIPMENT-003")
 public class TestErpBarcodeDeliveryResolve extends ErpIntegrationTestCase {
 
     @Test

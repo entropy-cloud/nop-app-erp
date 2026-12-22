@@ -1,4 +1,6 @@
 package app.erp.drp.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.drp.dao.entity.ErpDrpParameter;
 import app.erp.drp.dao.entity.ErpInvDrpSafetyStockCalc;
@@ -40,6 +42,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-DRP-0017")
+@Feature("DRP-SAFETY_STOCK-002")
 public class TestErpDrpSafetyStock extends JunitAutoTestCase {
 
     static final String ORG_ID = "5401";

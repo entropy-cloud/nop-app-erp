@@ -1,4 +1,6 @@
 package app.erp.cs.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.cs.dao.entity.ErpCsCatalogFulfillment;
 import app.erp.cs.dao.entity.ErpCsServiceCatalogItem;
@@ -63,6 +65,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-CS-0012")
+@Feature("CS-CATALOG-008")
 public class TestErpCsCatalogFulfillmentEngine extends JunitAutoTestCase {
 
     // 冻结时钟（bug 2026-09-01-0058）：子工单 TK 月前缀经 nopSysCalendar→CoreMetrics 联动冻结

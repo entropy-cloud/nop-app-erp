@@ -1,4 +1,6 @@
 package io.nop.app.all.it;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.fin.dao.entity.ErpFinAccountingPeriod;
 import app.erp.fin.dao.entity.ErpFinAccountingPeriodStatus;
@@ -100,6 +102,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestProperty(name = "erp-fin.ar-subject-code", value = "1122")
 @NopTestProperty(name = "erp-fin.ap-subject-code", value = "2202")
 @NopTestProperty(name = "erp-fin.period-end-exchange-rate", value = "8.5")
+@TestCase("TC-FIN-0173")
+@Feature("FIN-CLOSE-005")
 public class TestErpC13FinPeriodCloseReverse extends ErpIntegrationTestCase {
 
     static final String SEED_PERIOD_ID = "1";       // seed 2026-07（org 2, 账套 1）

@@ -1,4 +1,6 @@
 package app.erp.prj.service.statemachine;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.prj.service.ErpPrjConstants;
 import app.erp.prj.service.ErpPrjErrors;
@@ -30,6 +32,9 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * <p>每轴覆盖：(a) 无重复/冲突边；(b) 从初始态可达性；(c) 各动作合法/非法来源态；(d) {@code transitions()} 元数据
  * 与显式方法语义一致；(e) 终态/初始态集合正确。Bean 严格无状态，直接 {@code new} 实例化测试，无需 IoC 容器。
  */
+@TestCase("TC-PRJ-0044")
+@Feature("PRJ-TIMESHEET-008")
+@Feature("PRJ-SETTLEMENT-005")
 public class TestErpPrjTimesheetAndSettlementStateMachines {
 
     // wf/approve-status 字典四态（工时 status 与结算 approveStatus 共享）

@@ -1,4 +1,6 @@
 package app.erp.cs.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.cs.dao.entity.ErpCsKnowledgeBase;
 import app.erp.cs.dao.entity.ErpCsTicket;
@@ -42,6 +44,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-CS-0015")
+@Feature("CS-KB-007")
 public class TestErpCsKnowledgeBaseSearch extends JunitAutoTestCase {
 
     static final String TICKET_TYPE_ID = "6001";

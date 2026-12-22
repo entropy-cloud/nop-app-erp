@@ -1,4 +1,6 @@
 package app.erp.prj.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.fin.dao.entity.ErpFinAccountingPeriod;
 import app.erp.fin.dao.entity.ErpFinVoucherBillR;
@@ -58,6 +60,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-PRJ-0033")
+@Feature("PRJ-TIMESHEET-008")
 public class TestErpPrjTimesheetMulticurrencyPosting extends JunitAutoTestCase {
 
     private static final IServiceContext CTX = new ServiceContextImpl();

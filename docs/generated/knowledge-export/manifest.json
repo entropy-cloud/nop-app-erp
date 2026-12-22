@@ -23,38 +23,38 @@
     },
     "TC": {
       "file": "test-cases.json",
-      "count": 805
+      "count": 986
     }
   },
   "files": [
     {
       "file": "annotations.json",
-      "sha256": "661a960879085e6540c097b5401a1cb5d00f4e6cc4be818f0f66de1609d4fa5e"
+      "sha256": "98df509088047cdd08acdc5bb8da414c84b26ea8e07fc09dd6112c08997593b9"
     },
     {
       "file": "docs.json",
-      "sha256": "6a432ebc0550d4cef9c7fb330a415c6f951461acca4b7a974408675752ac78a8"
+      "sha256": "65da8653cd63efef0da9e973ea36c9bd00936450b9ca24bcc03c0508cfe80f06"
     },
     {
       "file": "features.json",
-      "sha256": "3a4195636a16fb97dc6ec2bbef0097c0288a42c2e1081ac3cf7cdc68fe77a697"
+      "sha256": "1f29caac9e249cbf8473133b48f313e468704afe3bd3d01a46c71779778e782e"
     },
     {
       "file": "issues.json",
-      "sha256": "179256e5d168cae8883836e94ae42abf429ea421cec7d7d0a4c209264a58dc3b"
+      "sha256": "59cfa1af135ef875b367311e2501d0e04507233bf82a3743d713723f8f9e131e"
     },
     {
       "file": "runs.json",
-      "sha256": "b5fad4372def681be568152849b626e4a5a0a3a1fdff3b89384542af7f3781d4"
+      "sha256": "a2b304e7485a0b324b4a230e266f0bbe5b28ccade8267a42e39c34079e4ba57b"
     },
     {
       "file": "test-cases.json",
-      "sha256": "4509e0c9f629c5a8f24aabfe4f81669387ef25853ed500bf0df982c524baa762"
+      "sha256": "c72c2eceb17061d83c80b9183e065eafd1909dab0f98dd8fcff106b16ec14645"
     }
   ],
   "generator": "tools/export-knowledge.mjs",
   "schemaVersion": "knowledge-export/v1",
-  "sourceCommit": "5fbf7542af587ab49e334241c047cdf16cf16149",
+  "sourceCommit": "db8229ba468ae6620b2d0ebfd2aa28bd4887fd32",
   "typedLinkVocabulary": [
     "covers",
     "covered-by",
@@ -65,5 +65,5 @@
     "annotates",
     "documented-in"
   ],
-  "total": 1371
+  "total": 1552
 }

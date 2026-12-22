@@ -1,4 +1,6 @@
 package app.erp.mnt.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.mfg.dao.entity.ErpMfgJobCard;
 import app.erp.mfg.dao.entity.ErpMfgJobCardTimeLog;
@@ -50,6 +52,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-MNT-0030")
+@Feature("MNT-EQUIPMENT-001")
 public class TestErpMntOee extends JunitAutoTestCase {
 
     @RegisterExtension

@@ -1,4 +1,6 @@
 package app.erp.ct.service.rebate;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.contract.dao.entity.ErpCtRebateTier;
 import org.junit.jupiter.api.Test;
@@ -14,6 +16,8 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
  * volume-discount.md「toAmount 截止金额（含）」权威语义）——修复前 matchTier 对 toAmount 排他
  * （`< 0`），边界命中落空整档归零。
  */
+@TestCase("TC-CT-0028")
+@Feature("CT-REBATE-005")
 public class TestRebateTierBoundary {
 
     private ErpCtRebateTier tier(String from, String to, String percent) {

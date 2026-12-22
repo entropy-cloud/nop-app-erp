@@ -1,4 +1,6 @@
 package app.erp.ct.service.entity;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.contract.dao.entity.ErpCtVolumeDiscount;
 
@@ -15,6 +17,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * P1-CK-ct-003 边界回归（量折扣侧，plan 2026-09-12-0400-1 Phase 1）：matchBand toQty 含上界
  * （owner doc「toQty 截止数量（含）」）+ validateNoOverlap 闭区间重叠判定同步。
  */
+@TestCase("TC-CT-0027")
+@Feature("CT-REBATE-005")
 public class TestVolumeDiscountBandBoundary {
 
     private ErpCtVolumeDiscount band(String from, String to, String discountPercent) {

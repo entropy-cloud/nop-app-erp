@@ -1,4 +1,6 @@
 package app.erp.cs.service.entity;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.cs.dao.entity.ErpCsEntitlement;
 import app.erp.cs.service.ErpCsConstants;
@@ -31,6 +33,8 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-CS-0025")
+@Feature("CS-ENTITLEMENT-004")
 public class TestEntitlementMatcher extends JunitAutoTestCase {
 
     private static final LocalDate NOW = LocalDate.of(2026, 7, 7);

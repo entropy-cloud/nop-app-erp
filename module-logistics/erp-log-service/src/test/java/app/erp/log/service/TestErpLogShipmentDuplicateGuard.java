@@ -1,4 +1,6 @@
 package app.erp.log.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.log.dao.entity.ErpLogShipment;
 import io.nop.api.core.annotations.autotest.NopTestConfig;
@@ -32,6 +34,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-LOG-0012")
+@Feature("LOG-SHIPMENT-001")
 public class TestErpLogShipmentDuplicateGuard extends JunitAutoTestCase {
 
     @Inject

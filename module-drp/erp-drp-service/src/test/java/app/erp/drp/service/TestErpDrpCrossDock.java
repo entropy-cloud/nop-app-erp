@@ -1,4 +1,6 @@
 package app.erp.drp.service;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.drp.biz.IErpInvDrpCrossDockBiz;
 import app.erp.drp.dao.entity.ErpInvDrpCrossDock;
@@ -56,6 +58,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @NopTestConfig(localDb = true,
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
+@TestCase("TC-DRP-0009")
+@Feature("DRP-CROSS_DOCK-001")
 public class TestErpDrpCrossDock extends JunitAutoTestCase {
 
     static final String ORG_ID = "6401";

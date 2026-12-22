@@ -1,4 +1,6 @@
 package io.nop.app.all.it;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.fin.dao.entity.ErpFinApDocument;
 import app.erp.fin.dao.entity.ErpFinApDocumentLog;
@@ -55,6 +57,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
         enableActionAuth = OptionalBoolean.FALSE)
 @io.nop.api.core.annotations.autotest.NopTestProperty(name = "nop.file.store-dir", value = "./target/ap-doc-batch-file-store")
 @Timeout(180)
+@TestCase("TC-FIN-0175")
+@Feature("FIN-VOUCHER-001")
 public class TestErpFinApDocBatchWiring extends JunitAutoTestCase {
 
     private static final String BATCH_PATH = "/nop/batch-task/fin/ap-document.batch.xml";

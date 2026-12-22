@@ -1,4 +1,6 @@
 package io.nop.app.all.it;
+import app.erp.common.test.annotation.TestCase;
+import app.erp.common.test.annotation.Feature;
 
 import app.erp.fin.dao.entity.ErpFinArApItem;
 import app.erp.fin.dao.entity.ErpFinVoucher;
@@ -38,6 +40,10 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
         initDatabaseSchema = OptionalBoolean.TRUE,
         enableActionAuth = OptionalBoolean.FALSE)
 @NopTestProperty(name = "nop.orm.init-database-data", value = "true")
+@TestCase("TC-PUR-0086")
+@Feature("PUR-ORDER-007")
+@Feature("PUR-RECEIVE-002")
+@Feature("PUR-INVOICE-008")
 public class TestErpP2pPilot extends ErpIntegrationTestCase {
 
     @Test
