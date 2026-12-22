@@ -88,3 +88,44 @@ npm run check:test-index                           # 测试侧输入新鲜度门
 ```
 
 `--self-test` 9 类：(1) 实现侧孤儿 id；(2) 测试侧孤儿 feat id；(3) 实现 id 格式坏；(4) 测试 feat id 格式坏；(5) 登记特性双缺（none 入 gaps）；(6) deprecated 行豁免；(7) `--check` 检出产出物手编辑 diff；(8) 矩阵计数断言；(9) 测试侧输入面坏（test-index.json 缺失 / 不可解析 → 报错非零）。任一断言失败打印 `[self-test] FAIL` 并非零退出。
+
+## 7 统一查询与 v2 门禁（WI16，trace-query.mjs）
+
+> 工具：`node tools/trace-query.mjs`（只读投影消费者；计划 `docs/plans/knowledge-evidence-traceability/2026-12-22-1340-1-wi16-trace-query-gate.md`，roadmap WI16）
+> 原则：**不重复单族校验**——解析复用 `tools/lib/registry.mjs` 与 `check-id-lifecycle.mjs` 导出的 `parseSpecDoc`/`parsePrefixes`/`parseLedgerText`；族语法唯一表述在 `docs/context/id-namespaces.md`；exit 1 只对**跨族结构违规**。
+
+### 7.1 按 ID 查邻域（`--id <ID>`）
+
+识别族 FEAT / TC / ISSUE / RUN / DOC / UC / US（语法取自族表），输出定义面 + 引用面：
+
+| 族 | 定义面 | 引用面 |
+| --- | --- | --- |
+| FEAT | `<mod>.features.yaml` 登记行 | TC 登记（features）、ISSUE（affectedFeatures）、DOC（features）、UC crosswalk、coverage 投影、owner-doc |
+| TC | `test-cases.yaml` 登记行 | test-index spec 投影、ISSUE.links、e2e-baseline |
+| ISSUE | issues 登记行（含 regression/resolution） | TC.issue 权威反向投影（targetedTcs）、baseline lastResult |
+| RUN | run registry 登记行 + manifest 存在性 | baseline latestRun、ISSUE foundBy |
+| DOC | doc-registry 登记行 | feature owner-doc 反查 |
+| UC/US | crosswalk 登记行 | crosswalk 内 features/tcs |
+
+### 7.2 固定查询与退出码
+
+| 查询 | 口径 | 违规分级 |
+| --- | --- | --- |
+| `--gaps` | `feature-coverage.json` coverage ∈ {none, impl-only, test-only} | report-only（永远 exit 0） |
+| `--orphans` | 跨族已引用未登记：TC.features/issue、ISSUE.affectedFeatures/links/foundBy、crosswalk、doc-registry、coverage.tests | 结构违规 exit 1 |
+| `--stale` | 过期豁免（expires < today）；baseline 与登记面漂移（登记 TC 悬空、exempt 标记与豁免 pattern 不一致、specs 计数漂移） | 结构违规 exit 1 |
+| `--retired` | 墓碑/retired 条目清单（report-only）；retired 仍被引用 = 结构违规 | 清单 exit 0 / 引用 exit 1 |
+| `--issue-without-regression` | resolved/closed 缺 regression、悬空 TC、双向不一致（issue-linkage §2）= exit 1；open/in-progress 无定向 TC（TC.issue 反投影为空）= report-only | 按 Decision 3 分级 |
+
+退出码：`0` = pass（查询结果 / 覆盖缺口 report-only）· `1` = 跨族结构违规 / 自检失败 · `2` = 用法错 / IO 或解析失败（含 `--id` 不属任何已登记族）。`--json` 输出机器可读全量。
+
+`--self-test`：13 组断言（12 类故障注入：孤儿引用、跨族 ID 不一致、retired 仍被引用、registry/baseline 漂移、links 投影边界、regression 双向不一致、stale 豁免过期、gaps 口径、bad json、unknown family、resolved 无回归、open 无定向 TC report-only、baseline exempt 标记漂移 + 绿色零误报），内嵌 fixture 不落盘。
+
+### 7.3 聚合门禁 v2（`check:traceability:v2`）
+
+```bash
+npm run check:traceability:v2   # = v1 全链（不变） + trace-query --orphans --stale --retired --issue-without-regression
+npm run check:traceability      # v1 回滚面，保持不变
+```
+
+v2 = v1 段 + trace-query 固定查询的**结构违规段**（gaps/orphans 清单为 report-only 输出，不阻塞 — Decision 2）。v2 不比 v1 更严：只增量加跨族视角；回滚面 = v1 独立存在。

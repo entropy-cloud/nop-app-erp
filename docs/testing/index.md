@@ -25,4 +25,5 @@ Recommended filename:
 - RUN 登记表（append-only，WI12，勿手编辑）：`docs/testing/e2e-runs/registry.yaml`（信封 `run-registry/v1`；登记/退役：`node tools/e2e-report.mjs --register/--retire`；规范：`docs/guides/registry-schema.md` §6 + `docs/guides/e2e-evidence.md` §9；校验：`npm run check:e2e-report`）
 - E2E 录屏归档与回放索引（生成物，勿手编辑）：`docs/generated/e2e-recordings/index.html`（由 `tools/e2e-archive.mjs` 归档/prune 时再生成；离线校验 `npm run check:e2e-archive`；契约：`docs/guides/e2e-evidence.md` §8）
 - 特性覆盖对账矩阵（生成物，勿手编辑）：`docs/testing/feature-coverage.json`（再生成：`node tools/check-feature-coverage.mjs`，spec 见 `docs/guides/feature-coverage.md`）
+- 统一查询与 v2 门禁（WI16，只读投影消费者）：`node tools/trace-query.mjs --id <ID>` 按 ID 查邻域（FEAT/TC/ISSUE/RUN/DOC/UC/US）+ 固定查询 `--gaps`（report-only）/`--orphans`/`--stale`/`--retired`/`--issue-without-regression`（结构违规 exit 1、覆盖缺口 exit 0、用法/IO 错 exit 2）；聚合门禁 `npm run check:traceability:v2`（= v1 全链 + trace-query 结构违规段；v1 `check:traceability` 不变为回滚面）；spec 见 `docs/guides/feature-coverage.md` §7
 - 业务流程渲染投影（生成物，勿手编辑）：`docs/generated/flow-report/`（HTML/SVG + md 视图）+ `state-machines/README.md`（再生成：`npm run gen:flow-report`，spec 见 `docs/guides/flow-report.md`）
