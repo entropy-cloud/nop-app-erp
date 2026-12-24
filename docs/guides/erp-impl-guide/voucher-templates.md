@@ -7,6 +7,7 @@
 过账凭证模板是**数据库实体**，不是静态文件：
 
 - 模板头绑定业务类型；模板行定义借贷方向、科目、辅助核算维度、摘要措辞。
+- 按账套差异化：模板头 `acctSchemaId` 指向对应账套（`ErpMdAcctSchema`），留空表示所有账套通用（`module-finance/model/app-erp-finance.orm.xml:594`）。
 - 过账引擎按业务类型取模板渲染分录：`ErpFinVoucherTemplateRenderTemplateProcessor` → `ErpFinTemplateAcctDocProvider`（`module-finance/erp-fin-service/src/main/java/app/erp/fin/service/`）。
 - 过账守卫在状态机层：`state-machines/fin-voucher.fsm.xml` 的 `<when>` 要求 `debitTotal==creditTotal` 且会计期间未关，才允许 DRAFT→POSTED。
 
@@ -29,3 +30,7 @@
 ## 升级影响
 
 模板数据独立于基线升级。若升级新增/调整业务类型集合，需对账：每个业务类型是否有模板、模板科目是否仍存在于客户科目表。
+
+## 与 Delta 的边界
+
+本面只吸收**数据级**定制（模板数据、科目映射值、账套差异化取值）；**结构级**定制（模板定义/表结构变化、新增科目维度字段）超出配置能力，转 dev 手段（见 `../erp-dev-guide/README.md`，判定以 `../../architecture/customization-capabilities.md` 为准）。

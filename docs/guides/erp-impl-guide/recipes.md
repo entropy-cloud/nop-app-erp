@@ -9,7 +9,7 @@
 | 允许/禁止负库存、收紧效期管控 | `erp-inv.*` 开关 | `feature-flags.md` |
 | 信用超额只提醒不拦截（或反向收紧） | `erp-sal.credit-check-level` + 挂接点开关 | `feature-flags.md` |
 | 换成本核算方法 | `erp-inv.default-cost-method` + 物料/账套级覆盖（三级解析：物料→账套→全局） | `feature-flags.md` + `master-data-config.md` |
-| 行业科目表 / 凭证口径调整 | 凭证模板数据（借贷必须配平） | `voucher-templates.md` |
+| 行业科目表 / 凭证口径调整 | 凭证模板数据（借贷必须配平；按账套差异化用模板头 `acctSchemaId`，空=全部账套） | `voucher-templates.md`（acctSchemaId 同源：`module-finance/model/app-erp-finance.orm.xml:594`） |
 | 给单据状态加一个自定义选项 | 字典加选项值 | `dictionaries.md` |
 | 单据编号规则调整 | 编码规则配置 | `master-data-config.md` |
 | 按岗位收窄审批/过账/查询权限 | 角色与授权数据 | `permissions-config.md` |

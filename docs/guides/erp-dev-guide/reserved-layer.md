@@ -10,7 +10,7 @@
 - 页面：`ErpSalOrder.view.xml` extends `_gen/_ErpSalOrder.view.xml`。
 - beans：`_vfs/erp/fin/beans/app-service.beans.xml` extends 生成 beans（VFS 路径，moduleId=`erp/fin`）。
 
-全产品 19 模块 352 套 BizModel/xbiz/view 均按此模式落地（✅ 实证：codegen 增量再生刷新生成层、保留非下划线文件）。
+全产品 19 模块 368 套非下划线 BizModel/xbiz 均按此模式落地（口径注：view 371 / xmeta 369；✅ 实证：codegen 增量再生刷新生成层、保留非下划线文件）。
 
 ## 页面定制三层架构
 

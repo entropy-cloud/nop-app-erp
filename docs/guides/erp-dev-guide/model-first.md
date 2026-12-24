@@ -9,7 +9,7 @@
 ## 位置
 
 - 实体元模型：各域 `erp-*-meta` 的 `.xmeta`（字段/关系/字典绑定）。
-- ORM 映射：各 `erp-*-dao` 的 `model/*.orm.xml`（全仓 162 个 ORM 模型、481 实体）。
+- ORM 映射：各 `erp-*-dao` 的 `model/*.orm.xml`（19 个源 ORM 模型文件、481 实体）。
 
 ## 步骤
 

@@ -21,7 +21,7 @@
 
 ## 典型业务挂接点（本仓实证）
 
-- 信用检查：`CreditLimitChecker.java` 挂 `ErpSalOrderProcessor` / `ErpSalDeliveryProcessor`（下单/发货/开票三处）。
+- 信用检查：`CreditLimitChecker.java` 挂 `ErpSalOrderProcessor` / `ErpSalDeliveryProcessor` / `ErpSalInvoiceProcessor`（下单/发货/开票三处）。
 - 三单匹配：`ThreeWayMatcher.java`（订单-接收-发票数量金额匹配）。
 - 成本引擎策略：`costing/` 下 `CostMethodResolver` + 各 Strategy（物料→账套→全局三级解析，本身已可配）。
 - 退货退款编排：`ReturnRefundOrchestrator.java`。

@@ -16,6 +16,8 @@
 
 **两层边界**：改**自己的**生成保留层用非下划线文件（扩展自己的产物）；定制**基线产品**（含平台模块）用 Delta（差量覆盖别人的产物）。
 
+**动态字段边界**：运行时字段演进由 nop-dyn EAV 手段吸收；模型结构定型后的字段/实体重构由 codegen（model-first）吸收。两类手段的取舍与判定以 `../../architecture/customization-capabilities.md` 为准。
+
 快速选手段：先查 [decision-matrix.md](decision-matrix.md)；按手段展开：
 
 | 手段 | 文件 | 一句话 |

@@ -5,7 +5,7 @@
 ## 机制与位置
 
 - `app-erp-all/src/main/resources/application.yaml`：聚合应用主配置（JWT、`nop.orm.init-database-schema`、graphql introspection、actuator、`%dev/%test` profile 的 action-auth/data-auth 开关）。
-- 各 `module-*/erp-*-app/src/main/resources/application.yaml`（18 份）+ `bootstrap.yaml`：模块应用级配置。
+- 各 `module-*/erp-*-app/src/main/resources/application.yaml`（19 份；另 `app-erp-all` 主配置为全集第 20 份）+ `bootstrap.yaml`：模块应用级配置。
 - `nop-ib.config.json`：测试隔离总线（resetter、fork 超时、worker budget）——仅测试基础设施，不进生产交付。
 
 ## 适用

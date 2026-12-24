@@ -4,7 +4,7 @@
 
 ## 机制
 
-- **操作级权限**：`.action-auth.xml` 模型声明动作权限点（全仓 82 个文件）；xbiz 动作上另有 `<auth permissions>` 声明式授权（如审批五动作）。
+- **操作级权限**：`.action-auth.xml` 模型声明动作权限点（全仓 58 个文件；口径：19 web×2 + 19 app + 1 app-erp-all 平台）；xbiz 动作上另有 `<auth permissions>` 声明式授权（如审批五动作）。
 - **数据权限**：data-auth 模型按数据范围隔离。
 - **profile 开关**：`%dev/%test` profile 可切换 action-auth/data-auth 的启停（application.yaml）。
 - **角色管理**：角色-动作授权、角色-菜单分配为运行时数据。
