@@ -1,6 +1,9 @@
 // feat: [MFG-VARIANCE-002]
 // tc: TC-MFG-0014
+import { test } from "../../flux/runtime";
 import { assertReportRenderedWithValue } from './_helper';
+
+test.setTimeout(120_000);
 
 assertReportRenderedWithValue({
   reportLabel: 'mfg-forecast-variance',
@@ -12,6 +15,8 @@ assertReportRenderedWithValue({
 });
 
 import { registeredCases, isCaseSkipped } from '../../flux/compat';
+
+
 import { makePwPage } from '../../flux/pw-page';
 
 // Host pages carry flux schema diagnostics (unknown-property collapsable /

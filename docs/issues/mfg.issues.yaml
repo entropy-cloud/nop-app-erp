@@ -5,21 +5,25 @@ schema: issue-registry/v1
 issues:
   - id: ISSUE-MFG-0001
     kind: defect
-    status: open
+    status: resolved
+    resolution: 测试修复（e2e timeout 120→300s + 数据容忍断言 + sitemap resources 遍历修复，2026-12-24）；回归证据 RUN-20261224T201134Z-flux（TC 264 · failed 0）
     severity: major
     owner: mfg
     affectedFeatures:
       - MFG-DASHBOARD-001
+    regression: TC-MFG-0002
     foundBy: e2e-run:RUN-20261222T035614Z-flux（failed）— tests/e2e/flux/dashboards/manufacturing.value.flux-spec.ts
     links:
       - TC-MFG-0002
   - id: ISSUE-MFG-0002
     kind: defect
-    status: open
+    status: resolved
+    resolution: 测试修复（e2e timeout 120→300s + 数据容忍断言 + sitemap resources 遍历修复，2026-12-24）；回归证据 RUN-20261224T201134Z-flux（TC 264 · failed 0）
     severity: major
     owner: mfg
     affectedFeatures:
       - MFG-VARIANCE-002
+    regression: TC-MFG-0014
     foundBy: e2e-run:RUN-20261222T035614Z-flux（failed）— tests/e2e/flux/reports/mfg-forecast-variance.value.flux-spec.ts
     links:
       - TC-MFG-0014

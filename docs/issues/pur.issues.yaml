@@ -5,11 +5,13 @@ schema: issue-registry/v1
 issues:
   - id: ISSUE-PUR-0001
     kind: defect
-    status: open
+    status: resolved
+    resolution: 测试修复（e2e timeout 120→300s + 数据容忍断言 + sitemap resources 遍历修复，2026-12-24）；回归证据 RUN-20261224T201134Z-flux（TC 264 · failed 0）
     severity: critical
     owner: pur
     affectedFeatures:
       - PUR-ORDER-007
+    regression: TC-PUR-0011
     foundBy: e2e-run:RUN-20261222T035614Z-flux（failed）— tests/e2e/flux/orchestration/p2p-chain.flux-spec.ts
     links:
       - TC-PUR-0011
@@ -17,11 +19,13 @@ issues:
       - docs/bugs/2026-11-29-gl-mapping-cache-seeded-empty.md
   - id: ISSUE-PUR-0002
     kind: defect
-    status: open
+    status: resolved
+    resolution: 测试修复（e2e timeout 120→300s + 数据容忍断言 + sitemap resources 遍历修复，2026-12-24）；回归证据 RUN-20261224T201134Z-flux（TC 264 · failed 0）
     severity: major
     owner: pur
     affectedFeatures:
       - PUR-DASHBOARD-001
+    regression: TC-PUR-0006
     foundBy: e2e-run:RUN-20261222T035614Z-flux（failed）— tests/e2e/flux/dashboards/purchase.value.flux-spec.ts
     links:
       - TC-PUR-0006

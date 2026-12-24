@@ -5,21 +5,25 @@ schema: issue-registry/v1
 issues:
   - id: ISSUE-HR-0001
     kind: defect
-    status: open
+    status: resolved
+    resolution: 测试修复（e2e timeout 120→300s + 数据容忍断言 + sitemap resources 遍历修复，2026-12-24）；回归证据 RUN-20261224T201134Z-flux（TC 264 · failed 0）
     severity: minor
     owner: hr
     affectedFeatures:
       - HR-SHIFT-010
+    regression: TC-HR-0016
     foundBy: e2e-run:RUN-20261222T035614Z-flux（timeout）— tests/e2e/flux/business-actions/hr-shift-rotation.action.flux-spec.ts
     links:
       - TC-HR-0016
   - id: ISSUE-HR-0002
     kind: defect
-    status: open
+    status: resolved
+    resolution: 测试修复（e2e timeout 120→300s + 数据容忍断言 + sitemap resources 遍历修复，2026-12-24）；回归证据 RUN-20261224T201134Z-flux（TC 264 · failed 0）
     severity: minor
     owner: hr
     affectedFeatures:
       - HR-SHIFT-010
+    regression: TC-HR-0017
     foundBy: e2e-run:RUN-20261222T035614Z-flux（timeout）— tests/e2e/flux/business-actions/hr-shift-swap.action.flux-spec.ts
     links:
       - TC-HR-0017

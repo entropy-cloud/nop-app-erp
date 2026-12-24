@@ -5,7 +5,7 @@
       "id": "RUN-20261222T025526Z-sal-return-action",
       "family": "RUN",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "db8229ba468ae6620b2d0ebfd2aa28bd4887fd32",
+      "sourceCommit": "6b3306a8558b607833544a54a9a881c99f65a503",
       "provenance": {
         "registry": "docs/testing/e2e-runs/registry.yaml",
         "rowHash": "405faad828bf5bb0"
@@ -32,13 +32,13 @@
           "skipped": 0
         }
       },
-      "contentHash": "50aa18546ae750f860dbf7811163e8e2f70013c1dc376ac49c3b44546cacce8b"
+      "contentHash": "8365f74c4af7f30de21bc07ed81849e3050f320189a2487531f69a93c58f377c"
     },
     {
       "id": "RUN-20261222T035614Z-flux",
       "family": "RUN",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "db8229ba468ae6620b2d0ebfd2aa28bd4887fd32",
+      "sourceCommit": "6b3306a8558b607833544a54a9a881c99f65a503",
       "provenance": {
         "registry": "docs/testing/e2e-runs/registry.yaml",
         "rowHash": "4393193781b916c3"
@@ -1117,7 +1117,1092 @@
           "skipped": 0
         }
       },
-      "contentHash": "1be51b907f2f94ddc1649c4541d056fe0e4cc24892b13d5ba22a2166de5d2fba"
+      "contentHash": "36a09c2a36c919e758d20ed5be0051304b6f810611e274056bec04f57dee0f25"
+    },
+    {
+      "id": "RUN-20261224T201134Z-flux",
+      "family": "RUN",
+      "schemaVersion": "knowledge-export/v1",
+      "sourceCommit": "6b3306a8558b607833544a54a9a881c99f65a503",
+      "provenance": {
+        "registry": "docs/testing/e2e-runs/registry.yaml",
+        "rowHash": "ed801d5033815b37"
+      },
+      "anchors": {
+        "registry": "docs/testing/e2e-runs/registry.yaml#RUN-20261224T201134Z-flux",
+        "manifest": "docs/testing/e2e-runs/RUN-20261224T201134Z-flux/report.json"
+      },
+      "typedLinks": [
+        {
+          "type": "evidence-for",
+          "target": "TC-APS-0002"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-APS-0003"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-APS-0004"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-APS-0005"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-APS-0006"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-APS-0007"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-AST-0003"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-AST-0004"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-AST-0005"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-AST-0006"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-AST-0007"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-AST-0008"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-AST-0009"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-AST-0010"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-AST-0011"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-AST-0012"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-AST-0013"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-AST-0014"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-AST-0015"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-AST-0016"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-AST-0017"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-AST-0018"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-AST-0019"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-B2B-0002"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-B2B-0003"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-B2B-0004"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-B2B-0005"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-B2B-0006"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-B2B-0007"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-B2B-0008"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-CRM-0001"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-CRM-0002"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-CRM-0003"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-CRM-0004"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-CRM-0005"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-CRM-0006"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-CRM-0007"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-CRM-0008"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-CS-0001"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-CS-0002"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-CS-0003"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-CS-0004"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-CS-0005"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-CS-0006"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-CS-0007"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-CT-0001"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-CT-0002"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-CT-0003"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-CT-0004"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-CT-0005"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-CT-0006"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-DRP-0001"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-DRP-0002"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-DRP-0003"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-DRP-0004"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-DRP-0005"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-DRP-0006"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-FIN-0001"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-FIN-0002"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-FIN-0003"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-FIN-0004"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-FIN-0005"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-FIN-0006"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-FIN-0007"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-FIN-0008"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-FIN-0009"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-FIN-0010"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-FIN-0011"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-FIN-0012"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-FIN-0013"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-FIN-0014"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-FIN-0015"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-FIN-0016"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-FIN-0017"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-FIN-0018"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-FIN-0019"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-FIN-0020"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-FIN-0021"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-FIN-0022"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-FIN-0023"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-FIN-0024"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-FIN-0025"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-FIN-0026"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-FIN-0027"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-FIN-0028"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-FIN-0029"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-FIN-0030"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-FIN-0031"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-FIN-0032"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-FIN-0033"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-FIN-0034"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-FIN-0035"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-FIN-0036"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-FIN-0037"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-FIN-0038"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-FIN-0039"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-FIN-0040"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-FIN-0041"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-FIN-0042"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-FIN-0043"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-FIN-0044"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-FIN-0045"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-FIN-0046"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-FIN-0047"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-FIN-0048"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-FIN-0049"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-FIN-0050"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-FIN-0051"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-FIN-0052"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-FIN-0053"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-FIN-0054"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-FIN-0055"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-HR-0001"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-HR-0002"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-HR-0003"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-HR-0004"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-HR-0005"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-HR-0006"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-HR-0007"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-HR-0008"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-HR-0009"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-HR-0010"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-HR-0011"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-HR-0012"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-HR-0013"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-HR-0014"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-HR-0015"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-HR-0016"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-HR-0017"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-HR-0018"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-INV-0001"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-INV-0002"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-INV-0003"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-INV-0004"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-INV-0005"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-INV-0006"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-INV-0007"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-INV-0008"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-INV-0009"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-INV-0010"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-INV-0011"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-INV-0012"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-INV-0013"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-INV-0014"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-INV-0015"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-INV-0016"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-LOG-0001"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-LOG-0002"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-LOG-0003"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-LOG-0004"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-MD-0001"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-MD-0002"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-MD-0003"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-MD-0004"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-MD-0005"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-MD-0006"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-MD-0007"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-MD-0008"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-MD-0009"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-MD-0010"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-MD-0011"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-MD-0012"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-MD-0013"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-MFG-0001"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-MFG-0002"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-MFG-0003"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-MFG-0004"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-MFG-0005"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-MFG-0006"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-MFG-0007"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-MFG-0008"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-MFG-0009"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-MFG-0010"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-MFG-0011"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-MFG-0012"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-MFG-0013"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-MFG-0014"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-MFG-0015"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-MFG-0016"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-MFG-0017"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-MFG-0018"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-MFG-0019"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-MFG-0020"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-MFG-0021"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-MNT-0001"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-MNT-0002"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-MNT-0003"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-MNT-0004"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-MNT-0005"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-MNT-0006"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-MNT-0007"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-MNT-0008"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-MNT-0009"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-MNT-0010"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-MNT-0011"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-MNT-0012"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-MNT-0013"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-MNT-0014"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-MNT-0015"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-MNT-0016"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-MNT-0017"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-MNT-0018"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-MNT-0019"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-NOTIFY-0001"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-NOTIFY-0002"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-PRJ-0001"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-PRJ-0002"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-PRJ-0003"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-PRJ-0004"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-PRJ-0005"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-PRJ-0006"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-PRJ-0007"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-PRJ-0008"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-PRJ-0009"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-PRJ-0010"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-PRJ-0011"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-PRJ-0012"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-PRJ-0013"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-PRJ-0014"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-PRJ-0015"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-PUR-0005"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-PUR-0006"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-PUR-0007"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-PUR-0008"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-PUR-0009"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-PUR-0010"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-PUR-0011"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-PUR-0012"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-PUR-0013"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-PUR-0014"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-PUR-0015"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-QA-0001"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-QA-0002"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-QA-0003"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-QA-0004"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-QA-0005"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-QA-0006"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-QA-0007"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-QA-0008"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-QA-0009"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-QA-0010"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-QA-0011"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-QA-0012"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-QA-0013"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-QA-0014"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-QA-0015"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-QA-0016"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-QA-0017"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-QA-0018"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-QA-0019"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-QA-0020"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-SAL-0001"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-SAL-0002"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-SAL-0003"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-SAL-0004"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-SAL-0005"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-SAL-0006"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-SAL-0007"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-SAL-0008"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-SAL-0009"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-SAL-0010"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-SAL-0011"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-SAL-0012"
+        },
+        {
+          "type": "evidence-for",
+          "target": "TC-SAL-0013"
+        }
+      ],
+      "payload": {
+        "commit": "6b3306a8558b607833544a54a9a881c99f65a503",
+        "startedAt": "2026-12-24T20:11:34.351Z",
+        "status": "recorded",
+        "reportPath": "docs/testing/e2e-runs/RUN-20261224T201134Z-flux/report.json",
+        "summary": {
+          "total": 264,
+          "passed": 264,
+          "failed": 0,
+          "skipped": 0
+        }
+      },
+      "contentHash": "29cc779869ceef517cb12e2d18a7dac8232dd973f19ddf53a2b2e268d6b19ee4"
     }
   ]
 }

@@ -396,39 +396,39 @@ SAL-WIZARD-010              1     1      0      0       0
 
 ## ISSUE 定向关联（issueLinkage，WI15）
 
-- open/in-progress 无定向 TC（report-only）: 10
-- ISSUE-COMMON-0001: status=open targetedTcs=[] lastEvidence=（本 RUN 无定向证据）
-- ISSUE-COMMON-0002: status=open targetedTcs=[] lastEvidence=（本 RUN 无定向证据）
-- ISSUE-COMMON-0003: status=open targetedTcs=[] lastEvidence=（本 RUN 无定向证据）
-- ISSUE-COMMON-0004: status=open targetedTcs=[] lastEvidence=（本 RUN 无定向证据）
-- ISSUE-COMMON-0005: status=open targetedTcs=[] lastEvidence=（本 RUN 无定向证据）
-- ISSUE-COMMON-0006: status=open targetedTcs=[] lastEvidence=（本 RUN 无定向证据）
-- ISSUE-COMMON-0007: status=open targetedTcs=[] lastEvidence=（本 RUN 无定向证据）
-- ISSUE-COMMON-0008: status=open targetedTcs=[] lastEvidence=（本 RUN 无定向证据）
-- ISSUE-COMMON-0009: status=open targetedTcs=[] lastEvidence=（本 RUN 无定向证据）
-- ISSUE-COMMON-0010: status=open targetedTcs=[] lastEvidence=（本 RUN 无定向证据）
-- ISSUE-CT-0001: status=open targetedTcs=[TC-CT-0006] lastEvidence=RUN-20261222T035614Z-flux/failed
-- ISSUE-CT-0002: status=open targetedTcs=[TC-CT-0003] lastEvidence=RUN-20261222T035614Z-flux/failed
-- ISSUE-FIN-0001: status=open targetedTcs=[TC-FIN-0038] lastEvidence=RUN-20261222T035614Z-flux/failed
-- ISSUE-FIN-0002: status=open targetedTcs=[TC-FIN-0039] lastEvidence=RUN-20261222T035614Z-flux/failed
-- ISSUE-FIN-0003: status=open targetedTcs=[TC-FIN-0040] lastEvidence=RUN-20261222T035614Z-flux/failed
-- ISSUE-FIN-0004: status=open targetedTcs=[TC-FIN-0048] lastEvidence=RUN-20261222T035614Z-flux/failed
-- ISSUE-FIN-0005: status=open targetedTcs=[TC-FIN-0049] lastEvidence=RUN-20261222T035614Z-flux/failed
-- ISSUE-HR-0001: status=open targetedTcs=[TC-HR-0016] lastEvidence=RUN-20261222T035614Z-flux/failed
-- ISSUE-HR-0002: status=open targetedTcs=[TC-HR-0017] lastEvidence=RUN-20261222T035614Z-flux/failed
-- ISSUE-INV-0001: status=open targetedTcs=[TC-INV-0007] lastEvidence=RUN-20261222T035614Z-flux/failed
-- ISSUE-INV-0002: status=open targetedTcs=[TC-INV-0008] lastEvidence=RUN-20261222T035614Z-flux/failed
-- ISSUE-MFG-0001: status=open targetedTcs=[TC-MFG-0002] lastEvidence=RUN-20261222T035614Z-flux/failed
-- ISSUE-MFG-0002: status=open targetedTcs=[TC-MFG-0014] lastEvidence=RUN-20261222T035614Z-flux/failed
-- ISSUE-PRJ-0001: status=open targetedTcs=[TC-PRJ-0012] lastEvidence=RUN-20261222T035614Z-flux/failed
-- ISSUE-PUR-0001: status=open targetedTcs=[TC-PUR-0011] lastEvidence=RUN-20261222T035614Z-flux/failed
-- ISSUE-PUR-0002: status=open targetedTcs=[TC-PUR-0006] lastEvidence=RUN-20261222T035614Z-flux/failed
-- ISSUE-QA-0001: status=open targetedTcs=[TC-QA-0009] lastEvidence=RUN-20261222T035614Z-flux/failed
-- ISSUE-QA-0002: status=open targetedTcs=[TC-QA-0003] lastEvidence=RUN-20261222T035614Z-flux/failed
-- ISSUE-QA-0003: status=open targetedTcs=[TC-QA-0013] lastEvidence=RUN-20261222T035614Z-flux/failed
-- ISSUE-SAL-0001: status=open targetedTcs=[TC-SAL-0008] lastEvidence=RUN-20261222T035614Z-flux/failed
-- ISSUE-SAL-0002: status=open targetedTcs=[TC-SAL-0006] lastEvidence=RUN-20261222T035614Z-flux/failed
-- ISSUE-SAL-0003: status=open targetedTcs=[TC-SAL-0012] lastEvidence=RUN-20261222T035614Z-flux/failed
+- open/in-progress 无定向 TC（report-only）: 0
+- ISSUE-COMMON-0001: status=resolved targetedTcs=[] lastEvidence=（本 RUN 无定向证据） regression=exempt
+- ISSUE-COMMON-0002: status=resolved targetedTcs=[] lastEvidence=（本 RUN 无定向证据） regression=exempt
+- ISSUE-COMMON-0003: status=resolved targetedTcs=[] lastEvidence=（本 RUN 无定向证据） regression=exempt
+- ISSUE-COMMON-0004: status=resolved targetedTcs=[] lastEvidence=（本 RUN 无定向证据） regression=exempt
+- ISSUE-COMMON-0005: status=resolved targetedTcs=[] lastEvidence=（本 RUN 无定向证据） regression=exempt
+- ISSUE-COMMON-0006: status=resolved targetedTcs=[] lastEvidence=（本 RUN 无定向证据） regression=exempt
+- ISSUE-COMMON-0007: status=resolved targetedTcs=[] lastEvidence=（本 RUN 无定向证据） regression=exempt
+- ISSUE-COMMON-0008: status=resolved targetedTcs=[] lastEvidence=（本 RUN 无定向证据） regression=exempt
+- ISSUE-COMMON-0009: status=resolved targetedTcs=[] lastEvidence=（本 RUN 无定向证据） regression=exempt
+- ISSUE-COMMON-0010: status=resolved targetedTcs=[] lastEvidence=（本 RUN 无定向证据） regression=exempt
+- ISSUE-CT-0001: status=resolved targetedTcs=[TC-CT-0006] lastEvidence=RUN-20261222T035614Z-flux/failed regression=TC-CT-0006
+- ISSUE-CT-0002: status=resolved targetedTcs=[TC-CT-0003] lastEvidence=RUN-20261222T035614Z-flux/failed regression=TC-CT-0003
+- ISSUE-FIN-0001: status=resolved targetedTcs=[TC-FIN-0038] lastEvidence=RUN-20261222T035614Z-flux/failed regression=TC-FIN-0038
+- ISSUE-FIN-0002: status=resolved targetedTcs=[TC-FIN-0039] lastEvidence=RUN-20261222T035614Z-flux/failed regression=TC-FIN-0039
+- ISSUE-FIN-0003: status=resolved targetedTcs=[TC-FIN-0040] lastEvidence=RUN-20261222T035614Z-flux/failed regression=TC-FIN-0040
+- ISSUE-FIN-0004: status=resolved targetedTcs=[TC-FIN-0048] lastEvidence=RUN-20261222T035614Z-flux/failed regression=TC-FIN-0048
+- ISSUE-FIN-0005: status=resolved targetedTcs=[TC-FIN-0049] lastEvidence=RUN-20261222T035614Z-flux/failed regression=TC-FIN-0049
+- ISSUE-HR-0001: status=resolved targetedTcs=[TC-HR-0016] lastEvidence=RUN-20261222T035614Z-flux/failed regression=TC-HR-0016
+- ISSUE-HR-0002: status=resolved targetedTcs=[TC-HR-0017] lastEvidence=RUN-20261222T035614Z-flux/failed regression=TC-HR-0017
+- ISSUE-INV-0001: status=resolved targetedTcs=[TC-INV-0007] lastEvidence=RUN-20261222T035614Z-flux/failed regression=TC-INV-0007
+- ISSUE-INV-0002: status=resolved targetedTcs=[TC-INV-0008] lastEvidence=RUN-20261222T035614Z-flux/failed regression=TC-INV-0008
+- ISSUE-MFG-0001: status=resolved targetedTcs=[TC-MFG-0002] lastEvidence=RUN-20261222T035614Z-flux/failed regression=TC-MFG-0002
+- ISSUE-MFG-0002: status=resolved targetedTcs=[TC-MFG-0014] lastEvidence=RUN-20261222T035614Z-flux/failed regression=TC-MFG-0014
+- ISSUE-PRJ-0001: status=resolved targetedTcs=[TC-PRJ-0012] lastEvidence=RUN-20261222T035614Z-flux/failed regression=TC-PRJ-0012
+- ISSUE-PUR-0001: status=resolved targetedTcs=[TC-PUR-0011] lastEvidence=RUN-20261222T035614Z-flux/failed regression=TC-PUR-0011
+- ISSUE-PUR-0002: status=resolved targetedTcs=[TC-PUR-0006] lastEvidence=RUN-20261222T035614Z-flux/failed regression=TC-PUR-0006
+- ISSUE-QA-0001: status=resolved targetedTcs=[TC-QA-0009] lastEvidence=RUN-20261222T035614Z-flux/failed regression=TC-QA-0009
+- ISSUE-QA-0002: status=resolved targetedTcs=[TC-QA-0003] lastEvidence=RUN-20261222T035614Z-flux/failed regression=TC-QA-0003
+- ISSUE-QA-0003: status=resolved targetedTcs=[TC-QA-0013] lastEvidence=RUN-20261222T035614Z-flux/failed regression=TC-QA-0013
+- ISSUE-SAL-0001: status=resolved targetedTcs=[TC-SAL-0008] lastEvidence=RUN-20261222T035614Z-flux/failed regression=TC-SAL-0008
+- ISSUE-SAL-0002: status=resolved targetedTcs=[TC-SAL-0006] lastEvidence=RUN-20261222T035614Z-flux/failed regression=TC-SAL-0006
+- ISSUE-SAL-0003: status=resolved targetedTcs=[TC-SAL-0012] lastEvidence=RUN-20261222T035614Z-flux/failed regression=TC-SAL-0012
 
 ## UC 关联（cases 文档逐行提取）
 

@@ -126,7 +126,7 @@ for (const [batch, cfgs] of [
 ] as const) {
   for (const cfg of cfgs) {
     test.describe(`${batch} :: ${cfg.domain} action pixel snapshot`, () => {
-    test.setTimeout(120_000);
+    test.setTimeout(240_000);
       test(`${cfg.entity} ${cfg.suffix} snapshot`, async ({ page }) => {
         await driveActionAndSnapshot(page, cfg);
       });

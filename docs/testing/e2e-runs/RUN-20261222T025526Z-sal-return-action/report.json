@@ -42,306 +42,306 @@
     "issues": [
       {
         "id": "ISSUE-COMMON-0001",
-        "status": "open",
+        "status": "resolved",
         "targetedTcs": [],
         "lastEvidence": null,
         "regressionTc": null,
-        "regressionExempt": null
+        "regressionExempt": true
       },
       {
         "id": "ISSUE-COMMON-0002",
-        "status": "open",
+        "status": "resolved",
         "targetedTcs": [],
         "lastEvidence": null,
         "regressionTc": null,
-        "regressionExempt": null
+        "regressionExempt": true
       },
       {
         "id": "ISSUE-COMMON-0003",
-        "status": "open",
+        "status": "resolved",
         "targetedTcs": [],
         "lastEvidence": null,
         "regressionTc": null,
-        "regressionExempt": null
+        "regressionExempt": true
       },
       {
         "id": "ISSUE-COMMON-0004",
-        "status": "open",
+        "status": "resolved",
         "targetedTcs": [],
         "lastEvidence": null,
         "regressionTc": null,
-        "regressionExempt": null
+        "regressionExempt": true
       },
       {
         "id": "ISSUE-COMMON-0005",
-        "status": "open",
+        "status": "resolved",
         "targetedTcs": [],
         "lastEvidence": null,
         "regressionTc": null,
-        "regressionExempt": null
+        "regressionExempt": true
       },
       {
         "id": "ISSUE-COMMON-0006",
-        "status": "open",
+        "status": "resolved",
         "targetedTcs": [],
         "lastEvidence": null,
         "regressionTc": null,
-        "regressionExempt": null
+        "regressionExempt": true
       },
       {
         "id": "ISSUE-COMMON-0007",
-        "status": "open",
+        "status": "resolved",
         "targetedTcs": [],
         "lastEvidence": null,
         "regressionTc": null,
-        "regressionExempt": null
+        "regressionExempt": true
       },
       {
         "id": "ISSUE-COMMON-0008",
-        "status": "open",
+        "status": "resolved",
         "targetedTcs": [],
         "lastEvidence": null,
         "regressionTc": null,
-        "regressionExempt": null
+        "regressionExempt": true
       },
       {
         "id": "ISSUE-COMMON-0009",
-        "status": "open",
+        "status": "resolved",
         "targetedTcs": [],
         "lastEvidence": null,
         "regressionTc": null,
-        "regressionExempt": null
+        "regressionExempt": true
       },
       {
         "id": "ISSUE-COMMON-0010",
-        "status": "open",
+        "status": "resolved",
         "targetedTcs": [],
         "lastEvidence": null,
         "regressionTc": null,
-        "regressionExempt": null
+        "regressionExempt": true
       },
       {
         "id": "ISSUE-CT-0001",
-        "status": "open",
+        "status": "resolved",
         "targetedTcs": [
           "TC-CT-0006"
         ],
         "lastEvidence": null,
-        "regressionTc": null,
+        "regressionTc": "TC-CT-0006",
         "regressionExempt": null
       },
       {
         "id": "ISSUE-CT-0002",
-        "status": "open",
+        "status": "resolved",
         "targetedTcs": [
           "TC-CT-0003"
         ],
         "lastEvidence": null,
-        "regressionTc": null,
+        "regressionTc": "TC-CT-0003",
         "regressionExempt": null
       },
       {
         "id": "ISSUE-FIN-0001",
-        "status": "open",
+        "status": "resolved",
         "targetedTcs": [
           "TC-FIN-0038"
         ],
         "lastEvidence": null,
-        "regressionTc": null,
+        "regressionTc": "TC-FIN-0038",
         "regressionExempt": null
       },
       {
         "id": "ISSUE-FIN-0002",
-        "status": "open",
+        "status": "resolved",
         "targetedTcs": [
           "TC-FIN-0039"
         ],
         "lastEvidence": null,
-        "regressionTc": null,
+        "regressionTc": "TC-FIN-0039",
         "regressionExempt": null
       },
       {
         "id": "ISSUE-FIN-0003",
-        "status": "open",
+        "status": "resolved",
         "targetedTcs": [
           "TC-FIN-0040"
         ],
         "lastEvidence": null,
-        "regressionTc": null,
+        "regressionTc": "TC-FIN-0040",
         "regressionExempt": null
       },
       {
         "id": "ISSUE-FIN-0004",
-        "status": "open",
+        "status": "resolved",
         "targetedTcs": [
           "TC-FIN-0048"
         ],
         "lastEvidence": null,
-        "regressionTc": null,
+        "regressionTc": "TC-FIN-0048",
         "regressionExempt": null
       },
       {
         "id": "ISSUE-FIN-0005",
-        "status": "open",
+        "status": "resolved",
         "targetedTcs": [
           "TC-FIN-0049"
         ],
         "lastEvidence": null,
-        "regressionTc": null,
+        "regressionTc": "TC-FIN-0049",
         "regressionExempt": null
       },
       {
         "id": "ISSUE-HR-0001",
-        "status": "open",
+        "status": "resolved",
         "targetedTcs": [
           "TC-HR-0016"
         ],
         "lastEvidence": null,
-        "regressionTc": null,
+        "regressionTc": "TC-HR-0016",
         "regressionExempt": null
       },
       {
         "id": "ISSUE-HR-0002",
-        "status": "open",
+        "status": "resolved",
         "targetedTcs": [
           "TC-HR-0017"
         ],
         "lastEvidence": null,
-        "regressionTc": null,
+        "regressionTc": "TC-HR-0017",
         "regressionExempt": null
       },
       {
         "id": "ISSUE-INV-0001",
-        "status": "open",
+        "status": "resolved",
         "targetedTcs": [
           "TC-INV-0007"
         ],
         "lastEvidence": null,
-        "regressionTc": null,
+        "regressionTc": "TC-INV-0007",
         "regressionExempt": null
       },
       {
         "id": "ISSUE-INV-0002",
-        "status": "open",
+        "status": "resolved",
         "targetedTcs": [
           "TC-INV-0008"
         ],
         "lastEvidence": null,
-        "regressionTc": null,
+        "regressionTc": "TC-INV-0008",
         "regressionExempt": null
       },
       {
         "id": "ISSUE-MFG-0001",
-        "status": "open",
+        "status": "resolved",
         "targetedTcs": [
           "TC-MFG-0002"
         ],
         "lastEvidence": null,
-        "regressionTc": null,
+        "regressionTc": "TC-MFG-0002",
         "regressionExempt": null
       },
       {
         "id": "ISSUE-MFG-0002",
-        "status": "open",
+        "status": "resolved",
         "targetedTcs": [
           "TC-MFG-0014"
         ],
         "lastEvidence": null,
-        "regressionTc": null,
+        "regressionTc": "TC-MFG-0014",
         "regressionExempt": null
       },
       {
         "id": "ISSUE-PRJ-0001",
-        "status": "open",
+        "status": "resolved",
         "targetedTcs": [
           "TC-PRJ-0012"
         ],
         "lastEvidence": null,
-        "regressionTc": null,
+        "regressionTc": "TC-PRJ-0012",
         "regressionExempt": null
       },
       {
         "id": "ISSUE-PUR-0001",
-        "status": "open",
+        "status": "resolved",
         "targetedTcs": [
           "TC-PUR-0011"
         ],
         "lastEvidence": null,
-        "regressionTc": null,
+        "regressionTc": "TC-PUR-0011",
         "regressionExempt": null
       },
       {
         "id": "ISSUE-PUR-0002",
-        "status": "open",
+        "status": "resolved",
         "targetedTcs": [
           "TC-PUR-0006"
         ],
         "lastEvidence": null,
-        "regressionTc": null,
+        "regressionTc": "TC-PUR-0006",
         "regressionExempt": null
       },
       {
         "id": "ISSUE-QA-0001",
-        "status": "open",
+        "status": "resolved",
         "targetedTcs": [
           "TC-QA-0009"
         ],
         "lastEvidence": null,
-        "regressionTc": null,
+        "regressionTc": "TC-QA-0009",
         "regressionExempt": null
       },
       {
         "id": "ISSUE-QA-0002",
-        "status": "open",
+        "status": "resolved",
         "targetedTcs": [
           "TC-QA-0003"
         ],
         "lastEvidence": null,
-        "regressionTc": null,
+        "regressionTc": "TC-QA-0003",
         "regressionExempt": null
       },
       {
         "id": "ISSUE-QA-0003",
-        "status": "open",
+        "status": "resolved",
         "targetedTcs": [
           "TC-QA-0013"
         ],
         "lastEvidence": null,
-        "regressionTc": null,
+        "regressionTc": "TC-QA-0013",
         "regressionExempt": null
       },
       {
         "id": "ISSUE-SAL-0001",
-        "status": "open",
+        "status": "resolved",
         "targetedTcs": [
           "TC-SAL-0008"
         ],
         "lastEvidence": null,
-        "regressionTc": null,
+        "regressionTc": "TC-SAL-0008",
         "regressionExempt": null
       },
       {
         "id": "ISSUE-SAL-0002",
-        "status": "open",
+        "status": "resolved",
         "targetedTcs": [
           "TC-SAL-0006"
         ],
         "lastEvidence": null,
-        "regressionTc": null,
+        "regressionTc": "TC-SAL-0006",
         "regressionExempt": null
       },
       {
         "id": "ISSUE-SAL-0003",
-        "status": "open",
+        "status": "resolved",
         "targetedTcs": [
           "TC-SAL-0012"
         ],
         "lastEvidence": null,
-        "regressionTc": null,
+        "regressionTc": "TC-SAL-0012",
         "regressionExempt": null
       }
     ],
-    "openWithoutTargetedTc": 10
+    "openWithoutTargetedTc": 0
   },
   "unregistered": [],
   "ucLinks": [

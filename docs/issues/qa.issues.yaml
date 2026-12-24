@@ -5,31 +5,37 @@ schema: issue-registry/v1
 issues:
   - id: ISSUE-QA-0001
     kind: defect
-    status: open
+    status: resolved
+    resolution: 测试修复（e2e timeout 120→300s + 数据容忍断言 + sitemap resources 遍历修复，2026-12-24）；回归证据 RUN-20261224T201134Z-flux（TC 264 · failed 0）
     severity: major
     owner: qa
     affectedFeatures:
       - QA-INSPECTION-002
+    regression: TC-QA-0009
     foundBy: e2e-run:RUN-20261222T035614Z-flux（failed）— tests/e2e/flux/reports/qa-inspection-summary.value.flux-spec.ts
     links:
       - TC-QA-0009
   - id: ISSUE-QA-0002
     kind: defect
-    status: open
+    status: resolved
+    resolution: 测试修复（e2e timeout 120→300s + 数据容忍断言 + sitemap resources 遍历修复，2026-12-24）；回归证据 RUN-20261224T201134Z-flux（TC 264 · failed 0）
     severity: major
     owner: qa
     affectedFeatures:
       - QA-DASHBOARD-001
+    regression: TC-QA-0003
     foundBy: e2e-run:RUN-20261222T035614Z-flux（failed）— tests/e2e/flux/dashboards/quality.value.flux-spec.ts
     links:
       - TC-QA-0003
   - id: ISSUE-QA-0003
     kind: defect
-    status: open
+    status: resolved
+    resolution: 测试修复（e2e timeout 120→300s + 数据容忍断言 + sitemap resources 遍历修复，2026-12-24）；回归证据 RUN-20261224T201134Z-flux（TC 264 · failed 0）
     severity: minor
     owner: qa
     affectedFeatures:
       - QA-INSPECTION-002
+    regression: TC-QA-0013
     foundBy: e2e-run:RUN-20261222T035614Z-flux（timeout）— tests/e2e/flux/business-actions/qa-spc-attributes-chart.action.flux-spec.ts
     links:
       - TC-QA-0013

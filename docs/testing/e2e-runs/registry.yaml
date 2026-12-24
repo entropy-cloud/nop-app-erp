@@ -20,5 +20,15 @@ runs:
       passed: 242
       failed: 22
       skipped: 0
+  - id: RUN-20261224T201134Z-flux
+    commit: 6b3306a8558b607833544a54a9a881c99f65a503
+    startedAt: '2026-12-24T20:11:34.351Z'
+    status: recorded
+    reportPath: docs/testing/e2e-runs/RUN-20261224T201134Z-flux/report.json
+    summary:
+      total: 264
+      passed: 264
+      failed: 0
+      skipped: 0
 tombstones: []
 aliases: []

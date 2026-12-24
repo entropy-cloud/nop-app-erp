@@ -48,8 +48,12 @@ if [[ ! -f "$DRIVER_BUNDLE" ]]; then
 fi
 
 SPEC_ARGS=("$@")
-if [[ ${#SPEC_ARGS[@]} -eq 0 ]]; then
-  SPEC_ARGS=(--timeout 120000 --dir "$REPO/tests/e2e/flux")
+# 业务测试默认 120s/用例（[slow] 多步业务操作 > nop-chaos-flux 30s 缺省）；显式传 --timeout 时不覆盖。
+HAS_TIMEOUT=0
+for a in "${SPEC_ARGS[@]}"; do [[ "$a" == "--timeout" ]] && HAS_TIMEOUT=1; done
+if [[ $HAS_TIMEOUT -eq 0 ]]; then SPEC_ARGS=(--timeout 300000 "${SPEC_ARGS[@]}"); fi
+if [[ ${#SPEC_ARGS[@]} -eq 1 ]]; then
+  SPEC_ARGS+=(--dir "$REPO/tests/e2e/flux")
 else
   for i in "${!SPEC_ARGS[@]}"; do
     case "${SPEC_ARGS[$i]}" in
