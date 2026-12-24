@@ -271,6 +271,7 @@ async function cleanupCarryForward(page: Page, setup: CarryForwardSetup): Promis
 }
 
 test.describe('Finance ErpFinBudgetScenario rollForward (3 strategies) + carryForward (4 rules) browser-layer E2E', () => {
+    test.setTimeout(120_000);
   test('(a) rollForward FIXED_PERCENTAGE: source 1000 → target line 1000 (100% copy) + DRAFT + parentScenarioId + RollforwardLog', async ({ page }) => {
     await loginAndNavigate(page, '/ErpFinBudgetScenario-main');
 

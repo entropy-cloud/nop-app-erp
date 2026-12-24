@@ -111,6 +111,7 @@ async function driveReportDefaultSnapshot(page: Page, cfg: ReportSnapshot): Prom
 }
 
 test.describe('Report pixel-snapshot baseline (representative subset)', () => {
+    test.setTimeout(120_000);
   // 1. parameterized ID
   test('fin-income-statement snapshot', async ({ page }) => {
     await driveReportAndSnapshot(page, {

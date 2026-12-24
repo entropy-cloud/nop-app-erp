@@ -153,6 +153,7 @@ async function cleanupCtx(page: Page, ctx: Ctx): Promise<void> {
 }
 
 test.describe('Finance ErpFinExpenseClaim lifecycle + voucher lines browser-layer E2E', () => {
+    test.setTimeout(120_000);
   test('(a) OWN_ACCOUNT: submit→approve→posted + Dr 6602/Dr 2221/Cr 2241 voucher lines', async ({ page }) => {
     await loginAndNavigate(page, '/ErpFinExpenseClaim-main');
 

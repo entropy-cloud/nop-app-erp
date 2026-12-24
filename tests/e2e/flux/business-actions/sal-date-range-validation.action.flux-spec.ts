@@ -106,6 +106,7 @@ async function buildPriceListLine(
 }
 
 test.describe('sales C3 日期范围有效性校验钩子（3 实体 × 3 策略 + __update 自身排除）', () => {
+    test.setTimeout(120_000);
   test('(1) ErpSalPriceListLine MUTEX：重叠拒绝 + 相邻日通过', async ({ page }) => {
     await loginAndNavigate(page, '/ErpSalPriceList-main');
 

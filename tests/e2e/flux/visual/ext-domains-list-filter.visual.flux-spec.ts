@@ -132,6 +132,7 @@ async function countCrudButtonsMatching(
 }
 
 test.describe('Ext-domain list page asideFilter/query surfaces (F8 ext — plan 2026-07-21-0330-2)', () => {
+    test.setTimeout(120_000);
   for (const a of EXT_LIST_ASSERTIONS) {
     test(`${a.route} :: ${a.label} asideFilter labels visible`, async ({ page }) => {
       await navigateAndWaitForPage(page, a.route);

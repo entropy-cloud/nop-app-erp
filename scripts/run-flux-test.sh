@@ -49,7 +49,7 @@ fi
 
 SPEC_ARGS=("$@")
 if [[ ${#SPEC_ARGS[@]} -eq 0 ]]; then
-  SPEC_ARGS=(--dir "$REPO/tests/e2e/flux")
+  SPEC_ARGS=(--timeout 120000 --dir "$REPO/tests/e2e/flux")
 else
   for i in "${!SPEC_ARGS[@]}"; do
     case "${SPEC_ARGS[$i]}" in

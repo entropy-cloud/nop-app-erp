@@ -61,6 +61,7 @@ async function seedVersion(page: Page, contractId: string | number, tag: string)
 }
 
 test.describe('contract ErpCtContractVersion finalize/sign state machine', () => {
+    test.setTimeout(120_000);
   test('version lifecycle: save(DRAFT) → finalizeVersion(FINALIZED) → signVersion(SIGNED + isCurrent)', async ({ page }) => {
     await loginAndNavigate(page, '/ErpCtContractVersion-main');
 

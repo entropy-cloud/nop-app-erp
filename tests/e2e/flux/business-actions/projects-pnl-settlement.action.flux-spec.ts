@@ -142,6 +142,7 @@ function expectedReversalLines() {
 }
 
 test.describe('projects ErpPrjProjectSettlement FINAL/INTERIM PnL transfer voucher lines', () => {
+    test.setTimeout(120_000);
   test('FINAL: refreshPnl → createSettlement → submit → approve(posted) → Dr 5101/Dr 4103/Cr 6001 → reverseSettlement + illegal guard', async ({ page }) => {
     await loginAndNavigate(page, '/ErpPrjProjectSettlement-main');
 

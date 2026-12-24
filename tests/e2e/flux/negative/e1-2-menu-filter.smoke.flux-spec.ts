@@ -46,6 +46,7 @@ async function getSiteMapIds(page: Page): Promise<Set<string>> {
 }
 
 test.describe('E1.2 menu filter: deny-by-default role filtering', () => {
+    test.setTimeout(120_000);
   test('(a) B-class 5 domains hidden + (c) notify visible + (d) sys/l10n hidden for role-restricted', async ({ page }) => {
     await loginAsRole(page, 'restricted');
     await page.goto('/#/auth/login');

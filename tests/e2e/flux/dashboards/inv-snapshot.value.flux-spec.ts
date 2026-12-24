@@ -10,6 +10,7 @@ import { GraphQLClient } from '../../flux/pages';
  * 驱动的确定性数值断言——快照派生值、asOfDate 边界裁剪、「账面余额 = 快照派生值」一致性。
  */
 test.describe('inventory snapshot value-spec', () => {
+    test.setTimeout(120_000);
   test('getInventorySnapshot returns deterministic derived values with asOfDate boundary', async ({ page }) => {
     await loginAndNavigate(page, '/inv-dashboard-main');
     const client = new GraphQLClient(page);

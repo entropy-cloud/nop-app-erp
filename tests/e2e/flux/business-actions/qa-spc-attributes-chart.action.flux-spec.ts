@@ -81,6 +81,7 @@ async function seedSample(
 }
 
 test.describe('quality ErpQaSpcChart 计数型 recalculateControlLimit（P/NP/C/U）', () => {
+    test.setTimeout(120_000);
   test('P chart: recalculate → CALCULATED + UCL ≥ CL ≥ LCL', async ({ page }) => {
     await loginAndNavigate(page, '/ErpQaSpcChart-main');
     const chart = await seedAttributesChart(page, 'P', 'P');

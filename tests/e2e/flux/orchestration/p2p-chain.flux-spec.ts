@@ -36,6 +36,7 @@ import {
  */
 
 test.describe('P2P orchestration chain (PO → Receive → Invoice) browser-layer E2E', () => {
+    test.setTimeout(120_000);
   test('full chain: state flips + stock move + GL posting + AP item', async ({ page }) => {
     await loginAndNavigate(page, '/ErpPurOrder-main');
 

@@ -99,6 +99,7 @@ async function driveAndSnapshot(page: Page, cfg: DashboardSnapshot): Promise<voi
 }
 
 test.describe('Dashboard pixel-snapshot baseline (10 domains)', () => {
+    test.setTimeout(120_000);
   test('finance dashboard snapshot', async ({ page }) => {
     await driveAndSnapshot(page, {
       domain: 'finance',

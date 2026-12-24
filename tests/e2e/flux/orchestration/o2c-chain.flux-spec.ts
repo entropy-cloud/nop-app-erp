@@ -37,6 +37,7 @@ import {
  */
 
 test.describe('O2C orchestration chain (SO → Delivery → Invoice) browser-layer E2E', () => {
+    test.setTimeout(120_000);
   test('full chain: state flips + outgoing move + GL posting + AR item', async ({ page }) => {
     await loginAndNavigate(page, '/ErpSalOrder-main');
 

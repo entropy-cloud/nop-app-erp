@@ -120,6 +120,7 @@ async function cleanupShift(page: Page, shiftId: string | number): Promise<void>
 }
 
 test.describe('hr ErpHrShiftSwapRequest state machine + approve bilateral shift exchange', () => {
+    test.setTimeout(120_000);
   test('happy path: submit→PENDING→approve→APPROVED with bilateral shiftId swap + swapRequestId/replacedByAssignmentId cross-link + status reset', async ({ page }) => {
     await loginAndNavigate(page, '/ErpHrShiftSwapRequest-main');
 

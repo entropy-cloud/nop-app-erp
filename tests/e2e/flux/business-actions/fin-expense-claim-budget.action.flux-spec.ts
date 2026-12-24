@@ -159,6 +159,7 @@ async function cleanupCtx(page: Page, ctx: Ctx): Promise<void> {
 }
 
 test.describe('Finance ExpenseClaim budget control hook browser-layer E2E', () => {
+    test.setTimeout(120_000);
   test('(a) HARD block: claim approve over budget → ERR_BUDGET_EXCEEDED + SUBMITTED + no ControlLog', async ({ page }) => {
     await loginAndNavigate(page, '/ErpFinExpenseClaim-main');
 

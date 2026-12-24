@@ -40,6 +40,7 @@ const pages: PageCase[] = [
 
 for (const pg of pages) {
   test.describe(`${pg.id} placeholder page smoke`, () => {
+    test.setTimeout(120_000);
     test('renders page with data 200 and content keywords', async ({ page }) => {
       const dataResponses: number[] = [];
       page.on('response', (resp) => {

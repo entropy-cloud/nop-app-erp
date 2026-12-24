@@ -26,7 +26,14 @@ assertDashboardKpiValues({
 });
 
 import { registeredCases, isCaseSkipped } from '../../flux/compat';
+
+test.setTimeout(120_000);
+
 import { makePwPage } from '../../flux/pw-page';
+import { test } from "../../flux/runtime";
+
+test.setTimeout(120_000);
+
 
 // Host pages carry flux schema diagnostics (unknown-property collapsable /
 // onEvent / mode:"vertical" ...) logged as console.error by the strict

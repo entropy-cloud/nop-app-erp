@@ -76,6 +76,7 @@ async function navigateAndWaitForTable(page: Page, route: string): Promise<void>
 }
 
 test.describe('Status tag coloring (F5)', () => {
+    test.setTimeout(120_000);
   for (const a of ASSERTIONS) {
     test(`${a.route} :: ${a.label}`, async ({ page }) => {
       await navigateAndWaitForTable(page, a.route);

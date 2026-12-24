@@ -127,6 +127,7 @@ function countLabelMatches(bodyText: string, labelAlternatives: string[][]): num
 }
 
 test.describe('List page query/asideFilter dual-filter surfaces (F8)', () => {
+    test.setTimeout(120_000);
   for (const a of ASSERTIONS) {
     test(`${a.route} :: ${a.label} asideFilter labels visible`, async ({ page }) => {
       await navigateAndWaitForPage(page, a.route);

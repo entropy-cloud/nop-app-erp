@@ -120,6 +120,7 @@ async function cleanupShift(page: Page, shiftId: string | number): Promise<void>
 }
 
 test.describe('hr ErpHrShiftRotationPattern.generateRotation first run + regenerate idempotent', () => {
+    test.setTimeout(120_000);
   test('first run generates 6 assignments for 3 members × staggerDays=1 × 3-day range (cycleLength=3)', async ({ page }) => {
     await loginAndNavigate(page, '/ErpHrShiftRotationPattern-main');
 

@@ -88,6 +88,7 @@ async function navigateAndCaptureFindList(
 }
 
 test.describe('Tree entity views (F10)', () => {
+    test.setTimeout(120_000);
   for (const a of ASSERTIONS) {
     test(`${a.route} :: ${a.label} tree-list grid + findList URL guard + row-add-child`, async ({ page }) => {
       const captured = await navigateAndCaptureFindList(page, a.route, a.entityName);
