@@ -116,8 +116,14 @@
 - `docs/design/` - 稳定的应用层功能和业务流 owner docs
 - `docs/architecture/` - 稳定的技术基线和模块边界文档
 - `docs/lessons/` - 从重复问题和恢复中提取的持久工程经验
-- `guide/` - 对外产品指南（dev-guide=二次开发/扩展 · impl-guide=部署交付实施）；`docs/manuals/` 仅存对本仓内部操作面——现已无内容，如需按需重建
+- `guide/` - 对外产品指南（dev-guide=二次开发/扩展 · impl-guide=部署交付实施）
+- `docs/handbook/` - 本项目内部工程手册（runbook、走查、领域教程；按需创建）
 - `docs/references/` - 外部收集的参考资料（转录/语料与厂商调研）与维护辅助工具
+- `docs/issues/` - AGE 未决问题来件（一条问题一个 `ISS-NNNN-<slug>.md`；`docs/age-guides/issue-writing.md`；按需创建）
+- `docs/registries/` - 人工维护的权威机器可读登记数据（带 schema + validator；按需）
+- `docs/registries/issues/` - ISSUE 机器台账（`<mod>.issues.yaml` + `legacy-map.yaml`；契约/校验：`docs/registries/issues/README.md`、`tools/check-issues.mjs`）
+- `docs/annotations/` - AI 业务注解（ANN）登记数据（schema/校验见 `docs/architecture/ai-annotation-protocol.md`）
+- `docs/generated/` - 派生只读索引/报告（可重生成、不手改；按需）
 - `docs/articles/` - 面向外部的方法论和解释性文章
 - `docs/examples/` - 可复制的日期工作文档骨架
 - `docs/errors/` - 错误码集中索引（按域/模块登记 ErrorCode）

@@ -1,0 +1,31 @@
+# INV 域 ISSUE 登记表（issue-registry/v1）
+
+# 契约: docs/registries/issues/README.md · 种子来源: e2e-run:RUN-20261222T035614Z-flux（known-fail 32 条，Decision 4）
+schema: issue-registry/v1
+issues:
+  - id: ISSUE-INV-0001
+    kind: defect
+    status: resolved
+    resolution: 测试修复（e2e timeout 120→300s + 数据容忍断言 + sitemap resources 遍历修复，2026-12-24）；回归证据 RUN-20261224T201134Z-flux（TC 264 · failed 0）
+    severity: major
+    owner: inv
+    affectedFeatures:
+      - INV-DASHBOARD-008
+    regression: TC-INV-0007
+    foundBy: e2e-run:RUN-20261222T035614Z-flux（failed）— tests/e2e/flux/dashboards/inventory.value.flux-spec.ts
+    links:
+      - TC-INV-0007
+  - id: ISSUE-INV-0002
+    kind: defect
+    status: resolved
+    resolution: 测试修复（e2e timeout 120→300s + 数据容忍断言 + sitemap resources 遍历修复，2026-12-24）；回归证据 RUN-20261224T201134Z-flux（TC 264 · failed 0）
+    severity: major
+    owner: inv
+    affectedFeatures:
+      - INV-DASHBOARD-008
+    regression: TC-INV-0008
+    foundBy: e2e-run:RUN-20261222T035614Z-flux（failed）— tests/e2e/flux/dashboards/inv-snapshot.value.flux-spec.ts
+    links:
+      - TC-INV-0008
+tombstones: []
+aliases: []

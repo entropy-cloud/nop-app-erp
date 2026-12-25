@@ -1,0 +1,127 @@
+# COMMON 域 ISSUE 登记表（issue-registry/v1）
+
+# 契约: docs/registries/issues/README.md · 种子来源: e2e-run:RUN-20261222T035614Z-flux（known-fail 32 条，Decision 4）
+schema: issue-registry/v1
+issues:
+  - id: ISSUE-COMMON-0001
+    kind: defect
+    status: resolved
+    resolution: 测试修复（e2e timeout 120→300s + 数据容忍断言 + sitemap resources 遍历修复，2026-12-24）；回归证据 RUN-20261224T201134Z-flux（TC 264 · failed 0）
+    severity: major
+    owner: common
+    affectedFeatures:
+      []
+    regression: exempt # infra/visual smoke spec（unregistered 31 之列，无 TC 义务）；回归证据 = 全量 RUN-20261224T201134Z-flux 295/295 含本 spec
+    foundBy: e2e-run:RUN-20261222T035614Z-flux（failed）— tests/e2e/flux/smoke/e1-2-menu-filter.smoke.flux-spec.ts
+    links:
+      []
+  - id: ISSUE-COMMON-0002
+    kind: defect
+    status: resolved
+    resolution: 测试修复（e2e timeout 120→300s + 数据容忍断言 + sitemap resources 遍历修复，2026-12-24）；回归证据 RUN-20261224T201134Z-flux（TC 264 · failed 0）
+    severity: minor
+    owner: common
+    affectedFeatures:
+      []
+    regression: exempt # infra/visual smoke spec（unregistered 31 之列，无 TC 义务）；回归证据 = 全量 RUN-20261224T201134Z-flux 295/295 含本 spec
+    foundBy: e2e-run:RUN-20261222T035614Z-flux（timeout）— tests/e2e/flux/smoke/placeholder-pages.smoke.flux-spec.ts
+    links:
+      []
+  - id: ISSUE-COMMON-0003
+    kind: defect
+    status: resolved
+    resolution: 测试修复（e2e timeout 120→300s + 数据容忍断言 + sitemap resources 遍历修复，2026-12-24）；回归证据 RUN-20261224T201134Z-flux（TC 264 · failed 0）
+    severity: minor
+    owner: common
+    affectedFeatures:
+      []
+    regression: exempt # infra/visual smoke spec（unregistered 31 之列，无 TC 义务）；回归证据 = 全量 RUN-20261224T201134Z-flux 295/295 含本 spec
+    foundBy: e2e-run:RUN-20261222T035614Z-flux（timeout）— tests/e2e/flux/snapshot/business-actions.snapshot.flux-spec.ts
+    links:
+      []
+  - id: ISSUE-COMMON-0004
+    kind: defect
+    status: resolved
+    resolution: 测试修复（e2e timeout 120→300s + 数据容忍断言 + sitemap resources 遍历修复，2026-12-24）；回归证据 RUN-20261224T201134Z-flux（TC 264 · failed 0）
+    severity: minor
+    owner: common
+    affectedFeatures:
+      []
+    regression: exempt # infra/visual smoke spec（unregistered 31 之列，无 TC 义务）；回归证据 = 全量 RUN-20261224T201134Z-flux 295/295 含本 spec
+    foundBy: e2e-run:RUN-20261222T035614Z-flux（timeout）— tests/e2e/flux/snapshot/crud-pages.snapshot.flux-spec.ts
+    links:
+      []
+  - id: ISSUE-COMMON-0005
+    kind: defect
+    status: resolved
+    resolution: 测试修复（e2e timeout 120→300s + 数据容忍断言 + sitemap resources 遍历修复，2026-12-24）；回归证据 RUN-20261224T201134Z-flux（TC 264 · failed 0）
+    severity: minor
+    owner: common
+    affectedFeatures:
+      []
+    regression: exempt # infra/visual smoke spec（unregistered 31 之列，无 TC 义务）；回归证据 = 全量 RUN-20261224T201134Z-flux 295/295 含本 spec
+    foundBy: e2e-run:RUN-20261222T035614Z-flux（timeout）— tests/e2e/flux/snapshot/dashboards.snapshot.flux-spec.ts
+    links:
+      []
+  - id: ISSUE-COMMON-0006
+    kind: defect
+    status: resolved
+    resolution: 测试修复（e2e timeout 120→300s + 数据容忍断言 + sitemap resources 遍历修复，2026-12-24）；回归证据 RUN-20261224T201134Z-flux（TC 264 · failed 0）
+    severity: minor
+    owner: common
+    affectedFeatures:
+      []
+    regression: exempt # infra/visual smoke spec（unregistered 31 之列，无 TC 义务）；回归证据 = 全量 RUN-20261224T201134Z-flux 295/295 含本 spec
+    foundBy: e2e-run:RUN-20261222T035614Z-flux（timeout）— tests/e2e/flux/visual/ext-domains-list-filter.visual.flux-spec.ts
+    links:
+      []
+  - id: ISSUE-COMMON-0007
+    kind: defect
+    status: resolved
+    resolution: 测试修复（e2e timeout 120→300s + 数据容忍断言 + sitemap resources 遍历修复，2026-12-24）；回归证据 RUN-20261224T201134Z-flux（TC 264 · failed 0）
+    severity: minor
+    owner: common
+    affectedFeatures:
+      []
+    regression: exempt # infra/visual smoke spec（unregistered 31 之列，无 TC 义务）；回归证据 = 全量 RUN-20261224T201134Z-flux 295/295 含本 spec
+    foundBy: e2e-run:RUN-20261222T035614Z-flux（timeout）— tests/e2e/flux/visual/list-query-filter.visual.flux-spec.ts
+    links:
+      []
+  - id: ISSUE-COMMON-0008
+    kind: defect
+    status: resolved
+    resolution: 测试修复（e2e timeout 120→300s + 数据容忍断言 + sitemap resources 遍历修复，2026-12-24）；回归证据 RUN-20261224T201134Z-flux（TC 264 · failed 0）
+    severity: minor
+    owner: common
+    affectedFeatures:
+      []
+    regression: exempt # infra/visual smoke spec（unregistered 31 之列，无 TC 义务）；回归证据 = 全量 RUN-20261224T201134Z-flux 295/295 含本 spec
+    foundBy: e2e-run:RUN-20261222T035614Z-flux（timeout）— tests/e2e/flux/snapshot/reports.snapshot.flux-spec.ts
+    links:
+      []
+  - id: ISSUE-COMMON-0009
+    kind: defect
+    status: resolved
+    resolution: 测试修复（e2e timeout 120→300s + 数据容忍断言 + sitemap resources 遍历修复，2026-12-24）；回归证据 RUN-20261224T201134Z-flux（TC 264 · failed 0）
+    severity: minor
+    owner: common
+    affectedFeatures:
+      []
+    regression: exempt # infra/visual smoke spec（unregistered 31 之列，无 TC 义务）；回归证据 = 全量 RUN-20261224T201134Z-flux 295/295 含本 spec
+    foundBy: e2e-run:RUN-20261222T035614Z-flux（timeout）— tests/e2e/flux/visual/status-tag.visual.flux-spec.ts
+    links:
+      []
+  - id: ISSUE-COMMON-0010
+    kind: defect
+    status: resolved
+    resolution: 测试修复（e2e timeout 120→300s + 数据容忍断言 + sitemap resources 遍历修复，2026-12-24）；回归证据 RUN-20261224T201134Z-flux（TC 264 · failed 0）
+    severity: minor
+    owner: common
+    affectedFeatures:
+      []
+    regression: exempt # infra/visual smoke spec（unregistered 31 之列，无 TC 义务）；回归证据 = 全量 RUN-20261224T201134Z-flux 295/295 含本 spec
+    foundBy: e2e-run:RUN-20261222T035614Z-flux（timeout）— tests/e2e/flux/visual/tree-entity-views.visual.flux-spec.ts
+    links:
+      []
+tombstones: []
+aliases: []

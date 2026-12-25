@@ -29,32 +29,32 @@
   "files": [
     {
       "file": "annotations.json",
-      "sha256": "c930795e25e9d2c7d5db55a691b26ac548ca00621e9be0b8068074e52dd7c361"
+      "sha256": "ca68c024fa6dfe1ea5a8674db92042f509ad06e9df7e313784961cef538e0b98"
     },
     {
       "file": "docs.json",
-      "sha256": "0da54a2b4ebbc46c619e2ba1757a40001e342b93dd0e9797d813063f967ca3d7"
+      "sha256": "3825d7af165d7afeb345ad83cfd16850172d61132dbf7c21c2c830772db5020a"
     },
     {
       "file": "features.json",
-      "sha256": "0c8c63860d9eefb649fadfb9dcb717701aa020e2467f321e845b9f94e6883ec3"
+      "sha256": "57ce36e1bed273e96f7d38528dc5f620aab0178fa9ece4e3aacdf4c0512dc923"
     },
     {
       "file": "issues.json",
-      "sha256": "db44768cb574d4b71bcf243e0e991fd3cfd2c54051b6e31a8a96143b4462e3d5"
+      "sha256": "69fff513b742f8481d490d7a73c047185541ce41f1ea5ed6d3346d791bd80ae6"
     },
     {
       "file": "runs.json",
-      "sha256": "258beb1cf06ea1eddefc2d5695054100bbaa29adccba7061dfaea033f9b96056"
+      "sha256": "d6c7cdcba00512c11182a8ef16fac801d02c918077d3206da6ccb762d893f2be"
     },
     {
       "file": "test-cases.json",
-      "sha256": "7f27180812d803fa0fd03791b180972f7ac8355c7d430017292b5f64dfc9555e"
+      "sha256": "2ccb111bdead028b8d48e341f95e5b85a19514bea964b2004e7c634ca928bb3d"
     }
   ],
   "generator": "tools/export-knowledge.mjs",
   "schemaVersion": "knowledge-export/v1",
-  "sourceCommit": "4b1bc6352a5493991da2a0d191936fdc8b75d97b",
+  "sourceCommit": "f7ca276d72adf8427e52123bc8d40f74865c88c3",
   "typedLinkVocabulary": [
     "covers",
     "covered-by",

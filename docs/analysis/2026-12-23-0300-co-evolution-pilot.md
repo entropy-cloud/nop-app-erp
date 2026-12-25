@@ -13,7 +13,7 @@
 | 步骤 | WI | 交付物 | 时间锚点 |
 | --- | --- | --- | --- |
 | 1. 发现 | WI13 全量 E2E 标注 | `docs/testing/e2e-runs/RUN-20261222T035614Z-flux/report.json` + `docs/testing/e2e-baseline.json`（295 specs，32 known-fail） | run startedAt 2026-12-22T03:56:14Z，commit 01bf2881 |
-| 2. 登记 | WI14 ISSUE 台账 | `docs/issues/*.issues.yaml`（32 条 ISSUE） | 同 session |
+| 2. 登记 | WI14 ISSUE 台账 | `docs/registries/issues/*.issues.yaml`（32 条 ISSUE） | 同 session |
 | 3. 导出 | WI18 knowledge-export/v1 | `docs/generated/knowledge-export/`（1552 objects，typedLinks 封闭八型） | 同 session |
 | 4. 摄取/检索 | WI19 KMS 验收 | `../nop-app-kms/analyzed/erp-knowledge/`（834 objects + 3 查询配方 + gap-registry） | 同 session |
 

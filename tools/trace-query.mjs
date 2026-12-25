@@ -3,7 +3,7 @@
 //
 // Plan: docs/plans/knowledge-evidence-traceability/2026-12-22-1340-1-wi16-trace-query-gate.md（Decision 1/2/3）
 // Spec: docs/roadmaps/knowledge-evidence-traceability-roadmap.md §M5 WI16 · docs/context/id-namespaces.md（族语法唯一表述）
-// Related: docs/architecture/feature-coverage.md（owner）· docs/architecture/issue-linkage.md §3/§4 · docs/issues/README.md
+// Related: docs/architecture/feature-coverage.md（owner）· docs/architecture/issue-linkage.md §3/§4 · docs/registries/issues/README.md
 //
 // Usage:
 //   node tools/trace-query.mjs --id <ID>            # 按 ID 查邻域（FEAT/TC/ISSUE/RUN/DOC/UC/US）
@@ -37,7 +37,7 @@ const PREFIX_DOC = 'docs/context/feature-module-prefixes.md';
 const LEDGER_DOC = 'docs/context/id-ledger.json';
 const FEATURES_DIR = 'docs/requirements/features';
 const TEST_CASES = 'docs/testing/test-cases.yaml';
-const ISSUES_DIR = 'docs/issues';
+const ISSUES_DIR = 'docs/registries/issues';
 const DOC_REGISTRY = 'docs/context/doc-registry.yaml';
 const RUN_REGISTRY = 'docs/testing/e2e-runs/registry.yaml';
 const CROSSWALK = 'docs/testing/use-case-crosswalk.yaml';
@@ -96,7 +96,7 @@ export async function collectData({ readFileFn = readFile, existsFn = existsSync
   const tcs = new Map();
   for (const row of tcReg.payload.testCases || []) tcs.set(row.id, { ...row, _file: TEST_CASES });
 
-  // ISSUE 登记面（docs/issues/<mod>.issues.yaml）
+  // ISSUE 登记面（docs/registries/issues/<mod>.issues.yaml）
   const issues = new Map();
   let issueNames = [];
   try { issueNames = (await readdir(path.join(rootDir, ISSUES_DIR))).filter((f) => f.endsWith('.issues.yaml')).sort(); } catch (e) { throw new InputError(`${ISSUES_DIR}: 目录不可读: ${e.message}`); }

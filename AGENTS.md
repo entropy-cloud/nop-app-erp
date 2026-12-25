@@ -43,6 +43,7 @@
 | 澄清模糊需求 | `.agents/skills/nop-grillme/SKILL.md` |
 | 提交、rebase、查历史 | `.agents/skills/nop-git/SKILL.md` |
 | 文档放置/命名 | `docs/age-guides/doc-organization.md` |
+| record or triage an unresolved issue | `docs/age-guides/issue-writing.md` |
 | 变更后决定更新哪些文档 | `docs/age-guides/doc-maintenance-checklist.md` |
 | 检查可复用技能 | `docs/skills/README.md` |
 
@@ -232,8 +233,8 @@ Nop Platform 的权威开发文档位于 `../nop-entropy/docs-for-ai/`（兄弟�
 | `docs/age-guides/` | AGE 方法论 how-to guides（模板分发，`<artifact>-<activity>` 命名）+ 项目 Local Additions |
 | `.agents/skills/` · `docs/skills/` | 操作技能（nop-git · nop-grillme） · 可复用审计/方法提示 |
 | `docs/errors/` · `docs/ppts/` · `docs/opencode/` · `docs/articles/` · `docs/examples/` | 错误记录 · 演示材料 · opencode 资料 · 文章 · 可复制骨架 |
-| `guide/` | 对外产品指南：`guide/dev-guide` 二次开发/扩展 · `guide/impl-guide` 部署交付实施（原 `docs/manuals/`，已按 AGE 分类法外迁） |
-| `docs/references/` · `docs/archive/` | 外部收集的参考资料（转录/语料与厂商调研） · 人工决定的归档（`docs/manuals/` 已清空移除，如需本仓内部操作面按需重建） |
+| `guide/` | 对外产品指南：`guide/dev-guide` 二次开发/扩展 · `guide/impl-guide` 部署交付实施 |
+| `docs/handbook/` · `docs/references/` · `docs/archive/` | 本项目内部工程手册（按需） · 外部收集的参考资料（转录/语料与厂商调研） · 人工决定的归档 |
 
 不要将强制规则隐藏在 `docs/references/` 中；如果 AI 必须默认应用它，将其放在 `docs/context/` 或 `AGENTS.md` 中。
 

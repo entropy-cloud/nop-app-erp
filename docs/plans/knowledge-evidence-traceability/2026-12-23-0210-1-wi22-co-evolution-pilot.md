@@ -8,7 +8,7 @@ verify: [co-evolution-pilot, traceability, plan-status]
 # 2026-12-23-0210-1 WI22 协同演化闭环试点
 
 > Source: `docs/roadmaps/knowledge-evidence-traceability-roadmap.md` WI22（选一个真实跨仓案例走完 KMS 发现 → ISSUE → ERP 修复 → 新 TC/证据 → KMS 再分析，度量闭环时间、误报率、重复发现率并裁决是否常态化）
-> Related: `docs/issues/*.issues.yaml`（WI14 32 条种子）· `docs/generated/knowledge-export/`（WI18）· `../nop-app-kms/analyzed/erp-knowledge/`（WI19）· `docs/testing/e2e-baseline.json`（WI13）
+> Related: `docs/registries/issues/*.issues.yaml`（WI14 32 条种子）· `docs/generated/knowledge-export/`（WI18）· `../nop-app-kms/analyzed/erp-knowledge/`（WI19）· `docs/testing/e2e-baseline.json`（WI13）
 
 ## Current Baseline
 
@@ -29,7 +29,7 @@ verify: [co-evolution-pilot, traceability, plan-status]
 ## Task Route
 
 - Type: `analysis doc`（无代码变更）
-- Owner Docs: `docs/design/domain-design-guidelines.md` · `docs/issues/README.md` · `docs/generated/knowledge-export/`
+- Owner Docs: `docs/design/domain-design-guidelines.md` · `docs/registries/issues/README.md` · `docs/generated/knowledge-export/`
 - Skill Selection Basis: `Skill: none`。
 
 ## Phase 1 — 闭环分析文档
@@ -68,7 +68,7 @@ Exit Criteria:
 
 - dispatch review #review-20261223T0215-2026-12-23-0210-1-wi22-co-evolution-pilot-1-d7e9a4c8 to wi22-reviewer
 - 2026-12-23：iteration 1，共识 pass #review-20261223T0215-2026-12-23-0210-1-wi22-co-evolution-pilot-1-d7e9a4c8
-- Review findings：独立复核 artifacts 全部在位（docs/issues 32 条 ISSUE、knowledge-export 1552 objects/6 族、KMS analyzed 834 objects、e2e-baseline 32 known-fail、roadmap WI22 未勾选）；修正 834 objects 归属表述（导出侧 1552，KMS analyzed 侧 834）；范围诚实（分析文档非修复），无 anti-slacking；status draft → active
+- Review findings：独立复核 artifacts 全部在位（docs/registries/issues 32 条 ISSUE、knowledge-export 1552 objects/6 族、KMS analyzed 834 objects、e2e-baseline 32 known-fail、roadmap WI22 未勾选）；修正 834 objects 归属表述（导出侧 1552，KMS analyzed 侧 834）；范围诚实（分析文档非修复），无 anti-slacking；status draft → active
 
 ## Verification
 

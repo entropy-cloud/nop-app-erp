@@ -36,7 +36,7 @@ const rootDir = path.join(__dirname, '..');
 const SPEC_DOC = 'docs/context/id-namespaces.md';
 const FEATURES_DIR = 'docs/requirements/features';
 const TEST_CASES = 'docs/testing/test-cases.yaml';
-const ISSUES_DIR = 'docs/issues';
+const ISSUES_DIR = 'docs/registries/issues';
 const DOC_REGISTRY = 'docs/context/doc-registry.yaml';
 const RUN_REGISTRY = 'docs/testing/e2e-runs/registry.yaml';
 const ANNOTATIONS_DIR = 'docs/annotations';
@@ -571,7 +571,7 @@ export function selfTest() {
       ['TC-A-0001', mkEntry(TEST_CASES, { id: 'TC-A-0001', features: ['FEAT-A-001'], issue: ['ISSUE-A-0001'], type: 'e2e', automation: 'automated', owner: 'a', status: 'active' })],
     ]),
     issues: new Map([
-      ['ISSUE-A-0001', mkEntry('docs/issues/a.issues.yaml', { id: 'ISSUE-A-0001', kind: 'defect', status: 'open', severity: 'minor', owner: 'a', affectedFeatures: ['FEAT-A-001'], foundBy: 'e2e-run:RUN-X' })],
+      ['ISSUE-A-0001', mkEntry('docs/registries/issues/a.issues.yaml', { id: 'ISSUE-A-0001', kind: 'defect', status: 'open', severity: 'minor', owner: 'a', affectedFeatures: ['FEAT-A-001'], foundBy: 'e2e-run:RUN-X' })],
     ]),
     runs: new Map([
       ['RUN-20260101T000000Z-x', mkEntry(RUN_REGISTRY, { id: 'RUN-20260101T000000Z-x', commit, startedAt: '2026-01-01T00:00:00Z', status: 'recorded', reportPath: 'docs/testing/e2e-runs/RUN-X/report.json', summary: { total: 1, passed: 1, failed: 0, skipped: 0 } })],

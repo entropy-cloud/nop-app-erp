@@ -1,0 +1,104 @@
+# issue-legacy-map/v1 — 已吸收-无需 ISSUE 的 legacy bug note 清单
+
+# 契约: docs/registries/issues/README.md §4 · 校验: tools/check-issues.mjs（覆盖缺口 report-only，互斥/存在性 exit 1）
+# 50 份 bug note = ISSUE legacyAliases（1，见 ISSUE-PUR-0001）+ 本清单 absorbed（49）；两者互斥
+schema: issue-legacy-map/v1
+absorbed:
+  - file: docs/bugs/2026-07-05-c1-organization-table-name-typo-propagation.md
+    reason: 源模型表名拼写错误已修复收口，无回归义务缺口
+  - file: docs/bugs/2026-07-07-1915-dao-updateentity-in-bizmodel.md
+    reason: dao().updateEntity() 违规用法批量修复收口，规范已入文档
+  - file: docs/bugs/2026-07-07-1915-localdatetime-now-in-12-domains.md
+    reason: 笔记自带「✅ 已全部修复」记录（生产/测试 grep 0 命中）
+  - file: docs/bugs/2026-07-07-1915-sales-credit-control-multi-currency-and-ar-balance-omission.md
+    reason: 设计层风险已随 core-business M1 落地裁决，非活缺陷
+  - file: docs/bugs/2026-07-07-1915-voucher-amount-plaintext-in-graphql-query.md
+    reason: 设计层安全风险已由权限/金额掩码机制裁决（E3.1），非活缺陷
+  - file: docs/bugs/2026-07-08-1107-cs-ticket-view-layout-validation-and-generic-api-regression.md
+    reason: 已修复回归；当前 RUN 无 cs 失败证据
+  - file: docs/bugs/2026-07-09-1249-dashboard-amis-var-mangling.md
+    reason: 已修复（plan 2026-07-09-1728-1，看板 token 断言全过）
+  - file: docs/bugs/2026-07-09-1249-report-render-container-wiring.md
+    reason: 已修复（service reload 范式重构全部报表页）
+  - file: docs/bugs/2026-07-17-1430-ar-ap-item-code-overflows-vouchercode-for-long-notes-codes.md
+    reason: latent 精度问题已修复，无现行失败证据
+  - file: docs/bugs/2026-07-20-2200-page-error-count-instability.md
+    reason: 环境不稳定项已随门控调整消解，非产品缺陷
+  - file: docs/bugs/2026-07-23-1408-full-suite-regression-gate-findings.md
+    reason: 全部 19 失败已在 plan 2026-07-23-1408-3 Phase 3 修复闭环
+  - file: docs/bugs/2026-07-26-0410-pur-commitment-release-hook-tolerance-asymmetry.md
+    reason: release hook 容错不对称已修复
+  - file: docs/bugs/2026-08-01-finance-period-resolution-month-rollover.md
+    reason: 笔记标记 open 但当前 RUN 无对应失败面；修复归独立计划，不虚构活缺陷
+  - file: docs/bugs/2026-08-01-hr-shift-scheduling-concurrency-flaky.md
+    reason: 已修复（audit-remediation plan-2026-08-01-1357 Q4）
+  - file: docs/bugs/2026-08-08-0730-hr-shift-rotation-e2e-regenerate-cancelled-drift.md
+    reason: 断言漂移已修复；当前 RUN 的 hr-shift-rotation 为 timeout 形态，由 ISSUE-HR-0001 另行追踪
+  - file: docs/bugs/2026-08-08-1130-compliance-checker-r3-whitelist-abort-after-flux-flip.md
+    reason: 工具链脚本问题已修复，非产品缺陷
+  - file: docs/bugs/2026-08-14-0930-authseed-loading-npe-ormtransactionlistener.md
+    reason: 平台 lazy-property 回归已修复
+  - file: docs/bugs/2026-08-14-0930-mfg-costrollupline-band-cells-cell-not-prop.md
+    reason: 页面属性引用回归已修复
+  - file: docs/bugs/2026-08-15-0030-mfg-cost-rollup-line-materialband-cell-not-prop.md
+    reason: 同族 cell-not-prop 回归已修复
+  - file: docs/bugs/2026-08-18-surefire-parallel-classes-autotest-static-lifecycle-race.md
+    reason: 构建配置问题已修复，非产品缺陷
+  - file: docs/bugs/2026-08-19-cs-ticket-view-xml-append-corruption.md
+    reason: view.xml 追加损坏已修复并补页面校验盲区
+  - file: docs/bugs/2026-08-21-nop-sequence-generator-ioc-self-wait-after-platform-reinstall.md
+    reason: 平台重装环境问题已处置，非产品缺陷
+  - file: docs/bugs/2026-08-22-ioc-delta-missing-extends-super.md
+    reason: 九域 delta 已全部回收（笔记自带 2026-08-23 终态复核）
+  - file: docs/bugs/2026-08-23-ar-ap-aging-now-expression-flux.md
+    reason: flux 表达式问题已随报表 flux 原生重写批修复；当前 RUN 无该页失败
+  - file: docs/bugs/2026-08-23-ct-terminate-approval-fnpt-deadlock.md
+    reason: enforcement 账号适配缺口已随 permissions 批处置
+  - file: docs/bugs/2026-08-23-drp-release-approved-double-advance.md
+    reason: 非法状态迁移缺陷已修复
+  - file: docs/bugs/2026-08-23-e2e-masked-amount-observability.md
+    reason: 观测缺口已处置，非产品缺陷
+  - file: docs/bugs/2026-08-23-hr-shift-scheduling-concurrent-snapshot-id-flake.md
+    reason: JUnit flake 已修复；与当前 E2E timeout 无关
+  - file: docs/bugs/2026-08-23-mfg-kit-check-self-reservation.md
+    reason: 齐套校验自斥缺陷已修复
+  - file: docs/bugs/2026-08-23-report-download-button-flux-gap.md
+    reason: 外部 nop-chaos-flux 渲染缺口仍在，但当前 RUN 的 reports.snapshot 为 timeout 形态、无证据同一根因；外部仓修复不归本仓 ISSUE
+  - file: docs/bugs/2026-08-25-asn-receive-orgid-missing-writer-posting-dangling.md
+    reason: 过账悬挂缺陷已修复
+  - file: docs/bugs/2026-08-25-closeperiod-fx-flush-profit-loss-missing-leg.md
+    reason: 会计正确性缺陷已修复
+  - file: docs/bugs/2026-08-25-frozen-clock-millis-testclock-displacement.md
+    reason: 笔记自带「已修复」状态（module-common-test 时钟升级）
+  - file: docs/bugs/2026-08-28-sal-data-auth-cache-cross-class-duplicate-registration.md
+    reason: 笔记自带「已修复」状态（@AfterAll 注销）
+  - file: docs/bugs/2026-09-01-0017-frozen-clock-escape-bankrecon-employee-advance.md
+    reason: 笔记自带 closed 状态（当轮修复并复绿）
+  - file: docs/bugs/2026-09-01-0058-frozen-clock-escape-ast-period-cs-ticket-code.md
+    reason: 同族冻结时钟残例已随迁移批修复
+  - file: docs/bugs/2026-09-01-0400-report-flux-rewrite-browser-assertion-drift.md
+    reason: 已修复（plan 2026-09-01-0527-2，笔记自带修复记录）
+  - file: docs/bugs/2026-09-01-0945-material-customs-visual-spec-invalid-findpage-arg.md
+    reason: 已修复（2026-09-03 全绿复验，笔记自带状态）
+  - file: docs/bugs/2026-09-01-2115-mfg-subcontract-chain-preexisting-reversal-voucher-drift.md
+    reason: 红冲凭证漂移已修复；当前 RUN 无该 spec 失败
+  - file: docs/bugs/2026-09-02-ext-domains-child-table-amis-legacy-selector-flux-preexisting-red.md
+    reason: 遗留选择器失配已随 spec 演进修复；当前 RUN 的 ext-domains-list-filter 为 timeout 形态，由 ISSUE-COMMON-0006 追踪
+  - file: docs/bugs/2026-09-03-dual-amis-instance-cell-renderer-double-registration-boot-pageerror.md
+    reason: 已修复（plan 2026-09-03-0938-1；owner 提交移交项）
+  - file: docs/bugs/2026-09-03-flux-runtime-datasource-formula-render-regression.md
+    reason: 已修复（plan 2026-09-03-1815-1，2026-09-06 回写）
+  - file: docs/bugs/2026-09-03-picker-loadaction-selection-convert-time-misjudgment.md
+    reason: 基线已还原处置；当前 RUN 无对应失败面
+  - file: docs/bugs/2026-09-05-2224-nop-entropy-snapshot-rebuild-report-css-baseline-drift.md
+    reason: 兄弟仓 CSS emit 漂移已在上游修复收口
+  - file: docs/bugs/2026-09-07-mi6-runtime-string-batch-cross-module-snapshot-sweep-miss.md
+    reason: 跨模块快照清扫遗漏已补扫修复
+  - file: docs/bugs/2026-09-12-e2e-ct-contract-happy-path-access-denied-preexisting.md
+    reason: 指向旧 playwright 架构 spec（已迁 flux）；当前 RUN 的 ct 失败为不同 spec，由 ISSUE-CT-0001/ISSUE-CT-0002 追踪
+  - file: docs/bugs/2026-09-21-ast-concurrent-first-depreciation-flaky.md
+    reason: JUnit flaky 已修复；当前 RUN 无 ast 失败
+  - file: docs/bugs/2026-11-29-e2e-restart-killed-playwright-worker.md
+    reason: 重启脚本误杀 worker 已修复，非产品缺陷
+  - file: docs/bugs/2026-12-20-nop-ib-surefire-blocked-common-service-settraceid-drift.md
+    reason: 笔记自带「✅ 已修复（2026-12-21 双轨）」状态

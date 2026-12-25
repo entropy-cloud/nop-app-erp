@@ -1,0 +1,45 @@
+# SAL 域 ISSUE 登记表（issue-registry/v1）
+
+# 契约: docs/registries/issues/README.md · 种子来源: e2e-run:RUN-20261222T035614Z-flux（known-fail 32 条，Decision 4）
+schema: issue-registry/v1
+issues:
+  - id: ISSUE-SAL-0001
+    kind: defect
+    status: resolved
+    resolution: 测试修复（e2e timeout 120→300s + 数据容忍断言 + sitemap resources 遍历修复，2026-12-24）；回归证据 RUN-20261224T201134Z-flux（TC 264 · failed 0）
+    severity: critical
+    owner: sal
+    affectedFeatures:
+      - SAL-ORDER-002
+      - SAL-SHIPMENT-003
+      - SAL-INVOICE-004
+    regression: TC-SAL-0008
+    foundBy: e2e-run:RUN-20261222T035614Z-flux（failed）— tests/e2e/flux/orchestration/o2c-chain.flux-spec.ts
+    links:
+      - TC-SAL-0008
+  - id: ISSUE-SAL-0002
+    kind: defect
+    status: resolved
+    resolution: 测试修复（e2e timeout 120→300s + 数据容忍断言 + sitemap resources 遍历修复，2026-12-24）；回归证据 RUN-20261224T201134Z-flux（TC 264 · failed 0）
+    severity: major
+    owner: sal
+    affectedFeatures:
+      - SAL-DASHBOARD-008
+    regression: TC-SAL-0006
+    foundBy: e2e-run:RUN-20261222T035614Z-flux（failed）— tests/e2e/flux/dashboards/sales.value.flux-spec.ts
+    links:
+      - TC-SAL-0006
+  - id: ISSUE-SAL-0003
+    kind: defect
+    status: resolved
+    resolution: 测试修复（e2e timeout 120→300s + 数据容忍断言 + sitemap resources 遍历修复，2026-12-24）；回归证据 RUN-20261224T201134Z-flux（TC 264 · failed 0）
+    severity: minor
+    owner: sal
+    affectedFeatures:
+      - SAL-ORDER-002
+    regression: TC-SAL-0012
+    foundBy: e2e-run:RUN-20261222T035614Z-flux（timeout）— tests/e2e/flux/business-actions/sal-date-range-validation.action.flux-spec.ts
+    links:
+      - TC-SAL-0012
+tombstones: []
+aliases: []

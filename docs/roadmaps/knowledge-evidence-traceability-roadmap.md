@@ -41,7 +41,7 @@ audit-rounds: 0
 
 ### M5 — Issue 台账与机械推理
 
-- [x] WI14 ISSUE 登记表与生命周期：`ISSUE-<MOD>-<NNNN>`（defect/gap/risk/question）登记 status/severity/owner/affected features/found-by/links/resolution；legacy alias 吸收 bug 文件名、审计 finding id 与 KMS GAP；关闭留下回归义务 (Owner: `docs/bugs/00-bug-fix-note-writing-guide.md`; Deliverable: `docs/issues/README.md` + `<mod>.issues.yaml` + `tools/check-issues.mjs`; deps: WI1 WI2)
+- [x] WI14 ISSUE 登记表与生命周期：`ISSUE-<MOD>-<NNNN>`（defect/gap/risk/question）登记 status/severity/owner/affected features/found-by/links/resolution；legacy alias 吸收 bug 文件名、审计 finding id 与 KMS GAP；关闭留下回归义务 (Owner: `docs/bugs/00-bug-fix-note-writing-guide.md`; Deliverable: `docs/registries/issues/README.md` + `<mod>.issues.yaml` + `tools/check-issues.mjs`; deps: WI1 WI2)
 - [x] WI15 测试-ISSUE 关联与回归义务：测试注解可标 `issue:`；规则定义何时必须有回归 TC 或豁免、何时 report-only；覆盖报告输出每 issue 的定向测试与最近证据 (Owner: `docs/architecture/test-annotation.md`; Deliverable: `docs/architecture/issue-linkage.md` + 覆盖规则 + 报告字段; deps: WI7 WI12 WI14)
 - [x] WI16 统一查询与门禁聚合：`trace-query` 按 ID 查邻域（feature/TC/issue/run/doc）并提供 gaps/orphans/stale/retired/issue-without-regression 固定查询；结构违规 exit 1、覆盖缺口 report-only exit 0、工具错误 exit 2；聚合为一条门禁 (Owner: `docs/architecture/feature-coverage.md`; Deliverable: `tools/trace-query.mjs` + `npm run check:traceability:v2`; deps: WI12 WI15)
 
