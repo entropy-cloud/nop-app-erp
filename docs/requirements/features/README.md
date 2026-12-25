@@ -3,7 +3,7 @@
 > Last Reviewed: 2026-12-21
 > 本目录存放每模块特性登记表 `<mod>.features.yaml`——特性编号的**唯一真相源**（SSOT）。机器可读；人工编辑必须通过校验器 `node tools/check-feature-registry.mjs`。
 > 前缀唯一规范：`docs/context/feature-module-prefixes.md`；roadmap：`docs/roadmaps/feature-traceability-model-governance-roadmap.md`（WI-F1）。
-> 信封：本目录登记表采用 `docs/guides/registry-schema.md` 的统一信封（`schema` / `tombstones` / `aliases` 三个保留顶层键 + payload 键）。
+> 信封：本目录登记表采用 `docs/architecture/registry-schema.md` 的统一信封（`schema` / `tombstones` / `aliases` 三个保留顶层键 + payload 键）。
 
 ## 1. 特性 ID 格式
 
@@ -22,7 +22,7 @@
 
 - 已发布的 ID **永不改语义**：不得改 `MOD`/`FEATURE` 段，不得复用给别的特性。
 - 废弃特性置 `status: deprecated` **保留原行**，不删除；`deprecated` 不是墓碑，原行仍可解析、仍被工具读取。
-- 只有**从登记面移除**的条目才进登记表 `tombstones` 区（记录 `family/key/state/reason/successor/date/owner`，见 `docs/guides/registry-schema.md` §3）。`status: deprecated` 与墓碑**不互换**：前者保留条目，后者是移除后的永久记录。
+- 只有**从登记面移除**的条目才进登记表 `tombstones` 区（记录 `family/key/state/reason/successor/date/owner`，见 `docs/architecture/registry-schema.md` §3）。`status: deprecated` 与墓碑**不互换**：前者保留条目，后者是移除后的永久记录。
 
 ## 2. 登记表 YAML schema
 
@@ -30,7 +30,7 @@
 
 ```yaml
 # 机器可读 SSOT，人工编辑须过校验器：node tools/check-feature-registry.mjs
-schema: feature-registry/v1   # 信封 schema id，见 docs/guides/registry-schema.md
+schema: feature-registry/v1   # 信封 schema id，见 docs/architecture/registry-schema.md
 module: sal                 # 必须等于文件名中的 <mod>，且在前缀表内
 features:
   - id: SAL-ORDER-001       # 格式见上；MOD 必须等于 module

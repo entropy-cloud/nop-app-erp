@@ -8,7 +8,7 @@ verify: [e2e-run-dry, e2e-evidence, traceability, plan-status]
 # 2026-12-22-0800-1 WI10 flux-test 结果契约与 spec 元数据
 
 > Source: `docs/roadmaps/knowledge-evidence-traceability-roadmap.md` §M4 WI10（包装 flux-test，强制 JSON/JUnit reporter 并消费 `results.json`；spec 头成为 TC 证据入口，无头 spec 显式列 unregistered）
-> Related: `docs/testing/e2e-runbook.md`（owner）· `docs/guides/test-annotation.md`（spec 头规范）· `docs/testing/test-cases.yaml`（TC 登记表）· `docs/context/id-namespaces.md`（TC/RUN 族）· `scripts/run-flux-test.sh`（既有唯一入口）
+> Related: `docs/testing/e2e-runbook.md`（owner）· `docs/architecture/test-annotation.md`（spec 头规范）· `docs/testing/test-cases.yaml`（TC 登记表）· `docs/context/id-namespaces.md`（TC/RUN 族）· `scripts/run-flux-test.sh`（既有唯一入口）
 
 ## Current Baseline
 
@@ -25,7 +25,7 @@ verify: [e2e-run-dry, e2e-evidence, traceability, plan-status]
 
 - 新增 `tools/e2e-run.mjs`：包装 `run-flux-test.sh`，强制 `--report`（JSON）与 JUnit reporter、生成 RUN manifest 骨架（RUN id、spec→TC 映射、unregistered 清单、commit、环境、工具版本、artifact 指针），落 `docs/testing/e2e-runs/<RUN-ID>/`。
 - spec 头成为 TC 证据入口：运行后校验每个有头 spec 的 `tc:` 已登记且 `feat:` 与登记表一致（复用 `check-test-registry` 的解析），无头 spec 全部列入 `unregistered.json`。
-- 新增 `docs/guides/e2e-evidence.md`：结果契约（results.json 消费、RUN 目录布局、TC 证据入口规则、unregistered 口径、退出码语义、与 WI11/WI12 的边界）。
+- 新增 `docs/architecture/e2e-evidence.md`：结果契约（results.json 消费、RUN 目录布局、TC 证据入口规则、unregistered 口径、退出码语义、与 WI11/WI12 的边界）。
 - 接入 `package.json`（`e2e:run`、`check:e2e-evidence`、`:self-test`）；`check:e2e-evidence` 可对既有 RUN 目录做离线校验。
 - RUN 族 enforcement 升级：RUN id 语法在工具内强制（生成侧），账本仍由 WI12 的登记表接管。
 
@@ -59,18 +59,18 @@ verify: [e2e-run-dry, e2e-evidence, traceability, plan-status]
 ## Task Route
 
 - Type: `implementation-only change`（运行包装工具 + 证据指南 + 少量 package.json 脚本）
-- Owner Docs: `docs/testing/e2e-runbook.md` · `docs/guides/test-annotation.md` · `docs/testing/test-cases.yaml` · `docs/context/id-namespaces.md`
+- Owner Docs: `docs/testing/e2e-runbook.md` · `docs/architecture/test-annotation.md` · `docs/testing/test-cases.yaml` · `docs/context/id-namespaces.md`
 - Skill Selection Basis: 本会话 skill 目录（computer-use / dsh-doc / dsh-upgrade-plugin / git / grillme / office / official-plugins / personalized-pages）无 E2E 运行契约方法；`grillme` 输入已细化。实现阶段 `Skill: none`；交付提交阶段 `Skill: git`。
 
 ## Infrastructure And Config Prereqs
 
 - Node.js + `tools/vendor/js-yaml.mjs`；flux-test CLI 面实读 ../nop-chaos-flux/packages/flux-test-server/dist/cli.js（只读参照，不改该仓）。
 - 真实运行需后端 `BASE_URL`（默认 8011）；不可用时以 `--dry-run` + `--self-test` 为证并如实记录（Decision 4）。
-- 回滚：`git checkout -- package.json docs/testing/e2e-runbook.md docs/testing/index.md docs/logs/2026/12-22.md` 并删除 `tools/e2e-run.mjs`、`docs/guides/e2e-evidence.md`、`docs/testing/e2e-runs/`。
+- 回滚：`git checkout -- package.json docs/testing/e2e-runbook.md docs/testing/index.md docs/logs/2026/12-22.md` 并删除 `tools/e2e-run.mjs`、`docs/architecture/e2e-evidence.md`、`docs/testing/e2e-runs/`。
 
 ## Phase 1 — e2e-run 包装器、结果契约校验与指南
 
-Targets: `tools/e2e-run.mjs`, `docs/guides/e2e-evidence.md`, `docs/testing/e2e-runbook.md`, `docs/testing/index.md`, `docs/context/id-namespaces.md`
+Targets: `tools/e2e-run.mjs`, `docs/architecture/e2e-evidence.md`, `docs/testing/e2e-runbook.md`, `docs/testing/index.md`, `docs/context/id-namespaces.md`
 Skill: none
 
 - [x] Add: `tools/e2e-run.mjs`（Decision 1/2/3/5）：`--spec <path>` / `--dir <dir>` / `--dry-run` / `--self-test`；RUN 目录创建、manifest 写入、results.json 消费、specMap/unregistered 生成、退出码语义。
@@ -116,7 +116,7 @@ Exit Criteria:
 ## Execution
 
 - Executor: wi10-executor
-- 2026-12-22：Phase 1 `tools/e2e-run.mjs`（薄包装 run-flux-test.sh，强制 `--reporter json=…,junit=…`，RUN 目录 `docs/testing/e2e-runs/<RUN-ID>/`，manifest/unregistered/specMap，退出码 Decision 5）+ `docs/guides/e2e-evidence.md` 契约；runbook/index/id-namespaces（RUN 行 Consumers `e2e-run.mjs` 归 WI10）同步。Phase 2 package.json 三脚本接线，`check:e2e-evidence`(:self-test) 接入 `check:traceability`；新指南登记 `doc-registry.yaml` DOC-0371 并 `check-id-lifecycle --update` 入账本。Phase 3 后端 8011 不可达（curl 000），未产出真 RUN，按 Decision 4 以 dry-run + 自检为证；未动 spec 文件、`scripts/run-flux-test.sh`、flux-test 仓与业务代码。
+- 2026-12-22：Phase 1 `tools/e2e-run.mjs`（薄包装 run-flux-test.sh，强制 `--reporter json=…,junit=…`，RUN 目录 `docs/testing/e2e-runs/<RUN-ID>/`，manifest/unregistered/specMap，退出码 Decision 5）+ `docs/architecture/e2e-evidence.md` 契约；runbook/index/id-namespaces（RUN 行 Consumers `e2e-run.mjs` 归 WI10）同步。Phase 2 package.json 三脚本接线，`check:e2e-evidence`(:self-test) 接入 `check:traceability`；新指南登记 `doc-registry.yaml` DOC-0371 并 `check-id-lifecycle --update` 入账本。Phase 3 后端 8011 不可达（curl 000），未产出真 RUN，按 Decision 4 以 dry-run + 自检为证；未动 spec 文件、`scripts/run-flux-test.sh`、flux-test 仓与业务代码。
 
 ## Draft Review Record
 
@@ -125,7 +125,7 @@ Exit Criteria:
 
 ## Verification
 
-- payload 441a8a32058be399114eee8fa1d059bfe4aabf5452a94e9a5a83dc29516eb8f5 base=b1543dbaed6a6fc22a47ab5d2dad2cd397adcc30 paths=["docs/context/doc-registry.yaml","docs/context/id-ledger.json","docs/context/id-namespaces.md","docs/guides/e2e-evidence.md","docs/logs/2026/12-22.md","docs/plans/knowledge-evidence-traceability/2026-12-22-0800-1-wi10-flux-test-evidence-contract.md","docs/roadmaps/knowledge-evidence-traceability-roadmap.md","docs/testing/e2e-runbook.md","docs/testing/index.md","package.json","tools/e2e-run.mjs"]
+- payload 441a8a32058be399114eee8fa1d059bfe4aabf5452a94e9a5a83dc29516eb8f5 base=b1543dbaed6a6fc22a47ab5d2dad2cd397adcc30 paths=["docs/context/doc-registry.yaml","docs/context/id-ledger.json","docs/context/id-namespaces.md","docs/architecture/e2e-evidence.md","docs/logs/2026/12-22.md","docs/plans/knowledge-evidence-traceability/2026-12-22-0800-1-wi10-flux-test-evidence-contract.md","docs/roadmaps/knowledge-evidence-traceability-roadmap.md","docs/testing/e2e-runbook.md","docs/testing/index.md","package.json","tools/e2e-run.mjs"]
 - pass e2e-run-dry 20261222T0015 exit=0 payload=441a8a32058be399114eee8fa1d059bfe4aabf5452a94e9a5a83dc29516eb8f5
 - pass e2e-evidence 20261222T0015 exit=0 payload=441a8a32058be399114eee8fa1d059bfe4aabf5452a94e9a5a83dc29516eb8f5
 - pass traceability 20261222T0015 exit=0 payload=441a8a32058be399114eee8fa1d059bfe4aabf5452a94e9a5a83dc29516eb8f5

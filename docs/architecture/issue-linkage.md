@@ -1,7 +1,7 @@
 # 测试-ISSUE 关联规则（issue linkage）
 
 > Owner: 本文件（`issue:` 关联规则的唯一表述）。计划: WI15（`docs/plans/knowledge-evidence-traceability/2026-12-22-1310-1-wi15-issue-linkage.md` Decision 1–4）。
-> Related: `docs/guides/test-annotation.md`（TC 登记 `issue` 字段与 spec 头注解）· `docs/issues/README.md`（ISSUE 契约与 `links`/`regression` 字段）· `tools/check-issues.mjs`（双向一致校验）· `tools/e2e-report.mjs`（issueLinkage 报告段）· `docs/testing/e2e-baseline.json`（known-fail 基线）
+> Related: `docs/architecture/test-annotation.md`（TC 登记 `issue` 字段与 spec 头注解）· `docs/issues/README.md`（ISSUE 契约与 `links`/`regression` 字段）· `tools/check-issues.mjs`（双向一致校验）· `tools/e2e-report.mjs`（issueLinkage 报告段）· `docs/testing/e2e-baseline.json`（known-fail 基线）
 
 ## 1. 关联的三层承载与单一聚合（Decision 1）
 

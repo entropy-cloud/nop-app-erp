@@ -1,9 +1,9 @@
 # 测试用例编号与标注规范（TC id / 登记后引用）
 
 > Last Reviewed: 2026-12-21
-> 用途：规定测试用例 ID `TC-<MOD>-<NNNN>` 的身份模型（登记表唯一分配、标注只引用）、承载方式（单元测试类名约定 / `@TestCase` 注解、E2E flux 文件头标注）、扫描面、"未标注 = 未登记（合法）"口径、编号分配规则，以及登记表校验器 `tools/check-test-registry.mjs`、分配器 `tools/alloc-test-case.mjs` 与索引生成器 `tools/gen-test-index.mjs` 的用法与边界。注解协议（`@Feature`/`@CoversIssue`、源码提取规则、三态、豁免）见 `docs/guides/test-metadata.md`。
+> 用途：规定测试用例 ID `TC-<MOD>-<NNNN>` 的身份模型（登记表唯一分配、标注只引用）、承载方式（单元测试类名约定 / `@TestCase` 注解、E2E flux 文件头标注）、扫描面、"未标注 = 未登记（合法）"口径、编号分配规则，以及登记表校验器 `tools/check-test-registry.mjs`、分配器 `tools/alloc-test-case.mjs` 与索引生成器 `tools/gen-test-index.mjs` 的用法与边界。注解协议（`@Feature`/`@CoversIssue`、源码提取规则、三态、豁免）见 `docs/architecture/test-metadata.md`。
 > 来源：`docs/roadmaps/knowledge-evidence-traceability-roadmap.md` §M3 WI6；计划 `docs/plans/knowledge-evidence-traceability/2026-12-21-2135-1-wi6-test-case-registry.md`。
-> **取代**：本文件旧版（WI-F3）的"标注即登记 / 不建手工测试登记表"裁定。该裁定由 WI6 明确取代；取代的是"标注与登记双写"，不是身份不变量本身。ID 族、生命周期、墓碑与别名的唯一规范面仍是 `docs/context/id-namespaces.md`，登记表信封见 `docs/guides/registry-schema.md`。
+> **取代**：本文件旧版（WI-F3）的"标注即登记 / 不建手工测试登记表"裁定。该裁定由 WI6 明确取代；取代的是"标注与登记双写"，不是身份不变量本身。ID 族、生命周期、墓碑与别名的唯一规范面仍是 `docs/context/id-namespaces.md`，登记表信封见 `docs/architecture/registry-schema.md`。
 
 ## 1. TC ID 格式
 
@@ -26,7 +26,7 @@
 | `type` | 是 | `e2e \| unit \| integration` |
 | `automation` | 是 | `automated \| manual`（`manual` 必须有 `rationale`） |
 | `owner` | 是 | MOD token（= TC 的 MOD 段；前缀表 20 token） |
-| `issue` | 是（可为空列表） | ISSUE id 列表；**TC.issue 是关联的权威写入面**（反向投影源）；何时必须关联/定向 TC 语义见 `docs/guides/issue-linkage.md` |
+| `issue` | 是（可为空列表） | ISSUE id 列表；**TC.issue 是关联的权威写入面**（反向投影源）；何时必须关联/定向 TC 语义见 `docs/architecture/issue-linkage.md` |
 | `status` | 是 | `active \| deprecated \| retired` |
 | `rationale` | `manual` 时必填 | 为什么不能自动化 |
 
@@ -40,7 +40,7 @@
 
 ## 3. 承载方式 A：单元测试（类名约定 legacy + `@TestCase` 注解）
 
-**新工作**（WI7 起）用注解承载：`@TestCase("TC-<MOD>-<NNNN>")` + `@Feature(...)`（可重复，至少一个）[+ 可选 `@CoversIssue(...)`]，定义在 `module-common-test` 的 `app.erp.common.test.annotation`。协议、源码提取规则与扫描器见 `docs/guides/test-metadata.md`。
+**新工作**（WI7 起）用注解承载：`@TestCase("TC-<MOD>-<NNNN>")` + `@Feature(...)`（可重复，至少一个）[+ 可选 `@CoversIssue(...)`]，定义在 `module-common-test` 的 `app.erp.common.test.annotation`。协议、源码提取规则与扫描器见 `docs/architecture/test-metadata.md`。
 
 **legacy** 类名约定：`<Description>Test_TC_<MOD>[_<FreeDesc>]_<NNNN>`（方法名可复用同约定，可选）。
 
@@ -68,9 +68,9 @@ public class FooTest_TC_XX_0001 { ... }           // ✗ XX 非法
 
 TS 无 frontmatter 机制，用**文件头注释块 YAML 语义**承载：文件第 1 行起、首个 `import` 之前的块注释或行注释，逐行两个必填键 + 一个可选键：
 
-- `feat: [<MOD>-<FEATURE>-<NNN>, ...]`——csv 多值、方括号承载；id 语法对齐 `docs/guides/feature-annotation.md`，**各 id 前缀必须 = `tc` 的 MOD**（跨模块用例引用他模块特性的场景不适用于单 TC 归属；引用 id 的登记表存在性由 `check-test-registry.mjs` 校验）。
+- `feat: [<MOD>-<FEATURE>-<NNN>, ...]`——csv 多值、方括号承载；id 语法对齐 `docs/architecture/feature-annotation.md`，**各 id 前缀必须 = `tc` 的 MOD**（跨模块用例引用他模块特性的场景不适用于单 TC 归属；引用 id 的登记表存在性由 `check-test-registry.mjs` 校验）。
 - `tc: TC-<MOD>-<NNNN>`——单值；一个文件 = 一个用例编号。
-- `issue: [ISSUE-<MOD>-<NNNN>, ...]`（可选，WI7）——csv 多值；MOD 必须在前缀表内，但**不要求等于 `tc` 的 MOD**（issue 天然跨模块）。spec 头 issue 集合必须 ⊆ 该 TC 登记条目的 `issue` 集合（子集语义，登记表权威）；规则唯一表述见 `docs/guides/issue-linkage.md`。
+- `issue: [ISSUE-<MOD>-<NNNN>, ...]`（可选，WI7）——csv 多值；MOD 必须在前缀表内，但**不要求等于 `tc` 的 MOD**（issue 天然跨模块）。spec 头 issue 集合必须 ⊆ 该 TC 登记条目的 `issue` 集合（子集语义，登记表权威）；规则唯一表述见 `docs/architecture/issue-linkage.md`。
 
 ```ts
 // 正例（某 flux spec 首行起）
@@ -122,7 +122,7 @@ import ...
 
 - **登记表**：`docs/testing/test-cases.yaml`（手可读 YAML，条目按 id 排序，信封三键 `schema` / `tombstones` / `aliases` 显式写全）。
 - **投影**：`node tools/gen-test-index.mjs` 仍从 §5 的双源标注提取，生成 `docs/testing/test-index.json`（顶层 `{ _generated, unitTests: [{file, className, tc, feat}], fluxSpecs: [{file, tc, feat, issue}] }`；`className` 为 package 限定名，`issue` 恒为数组）。它是**生成投影**，不是身份来源；确定性输出（按文件路径排序、无时间戳），连续两次生成逐字节一致，支撑 `--check` 精确 diff。`_generated` 头携带 DO NOT EDIT 声明，**禁止手编辑**。
-- **对账**：`check-test-registry.mjs` 交叉校验登记表 ↔ 投影（见 §7）；`check-test-metadata.mjs` 校验注解协议与三态（见 `docs/guides/test-metadata.md`）。
+- **对账**：`check-test-registry.mjs` 交叉校验登记表 ↔ 投影（见 §7）；`check-test-metadata.mjs` 校验注解协议与三态（见 `docs/architecture/test-metadata.md`）。
 
 ## 7. 校验器：`tools/check-test-registry.mjs`
 
@@ -176,5 +176,5 @@ npm run alloc-test-case:self-test
 
 - 本规范、生成器与登记表工具只做**格式校验与登记一致性**：TC id 格式、MOD ∈ 前缀表、feat id 语法 + 前缀与 tc 模块一致性、issue 语法、重复键、登记表字段与交叉一致性。
 - **不做**覆盖率统计与缺口清单——属 `tools/check-feature-coverage.mjs`（三向对账）与 `tools/check-test-metadata.mjs`（注解三态）范围。
-- **不做**存量测试回溯、E2E 运行/录屏/报告、ISSUE 登记表与 issue 关联：存量回溯归 WI13（flux）/WI23–WI25（Java），运行为 WI10–WI13，issue 为 WI14/WI15。WI7 已交付注解协议与扫描器（`docs/guides/test-metadata.md`）。
+- **不做**存量测试回溯、E2E 运行/录屏/报告、ISSUE 登记表与 issue 关联：存量回溯归 WI13（flux）/WI23–WI25（Java），运行为 WI10–WI13，issue 为 WI14/WI15。WI7 已交付注解协议与扫描器（`docs/architecture/test-metadata.md`）。
 - 未标注（无注解、无 `_TC_` 标记、flux 无头）= 合法未登记状态，不是违规；已标注但引用不存在/已退役的 TC 才是违规。

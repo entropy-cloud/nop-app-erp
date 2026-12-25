@@ -92,7 +92,7 @@ canonical 顶层键序：`schema` → payload 键（保持既有顺序：`module
 | `docs/annotations/<mod>.annotations.yaml`（4 表） | `annotation-registry/v1` | `annotations` | `id` | 登记表 `tombstones`；账本为历史记录 | YAML | adopted |
 | `docs/context/doc-registry.yaml` | `doc-registry/v1` | `documents` | `id` | 登记表 `tombstones`；账本为历史记录 | YAML | adopted |
 | TC 登记表（WI6，`docs/testing/test-cases.yaml`） | `test-case-registry/v1` | `testCases` | `id` | 登记表 `tombstones` | YAML | adopted |
-| `docs/testing/test-exemptions.yaml`（WI7） | `test-exemption-registry/v1` | `exemptions` | `pattern` | — | YAML | excluded：非 ID 登记表（以文件路径/glob 为键，不引入 `EXEMPT-*` ID 族；schema 归 `docs/guides/test-metadata.md` §5） |
+| `docs/testing/test-exemptions.yaml`（WI7） | `test-exemption-registry/v1` | `exemptions` | `pattern` | — | YAML | excluded：非 ID 登记表（以文件路径/glob 为键，不引入 `EXEMPT-*` ID 族；schema 归 `docs/architecture/test-metadata.md` §5） |
 | UC/US crosswalk（WI9，`docs/testing/use-case-crosswalk.yaml`） | `use-case-crosswalk/v1` | `useCases`, `userStories` | `id` | 登记表 `tombstones` | YAML | adopted |
 | ISSUE 登记表（WI14，`docs/issues/<mod>.issues.yaml`） | `issue-registry/v1` | `issues` | `id` | 登记表 `tombstones` | YAML | adopted |
 | RUN 登记表（WI12，`docs/testing/e2e-runs/registry.yaml`） | `run-registry/v1` | `runs` | `id` | 登记表 `tombstones`（retire 走条目 `status: retired`，目录删除前置） | YAML | adopted |

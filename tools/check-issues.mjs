@@ -5,7 +5,7 @@
 // Spec: docs/issues/README.md（契约唯一表述）
 // Plan: docs/plans/knowledge-evidence-traceability/2026-12-22-1100-1-wi14-issue-registry.md
 // ID 规范: docs/context/id-namespaces.md（ISSUE 族 grammar 的唯一书写处；本工具经 parseSpecDoc 复用，不内嵌第二份 ISSUE 正则）
-// 信封: docs/guides/registry-schema.md / tools/lib/registry.mjs（issue-registry/v1，strict）
+// 信封: docs/architecture/registry-schema.md / tools/lib/registry.mjs（issue-registry/v1，strict）
 //
 // Decision（TC 引用校验挂载点）：TC `issue` 字段 → ISSUE 存在性校验**挂在本工具**（不在 check-test-registry）——
 // 存在性真相源是 ISSUE 登记表，由本工具拥有；check-test-registry 保持只校验语法。

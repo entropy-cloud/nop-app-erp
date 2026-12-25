@@ -47,7 +47,7 @@ const LEDGER_MODES = new Set(['yes', 'no', 'never']);
 const FEAT_STATUSES = new Set(['proposed', 'accepted', 'deprecated']);
 const LEDGER_SCHEMA = 'id-ledger/v1';
 const APPEND_ONLY_NOTE = 'append-only: written only by tools/check-id-lifecycle.mjs (--update union, --retire, --alias); never hand-edit and never delete entries';
-const STRICT = true; // WI2 Phase 4：23 份登记表已迁移，严格模式生效（docs/guides/registry-schema.md §5）。
+const STRICT = true; // WI2 Phase 4：23 份登记表已迁移，严格模式生效（docs/architecture/registry-schema.md §5）。
 
 class InputError extends Error {}
 

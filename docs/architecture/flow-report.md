@@ -3,7 +3,7 @@
 
 > 工具：`node tools/gen-flow-report.mjs`（缺省生成 / `--check` / `--self-test` / `--out <dir>`）
 > 计划：`docs/plans/2026-12-20-5-wi-f7-flow-report-projection.md`（roadmap WI-F7）
-> 前序：`docs/guides/feature-coverage.md`（覆盖 JSON schema）· `docs/guides/test-annotation.md`（test-index）· `docs/requirements/features/README.md`（登记表 schema）· proof 四态权威：kms 仓 fsm-proof-toolchain 设计文档（已随上游重组移除，现权威为 `docs/design/state-machine.md` <!-- doc-ref: example reason="历史/示例路径，目标已不存在" --> 与 `tools/check-state-machine-proofs.mjs`） §8
+> 前序：`docs/architecture/feature-coverage.md`（覆盖 JSON schema）· `docs/architecture/test-annotation.md`（test-index）· `docs/requirements/features/README.md`（登记表 schema）· proof 四态权威：kms 仓 fsm-proof-toolchain 设计文档（已随上游重组移除，现权威为 `docs/design/state-machine.md` <!-- doc-ref: example reason="历史/示例路径，目标已不存在" --> 与 `tools/check-state-machine-proofs.mjs`） §8
 
 本指南定义渲染投影层（roadmap WI-F7 checkbox 2/3/4）的输入面、产出形状、确定性约束、退出码语义与接线口径。生成器是既有机器事实的**渲染投影层**：不复刻登记表 schema 校验（WI-F1）、标注校验（WI-F2）、TC 格式校验（WI-F3）、三向对账（WI-F4）、proof 判定内核（vendor kernel）——它消费这些交付面并让人可浏览、可 diff、可评审。
 

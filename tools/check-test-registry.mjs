@@ -2,10 +2,10 @@
 // check-test-registry.mjs — TC 登记表校验器：信封/字段 schema、唯一性、owner/MOD、特性引用、
 // issue 语法、status 解析规则、test-index 交叉一致性、账本别名子集、report-only 覆盖缺口。
 //
-// Spec: docs/guides/test-annotation.md（§2 身份模型 / §7 校验器）
+// Spec: docs/architecture/test-annotation.md（§2 身份模型 / §7 校验器）
 // Plan: docs/plans/knowledge-evidence-traceability/2026-12-21-2135-1-wi6-test-case-registry.md Phase 2
 // ID 规范: docs/context/id-namespaces.md（族 grammar 的唯一书写处；本工具经 parseSpecDoc 复用，不内嵌第二份 TC 正则）
-// 信封: docs/guides/registry-schema.md / tools/lib/registry.mjs
+// 信封: docs/architecture/registry-schema.md / tools/lib/registry.mjs
 //
 // Usage:
 //   node tools/check-test-registry.mjs            # 校验（exit 0/1/2）

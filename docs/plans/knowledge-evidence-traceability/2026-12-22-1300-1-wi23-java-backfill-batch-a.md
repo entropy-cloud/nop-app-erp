@@ -8,7 +8,7 @@ verify: [test-metadata-strict, test-metadata, traceability, plan-status]
 # 2026-12-22-1300-1 WI23 Java 存量测试注解回溯 A
 
 > Source: `docs/roadmaps/knowledge-evidence-traceability-roadmap.md` WI23（fin/pur/sal/md/notify/common-service/common-test：每个测试类落 `@TestCase` + `@Feature` 或登记豁免，批末零 uncovered）
-> Related: `docs/guides/test-metadata.md`（WI7 注解协议）· `docs/testing/test-cases.yaml`（TC 登记表）· `tools/check-test-metadata.mjs`（三态扫描器）· `docs/testing/test-exemptions.yaml`
+> Related: `docs/architecture/test-metadata.md`（WI7 注解协议）· `docs/testing/test-cases.yaml`（TC 登记表）· `tools/check-test-metadata.mjs`（三态扫描器）· `docs/testing/test-exemptions.yaml`
 
 ## Current Baseline
 
@@ -33,7 +33,7 @@ verify: [test-metadata-strict, test-metadata, traceability, plan-status]
 ## Task Route
 
 - Type: `implementation-only change`（纯注解 + 登记表）
-- Owner Docs: `docs/guides/test-metadata.md` · `docs/testing/test-cases.yaml` · `docs/testing/test-exemptions.yaml`
+- Owner Docs: `docs/architecture/test-metadata.md` · `docs/testing/test-cases.yaml` · `docs/testing/test-exemptions.yaml`
 - Skill Selection Basis: 无匹配技能；`Skill: none`。
 
 ## Infrastructure And Config Prereqs

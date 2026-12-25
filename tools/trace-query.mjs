@@ -3,7 +3,7 @@
 //
 // Plan: docs/plans/knowledge-evidence-traceability/2026-12-22-1340-1-wi16-trace-query-gate.md（Decision 1/2/3）
 // Spec: docs/roadmaps/knowledge-evidence-traceability-roadmap.md §M5 WI16 · docs/context/id-namespaces.md（族语法唯一表述）
-// Related: docs/guides/feature-coverage.md（owner）· docs/guides/issue-linkage.md §3/§4 · docs/issues/README.md
+// Related: docs/architecture/feature-coverage.md（owner）· docs/architecture/issue-linkage.md §3/§4 · docs/issues/README.md
 //
 // Usage:
 //   node tools/trace-query.mjs --id <ID>            # 按 ID 查邻域（FEAT/TC/ISSUE/RUN/DOC/UC/US）

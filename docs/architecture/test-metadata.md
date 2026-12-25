@@ -2,13 +2,13 @@
 
 > Last Reviewed: 2026-12-21
 > 权威：本文件是 WI7 测试元数据**注解协议**的 owner doc：注解形状与放置、源码提取协议、逐文件三态口径、豁免登记表政策、扫描器 `tools/check-test-metadata.mjs` 的用法与退出码、批次回溯方法，以及与 WI13/WI23–WI25 的边界。
-> 相关：`docs/guides/test-annotation.md`（TC 身份模型与登记表）· `docs/context/id-namespaces.md`（TC/FEAT/ISSUE 族 grammar 的唯一规范面）· `docs/testing/test-cases.yaml`（TC 唯一分配面）· `docs/testing/test-exemptions.yaml`（豁免面）· `docs/guides/registry-schema.md`（登记表信封/kind 表）
+> 相关：`docs/architecture/test-annotation.md`（TC 身份模型与登记表）· `docs/context/id-namespaces.md`（TC/FEAT/ISSUE 族 grammar 的唯一规范面）· `docs/testing/test-cases.yaml`（TC 唯一分配面）· `docs/testing/test-exemptions.yaml`（豁免面）· `docs/architecture/registry-schema.md`（登记表信封/kind 表）
 > 来源：`docs/roadmaps/knowledge-evidence-traceability-roadmap.md` §M3 WI7；计划 `docs/plans/knowledge-evidence-traceability/2026-12-21-2228-1-wi7-test-metadata-protocol.md`
 > 边界：存量回溯不在本协议交付内——flux 归 WI13，Java 归 WI23–WI25。本协议只定义「怎么写、怎么扫、怎么证明」。
 
 ## 1. 范围与身份模型
 
-- **身份只在登记表分配**：`docs/testing/test-cases.yaml` 是 TC 的唯一分配面（新编号先 `node tools/alloc-test-case.mjs`）。`@TestCase`、`@Feature`、`@CoversIssue` 与 flux 头 `tc:`/`feat:`/`issue:` 只承载**引用**，不得自造 id（`docs/guides/test-annotation.md` §2）。
+- **身份只在登记表分配**：`docs/testing/test-cases.yaml` 是 TC 的唯一分配面（新编号先 `node tools/alloc-test-case.mjs`）。`@TestCase`、`@Feature`、`@CoversIssue` 与 flux 头 `tc:`/`feat:`/`issue:` 只承载**引用**，不得自造 id（`docs/architecture/test-annotation.md` §2）。
 - 简单测试（单元/集成类、flux spec）在代码内注解即可；需要外部视角与人反复测的复杂用例文档归 WI8。
 - 注解是纯元数据：Java 侧 `@Retention(SOURCE)`，flux 侧纯注释，对运行时零语义影响。
 - 本协议**不**要求存量测试已注解；未注解的测试是合法状态，只是被扫描器如实计入 `uncovered`（C5）。
@@ -57,7 +57,7 @@ public class OrderSubmitTest { ... }
 
 ## 4. flux 文件头：`issue:` 键
 
-文件第 1 行起、首个 `import` 之前的注释块（沿用 `docs/guides/test-annotation.md` §4）：
+文件第 1 行起、首个 `import` 之前的注释块（沿用 `docs/architecture/test-annotation.md` §4）：
 
 - `feat: [...]` 与 `tc: ...`：必填（有任一键时）。
 - `issue: [ISSUE-<MOD>-<NNNN>, ...]`：**可选、多值、csv 方括号**；MOD 必须在前缀表内，但**不要求等于 tc 的 MOD**（issue 可跨模块）。
@@ -89,7 +89,7 @@ ISSUE 登记表由 WI14 交付；在此之前 `issue:` 与 `@CoversIssue` 只校
 
 ## 6. 豁免登记表
 
-`docs/testing/test-exemptions.yaml`（`schema: test-exemption-registry/v1`）：以**仓库根相对路径/glob 为键**，不引入 `EXEMPT-*` ID 族（`docs/guides/registry-schema.md` kind 表登记为 `excluded`）。
+`docs/testing/test-exemptions.yaml`（`schema: test-exemption-registry/v1`）：以**仓库根相对路径/glob 为键**，不引入 `EXEMPT-*` ID 族（`docs/architecture/registry-schema.md` kind 表登记为 `excluded`）。
 
 | 字段 | 必填 | 规则 |
 |---|---|---|

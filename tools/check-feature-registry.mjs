@@ -2,7 +2,7 @@
 // check-feature-registry.mjs — WI-F1 登记表校验器（ID 格式 / 全局唯一 / owner-doc / status / 前缀 / schema）。
 //
 // Plan: docs/plans/2026-12-20-1-wi-f1-feature-registry.md Phase 3
-// Envelope: docs/guides/registry-schema.md（结构校验归 tools/lib/registry.mjs；本工具只保特性语义）
+// Envelope: docs/architecture/registry-schema.md（结构校验归 tools/lib/registry.mjs；本工具只保特性语义）
 // Usage:
 //   node tools/check-feature-registry.mjs              # 校验 docs/requirements/features/*.features.yaml
 //   node tools/check-feature-registry.mjs --adjudication
@@ -25,7 +25,7 @@ const PREFIX_DOC = 'docs/context/feature-module-prefixes.md';
 const CANDIDATES_DOC = 'docs/requirements/features/_candidates.md';
 const ADJUDICATION_DOC = 'docs/requirements/features/_adjudication.yaml';
 const KIND = 'feature-registry';
-const STRICT = true; // WI2 Phase 4：23 份登记表已迁移，严格模式生效（docs/guides/registry-schema.md §5）。
+const STRICT = true; // WI2 Phase 4：23 份登记表已迁移，严格模式生效（docs/architecture/registry-schema.md §5）。
 const STATUSES = new Set(['proposed', 'accepted', 'deprecated']);
 const REQUIRED_FIELDS = ['id', 'title', 'status', 'owner-doc', 'acceptance'];
 // WI4 裁决账本（schema 归 docs/requirements/features/README.md §5；非 ID 登记表，不套信封）

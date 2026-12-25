@@ -8,7 +8,7 @@ verify: [test-metadata, test-metadata-self-test, test-index, traceability, plan-
 # 2026-12-21-2228-1 WI7 简单测试注记协议与工具
 
 > Source: `docs/roadmaps/knowledge-evidence-traceability-roadmap.md` §M3 WI7（Java 侧 `@Feature`/`@TestCase`/`@CoversIssue`（共享注解放 module-common-test），flux 侧文件头 `feat:`/`tc:`/`issue:`；扫描器校验登记存在性与前缀一致；存量回溯已拆出：flux 归 WI13，Java 归 WI23–WI25）
-> Related: `docs/guides/test-annotation.md`（owner）· `docs/context/id-namespaces.md`（TC/FEAT/ISSUE 族）· `docs/guides/registry-schema.md` · `docs/testing/test-cases.yaml`（WI6）· `docs/guides/feature-coverage.md` · `docs/age-guides/plan-authoring-and-execution.md`
+> Related: `docs/architecture/test-annotation.md`（owner）· `docs/context/id-namespaces.md`（TC/FEAT/ISSUE 族）· `docs/architecture/registry-schema.md` · `docs/testing/test-cases.yaml`（WI6）· `docs/architecture/feature-coverage.md` · `docs/age-guides/plan-authoring-and-execution.md`
 
 ## Current Baseline
 
@@ -28,7 +28,7 @@ verify: [test-metadata, test-metadata-self-test, test-index, traceability, plan-
 - 在 `module-common-test` 定义 `@Feature`（可重复）、`@TestCase`（单值）、`@CoversIssue`（可重复）及其容器注解，`@Retention(SOURCE)`。
 - `tools/gen-test-index.mjs`：flux 头支持可选 `issue:`（多值），test-index 条目增加 `issue` 字段；Java `unitTests` 同时从 `@TestCase` 注解提取（`_TC_` 类名为 legacy，两者冲突即错误）。
 - 新建 `tools/check-test-metadata.mjs`：扫描 Java 注解与 flux 头，校验形状/登记存在性/MOD 前缀一致/重复/豁免冲突，并按文件输出 `annotated | exempt | uncovered` 三态；缺省 report-only（C4/C5），`--strict` 用于最终零缺口证明，`--paths` 用于批次证明。
-- 新建 `docs/testing/test-exemptions.yaml`（路径/glob 键，不引入新 ID 族）与 `docs/guides/test-metadata.md`。
+- 新建 `docs/testing/test-exemptions.yaml`（路径/glob 键，不引入新 ID 族）与 `docs/architecture/test-metadata.md`。
 - 接入 `package.json`；roadmap 拆分产生的 WI23–25 由 `check-id-lifecycle --update` 写入账本；全量聚合 exit 0。
 
 ### Decision 1 — 注解只承载"引用"，TC 编号仍只由登记表分配
@@ -75,14 +75,14 @@ WI7 不再承担存量回溯（草案审查裁定：与 WI13 重复、且 854 �
 ## Task Route
 
 - Type: `implementation-only change`（注解定义 + 测试元数据扫描工具 + 豁免登记表 + 文档；不改运行时行为）
-- Owner Docs: `docs/guides/test-annotation.md` · `docs/guides/test-metadata.md`（新建）· `docs/context/id-namespaces.md` · `docs/testing/index.md` · `docs/guides/registry-schema.md`
+- Owner Docs: `docs/architecture/test-annotation.md` · `docs/architecture/test-metadata.md`（新建）· `docs/context/id-namespaces.md` · `docs/testing/index.md` · `docs/architecture/registry-schema.md`
 - Skill Selection Basis: 本会话 skill 目录（computer-use / dsh-doc / dsh-upgrade-plugin / git / grillme / office / official-plugins / personalized-pages）无测试注记方法；Nop 后端开发 skill 不在本会话目录。实现阶段 `Skill: none`；交付提交阶段 `Skill: git`。
 
 ## Infrastructure And Config Prereqs
 
 - Node.js + `tools/vendor/js-yaml.mjs`；Java 17 编译链（nop-ib 或 Maven）。
 - 编译检查：`~/nop-ib/bin/ib-run check --paths module-common-test/src/main/java/app/erp/common/test/annotation --json`；服务不可达时回退 `mvn -q -pl module-common-test test-compile -DskipTests` 并记录理由。
-- 回滚：`git checkout -- package.json docs/guides/test-annotation.md docs/context/id-namespaces.md docs/guides/registry-schema.md docs/testing/index.md docs/testing/test-index.json docs/context/doc-registry.yaml docs/logs/2026/12-21.md` 并删除注解定义、`check-test-metadata.mjs`、`test-exemptions.yaml`、`test-metadata.md`（该文档登记为 `DOC-0369` 并已入账本；账本 append-only，条目去留单独裁定，不随文档回滚）。
+- 回滚：`git checkout -- package.json docs/architecture/test-annotation.md docs/context/id-namespaces.md docs/architecture/registry-schema.md docs/testing/index.md docs/testing/test-index.json docs/context/doc-registry.yaml docs/logs/2026/12-21.md` 并删除注解定义、`check-test-metadata.mjs`、`test-exemptions.yaml`、`test-metadata.md`（该文档登记为 `DOC-0369` 并已入账本；账本 append-only，条目去留单独裁定，不随文档回滚）。
 
 ## Phase 1 — 注解类型与 test-index 扩展
 
@@ -91,7 +91,7 @@ Skill: none
 
 - [x] Add: 5 个注解类型（Decision 2），javadoc 说明，`@Retention(SOURCE)`/`@Target(TYPE)`。
 - [x] Add: `gen-test-index.mjs` 解析 flux `issue:` 键并输出 `issue: []`（复用其导出的 `parseFluxHeader`，不另写解析器）；Java `unitTests` 同时从 `@TestCase`/`@Feature` 提取为 `{file, className, tc, feat:[...]}`（`check-feature-coverage.mjs:130` 消费 `unitTests[].feat`）；`scanUnitTests` 的路径过滤从 `/module-/` 扩到 `app-erp-all`。
-- [x] Decision: Java 提取协议写死：注解值只接受字符串字面量（常量/数组/表达式 = 结构错误）；`className` = 源文件 package + 顶层类名；`@Nested` 内部类归外层 TC；`_TC_`-only 为 legacy 合法（报告计数）、两者并存时必须一致（不一致 exit 1）、都没但有测试方法 = uncovered；同一 TC 出现在多文件 = exit 1；`@Feature` 集合必须等于登记表该 TC 的 `features`（与 flux 同规则）。决策记录于 `docs/guides/test-metadata.md` §10。
+- [x] Decision: Java 提取协议写死：注解值只接受字符串字面量（常量/数组/表达式 = 结构错误）；`className` = 源文件 package + 顶层类名；`@Nested` 内部类归外层 TC；`_TC_`-only 为 legacy 合法（报告计数）、两者并存时必须一致（不一致 exit 1）、都没但有测试方法 = uncovered；同一 TC 出现在多文件 = exit 1；`@Feature` 集合必须等于登记表该 TC 的 `features`（与 flux 同规则）。决策记录于 `docs/architecture/test-metadata.md` §10。
 - [x] Proof: `npm run check:test-index` exit 0（再生成幂等）；nop-ib/Maven 编译 module-common-test exit 0；`node tools/gen-test-index.mjs --self-test` exit 0。
 
 Exit Criteria:
@@ -101,7 +101,7 @@ Exit Criteria:
 
 ## Phase 2 — 扫描器、豁免登记表与文档
 
-Targets: `tools/check-test-metadata.mjs`, `docs/testing/test-exemptions.yaml`, `docs/guides/test-metadata.md`, `docs/guides/test-annotation.md`, `docs/context/id-namespaces.md`, `docs/testing/index.md`, `docs/guides/registry-schema.md`, `package.json`
+Targets: `tools/check-test-metadata.mjs`, `docs/testing/test-exemptions.yaml`, `docs/architecture/test-metadata.md`, `docs/architecture/test-annotation.md`, `docs/context/id-namespaces.md`, `docs/testing/index.md`, `docs/architecture/registry-schema.md`, `package.json`
 Skill: none
 
 - [x] Add: `check-test-metadata.mjs`（Decision 3/5）：Java 注解与 flux 头扫描、三态分类、登记存在性（复用 `check-id-lifecycle.mjs` 的 `parseSpecDoc`/`parsePrefixes` 与登记表读取，不复制第三份正则）、前缀一致、重复、豁免展开与冲突、`--report`（缺省）/`--strict`/`--paths`/`--json`/`--self-test`。
@@ -171,7 +171,7 @@ Exit Criteria:
 
 ## Verification
 
-- payload d8f9ff894cab036c31831c3235a64a892e68dbbce675f0582aaafdc51c421b81 base=897bc85e59acb7eaca00023b683c33af86c4bc80 paths=["docs/context/doc-registry.yaml","docs/context/id-ledger.json","docs/context/id-namespaces.md","docs/guides/registry-schema.md","docs/guides/test-annotation.md","docs/guides/test-metadata.md","docs/logs/2026/12-21.md","docs/plans/knowledge-evidence-traceability/2026-12-21-2228-1-wi7-test-metadata-protocol.md","docs/roadmaps/knowledge-evidence-traceability-roadmap.md","docs/testing/index.md","docs/testing/test-exemptions.yaml","docs/testing/test-index.json","module-common-test/src/main/java/app/erp/common/test/annotation/CoversIssue.java","module-common-test/src/main/java/app/erp/common/test/annotation/Feature.java","module-common-test/src/main/java/app/erp/common/test/annotation/TestCase.java","package.json","tools/check-test-metadata.mjs","tools/gen-test-index.mjs"]
+- payload d8f9ff894cab036c31831c3235a64a892e68dbbce675f0582aaafdc51c421b81 base=897bc85e59acb7eaca00023b683c33af86c4bc80 paths=["docs/context/doc-registry.yaml","docs/context/id-ledger.json","docs/context/id-namespaces.md","docs/architecture/registry-schema.md","docs/architecture/test-annotation.md","docs/architecture/test-metadata.md","docs/logs/2026/12-21.md","docs/plans/knowledge-evidence-traceability/2026-12-21-2228-1-wi7-test-metadata-protocol.md","docs/roadmaps/knowledge-evidence-traceability-roadmap.md","docs/testing/index.md","docs/testing/test-exemptions.yaml","docs/testing/test-index.json","module-common-test/src/main/java/app/erp/common/test/annotation/CoversIssue.java","module-common-test/src/main/java/app/erp/common/test/annotation/Feature.java","module-common-test/src/main/java/app/erp/common/test/annotation/TestCase.java","package.json","tools/check-test-metadata.mjs","tools/gen-test-index.mjs"]
 - pass test-metadata 20261221T2328 exit=0 payload=d8f9ff894cab036c31831c3235a64a892e68dbbce675f0582aaafdc51c421b81
 - pass test-metadata-self-test 20261221T2328 exit=0 payload=d8f9ff894cab036c31831c3235a64a892e68dbbce675f0582aaafdc51c421b81
 - pass test-index 20261221T2328 exit=0 payload=d8f9ff894cab036c31831c3235a64a892e68dbbce675f0582aaafdc51c421b81

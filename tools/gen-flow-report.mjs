@@ -2,7 +2,7 @@
 // gen-flow-report.mjs — WI-F7 业务流程渲染投影生成器：静态 HTML（内联零依赖 SVG）+ markdown 视图。
 //
 // Plan: docs/plans/2026-12-20-5-wi-f7-flow-report-projection.md Phase 2/3
-// Spec: docs/guides/flow-report.md
+// Spec: docs/architecture/flow-report.md
 // Usage:
 //   node tools/gen-flow-report.mjs            # 生成/覆写 docs/generated/flow-report/ + state-machines/README.md
 //   node tools/gen-flow-report.mjs --check    # 重算 + 与磁盘逐字节 diff，不一致非零退出（手编辑/漏再生检测）
@@ -452,7 +452,7 @@ function buildReadmeMd(models, proofByFile, proofSummary, beanModuleMap, headerM
   lines.push('');
   lines.push('本 README 为 `tools/gen-flow-report.mjs` 全生成投影（DO NOT EDIT）：承载模型机械事实；');
   lines.push('业务语义叙述（含残余值裁定等 prose）以 `docs/design/*/state-machine.md` owner 设计文档为手写权威，');
-  lines.push('禁止把生成 md 手抄回 design（分工见 `docs/guides/flow-report.md`）。');
+  lines.push('禁止把生成 md 手抄回 design（分工见 `docs/architecture/flow-report.md`）。');
   lines.push('');
   const hand = models.filter((m) => m.handwritten);
   const gen = models.filter((m) => !m.handwritten);

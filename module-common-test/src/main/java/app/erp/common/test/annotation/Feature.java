@@ -14,7 +14,7 @@ import java.lang.annotation.Target;
  * <p>集合必须等于登记表 {@code docs/testing/test-cases.yaml} 中该 TC 的 {@code features}（双向一致，
  * 与 flux spec 头 {@code feat:} 同规则）；各 id 的 MOD 必须等于 {@code @TestCase} 的 MOD。
  *
- * <p>协议（owner doc {@code docs/guides/test-metadata.md}）：值只接受字符串字面量；容器注解
+ * <p>协议（owner doc {@code docs/architecture/test-metadata.md}）：值只接受字符串字面量；容器注解
  * {@link Feature.List} 由编译器在重复时自动合成。
  *
  * <p>保留策略 {@link RetentionPolicy#SOURCE}：纯元数据，不进入字节码与运行时。

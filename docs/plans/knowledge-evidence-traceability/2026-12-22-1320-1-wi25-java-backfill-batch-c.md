@@ -8,7 +8,7 @@ verify: [test-metadata-strict, test-metadata, traceability, plan-status]
 # 2026-12-22-1320-1 WI25 Java 存量测试注解回溯 C + 零缺口收口
 
 > Source: `docs/roadmaps/knowledge-evidence-traceability-roadmap.md` WI25（app-erp-all/prj/ct/mnt/cs/drp/log/b2b：口径同 WI23，并以严格模式证明全体测试有 TC 或豁免）
-> Related: `docs/guides/test-metadata.md` · `docs/testing/test-cases.yaml` · `docs/testing/test-exemptions.yaml`
+> Related: `docs/architecture/test-metadata.md` · `docs/testing/test-cases.yaml` · `docs/testing/test-exemptions.yaml`
 
 ## Current Baseline
 
@@ -26,7 +26,7 @@ verify: [test-metadata-strict, test-metadata, traceability, plan-status]
 ## Task Route
 
 - Type: `implementation-only change`
-- Owner Docs: `docs/guides/test-metadata.md`
+- Owner Docs: `docs/architecture/test-metadata.md`
 - Skill Selection Basis: `Skill: none`。
 
 ## Phase 1 — app-erp-all + prj + ct + mnt + cs + drp + log + b2b

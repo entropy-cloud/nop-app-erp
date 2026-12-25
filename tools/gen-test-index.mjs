@@ -2,13 +2,13 @@
 // gen-test-index.mjs — WI-F3 标注即登记生成器：从测试标注提取生成 docs/testing/test-index.json。
 //
 // Plan: docs/plans/knowledge-evidence-traceability/2026-12-21-2228-1-wi7-test-metadata-protocol.md Phase 1
-// Spec: docs/guides/test-annotation.md（身份模型）/ docs/guides/test-metadata.md（注解协议）
+// Spec: docs/architecture/test-annotation.md（身份模型）/ docs/architecture/test-metadata.md（注解协议）
 // Usage:
 //   node tools/gen-test-index.mjs            # 生成/覆写 docs/testing/test-index.json（确定性输出）
 //   node tools/gen-test-index.mjs --check    # 重算 + 与磁盘精确 diff，不一致非零退出（手编辑检测）
 //   node tools/gen-test-index.mjs --self-test# 故障注入自检（内嵌 fixture，不落盘）
 //
-// 扫描面（成文于 docs/guides/test-annotation.md §5）：
+// 扫描面（成文于 docs/architecture/test-annotation.md §5）：
 //   源 A：全仓 module-*/**/src/test/java/**/*.java + app-erp-all/src/test/java/**/*.java
 //     —— @TestCase/@Feature 注解（WI7）与 `_TC_` 类名约定（legacy）双载体：
 //     无任何载体 = 未登记合法状态，不入索引不校验；
@@ -330,7 +330,7 @@ export function extractJavaAnnotations(text) {
 // ---------------- 投影（纯函数：源文件文本 → 索引条目 + 违规） ----------------
 
 // Java 源 [{file, text}] → { entries, violations }。
-// 协议（docs/guides/test-metadata.md）：@TestCase 单值；@Feature ≥1 且 MOD 一致；_TC_ 为 legacy，
+// 协议（docs/architecture/test-metadata.md）：@TestCase 单值；@Feature ≥1 且 MOD 一致；_TC_ 为 legacy，
 // 与 @TestCase 并存必须一致；同一 TC 不得跨文件重复。
 export function buildUnitEntries(sources) {
   const entries = [];
@@ -448,7 +448,7 @@ async function listFluxSources() {
 export function renderIndex(unitTests, fluxSpecs) {
   const sorted = (arr, key) => arr.slice().sort((a, b) => (a[key] < b[key] ? -1 : a[key] > b[key] ? 1 : 0));
   const doc = {
-    _generated: 'DO NOT EDIT — 生成物，手编辑将被 --check 拒绝。再生成：node tools/gen-test-index.mjs（spec 见 docs/guides/test-annotation.md）',
+    _generated: 'DO NOT EDIT — 生成物，手编辑将被 --check 拒绝。再生成：node tools/gen-test-index.mjs（spec 见 docs/architecture/test-annotation.md）',
     unitTests: sorted(unitTests, 'file'),
     fluxSpecs: sorted(fluxSpecs, 'file'),
   };

@@ -25,7 +25,7 @@
 
 - [x] 选定实现标记位：xbiz action / xmeta 字段 / ORM entity 的扩展属性 `featId="SAL-ORDER-001"`（复用 Nop ext-prop 机制，不侵入 schema 主干）（执行裁定 2026-12-20：锚定 xbiz 节点，名字空间形式 `feat:featId`；ORM entity / xmeta 字段两备选被否，见 `docs/plans/2026-12-20-2-wi-f2-implementation-markers.md` Phase 1）
 - [x] 在 3 个试点模块（sal/inv/fin）的 xbiz 标注 featId，验证 codegen 无损（sal/inv/fin 手维护 xbiz 73 个标注；`_` 生成文件零触碰、构建零漂移）
-- [x] 制定标注规范写入 `docs/guides/feature-annotation.md`
+- [x] 制定标注规范写入 `docs/architecture/feature-annotation.md`
 
 **Decision**: 用 Nop 现成的可扩展元数据机制（ext props）而非新建注解文件——标注与被标注物同文件同生命周期，避免平行登记漂移。
 
@@ -75,7 +75,7 @@
 
 - [x] 状态转移/业务流以 `.fsm.xml` / `task.xml` 模型文件承载（**已完成落地**：`state-machines/` + `check-state-machine-proofs.mjs`，107 模型）
 - [x] 生成器 `tools/gen-flow-report.mjs`：从 .fsm.xml/.task.xml + 特性登记表 + 覆盖 JSON **静态生成**可浏览 HTML 报告（状态图 SVG + 特性覆盖矩阵 + 校验结果），输出 `docs/generated/flow-report/`
-- [x] markdown 视图生成器（README/设计文档中的状态表由模型生成，禁止手编辑，文件头加"生成物"标注）（执行裁定：design 文档不改写，生成 md 独立成面，见 docs/guides/flow-report.md）
+- [x] markdown 视图生成器（README/设计文档中的状态表由模型生成，禁止手编辑，文件头加"生成物"标注）（执行裁定：design 文档不改写，生成 md 独立成面，见 docs/architecture/flow-report.md）
 - [x] CI 接线：模型变更 → 重跑校验 + 重生成报告
 
 **Decision（渲染策略斟酌）**：选**模型文件为 SSOT + 静态生成 HTML/MD 投影**，不选"在线服务"也不选"手写 markdown"：

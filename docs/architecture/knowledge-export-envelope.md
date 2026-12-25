@@ -4,13 +4,13 @@
 > Owner: 本文档是 `knowledge-export/v1` 信封 schema 的**唯一表述**：信封字段、canonical 序列化规则、anchors 语义、typed links 封闭词表、与 KMS `knowledge-report-v1` 四通道的映射与 adapter 声明。
 > 来源：`docs/roadmaps/knowledge-evidence-traceability-roadmap.md` §M6 WI18（计划 `docs/plans/knowledge-evidence-traceability/2026-12-22-1120-1-wi18-kms-export-envelope.md`）。
 > 工具承载：`tools/export-knowledge.mjs`（`node tools/export-knowledge.mjs{,--check,--self-test}`；`npm run export:knowledge{,:self-test}` · `npm run check:knowledge-export` 接入 `check:traceability`）。
-> 相关：`docs/architecture/ai-annotation-protocol.md`（ANN 登记面 owner）· `docs/context/id-namespaces.md`（ID 族语法唯一表述）· `docs/guides/registry-schema.md`（登记表信封与 C6 只读边界）· `../nop-app-kms/docs/design/knowledge-surface-epistemics.md` §4.3/§4.4（canonical 口径与具名 adapter 规则）。
+> 相关：`docs/architecture/ai-annotation-protocol.md`（ANN 登记面 owner）· `docs/context/id-namespaces.md`（ID 族语法唯一表述）· `docs/architecture/registry-schema.md`（登记表信封与 C6 只读边界）· `../nop-app-kms/docs/design/knowledge-surface-epistemics.md` §4.3/§4.4（canonical 口径与具名 adapter 规则）。
 
 ## 1. 范围与裁定
 
 本信封把 ERP 六族登记面（FEAT / TC / ISSUE / RUN / ANN / DOC）投影为自描述知识对象：每个对象携带 schema 版本、source commit、provenance、content hash、anchors 与 typed links，使 KMS 侧无需理解 ERP 登记表格式即可校验对象完整性。
 
-- **导出物落本仓** `docs/generated/knowledge-export/`（六族 JSON + `manifest.json`）。C6 跨仓边界（`docs/guides/registry-schema.md` §C6）：ERP 不写 KMS 仓；KMS 侧 `analyzed/erp-knowledge/` 的摄取由 WI19 在 KMS 仓落地。KMS 是只读消费方。
+- **导出物落本仓** `docs/generated/knowledge-export/`（六族 JSON + `manifest.json`）。C6 跨仓边界（`docs/architecture/registry-schema.md` §C6）：ERP 不写 KMS 仓；KMS 侧 `analyzed/erp-knowledge/` 的摄取由 WI19 在 KMS 仓落地。KMS 是只读消费方。
 - **投影不改真相**：信封对象是登记面的只读投影；登记表仍是各族的唯一真相源。导出物是生成物（手编辑将被 `--check` 的 byte-drift 检查拒绝）。
 - **dangling link 是结构违规**（exit 1）：typed link 的目标必须可解析（目标族已登记）；悬空引用不允许进入导出物。
 

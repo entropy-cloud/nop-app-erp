@@ -8,7 +8,7 @@ verify: [test-metadata-strict, test-metadata, traceability, plan-status]
 # 2026-12-22-1310-1 WI24 Java 存量测试注解回溯 B
 
 > Source: `docs/roadmaps/knowledge-evidence-traceability-roadmap.md` WI24（mfg/inv/ast/hr/qa/crm/aps：口径同 WI23）
-> Related: `docs/plans/knowledge-evidence-traceability/2026-12-22-1300-1-wi23-java-backfill-batch-a.md`（WI23 同口径范本）· `docs/guides/test-metadata.md` · `docs/testing/test-cases.yaml`
+> Related: `docs/plans/knowledge-evidence-traceability/2026-12-22-1300-1-wi23-java-backfill-batch-a.md`（WI23 同口径范本）· `docs/architecture/test-metadata.md` · `docs/testing/test-cases.yaml`
 
 ## Current Baseline
 
@@ -31,7 +31,7 @@ verify: [test-metadata-strict, test-metadata, traceability, plan-status]
 ## Task Route
 
 - Type: `implementation-only change`（纯注解 + 登记表）
-- Owner Docs: `docs/guides/test-metadata.md`
+- Owner Docs: `docs/architecture/test-metadata.md`
 - Skill Selection Basis: `Skill: none`。
 
 ## Phase 1 — mfg 53 + inv 49 + ast 43 + hr 39 + qa 35 + crm 32 + aps 19

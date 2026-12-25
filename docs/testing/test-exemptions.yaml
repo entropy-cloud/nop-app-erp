@@ -1,5 +1,5 @@
 # 测试注解豁免登记表（WI7）
-# 规范：docs/guides/test-metadata.md §5 · 扫描器：tools/check-test-metadata.mjs
+# 规范：docs/architecture/test-metadata.md §5 · 扫描器：tools/check-test-metadata.mjs
 # 条目以仓库根相对路径 / glob 为键，不引入 EXEMPT-* ID 族：
 #   - pattern:          仓库根相对 glob（如 module-finance/erp-fin-service/**）
 #   - reason:           为什么暂不能注解（可验证的事实，不是「历史遗留」）

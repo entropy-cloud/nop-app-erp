@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // check-use-case-refs.mjs — WI9 UC/US 关系登记表（crosswalk）与活引用完整性门禁。
 //
-// Spec: docs/context/id-namespaces.md（UC/US 族）· docs/guides/registry-schema.md §6（use-case-crosswalk/v1）
+// Spec: docs/context/id-namespaces.md（UC/US 族）· docs/architecture/registry-schema.md §6（use-case-crosswalk/v1）
 // Plan: docs/plans/knowledge-evidence-traceability/2026-12-22-0700-1-wi9-use-case-crosswalk.md
 // Usage:
 //   node tools/check-use-case-refs.mjs              # 校验（exit 0/1/2）

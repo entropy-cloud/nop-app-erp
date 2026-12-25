@@ -44,7 +44,7 @@ verify: [ai-annotation-check, ai-annotation-self-test, traceability-regression, 
 ## Task Route
 
 - Type: `implementation-only change`（一篇架构规范 + 一份 YAML 登记 + 一个 Node 校验脚本 + 注记种子文件 + package.json hunk + roadmap tick；不改 Java、不改契约/页面行为、零运行时语义变化）
-- Owner Docs: `docs/roadmaps/feature-traceability-model-governance-roadmap.md`（§1 WI-F8 范围 + §1 Decision 分工边界）；`docs/context/feature-module-prefixes.md` + `docs/requirements/features/README.md`（锚点格式权威）；`docs/guides/feature-annotation.md`（WI-F2 锚点语法先例）；`docs/guides/flow-report.md`（fsm 投影面）；`docs/age-guides/doc-organization.md`（`docs/references/` 与 `docs/annotations/` 放置裁定依据）；`docs/context/project-context.md`（验证命令基线）
+- Owner Docs: `docs/roadmaps/feature-traceability-model-governance-roadmap.md`（§1 WI-F8 范围 + §1 Decision 分工边界）；`docs/context/feature-module-prefixes.md` + `docs/requirements/features/README.md`（锚点格式权威）；`docs/architecture/feature-annotation.md`（WI-F2 锚点语法先例）；`docs/architecture/flow-report.md`（fsm 投影面）；`docs/age-guides/doc-organization.md`（`docs/references/` 与 `docs/annotations/` 放置裁定依据）；`docs/context/project-context.md`（验证命令基线）
 - Skill Selection Basis: 本仓 `.agents/skills/` 仅 nop-git / nop-grillme；起草无匹配技能，Skill: none（执行/收口涉及提交时加载 Skill: git）
 
 ## Infrastructure And Config Prereqs
@@ -73,7 +73,7 @@ Exit Criteria:
 
 ## Phase 2 — ID 锚定校验器 + xdef 登记 + 接线（tools/check-ai-annotations.mjs）
 
-Targets: `tools/check-ai-annotations.mjs`、`docs/references/xdef-annotations.yaml`、root `package.json`（scripts 三处 hunk）、`docs/guides/README.md`（引用行）
+Targets: `tools/check-ai-annotations.mjs`、`docs/references/xdef-annotations.yaml`、root `package.json`（scripts 三处 hunk）、`docs/age-guides/README.md`（引用行）
 Skill: none
 
 - [x] Add: `tools/check-ai-annotations.mjs`（风格对齐 WI-F4 `check-feature-coverage.mjs`：脚本头注释输入面与规则、零新增依赖、受限手写解析、js-yaml 仅用于 YAML 面）：
@@ -151,7 +151,7 @@ Exit Criteria:
   - `KMS_TOOLS_DIR=<kms proof-completion worktree>/tools npm run check:traceability` exit 0（聚合链 8 段全绿：feature-registry / feat-annotations / test-index / feature-coverage / proof-kernel-sync 5/5 字节一致 / state-machine-proofs:self-test / flow-report / ai-annotations:self-test）；各段单独实测均 exit 0；注记：缺省 `KMS_TOOLS_DIR`（kms 主 checkout）kernel-sync 段 DRIFT exit 1 为同步门设计行为（kms main 已前移至 M-K5 3dc9860，vendor 对账权威在 proof-completion worktree，沿 WI-F7 先例）；`git status` 零触碰 docs/design / fsm 模型 / 登记表 / xbiz / flux spec / vendor kernel
 - pass plan-status f8-exec-20261220-1 exit=0 payload=4f074af8b474c2e3a12ddf9260ce5631a3ba2b2b32a2817420fe1d002643459b
 - pass plan-status node-tools-plan-status-check exit=0 payload=4f074af8b474c2e3a12ddf9260ce5631a3ba2b2b32a2817420fe1d002643459b
-- payload 4f074af8b474c2e3a12ddf9260ce5631a3ba2b2b32a2817420fe1d002643459b base=fc50d60fe7083d5bfd4528be6acefa2fd29dadc8 paths=["docs/annotations/ct.annotations.yaml", "docs/annotations/fin.annotations.yaml", "docs/annotations/inv.annotations.yaml", "docs/annotations/sal.annotations.yaml", "docs/architecture/ai-annotation-protocol.md", "docs/guides/README.md", "docs/index.md", "docs/logs/2026/12-20.md", "docs/plans/2026-12-20-6-wi-f8-ai-annotation-protocol.md", "docs/references/xdef-annotations.yaml", "docs/roadmaps/feature-traceability-model-governance-roadmap.md", "package.json", "tools/check-ai-annotations.mjs"]
+- payload 4f074af8b474c2e3a12ddf9260ce5631a3ba2b2b32a2817420fe1d002643459b base=fc50d60fe7083d5bfd4528be6acefa2fd29dadc8 paths=["docs/annotations/ct.annotations.yaml", "docs/annotations/fin.annotations.yaml", "docs/annotations/inv.annotations.yaml", "docs/annotations/sal.annotations.yaml", "docs/architecture/ai-annotation-protocol.md", "docs/age-guides/README.md", "docs/index.md", "docs/logs/2026/12-20.md", "docs/plans/2026-12-20-6-wi-f8-ai-annotation-protocol.md", "docs/references/xdef-annotations.yaml", "docs/roadmaps/feature-traceability-model-governance-roadmap.md", "package.json", "tools/check-ai-annotations.mjs"]
   - `node tools/plan-status.mjs --check docs/plans/2026-12-20-6-wi-f8-ai-annotation-protocol.md` exit 0（verify 四键登记在案；commit-gated Follow-up 与 Closure 留待收口）
 pass closure-audit-rerun f8-auditor-erp-20261220-1 exit=0
   - 独立收口审计（2026-12-20 f8-auditor-erp，对照实时仓库全量复跑）：`node tools/check-ai-annotations.mjs` exit 0（4 文件 5 注记；pending=5 report-only 如实报数）· `--self-test` exit 0（11 类 + 3 附加断言）· `npm run check:ai-annotations{,:self-test}` 均 exit 0 · `KMS_TOOLS_DIR=/Volumes/data2/app/worktrees/nop-app-kms-nop-platform-proof-completion/tools npm run check:traceability` exit 0（8 段全绿）· `node tools/plan-status.mjs --check` exit 0 · 独立锚点探针（/tmp 直接 import 校验器导出面 + 真实登记/fsm 全集，孤儿 featureId `SAL-USECASE-999` + 孤儿 stateId `NO-SUCH-STATE`）→ 双命名违规精确抓出 exit 1 ✔ · 实测 `../nop-entropy` state-machine.xdef = 128 行 / 16 注释块 ✔ · 登记表 unregistered 41 项与 schema 目录枚举一致 ✔ · 种子锚点抽验（FIN-POSTING-002 / INV-MOVE-001 / SAL-STATE-006 命中 features.yaml；post_POSTED / reverseApprove_REJECTED / confirm_CONFIRMED / SUSPENDED+resume→ACTIVE 唯一出边 / SoD 守卫逐字命中）✔ · review.status 全 pending 无自审 ✔ · roadmap WI-F8 4 checkbox 全勾且 checkbox 2 带 kms 指针；`git -C ../nop-app-kms log -1` = 3dc9860 ✔ · scope 卫生：package.json diff 仅 ai-annotations 两键 + traceability 链尾 hunk；docs/design / fsm / 登记表 / xbiz / vendor 零触碰；`app-erp-all/pom.xml` 与 `application.yaml` 系他方并发改动非本计划 scope ✔
@@ -174,7 +174,7 @@ pass closure-audit-rerun f8-auditor-erp-20261220-1 exit=0
 - `tools/check-ai-annotations.mjs`
 - `package.json`
 - `docs/index.md`
-- `docs/guides/README.md`
+- `docs/age-guides/README.md`
 - `docs/roadmaps/feature-traceability-model-governance-roadmap.md`
 - `docs/logs/2026/12-20.md`
 

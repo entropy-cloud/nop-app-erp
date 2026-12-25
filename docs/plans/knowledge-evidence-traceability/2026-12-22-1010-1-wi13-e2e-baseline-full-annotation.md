@@ -8,7 +8,7 @@ verify: [test-metadata-strict, test-metadata, e2e-evidence, traceability, plan-s
 # 2026-12-22-1010-1 WI13 E2E 基线、全量标注与回归门禁
 
 > Source: `docs/roadmaps/knowledge-evidence-traceability-roadmap.md` §M4 WI13（295 个 flux spec 逐个补 `feat`/`tc` 或显式 unregistered 理由，建立通过基线，一条命令跑全集并落证据；legacy 307 个 `.spec.ts` 登记去留）
-> Related: `docs/testing/e2e-runbook.md`（owner）· `docs/guides/test-metadata.md`（WI7 三态扫描/豁免）· `docs/testing/test-cases.yaml` · `docs/guides/e2e-evidence.md`（WI10–WI12 契约）· `docs/testing/e2e-runs/registry.yaml`（WI12）
+> Related: `docs/testing/e2e-runbook.md`（owner）· `docs/architecture/test-metadata.md`（WI7 三态扫描/豁免）· `docs/testing/test-cases.yaml` · `docs/architecture/e2e-evidence.md`（WI10–WI12 契约）· `docs/testing/e2e-runs/registry.yaml`（WI12）
 
 ## Current Baseline
 
@@ -60,13 +60,13 @@ verify: [test-metadata-strict, test-metadata, e2e-evidence, traceability, plan-s
 ## Task Route
 
 - Type: `implementation-only change`（spec 头标注 + 豁免/清单登记表 + 基线投影 + 门禁脚本）
-- Owner Docs: `docs/testing/e2e-runbook.md` · `docs/guides/test-metadata.md` · `docs/guides/e2e-evidence.md` · `docs/testing/index.md`
+- Owner Docs: `docs/testing/e2e-runbook.md` · `docs/architecture/test-metadata.md` · `docs/architecture/e2e-evidence.md` · `docs/testing/index.md`
 - Skill Selection Basis: 本会话 skill 目录（computer-use / dsh-doc / dsh-upgrade-plugin / git / grillme / office / official-plugins / personalized-pages）无 E2E 标注回溯方法；`grillme` 输入已细化。实现阶段 `Skill: none`；交付提交阶段 `Skill: git`。
 
 ## Infrastructure And Config Prereqs
 
 - 仅 Node.js + `tools/vendor/js-yaml.mjs`；`alloc-test-case.mjs` 分配新 TC。
-- 回滚：`git checkout -- tests/e2e/flux/**/*.flux-spec.ts docs/testing/test-cases.yaml docs/testing/test-index.json docs/testing/test-exemptions.yaml docs/testing/e2e-runs/legacy-specs.yaml docs/testing/e2e-baseline.json package.json docs/testing/e2e-runbook.md docs/guides/e2e-evidence.md docs/testing/index.md docs/logs/2026/12-22.md docs/context/id-ledger.json` 并删除 `tools/e2e-gate.mjs`。
+- 回滚：`git checkout -- tests/e2e/flux/**/*.flux-spec.ts docs/testing/test-cases.yaml docs/testing/test-index.json docs/testing/test-exemptions.yaml docs/testing/e2e-runs/legacy-specs.yaml docs/testing/e2e-baseline.json package.json docs/testing/e2e-runbook.md docs/architecture/e2e-evidence.md docs/testing/index.md docs/logs/2026/12-22.md docs/context/id-ledger.json` 并删除 `tools/e2e-gate.mjs`。
 
 ## Phase 1 — 预分类清单、legacy 登记去留与基线生成器
 

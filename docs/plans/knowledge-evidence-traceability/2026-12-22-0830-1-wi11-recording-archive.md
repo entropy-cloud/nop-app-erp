@@ -8,7 +8,7 @@ verify: [e2e-archive, e2e-archive-self-test, traceability, plan-status]
 # 2026-12-22-0830-1 WI11 录屏归档与回放
 
 > Source: `docs/roadmaps/knowledge-evidence-traceability-roadmap.md` §M4 WI11（用 flux-test `--video`（JPEG keyframe JSON）与失败 trace `session.json`，按 RUN/TC/spec 归档，生成可回放索引并校验 checksum；默认保留策略与全量证据 run 分离）
-> Related: `docs/testing/e2e-runbook.md`（owner）· `docs/guides/e2e-evidence.md`（WI10 契约）· `docs/context/id-namespaces.md`（RUN/TC 族）· ../nop-chaos-flux/packages/flux-test-server/dist/artifacts.js（keyframe/trace 格式，只读参照）
+> Related: `docs/testing/e2e-runbook.md`（owner）· `docs/architecture/e2e-evidence.md`（WI10 契约）· `docs/context/id-namespaces.md`（RUN/TC 族）· ../nop-chaos-flux/packages/flux-test-server/dist/artifacts.js（keyframe/trace 格式，只读参照）
 
 ## Current Baseline
 
@@ -57,14 +57,14 @@ keyframe/trace 的采集、截断、解码全部由 flux-test CLI 完成（`arti
 ## Task Route
 
 - Type: `implementation-only change`（归档工具 + wrapper 扩展 + 索引生成 + 文档）
-- Owner Docs: `docs/testing/e2e-runbook.md` · `docs/guides/e2e-evidence.md` · `docs/testing/index.md`
+- Owner Docs: `docs/testing/e2e-runbook.md` · `docs/architecture/e2e-evidence.md` · `docs/testing/index.md`
 - Skill Selection Basis: 本会话 skill 目录（computer-use / dsh-doc / dsh-upgrade-plugin / git / grillme / office / official-plugins / personalized-pages）无录屏归档方法；`grillme` 输入已细化。实现阶段 `Skill: none`；交付提交阶段 `Skill: git`。
 
 ## Infrastructure And Config Prereqs
 
 - 仅 Node.js（零新依赖）；../nop-chaos-flux/packages/flux-test-server/dist/artifacts.js 只读参照。
 - 真实运行需后端；不可用时 fixture 自检为证（Decision 4）。
-- 回滚：`git checkout -- package.json tools/e2e-run.mjs docs/guides/e2e-evidence.md docs/testing/e2e-runbook.md docs/testing/index.md docs/logs/2026/12-22.md docs/generated/e2e-recordings/` 并删除 `tools/e2e-archive.mjs`、`docs/testing/e2e-runs/`。
+- 回滚：`git checkout -- package.json tools/e2e-run.mjs docs/architecture/e2e-evidence.md docs/testing/e2e-runbook.md docs/testing/index.md docs/logs/2026/12-22.md docs/generated/e2e-recordings/` 并删除 `tools/e2e-archive.mjs`、`docs/testing/e2e-runs/`。
 
 ## Phase 1 — 归档器、wrapper `--video`、checksum 与保留策略
 
@@ -82,7 +82,7 @@ Exit Criteria:
 
 ## Phase 2 — 回放索引页与文档
 
-Targets: `docs/generated/e2e-recordings/index.html`, `docs/guides/e2e-evidence.md`, `docs/testing/e2e-runbook.md`, `docs/testing/index.md`
+Targets: `docs/generated/e2e-recordings/index.html`, `docs/architecture/e2e-evidence.md`, `docs/testing/e2e-runbook.md`, `docs/testing/index.md`
 Skill: none
 
 - [x] Add: 索引生成器（归档器内置）：按 RUN → spec 分组、帧序列播放器（vanilla JS：步进/播放/帧号，fetch archive.json 列出的 JSON）、trace/session.json 链接、checksum 显示；确定性输出（无时间戳）、`DO NOT EDIT` 头。
@@ -121,7 +121,7 @@ Exit Criteria:
 
 ## Verification
 
-- payload b3a34a6dfe2261e8734212fa52a9ef46fd3bfa79f937f2077887098d90eda55f base=0bf6d80fdbbebfc469265e4245965758decf9eda paths=["docs/generated/e2e-recordings/index.html","docs/guides/e2e-evidence.md","docs/logs/2026/12-22.md","docs/plans/knowledge-evidence-traceability/2026-12-22-0830-1-wi11-recording-archive.md","docs/roadmaps/knowledge-evidence-traceability-roadmap.md","docs/testing/e2e-runbook.md","docs/testing/index.md","package.json","tools/e2e-archive.mjs","tools/e2e-run.mjs"]
+- payload b3a34a6dfe2261e8734212fa52a9ef46fd3bfa79f937f2077887098d90eda55f base=0bf6d80fdbbebfc469265e4245965758decf9eda paths=["docs/generated/e2e-recordings/index.html","docs/architecture/e2e-evidence.md","docs/logs/2026/12-22.md","docs/plans/knowledge-evidence-traceability/2026-12-22-0830-1-wi11-recording-archive.md","docs/roadmaps/knowledge-evidence-traceability-roadmap.md","docs/testing/e2e-runbook.md","docs/testing/index.md","package.json","tools/e2e-archive.mjs","tools/e2e-run.mjs"]
 - pass e2e-archive 20261222T0029 exit=0 payload=b3a34a6dfe2261e8734212fa52a9ef46fd3bfa79f937f2077887098d90eda55f
 - pass e2e-archive-self-test 20261222T0029 exit=0 payload=b3a34a6dfe2261e8734212fa52a9ef46fd3bfa79f937f2077887098d90eda55f
 - pass traceability 20261222T0029 exit=0 payload=b3a34a6dfe2261e8734212fa52a9ef46fd3bfa79f937f2077887098d90eda55f

@@ -8,14 +8,14 @@ verify: [doc-registry, doc-registry-self-test, id-check, traceability, plan-stat
 # 2026-12-21-1820-1 WI3 文档登记表与文档生命周期
 
 > Source: `docs/roadmaps/knowledge-evidence-traceability-roadmap.md` §M1 WI3（为规范性文档建立可变路径、不变编号的身份，登记 status/owner/关联特性；文档正文不塞机器块）
-> Related: `docs/age-guides/doc-organization.md`（owner）· `docs/context/id-namespaces.md`（ID 族权威，WI1）· `docs/guides/registry-schema.md`（登记表信封，WI2）· `docs/references/document-naming-and-timeliness.md` · `docs/context/source-of-truth-and-precedence.md`
+> Related: `docs/age-guides/doc-organization.md`（owner）· `docs/context/id-namespaces.md`（ID 族权威，WI1）· `docs/architecture/registry-schema.md`（登记表信封，WI2）· `docs/references/document-naming-and-timeliness.md` · `docs/context/source-of-truth-and-precedence.md`
 
 ## Current Baseline
 
 以 2026-12-21 实仓扫描为准：
 
 - **文档身份依赖路径**：`docs/age-guides/doc-organization.md` 只按目录区分 normative/timeliness 并规定稳定名/日期名，没有任何文档编号、登记表或生命周期；移动文件 = 身份消失，旧链接只能靠 `tools/check-doc-references.mjs` 事后发现。
-- **规范性文档面（实测计数，命令可复跑）**：`docs/architecture` 55 · `docs/design` 215 · `docs/context` 8 · `docs/guides` 22 · `docs/skills` 50 · `docs/requirements`（非日期名）7 · `docs/references` 5 · `docs/process` 2 · `docs/errors` 1，加 `AGENTS.md` / `docs/index.md` / `docs/roadmaps/README.md` = **368 份**。timeliness 面（plans 991、audits 314、analysis 178、logs、bugs 50、testing 9、discussions 10、lessons 29 等）不在本登记表范围。
+- **规范性文档面（实测计数，命令可复跑）**：`docs/architecture` 55 · `docs/design` 215 · `docs/context` 8 · `docs/age-guides` 22 · `docs/skills` 50 · `docs/requirements`（非日期名）7 · `docs/references` 5 · `docs/process` 2 · `docs/errors` 1，加 `AGENTS.md` / `docs/index.md` / `docs/roadmaps/README.md` = **368 份**。timeliness 面（plans 991、audits 314、analysis 178、logs、bugs 50、testing 9、discussions 10、lessons 29 等）不在本登记表范围。
 - **ID 族表无 DOC 族**：`docs/context/id-namespaces.md` §2 恰好十族（FEAT/TC/ISSUE/RUN/ANN/UC/US/WI/MC/GAP），`tools/check-id-lifecycle.mjs:39` 的 `EXPECTED_FAMILIES` 与之硬配对；`docs/context/id-ledger.json` 无 DOC 区。WI18 的导出目标却包含 DOC。
 - **既有文档检查器（四个，当前非全绿）**：`tools/check-doc-timeliness.mjs`（语法/日期模式）、`tools/check-doc-references.mjs`（链接与路径存在性）、`tools/check-active-doc-code-anchors.mjs`（代码锚点）、`tools/check-docs-garbled.mjs`（编码诊断）。实测现状：timeliness / references / anchors 均有存量 findings（exit 1），garbled exit 0；本计划只要求不新增违规，清零或逐条豁免归 WI17。它们都不拥有身份、生命周期或所有权。
 - **登记表信封已就绪（WI2，commit `fdb616156`）**：`tools/lib/registry.mjs` 提供 parse/validate/sort/serialize、墓碑与别名不变量、保注释 `--normalize`、`--self-test`；features/annotations 已采纳 `schema`/`tombstones`/`aliases` 三键。
@@ -62,13 +62,13 @@ verify: [doc-registry, doc-registry-self-test, id-check, traceability, plan-stat
 ## Task Route
 
 - Type: `implementation-only change`（文档登记表 + 校验工具 + 一项 ID 族登记；不改运行时行为、契约、模型）
-- Owner Docs: `docs/age-guides/doc-organization.md` · `docs/context/id-namespaces.md` · `docs/guides/registry-schema.md` · `docs/references/document-naming-and-timeliness.md`
+- Owner Docs: `docs/age-guides/doc-organization.md` · `docs/context/id-namespaces.md` · `docs/architecture/registry-schema.md` · `docs/references/document-naming-and-timeliness.md`
 - Skill Selection Basis: 本会话 skill 目录（computer-use / dsh-doc / dsh-upgrade-plugin / git / grillme / office / official-plugins / personalized-pages）无文档登记或工具库方法；`grillme` 的输入是已细化的 WI3 行。实现阶段 `Skill: none`；交付提交阶段 `Skill: git`。
 
 ## Infrastructure And Config Prereqs
 
 - 仅 Node.js + `tools/vendor/js-yaml.mjs`；零新依赖、无服务/端口/数据库。
-- 回滚：`git checkout -- docs/context/id-namespaces.md tools/check-id-lifecycle.mjs docs/context/id-ledger.json docs/age-guides/doc-organization.md docs/guides/registry-schema.md tools/lib/registry.mjs package.json` 并删除 `docs/context/doc-registry.yaml`、`tools/check-doc-registry.mjs`（登记表与校验器同交付原子）。
+- 回滚：`git checkout -- docs/context/id-namespaces.md tools/check-id-lifecycle.mjs docs/context/id-ledger.json docs/age-guides/doc-organization.md docs/architecture/registry-schema.md tools/lib/registry.mjs package.json` 并删除 `docs/context/doc-registry.yaml`、`tools/check-doc-registry.mjs`（登记表与校验器同交付原子）。
 
 ## Phase 1 — DOC 族登记（id-namespaces + 校验器族集合 + 账本）
 
@@ -88,12 +88,12 @@ Exit Criteria:
 
 ## Phase 2 — 文档登记表契约与 368 份登记
 
-Targets: `docs/age-guides/doc-organization.md`, `docs/guides/registry-schema.md`, `tools/lib/registry.mjs`, `docs/context/doc-registry.yaml`
+Targets: `docs/age-guides/doc-organization.md`, `docs/architecture/registry-schema.md`, `tools/lib/registry.mjs`, `docs/context/doc-registry.yaml`
 Skill: none
 
 - [x] Add: `doc-organization.md` 新章节"文档登记表（doc registry）"：规范性文档必须有 `DOC-<NNNN>` 编号；登记表是身份 SSOT，正文不塞机器块；`moved-from` 是唯一路径历史、移动必须 `--move`；status 生命周期与墓碑规则；owner ∈ 20 MOD token（`common` 为跨模块）；features 反向不变式；与 timeliness 文档的边界。
 - [x] Add: `doc-organization.md` 内的 **design 目录 → owner MOD 映射表**（21 行，机器可读 markdown 表格，由校验器解析）：aps→aps、assets→ast、b2b→b2b、contract→ct、crm→crm、customer-service→cs、drp→drp、finance→fin、human-resource→hr、inventory→inv、l10n→common、logistics→log、maintenance→mnt、manufacturing→mfg、master-data→md、notify→notify、portal→common、projects→prj、purchase→pur、quality→qa、sales→sal；非 `docs/design/<dir>/` 路径一律 `common`。该校验器强制"路径 → owner"与表一致，owner 不在 20 token 或映射不符均 exit 1。
-- [x] Fix: `docs/guides/registry-schema.md` 的 kind 表与 `tools/lib/registry.mjs` 的 `KINDS` 中 doc-registry 元数据从"未来登记表"改为"本 roadmap 内落地"（family 字段填 DOC，status 说明与 WI3 一致）。
+- [x] Fix: `docs/architecture/registry-schema.md` 的 kind 表与 `tools/lib/registry.mjs` 的 `KINDS` 中 doc-registry 元数据从"未来登记表"改为"本 roadmap 内落地"（family 字段填 DOC，status 说明与 WI3 一致）。
 - [x] Add: 生成 `docs/context/doc-registry.yaml`（信封三键 + `documents`）：368 份规范性文档，按 path 排序分配 `DOC-0001`…`DOC-0368`；`owner` 按路径机械推导（`docs/design/<domain>/` → 该域 MOD，其余 → `common`）；`features` 从特性登记表 `owner-doc` 反向映射填充；`status: active`；`moved-from` 省略。
 - [x] Add: 登记表条目字段与顺序：`id`, `path`, `status`, `owner`, `features`，可选 `moved-from`, `successor`, `note`；顶层键序按 `registry-schema.md`。
 - [x] Proof: 用以下独立枚举命令（不读登记表）生成 normative 集合，再与登记表 path 集合做集合比较（无遗漏、无越界）：
@@ -101,7 +101,7 @@ Skill: none
   ```bash
   node -e '
   const fs=require("fs"),path=require("path");
-  const roots=["docs/architecture","docs/design","docs/context","docs/guides","docs/skills","docs/requirements","docs/references","docs/process","docs/errors"];
+  const roots=["docs/architecture","docs/design","docs/context","docs/age-guides","docs/skills","docs/requirements","docs/references","docs/process","docs/errors"];
   const out=[];
   const walk=(d)=>{for(const e of fs.readdirSync(d,{withFileTypes:true})){const p=path.posix.join(d,e.name);if(e.isDirectory())walk(p);else if(e.name.endsWith(".md")&&!/^\d{4}-\d{2}-\d{2}/.test(e.name))out.push(p)}};
   for(const r of roots) if(fs.existsSync(r)) walk(r);
@@ -179,7 +179,7 @@ Exit Criteria:
   - 账本面不可执行且自相矛盾：:79 要求 `--update` 生成空 DOC 区、:84 要求 `families.DOC` 存在、:135 要求 DOC 账本条目 = 登记表 documents = 368。但 `tools/check-id-lifecycle.mjs:710` 的 `loadInputs` 不读 `docs/context/doc-registry.yaml`，:510-518 的 `updateLedger` 只并集 `activeByFamily`，而 :604-631 只为 FEAT/ANN/UC/US/WI/TC 建 active 集。因此 `--update` 不会创建 DOC 区；若手写 368 条，`checkIdentity`（:543-560）会因 DOC active 集为空把每条判成“账本 id 不可解析”。同时 :78 把 enforcement 改 `enforced`，但 `id-namespaces.md` §5.1 的 enforced 定义是“登记表已存在且本工具校验”，而本工具既无 DOC 装载也无 DOC 引用扫描（REF_SCAN :399-404 仅 ISSUE/RUN/MC/GAP）。需二选一并写进计划：给 check-id-lifecycle 加 DOC 装载（含 fixture grammar）并保留 368 等式；或把 DOC 账本模式定为 no 并删除该等式。
   - Phase 4 文档门禁不可达且越界 WI17：:134 只承诺两个检查器“不回归”，:142 却要求“四个既有文档检查器与新校验器同绿或被逐条登记豁免”。实测当前 `node tools/check-doc-timeliness.mjs` exit 1（101 条）、`node tools/check-doc-references.mjs` exit 1（1587 条）、`node tools/check-active-doc-code-anchors.mjs` exit 1，只有 `check-docs-garbled.mjs` exit 0。对约 1700 条逐条豁免或全绿不是 WI3 规模，且 roadmap WI17 明列“三个文档检查器零发现或逐条豁免登记”才是其交付。另 :20 只列三个检查器，:142 说“四个”，集合未定义。请改为记录基线计数并证明“WI3 变更不新增违规”（或限定到本 WI 触及文件），全绿归 WI17。
   - owner 推导不是机械的：:93 的规则是 `docs/design/<domain>/ → 该域 MOD`，但实际目录是长名（finance/inventory/sales/master-data/customer-service/human-resource…），MOD token 是短名（fin/inv/sal/md/cs/hr…），且 `docs/design/l10n/`（1 份）与 `docs/design/portal/`（2 份）没有对应 MOD。`docs/context/feature-module-prefixes.md` 只给 MOD token，不给 design 目录映射；校验器只查 `owner ∈ 20 token`，错映射不会报红。请在计划或工具里给出显式目录→MOD 表（含 l10n/portal 与 design 根 29 份 → common）。
-  - owner-doc 同步清单不完整（非阻塞但需修）：:76 说改 `id-namespaces.md` §1/§6 的“十族”措辞；实际出现处是 §1 :12、§2 注 :33（“恰好十行”）、§5.3 :165、§7 :203，而 §6 没有该措辞（它是逐族证据列表，需新增 DOC 证据行）。§5.1 enforcement 表也需加 DOC 行；:195-197 规定新增族必须“先改本文件，再改工具 EXPECTED_FAMILIES，一次变更”。另 `docs/guides/registry-schema.md:92` 仍把文档登记表标 `planned`、`tools/lib/registry.mjs:34` 仍 `family: null, status: 'planned'`，WI3 交付后应转 adopted 并声明 DOC 族（或说明为何不）。
+  - owner-doc 同步清单不完整（非阻塞但需修）：:76 说改 `id-namespaces.md` §1/§6 的“十族”措辞；实际出现处是 §1 :12、§2 注 :33（“恰好十行”）、§5.3 :165、§7 :203，而 §6 没有该措辞（它是逐族证据列表，需新增 DOC 证据行）。§5.1 enforcement 表也需加 DOC 行；:195-197 规定新增族必须“先改本文件，再改工具 EXPECTED_FAMILIES，一次变更”。另 `docs/architecture/registry-schema.md:92` 仍把文档登记表标 `planned`、`tools/lib/registry.mjs:34` 仍 `family: null, status: 'planned'`，WI3 交付后应转 adopted 并声明 DOC 族（或说明为何不）。
   - 生命周期语义与写路径未闭合（非阻塞）：:50 的 `active → deprecated → superseded → archived` 未说明是否线性（active 可否直接 archived、superseded 可否再 archived）、archived 是否可带 successor，也未与 `id-namespaces.md` §4.1“retired 是全族统一墓碑终态”对齐。工具只有 `--register`/`--move`，没有改 status/successor/墓碑的命令，而 `registry-schema.md` §7 要求登记表由所属工具写。另 `AGENTS.md` 规则 14 要求移入 `docs/archive/` 须人工批准，计划未提。
   - Proof 项尚不可执行（非阻塞）：:95 说“把枚举命令写进计划”，即当前计划没有该命令；:118 的 features 反向自检未说明特性登记表输入是 fixture 还是实仓，冷启动会话无法复核。
 
@@ -188,7 +188,7 @@ Exit Criteria:
 
 ## Verification
 
-- payload fb930652ff96481be1e1bc667e0de77338287832df5b538fae9fe6518e90b756 base=fdb6161560f7f692c363d9d1c68e64bca3a1ce92 paths=["docs/context/doc-registry.yaml","docs/context/id-ledger.json","docs/context/id-namespaces.md","docs/age-guides/doc-organization.md","docs/guides/registry-schema.md","docs/logs/2026/12-21.md","docs/plans/knowledge-evidence-traceability/2026-12-21-1820-1-wi3-doc-registry-lifecycle.md","docs/roadmaps/knowledge-evidence-traceability-roadmap.md","package.json","tools/check-doc-registry.mjs","tools/check-id-lifecycle.mjs","tools/lib/registry.mjs"]
+- payload fb930652ff96481be1e1bc667e0de77338287832df5b538fae9fe6518e90b756 base=fdb6161560f7f692c363d9d1c68e64bca3a1ce92 paths=["docs/context/doc-registry.yaml","docs/context/id-ledger.json","docs/context/id-namespaces.md","docs/age-guides/doc-organization.md","docs/architecture/registry-schema.md","docs/logs/2026/12-21.md","docs/plans/knowledge-evidence-traceability/2026-12-21-1820-1-wi3-doc-registry-lifecycle.md","docs/roadmaps/knowledge-evidence-traceability-roadmap.md","package.json","tools/check-doc-registry.mjs","tools/check-id-lifecycle.mjs","tools/lib/registry.mjs"]
 - pass doc-registry 20261221T1859 exit=0 payload=fb930652ff96481be1e1bc667e0de77338287832df5b538fae9fe6518e90b756
 - pass doc-registry-self-test 20261221T1859 exit=0 payload=fb930652ff96481be1e1bc667e0de77338287832df5b538fae9fe6518e90b756
 - pass id-check 20261221T1859 exit=0 payload=fb930652ff96481be1e1bc667e0de77338287832df5b538fae9fe6518e90b756

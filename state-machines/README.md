@@ -5,7 +5,7 @@
 
 本 README 为 `tools/gen-flow-report.mjs` 全生成投影（DO NOT EDIT）：承载模型机械事实；
 业务语义叙述（含残余值裁定等 prose）以 `docs/design/*/state-machine.md` owner 设计文档为手写权威，
-禁止把生成 md 手抄回 design（分工见 `docs/guides/flow-report.md`）。
+禁止把生成 md 手抄回 design（分工见 `docs/architecture/flow-report.md`）。
 
 共 107 个 `.fsm.xml` 模型：手写轴 4（`state-machines/` 顶层）+ generated 103（`state-machines/generated/`，extract:state-machines 产物）。proof 基线：107 模型 / 63 FAIL / 213 NOT-APPLICABLE / 6 VACUOUS-BY-CONSTRUCTION（四态明细见 docs/generated/flow-report/validation.html）。
 

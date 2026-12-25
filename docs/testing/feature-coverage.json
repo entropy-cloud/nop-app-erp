@@ -1,5 +1,5 @@
 {
-  "_generated": "DO NOT EDIT — 生成物，手编辑将被 --check 拒绝。再生成：node tools/check-feature-coverage.mjs（spec 见 docs/guides/feature-coverage.md）",
+  "_generated": "DO NOT EDIT — 生成物，手编辑将被 --check 拒绝。再生成：node tools/check-feature-coverage.mjs（spec 见 docs/architecture/feature-coverage.md）",
   "modules": {
     "crm": {
       "features": [

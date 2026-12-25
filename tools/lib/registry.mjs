@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // registry.mjs — ID 登记表信封 v1 共享库：解析 / 校验 / 排序 / 序列化 / 墓碑与别名不变量 / 保注释归一化 / 故障注入自检。
 //
-// Spec: docs/guides/registry-schema.md
+// Spec: docs/architecture/registry-schema.md
 // Plan: docs/plans/knowledge-evidence-traceability/2026-12-21-1716-1-wi2-registry-envelope-shared-lib.md Phase 2
 // Usage:
 //   node tools/lib/registry.mjs --self-test
@@ -38,7 +38,7 @@ export const KINDS = {
   'run-registry': { schema: 'run-registry/v1', payloadKeys: ['runs'], entryList: 'runs', entrySortKey: 'id', family: 'RUN', status: 'adopted' },
 };
 
-// Excluded / external surfaces（不套信封；理由为必填）。与 docs/guides/registry-schema.md §6 同步。
+// Excluded / external surfaces（不套信封；理由为必填）。与 docs/architecture/registry-schema.md §6 同步。
 export const EXCLUDED_SURFACES = [
   { registry: 'docs/testing/test-index.json', status: 'excluded', reason: '生成投影（自有 _generated 头，C2 禁止双写）' },
   { registry: 'docs/context/id-ledger.json', status: 'excluded', reason: '治理账本；只参与共享库的记录级 schema，不套顶层 payload 信封' },

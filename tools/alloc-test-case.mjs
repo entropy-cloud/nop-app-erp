@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // alloc-test-case.mjs — TC 编号分配器：登记表 docs/testing/test-cases.yaml 的唯一新编号写入口。
 //
-// Spec: docs/guides/test-annotation.md（§8 分配器）
+// Spec: docs/architecture/test-annotation.md（§8 分配器）
 // Plan: docs/plans/knowledge-evidence-traceability/2026-12-21-2135-1-wi6-test-case-registry.md Phase 2
 // ID 规范: docs/context/id-namespaces.md（TC 族 grammar 的唯一书写处；本工具不内嵌第二份 TC 正则）
 //

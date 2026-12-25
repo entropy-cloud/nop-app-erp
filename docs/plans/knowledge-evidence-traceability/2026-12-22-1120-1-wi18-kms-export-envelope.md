@@ -26,7 +26,7 @@ verify: [export-knowledge-self-test, export-knowledge, traceability, plan-status
 
 ### Decision 1 — 导出物落 ERP 仓 `docs/generated/knowledge-export/`（roadmap WI18 行 "落 KMS analyzed/" 移入 Deferred）
 
-C6 跨仓边界（`docs/guides/registry-schema.md` §C6）：ERP 不得写 KMS 仓。KMS 先例（`analyzed/erp-annotations/`、`analyzed/erp-orm/`）由 KMS 侧 ingest 工具写入，从不由 ERP 写。因此本工具产出 `docs/generated/knowledge-export/`，KMS 侧 `analyzed/erp-knowledge/` 由 WI19 落地。roadmap WI18 行的 "导出物落 KMS `analyzed/`" 与 C6 矛盾，移入 Deferred But Adjudicated 以 WI19 为 successor。
+C6 跨仓边界（`docs/architecture/registry-schema.md` §C6）：ERP 不得写 KMS 仓。KMS 先例（`analyzed/erp-annotations/`、`analyzed/erp-orm/`）由 KMS 侧 ingest 工具写入，从不由 ERP 写。因此本工具产出 `docs/generated/knowledge-export/`，KMS 侧 `analyzed/erp-knowledge/` 由 WI19 落地。roadmap WI18 行的 "导出物落 KMS `analyzed/`" 与 C6 矛盾，移入 Deferred But Adjudicated 以 WI19 为 successor。
 
 ## Non-Goals
 
@@ -35,7 +35,7 @@ C6 跨仓边界（`docs/guides/registry-schema.md` §C6）：ERP 不得写 KMS �
 ## Task Route
 
 - Type: `implementation-only change`（导出工具 + 信封 schema 文档）
-- Owner Docs: `docs/architecture/ai-annotation-protocol.md` · `docs/guides/registry-schema.md` · `docs/context/id-namespaces.md`
+- Owner Docs: `docs/architecture/ai-annotation-protocol.md` · `docs/architecture/registry-schema.md` · `docs/context/id-namespaces.md`
 - Skill Selection Basis: 无匹配技能；实现 `Skill: none`；提交 `Skill: git`。
 
 ## Infrastructure And Config Prereqs
@@ -89,7 +89,7 @@ Exit Criteria:
 
 ## Verification
 
-- payload 060cf8484b92c87e9839fd3dbeb3db316edd2b11147d277c970fe8da552dbe50 base=050ea4f00253b856f6fd9b54f77b31247ba255bc paths=["docs/architecture/customization-capabilities.md","docs/architecture/knowledge-export-envelope.md","docs/context/doc-registry.yaml","docs/context/id-ledger.json","docs/generated/doc-index.md","docs/generated/knowledge-export/annotations.json","docs/generated/knowledge-export/docs.json","docs/generated/knowledge-export/features.json","docs/generated/knowledge-export/issues.json","docs/generated/knowledge-export/manifest.json","docs/generated/knowledge-export/runs.json","docs/generated/knowledge-export/test-cases.json","docs/generated/orphan-report.md","docs/guides/erp-dev-guide/derived-fields.md","docs/logs/2026/2026-12-22.md","docs/plans/knowledge-evidence-traceability/2026-12-22-1120-1-wi18-kms-export-envelope.md","docs/roadmaps/knowledge-evidence-traceability-roadmap.md","package.json","tools/export-knowledge.mjs"]
+- payload 060cf8484b92c87e9839fd3dbeb3db316edd2b11147d277c970fe8da552dbe50 base=050ea4f00253b856f6fd9b54f77b31247ba255bc paths=["docs/architecture/customization-capabilities.md","docs/architecture/knowledge-export-envelope.md","docs/context/doc-registry.yaml","docs/context/id-ledger.json","docs/generated/doc-index.md","docs/generated/knowledge-export/annotations.json","docs/generated/knowledge-export/docs.json","docs/generated/knowledge-export/features.json","docs/generated/knowledge-export/issues.json","docs/generated/knowledge-export/manifest.json","docs/generated/knowledge-export/runs.json","docs/generated/knowledge-export/test-cases.json","docs/generated/orphan-report.md","docs/references/erp-dev-guide/derived-fields.md","docs/logs/2026/2026-12-22.md","docs/plans/knowledge-evidence-traceability/2026-12-22-1120-1-wi18-kms-export-envelope.md","docs/roadmaps/knowledge-evidence-traceability-roadmap.md","package.json","tools/export-knowledge.mjs"]
 - pass export-knowledge-self-test 20261222T1153 exit=0 payload=060cf8484b92c87e9839fd3dbeb3db316edd2b11147d277c970fe8da552dbe50
 - pass export-knowledge 20261222T1153 exit=0 payload=060cf8484b92c87e9839fd3dbeb3db316edd2b11147d277c970fe8da552dbe50
 - pass traceability 20261222T1153 exit=0 payload=060cf8484b92c87e9839fd3dbeb3db316edd2b11147d277c970fe8da552dbe50

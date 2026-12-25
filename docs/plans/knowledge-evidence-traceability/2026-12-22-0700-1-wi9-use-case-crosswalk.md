@@ -71,7 +71,7 @@ US 条目可选 `ucs` / `tcs` 字段；仅有真实对应时填写（如 `US-IV-
 ## Infrastructure And Config Prereqs
 
 - 仅 Node.js + `tools/vendor/js-yaml.mjs`；零新依赖。
-- 回滚：`git checkout -- module-*/erp-*-web/**/auth/*.action-auth.xml docs/context/id-namespaces.md docs/design/use-case-authoring-guide.md docs/testing/index.md docs/guides/registry-schema.md docs/guides/test-annotation.md docs/context/id-ledger.json docs/logs/2026/12-22.md docs/design/purchase/use-cases.md tools/lib/registry.mjs package.json` 并删除 `docs/testing/use-case-crosswalk.yaml`、`tools/check-use-case-refs.mjs`。
+- 回滚：`git checkout -- module-*/erp-*-web/**/auth/*.action-auth.xml docs/context/id-namespaces.md docs/design/use-case-authoring-guide.md docs/testing/index.md docs/architecture/registry-schema.md docs/architecture/test-annotation.md docs/context/id-ledger.json docs/logs/2026/12-22.md docs/design/purchase/use-cases.md tools/lib/registry.mjs package.json` 并删除 `docs/testing/use-case-crosswalk.yaml`、`tools/check-use-case-refs.mjs`。
 
 ## Phase 1 — 活引用面实测与缺陷修正
 
@@ -102,7 +102,7 @@ Exit Criteria:
 
 ## Phase 2 — crosswalk 登记表与校验器
 
-Targets: `docs/testing/use-case-crosswalk.yaml`, `tools/check-use-case-refs.mjs`, `docs/testing/index.md`, `docs/guides/registry-schema.md`, `docs/guides/test-annotation.md`
+Targets: `docs/testing/use-case-crosswalk.yaml`, `tools/check-use-case-refs.mjs`, `docs/testing/index.md`, `docs/architecture/registry-schema.md`, `docs/architecture/test-annotation.md`
 Skill: none
 
 - [x] Add: crosswalk（`use-case-crosswalk/v1`）：`useCases`（199+新增，字段 `id`/`domain`/`features`/`tcs`/`menus`/`status`）与 `userStories`（53 条，`id`/`features`/`ucs`/`tcs`/`note`）；按 id 排序。
@@ -153,7 +153,7 @@ Exit Criteria:
 
 ## Verification
 
-- payload c4c89ec9b764c09448d8fe7da14ce95549bac437fab091c5bda0b49bf11ea2e1 base=2a3ef3f31bcf240362a9b5250497d3353bfdf922 paths=["docs/context/id-ledger.json","docs/context/id-namespaces.md","docs/design/purchase/use-cases.md","docs/guides/registry-schema.md","docs/guides/test-annotation.md","docs/logs/2026/12-22.md","docs/plans/knowledge-evidence-traceability/2026-12-22-0700-1-wi9-use-case-crosswalk.md","docs/roadmaps/knowledge-evidence-traceability-roadmap.md","docs/testing/index.md","docs/testing/use-case-crosswalk.yaml","module-inventory/erp-inv-web/src/main/resources/_vfs/erp/inv/auth/erp-inv.action-auth.xml","module-purchase/erp-pur-web/src/main/resources/_vfs/erp/pur/auth/erp-pur.action-auth.xml","package.json","tools/check-use-case-refs.mjs","tools/lib/registry.mjs"]
+- payload c4c89ec9b764c09448d8fe7da14ce95549bac437fab091c5bda0b49bf11ea2e1 base=2a3ef3f31bcf240362a9b5250497d3353bfdf922 paths=["docs/context/id-ledger.json","docs/context/id-namespaces.md","docs/design/purchase/use-cases.md","docs/architecture/registry-schema.md","docs/architecture/test-annotation.md","docs/logs/2026/12-22.md","docs/plans/knowledge-evidence-traceability/2026-12-22-0700-1-wi9-use-case-crosswalk.md","docs/roadmaps/knowledge-evidence-traceability-roadmap.md","docs/testing/index.md","docs/testing/use-case-crosswalk.yaml","module-inventory/erp-inv-web/src/main/resources/_vfs/erp/inv/auth/erp-inv.action-auth.xml","module-purchase/erp-pur-web/src/main/resources/_vfs/erp/pur/auth/erp-pur.action-auth.xml","package.json","tools/check-use-case-refs.mjs","tools/lib/registry.mjs"]
 - pass use-case-refs 20261222T0758 exit=0 payload=c4c89ec9b764c09448d8fe7da14ce95549bac437fab091c5bda0b49bf11ea2e1
 - pass use-case-refs-self-test 20261222T0758 exit=0 payload=c4c89ec9b764c09448d8fe7da14ce95549bac437fab091c5bda0b49bf11ea2e1
 - pass id-check 20261222T0758 exit=0 payload=c4c89ec9b764c09448d8fe7da14ce95549bac437fab091c5bda0b49bf11ea2e1

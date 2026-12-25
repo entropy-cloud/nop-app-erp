@@ -41,7 +41,7 @@ const ORM_GLOB_PREFIX = 'module-';
 const ORM_SUFFIX = '/model';
 const KINDS = ['rationale', 'risk', 'derived'];
 const REVIEW_STATUS = ['pending', 'approved'];
-const STRICT = true; // WI2 Phase 4：23 份登记表已迁移，严格模式生效（docs/guides/registry-schema.md §5）。
+const STRICT = true; // WI2 Phase 4：23 份登记表已迁移，严格模式生效（docs/architecture/registry-schema.md §5）。
 
 class YamlError extends Error {}
 class InputError extends Error {}

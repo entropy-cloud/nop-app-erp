@@ -1,5 +1,5 @@
 {
-  "_generated": "DO NOT EDIT — 生成物，手编辑将被 --check 拒绝。再生成：node tools/gen-test-index.mjs（spec 见 docs/guides/test-annotation.md）",
+  "_generated": "DO NOT EDIT — 生成物，手编辑将被 --check 拒绝。再生成：node tools/gen-test-index.mjs（spec 见 docs/architecture/test-annotation.md）",
   "unitTests": [
     {
       "file": "app-erp-all/src/test/java/io/nop/app/all/it/TestErpBarcodeDeliveryResolve.java",

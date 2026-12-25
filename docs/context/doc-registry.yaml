@@ -1535,11 +1535,6 @@ documents:
     status: active
     owner: common
     features: []
-  - id: DOC-0281
-    path: docs/guides/README.md
-    status: active
-    owner: common
-    features: []
   - id: DOC-0282
     path: docs/age-guides/application-development-workflow.md
     status: active
@@ -1581,17 +1576,17 @@ documents:
     owner: common
     features: []
   - id: DOC-0290
-    path: docs/guides/feature-annotation.md
+    path: docs/architecture/feature-annotation.md
     status: active
     owner: common
     features: []
   - id: DOC-0291
-    path: docs/guides/feature-coverage.md
+    path: docs/architecture/feature-coverage.md
     status: active
     owner: common
     features: []
   - id: DOC-0292
-    path: docs/guides/flow-report.md
+    path: docs/architecture/flow-report.md
     status: active
     owner: common
     features: []
@@ -1616,7 +1611,7 @@ documents:
     owner: common
     features: []
   - id: DOC-0297
-    path: docs/guides/registry-schema.md
+    path: docs/architecture/registry-schema.md
     status: active
     owner: common
     features: []
@@ -1636,7 +1631,7 @@ documents:
     owner: common
     features: []
   - id: DOC-0301
-    path: docs/guides/test-annotation.md
+    path: docs/architecture/test-annotation.md
     status: active
     owner: common
     features: []
@@ -1976,7 +1971,7 @@ documents:
     owner: common
     features: []
   - id: DOC-0369
-    path: docs/guides/test-metadata.md
+    path: docs/architecture/test-metadata.md
     status: active
     owner: common
     features: []
@@ -1986,107 +1981,107 @@ documents:
     owner: common
     features: []
   - id: DOC-0371
-    path: docs/guides/e2e-evidence.md
+    path: docs/architecture/e2e-evidence.md
     status: active
     owner: common
     features: []
   - id: DOC-0372
-    path: docs/guides/erp-dev-guide/README.md
+    path: docs/references/erp-dev-guide/README.md
     status: active
     owner: common
     features: []
   - id: DOC-0373
-    path: docs/guides/erp-dev-guide/decision-matrix.md
+    path: docs/references/erp-dev-guide/decision-matrix.md
     status: active
     owner: common
     features: []
   - id: DOC-0374
-    path: docs/guides/erp-dev-guide/delta-customization.md
+    path: docs/references/erp-dev-guide/delta-customization.md
     status: active
     owner: common
     features: []
   - id: DOC-0375
-    path: docs/guides/erp-dev-guide/derived-fields.md
+    path: docs/references/erp-dev-guide/derived-fields.md
     status: active
     owner: common
     features: []
   - id: DOC-0376
-    path: docs/guides/erp-dev-guide/dynamic-models.md
+    path: docs/references/erp-dev-guide/dynamic-models.md
     status: active
     owner: common
     features: []
   - id: DOC-0377
-    path: docs/guides/erp-dev-guide/model-first.md
+    path: docs/references/erp-dev-guide/model-first.md
     status: active
     owner: common
     features: []
   - id: DOC-0378
-    path: docs/guides/erp-dev-guide/module-assembly.md
+    path: docs/references/erp-dev-guide/module-assembly.md
     status: active
     owner: common
     features: []
   - id: DOC-0379
-    path: docs/guides/erp-dev-guide/processor-extension.md
+    path: docs/references/erp-dev-guide/processor-extension.md
     status: active
     owner: common
     features: []
   - id: DOC-0380
-    path: docs/guides/erp-dev-guide/reserved-layer.md
+    path: docs/references/erp-dev-guide/reserved-layer.md
     status: active
     owner: common
     features: []
   - id: DOC-0381
-    path: docs/guides/erp-dev-guide/tenant-overlay.md
+    path: docs/references/erp-dev-guide/tenant-overlay.md
     status: active
     owner: common
     features: []
   - id: DOC-0382
-    path: docs/guides/erp-dev-guide/verification-checklist.md
+    path: docs/references/erp-dev-guide/verification-checklist.md
     status: active
     owner: common
     features: []
   - id: DOC-0383
-    path: docs/guides/erp-impl-guide/README.md
+    path: docs/references/erp-impl-guide/README.md
     status: active
     owner: common
     features: []
   - id: DOC-0384
-    path: docs/guides/erp-impl-guide/deployment-config.md
+    path: docs/references/erp-impl-guide/deployment-config.md
     status: active
     owner: common
     features: []
   - id: DOC-0385
-    path: docs/guides/erp-impl-guide/dictionaries.md
+    path: docs/references/erp-impl-guide/dictionaries.md
     status: active
     owner: common
     features: []
   - id: DOC-0386
-    path: docs/guides/erp-impl-guide/feature-flags.md
+    path: docs/references/erp-impl-guide/feature-flags.md
     status: active
     owner: common
     features: []
   - id: DOC-0387
-    path: docs/guides/erp-impl-guide/master-data-config.md
+    path: docs/references/erp-impl-guide/master-data-config.md
     status: active
     owner: common
     features: []
   - id: DOC-0388
-    path: docs/guides/erp-impl-guide/permissions-config.md
+    path: docs/references/erp-impl-guide/permissions-config.md
     status: active
     owner: common
     features: []
   - id: DOC-0389
-    path: docs/guides/erp-impl-guide/recipes.md
+    path: docs/references/erp-impl-guide/recipes.md
     status: active
     owner: common
     features: []
   - id: DOC-0390
-    path: docs/guides/erp-impl-guide/voucher-templates.md
+    path: docs/references/erp-impl-guide/voucher-templates.md
     status: active
     owner: common
     features: []
   - id: DOC-0391
-    path: docs/guides/issue-linkage.md
+    path: docs/architecture/issue-linkage.md
     status: active
     owner: common
     features: []
@@ -2095,5 +2090,11 @@ documents:
     status: active
     owner: common
     features: []
-tombstones: []
+tombstones:
+  - key: DOC-0281
+    state: retired
+    reason: 指南索引 README（原 guides 目录链接枢纽）已随 guides 目录解散移除（r6 guides-dissolve），登记路径经布局迁移改写后不存在，按墓碑退役
+    successor: null
+    date: '2026-12-25'
+    owner: wi3-executor
 aliases: []

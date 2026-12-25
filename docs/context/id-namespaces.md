@@ -95,7 +95,7 @@ DOC 族无 legacy 别名：文档的前身是路径身份而非旧 ID 形态；�
 
 ### 4.2 墓碑必填字段
 
-登记表墓碑区（信封 `tombstones`，记录 schema 见 `docs/guides/registry-schema.md` §3）**优先**；`docs/context/id-ledger.json` 是历史记录。
+登记表墓碑区（信封 `tombstones`，记录 schema 见 `docs/architecture/registry-schema.md` §3）**优先**；`docs/context/id-ledger.json` 是历史记录。
 
 `key`、`state`、`reason`、`date`、`owner` 必填；`family` 由载体结构提供（账本按族分区、单族登记表由 kind 声明），显式写出时必须与载体族一致；`successor` 在 `state: superseded` 时必填，`state: retired` 时可省略。
 
@@ -189,7 +189,7 @@ npm run check:id-lifecycle:self-test
 
 以下计数均可用给出的命令复跑；不引用聊天结论。
 
-> ID 登记表的统一信封（`schema` / `tombstones` / `aliases`、kind 表、确定性排序）见 `docs/guides/registry-schema.md`；本节只描述各族登记面与计数。
+> ID 登记表的统一信封（`schema` / `tombstones` / `aliases`、kind 表、确定性排序）见 `docs/architecture/registry-schema.md`；本节只描述各族登记面与计数。
 
 - **FEAT**：20 份登记表 / 135 条（132 `accepted` / 2 `deprecated`：`SAL-USECASE-007`、`SAL-WIZARD-010` / 1 `proposed`：`CRM-CPQ-001`）。样本 `SAL-ORDER-002`。定义点 `docs/requirements/features/*.features.yaml`；引用点 flux spec 头 `feat:`（18 个 spec）；校验器 `tools/check-feature-registry.mjs`、`tools/check-ai-annotations.mjs`；消费方 `tools/gen-test-index.mjs`、`tools/check-feature-coverage.mjs`、`tools/gen-flow-report.mjs`。legacy 形态：无。
 - **TC**：`docs/testing/test-cases.yaml` 49 条（FIN 24 / INV 12 / SAL 9 全部 `active`、`type: e2e`、`automation: automated`；PUR 4 条 `active`、`type: e2e`、`automation: manual`，rationale 说明无自动化 spec），信封 `tombstones`/`aliases` 均为空。`docs/testing/test-index.json` 投影：`fluxSpecs` 45 条、`unitTests` 0 条；Java `_TC_` 类名 0 个、`@TestCase` 注解 0 个。样本 `TC-FIN-0002`。定义点 = 登记表 `testCases`；写入口 `tools/alloc-test-case.mjs`；校验器 `tools/check-test-registry.mjs`、`tools/check-test-metadata.mjs`（注解三态与豁免）；投影生成器 `tools/gen-test-index.mjs`；消费方 `tools/check-feature-coverage.mjs`、`tools/check-id-lifecycle.mjs`（登记表装载并入可解析面）。legacy 形态：无（`aliases` 区为空）。

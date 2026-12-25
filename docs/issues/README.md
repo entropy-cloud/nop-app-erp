@@ -1,6 +1,6 @@
 # ISSUE 登记表契约（`docs/issues/`）
 
-> Owner doc：本文件是 `ISSUE-<MOD>-<NNNN>` 族契约的唯一表述。ID 族 grammar、生命周期族表与跨仓全限定规则见 `docs/context/id-namespaces.md` §2/§4；登记表信封见 `docs/guides/registry-schema.md`；校验器 `tools/check-issues.mjs`（`npm run check:issues`）。
+> Owner doc：本文件是 `ISSUE-<MOD>-<NNNN>` 族契约的唯一表述。ID 族 grammar、生命周期族表与跨仓全限定规则见 `docs/context/id-namespaces.md` §2/§4；登记表信封见 `docs/architecture/registry-schema.md`；校验器 `tools/check-issues.mjs`（`npm run check:issues`）。
 > 交付：WI14（`docs/plans/knowledge-evidence-traceability/2026-12-22-1100-1-wi14-issue-registry.md`）。
 
 ## 1. 登记面
@@ -21,7 +21,7 @@
 | `affectedFeatures` | 是 | FEAT id 列表，须已在 `docs/requirements/features/*.features.yaml` 登记；仅 `common` 条目允许空列表（豁免 spec 无 `feat:` 归属） |
 | `foundBy` | 是 | 非空文本，必须含来源指针（`e2e-run:<RUN>`、审计、bug note 路径等） |
 | `links` | 否 | 指针列表（TC id、run、审计等）；TC 形态的 link 必须指向已登记 TC |
-| `regression` | `resolved`/`closed` 必填 | 回归义务：TC id 或 `exempt` + 关闭理由（写在 `resolution`）；TC 必须已登记，且该 TC 的 `issue` 列表必须含本 ISSUE（双向一致，WI15）。**注意**：`regression` ≠ 定向 TC——open 已知失败 ISSUE 的复测载体经 TC.issue 反向投影（`targetedTcs`）呈现，不填本字段；规则唯一表述见 `docs/guides/issue-linkage.md` |
+| `regression` | `resolved`/`closed` 必填 | 回归义务：TC id 或 `exempt` + 关闭理由（写在 `resolution`）；TC 必须已登记，且该 TC 的 `issue` 列表必须含本 ISSUE（双向一致，WI15）。**注意**：`regression` ≠ 定向 TC——open 已知失败 ISSUE 的复测载体经 TC.issue 反向投影（`targetedTcs`）呈现，不填本字段；规则唯一表述见 `docs/architecture/issue-linkage.md` |
 | `legacyAliases` | 否 | legacy 标识列表，见 §3 |
 | `resolution` | `resolved`/`closed` 必填 | 关闭文本 |
 
@@ -47,7 +47,7 @@
 ## 6. TC 关联与校验挂载点（Decision 5 记录）
 
 - TC 登记表（`docs/testing/test-cases.yaml`）的 `issue` 字段 → ISSUE 存在性校验**挂在本工具** `check-issues.mjs`（不在 `check-test-registry.mjs`，后者保持只校验语法）：存在性真相源是 ISSUE 登记表，由本工具拥有。
-- 反向（ISSUE → 回归 TC 的义务规则与补齐）已由 WI15 落地：规则唯一表述见 `docs/guides/issue-linkage.md`。`status: open` 的种子条目 `regression` 留空合法；转 `resolved`/`closed` 时必填且须双向一致（regression TC 的 `issue` 含本 ISSUE）；open 已知失败 ISSUE 的定向 TC 经 TC.issue 填写并在 `e2e-report` issueLinkage 段呈现（无定向 TC 为 report-only）。
+- 反向（ISSUE → 回归 TC 的义务规则与补齐）已由 WI15 落地：规则唯一表述见 `docs/architecture/issue-linkage.md`。`status: open` 的种子条目 `regression` 留空合法；转 `resolved`/`closed` 时必填且须双向一致（regression TC 的 `issue` 含本 ISSUE）；open 已知失败 ISSUE 的定向 TC 经 TC.issue 填写并在 `e2e-report` issueLinkage 段呈现（无定向 TC 为 report-only）。
 
 ## 7. 分配流程
 

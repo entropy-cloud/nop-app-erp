@@ -2,7 +2,7 @@
 // check-doc-registry.mjs — 文档登记表门禁：结构 / 生命周期 / 路径历史 / 覆盖 / owner 映射 / 特性反向索引 + 写命令 + 故障注入自检。
 //
 // Spec: docs/age-guides/doc-organization.md（文档登记表契约）· docs/context/id-namespaces.md（DOC 族）
-// Envelope: docs/guides/registry-schema.md · tools/lib/registry.mjs（kind doc-registry）
+// Envelope: docs/architecture/registry-schema.md · tools/lib/registry.mjs（kind doc-registry）
 // Registry: docs/context/doc-registry.yaml（唯一写路径是本工具的四个写命令）
 //
 // Usage:
@@ -34,7 +34,7 @@ const DOC_ORG = 'docs/age-guides/doc-organization.md';
 const PREFIX_DOC = 'docs/context/feature-module-prefixes.md';
 const FEATURES_DIR = 'docs/requirements/features';
 const ARCHIVE_ROOT = 'docs/archive/';
-const NORMATIVE_ROOTS = ['docs/architecture', 'docs/design', 'docs/context', 'docs/guides', 'docs/skills', 'docs/requirements', 'docs/references', 'docs/process', 'docs/errors'];
+const NORMATIVE_ROOTS = ['docs/architecture', 'docs/design', 'docs/context', 'docs/age-guides', 'docs/skills', 'docs/requirements', 'docs/references', 'docs/process', 'docs/errors'];
 const NORMATIVE_FILES = ['AGENTS.md', 'docs/index.md', 'docs/roadmaps/README.md'];
 const ID_RE = /^DOC-\d{4}$/;
 const ID_NUM_RE = /^DOC-(\d{4})$/;

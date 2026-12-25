@@ -1,7 +1,7 @@
 # E2E 证据与结果契约（WI10）
 
 > Owner: 本指南（flux-test 运行证据的唯一契约表述）· 工具: `tools/e2e-run.mjs`
-> Related: `docs/testing/e2e-runbook.md`（E2E 运行 owner，含启动方式）· `docs/guides/test-annotation.md`（spec 头规范）· `docs/testing/test-cases.yaml`（TC 登记表）· `docs/context/id-namespaces.md`（RUN 族 grammar 唯一书写处）
+> Related: `docs/testing/e2e-runbook.md`（E2E 运行 owner，含启动方式）· `docs/architecture/test-annotation.md`（spec 头规范）· `docs/testing/test-cases.yaml`（TC 登记表）· `docs/context/id-namespaces.md`（RUN 族 grammar 唯一书写处）
 > Roadmap: `docs/roadmaps/knowledge-evidence-traceability-roadmap.md` §M4 WI10
 
 ## 1. 定位：薄包装
@@ -157,7 +157,7 @@ node tools/e2e-archive.mjs --self-test              # fixture 自检（npm run c
 
 ### 9.1 report 是投影（Decision 3）
 
-`report.json`/`report.md` 由 RUN 目录（results.json + manifest.json + unregistered.json + videos/archive.json）与登记表面（`docs/testing/test-cases.yaml` TC 登记、`docs/testing/cases/*.test-cases.md` UC 引用、`docs/issues/*.issues.yaml` ISSUE 登记）**确定性投影**生成；**不重新扫描 spec 文件**（避免与 test-index 双写）。report 分区：env/commit 区（含 `shard`/`retry` 透传）、TC 结果区（specMap × results.json 容忍式归一 status：passed/failed/skipped/unknown）、特性矩阵（TC 覆盖的特性 × 结果）、issue 区（TC 登记 `issue` 字段聚合，当前全空如实输出空区）、**ISSUE 定向关联区（WI15 `issueLinkage`：每 ISSUE `{id, status, targetedTcs[], lastEvidence{runId, verdict}, regressionTc?, regressionExempt?}` + `openWithoutTargetedTc` report-only 计数；字段语义与规则唯一表述见 `docs/guides/issue-linkage.md`）**、unregistered 区、UC 关联区（cases 文档逐行提取）、录屏/归档指针区。**无生成时间戳**；唯一时间戳是 manifest 的 `startedAt`（透传）。同输入两次生成逐字节一致；`--check` 内存再生成精确 diff（含时间戳泄漏检测：report 中 ISO 时间戳只允许 `startedAt` 一个）。linkage 汇总对账：`node tools/e2e-report.mjs --issue-linkage`（`npm run check:issue-linkage`，links ⊆ TC.issue 反向投影）。
+`report.json`/`report.md` 由 RUN 目录（results.json + manifest.json + unregistered.json + videos/archive.json）与登记表面（`docs/testing/test-cases.yaml` TC 登记、`docs/testing/cases/*.test-cases.md` UC 引用、`docs/issues/*.issues.yaml` ISSUE 登记）**确定性投影**生成；**不重新扫描 spec 文件**（避免与 test-index 双写）。report 分区：env/commit 区（含 `shard`/`retry` 透传）、TC 结果区（specMap × results.json 容忍式归一 status：passed/failed/skipped/unknown）、特性矩阵（TC 覆盖的特性 × 结果）、issue 区（TC 登记 `issue` 字段聚合，当前全空如实输出空区）、**ISSUE 定向关联区（WI15 `issueLinkage`：每 ISSUE `{id, status, targetedTcs[], lastEvidence{runId, verdict}, regressionTc?, regressionExempt?}` + `openWithoutTargetedTc` report-only 计数；字段语义与规则唯一表述见 `docs/architecture/issue-linkage.md`）**、unregistered 区、UC 关联区（cases 文档逐行提取）、录屏/归档指针区。**无生成时间戳**；唯一时间戳是 manifest 的 `startedAt`（透传）。同输入两次生成逐字节一致；`--check` 内存再生成精确 diff（含时间戳泄漏检测：report 中 ISO 时间戳只允许 `startedAt` 一个）。linkage 汇总对账：`node tools/e2e-report.mjs --issue-linkage`（`npm run check:issue-linkage`，links ⊆ TC.issue 反向投影）。
 
 ### 9.2 RUN 登记表 registry.yaml（Decision 2）
 

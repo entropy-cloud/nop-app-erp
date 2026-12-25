@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // e2e-run.mjs — flux-test 结果契约包装器（薄包装，不复制 flux-test 语义）。
 //
-// Spec: docs/guides/e2e-evidence.md（结果契约唯一表述）
+// Spec: docs/architecture/e2e-evidence.md（结果契约唯一表述）
 // Plan: docs/plans/knowledge-evidence-traceability/2026-12-22-0800-1-wi10-flux-test-evidence-contract.md
 //       （Decision 1 薄包装 / Decision 2 RUN 目录与 manifest / Decision 3 unregistered 显式清单 / Decision 5 退出码）
 // ID 规范: docs/context/id-namespaces.md（RUN 族 grammar 的唯一书写处；本工具经 parseSpecDoc 复用，不内嵌第二份 RUN 正则）

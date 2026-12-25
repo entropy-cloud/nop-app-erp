@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // e2e-archive.mjs — WI11 录屏/trace 归档器：移动 + 校验 + 索引（不复制 flux-test 采集语义）。
 //
-// Spec: docs/guides/e2e-evidence.md §8（归档契约唯一表述）
+// Spec: docs/architecture/e2e-evidence.md §8（归档契约唯一表述）
 // Plan: docs/plans/knowledge-evidence-traceability/2026-12-22-0830-1-wi11-recording-archive.md
 //       （Decision 1 只移动+校验+索引 / Decision 2 文件级 checksum + 索引只引用 /
 //        Decision 3 keep=failure 默认 / Decision 4 fixture 自检为门禁 / Decision 5 退出码）
@@ -410,7 +410,7 @@ button{cursor:pointer}
 <body>
 <div class="gen-header">${INDEX_HEADER.trim()}<br>回放器为 vanilla JS：按需 fetch 归档 JSON（keyframe base64 不内嵌本页）；checksum 列取自各 RUN 的 <code>videos/archive.json</code>。</div>
 <h1>E2E 录屏归档索引</h1>
-<p>布局：<code>docs/testing/e2e-runs/&lt;RUN-ID&gt;/videos/&lt;specBase&gt;/</code>（契约：<code>docs/guides/e2e-evidence.md</code> §8）。录屏是 JPEG keyframe JSON（非视频文件）；trace/console/network 为失败诊断 JSON。</p>
+<p>布局：<code>docs/testing/e2e-runs/&lt;RUN-ID&gt;/videos/&lt;specBase&gt;/</code>（契约：<code>docs/architecture/e2e-evidence.md</code> §8）。录屏是 JPEG keyframe JSON（非视频文件）；trace/console/network 为失败诊断 JSON。</p>
 <table id="entries">
 <thead><tr><th>RUN</th><th>keep</th><th>specBase</th><th>verdict</th><th>kind</th><th>文件</th><th>frames</th><th>sha256</th><th>回放</th></tr></thead>
 <tbody>

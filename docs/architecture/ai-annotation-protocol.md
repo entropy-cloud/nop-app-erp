@@ -4,7 +4,7 @@
 > Owner: 本文档是 nop-app-erp 全仓 AI 业务注解的**稳定跨切面规则基线**：AI 产出的业务注解如何承载、如何锚定、如何被机器校验、如何进入检索通道。
 > 来源：`docs/roadmaps/feature-traceability-model-governance-roadmap.md` §1 WI-F8（计划 `docs/plans/2026-12-20-6-wi-f8-ai-annotation-protocol.md`）。
 > 工具承载：`tools/check-ai-annotations.mjs`（`npm run check:ai-annotations{,:self-test}`）。
-> 相关：`docs/context/feature-module-prefixes.md`（前缀表权威）· `docs/requirements/features/README.md`（featureId 格式）· `docs/guides/feature-annotation.md`（WI-F2 xbiz featId 先例）· `docs/references/xdef-annotations.yaml`（xdef 域登记表）· kms 仓 `nop-app-kms/docs/architecture/knowledge-query.md`（检索面）。
+> 相关：`docs/context/feature-module-prefixes.md`（前缀表权威）· `docs/requirements/features/README.md`（featureId 格式）· `docs/architecture/feature-annotation.md`（WI-F2 xbiz featId 先例）· `docs/references/xdef-annotations.yaml`（xdef 域登记表）· kms 仓 `nop-app-kms/docs/architecture/knowledge-query.md`（检索面）。
 
 ## 1. 分工边界（核心裁定）
 
@@ -22,10 +22,10 @@
 
 ### 2.1 注记 schema
 
-登记表采用统一信封（`schema` / `tombstones` / `aliases` 三个保留顶层键 + `annotations` payload），规范见 `docs/guides/registry-schema.md`；`ANN` 的墓碑承载面以登记表 `tombstones` 区为准，账本为历史记录。
+登记表采用统一信封（`schema` / `tombstones` / `aliases` 三个保留顶层键 + `annotations` payload），规范见 `docs/architecture/registry-schema.md`；`ANN` 的墓碑承载面以登记表 `tombstones` 区为准，账本为历史记录。
 
 ```yaml
-schema: annotation-registry/v1   # 信封 schema id（docs/guides/registry-schema.md）
+schema: annotation-registry/v1   # 信封 schema id（docs/architecture/registry-schema.md）
 annotations:
   - id: ANN-<MOD>-<NNN>          # MOD ∈ 前缀表 20 token；NNN 三位数字，模块内顺序分配
     kind: rationale | risk | derived

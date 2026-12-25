@@ -23,7 +23,7 @@ verify: [registry-self-test, feature-registry, ai-annotations, traceability, pla
 
 ## Goals
 
-- 新增 `docs/guides/registry-schema.md`：登记表信封 v1 的唯一规范面——保留键、schema id 语法、墓碑记录、别名记录、确定性排序与序列化、kind 表（含未来 WI3/WI6/WI9/WI14 登记表）、采纳规则、与 kms 只读消费方的兼容边界。
+- 新增 `docs/architecture/registry-schema.md`：登记表信封 v1 的唯一规范面——保留键、schema id 语法、墓碑记录、别名记录、确定性排序与序列化、kind 表（含未来 WI3/WI6/WI9/WI14 登记表）、采纳规则、与 kms 只读消费方的兼容边界。
 - 新增 `tools/lib/registry.mjs`：共享库，承载信封解析/校验/排序/序列化/墓碑与别名不变量/故障注入自检；三个校验器改为消费它，不再各写一份。
 - 全部 23 份 ID 登记表（19 features + 4 annotations）采纳信封：写入 `schema`、`tombstones: []`、`aliases: []`，条目按 id 确定性排序。
 - 既有门禁全部保持绿；kms 侧解析形状不被破坏（加性键 + payload 原样）。
@@ -74,14 +74,14 @@ verify: [registry-self-test, feature-registry, ai-annotations, traceability, pla
 ## Infrastructure And Config Prereqs
 
 - 仅 Node.js + 已 vendored `tools/vendor/js-yaml.mjs`；零新依赖、无服务/端口/数据库。
-- 回滚：`git checkout -- <23 份登记表 + 3 个校验器 + package.json + 4 处交叉链接文档 + 当日日志>` 并删除 `tools/lib/registry.mjs`、`docs/guides/registry-schema.md`（登记表迁移与校验器重构必须同一交付内原子完成，任何半态都保持旧门禁可运行）。
+- 回滚：`git checkout -- <23 份登记表 + 3 个校验器 + package.json + 4 处交叉链接文档 + 当日日志>` 并删除 `tools/lib/registry.mjs`、`docs/architecture/registry-schema.md`（登记表迁移与校验器重构必须同一交付内原子完成，任何半态都保持旧门禁可运行）。
 
 ## Phase 1 — 信封规范
 
-Targets: `docs/guides/registry-schema.md`, `docs/requirements/features/README.md`, `docs/architecture/ai-annotation-protocol.md`, `docs/context/id-namespaces.md`, `docs/index.md`
+Targets: `docs/architecture/registry-schema.md`, `docs/requirements/features/README.md`, `docs/architecture/ai-annotation-protocol.md`, `docs/context/id-namespaces.md`, `docs/index.md`
 Skill: none
 
-- [x] Add: 写 `docs/guides/registry-schema.md`：范围与不变量；保留键（`schema`/`tombstones`/`aliases`）与 schema id 语法 `^[a-z][a-z0-9-]*/v[1-9]\d*$`；墓碑记录 schema 与 `id-namespaces.md` §4.2 一致（`family`/`key`/`state∈{retired,superseded}`（`deprecated` 不是墓碑，禁止）/`reason`/`successor`（superseded 必填）/`date`/`owner`；`family` 可由载体结构提供——账本按族分区、单族登记表由 kind 声明）；别名记录 schema（`family` 同上/`from`/`to`/可选 `note`）；排序与序列化规则（含严格模式边界）；不变量清单；退出码语义（0/1/2）与 report-only 边界。
+- [x] Add: 写 `docs/architecture/registry-schema.md`：范围与不变量；保留键（`schema`/`tombstones`/`aliases`）与 schema id 语法 `^[a-z][a-z0-9-]*/v[1-9]\d*$`；墓碑记录 schema 与 `id-namespaces.md` §4.2 一致（`family`/`key`/`state∈{retired,superseded}`（`deprecated` 不是墓碑，禁止）/`reason`/`successor`（superseded 必填）/`date`/`owner`；`family` 可由载体结构提供——账本按族分区、单族登记表由 kind 声明）；别名记录 schema（`family` 同上/`from`/`to`/可选 `note`）；排序与序列化规则（含严格模式边界）；不变量清单；退出码语义（0/1/2）与 report-only 边界。
 - [x] Add: kind 表（Registry / Kind / Payload keys / Entry sort key / Tombstone carrier / Format / Status）：features→`feature-registry/v1`、annotations→`annotation-registry/v1`、doc-registry（WI3）→`doc-registry/v1`、test-cases（WI6）→`test-case-registry/v1`、use-case-crosswalk（WI9）→`use-case-crosswalk/v1`、issues（WI14）→`issue-registry/v1`；并逐行裁决 excluded/external：`test-index.json`（生成投影）、`id-ledger.json`（治理账本，只参与记录级 schema）、`xdef-annotations.yaml`（登记域非 ID，schema 归协议 §6）、`docs/design/*/use-cases.md` 与 `docs/requirements/2026-09-22-erp-user-stories.md`（UC/US 散文定义表，WI9 crosswalk 才是 ID 登记表）、`docs/roadmaps/*.md`（工作项状态面，生命周期=checkbox）、`docs/bugs/*.md`（legacy ISSUE 载体，WI14 吸收）、kms MC/GAP 登记表（external，本仓只校验引用语法）。
 - [x] Add: 采纳规则（新登记表必须带三键；既有登记表在 WI2 内迁移；`--normalize` 是唯一文件写入口（`appendTombstone`/`appendAlias` 是内存插入 API，其结果由 `--normalize` 持久化）；`--check` 拒绝未排序/未知键/重复键）。
 - [x] Add: 兼容边界章节：kms `ingest-annotations.mjs` 的只读形状（引用其行号）、payload 键不得改名、不得包裹。
@@ -92,7 +92,7 @@ Skill: none
 
 Exit Criteria:
 
-- [x] `docs/guides/registry-schema.md` 存在且覆盖 Goals 全部要素；kind 表含 4 个未来登记表条目，且每个现存登记面（含 US 定义表、外部 MC/GAP）都有 excluded/external 行与理由。
+- [x] `docs/architecture/registry-schema.md` 存在且覆盖 Goals 全部要素；kind 表含 4 个未来登记表条目，且每个现存登记面（含 US 定义表、外部 MC/GAP）都有 excluded/external 行与理由。
 - [x] `docs/context/id-namespaces.md` 修订后 `check:id-lifecycle` 与其 `--self-test` 仍 exit 0。
 - [x] 三处 owner doc + index 交叉链接完成。
 - [x] 未触碰任何登记表与工具代码。
@@ -227,7 +227,7 @@ PASS: 加性信封不破坏 kms 只读形状（payload 键未改名、未包裹�
 
 ## Verification
 
-- payload 043fddbebe22f5527b42cbd361f8db8fd7ce7e7d8a33bef44c00532562da4a1f base=ae7ad7b65d1ad2ea84bd028b95a5733b6778b00c paths=["docs/annotations/ct.annotations.yaml","docs/annotations/fin.annotations.yaml","docs/annotations/inv.annotations.yaml","docs/annotations/sal.annotations.yaml","docs/architecture/ai-annotation-protocol.md","docs/context/id-namespaces.md","docs/guides/registry-schema.md","docs/index.md","docs/logs/2026/12-21.md","docs/plans/knowledge-evidence-traceability/2026-12-21-1716-1-wi2-registry-envelope-shared-lib.md","docs/requirements/features/README.md","docs/requirements/features/aps.features.yaml","docs/requirements/features/ast.features.yaml","docs/requirements/features/b2b.features.yaml","docs/requirements/features/crm.features.yaml","docs/requirements/features/cs.features.yaml","docs/requirements/features/ct.features.yaml","docs/requirements/features/drp.features.yaml","docs/requirements/features/fin.features.yaml","docs/requirements/features/hr.features.yaml","docs/requirements/features/inv.features.yaml","docs/requirements/features/log.features.yaml","docs/requirements/features/md.features.yaml","docs/requirements/features/mfg.features.yaml","docs/requirements/features/mnt.features.yaml","docs/requirements/features/notify.features.yaml","docs/requirements/features/prj.features.yaml","docs/requirements/features/pur.features.yaml","docs/requirements/features/qa.features.yaml","docs/requirements/features/sal.features.yaml","docs/roadmaps/knowledge-evidence-traceability-roadmap.md","package.json","tools/check-ai-annotations.mjs","tools/check-feature-coverage.mjs","tools/check-feature-registry.mjs","tools/check-id-lifecycle.mjs","tools/lib/registry.mjs"]
+- payload 043fddbebe22f5527b42cbd361f8db8fd7ce7e7d8a33bef44c00532562da4a1f base=ae7ad7b65d1ad2ea84bd028b95a5733b6778b00c paths=["docs/annotations/ct.annotations.yaml","docs/annotations/fin.annotations.yaml","docs/annotations/inv.annotations.yaml","docs/annotations/sal.annotations.yaml","docs/architecture/ai-annotation-protocol.md","docs/context/id-namespaces.md","docs/architecture/registry-schema.md","docs/index.md","docs/logs/2026/12-21.md","docs/plans/knowledge-evidence-traceability/2026-12-21-1716-1-wi2-registry-envelope-shared-lib.md","docs/requirements/features/README.md","docs/requirements/features/aps.features.yaml","docs/requirements/features/ast.features.yaml","docs/requirements/features/b2b.features.yaml","docs/requirements/features/crm.features.yaml","docs/requirements/features/cs.features.yaml","docs/requirements/features/ct.features.yaml","docs/requirements/features/drp.features.yaml","docs/requirements/features/fin.features.yaml","docs/requirements/features/hr.features.yaml","docs/requirements/features/inv.features.yaml","docs/requirements/features/log.features.yaml","docs/requirements/features/md.features.yaml","docs/requirements/features/mfg.features.yaml","docs/requirements/features/mnt.features.yaml","docs/requirements/features/notify.features.yaml","docs/requirements/features/prj.features.yaml","docs/requirements/features/pur.features.yaml","docs/requirements/features/qa.features.yaml","docs/requirements/features/sal.features.yaml","docs/roadmaps/knowledge-evidence-traceability-roadmap.md","package.json","tools/check-ai-annotations.mjs","tools/check-feature-coverage.mjs","tools/check-feature-registry.mjs","tools/check-id-lifecycle.mjs","tools/lib/registry.mjs"]
 - pass registry-self-test 20261221T1806 exit=0 payload=043fddbebe22f5527b42cbd361f8db8fd7ce7e7d8a33bef44c00532562da4a1f
 - pass feature-registry 20261221T1806 exit=0 payload=043fddbebe22f5527b42cbd361f8db8fd7ce7e7d8a33bef44c00532562da4a1f
 - pass ai-annotations 20261221T1806 exit=0 payload=043fddbebe22f5527b42cbd361f8db8fd7ce7e7d8a33bef44c00532562da4a1f

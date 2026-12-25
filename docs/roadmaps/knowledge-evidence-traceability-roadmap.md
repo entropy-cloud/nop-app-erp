@@ -14,7 +14,7 @@ audit-rounds: 0
 ### M1 — 编号内核与登记面
 
 - [x] WI1 ID 命名空间、生命周期与墓碑规范：登记 FEAT/TC/ISSUE/RUN/ANN/UC/US/WI/MC/GAP 各族的语法、分配者、权威登记表、消费方与废弃规则；条目不得物理删除，只能转 deprecated/retired 并保持可解析 (Owner: `docs/context/feature-module-prefixes.md`; Deliverable: `docs/context/id-namespaces.md` + `tools/check-id-lifecycle.mjs`; deps: 无)
-- [x] WI2 统一登记表信封与共享校验库：全部登记表采用同一信封（schema 版本、确定性排序、墓碑区、legacy alias），校验器共享一个库并带故障注入自检 (Owner: `docs/requirements/features/README.md`; Deliverable: `docs/guides/registry-schema.md` + `tools/lib/registry.mjs`; deps: WI1)
+- [x] WI2 统一登记表信封与共享校验库：全部登记表采用同一信封（schema 版本、确定性排序、墓碑区、legacy alias），校验器共享一个库并带故障注入自检 (Owner: `docs/requirements/features/README.md`; Deliverable: `docs/architecture/registry-schema.md` + `tools/lib/registry.mjs`; deps: WI1)
 - [x] WI3 文档登记表与文档生命周期：为规范性文档建立可变路径、不变编号的身份，登记 status/owner/关联特性；文档正文不塞机器块 (Owner: `docs/age-guides/doc-organization.md`; Deliverable: `docs/context/doc-registry.yaml` + `tools/check-doc-registry.mjs`; deps: WI1 WI2)
 
 ### M2 — 特性面扩面
@@ -24,17 +24,17 @@ audit-rounds: 0
 
 ### M3 — 测试身份与用例文档
 
-- [x] WI6 TC 登记表与编号分配器：`TC-<MOD>-<NNNN>` 从标注即登记升级为登记后引用，登记 feature/type/automation/owner/issue/status/legacy alias；分配只增不改，现有 45 条迁入 (Owner: `docs/guides/test-annotation.md`; Deliverable: `docs/testing/test-cases.yaml` + `tools/alloc-test-case.mjs` + `tools/check-test-registry.mjs`; deps: WI1 WI2)
-- [x] WI7 简单测试注记协议与工具：Java 侧 `@Feature` / `@TestCase` / `@CoversIssue`（共享注解放 module-common-test），flux 侧文件头增可选 `issue:`；`gen-test-index` 识别 `@TestCase` 并入 unitTests；扫描器校验注解形状、登记存在性与前缀一致；豁免登记表 schema 与 `docs/guides/test-metadata.md`。存量回溯不在本项（flux 归 WI13，Java 归 WI23–WI25） (Owner: `docs/guides/test-annotation.md`; Deliverable: `docs/guides/test-metadata.md` + 注解定义 + `tools/check-test-metadata.mjs`; deps: WI6)
+- [x] WI6 TC 登记表与编号分配器：`TC-<MOD>-<NNNN>` 从标注即登记升级为登记后引用，登记 feature/type/automation/owner/issue/status/legacy alias；分配只增不改，现有 45 条迁入 (Owner: `docs/architecture/test-annotation.md`; Deliverable: `docs/testing/test-cases.yaml` + `tools/alloc-test-case.mjs` + `tools/check-test-registry.mjs`; deps: WI1 WI2)
+- [x] WI7 简单测试注记协议与工具：Java 侧 `@Feature` / `@TestCase` / `@CoversIssue`（共享注解放 module-common-test），flux 侧文件头增可选 `issue:`；`gen-test-index` 识别 `@TestCase` 并入 unitTests；扫描器校验注解形状、登记存在性与前缀一致；豁免登记表 schema 与 `docs/architecture/test-metadata.md`。存量回溯不在本项（flux 归 WI13，Java 归 WI23–WI25） (Owner: `docs/architecture/test-annotation.md`; Deliverable: `docs/architecture/test-metadata.md` + 注解定义 + `tools/check-test-metadata.mjs`; deps: WI6)
 - [x] WI8 复杂业务用例文档模板与首批试点：定义外部视角模板（角色、前置数据、入口、步骤、可观察期望、清理、复测频率、自动化/录屏指针、关联 issue、评审状态），在 fin/sal/pur 选高价值用例试点 (Owner: `docs/design/use-case-authoring-guide.md`; Deliverable: `docs/design/test-case-authoring-guide.md` + `docs/testing/cases/{fin,sal,pur}.test-cases.md`; deps: WI6)
 - [x] WI9 UC/US 遗产归并与引用完整性：保留既有 UC/US 编号不重排，建立到 FEAT/TC 的 crosswalk，修正未定义引用、错误命名空间与孤儿用例；旧编号只 deprecated 不删除 (Owner: `docs/design/use-case-authoring-guide.md`; Deliverable: `docs/testing/use-case-crosswalk.yaml` + `tools/check-use-case-refs.mjs`; deps: WI6)
-- [x] WI23 Java 存量测试注解回溯 A（fin/pur/sal/md/notify/common-service/common-test）：每个测试类落 `@TestCase` + `@Feature` 或登记豁免，批末零 uncovered (Owner: `docs/guides/test-metadata.md`; Deliverable: 批次注解 + 登记表条目; deps: WI7)
-- [x] WI24 Java 存量测试注解回溯 B（mfg/inv/ast/hr/qa/crm/aps）：口径同 WI23 (Owner: `docs/guides/test-metadata.md`; Deliverable: 批次注解 + 登记表条目; deps: WI7)
-- [x] WI25 Java 存量测试注解回溯 C（app-erp-all/prj/ct/mnt/cs/drp/log/b2b）+ 零缺口收口：口径同 WI23，并以严格模式证明全体测试有 TC 或豁免 (Owner: `docs/guides/test-metadata.md`; Deliverable: 批次注解 + 零缺口证明; deps: WI7)
+- [x] WI23 Java 存量测试注解回溯 A（fin/pur/sal/md/notify/common-service/common-test）：每个测试类落 `@TestCase` + `@Feature` 或登记豁免，批末零 uncovered (Owner: `docs/architecture/test-metadata.md`; Deliverable: 批次注解 + 登记表条目; deps: WI7)
+- [x] WI24 Java 存量测试注解回溯 B（mfg/inv/ast/hr/qa/crm/aps）：口径同 WI23 (Owner: `docs/architecture/test-metadata.md`; Deliverable: 批次注解 + 登记表条目; deps: WI7)
+- [x] WI25 Java 存量测试注解回溯 C（app-erp-all/prj/ct/mnt/cs/drp/log/b2b）+ 零缺口收口：口径同 WI23，并以严格模式证明全体测试有 TC 或豁免 (Owner: `docs/architecture/test-metadata.md`; Deliverable: 批次注解 + 零缺口证明; deps: WI7)
 
 ### M4 — E2E 证据、录屏与报告
 
-- [x] WI10 flux-test 结果契约与 spec 元数据：包装 flux-test，强制 JSON/JUnit reporter 并消费 `results.json`；spec 头成为 TC 证据入口，无头 spec 显式列 unregistered (Owner: `docs/testing/e2e-runbook.md`; Deliverable: `docs/guides/e2e-evidence.md` + `tools/e2e-run.mjs`; deps: WI7)
+- [x] WI10 flux-test 结果契约与 spec 元数据：包装 flux-test，强制 JSON/JUnit reporter 并消费 `results.json`；spec 头成为 TC 证据入口，无头 spec 显式列 unregistered (Owner: `docs/testing/e2e-runbook.md`; Deliverable: `docs/architecture/e2e-evidence.md` + `tools/e2e-run.mjs`; deps: WI7)
 - [x] WI11 录屏归档与回放：用 flux-test `--video`（JPEG keyframe JSON）与失败 trace `session.json`，按 RUN/TC/spec 归档，生成可回放索引并校验 checksum；默认保留策略与全量证据 run 分离 (Owner: `docs/testing/e2e-runbook.md`; Deliverable: `tools/e2e-archive.mjs` + `docs/generated/e2e-recordings/index.html`; deps: WI10)
 - [x] WI12 运行清单与自动测试报告：每次运行产 `RUN-*` manifest（commit、dirty、env、工具版本、spec→TC、artifact hash、shard/retry）与确定性 report.md/report.json（TC 结果、特性矩阵、issue 关联、未登记清单） (Owner: `docs/testing/index.md`; Deliverable: `tools/e2e-report.mjs` + `test-results/<RUN-ID>/{manifest.json,report.md,report.json}`; deps: WI10 WI11)
 - [x] WI13 E2E 基线、全量标注与回归门禁：295 个 flux spec 逐个补 `feat`/`tc` 或显式 unregistered 理由，建立通过基线，一条命令跑全集并落证据；legacy 307 个 `.spec.ts` 登记去留 (Owner: `docs/testing/e2e-runbook.md`; Deliverable: spec 头标注 + 基线 + `npm run e2e:evidence`; deps: WI10 WI6)
@@ -42,8 +42,8 @@ audit-rounds: 0
 ### M5 — Issue 台账与机械推理
 
 - [x] WI14 ISSUE 登记表与生命周期：`ISSUE-<MOD>-<NNNN>`（defect/gap/risk/question）登记 status/severity/owner/affected features/found-by/links/resolution；legacy alias 吸收 bug 文件名、审计 finding id 与 KMS GAP；关闭留下回归义务 (Owner: `docs/bugs/00-bug-fix-note-writing-guide.md`; Deliverable: `docs/issues/README.md` + `<mod>.issues.yaml` + `tools/check-issues.mjs`; deps: WI1 WI2)
-- [x] WI15 测试-ISSUE 关联与回归义务：测试注解可标 `issue:`；规则定义何时必须有回归 TC 或豁免、何时 report-only；覆盖报告输出每 issue 的定向测试与最近证据 (Owner: `docs/guides/test-annotation.md`; Deliverable: `docs/guides/issue-linkage.md` + 覆盖规则 + 报告字段; deps: WI7 WI12 WI14)
-- [x] WI16 统一查询与门禁聚合：`trace-query` 按 ID 查邻域（feature/TC/issue/run/doc）并提供 gaps/orphans/stale/retired/issue-without-regression 固定查询；结构违规 exit 1、覆盖缺口 report-only exit 0、工具错误 exit 2；聚合为一条门禁 (Owner: `docs/guides/feature-coverage.md`; Deliverable: `tools/trace-query.mjs` + `npm run check:traceability:v2`; deps: WI12 WI15)
+- [x] WI15 测试-ISSUE 关联与回归义务：测试注解可标 `issue:`；规则定义何时必须有回归 TC 或豁免、何时 report-only；覆盖报告输出每 issue 的定向测试与最近证据 (Owner: `docs/architecture/test-annotation.md`; Deliverable: `docs/architecture/issue-linkage.md` + 覆盖规则 + 报告字段; deps: WI7 WI12 WI14)
+- [x] WI16 统一查询与门禁聚合：`trace-query` 按 ID 查邻域（feature/TC/issue/run/doc）并提供 gaps/orphans/stale/retired/issue-without-regression 固定查询；结构违规 exit 1、覆盖缺口 report-only exit 0、工具错误 exit 2；聚合为一条门禁 (Owner: `docs/architecture/feature-coverage.md`; Deliverable: `tools/trace-query.mjs` + `npm run check:traceability:v2`; deps: WI12 WI15)
 
 ### M6 — 文档规范化与 KMS 就绪
 

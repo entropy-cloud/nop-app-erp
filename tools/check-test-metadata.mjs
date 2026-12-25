@@ -2,7 +2,7 @@
 // check-test-metadata.mjs — WI7 测试元数据扫描器：Java 注解 / flux 文件头 → annotated | exempt | non-test | uncovered。
 //
 // Plan: docs/plans/knowledge-evidence-traceability/2026-12-21-2228-1-wi7-test-metadata-protocol.md Phase 2
-// Spec: docs/guides/test-metadata.md（协议 owner doc）· docs/guides/test-annotation.md（TC 身份模型）
+// Spec: docs/architecture/test-metadata.md（协议 owner doc）· docs/architecture/test-annotation.md（TC 身份模型）
 // ID 规范: docs/context/id-namespaces.md（族 grammar 的唯一书写处；本工具经 parseSpecDoc/parsePrefixes 复用）
 // 登记表: docs/testing/test-cases.yaml（TC 唯一分配面）· docs/testing/test-exemptions.yaml（豁免面）
 //

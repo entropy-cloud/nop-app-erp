@@ -2,7 +2,7 @@
 
 > 工具：`node tools/check-feature-coverage.mjs`（缺省 / `--check` / `--self-test`）
 > 计划：`docs/plans/2026-12-20-4-wi-f4-feature-coverage.md`（roadmap WI-F4）
-> 前序：`docs/guides/feature-annotation.md`（实现侧锚点）· `docs/guides/test-annotation.md`（测试侧标注与索引）· `docs/requirements/features/README.md`（登记表 schema）
+> 前序：`docs/architecture/feature-annotation.md`（实现侧锚点）· `docs/architecture/test-annotation.md`（测试侧标注与索引）· `docs/requirements/features/README.md`（登记表 schema）
 
 本指南定义三向对账（登记表 ↔ 实现 featId 标注 ↔ 测试标注）的输入面、覆盖义务语义、退出码语义与生成物 schema。工具只做集合运算层对账，不复刻前序校验器（登记表 schema/owner-doc 校验属 `check-feature-registry.mjs`，xbiz 标注语法校验属 `check-feat-annotations.mjs`，TC 格式校验属 `gen-test-index.mjs`）。
 
@@ -58,7 +58,7 @@ test-index.json 缺失 / 不可解析 → 输入面报错（exit 1）
 
 ```jsonc
 {
-  "_generated": "DO NOT EDIT — 生成物，手编辑将被 --check 拒绝。再生成：node tools/check-feature-coverage.mjs（spec 见 docs/guides/feature-coverage.md）",
+  "_generated": "DO NOT EDIT — 生成物，手编辑将被 --check 拒绝。再生成：node tools/check-feature-coverage.mjs（spec 见 docs/architecture/feature-coverage.md）",
   "modules": {
     "<mod>": {
       "features": [ { "id": "<MOD>-<FEATURE>-<NNN>", "status": "proposed|accepted", "impl": ["<xbiz 相对路径>", "..."], "tests": ["TC-<MOD>-<NNNN>"], "coverage": "full|impl-only|test-only|none" } ],

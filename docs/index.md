@@ -40,7 +40,7 @@
 | 了解持久化模型或字典真相 | `docs/context/source-of-truth-and-precedence.md` | `module-<domain>/model/app-erp-<domain>.orm.xml` |
 | 撰写或校验 AI 业务注解（ANN id / 三类锚点 / 回链 / 人审状态） | `docs/architecture/ai-annotation-protocol.md` | `docs/references/xdef-annotations.yaml`、`docs/context/feature-module-prefixes.md`、kms `knowledge-query` 检索面 |
 | 需要 ID 族/语法/生命周期/墓碑/别名事实 | `docs/context/id-namespaces.md` | `docs/context/feature-module-prefixes.md`、`docs/context/id-ledger.json` |
-| 需要登记表信封/墓碑与别名记录/确定性排序事实 | `docs/guides/registry-schema.md` | `docs/context/id-namespaces.md`、`tools/lib/registry.mjs` |
+| 需要登记表信封/墓碑与别名记录/确定性排序事实 | `docs/architecture/registry-schema.md` | `docs/context/id-namespaces.md`、`tools/lib/registry.mjs` |
 | 了解 Nop 实现决策顺序 | `../nop-entropy/docs-for-ai/00-start-here/ai-defaults.md` | `../nop-entropy/docs-for-ai/02-core-guides/model-first-development.md`、`../nop-entropy/docs-for-ai/02-core-guides/service-layer.md` |
 | 决定更改应使用模型、Delta、钩子还是 Java | `../nop-entropy/docs-for-ai/INDEX.md` | `../nop-entropy/docs-for-ai/03-runbooks/` |
 | 从 ORM 模型生成多模块项目 | `module-<domain>/model/app-erp-<domain>.orm.xml` | `../nop-entropy/docs-for-ai/03-runbooks/`（代码生成 runbooks） |
@@ -67,7 +67,7 @@
 | 阅读实现就绪需求 | `docs/requirements/README.md` | 活动需求文件 |
 | 查看为什么落地结果仍未达到预期 | `docs/retrospectives/README.md` | 相关回顾笔记 |
 
-| 查找 how-to 指南 | `docs/guides/README.md` | 原指南保持在各自 canonical 目录 |
+| 查找 how-to / 领域指南 | `docs/references/`（erp-dev-guide / erp-impl-guide 等） | AGE 方法论 guide 见 `docs/age-guides/` |
 
 ## 推荐默认路径
 

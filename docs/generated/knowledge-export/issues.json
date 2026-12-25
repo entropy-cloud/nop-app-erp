@@ -5,7 +5,7 @@
       "id": "ISSUE-COMMON-0001",
       "family": "ISSUE",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "6b3306a8558b607833544a54a9a881c99f65a503",
+      "sourceCommit": "d774b763257de2638759bbd07e942c9685663a61",
       "provenance": {
         "registry": "docs/issues/common.issues.yaml",
         "rowHash": "c38cf89b2c48a88e"
@@ -23,13 +23,13 @@
         "affectedFeatures": [],
         "foundBy": "e2e-run:RUN-20261222T035614Z-flux（failed）— tests/e2e/flux/smoke/e1-2-menu-filter.smoke.flux-spec.ts"
       },
-      "contentHash": "3fd5870be02d1a3fbe7cd0ac929d22ef55ab86ebb67d4d8057db50204d20fb10"
+      "contentHash": "28ddda045324afd2236cbb4df874f9407b876f83cd648f065917852dec6dc456"
     },
     {
       "id": "ISSUE-COMMON-0002",
       "family": "ISSUE",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "6b3306a8558b607833544a54a9a881c99f65a503",
+      "sourceCommit": "d774b763257de2638759bbd07e942c9685663a61",
       "provenance": {
         "registry": "docs/issues/common.issues.yaml",
         "rowHash": "ca93fe9272bfe81c"
@@ -47,13 +47,13 @@
         "affectedFeatures": [],
         "foundBy": "e2e-run:RUN-20261222T035614Z-flux（timeout）— tests/e2e/flux/smoke/placeholder-pages.smoke.flux-spec.ts"
       },
-      "contentHash": "1408381f007f4c8b6b8201a3a2760bb967e3c1977e97719494201a1d7b211d26"
+      "contentHash": "84cf047ae6f21d0ca4f3b803fc746792ba040b37bfba0b0fdb0fc649a3b46918"
     },
     {
       "id": "ISSUE-COMMON-0003",
       "family": "ISSUE",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "6b3306a8558b607833544a54a9a881c99f65a503",
+      "sourceCommit": "d774b763257de2638759bbd07e942c9685663a61",
       "provenance": {
         "registry": "docs/issues/common.issues.yaml",
         "rowHash": "04e86e7f2da72c2a"
@@ -71,13 +71,13 @@
         "affectedFeatures": [],
         "foundBy": "e2e-run:RUN-20261222T035614Z-flux（timeout）— tests/e2e/flux/snapshot/business-actions.snapshot.flux-spec.ts"
       },
-      "contentHash": "d3f0d30159f45538d9cca505225256a5c2ae432dfc6322e9aedf02931e5dc2d0"
+      "contentHash": "efce655bbae796959d9efe005e25ccbb2237b030106a0afa7627bb300ec70c67"
     },
     {
       "id": "ISSUE-COMMON-0004",
       "family": "ISSUE",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "6b3306a8558b607833544a54a9a881c99f65a503",
+      "sourceCommit": "d774b763257de2638759bbd07e942c9685663a61",
       "provenance": {
         "registry": "docs/issues/common.issues.yaml",
         "rowHash": "eb8620610718adbd"
@@ -95,13 +95,13 @@
         "affectedFeatures": [],
         "foundBy": "e2e-run:RUN-20261222T035614Z-flux（timeout）— tests/e2e/flux/snapshot/crud-pages.snapshot.flux-spec.ts"
       },
-      "contentHash": "0883c26cff63e13741b58dac5f78a803b46a7bfbfbacea7472b90afd779986ff"
+      "contentHash": "5a95cc0e57e7efa7fa4533059af36006acb5eb498c5cf653603809ebdd8f9600"
     },
     {
       "id": "ISSUE-COMMON-0005",
       "family": "ISSUE",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "6b3306a8558b607833544a54a9a881c99f65a503",
+      "sourceCommit": "d774b763257de2638759bbd07e942c9685663a61",
       "provenance": {
         "registry": "docs/issues/common.issues.yaml",
         "rowHash": "72949d6d4008c350"
@@ -119,13 +119,13 @@
         "affectedFeatures": [],
         "foundBy": "e2e-run:RUN-20261222T035614Z-flux（timeout）— tests/e2e/flux/snapshot/dashboards.snapshot.flux-spec.ts"
       },
-      "contentHash": "5f0947a00d4ba6cde2c564e8608fa8562a93a15c47ff20a420e5b9fc3c58ff76"
+      "contentHash": "54ccfdfe42047509886b029609908ce30da27df8474dbb2876ff89d76f9b1d32"
     },
     {
       "id": "ISSUE-COMMON-0006",
       "family": "ISSUE",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "6b3306a8558b607833544a54a9a881c99f65a503",
+      "sourceCommit": "d774b763257de2638759bbd07e942c9685663a61",
       "provenance": {
         "registry": "docs/issues/common.issues.yaml",
         "rowHash": "f66138a4c05b2797"
@@ -143,13 +143,13 @@
         "affectedFeatures": [],
         "foundBy": "e2e-run:RUN-20261222T035614Z-flux（timeout）— tests/e2e/flux/visual/ext-domains-list-filter.visual.flux-spec.ts"
       },
-      "contentHash": "03210d4eabde5c220e2545000b9ea95377fa451c13f4df3a63686a6b6e5697f9"
+      "contentHash": "b7c587291176221df509467d6bc83a956a31daaeeed6c0bcb8439e539f392d33"
     },
     {
       "id": "ISSUE-COMMON-0007",
       "family": "ISSUE",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "6b3306a8558b607833544a54a9a881c99f65a503",
+      "sourceCommit": "d774b763257de2638759bbd07e942c9685663a61",
       "provenance": {
         "registry": "docs/issues/common.issues.yaml",
         "rowHash": "9a227dec3c100fb8"
@@ -167,13 +167,13 @@
         "affectedFeatures": [],
         "foundBy": "e2e-run:RUN-20261222T035614Z-flux（timeout）— tests/e2e/flux/visual/list-query-filter.visual.flux-spec.ts"
       },
-      "contentHash": "ca48b21160e9196c0d9ef5236ced5da8ddbc81c26153d82c448c46f4b812c770"
+      "contentHash": "d7ba5d363a6a346c47bb33cc233fbfe6a421be9ce63b4d5acbf96a788ddc3822"
     },
     {
       "id": "ISSUE-COMMON-0008",
       "family": "ISSUE",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "6b3306a8558b607833544a54a9a881c99f65a503",
+      "sourceCommit": "d774b763257de2638759bbd07e942c9685663a61",
       "provenance": {
         "registry": "docs/issues/common.issues.yaml",
         "rowHash": "77ddd7701848e1ec"
@@ -191,13 +191,13 @@
         "affectedFeatures": [],
         "foundBy": "e2e-run:RUN-20261222T035614Z-flux（timeout）— tests/e2e/flux/snapshot/reports.snapshot.flux-spec.ts"
       },
-      "contentHash": "317d297f8ae755ae2a1d9328abb80a260457d1c532fff0aeeada1b9a9cc2179b"
+      "contentHash": "eb05c25ffe94d12f449e1ac0612b6d9c2d12bfacdd24bd3c71489e5be58ac527"
     },
     {
       "id": "ISSUE-COMMON-0009",
       "family": "ISSUE",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "6b3306a8558b607833544a54a9a881c99f65a503",
+      "sourceCommit": "d774b763257de2638759bbd07e942c9685663a61",
       "provenance": {
         "registry": "docs/issues/common.issues.yaml",
         "rowHash": "4f2ebc8197bcae41"
@@ -215,13 +215,13 @@
         "affectedFeatures": [],
         "foundBy": "e2e-run:RUN-20261222T035614Z-flux（timeout）— tests/e2e/flux/visual/status-tag.visual.flux-spec.ts"
       },
-      "contentHash": "8eda67c4168a828d0cc78aad8a85678313aa6664c450eb62d63ab9fcf5eaccde"
+      "contentHash": "5bda66ad4af0c6410337ac5b538ddd4ba7589665fbdf96538bc55517fc34ff79"
     },
     {
       "id": "ISSUE-COMMON-0010",
       "family": "ISSUE",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "6b3306a8558b607833544a54a9a881c99f65a503",
+      "sourceCommit": "d774b763257de2638759bbd07e942c9685663a61",
       "provenance": {
         "registry": "docs/issues/common.issues.yaml",
         "rowHash": "e3adce42cef1a572"
@@ -239,13 +239,13 @@
         "affectedFeatures": [],
         "foundBy": "e2e-run:RUN-20261222T035614Z-flux（timeout）— tests/e2e/flux/visual/tree-entity-views.visual.flux-spec.ts"
       },
-      "contentHash": "1e88a42470f93d175b236db9a3fe61810d684d809c146e397724aaea41432f98"
+      "contentHash": "49074703738ddf316d6b0c889e4b5aba9d75a9870e66e3712e5dd5c309279cf2"
     },
     {
       "id": "ISSUE-CT-0001",
       "family": "ISSUE",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "6b3306a8558b607833544a54a9a881c99f65a503",
+      "sourceCommit": "d774b763257de2638759bbd07e942c9685663a61",
       "provenance": {
         "registry": "docs/issues/ct.issues.yaml",
         "rowHash": "9ad8996f63cd2d33"
@@ -270,13 +270,13 @@
         ],
         "foundBy": "e2e-run:RUN-20261222T035614Z-flux（failed）— tests/e2e/flux/business-actions/ct-rebate-settlement.action.flux-spec.ts"
       },
-      "contentHash": "38358c07782005704e9035ec90f9f44fbb7b6916861a462f1f29a27dd1f92b66"
+      "contentHash": "c2f9d4eca27fae9118998b81a37d67a255c5b1144308e8c8e22dd786e546522c"
     },
     {
       "id": "ISSUE-CT-0002",
       "family": "ISSUE",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "6b3306a8558b607833544a54a9a881c99f65a503",
+      "sourceCommit": "d774b763257de2638759bbd07e942c9685663a61",
       "provenance": {
         "registry": "docs/issues/ct.issues.yaml",
         "rowHash": "cb112f07b3e127e3"
@@ -301,13 +301,13 @@
         ],
         "foundBy": "e2e-run:RUN-20261222T035614Z-flux（timeout）— tests/e2e/flux/business-actions/ct-contract-version.action.flux-spec.ts"
       },
-      "contentHash": "3170bb415286b12922f758c69d06eca37d30adf1985e50000f294a2d24b5b401"
+      "contentHash": "63bf840a0484c99f99f43a743d25cb8a141312c03de51ee3243044707a53abab"
     },
     {
       "id": "ISSUE-FIN-0001",
       "family": "ISSUE",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "6b3306a8558b607833544a54a9a881c99f65a503",
+      "sourceCommit": "d774b763257de2638759bbd07e942c9685663a61",
       "provenance": {
         "registry": "docs/issues/fin.issues.yaml",
         "rowHash": "62be8f98c4891d53"
@@ -332,13 +332,13 @@
         ],
         "foundBy": "e2e-run:RUN-20261222T035614Z-flux（timeout）— tests/e2e/flux/business-actions/fin-budget-rollforward-carryforward.action.flux-spec.ts"
       },
-      "contentHash": "5cc87528bbc0a6690690d25ffd32f73ec70ee23aabce0324d61004f5cf663a87"
+      "contentHash": "8735ac18c24444d922d91836ba6c3dd95e357926dc727a3cd45576a86c452ba3"
     },
     {
       "id": "ISSUE-FIN-0002",
       "family": "ISSUE",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "6b3306a8558b607833544a54a9a881c99f65a503",
+      "sourceCommit": "d774b763257de2638759bbd07e942c9685663a61",
       "provenance": {
         "registry": "docs/issues/fin.issues.yaml",
         "rowHash": "2b274be9e3411315"
@@ -363,13 +363,13 @@
         ],
         "foundBy": "e2e-run:RUN-20261222T035614Z-flux（timeout）— tests/e2e/flux/business-actions/fin-budget-scenario.action.flux-spec.ts"
       },
-      "contentHash": "f9a16abb083ee24a8d9f957a507a6d4171fa1cca96e92ff46b31c81276ab07d0"
+      "contentHash": "c1465ecdd8c81afcb12100b749c07f0e46d537db39524f967e4b857b99653aeb"
     },
     {
       "id": "ISSUE-FIN-0003",
       "family": "ISSUE",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "6b3306a8558b607833544a54a9a881c99f65a503",
+      "sourceCommit": "d774b763257de2638759bbd07e942c9685663a61",
       "provenance": {
         "registry": "docs/issues/fin.issues.yaml",
         "rowHash": "08be00daea4f82f1"
@@ -394,13 +394,13 @@
         ],
         "foundBy": "e2e-run:RUN-20261222T035614Z-flux（timeout）— tests/e2e/flux/business-actions/fin-budget-vs-actual.value.flux-spec.ts"
       },
-      "contentHash": "d7ffa0032789870145d72de2ae8cbaac1d7664028c501a581c72b085ae8448f0"
+      "contentHash": "7ec9474fd64aae5274a217abcc7d8263b168ed0a890699dc12e5a20ddf499322"
     },
     {
       "id": "ISSUE-FIN-0004",
       "family": "ISSUE",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "6b3306a8558b607833544a54a9a881c99f65a503",
+      "sourceCommit": "d774b763257de2638759bbd07e942c9685663a61",
       "provenance": {
         "registry": "docs/issues/fin.issues.yaml",
         "rowHash": "ac44e461b0dc44c4"
@@ -425,13 +425,13 @@
         ],
         "foundBy": "e2e-run:RUN-20261222T035614Z-flux（timeout）— tests/e2e/flux/business-actions/fin-expense-claim-budget.action.flux-spec.ts"
       },
-      "contentHash": "627047bc6fd520bcb9afe46bbf33aa2628b42a2bb6f4246c747560b4020968e9"
+      "contentHash": "42249b59d677c3a94cbe20559347d6c474fd6ed11c6dd28e084a68f218f01f13"
     },
     {
       "id": "ISSUE-FIN-0005",
       "family": "ISSUE",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "6b3306a8558b607833544a54a9a881c99f65a503",
+      "sourceCommit": "d774b763257de2638759bbd07e942c9685663a61",
       "provenance": {
         "registry": "docs/issues/fin.issues.yaml",
         "rowHash": "7751383874bb3fb1"
@@ -456,13 +456,13 @@
         ],
         "foundBy": "e2e-run:RUN-20261222T035614Z-flux（timeout）— tests/e2e/flux/business-actions/fin-expense-claim.action.flux-spec.ts"
       },
-      "contentHash": "bb7557883a6244e59f39c0c21e96760a6f10efecd9eaf77c1f0c1c497bf289d5"
+      "contentHash": "91de1d2afd5770b4f4423a4b37f0d8e43bbdbd7a864a60dd0cd3048f2ce691b7"
     },
     {
       "id": "ISSUE-HR-0001",
       "family": "ISSUE",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "6b3306a8558b607833544a54a9a881c99f65a503",
+      "sourceCommit": "d774b763257de2638759bbd07e942c9685663a61",
       "provenance": {
         "registry": "docs/issues/hr.issues.yaml",
         "rowHash": "43d1483849caf889"
@@ -487,13 +487,13 @@
         ],
         "foundBy": "e2e-run:RUN-20261222T035614Z-flux（timeout）— tests/e2e/flux/business-actions/hr-shift-rotation.action.flux-spec.ts"
       },
-      "contentHash": "98ed94c60771400ac1d51afb736554c29dfe820072dde45391896b6fa655cb52"
+      "contentHash": "15125b4434a293b4f95b09f9bfd4f68af67066fd36153106a22510c69ee57e72"
     },
     {
       "id": "ISSUE-HR-0002",
       "family": "ISSUE",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "6b3306a8558b607833544a54a9a881c99f65a503",
+      "sourceCommit": "d774b763257de2638759bbd07e942c9685663a61",
       "provenance": {
         "registry": "docs/issues/hr.issues.yaml",
         "rowHash": "67d32a62d1e3f639"
@@ -518,13 +518,13 @@
         ],
         "foundBy": "e2e-run:RUN-20261222T035614Z-flux（timeout）— tests/e2e/flux/business-actions/hr-shift-swap.action.flux-spec.ts"
       },
-      "contentHash": "01706bc284e83f289fe4ba29373f987dc9a3af2f8f6d001b626a395f62220aee"
+      "contentHash": "da63c4e0f760f99eaec2110dfd14d31499c1d2550b97e1f6f6f3d6968a24b6e2"
     },
     {
       "id": "ISSUE-INV-0001",
       "family": "ISSUE",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "6b3306a8558b607833544a54a9a881c99f65a503",
+      "sourceCommit": "d774b763257de2638759bbd07e942c9685663a61",
       "provenance": {
         "registry": "docs/issues/inv.issues.yaml",
         "rowHash": "ceae386dad1ded8b"
@@ -549,13 +549,13 @@
         ],
         "foundBy": "e2e-run:RUN-20261222T035614Z-flux（failed）— tests/e2e/flux/dashboards/inventory.value.flux-spec.ts"
       },
-      "contentHash": "886715a5578d326c7bb93fac2df8990c442e596ae8ff56921a16e5ac14aa5f0b"
+      "contentHash": "b7da410ed839bf387d80564e460a5672e353daf16ca786a6f56231ff2a04eb48"
     },
     {
       "id": "ISSUE-INV-0002",
       "family": "ISSUE",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "6b3306a8558b607833544a54a9a881c99f65a503",
+      "sourceCommit": "d774b763257de2638759bbd07e942c9685663a61",
       "provenance": {
         "registry": "docs/issues/inv.issues.yaml",
         "rowHash": "fe786a33b2132428"
@@ -580,13 +580,13 @@
         ],
         "foundBy": "e2e-run:RUN-20261222T035614Z-flux（failed）— tests/e2e/flux/dashboards/inv-snapshot.value.flux-spec.ts"
       },
-      "contentHash": "efb3050a5e1e65737215dfc377c9b3346655f00bc02fcbd2b58caac10fda4cdb"
+      "contentHash": "f0143266cc1feb449c10e1ffdbc1270d974d84bc39fd8ef28592edebc3d3d2df"
     },
     {
       "id": "ISSUE-MFG-0001",
       "family": "ISSUE",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "6b3306a8558b607833544a54a9a881c99f65a503",
+      "sourceCommit": "d774b763257de2638759bbd07e942c9685663a61",
       "provenance": {
         "registry": "docs/issues/mfg.issues.yaml",
         "rowHash": "afabe981fd96b987"
@@ -611,13 +611,13 @@
         ],
         "foundBy": "e2e-run:RUN-20261222T035614Z-flux（failed）— tests/e2e/flux/dashboards/manufacturing.value.flux-spec.ts"
       },
-      "contentHash": "5d786948c250046ccef76c15ee21aba697c2b3d1b31bd9278274a5a59601cbf0"
+      "contentHash": "61bb1aeb22e0ceddcbbf4e94cbd41ee8748ff8a806470afceed60b081dd3911f"
     },
     {
       "id": "ISSUE-MFG-0002",
       "family": "ISSUE",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "6b3306a8558b607833544a54a9a881c99f65a503",
+      "sourceCommit": "d774b763257de2638759bbd07e942c9685663a61",
       "provenance": {
         "registry": "docs/issues/mfg.issues.yaml",
         "rowHash": "2ff6589c12db1166"
@@ -642,13 +642,13 @@
         ],
         "foundBy": "e2e-run:RUN-20261222T035614Z-flux（failed）— tests/e2e/flux/reports/mfg-forecast-variance.value.flux-spec.ts"
       },
-      "contentHash": "f006a8696f33870d25c956133ef21fdfa7949d43594e9dd6075092708c53dd93"
+      "contentHash": "056b02faf2f70ba56b2bfb4532f5ed0cd84169e5cb4d56e21adfa0189a1748d2"
     },
     {
       "id": "ISSUE-PRJ-0001",
       "family": "ISSUE",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "6b3306a8558b607833544a54a9a881c99f65a503",
+      "sourceCommit": "d774b763257de2638759bbd07e942c9685663a61",
       "provenance": {
         "registry": "docs/issues/prj.issues.yaml",
         "rowHash": "5ac5c1ee3a31797e"
@@ -673,13 +673,13 @@
         ],
         "foundBy": "e2e-run:RUN-20261222T035614Z-flux（timeout）— tests/e2e/flux/business-actions/projects-pnl-settlement.action.flux-spec.ts"
       },
-      "contentHash": "e6456011a213468ab18f497d420613d2ed980cd081130119799ffe7fa331c7a5"
+      "contentHash": "880c5a70ed8b33b5b642276a7e199341b5e99862d59fe8573d595dbeba187510"
     },
     {
       "id": "ISSUE-PUR-0001",
       "family": "ISSUE",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "6b3306a8558b607833544a54a9a881c99f65a503",
+      "sourceCommit": "d774b763257de2638759bbd07e942c9685663a61",
       "provenance": {
         "registry": "docs/issues/pur.issues.yaml",
         "rowHash": "ac3790b65294af01"
@@ -704,13 +704,13 @@
         ],
         "foundBy": "e2e-run:RUN-20261222T035614Z-flux（failed）— tests/e2e/flux/orchestration/p2p-chain.flux-spec.ts"
       },
-      "contentHash": "4bef838149373b7c6e1c3edfba146de2b87733031cc691f432f70a675d36c715"
+      "contentHash": "5e4147b2c9bf1a818c5a11856ecb20585f7609dbc81298ff439a82f5ce9eeb4a"
     },
     {
       "id": "ISSUE-PUR-0002",
       "family": "ISSUE",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "6b3306a8558b607833544a54a9a881c99f65a503",
+      "sourceCommit": "d774b763257de2638759bbd07e942c9685663a61",
       "provenance": {
         "registry": "docs/issues/pur.issues.yaml",
         "rowHash": "c8ad5f60f0c9623a"
@@ -735,13 +735,13 @@
         ],
         "foundBy": "e2e-run:RUN-20261222T035614Z-flux（failed）— tests/e2e/flux/dashboards/purchase.value.flux-spec.ts"
       },
-      "contentHash": "010969746763e5761daa93fe3880a52af9c4b939cac039a836d99cf9e9cbd49a"
+      "contentHash": "38c518ef00c52859ace5fd3b9043a350148dd584365fbffe9d05dbd6177fc8d4"
     },
     {
       "id": "ISSUE-QA-0001",
       "family": "ISSUE",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "6b3306a8558b607833544a54a9a881c99f65a503",
+      "sourceCommit": "d774b763257de2638759bbd07e942c9685663a61",
       "provenance": {
         "registry": "docs/issues/qa.issues.yaml",
         "rowHash": "0580cc52e944a51c"
@@ -766,13 +766,13 @@
         ],
         "foundBy": "e2e-run:RUN-20261222T035614Z-flux（failed）— tests/e2e/flux/reports/qa-inspection-summary.value.flux-spec.ts"
       },
-      "contentHash": "cc96ca20723807ea2bd3bd71d6c81e00f0bd2c11b285ad11a0a3c088b8b6ef96"
+      "contentHash": "241144bdcf300cdd66f57c87bec1c31b159e9fdff3760cda6b0f97a32a595b96"
     },
     {
       "id": "ISSUE-QA-0002",
       "family": "ISSUE",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "6b3306a8558b607833544a54a9a881c99f65a503",
+      "sourceCommit": "d774b763257de2638759bbd07e942c9685663a61",
       "provenance": {
         "registry": "docs/issues/qa.issues.yaml",
         "rowHash": "63192e0cbf395a6d"
@@ -797,13 +797,13 @@
         ],
         "foundBy": "e2e-run:RUN-20261222T035614Z-flux（failed）— tests/e2e/flux/dashboards/quality.value.flux-spec.ts"
       },
-      "contentHash": "3f7f4ea1b9123ebb7b2bfee6fc539136ec4d3d40aee056e70a4dfd3c6b911050"
+      "contentHash": "18e01fc1ca4e90532449e3391909122b9570e7516505eb5c93719dadac9558e2"
     },
     {
       "id": "ISSUE-QA-0003",
       "family": "ISSUE",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "6b3306a8558b607833544a54a9a881c99f65a503",
+      "sourceCommit": "d774b763257de2638759bbd07e942c9685663a61",
       "provenance": {
         "registry": "docs/issues/qa.issues.yaml",
         "rowHash": "211196b87176e287"
@@ -828,13 +828,13 @@
         ],
         "foundBy": "e2e-run:RUN-20261222T035614Z-flux（timeout）— tests/e2e/flux/business-actions/qa-spc-attributes-chart.action.flux-spec.ts"
       },
-      "contentHash": "ec65861cb9bc107429889b58c40477bb9aef1a15273b66c96367943c426c0fc4"
+      "contentHash": "d25bc42fd18cdec035aca0a3c5ad2a7120afc47be424014b0280276acf6cac11"
     },
     {
       "id": "ISSUE-SAL-0001",
       "family": "ISSUE",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "6b3306a8558b607833544a54a9a881c99f65a503",
+      "sourceCommit": "d774b763257de2638759bbd07e942c9685663a61",
       "provenance": {
         "registry": "docs/issues/sal.issues.yaml",
         "rowHash": "9ed2e1822fd6de51"
@@ -861,13 +861,13 @@
         ],
         "foundBy": "e2e-run:RUN-20261222T035614Z-flux（failed）— tests/e2e/flux/orchestration/o2c-chain.flux-spec.ts"
       },
-      "contentHash": "a222988e2a5c065f8ee15f44a76bb35ee4c74992d543a32ce46f778a4433f719"
+      "contentHash": "d47664515841212a3dddbb881ccdbfd72c6ae28fe0c671a1ac87d4f09c38746c"
     },
     {
       "id": "ISSUE-SAL-0002",
       "family": "ISSUE",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "6b3306a8558b607833544a54a9a881c99f65a503",
+      "sourceCommit": "d774b763257de2638759bbd07e942c9685663a61",
       "provenance": {
         "registry": "docs/issues/sal.issues.yaml",
         "rowHash": "f95082cc42c12181"
@@ -892,13 +892,13 @@
         ],
         "foundBy": "e2e-run:RUN-20261222T035614Z-flux（failed）— tests/e2e/flux/dashboards/sales.value.flux-spec.ts"
       },
-      "contentHash": "0986d3d911a6f73896f472f2570b50be3418e0d553195c5ee83af9eac3026111"
+      "contentHash": "5e521c092078b95ab15fab34557f078fa02567ae244bf980a32c6c83c637cec2"
     },
     {
       "id": "ISSUE-SAL-0003",
       "family": "ISSUE",
       "schemaVersion": "knowledge-export/v1",
-      "sourceCommit": "6b3306a8558b607833544a54a9a881c99f65a503",
+      "sourceCommit": "d774b763257de2638759bbd07e942c9685663a61",
       "provenance": {
         "registry": "docs/issues/sal.issues.yaml",
         "rowHash": "277a85e10169f751"
@@ -923,7 +923,7 @@
         ],
         "foundBy": "e2e-run:RUN-20261222T035614Z-flux（timeout）— tests/e2e/flux/business-actions/sal-date-range-validation.action.flux-spec.ts"
       },
-      "contentHash": "c71452d9371e38b4737f4e57ea3dba0fc4d9026c041621913704625c85ebfcf6"
+      "contentHash": "8505b0f13fb98a2a32e140f9630f29c6136670d4ddb29c2fa1e68157c22503d8"
     }
   ]
 }

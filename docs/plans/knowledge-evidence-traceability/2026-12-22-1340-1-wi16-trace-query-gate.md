@@ -8,7 +8,7 @@ verify: [trace-query-self-test, trace-query, traceability-v2, traceability, plan
 # 2026-12-22-1340-1 WI16 统一查询与门禁聚合
 
 > Source: `docs/roadmaps/knowledge-evidence-traceability-roadmap.md` §M5 WI16（`trace-query` 按 ID 查邻域（feature/TC/issue/run/doc）并提供 gaps/orphans/stale/retired/issue-without-regression 固定查询；结构违规 exit 1、覆盖缺口 report-only exit 0、工具错误 exit 2；聚合为一条门禁）
-> Related: `docs/guides/feature-coverage.md`（owner）· `docs/context/id-namespaces.md`（十族）· `docs/guides/issue-linkage.md`（WI15 关联规则）· 各登记表与既有校验器（消费面）
+> Related: `docs/architecture/feature-coverage.md`（owner）· `docs/context/id-namespaces.md`（十族）· `docs/architecture/issue-linkage.md`（WI15 关联规则）· 各登记表与既有校验器（消费面）
 
 ## Current Baseline
 
@@ -49,13 +49,13 @@ verify: [trace-query-self-test, trace-query, traceability-v2, traceability, plan
 ## Task Route
 
 - Type: `implementation-only change`（查询工具 + 聚合脚本）
-- Owner Docs: `docs/guides/feature-coverage.md` · `docs/context/id-namespaces.md` · `docs/guides/issue-linkage.md` · `docs/testing/index.md`
+- Owner Docs: `docs/architecture/feature-coverage.md` · `docs/context/id-namespaces.md` · `docs/architecture/issue-linkage.md` · `docs/testing/index.md`
 - Skill Selection Basis: 本会话 skill 目录（computer-use / dsh-doc / dsh-upgrade-plugin / git / grillme / office / official-plugins / personalized-pages）无查询聚合方法；`grillme` 输入已细化。实现阶段 `Skill: none`；交付提交阶段 `Skill: git`。
 
 ## Infrastructure And Config Prereqs
 
 - 仅 Node.js + `tools/vendor/js-yaml.mjs`；零新依赖。
-- 回滚：`git checkout -- package.json docs/guides/feature-coverage.md docs/testing/index.md docs/logs/2026/12-22.md` 并删除 `tools/trace-query.mjs`。
+- 回滚：`git checkout -- package.json docs/architecture/feature-coverage.md docs/testing/index.md docs/logs/2026/12-22.md` 并删除 `tools/trace-query.mjs`。
 
 ## Phase 1 — trace-query 工具与固定查询
 
@@ -74,7 +74,7 @@ Exit Criteria:
 
 ## Phase 2 — v2 聚合与收口
 
-Targets: `package.json`, `docs/guides/feature-coverage.md`, `docs/testing/index.md`, `docs/logs/2026/12-22.md`
+Targets: `package.json`, `docs/architecture/feature-coverage.md`, `docs/testing/index.md`, `docs/logs/2026/12-22.md`
 Skill: git
 
 - [x] Add: `check:traceability:v2` = v1 段 + trace-query 结构违规段；`feature-coverage.md` 增 v2/查询章节（§7）；testing index 指针。
@@ -118,7 +118,7 @@ node tools/trace-query.mjs --issue-without-regression
 
 ## Verification
 
-- payload ec96c2afe628447a6cb45baa6efeb03f477cb9e0208e94724e47ee6d99f6e15a base=3788ee3e61cef76a1792367791515b20d86b617d paths=["docs/guides/feature-coverage.md","docs/logs/2026/2026-12-22.md","docs/plans/knowledge-evidence-traceability/2026-12-22-1340-1-wi16-trace-query-gate.md","docs/roadmaps/knowledge-evidence-traceability-roadmap.md","docs/testing/index.md","package.json","tools/trace-query.mjs"]
+- payload ec96c2afe628447a6cb45baa6efeb03f477cb9e0208e94724e47ee6d99f6e15a base=3788ee3e61cef76a1792367791515b20d86b617d paths=["docs/architecture/feature-coverage.md","docs/logs/2026/2026-12-22.md","docs/plans/knowledge-evidence-traceability/2026-12-22-1340-1-wi16-trace-query-gate.md","docs/roadmaps/knowledge-evidence-traceability-roadmap.md","docs/testing/index.md","package.json","tools/trace-query.mjs"]
 - pass trace-query-self-test 20261222T0525 exit=0 payload=ec96c2afe628447a6cb45baa6efeb03f477cb9e0208e94724e47ee6d99f6e15a
 - pass trace-query 20261222T0525 exit=0 payload=ec96c2afe628447a6cb45baa6efeb03f477cb9e0208e94724e47ee6d99f6e15a
 - pass traceability-v2 20261222T0525 exit=0 payload=ec96c2afe628447a6cb45baa6efeb03f477cb9e0208e94724e47ee6d99f6e15a

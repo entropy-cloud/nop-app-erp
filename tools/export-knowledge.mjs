@@ -5,7 +5,7 @@
 // Plan: docs/plans/knowledge-evidence-traceability/2026-12-22-1120-1-wi18-kms-export-envelope.md
 // Spec: docs/roadmaps/knowledge-evidence-traceability-roadmap.md §M6 WI18 · docs/context/id-namespaces.md（族语法）
 // Schema authority: docs/architecture/knowledge-export-envelope.md（信封字段唯一表述）
-// Related: docs/architecture/ai-annotation-protocol.md · docs/guides/registry-schema.md §C6（ERP 不写 KMS 仓，
+// Related: docs/architecture/ai-annotation-protocol.md · docs/architecture/registry-schema.md §C6（ERP 不写 KMS 仓，
 //          导出物落本仓 docs/generated/knowledge-export/，KMS 侧 analyzed/erp-knowledge/ 由 WI19 落地）
 //
 // Usage:

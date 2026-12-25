@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // e2e-report.mjs — RUN 确定性报告与登记表（WI12）。
 //
-// Spec: docs/guides/e2e-evidence.md §9（report/registry 契约唯一表述）
+// Spec: docs/architecture/e2e-evidence.md §9（report/registry 契约唯一表述）
 // Plan: docs/plans/knowledge-evidence-traceability/2026-12-22-0850-1-wi12-run-manifest-report.md
 //       （Decision 1 RUN 目录 SSOT = docs/testing/e2e-runs/ · Decision 2 registry.yaml append-only ·
 //        Decision 3 report 是投影（输入只有 RUN 目录与登记表）· Decision 4 fixture 验收 · Decision 5 退出码）

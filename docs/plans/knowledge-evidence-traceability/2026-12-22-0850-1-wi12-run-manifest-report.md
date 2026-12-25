@@ -8,7 +8,7 @@ verify: [e2e-report, e2e-report-self-test, e2e-evidence, traceability, plan-stat
 # 2026-12-22-0850-1 WI12 运行清单与自动测试报告
 
 > Source: `docs/roadmaps/knowledge-evidence-traceability-roadmap.md` §M4 WI12（每次运行产 `RUN-*` manifest（commit、dirty、env、工具版本、spec→TC、artifact hash、shard/retry）与确定性 report.md/report.json（TC 结果、特性矩阵、issue 关联、未登记清单））
-> Related: `docs/testing/index.md`（owner）· `docs/guides/e2e-evidence.md`（WI10/WI11 契约）· `docs/testing/test-cases.yaml`（TC 登记表）· `docs/context/id-namespaces.md`（RUN 族，SSOT 裁决见 Decision 1）· `docs/requirements/features/*.features.yaml`
+> Related: `docs/testing/index.md`（owner）· `docs/architecture/e2e-evidence.md`（WI10/WI11 契约）· `docs/testing/test-cases.yaml`（TC 登记表）· `docs/context/id-namespaces.md`（RUN 族，SSOT 裁决见 Decision 1）· `docs/requirements/features/*.features.yaml`
 
 ## Current Baseline
 
@@ -59,17 +59,17 @@ verify: [e2e-report, e2e-report-self-test, e2e-evidence, traceability, plan-stat
 ## Task Route
 
 - Type: `implementation-only change`（报告工具 + 登记表 + manifest 扩展 + SSOT 修订）
-- Owner Docs: `docs/testing/index.md` · `docs/guides/e2e-evidence.md` · `docs/context/id-namespaces.md` · `docs/guides/registry-schema.md`
+- Owner Docs: `docs/testing/index.md` · `docs/architecture/e2e-evidence.md` · `docs/context/id-namespaces.md` · `docs/architecture/registry-schema.md`
 - Skill Selection Basis: 本会话 skill 目录（computer-use / dsh-doc / dsh-upgrade-plugin / git / grillme / office / official-plugins / personalized-pages）无运行报告方法；`grillme` 输入已细化。实现阶段 `Skill: none`；交付提交阶段 `Skill: git`。
 
 ## Infrastructure And Config Prereqs
 
 - 仅 Node.js + `tools/vendor/js-yaml.mjs`；零新依赖。
-- 回滚：`git checkout -- package.json tools/e2e-run.mjs docs/guides/e2e-evidence.md docs/testing/index.md docs/context/id-namespaces.md docs/guides/registry-schema.md docs/testing/e2e-runs/registry.yaml docs/logs/2026/12-22.md` 并删除 `tools/e2e-report.mjs`。
+- 回滚：`git checkout -- package.json tools/e2e-run.mjs docs/architecture/e2e-evidence.md docs/testing/index.md docs/context/id-namespaces.md docs/architecture/registry-schema.md docs/testing/e2e-runs/registry.yaml docs/logs/2026/12-22.md` 并删除 `tools/e2e-report.mjs`。
 
 ## Phase 1 — report 生成器、manifest 扩展与 fixture 验收
 
-Targets: `tools/e2e-report.mjs`, `tools/e2e-run.mjs`, `docs/guides/e2e-evidence.md`
+Targets: `tools/e2e-report.mjs`, `tools/e2e-run.mjs`, `docs/architecture/e2e-evidence.md`
 Skill: none
 
 - [x] Add: `e2e-report.mjs`：`--run <目录>`（生成 report.json/md）、`--check`（确定性 diff）、`--self-test`（fixture 注入 ≥15 类）；manifest 增 `shard`/`retry`/`artifactHashes`；`e2e-run.mjs` 运行后自动生成 report。
@@ -80,11 +80,11 @@ Exit Criteria:
 
 - [x] report 确定性（同输入两次生成逐字节一致；fixture 驱动，`cmp` 实测）。
 - [x] 自检逐类故障精确抓出（缺 results、坏 JSON、registry 漂移、时间戳泄漏、特性矩阵与登记表不符等 ≥15 类，exit 0）。
-- [x] manifest 新字段记录在指南（`docs/guides/e2e-evidence.md` §2 表 + §9）。
+- [x] manifest 新字段记录在指南（`docs/architecture/e2e-evidence.md` §2 表 + §9）。
 
 ## Phase 2 — RUN 登记表、SSOT 修订与一致性校验
 
-Targets: `docs/testing/e2e-runs/registry.yaml`, `docs/context/id-namespaces.md`, `docs/guides/registry-schema.md`, `docs/testing/index.md`, `docs/context/id-ledger.json`
+Targets: `docs/testing/e2e-runs/registry.yaml`, `docs/context/id-namespaces.md`, `docs/architecture/registry-schema.md`, `docs/testing/index.md`, `docs/context/id-ledger.json`
 Skill: none
 
 - [x] Add: registry.yaml（Decision 2，信封三键 + 空集 `runs: []`）+ `e2e-report.mjs --register`/`--retire`；`check-id-lifecycle` RUN 行启用（`validateRunRegistry` registry 装载、`--update` 入账本）；`id-namespaces.md` RUN 行 Registry 改 `docs/testing/e2e-runs/registry.yaml`（WI12 交付）+ Consumers 保持 + enforcement 升 `enforced`，§3 RUN carrier 行同步注记实际承载目录；`registry-schema.md` kind 表登记（`run-registry/v1` adopted）；testing index 指针。
@@ -109,14 +109,14 @@ Skill: git
 
 Exit Criteria:
 
-- [x] `npm run check:traceability` exit 0（全量；注记：仓库存在与本计划无关的预置 worktree 噪声 `docs/guides/erp-dev-guide/`、`docs/guides/erp-impl-guide/`（未跟踪目录，未登记入 doc-registry → `check:doc-registry` 19 项违规）。为证明 WI12 切片全绿，将该两目录临时移出复测：全量 exit 0，随后原样移回。未改动这两个目录。）。
+- [x] `npm run check:traceability` exit 0（全量；注记：仓库存在与本计划无关的预置 worktree 噪声 `docs/references/erp-dev-guide/`、`docs/references/erp-impl-guide/`（未跟踪目录，未登记入 doc-registry → `check:doc-registry` 19 项违规）。为证明 WI12 切片全绿，将该两目录临时移出复测：全量 exit 0，随后原样移回。未改动这两个目录。）。
 - [x] 证据方式如实记录（后端不可达，fixture 驱动；无真 RUN 证据，不虚报）。
 - [x] `docs/logs/2026/12-22.md` 有条目；`node tools/plan-status.mjs --check <本计划>` 通过。
 
 ## Execution
 
 - Executor: wi12-executor
-- 2026-12-22（Asia/Shanghai）：Phase 1/2/3 全部落地。Phase 1：新建 `tools/e2e-report.mjs`（`--run` 生成确定性 report.json/report.md、`--check` 再生成精确 diff + 时间戳泄漏检测、`--self-test` ≥15 类 fixture 故障注入、`--register`/`--retire` append-only 登记）；`tools/e2e-run.mjs` manifest 增 `shard`（CLI `--shard=` / results.json 提示，无则 null）/`retry`（`--retries=` 同理）/`artifactHashes`（results/junit SHA-256 + videos 引用 WI11 archive.json 条目），运行成功后自动生成 report（违规 exit 1 / IO exit 2）。Phase 2：`docs/testing/e2e-runs/registry.yaml`（信封 `run-registry/v1`，payload `runs`，append-only）；`tools/lib/registry.mjs` KINDS 增 `run-registry`；`tools/check-id-lifecycle.mjs` 增 `validateRunRegistry`（registry 装载、id 语法、retired 可解析、墓碑并入）并接入 checkAll/`--update`；`id-namespaces.md` RUN 行 Registry 改 registry.yaml + enforcement 升 `enforced` + §5.1/§5.2 同步 + §3 carrier 行注记实际承载目录；`registry-schema.md` §6 kind 表登记 adopted 行；`docs/testing/index.md` 增登记表与报告指针；runbook 增 §WI12 指针。Phase 3：`package.json` 增 `e2e:report`/`check:e2e-report`/`check:e2e-report:self-test` 并接入 `check:traceability`；指南 `docs/guides/e2e-evidence.md` §2 布局/manifest 表/§7 边界/§5 用法更新 + 新增 §9（report/registry 契约唯一表述）。
+- 2026-12-22（Asia/Shanghai）：Phase 1/2/3 全部落地。Phase 1：新建 `tools/e2e-report.mjs`（`--run` 生成确定性 report.json/report.md、`--check` 再生成精确 diff + 时间戳泄漏检测、`--self-test` ≥15 类 fixture 故障注入、`--register`/`--retire` append-only 登记）；`tools/e2e-run.mjs` manifest 增 `shard`（CLI `--shard=` / results.json 提示，无则 null）/`retry`（`--retries=` 同理）/`artifactHashes`（results/junit SHA-256 + videos 引用 WI11 archive.json 条目），运行成功后自动生成 report（违规 exit 1 / IO exit 2）。Phase 2：`docs/testing/e2e-runs/registry.yaml`（信封 `run-registry/v1`，payload `runs`，append-only）；`tools/lib/registry.mjs` KINDS 增 `run-registry`；`tools/check-id-lifecycle.mjs` 增 `validateRunRegistry`（registry 装载、id 语法、retired 可解析、墓碑并入）并接入 checkAll/`--update`；`id-namespaces.md` RUN 行 Registry 改 registry.yaml + enforcement 升 `enforced` + §5.1/§5.2 同步 + §3 carrier 行注记实际承载目录；`registry-schema.md` §6 kind 表登记 adopted 行；`docs/testing/index.md` 增登记表与报告指针；runbook 增 §WI12 指针。Phase 3：`package.json` 增 `e2e:report`/`check:e2e-report`/`check:e2e-report:self-test` 并接入 `check:traceability`；指南 `docs/architecture/e2e-evidence.md` §2 布局/manifest 表/§7 边界/§5 用法更新 + 新增 §9（report/registry 契约唯一表述）。
 
 ## Draft Review Record
 
@@ -125,7 +125,7 @@ Exit Criteria:
 
 ## Verification
 
-- payload defdc53831bb5f003ec38de0f2fad11ff725495997896d7b1d60776d87284007 base=73fafbeb4e91ecddf94a8491b6370da36cb3fcdb paths=["docs/context/doc-registry.yaml","docs/context/id-ledger.json","docs/context/id-namespaces.md","docs/guides/README.md","docs/guides/e2e-evidence.md","docs/guides/erp-dev-guide/README.md","docs/guides/erp-dev-guide/decision-matrix.md","docs/guides/erp-dev-guide/delta-customization.md","docs/guides/erp-dev-guide/derived-fields.md","docs/guides/erp-dev-guide/dynamic-models.md","docs/guides/erp-dev-guide/model-first.md","docs/guides/erp-dev-guide/module-assembly.md","docs/guides/erp-dev-guide/processor-extension.md","docs/guides/erp-dev-guide/reserved-layer.md","docs/guides/erp-dev-guide/tenant-overlay.md","docs/guides/erp-dev-guide/verification-checklist.md","docs/guides/erp-impl-guide/README.md","docs/guides/erp-impl-guide/deployment-config.md","docs/guides/erp-impl-guide/dictionaries.md","docs/guides/erp-impl-guide/feature-flags.md","docs/guides/erp-impl-guide/master-data-config.md","docs/guides/erp-impl-guide/permissions-config.md","docs/guides/erp-impl-guide/recipes.md","docs/guides/erp-impl-guide/voucher-templates.md","docs/guides/registry-schema.md","docs/logs/2026/12-22.md","docs/logs/2026/2026-12-22.md","docs/plans/knowledge-evidence-traceability/2026-12-22-0850-1-wi12-run-manifest-report.md","docs/roadmaps/knowledge-evidence-traceability-roadmap.md","docs/testing/e2e-runbook.md","docs/testing/e2e-runs/registry.yaml","docs/testing/index.md","package.json","tools/check-id-lifecycle.mjs","tools/e2e-report.mjs","tools/e2e-run.mjs","tools/lib/registry.mjs"]
+- payload defdc53831bb5f003ec38de0f2fad11ff725495997896d7b1d60776d87284007 base=73fafbeb4e91ecddf94a8491b6370da36cb3fcdb paths=["docs/context/doc-registry.yaml","docs/context/id-ledger.json","docs/context/id-namespaces.md","docs/age-guides/README.md","docs/architecture/e2e-evidence.md","docs/references/erp-dev-guide/README.md","docs/references/erp-dev-guide/decision-matrix.md","docs/references/erp-dev-guide/delta-customization.md","docs/references/erp-dev-guide/derived-fields.md","docs/references/erp-dev-guide/dynamic-models.md","docs/references/erp-dev-guide/model-first.md","docs/references/erp-dev-guide/module-assembly.md","docs/references/erp-dev-guide/processor-extension.md","docs/references/erp-dev-guide/reserved-layer.md","docs/references/erp-dev-guide/tenant-overlay.md","docs/references/erp-dev-guide/verification-checklist.md","docs/references/erp-impl-guide/README.md","docs/references/erp-impl-guide/deployment-config.md","docs/references/erp-impl-guide/dictionaries.md","docs/references/erp-impl-guide/feature-flags.md","docs/references/erp-impl-guide/master-data-config.md","docs/references/erp-impl-guide/permissions-config.md","docs/references/erp-impl-guide/recipes.md","docs/references/erp-impl-guide/voucher-templates.md","docs/architecture/registry-schema.md","docs/logs/2026/12-22.md","docs/logs/2026/2026-12-22.md","docs/plans/knowledge-evidence-traceability/2026-12-22-0850-1-wi12-run-manifest-report.md","docs/roadmaps/knowledge-evidence-traceability-roadmap.md","docs/testing/e2e-runbook.md","docs/testing/e2e-runs/registry.yaml","docs/testing/index.md","package.json","tools/check-id-lifecycle.mjs","tools/e2e-report.mjs","tools/e2e-run.mjs","tools/lib/registry.mjs"]
 - pass e2e-report 20261222T1010 exit=0 payload=defdc53831bb5f003ec38de0f2fad11ff725495997896d7b1d60776d87284007
 - pass e2e-report-self-test 20261222T1010 exit=0 payload=defdc53831bb5f003ec38de0f2fad11ff725495997896d7b1d60776d87284007
 - pass e2e-evidence 20261222T1010 exit=0 payload=defdc53831bb5f003ec38de0f2fad11ff725495997896d7b1d60776d87284007
@@ -135,7 +135,7 @@ Exit Criteria:
 ## Closure
 
 - dispatch audit #audit-20261222T1030-2026-12-22-0850-1-wi12-run-manifest-report-1-ef92b7a4 to wi12-auditor
-- accepted #audit-20261222T1030-2026-12-22-0850-1-wi12-run-manifest-report-1-ef92b7a4: 2026-12-22 实仓独立复验全绿：check:e2e-report(:self-test)/e2e-run --self-test/e2e-evidence/e2e-archive/id-lifecycle/doc-registry/traceability 全 exit 0；fixture RUN 双生成 cmp 逐字节一致、零生成时间戳（仅 manifest startedAt）、--check 绿、篡改/删目录未 retire exit 1、--register 幂等且拒改、--retire 只翻 status；manifest shard/retry/artifactHashes 字段落地且 null 语义入指南 §2/§9；id-namespaces RUN 行 Registry 改 docs/testing/e2e-runs/registry.yaml + enforcement enforced、§3 carrier 注记、e2e-runs 下无第二 RUN 目录、registry-schema §6 run-registry/v1 adopted、账本 RUN 键行经 --update 落地；sweep-in 判定：19 份 docs/guides/erp-dev-guide/*、erp-impl-guide/* 规范文档实存、由他 session 按 docs/logs/2026/2026-12-22.md 顶条（kms erp-customization-qa-roadmap M0 授权指针）交付、经 doc-registry applyRegister 登记为 DOC-0372..DOC-0390（owner=common 符合 deriveOwner 映射，目录内容恰 19 文件无额外改动），登记使 check:doc-registry 归绿，属已验收在途工作的合法并入，接受并须在提交 body 说明；payload 36+1 路径与计划一致、roadmap 未代勾、plan 全勾、Executor: wi12-executor、无关 worktree 噪声（app-erp-all pom/application.yaml、_gen Java）不在 payload；node tools/commit-plan.mjs --snapshot 实测复算 payload=defdc53831bb5f003ec38de0f2fad11ff725495997896d7b1d60776d87284007 一致。 payload=defdc53831bb5f003ec38de0f2fad11ff725495997896d7b1d60776d87284007 ownership=whole-files
+- accepted #audit-20261222T1030-2026-12-22-0850-1-wi12-run-manifest-report-1-ef92b7a4: 2026-12-22 实仓独立复验全绿：check:e2e-report(:self-test)/e2e-run --self-test/e2e-evidence/e2e-archive/id-lifecycle/doc-registry/traceability 全 exit 0；fixture RUN 双生成 cmp 逐字节一致、零生成时间戳（仅 manifest startedAt）、--check 绿、篡改/删目录未 retire exit 1、--register 幂等且拒改、--retire 只翻 status；manifest shard/retry/artifactHashes 字段落地且 null 语义入指南 §2/§9；id-namespaces RUN 行 Registry 改 docs/testing/e2e-runs/registry.yaml + enforcement enforced、§3 carrier 注记、e2e-runs 下无第二 RUN 目录、registry-schema §6 run-registry/v1 adopted、账本 RUN 键行经 --update 落地；sweep-in 判定：19 份 docs/references/erp-dev-guide/*、erp-impl-guide/* 规范文档实存、由他 session 按 docs/logs/2026/2026-12-22.md 顶条（kms erp-customization-qa-roadmap M0 授权指针）交付、经 doc-registry applyRegister 登记为 DOC-0372..DOC-0390（owner=common 符合 deriveOwner 映射，目录内容恰 19 文件无额外改动），登记使 check:doc-registry 归绿，属已验收在途工作的合法并入，接受并须在提交 body 说明；payload 36+1 路径与计划一致、roadmap 未代勾、plan 全勾、Executor: wi12-executor、无关 worktree 噪声（app-erp-all pom/application.yaml、_gen Java）不在 payload；node tools/commit-plan.mjs --snapshot 实测复算 payload=defdc53831bb5f003ec38de0f2fad11ff725495997896d7b1d60776d87284007 一致。 payload=defdc53831bb5f003ec38de0f2fad11ff725495997896d7b1d60776d87284007 ownership=whole-files
 
 ## Deferred But Adjudicated
 

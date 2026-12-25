@@ -144,11 +144,11 @@ bash scripts/run-flux-test.sh --spec tests/e2e/flux/crud/cs-kb-suggestion.smoke.
 
 ## 结果契约与 RUN 目录（WI10）
 
-带证据的运行入口是 `tools/e2e-run.mjs`（`scripts/run-flux-test.sh` 的薄包装）：强制 JSON + JUnit reporter，产物落 `docs/testing/e2e-runs/<RUN-ID>/`（`results.json` / `junit.xml` / `manifest.json` / `unregistered.json`），spec 头 `tc:`/`feat:` 作为 TC 证据入口校验，无头 spec 显式列入 unregistered 清单。目录布局、manifest 字段、退出码语义与 `--check`/`--self-test` 用法的**唯一契约表述**见 `docs/guides/e2e-evidence.md`；离线校验入口 `npm run check:e2e-evidence`。本节不复制契约细节。
+带证据的运行入口是 `tools/e2e-run.mjs`（`scripts/run-flux-test.sh` 的薄包装）：强制 JSON + JUnit reporter，产物落 `docs/testing/e2e-runs/<RUN-ID>/`（`results.json` / `junit.xml` / `manifest.json` / `unregistered.json`），spec 头 `tc:`/`feat:` 作为 TC 证据入口校验，无头 spec 显式列入 unregistered 清单。目录布局、manifest 字段、退出码语义与 `--check`/`--self-test` 用法的**唯一契约表述**见 `docs/architecture/e2e-evidence.md`；离线校验入口 `npm run check:e2e-evidence`。本节不复制契约细节。
 
 ## 录屏归档与回放（WI11）
 
-`tools/e2e-run.mjs --video[=keep-failure|keep-all]` 在 flux-test 透传 `--video` 后自动把 keyframe JSON / 失败 trace 归档进 RUN 目录 `videos/`（文件级 SHA-256 checksum，默认 keep=failure 只保留失败/超时 spec 产物），并再生成确定性回放索引 `docs/generated/e2e-recordings/index.html`（双击打开，逐帧步进/播放 keyframe；trace/console/network 链接原始 JSON）。离线校验 `npm run check:e2e-archive`；布局、checksum、保留策略与退出码的**唯一契约表述**见 `docs/guides/e2e-evidence.md` §8。本节不复制契约细节。
+`tools/e2e-run.mjs --video[=keep-failure|keep-all]` 在 flux-test 透传 `--video` 后自动把 keyframe JSON / 失败 trace 归档进 RUN 目录 `videos/`（文件级 SHA-256 checksum，默认 keep=failure 只保留失败/超时 spec 产物），并再生成确定性回放索引 `docs/generated/e2e-recordings/index.html`（双击打开，逐帧步进/播放 keyframe；trace/console/network 链接原始 JSON）。离线校验 `npm run check:e2e-archive`；布局、checksum、保留策略与退出码的**唯一契约表述**见 `docs/architecture/e2e-evidence.md` §8。本节不复制契约细节。
 
 ### 种子库启动（演示 / 数据可见性）
 
@@ -1331,4 +1331,4 @@ tests/e2e/
 
 ## WI12 确定性报告与 RUN 登记表（指针）
 
-每次带证据的运行成功后，`tools/e2e-run.mjs` 自动在 RUN 目录生成确定性 `report.json`/`report.md`（TC 结果、特性矩阵、issue 关联、unregistered、录屏指针；无生成时间戳，两次生成逐字节一致），manifest 补 `shard`/`retry`/`artifactHashes` 字段；RUN 经 `tools/e2e-report.mjs --register` 登记（append-only）进 `docs/testing/e2e-runs/registry.yaml`，删目录前须 `--retire`。离线校验 `npm run check:e2e-report`；报告/登记契约的**唯一表述**见 `docs/guides/e2e-evidence.md` §9。本节不复制契约细节。
+每次带证据的运行成功后，`tools/e2e-run.mjs` 自动在 RUN 目录生成确定性 `report.json`/`report.md`（TC 结果、特性矩阵、issue 关联、unregistered、录屏指针；无生成时间戳，两次生成逐字节一致），manifest 补 `shard`/`retry`/`artifactHashes` 字段；RUN 经 `tools/e2e-report.mjs --register` 登记（append-only）进 `docs/testing/e2e-runs/registry.yaml`，删目录前须 `--retire`。离线校验 `npm run check:e2e-report`；报告/登记契约的**唯一表述**见 `docs/architecture/e2e-evidence.md` §9。本节不复制契约细节。

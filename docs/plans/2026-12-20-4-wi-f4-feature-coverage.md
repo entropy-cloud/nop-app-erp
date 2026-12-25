@@ -9,7 +9,7 @@ verify: [feature-coverage-run, feature-coverage-check, feature-coverage-self-tes
 
 > Last Reviewed: 2026-12-20
 > Source: `docs/roadmaps/feature-traceability-model-governance-roadmap.md` §1 WI-F4（3 个 checkbox）
-> Related: `docs/plans/2026-12-20-1-wi-f1-feature-registry.md`（WI-F1 已交付 commit 6018d382：19 登记表 + 前缀表 + `check-feature-registry.mjs`）；`docs/plans/2026-12-20-2-wi-f2-implementation-markers.md`（WI-F2 已交付 commit ac1c78439：xbiz featId 标注 + `check-feat-annotations.mjs` + `docs/guides/feature-annotation.md`）；`docs/plans/2026-12-20-3-wi-f3-test-annotation-index.md`（WI-F3 已交付 commit 1ae01cf8d：`gen-test-index.mjs` + `docs/testing/test-index.json` + `docs/guides/test-annotation.md`——本计划"测试侧"输入）
+> Related: `docs/plans/2026-12-20-1-wi-f1-feature-registry.md`（WI-F1 已交付 commit 6018d382：19 登记表 + 前缀表 + `check-feature-registry.mjs`）；`docs/plans/2026-12-20-2-wi-f2-implementation-markers.md`（WI-F2 已交付 commit ac1c78439：xbiz featId 标注 + `check-feat-annotations.mjs` + `docs/architecture/feature-annotation.md`）；`docs/plans/2026-12-20-3-wi-f3-test-annotation-index.md`（WI-F3 已交付 commit 1ae01cf8d：`gen-test-index.mjs` + `docs/testing/test-index.json` + `docs/architecture/test-annotation.md`——本计划"测试侧"输入）
 
 ## Current Baseline
 
@@ -48,18 +48,18 @@ verify: [feature-coverage-run, feature-coverage-check, feature-coverage-self-tes
 ## Task Route
 
 - Type: `implementation-only change`（一个 Node 对账脚本 + 一篇规范指南 + 生成物 JSON + package.json 脚本行；不改 Java、不改契约/页面行为、零运行时语义变化）
-- Owner Docs: `docs/roadmaps/feature-traceability-model-governance-roadmap.md`（范围与 Decision）；`docs/requirements/features/README.md` + `docs/context/feature-module-prefixes.md`（登记表 schema 与前缀权威）；`docs/guides/feature-annotation.md`（实现侧锚点语法与 §6 无锚点口径）；`docs/guides/test-annotation.md`（测试侧标注与索引边界声明）；`docs/age-guides/doc-organization.md`（生成物放置）；`docs/context/project-context.md`（验证命令基线）
+- Owner Docs: `docs/roadmaps/feature-traceability-model-governance-roadmap.md`（范围与 Decision）；`docs/requirements/features/README.md` + `docs/context/feature-module-prefixes.md`（登记表 schema 与前缀权威）；`docs/architecture/feature-annotation.md`（实现侧锚点语法与 §6 无锚点口径）；`docs/architecture/test-annotation.md`（测试侧标注与索引边界声明）；`docs/age-guides/doc-organization.md`（生成物放置）；`docs/context/project-context.md`（验证命令基线）
 - Skill Selection Basis: 本仓 `.agents/skills/` 仅 nop-git / nop-grillme；起草无匹配技能，Skill: none（执行/收口涉及提交时加载 Skill: git）
 
 ## Infrastructure And Config Prereqs
 
 - Node.js（既有 tools/*.mjs 运行时；新脚本仅用 node 内置模块，零新增依赖）。
 - 无构建依赖：交付物（.mjs/.md/.json/package.json 脚本行）不参与 Maven 构建，无需 nop-ib；Proof 以 node 命令 + `git status` 为准。
-- 回滚策略：新增文件三（`docs/guides/feature-coverage.md`、`tools/check-feature-coverage.mjs`、`docs/testing/feature-coverage.json`）+ package.json 一处 hunk + 索引行回删；`git checkout --` / 删文件可还原，无数据迁移。
+- 回滚策略：新增文件三（`docs/architecture/feature-coverage.md`、`tools/check-feature-coverage.mjs`、`docs/testing/feature-coverage.json`）+ package.json 一处 hunk + 索引行回删；`git checkout --` / 删文件可还原，无数据迁移。
 
-## Phase 1 — 对账语义裁定与规范成文（docs/guides/feature-coverage.md）
+## Phase 1 — 对账语义裁定与规范成文（docs/architecture/feature-coverage.md）
 
-Targets: `docs/guides/feature-coverage.md`、`docs/guides/README.md`（索引行）、`docs/testing/index.md`（引用行）
+Targets: `docs/architecture/feature-coverage.md`、`docs/age-guides/README.md`（索引行）、`docs/testing/index.md`（引用行）
 Skill: none
 
 - [x] Decision: **覆盖义务语义**——`status: proposed` 与 `accepted` 的登记行均要求"实现证据 + 测试证据"（proposed 是 M1 试点既定状态，WI-F1 裁定标注不回写 status，若 proposed 豁免则 26 行全免、工具空转，违背 roadmap 初衷）；`deprecated` 行豁免三向对账（append-only 保留，不产生缺口）。stub 登记表（0 行）= 零特性零缺口，不豁免扫描（未来扩面零工具改动）。备选案（仅 accepted 要求覆盖）被否：M1 全 proposed，等于豁免整个试点。残余风险：proposed 行被人工否决时应置 deprecated 走豁免通道，不得长期滞留 proposed（记入 guide 边界节）。
@@ -67,7 +67,7 @@ Skill: none
 - [x] Decision: **退出码语义**——结构性违规（孤儿 id、id 格式坏、输入不可解析）exit 1；覆盖缺口（缺实现/缺测试/双缺）**report-only exit 0**：缺口清单是移交业务排期的交付物而非 CI 门禁，若缺口致非零则试点永远红、工具不可接线。guide 中显式写明该口径。
 - [x] Decision: **产出物形状**——`docs/testing/feature-coverage.json` 顶层 `{ "_generated": "<DO NOT EDIT + 再生成命令>", "modules": { <mod>: { "features": [ {id, status, impl: [锚点文件...], tests: [TC...], coverage: "full" | "impl-only" | "test-only" | "none" } ], "orphanImplIds": [], "orphanTestIds": [], "specCount": n } }, "gaps": [<coverage: none 的 id 清单>], "summary": { 行数/覆盖率统计 } }`；**确定性输出**（模块/id/TC 全排序、无时间戳）支撑 `--check` 精确 diff（对齐 WI-F3 生成物先例；`docs/testing/` 是既有生成物安家处，test-index.json 先例在案，不新建 `docs/generated/`、不另产生成 md——JSON 为机器 SSOT，人读缺口走工具 stdout + 本计划附录）。孤立引用与缺口同报告输出；孤儿属于违规（exit 1），缺口属于报告（exit 0）。
 - [x] Decision: **反向缺口盲区口径成文**——工具只检测"已引用但未登记"的孤儿 id；"已实现/已测试但未登记"（expense-claim / employee-advance 审批 action、WI-F3 未标注 spec）机制上不可见，guide §边界 明文声明：进入对账的唯一通道是先登记（append-only），盲区清单随缺口交付一并移交业务排期，不虚构 id。
-- [x] Add: `docs/guides/feature-coverage.md` 按上述 Decision 成文：三侧输入面 + 覆盖义务语义（status 枚举处理）+ 退出码语义 + 产出物 schema（含示例 JSON 片段）+ 用法（`node tools/check-feature-coverage.mjs` / `--check` / `--self-test` 双入口）+ 盲区边界声明；`docs/guides/README.md` 与 `docs/testing/index.md` 加索引行。
+- [x] Add: `docs/architecture/feature-coverage.md` 按上述 Decision 成文：三侧输入面 + 覆盖义务语义（status 枚举处理）+ 退出码语义 + 产出物 schema（含示例 JSON 片段）+ 用法（`node tools/check-feature-coverage.mjs` / `--check` / `--self-test` 双入口）+ 盲区边界声明；`docs/age-guides/README.md` 与 `docs/testing/index.md` 加索引行。
 
 Exit Criteria:
 
@@ -146,7 +146,7 @@ Exit Criteria:
   - `node tools/check-feature-registry.mjs`（19 表）+ `node tools/check-feat-annotations.mjs` + `npm run check:test-index` 均 exit 0——WI-F1/F2/F3 交付面零扰动；`git status` 零触碰登记表/xbiz/flux spec
 - pass plan-status f4-exec-20261220-1 exit=0
 - pass plan-status node-tools-plan-status-check exit=0 payload=423b85831a1eed3b347f80001e37ef6d6f18f6cf6bb5ae1fc0a95e99f1ad5d97
-- payload 423b85831a1eed3b347f80001e37ef6d6f18f6cf6bb5ae1fc0a95e99f1ad5d97 base=1ae01cf8d34753f01c8cc40a3512815a59e403d9 paths=["docs/guides/README.md", "docs/guides/feature-coverage.md", "docs/logs/2026/12-20.md", "docs/plans/2026-12-20-4-wi-f4-feature-coverage.md", "docs/roadmaps/feature-traceability-model-governance-roadmap.md", "docs/testing/feature-coverage.json", "docs/testing/index.md", "package.json", "tools/check-feature-coverage.mjs"]
+- payload 423b85831a1eed3b347f80001e37ef6d6f18f6cf6bb5ae1fc0a95e99f1ad5d97 base=1ae01cf8d34753f01c8cc40a3512815a59e403d9 paths=["docs/age-guides/README.md", "docs/architecture/feature-coverage.md", "docs/logs/2026/12-20.md", "docs/plans/2026-12-20-4-wi-f4-feature-coverage.md", "docs/roadmaps/feature-traceability-model-governance-roadmap.md", "docs/testing/feature-coverage.json", "docs/testing/index.md", "package.json", "tools/check-feature-coverage.mjs"]
   - `node tools/plan-status.mjs --check docs/plans/2026-12-20-4-wi-f4-feature-coverage.md`（receipt integrity PASS；commit-gated Follow-up 与 Closure 留待收口）
 
 - closure-audit-rerun（2026-12-20 f4-auditor，独立收口审计，独立于 f4-executor，实时重跑全绿）：`node tools/check-feature-coverage.mjs` exit=0（summary full=15/impl-only=3/test-only=5/none=3 orphanImpl=0 orphanTest=0 fluxSpecs=45 unitTests=0，矩阵 fin 24/inv 12/sal 9，与预期集逐条命中）；`--check` exit=0；`--self-test` exit=0；`npm run check:feature-coverage{,:self-test}` exit=0；回归 `check-feature-registry.mjs`（19 表）/`check-feat-annotations.mjs`（73 标注）/`npm run check:test-index`（45 specs）均 exit=0；`plan-status.mjs --check` exit=0 receipt integrity PASS；确定性独立证明——连续两次生成 cmp 逐字节一致，删除生成物后再生 git diff 零差异；`docs/testing/feature-coverage.json` 独立解析与 Phase 1 预期集 1:1（impl-only/test-only/none 三个集合逐 id 核对命中，孤儿双侧 ∅，DO NOT EDIT 头在案）；工具退出码契约（结构=1/缺口=0/操作=2）逐行核实；git status 仅 F4 面。
@@ -154,7 +154,7 @@ Exit Criteria:
 ## Closure
 
 - dispatch audit #audit-f4-closure-1-9c41f0a3 to f4-auditor
-- accepted #audit-f4-closure-1-9c41f0a3: payload=423b85831a1eed3b347f80001e37ef6d6f18f6cf6bb5ae1fc0a95e99f1ad5d97 PASS（全部 proof 重跑绿、产出物逐集合核验、退出码契约核实、范围零越界、WI4 零触碰；执行裁定与审查裁定在案；收口提交 paths = docs/plans/2026-12-20-4-wi-f4-feature-coverage.md docs/guides/feature-coverage.md docs/guides/README.md docs/testing/index.md docs/testing/feature-coverage.json tools/check-feature-coverage.mjs package.json docs/roadmaps/feature-traceability-model-governance-roadmap.md docs/logs/2026/12-20.md）date=2026-12-20 auditor=f4-auditor ownership=whole-files
+- accepted #audit-f4-closure-1-9c41f0a3: payload=423b85831a1eed3b347f80001e37ef6d6f18f6cf6bb5ae1fc0a95e99f1ad5d97 PASS（全部 proof 重跑绿、产出物逐集合核验、退出码契约核实、范围零越界、WI4 零触碰；执行裁定与审查裁定在案；收口提交 paths = docs/plans/2026-12-20-4-wi-f4-feature-coverage.md docs/architecture/feature-coverage.md docs/age-guides/README.md docs/testing/index.md docs/testing/feature-coverage.json tools/check-feature-coverage.mjs package.json docs/roadmaps/feature-traceability-model-governance-roadmap.md docs/logs/2026/12-20.md）date=2026-12-20 auditor=f4-auditor ownership=whole-files
 
 ## Deferred But Adjudicated
 

@@ -2,7 +2,7 @@
 // check-feat-annotations.mjs — WI-F2 xbiz featId 实现标注校验器。
 //
 // Plan: docs/plans/2026-12-20-2-wi-f2-implementation-markers.md Phase 1
-// Spec: docs/guides/feature-annotation.md
+// Spec: docs/architecture/feature-annotation.md
 // Usage:
 //   node tools/check-feat-annotations.mjs                    # 扫描全部试点模块（sal/inv/fin/crm）
 //   node tools/check-feat-annotations.mjs --module=sal       # 单模块过滤
@@ -10,7 +10,7 @@
 //
 // 模块→目录映射（内置 SSOT）：module-<phys>/erp-<mod>-service/src/main/resources/_vfs/erp/<mod>/model/*/*.xbiz
 //   sal → module-sales, inv → module-inventory, fin → module-finance, crm → module-crm
-// feat:featId 属性提取规则（成文于 docs/guides/feature-annotation.md §2/§4）：
+// feat:featId 属性提取规则（成文于 docs/architecture/feature-annotation.md §2/§4）：
 //   仅认可名字空间形式 feat:featId="csv"；裸属性 featId="..."（无 feat: 前缀）违规；
 //   值为逗号分隔多值，逐个校验 <MOD>-<FEATURE>-<NNN> 格式、前缀=所在模块、登记表存在性；
 //   同一元素标签内重复标注（含 csv 内重复 id）违规；`_` 前缀生成文件被标注违规。
