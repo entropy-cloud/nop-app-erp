@@ -232,7 +232,7 @@ Nop Platform 的权威开发文档位于 `../nop-entropy/docs-for-ai/`（兄弟�
 | `docs/age-guides/` | AGE 方法论 how-to guides（模板分发，`<artifact>-<activity>` 命名）+ 项目 Local Additions |
 | `.agents/skills/` · `docs/skills/` | 操作技能（nop-git · nop-grillme） · 可复用审计/方法提示 |
 | `docs/errors/` · `docs/ppts/` · `docs/opencode/` · `docs/articles/` · `docs/examples/` | 错误记录 · 演示材料 · opencode 资料 · 文章 · 可复制骨架 |
-| `docs/references/` · `docs/archive/` | 稳定查询资料（how-to / 领域指南集 erp-dev-guide · erp-impl-guide 等） · 人工决定的归档 |
+| `docs/manuals/` · `docs/references/` · `docs/archive/` | 本项目产出的操作手册/runbook/walkthrough/领域教程（erp-dev-guide · erp-impl-guide 等） · 外部收集的参考资料（转录/语料与厂商调研） · 人工决定的归档 |
 
 不要将强制规则隐藏在 `docs/references/` 中；如果 AI 必须默认应用它，将其放在 `docs/context/` 或 `AGENTS.md` 中。
 

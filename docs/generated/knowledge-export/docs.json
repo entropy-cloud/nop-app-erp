@@ -9031,11 +9031,11 @@
       },
       "anchors": {
         "registry": "docs/context/doc-registry.yaml#DOC-0372",
-        "path": "docs/references/erp-dev-guide/README.md"
+        "path": "docs/manuals/erp-dev-guide/README.md"
       },
       "typedLinks": [],
       "payload": {
-        "path": "docs/references/erp-dev-guide/README.md",
+        "path": "docs/manuals/erp-dev-guide/README.md",
         "status": "active",
         "owner": "common",
         "features": []
@@ -9053,11 +9053,11 @@
       },
       "anchors": {
         "registry": "docs/context/doc-registry.yaml#DOC-0373",
-        "path": "docs/references/erp-dev-guide/decision-matrix.md"
+        "path": "docs/manuals/erp-dev-guide/decision-matrix.md"
       },
       "typedLinks": [],
       "payload": {
-        "path": "docs/references/erp-dev-guide/decision-matrix.md",
+        "path": "docs/manuals/erp-dev-guide/decision-matrix.md",
         "status": "active",
         "owner": "common",
         "features": []
@@ -9075,11 +9075,11 @@
       },
       "anchors": {
         "registry": "docs/context/doc-registry.yaml#DOC-0374",
-        "path": "docs/references/erp-dev-guide/delta-customization.md"
+        "path": "docs/manuals/erp-dev-guide/delta-customization.md"
       },
       "typedLinks": [],
       "payload": {
-        "path": "docs/references/erp-dev-guide/delta-customization.md",
+        "path": "docs/manuals/erp-dev-guide/delta-customization.md",
         "status": "active",
         "owner": "common",
         "features": []
@@ -9097,11 +9097,11 @@
       },
       "anchors": {
         "registry": "docs/context/doc-registry.yaml#DOC-0375",
-        "path": "docs/references/erp-dev-guide/derived-fields.md"
+        "path": "docs/manuals/erp-dev-guide/derived-fields.md"
       },
       "typedLinks": [],
       "payload": {
-        "path": "docs/references/erp-dev-guide/derived-fields.md",
+        "path": "docs/manuals/erp-dev-guide/derived-fields.md",
         "status": "active",
         "owner": "common",
         "features": []
@@ -9119,11 +9119,11 @@
       },
       "anchors": {
         "registry": "docs/context/doc-registry.yaml#DOC-0376",
-        "path": "docs/references/erp-dev-guide/dynamic-models.md"
+        "path": "docs/manuals/erp-dev-guide/dynamic-models.md"
       },
       "typedLinks": [],
       "payload": {
-        "path": "docs/references/erp-dev-guide/dynamic-models.md",
+        "path": "docs/manuals/erp-dev-guide/dynamic-models.md",
         "status": "active",
         "owner": "common",
         "features": []
@@ -9141,11 +9141,11 @@
       },
       "anchors": {
         "registry": "docs/context/doc-registry.yaml#DOC-0377",
-        "path": "docs/references/erp-dev-guide/model-first.md"
+        "path": "docs/manuals/erp-dev-guide/model-first.md"
       },
       "typedLinks": [],
       "payload": {
-        "path": "docs/references/erp-dev-guide/model-first.md",
+        "path": "docs/manuals/erp-dev-guide/model-first.md",
         "status": "active",
         "owner": "common",
         "features": []
@@ -9163,11 +9163,11 @@
       },
       "anchors": {
         "registry": "docs/context/doc-registry.yaml#DOC-0378",
-        "path": "docs/references/erp-dev-guide/module-assembly.md"
+        "path": "docs/manuals/erp-dev-guide/module-assembly.md"
       },
       "typedLinks": [],
       "payload": {
-        "path": "docs/references/erp-dev-guide/module-assembly.md",
+        "path": "docs/manuals/erp-dev-guide/module-assembly.md",
         "status": "active",
         "owner": "common",
         "features": []
@@ -9185,11 +9185,11 @@
       },
       "anchors": {
         "registry": "docs/context/doc-registry.yaml#DOC-0379",
-        "path": "docs/references/erp-dev-guide/processor-extension.md"
+        "path": "docs/manuals/erp-dev-guide/processor-extension.md"
       },
       "typedLinks": [],
       "payload": {
-        "path": "docs/references/erp-dev-guide/processor-extension.md",
+        "path": "docs/manuals/erp-dev-guide/processor-extension.md",
         "status": "active",
         "owner": "common",
         "features": []
@@ -9207,11 +9207,11 @@
       },
       "anchors": {
         "registry": "docs/context/doc-registry.yaml#DOC-0380",
-        "path": "docs/references/erp-dev-guide/reserved-layer.md"
+        "path": "docs/manuals/erp-dev-guide/reserved-layer.md"
       },
       "typedLinks": [],
       "payload": {
-        "path": "docs/references/erp-dev-guide/reserved-layer.md",
+        "path": "docs/manuals/erp-dev-guide/reserved-layer.md",
         "status": "active",
         "owner": "common",
         "features": []
@@ -9229,11 +9229,11 @@
       },
       "anchors": {
         "registry": "docs/context/doc-registry.yaml#DOC-0381",
-        "path": "docs/references/erp-dev-guide/tenant-overlay.md"
+        "path": "docs/manuals/erp-dev-guide/tenant-overlay.md"
       },
       "typedLinks": [],
       "payload": {
-        "path": "docs/references/erp-dev-guide/tenant-overlay.md",
+        "path": "docs/manuals/erp-dev-guide/tenant-overlay.md",
         "status": "active",
         "owner": "common",
         "features": []
@@ -9251,11 +9251,11 @@
       },
       "anchors": {
         "registry": "docs/context/doc-registry.yaml#DOC-0382",
-        "path": "docs/references/erp-dev-guide/verification-checklist.md"
+        "path": "docs/manuals/erp-dev-guide/verification-checklist.md"
       },
       "typedLinks": [],
       "payload": {
-        "path": "docs/references/erp-dev-guide/verification-checklist.md",
+        "path": "docs/manuals/erp-dev-guide/verification-checklist.md",
         "status": "active",
         "owner": "common",
         "features": []
@@ -9273,11 +9273,11 @@
       },
       "anchors": {
         "registry": "docs/context/doc-registry.yaml#DOC-0383",
-        "path": "docs/references/erp-impl-guide/README.md"
+        "path": "docs/manuals/erp-impl-guide/README.md"
       },
       "typedLinks": [],
       "payload": {
-        "path": "docs/references/erp-impl-guide/README.md",
+        "path": "docs/manuals/erp-impl-guide/README.md",
         "status": "active",
         "owner": "common",
         "features": []
@@ -9295,11 +9295,11 @@
       },
       "anchors": {
         "registry": "docs/context/doc-registry.yaml#DOC-0384",
-        "path": "docs/references/erp-impl-guide/deployment-config.md"
+        "path": "docs/manuals/erp-impl-guide/deployment-config.md"
       },
       "typedLinks": [],
       "payload": {
-        "path": "docs/references/erp-impl-guide/deployment-config.md",
+        "path": "docs/manuals/erp-impl-guide/deployment-config.md",
         "status": "active",
         "owner": "common",
         "features": []
@@ -9317,11 +9317,11 @@
       },
       "anchors": {
         "registry": "docs/context/doc-registry.yaml#DOC-0385",
-        "path": "docs/references/erp-impl-guide/dictionaries.md"
+        "path": "docs/manuals/erp-impl-guide/dictionaries.md"
       },
       "typedLinks": [],
       "payload": {
-        "path": "docs/references/erp-impl-guide/dictionaries.md",
+        "path": "docs/manuals/erp-impl-guide/dictionaries.md",
         "status": "active",
         "owner": "common",
         "features": []
@@ -9339,11 +9339,11 @@
       },
       "anchors": {
         "registry": "docs/context/doc-registry.yaml#DOC-0386",
-        "path": "docs/references/erp-impl-guide/feature-flags.md"
+        "path": "docs/manuals/erp-impl-guide/feature-flags.md"
       },
       "typedLinks": [],
       "payload": {
-        "path": "docs/references/erp-impl-guide/feature-flags.md",
+        "path": "docs/manuals/erp-impl-guide/feature-flags.md",
         "status": "active",
         "owner": "common",
         "features": []
@@ -9361,11 +9361,11 @@
       },
       "anchors": {
         "registry": "docs/context/doc-registry.yaml#DOC-0387",
-        "path": "docs/references/erp-impl-guide/master-data-config.md"
+        "path": "docs/manuals/erp-impl-guide/master-data-config.md"
       },
       "typedLinks": [],
       "payload": {
-        "path": "docs/references/erp-impl-guide/master-data-config.md",
+        "path": "docs/manuals/erp-impl-guide/master-data-config.md",
         "status": "active",
         "owner": "common",
         "features": []
@@ -9383,11 +9383,11 @@
       },
       "anchors": {
         "registry": "docs/context/doc-registry.yaml#DOC-0388",
-        "path": "docs/references/erp-impl-guide/permissions-config.md"
+        "path": "docs/manuals/erp-impl-guide/permissions-config.md"
       },
       "typedLinks": [],
       "payload": {
-        "path": "docs/references/erp-impl-guide/permissions-config.md",
+        "path": "docs/manuals/erp-impl-guide/permissions-config.md",
         "status": "active",
         "owner": "common",
         "features": []
@@ -9405,11 +9405,11 @@
       },
       "anchors": {
         "registry": "docs/context/doc-registry.yaml#DOC-0389",
-        "path": "docs/references/erp-impl-guide/recipes.md"
+        "path": "docs/manuals/erp-impl-guide/recipes.md"
       },
       "typedLinks": [],
       "payload": {
-        "path": "docs/references/erp-impl-guide/recipes.md",
+        "path": "docs/manuals/erp-impl-guide/recipes.md",
         "status": "active",
         "owner": "common",
         "features": []
@@ -9427,11 +9427,11 @@
       },
       "anchors": {
         "registry": "docs/context/doc-registry.yaml#DOC-0390",
-        "path": "docs/references/erp-impl-guide/voucher-templates.md"
+        "path": "docs/manuals/erp-impl-guide/voucher-templates.md"
       },
       "typedLinks": [],
       "payload": {
-        "path": "docs/references/erp-impl-guide/voucher-templates.md",
+        "path": "docs/manuals/erp-impl-guide/voucher-templates.md",
         "status": "active",
         "owner": "common",
         "features": []

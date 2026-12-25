@@ -67,7 +67,7 @@
 | 阅读实现就绪需求 | `docs/requirements/README.md` | 活动需求文件 |
 | 查看为什么落地结果仍未达到预期 | `docs/retrospectives/README.md` | 相关回顾笔记 |
 
-| 查找 how-to / 领域指南 | `docs/references/`（erp-dev-guide / erp-impl-guide 等） | AGE 方法论 guide 见 `docs/age-guides/` |
+| 查找 how-to / 领域指南 | `docs/manuals/`（erp-dev-guide / erp-impl-guide 等） | AGE 方法论 guide 见 `docs/age-guides/` |
 
 ## 推荐默认路径
 
@@ -116,7 +116,8 @@
 - `docs/design/` - 稳定的应用层功能和业务流 owner docs
 - `docs/architecture/` - 稳定的技术基线和模块边界文档
 - `docs/lessons/` - 从重复问题和恢复中提取的持久工程经验
-- `docs/references/` - 稳定的查找指南和维护辅助工具
+- `docs/manuals/` - 本项目产出的操作手册/runbook/walkthrough/领域教程
+- `docs/references/` - 外部收集的参考资料（转录/语料与厂商调研）与维护辅助工具
 - `docs/articles/` - 面向外部的方法论和解释性文章
 - `docs/examples/` - 可复制的日期工作文档骨架
 - `docs/errors/` - 错误码集中索引（按域/模块登记 ErrorCode）
