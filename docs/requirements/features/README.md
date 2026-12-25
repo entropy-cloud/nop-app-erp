@@ -63,6 +63,17 @@ aliases: []                 # 别名区：legacy id → canonical/successor id
 
 - `node tools/extract-features.mjs [--module=<mod>] [--out=<path>]`——从 `docs/requirements/**/*.md`、`docs/design/**/*.md`、`docs/context/**/*.md`（路径优先映射 common）标题抽取候选清单到 `docs/requirements/features/_candidates.md`（生成物，禁止手编辑；人工确认结果写入 `<mod>.features.yaml`）。
 - `node tools/check-feature-registry.mjs [--adjudication] [--self-test]`——校验全部登记表（ID 格式 / 全局唯一 / owner-doc 存在 / status 枚举 / 前缀在表内 / schema 完整）；`--adjudication` 追加候选↔账本↔登记表三方对账（§5）；`--self-test` 故障注入自检。
+- `node tools/ingest-features-kms.mjs [--dry-run] [--help]`——KMS 摄入入口（同一 SSOT，见 §6）。
+
+## 6. KMS 摄入入口（同一 SSOT）
+
+`tools/ingest-features-kms.mjs` 把本目录（`FEATURES_DIR`，与 `check-feature-registry.mjs` 同一路径常量）摄入 nop-app-kms 知识对象库。摄入流程固定三步：
+
+1. **校验先行**：先运行 `node tools/check-feature-registry.mjs`；校验不过即拒绝摄入（退出码 1）。登记表内容解析只发生在既有校验器与 KMS `ingest-lifecycle` 两处实现里，本脚本无副本、无第二解析器。
+2. **摄入**：校验通过后 exec KMS `ingest-lifecycle --source feature-registry --path <本目录>`，写入 KMS 持久 store（每条 feature 一个 `type=requirement` 对象，`requirementKey = erp:<ID>`；对象一律落 `draft`——registry `status` 不派生到对象）。
+3. **治理 accept**：对 registry `status: accepted` 的行，经 KMS `governance-cli transition --id <koId> --to accepted --reason ...` 逐条设置（脚本化批量，显式 `--db`）；`proposed`/`deprecated` 行保持 `draft`。
+
+KMS 侧定位：`KMS_TOOLS_DIR`（缺省 `../worktrees/nop-app-kms-erp-practice-absorption/tools`，与 `check:proof-kernel-sync`/`check:traceability` 的 `KMS_TOOLS_DIR` 惯例一致）；`KMS_DB`/`KMS_BLOB_ROOT` 可覆盖默认 store 路径。`--dry-run` 只跑校验门并打印将执行的摄入命令。
 
 ## 5. 候选与裁决账本（`_adjudication.yaml`）
 
