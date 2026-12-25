@@ -3,7 +3,7 @@
 指南与提示词保留在原有 canonical 位置；本页面只负责路由。
 
 ## 方法与流程
-- 计划起草与执行：`docs/guides/plan-authoring-and-execution.md`
+- 计划起草与执行：`docs/age-guides/plan-authoring-and-execution.md`
 - 路线图编写：`docs/backlog/00-roadmap-authoring-guide.md`
 - 需求综合：`docs/requirements/00-requirement-synthesis-guide.md`
 - 原始输入处理：`docs/input/00-input-processing-guide.md`
@@ -32,5 +32,5 @@
 
 ## 可复用提示
 - 提示矩阵：`docs/skills/README.md`
-- 路线图目标执行 / 每个已验收计划一次提交：`docs/guides/roadmap-goal-execution.md`
+- 路线图目标执行 / 每个已验收计划一次提交：`docs/age-guides/roadmap-goal-execution.md`
 | run roadmap execution in explicit fast/parallel mode | `parallel-roadmap-execution.md` (+ `roadmap-goal-execution.md`) |

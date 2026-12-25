@@ -40,7 +40,7 @@ verify: [annotation-check, codegen-lossless, plan-status]
 ## Task Route
 
 - Type: `implementation-only change`（模型差量 XML 标注 + 一个 Node 门禁脚本 + 一篇指南；不改 Java、不改契约行为、零运行时语义变化）
-- Owner Docs: `docs/roadmaps/feature-traceability-model-governance-roadmap.md`（范围与 Decision）；`docs/context/feature-module-prefixes.md` + `docs/requirements/features/README.md`（ID 格式权威）；`docs/context/project-context.md`（验证命令基线）；`docs/guides/doc-organization.md`（guides 放置规则）
+- Owner Docs: `docs/roadmaps/feature-traceability-model-governance-roadmap.md`（范围与 Decision）；`docs/context/feature-module-prefixes.md` + `docs/requirements/features/README.md`（ID 格式权威）；`docs/context/project-context.md`（验证命令基线）；`docs/age-guides/doc-organization.md`（guides 放置规则）
 - Skill Selection Basis: 本仓 `.agents/skills/` 仅 nop-git / nop-grillme；本计划起草无匹配技能，Skill: none（执行/收口涉及提交时由对应会话加载 Skill: git）
 
 ## Infrastructure And Config Prereqs

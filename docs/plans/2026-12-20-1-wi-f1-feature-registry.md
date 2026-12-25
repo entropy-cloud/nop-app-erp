@@ -38,7 +38,7 @@ verify: [registry-check, registry-self-test, extract-run, plan-status]
 ## Task Route
 
 - Type: `implementation-only change`（文档 SSOT + 两个 Node 工具脚本，无 ORM/API/页面契约面）
-- Owner Docs: `docs/roadmaps/feature-traceability-model-governance-roadmap.md`（范围与 Decision）；`docs/architecture/domain-module-split-analysis.md` §2.0（前缀 ↔ 域映射权威源）；`docs/context/project-context.md`（验证命令基线）；`docs/guides/doc-organization.md`（docs/context 与 docs/requirements 放置规则）
+- Owner Docs: `docs/roadmaps/feature-traceability-model-governance-roadmap.md`（范围与 Decision）；`docs/architecture/domain-module-split-analysis.md` §2.0（前缀 ↔ 域映射权威源）；`docs/context/project-context.md`（验证命令基线）；`docs/age-guides/doc-organization.md`（docs/context 与 docs/requirements 放置规则）
 - Skill Selection Basis: 本仓 `.agents/skills/` 仅 nop-git / nop-grillme——nop-git 在收口提交时适用（由收口会话加载），起草/执行方法来自计划指南与既有脚本范式，无其他匹配技能。Skill: none（执行阶段如涉及提交则加载 Skill: git）
 
 ## Infrastructure And Config Prereqs

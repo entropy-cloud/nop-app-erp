@@ -7,7 +7,7 @@ audit-rounds: 0
 > **目的**：把 nop-app-erp 的「特性 → 用例 → 测试实现 → 执行证据 → issue → 文档 → KMS 知识对象」建成由稳定编号串接、可机械对账、可长期演化的证据链。简单测试只在代码内注解；有业务价值的复杂用例拥有外部视角、可人工复测的文档与编号；E2E 运行自动产出按用例归档的报告与录屏；删除、废弃与重排都不改变编号。
 > **来源**：用户 2026-12-21 指令；前置 `feature-traceability-model-governance-roadmap.md`（done）与 `feature-traceability-followup-roadmap.md`（done）；KMS 侧 `model-knowledge-ingestion-roadmap.md`（done）、`nop-platform-knowledge-governance-roadmap.md`、nop-app-kms `docs/design/knowledge-surface-epistemics.md`；nop-entropy `ai-dev/design/nop-api-core/trace-observability-design.md`（draft）。
 > **项目定位**：nop-app-erp 是内部演示与标杆项目，不是生产系统。规范性文档、测试结构、登记方案都没有“不可改”豁免；受保护区只约束变更流程（如双批准），不构成内容豁免。唯一的不可伪造面是 ID 身份（只增不改、墓碑保号）与已发生历史的事实。
-> **格式权威**：`docs/guides/roadmap-authoring.md`。本文件只编排工作项；业务规则由 Owner doc 拥有。
+> **格式权威**：`docs/age-guides/roadmap-authoring.md`。本文件只编排工作项；业务规则由 Owner doc 拥有。
 
 ## Work Item Status
 
@@ -15,7 +15,7 @@ audit-rounds: 0
 
 - [x] WI1 ID 命名空间、生命周期与墓碑规范：登记 FEAT/TC/ISSUE/RUN/ANN/UC/US/WI/MC/GAP 各族的语法、分配者、权威登记表、消费方与废弃规则；条目不得物理删除，只能转 deprecated/retired 并保持可解析 (Owner: `docs/context/feature-module-prefixes.md`; Deliverable: `docs/context/id-namespaces.md` + `tools/check-id-lifecycle.mjs`; deps: 无)
 - [x] WI2 统一登记表信封与共享校验库：全部登记表采用同一信封（schema 版本、确定性排序、墓碑区、legacy alias），校验器共享一个库并带故障注入自检 (Owner: `docs/requirements/features/README.md`; Deliverable: `docs/guides/registry-schema.md` + `tools/lib/registry.mjs`; deps: WI1)
-- [x] WI3 文档登记表与文档生命周期：为规范性文档建立可变路径、不变编号的身份，登记 status/owner/关联特性；文档正文不塞机器块 (Owner: `docs/guides/doc-organization.md`; Deliverable: `docs/context/doc-registry.yaml` + `tools/check-doc-registry.mjs`; deps: WI1 WI2)
+- [x] WI3 文档登记表与文档生命周期：为规范性文档建立可变路径、不变编号的身份，登记 status/owner/关联特性；文档正文不塞机器块 (Owner: `docs/age-guides/doc-organization.md`; Deliverable: `docs/context/doc-registry.yaml` + `tools/check-doc-registry.mjs`; deps: WI1 WI2)
 
 ### M2 — 特性面扩面
 
@@ -47,7 +47,7 @@ audit-rounds: 0
 
 ### M6 — 文档规范化与 KMS 就绪
 
-- [x] WI17 文档基线盘点与规范化（含设计/架构 owner docs）：按 normative/timeliness 与统一 rubric（owner/scope/不变量/model 指针/非目标/生成物标记）盘点全部 md，登记所有权与关联特性，合并重复、废弃过期、补 owner 指针，产出生成式文档索引与孤儿/过期报告；三个文档检查器零发现或逐条豁免登记；timeliness 记录可归并/归档但不篡改已发生事实，规范性文档可整体重写 (Owner: `docs/guides/doc-organization.md`; Deliverable: 文档登记表填充 + 合并/废弃清单 + `docs/generated/doc-index.md`; Deliverable+: `docs/generated/doc-index.md` + `docs/generated/orphan-report.md`（289 orphans）+ 61 文件 timeliness 豁免; deps: WI3)
+- [x] WI17 文档基线盘点与规范化（含设计/架构 owner docs）：按 normative/timeliness 与统一 rubric（owner/scope/不变量/model 指针/非目标/生成物标记）盘点全部 md，登记所有权与关联特性，合并重复、废弃过期、补 owner 指针，产出生成式文档索引与孤儿/过期报告；三个文档检查器零发现或逐条豁免登记；timeliness 记录可归并/归档但不篡改已发生事实，规范性文档可整体重写 (Owner: `docs/age-guides/doc-organization.md`; Deliverable: 文档登记表填充 + 合并/废弃清单 + `docs/generated/doc-index.md`; Deliverable+: `docs/generated/doc-index.md` + `docs/generated/orphan-report.md`（289 orphans）+ 61 文件 timeliness 豁免; deps: WI3)
 - [x] WI18 KMS 导出信封：把 FEAT/TC/ISSUE/RUN/ANN/DOC 导出为带 schema 版本、source commit、provenance、content hash、typed links、anchors 的知识对象信封；对齐 `knowledge-report-v1` 四通道与 KMS `model-check-ingestion` 契约；导出物落 KMS `analyzed/`，KMS 只读文件 (Owner: `docs/architecture/ai-annotation-protocol.md`; Deliverable: `docs/architecture/knowledge-export-envelope.md` + `tools/export-knowledge.mjs`; deps: WI12 WI15)
 - [x] WI19 KMS 摄取与检索验收：在 KMS 侧接入新对象类型，跑 ingest 与查询配方（按 feature 查用例/issue/证据、按 issue 查回归、按 run 查录屏），未解析锚点进 gap-registry；未通过不勾 (Owner: nop-app-kms `docs/roadmaps/nop-platform-knowledge-governance-roadmap.md`（external）; Deliverable: KMS 摄取/查询验收记录 + `analyzed/erp-knowledge/`; deps: WI18)
 

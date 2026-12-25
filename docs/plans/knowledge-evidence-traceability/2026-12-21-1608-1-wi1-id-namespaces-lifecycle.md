@@ -8,7 +8,7 @@ verify: [id-check, id-self-test, traceability, plan-status]
 # 2026-12-21-1608-1 WI1 ID 命名空间、生命周期与墓碑规范
 
 > Source: `docs/roadmaps/knowledge-evidence-traceability-roadmap.md` §M1 WI1（全文在案：登记 FEAT/TC/ISSUE/RUN/ANN/UC/US/WI/MC/GAP 各族的语法、分配者、权威登记表、消费方与废弃规则；条目不得物理删除，只能转 deprecated/retired 并保持可解析）
-> Related: `docs/requirements/features/README.md`（FEAT schema）· `docs/architecture/ai-annotation-protocol.md`（ANN）· `docs/guides/test-annotation.md`（TC）· `docs/design/use-case-authoring-guide.md`（UC/US）· `docs/guides/roadmap-authoring.md`（WI）· `docs/bugs/00-bug-fix-note-writing-guide.md`（ISSUE 前身）
+> Related: `docs/requirements/features/README.md`（FEAT schema）· `docs/architecture/ai-annotation-protocol.md`（ANN）· `docs/guides/test-annotation.md`（TC）· `docs/design/use-case-authoring-guide.md`（UC/US）· `docs/age-guides/roadmap-authoring.md`（WI）· `docs/bugs/00-bug-fix-note-writing-guide.md`（ISSUE 前身）
 
 ## Current Baseline
 
@@ -84,7 +84,7 @@ verify: [id-check, id-self-test, traceability, plan-status]
 ## Task Route
 
 - Type: `implementation-only change`（规范文档 + 独立校验工具 + 账本；不改运行时行为、契约、模型）
-- Owner Docs: `docs/context/feature-module-prefixes.md`（MOD 前缀）· `docs/context/source-of-truth-and-precedence.md`（ID 真相源优先级）· `docs/requirements/features/README.md` · `docs/architecture/ai-annotation-protocol.md` · `docs/guides/test-annotation.md` · `docs/design/use-case-authoring-guide.md` · `docs/guides/roadmap-authoring.md` · `docs/bugs/00-bug-fix-note-writing-guide.md`
+- Owner Docs: `docs/context/feature-module-prefixes.md`（MOD 前缀）· `docs/context/source-of-truth-and-precedence.md`（ID 真相源优先级）· `docs/requirements/features/README.md` · `docs/architecture/ai-annotation-protocol.md` · `docs/guides/test-annotation.md` · `docs/design/use-case-authoring-guide.md` · `docs/age-guides/roadmap-authoring.md` · `docs/bugs/00-bug-fix-note-writing-guide.md`
 - Skill Selection Basis: 本会话 skill 目录（computer-use / dsh-doc / dsh-upgrade-plugin / git / grillme / office / official-plugins / personalized-pages）中没有任何 ID 治理、登记表或文档规范类方法；`grillme` 的输入是本 roadmap 已逐项细化的 WI 行，无需再澄清范围。实现阶段 `Skill: none`；交付提交阶段按 AGENTS.md 强制规则加载 `git`（`Skill: git`）。
 
 ## Infrastructure And Config Prereqs

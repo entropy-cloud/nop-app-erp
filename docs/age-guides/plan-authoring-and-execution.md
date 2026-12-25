@@ -21,7 +21,7 @@ Skip a formal plan for low-risk edits: copy changes, small styling fixes, test-o
 
 Both ends are bounded:
 
-- **Too much**: more than 6 phases means the plan cannot be drafted, reviewed, and closed in one pass. Move the remainder into a successor plan via `## Deferred But Adjudicated` with a `Next plan:` pointer — and record on the roadmap that the work item needs splitting (one work item must never be spread across multiple plans; split the work item instead, see `docs/guides/roadmap-authoring.md`).
+- **Too much**: more than 6 phases means the plan cannot be drafted, reviewed, and closed in one pass. Move the remainder into a successor plan via `## Deferred But Adjudicated` with a `Next plan:` pointer — and record on the roadmap that the work item needs splitting (one work item must never be spread across multiple plans; split the work item instead, see `docs/age-guides/roadmap-authoring.md`).
 - **Too little**: a plan must carry at least one independently verifiable result. Bundle trivial edits into the next plan of the same roadmap instead of minting single-item plans.
 - **One plan, one result surface**: if the plan needs multiple independent closure criteria sets, it is too wide — split it. A multi-module change sharing one behavioral contract is still one result surface; do not over-split.
 
@@ -175,7 +175,7 @@ Terminal states (`cancelled | superseded | deferred`) never revive; restarting =
 4. If a slice changes the live baseline or public contract, its exit criteria include the doc-update step — or state `No owner-doc update required` explicitly.
 5. Do not mark complete because the signature exists; verify behavior, error handling, coverage.
 6. Uncompletable items move to `Deferred But Adjudicated` with classification — never left fuzzy-unchecked.
-7. Keep `docs/logs/` in sync with the decision/adjustment policy (`docs/guides/log-writing.md`): user rulings, major AI decisions, and repeats/oscillations get log entries; **plan progress and verification detail stay in the plan** and are not restated in the log. One aggregate closure entry when phases share one feature/sprint; per-day entries when phases span days or a distinct decision lands.
+7. Keep `docs/logs/` in sync with the decision/adjustment policy (`docs/age-guides/log-writing.md`): user rulings, major AI decisions, and repeats/oscillations get log entries; **plan progress and verification detail stay in the plan** and are not restated in the log. One aggregate closure entry when phases share one feature/sprint; per-day entries when phases span days or a distinct decision lands.
 
 ## When Closing
 

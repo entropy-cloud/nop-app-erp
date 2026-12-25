@@ -8,13 +8,13 @@ verify: [doc-registry, doc-registry-self-test, id-check, traceability, plan-stat
 # 2026-12-21-1820-1 WI3 文档登记表与文档生命周期
 
 > Source: `docs/roadmaps/knowledge-evidence-traceability-roadmap.md` §M1 WI3（为规范性文档建立可变路径、不变编号的身份，登记 status/owner/关联特性；文档正文不塞机器块）
-> Related: `docs/guides/doc-organization.md`（owner）· `docs/context/id-namespaces.md`（ID 族权威，WI1）· `docs/guides/registry-schema.md`（登记表信封，WI2）· `docs/references/document-naming-and-timeliness.md` · `docs/context/source-of-truth-and-precedence.md`
+> Related: `docs/age-guides/doc-organization.md`（owner）· `docs/context/id-namespaces.md`（ID 族权威，WI1）· `docs/guides/registry-schema.md`（登记表信封，WI2）· `docs/references/document-naming-and-timeliness.md` · `docs/context/source-of-truth-and-precedence.md`
 
 ## Current Baseline
 
 以 2026-12-21 实仓扫描为准：
 
-- **文档身份依赖路径**：`docs/guides/doc-organization.md` 只按目录区分 normative/timeliness 并规定稳定名/日期名，没有任何文档编号、登记表或生命周期；移动文件 = 身份消失，旧链接只能靠 `tools/check-doc-references.mjs` 事后发现。
+- **文档身份依赖路径**：`docs/age-guides/doc-organization.md` 只按目录区分 normative/timeliness 并规定稳定名/日期名，没有任何文档编号、登记表或生命周期；移动文件 = 身份消失，旧链接只能靠 `tools/check-doc-references.mjs` 事后发现。
 - **规范性文档面（实测计数，命令可复跑）**：`docs/architecture` 55 · `docs/design` 215 · `docs/context` 8 · `docs/guides` 22 · `docs/skills` 50 · `docs/requirements`（非日期名）7 · `docs/references` 5 · `docs/process` 2 · `docs/errors` 1，加 `AGENTS.md` / `docs/index.md` / `docs/roadmaps/README.md` = **368 份**。timeliness 面（plans 991、audits 314、analysis 178、logs、bugs 50、testing 9、discussions 10、lessons 29 等）不在本登记表范围。
 - **ID 族表无 DOC 族**：`docs/context/id-namespaces.md` §2 恰好十族（FEAT/TC/ISSUE/RUN/ANN/UC/US/WI/MC/GAP），`tools/check-id-lifecycle.mjs:39` 的 `EXPECTED_FAMILIES` 与之硬配对；`docs/context/id-ledger.json` 无 DOC 区。WI18 的导出目标却包含 DOC。
 - **既有文档检查器（四个，当前非全绿）**：`tools/check-doc-timeliness.mjs`（语法/日期模式）、`tools/check-doc-references.mjs`（链接与路径存在性）、`tools/check-active-doc-code-anchors.mjs`（代码锚点）、`tools/check-docs-garbled.mjs`（编码诊断）。实测现状：timeliness / references / anchors 均有存量 findings（exit 1），garbled exit 0；本计划只要求不新增违规，清零或逐条豁免归 WI17。它们都不拥有身份、生命周期或所有权。
@@ -26,7 +26,7 @@ verify: [doc-registry, doc-registry-self-test, id-check, traceability, plan-stat
 - 在 `id-namespaces.md` 登记 **DOC** 族（第 11 族）：语法 `DOC-<NNNN>`、无模块段的全局 scope、分配者、登记表 `docs/context/doc-registry.yaml`、消费方、生命周期与墓碑规则；同步 `check-id-lifecycle.mjs` 的族集合与 `id-ledger.json` 的 DOC 区。
 - 建立 `docs/context/doc-registry.yaml`（信封 `doc-registry/v1`）：368 份规范性文档全部登记，每条含 `id`/`path`/`status`/`owner`/`features`，支持 `moved-from`（路径可变、编号不变）、`successor`（被取代）、`note`。
 - 建立 `tools/check-doc-registry.mjs`：结构校验（id/路径/状态/owner/特性引用/重复/墓碑/别名/排序）+ 覆盖校验（规范性根下每份 md 必登记，登记路径不得越界）+ 生命周期命令（`--register`/`--move`）+ `--self-test` 故障注入。
-- `docs/guides/doc-organization.md` 增加 doc registry 契约章节（规范性文档必须有编号；正文不塞机器块；路径移动必须走 `--move` 留 `moved-from`）。
+- `docs/age-guides/doc-organization.md` 增加 doc registry 契约章节（规范性文档必须有编号；正文不塞机器块；路径移动必须走 `--move` 留 `moved-from`）。
 - 接入 `package.json`（`check:doc-registry`、`check:doc-registry:self-test`）与既有聚合 `check:traceability`。
 
 ### Decision 1 — DOC 编号扁平全局，不编码目录或领域
@@ -62,13 +62,13 @@ verify: [doc-registry, doc-registry-self-test, id-check, traceability, plan-stat
 ## Task Route
 
 - Type: `implementation-only change`（文档登记表 + 校验工具 + 一项 ID 族登记；不改运行时行为、契约、模型）
-- Owner Docs: `docs/guides/doc-organization.md` · `docs/context/id-namespaces.md` · `docs/guides/registry-schema.md` · `docs/references/document-naming-and-timeliness.md`
+- Owner Docs: `docs/age-guides/doc-organization.md` · `docs/context/id-namespaces.md` · `docs/guides/registry-schema.md` · `docs/references/document-naming-and-timeliness.md`
 - Skill Selection Basis: 本会话 skill 目录（computer-use / dsh-doc / dsh-upgrade-plugin / git / grillme / office / official-plugins / personalized-pages）无文档登记或工具库方法；`grillme` 的输入是已细化的 WI3 行。实现阶段 `Skill: none`；交付提交阶段 `Skill: git`。
 
 ## Infrastructure And Config Prereqs
 
 - 仅 Node.js + `tools/vendor/js-yaml.mjs`；零新依赖、无服务/端口/数据库。
-- 回滚：`git checkout -- docs/context/id-namespaces.md tools/check-id-lifecycle.mjs docs/context/id-ledger.json docs/guides/doc-organization.md docs/guides/registry-schema.md tools/lib/registry.mjs package.json` 并删除 `docs/context/doc-registry.yaml`、`tools/check-doc-registry.mjs`（登记表与校验器同交付原子）。
+- 回滚：`git checkout -- docs/context/id-namespaces.md tools/check-id-lifecycle.mjs docs/context/id-ledger.json docs/age-guides/doc-organization.md docs/guides/registry-schema.md tools/lib/registry.mjs package.json` 并删除 `docs/context/doc-registry.yaml`、`tools/check-doc-registry.mjs`（登记表与校验器同交付原子）。
 
 ## Phase 1 — DOC 族登记（id-namespaces + 校验器族集合 + 账本）
 
@@ -88,7 +88,7 @@ Exit Criteria:
 
 ## Phase 2 — 文档登记表契约与 368 份登记
 
-Targets: `docs/guides/doc-organization.md`, `docs/guides/registry-schema.md`, `tools/lib/registry.mjs`, `docs/context/doc-registry.yaml`
+Targets: `docs/age-guides/doc-organization.md`, `docs/guides/registry-schema.md`, `tools/lib/registry.mjs`, `docs/context/doc-registry.yaml`
 Skill: none
 
 - [x] Add: `doc-organization.md` 新章节"文档登记表（doc registry）"：规范性文档必须有 `DOC-<NNNN>` 编号；登记表是身份 SSOT，正文不塞机器块；`moved-from` 是唯一路径历史、移动必须 `--move`；status 生命周期与墓碑规则；owner ∈ 20 MOD token（`common` 为跨模块）；features 反向不变式；与 timeliness 文档的边界。
@@ -188,7 +188,7 @@ Exit Criteria:
 
 ## Verification
 
-- payload fb930652ff96481be1e1bc667e0de77338287832df5b538fae9fe6518e90b756 base=fdb6161560f7f692c363d9d1c68e64bca3a1ce92 paths=["docs/context/doc-registry.yaml","docs/context/id-ledger.json","docs/context/id-namespaces.md","docs/guides/doc-organization.md","docs/guides/registry-schema.md","docs/logs/2026/12-21.md","docs/plans/knowledge-evidence-traceability/2026-12-21-1820-1-wi3-doc-registry-lifecycle.md","docs/roadmaps/knowledge-evidence-traceability-roadmap.md","package.json","tools/check-doc-registry.mjs","tools/check-id-lifecycle.mjs","tools/lib/registry.mjs"]
+- payload fb930652ff96481be1e1bc667e0de77338287832df5b538fae9fe6518e90b756 base=fdb6161560f7f692c363d9d1c68e64bca3a1ce92 paths=["docs/context/doc-registry.yaml","docs/context/id-ledger.json","docs/context/id-namespaces.md","docs/age-guides/doc-organization.md","docs/guides/registry-schema.md","docs/logs/2026/12-21.md","docs/plans/knowledge-evidence-traceability/2026-12-21-1820-1-wi3-doc-registry-lifecycle.md","docs/roadmaps/knowledge-evidence-traceability-roadmap.md","package.json","tools/check-doc-registry.mjs","tools/check-id-lifecycle.mjs","tools/lib/registry.mjs"]
 - pass doc-registry 20261221T1859 exit=0 payload=fb930652ff96481be1e1bc667e0de77338287832df5b538fae9fe6518e90b756
 - pass doc-registry-self-test 20261221T1859 exit=0 payload=fb930652ff96481be1e1bc667e0de77338287832df5b538fae9fe6518e90b756
 - pass id-check 20261221T1859 exit=0 payload=fb930652ff96481be1e1bc667e0de77338287832df5b538fae9fe6518e90b756

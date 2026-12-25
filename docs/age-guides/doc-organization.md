@@ -193,7 +193,7 @@ Projects copied from the pre-v2 template (with `docs/backlog/`, `docs/process/`,
 | `docs/references/document-naming-and-timeliness.md` | absorbed into this guide | <!-- doc-ref: example reason="old layout path, not a current link" -->
 | `.agents/skills/` | canonical home for operational skills (tool-native skill dirs such as `.opencode/skills/` have been removed from this repo) |
 
-Move (don't copy) the files; keep git history. Old cross-references break silently — run the doc-reference checker after the move and fix what it reports. Status-table roadmaps convert to column-0 checkbox milestone blocks per `docs/guides/roadmap-authoring.md`.
+Move (don't copy) the files; keep git history. Old cross-references break silently — run the doc-reference checker after the move and fix what it reports. Status-table roadmaps convert to column-0 checkbox milestone blocks per `docs/age-guides/roadmap-authoring.md`.
 
 ## Workspace Hygiene
 

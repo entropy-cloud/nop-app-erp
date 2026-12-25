@@ -348,50 +348,50 @@
 - [`docs/design/visible-on-patterns.md`](../../docs/design/visible-on-patterns.md) — DOC-0278
 - [`docs/design/voucher-back-link-patterns.md`](../../docs/design/voucher-back-link-patterns.md) — DOC-0279 · features: FIN-BACKLINK-014
 - [`docs/errors/README.md`](../../docs/errors/README.md) — DOC-0280
-- [`docs/guides/application-development-workflow.md`](../../docs/guides/application-development-workflow.md) — DOC-0282
-- [`docs/guides/audit-execution.md`](../../docs/guides/audit-execution.md) — DOC-0283
-- [`docs/guides/bug-fix-note.md`](../../docs/guides/bug-fix-note.md) — DOC-0284
-- [`docs/guides/change-handoff-checklist.md`](../../docs/guides/change-handoff-checklist.md) — DOC-0285
-- [`docs/guides/coding-conventions.md`](../../docs/guides/coding-conventions.md) — DOC-0286
-- [`docs/guides/discussion-writing.md`](../../docs/guides/discussion-writing.md) — DOC-0287
-- [`docs/guides/doc-maintenance-checklist.md`](../../docs/guides/doc-maintenance-checklist.md) — DOC-0288
-- [`docs/guides/doc-organization.md`](../../docs/guides/doc-organization.md) — DOC-0289
-- [`docs/guides/e2e-evidence.md`](../../docs/guides/e2e-evidence.md) — DOC-0371
-- [`docs/guides/erp-dev-guide/decision-matrix.md`](../../docs/guides/erp-dev-guide/decision-matrix.md) — DOC-0373
-- [`docs/guides/erp-dev-guide/delta-customization.md`](../../docs/guides/erp-dev-guide/delta-customization.md) — DOC-0374
-- [`docs/guides/erp-dev-guide/derived-fields.md`](../../docs/guides/erp-dev-guide/derived-fields.md) — DOC-0375
-- [`docs/guides/erp-dev-guide/dynamic-models.md`](../../docs/guides/erp-dev-guide/dynamic-models.md) — DOC-0376
-- [`docs/guides/erp-dev-guide/model-first.md`](../../docs/guides/erp-dev-guide/model-first.md) — DOC-0377
-- [`docs/guides/erp-dev-guide/module-assembly.md`](../../docs/guides/erp-dev-guide/module-assembly.md) — DOC-0378
-- [`docs/guides/erp-dev-guide/processor-extension.md`](../../docs/guides/erp-dev-guide/processor-extension.md) — DOC-0379
-- [`docs/guides/erp-dev-guide/README.md`](../../docs/guides/erp-dev-guide/README.md) — DOC-0372
-- [`docs/guides/erp-dev-guide/reserved-layer.md`](../../docs/guides/erp-dev-guide/reserved-layer.md) — DOC-0380
-- [`docs/guides/erp-dev-guide/tenant-overlay.md`](../../docs/guides/erp-dev-guide/tenant-overlay.md) — DOC-0381
-- [`docs/guides/erp-dev-guide/verification-checklist.md`](../../docs/guides/erp-dev-guide/verification-checklist.md) — DOC-0382
-- [`docs/guides/erp-impl-guide/deployment-config.md`](../../docs/guides/erp-impl-guide/deployment-config.md) — DOC-0384
-- [`docs/guides/erp-impl-guide/dictionaries.md`](../../docs/guides/erp-impl-guide/dictionaries.md) — DOC-0385
-- [`docs/guides/erp-impl-guide/feature-flags.md`](../../docs/guides/erp-impl-guide/feature-flags.md) — DOC-0386
-- [`docs/guides/erp-impl-guide/master-data-config.md`](../../docs/guides/erp-impl-guide/master-data-config.md) — DOC-0387
-- [`docs/guides/erp-impl-guide/permissions-config.md`](../../docs/guides/erp-impl-guide/permissions-config.md) — DOC-0388
-- [`docs/guides/erp-impl-guide/README.md`](../../docs/guides/erp-impl-guide/README.md) — DOC-0383
-- [`docs/guides/erp-impl-guide/recipes.md`](../../docs/guides/erp-impl-guide/recipes.md) — DOC-0389
-- [`docs/guides/erp-impl-guide/voucher-templates.md`](../../docs/guides/erp-impl-guide/voucher-templates.md) — DOC-0390
-- [`docs/guides/feature-annotation.md`](../../docs/guides/feature-annotation.md) — DOC-0290
-- [`docs/guides/feature-coverage.md`](../../docs/guides/feature-coverage.md) — DOC-0291
-- [`docs/guides/flow-report.md`](../../docs/guides/flow-report.md) — DOC-0292
-- [`docs/guides/input-processing.md`](../../docs/guides/input-processing.md) — DOC-0293
-- [`docs/guides/issue-linkage.md`](../../docs/guides/issue-linkage.md) — DOC-0391
-- [`docs/guides/log-writing.md`](../../docs/guides/log-writing.md) — DOC-0294
-- [`docs/guides/parallel-roadmap-execution.md`](../../docs/guides/parallel-roadmap-execution.md) — DOC-0295
-- [`docs/guides/plan-authoring-and-execution.md`](../../docs/guides/plan-authoring-and-execution.md) — DOC-0296
-- [`docs/guides/README.md`](../../docs/guides/README.md) — DOC-0281
-- [`docs/guides/registry-schema.md`](../../docs/guides/registry-schema.md) — DOC-0297
-- [`docs/guides/requirements-synthesis.md`](../../docs/guides/requirements-synthesis.md) — DOC-0298
-- [`docs/guides/roadmap-authoring.md`](../../docs/guides/roadmap-authoring.md) — DOC-0299
-- [`docs/guides/roadmap-goal-execution.md`](../../docs/guides/roadmap-goal-execution.md) — DOC-0300
-- [`docs/guides/test-annotation.md`](../../docs/guides/test-annotation.md) — DOC-0301
-- [`docs/guides/test-metadata.md`](../../docs/guides/test-metadata.md) — DOC-0369
-- [`docs/guides/testing-note.md`](../../docs/guides/testing-note.md) — DOC-0302
+- [`docs/age-guides/application-development-workflow.md`](../age-guides/application-development-workflow.md) — DOC-0282
+- [`docs/age-guides/audit-execution.md`](../age-guides/audit-execution.md) — DOC-0283
+- [`docs/age-guides/bug-fix-note.md`](../age-guides/bug-fix-note.md) — DOC-0284
+- [`docs/age-guides/change-handoff-checklist.md`](../age-guides/change-handoff-checklist.md) — DOC-0285
+- [`docs/architecture/coding-conventions.md`](../architecture/coding-conventions.md) — DOC-0286
+- [`docs/age-guides/discussion-writing.md`](../age-guides/discussion-writing.md) — DOC-0287
+- [`docs/age-guides/doc-maintenance-checklist.md`](../age-guides/doc-maintenance-checklist.md) — DOC-0288
+- [`docs/age-guides/doc-organization.md`](../age-guides/doc-organization.md) — DOC-0289
+- [`docs/guides/e2e-evidence.md`](../guides/e2e-evidence.md) — DOC-0371
+- [`docs/guides/erp-dev-guide/decision-matrix.md`](../guides/erp-dev-guide/decision-matrix.md) — DOC-0373
+- [`docs/guides/erp-dev-guide/delta-customization.md`](../guides/erp-dev-guide/delta-customization.md) — DOC-0374
+- [`docs/guides/erp-dev-guide/derived-fields.md`](../guides/erp-dev-guide/derived-fields.md) — DOC-0375
+- [`docs/guides/erp-dev-guide/dynamic-models.md`](../guides/erp-dev-guide/dynamic-models.md) — DOC-0376
+- [`docs/guides/erp-dev-guide/model-first.md`](../guides/erp-dev-guide/model-first.md) — DOC-0377
+- [`docs/guides/erp-dev-guide/module-assembly.md`](../guides/erp-dev-guide/module-assembly.md) — DOC-0378
+- [`docs/guides/erp-dev-guide/processor-extension.md`](../guides/erp-dev-guide/processor-extension.md) — DOC-0379
+- [`docs/guides/erp-dev-guide/README.md`](../guides/erp-dev-guide/README.md) — DOC-0372
+- [`docs/guides/erp-dev-guide/reserved-layer.md`](../guides/erp-dev-guide/reserved-layer.md) — DOC-0380
+- [`docs/guides/erp-dev-guide/tenant-overlay.md`](../guides/erp-dev-guide/tenant-overlay.md) — DOC-0381
+- [`docs/guides/erp-dev-guide/verification-checklist.md`](../guides/erp-dev-guide/verification-checklist.md) — DOC-0382
+- [`docs/guides/erp-impl-guide/deployment-config.md`](../guides/erp-impl-guide/deployment-config.md) — DOC-0384
+- [`docs/guides/erp-impl-guide/dictionaries.md`](../guides/erp-impl-guide/dictionaries.md) — DOC-0385
+- [`docs/guides/erp-impl-guide/feature-flags.md`](../guides/erp-impl-guide/feature-flags.md) — DOC-0386
+- [`docs/guides/erp-impl-guide/master-data-config.md`](../guides/erp-impl-guide/master-data-config.md) — DOC-0387
+- [`docs/guides/erp-impl-guide/permissions-config.md`](../guides/erp-impl-guide/permissions-config.md) — DOC-0388
+- [`docs/guides/erp-impl-guide/README.md`](../guides/erp-impl-guide/README.md) — DOC-0383
+- [`docs/guides/erp-impl-guide/recipes.md`](../guides/erp-impl-guide/recipes.md) — DOC-0389
+- [`docs/guides/erp-impl-guide/voucher-templates.md`](../guides/erp-impl-guide/voucher-templates.md) — DOC-0390
+- [`docs/guides/feature-annotation.md`](../guides/feature-annotation.md) — DOC-0290
+- [`docs/guides/feature-coverage.md`](../guides/feature-coverage.md) — DOC-0291
+- [`docs/guides/flow-report.md`](../guides/flow-report.md) — DOC-0292
+- [`docs/age-guides/input-processing.md`](../age-guides/input-processing.md) — DOC-0293
+- [`docs/guides/issue-linkage.md`](../guides/issue-linkage.md) — DOC-0391
+- [`docs/age-guides/log-writing.md`](../age-guides/log-writing.md) — DOC-0294
+- [`docs/age-guides/parallel-roadmap-execution.md`](../age-guides/parallel-roadmap-execution.md) — DOC-0295
+- [`docs/age-guides/plan-authoring-and-execution.md`](../age-guides/plan-authoring-and-execution.md) — DOC-0296
+- [`docs/guides/README.md`](../guides/README.md) — DOC-0281
+- [`docs/guides/registry-schema.md`](../guides/registry-schema.md) — DOC-0297
+- [`docs/age-guides/requirements-synthesis.md`](../age-guides/requirements-synthesis.md) — DOC-0298
+- [`docs/age-guides/roadmap-authoring.md`](../age-guides/roadmap-authoring.md) — DOC-0299
+- [`docs/age-guides/roadmap-goal-execution.md`](../age-guides/roadmap-goal-execution.md) — DOC-0300
+- [`docs/guides/test-annotation.md`](../guides/test-annotation.md) — DOC-0301
+- [`docs/guides/test-metadata.md`](../guides/test-metadata.md) — DOC-0369
+- [`docs/age-guides/testing-note.md`](../age-guides/testing-note.md) — DOC-0302
 - [`docs/index.md`](../../docs/index.md) — DOC-0303
 - [`docs/process/application-development-workflow.md`](../../docs/process/application-development-workflow.md) — DOC-0305
 - [`docs/process/README.md`](../../docs/process/README.md) — DOC-0304
@@ -745,50 +745,50 @@
 | [`docs/design/visible-on-patterns.md`](../../docs/design/visible-on-patterns.md) | DOC-0278 | common | active |
 | [`docs/design/voucher-back-link-patterns.md`](../../docs/design/voucher-back-link-patterns.md) | DOC-0279 | common | active |
 | [`docs/errors/README.md`](../../docs/errors/README.md) | DOC-0280 | common | active |
-| [`docs/guides/application-development-workflow.md`](../../docs/guides/application-development-workflow.md) | DOC-0282 | common | active |
-| [`docs/guides/audit-execution.md`](../../docs/guides/audit-execution.md) | DOC-0283 | common | active |
-| [`docs/guides/bug-fix-note.md`](../../docs/guides/bug-fix-note.md) | DOC-0284 | common | active |
-| [`docs/guides/change-handoff-checklist.md`](../../docs/guides/change-handoff-checklist.md) | DOC-0285 | common | active |
-| [`docs/guides/coding-conventions.md`](../../docs/guides/coding-conventions.md) | DOC-0286 | common | active |
-| [`docs/guides/discussion-writing.md`](../../docs/guides/discussion-writing.md) | DOC-0287 | common | active |
-| [`docs/guides/doc-maintenance-checklist.md`](../../docs/guides/doc-maintenance-checklist.md) | DOC-0288 | common | active |
-| [`docs/guides/doc-organization.md`](../../docs/guides/doc-organization.md) | DOC-0289 | common | active |
-| [`docs/guides/e2e-evidence.md`](../../docs/guides/e2e-evidence.md) | DOC-0371 | common | active |
-| [`docs/guides/erp-dev-guide/decision-matrix.md`](../../docs/guides/erp-dev-guide/decision-matrix.md) | DOC-0373 | common | active |
-| [`docs/guides/erp-dev-guide/delta-customization.md`](../../docs/guides/erp-dev-guide/delta-customization.md) | DOC-0374 | common | active |
-| [`docs/guides/erp-dev-guide/derived-fields.md`](../../docs/guides/erp-dev-guide/derived-fields.md) | DOC-0375 | common | active |
-| [`docs/guides/erp-dev-guide/dynamic-models.md`](../../docs/guides/erp-dev-guide/dynamic-models.md) | DOC-0376 | common | active |
-| [`docs/guides/erp-dev-guide/model-first.md`](../../docs/guides/erp-dev-guide/model-first.md) | DOC-0377 | common | active |
-| [`docs/guides/erp-dev-guide/module-assembly.md`](../../docs/guides/erp-dev-guide/module-assembly.md) | DOC-0378 | common | active |
-| [`docs/guides/erp-dev-guide/processor-extension.md`](../../docs/guides/erp-dev-guide/processor-extension.md) | DOC-0379 | common | active |
-| [`docs/guides/erp-dev-guide/README.md`](../../docs/guides/erp-dev-guide/README.md) | DOC-0372 | common | active |
-| [`docs/guides/erp-dev-guide/reserved-layer.md`](../../docs/guides/erp-dev-guide/reserved-layer.md) | DOC-0380 | common | active |
-| [`docs/guides/erp-dev-guide/tenant-overlay.md`](../../docs/guides/erp-dev-guide/tenant-overlay.md) | DOC-0381 | common | active |
-| [`docs/guides/erp-dev-guide/verification-checklist.md`](../../docs/guides/erp-dev-guide/verification-checklist.md) | DOC-0382 | common | active |
-| [`docs/guides/erp-impl-guide/deployment-config.md`](../../docs/guides/erp-impl-guide/deployment-config.md) | DOC-0384 | common | active |
-| [`docs/guides/erp-impl-guide/dictionaries.md`](../../docs/guides/erp-impl-guide/dictionaries.md) | DOC-0385 | common | active |
-| [`docs/guides/erp-impl-guide/feature-flags.md`](../../docs/guides/erp-impl-guide/feature-flags.md) | DOC-0386 | common | active |
-| [`docs/guides/erp-impl-guide/master-data-config.md`](../../docs/guides/erp-impl-guide/master-data-config.md) | DOC-0387 | common | active |
-| [`docs/guides/erp-impl-guide/permissions-config.md`](../../docs/guides/erp-impl-guide/permissions-config.md) | DOC-0388 | common | active |
-| [`docs/guides/erp-impl-guide/README.md`](../../docs/guides/erp-impl-guide/README.md) | DOC-0383 | common | active |
-| [`docs/guides/erp-impl-guide/recipes.md`](../../docs/guides/erp-impl-guide/recipes.md) | DOC-0389 | common | active |
-| [`docs/guides/erp-impl-guide/voucher-templates.md`](../../docs/guides/erp-impl-guide/voucher-templates.md) | DOC-0390 | common | active |
-| [`docs/guides/feature-annotation.md`](../../docs/guides/feature-annotation.md) | DOC-0290 | common | active |
-| [`docs/guides/feature-coverage.md`](../../docs/guides/feature-coverage.md) | DOC-0291 | common | active |
-| [`docs/guides/flow-report.md`](../../docs/guides/flow-report.md) | DOC-0292 | common | active |
-| [`docs/guides/input-processing.md`](../../docs/guides/input-processing.md) | DOC-0293 | common | active |
-| [`docs/guides/issue-linkage.md`](../../docs/guides/issue-linkage.md) | DOC-0391 | common | active |
-| [`docs/guides/log-writing.md`](../../docs/guides/log-writing.md) | DOC-0294 | common | active |
-| [`docs/guides/parallel-roadmap-execution.md`](../../docs/guides/parallel-roadmap-execution.md) | DOC-0295 | common | active |
-| [`docs/guides/plan-authoring-and-execution.md`](../../docs/guides/plan-authoring-and-execution.md) | DOC-0296 | common | active |
-| [`docs/guides/README.md`](../../docs/guides/README.md) | DOC-0281 | common | active |
-| [`docs/guides/registry-schema.md`](../../docs/guides/registry-schema.md) | DOC-0297 | common | active |
-| [`docs/guides/requirements-synthesis.md`](../../docs/guides/requirements-synthesis.md) | DOC-0298 | common | active |
-| [`docs/guides/roadmap-authoring.md`](../../docs/guides/roadmap-authoring.md) | DOC-0299 | common | active |
-| [`docs/guides/roadmap-goal-execution.md`](../../docs/guides/roadmap-goal-execution.md) | DOC-0300 | common | active |
-| [`docs/guides/test-annotation.md`](../../docs/guides/test-annotation.md) | DOC-0301 | common | active |
-| [`docs/guides/test-metadata.md`](../../docs/guides/test-metadata.md) | DOC-0369 | common | active |
-| [`docs/guides/testing-note.md`](../../docs/guides/testing-note.md) | DOC-0302 | common | active |
+| [`docs/age-guides/application-development-workflow.md`](../age-guides/application-development-workflow.md) | DOC-0282 | common | active |
+| [`docs/age-guides/audit-execution.md`](../age-guides/audit-execution.md) | DOC-0283 | common | active |
+| [`docs/age-guides/bug-fix-note.md`](../age-guides/bug-fix-note.md) | DOC-0284 | common | active |
+| [`docs/age-guides/change-handoff-checklist.md`](../age-guides/change-handoff-checklist.md) | DOC-0285 | common | active |
+| [`docs/architecture/coding-conventions.md`](../architecture/coding-conventions.md) | DOC-0286 | common | active |
+| [`docs/age-guides/discussion-writing.md`](../age-guides/discussion-writing.md) | DOC-0287 | common | active |
+| [`docs/age-guides/doc-maintenance-checklist.md`](../age-guides/doc-maintenance-checklist.md) | DOC-0288 | common | active |
+| [`docs/age-guides/doc-organization.md`](../age-guides/doc-organization.md) | DOC-0289 | common | active |
+| [`docs/guides/e2e-evidence.md`](../guides/e2e-evidence.md) | DOC-0371 | common | active |
+| [`docs/guides/erp-dev-guide/decision-matrix.md`](../guides/erp-dev-guide/decision-matrix.md) | DOC-0373 | common | active |
+| [`docs/guides/erp-dev-guide/delta-customization.md`](../guides/erp-dev-guide/delta-customization.md) | DOC-0374 | common | active |
+| [`docs/guides/erp-dev-guide/derived-fields.md`](../guides/erp-dev-guide/derived-fields.md) | DOC-0375 | common | active |
+| [`docs/guides/erp-dev-guide/dynamic-models.md`](../guides/erp-dev-guide/dynamic-models.md) | DOC-0376 | common | active |
+| [`docs/guides/erp-dev-guide/model-first.md`](../guides/erp-dev-guide/model-first.md) | DOC-0377 | common | active |
+| [`docs/guides/erp-dev-guide/module-assembly.md`](../guides/erp-dev-guide/module-assembly.md) | DOC-0378 | common | active |
+| [`docs/guides/erp-dev-guide/processor-extension.md`](../guides/erp-dev-guide/processor-extension.md) | DOC-0379 | common | active |
+| [`docs/guides/erp-dev-guide/README.md`](../guides/erp-dev-guide/README.md) | DOC-0372 | common | active |
+| [`docs/guides/erp-dev-guide/reserved-layer.md`](../guides/erp-dev-guide/reserved-layer.md) | DOC-0380 | common | active |
+| [`docs/guides/erp-dev-guide/tenant-overlay.md`](../guides/erp-dev-guide/tenant-overlay.md) | DOC-0381 | common | active |
+| [`docs/guides/erp-dev-guide/verification-checklist.md`](../guides/erp-dev-guide/verification-checklist.md) | DOC-0382 | common | active |
+| [`docs/guides/erp-impl-guide/deployment-config.md`](../guides/erp-impl-guide/deployment-config.md) | DOC-0384 | common | active |
+| [`docs/guides/erp-impl-guide/dictionaries.md`](../guides/erp-impl-guide/dictionaries.md) | DOC-0385 | common | active |
+| [`docs/guides/erp-impl-guide/feature-flags.md`](../guides/erp-impl-guide/feature-flags.md) | DOC-0386 | common | active |
+| [`docs/guides/erp-impl-guide/master-data-config.md`](../guides/erp-impl-guide/master-data-config.md) | DOC-0387 | common | active |
+| [`docs/guides/erp-impl-guide/permissions-config.md`](../guides/erp-impl-guide/permissions-config.md) | DOC-0388 | common | active |
+| [`docs/guides/erp-impl-guide/README.md`](../guides/erp-impl-guide/README.md) | DOC-0383 | common | active |
+| [`docs/guides/erp-impl-guide/recipes.md`](../guides/erp-impl-guide/recipes.md) | DOC-0389 | common | active |
+| [`docs/guides/erp-impl-guide/voucher-templates.md`](../guides/erp-impl-guide/voucher-templates.md) | DOC-0390 | common | active |
+| [`docs/guides/feature-annotation.md`](../guides/feature-annotation.md) | DOC-0290 | common | active |
+| [`docs/guides/feature-coverage.md`](../guides/feature-coverage.md) | DOC-0291 | common | active |
+| [`docs/guides/flow-report.md`](../guides/flow-report.md) | DOC-0292 | common | active |
+| [`docs/age-guides/input-processing.md`](../age-guides/input-processing.md) | DOC-0293 | common | active |
+| [`docs/guides/issue-linkage.md`](../guides/issue-linkage.md) | DOC-0391 | common | active |
+| [`docs/age-guides/log-writing.md`](../age-guides/log-writing.md) | DOC-0294 | common | active |
+| [`docs/age-guides/parallel-roadmap-execution.md`](../age-guides/parallel-roadmap-execution.md) | DOC-0295 | common | active |
+| [`docs/age-guides/plan-authoring-and-execution.md`](../age-guides/plan-authoring-and-execution.md) | DOC-0296 | common | active |
+| [`docs/guides/README.md`](../guides/README.md) | DOC-0281 | common | active |
+| [`docs/guides/registry-schema.md`](../guides/registry-schema.md) | DOC-0297 | common | active |
+| [`docs/age-guides/requirements-synthesis.md`](../age-guides/requirements-synthesis.md) | DOC-0298 | common | active |
+| [`docs/age-guides/roadmap-authoring.md`](../age-guides/roadmap-authoring.md) | DOC-0299 | common | active |
+| [`docs/age-guides/roadmap-goal-execution.md`](../age-guides/roadmap-goal-execution.md) | DOC-0300 | common | active |
+| [`docs/guides/test-annotation.md`](../guides/test-annotation.md) | DOC-0301 | common | active |
+| [`docs/guides/test-metadata.md`](../guides/test-metadata.md) | DOC-0369 | common | active |
+| [`docs/age-guides/testing-note.md`](../age-guides/testing-note.md) | DOC-0302 | common | active |
 | [`docs/index.md`](../../docs/index.md) | DOC-0303 | common | active |
 | [`docs/process/application-development-workflow.md`](../../docs/process/application-development-workflow.md) | DOC-0305 | common | active |
 | [`docs/process/README.md`](../../docs/process/README.md) | DOC-0304 | common | active |

@@ -44,7 +44,7 @@ verify: [ai-annotation-check, ai-annotation-self-test, traceability-regression, 
 ## Task Route
 
 - Type: `implementation-only change`（一篇架构规范 + 一份 YAML 登记 + 一个 Node 校验脚本 + 注记种子文件 + package.json hunk + roadmap tick；不改 Java、不改契约/页面行为、零运行时语义变化）
-- Owner Docs: `docs/roadmaps/feature-traceability-model-governance-roadmap.md`（§1 WI-F8 范围 + §1 Decision 分工边界）；`docs/context/feature-module-prefixes.md` + `docs/requirements/features/README.md`（锚点格式权威）；`docs/guides/feature-annotation.md`（WI-F2 锚点语法先例）；`docs/guides/flow-report.md`（fsm 投影面）；`docs/guides/doc-organization.md`（`docs/references/` 与 `docs/annotations/` 放置裁定依据）；`docs/context/project-context.md`（验证命令基线）
+- Owner Docs: `docs/roadmaps/feature-traceability-model-governance-roadmap.md`（§1 WI-F8 范围 + §1 Decision 分工边界）；`docs/context/feature-module-prefixes.md` + `docs/requirements/features/README.md`（锚点格式权威）；`docs/guides/feature-annotation.md`（WI-F2 锚点语法先例）；`docs/guides/flow-report.md`（fsm 投影面）；`docs/age-guides/doc-organization.md`（`docs/references/` 与 `docs/annotations/` 放置裁定依据）；`docs/context/project-context.md`（验证命令基线）
 - Skill Selection Basis: 本仓 `.agents/skills/` 仅 nop-git / nop-grillme；起草无匹配技能，Skill: none（执行/收口涉及提交时加载 Skill: git）
 
 ## Infrastructure And Config Prereqs

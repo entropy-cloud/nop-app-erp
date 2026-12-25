@@ -81,7 +81,7 @@
 | ISSUE | carrier | `GAP-<kebab>`（kms） | `ISSUE-<MOD>-<NNNN>` | absorbed（WI14） |
 | RUN | carrier | `_tmp/flux-runs/<runId>/`（时间戳目录） | `RUN-…` manifest | absorbed（WI12；实际承载目录为 `docs/testing/e2e-runs/<RUN-ID>/`，登记面 `docs/testing/e2e-runs/registry.yaml`） |
 
-DOC 族无 legacy 别名：文档的前身是路径身份而非旧 ID 形态；路径历史由登记表 `moved-from` 承担（`docs/guides/doc-organization.md`）。
+DOC 族无 legacy 别名：文档的前身是路径身份而非旧 ID 形态；路径历史由登记表 `moved-from` 承担（`docs/age-guides/doc-organization.md`）。
 
 ## 4. 生命周期、墓碑与别名规则
 
@@ -201,7 +201,7 @@ npm run check:id-lifecycle:self-test
 - **GAP**：引用 token `GAP-model-package-retrieval`、`GAP-model-package-retrieval-orm`、`GAP-dangling-dict-refs`、`GAP-retrieval`（登记表在 kms `gap-registry.json`）。
 - **ISSUE**：WI14 交付 `docs/issues/`（10 份 `<mod>.issues.yaml` / 32 条种子 known-fail 缺陷，全部 `open`；`enforced`）。契约 `docs/issues/README.md`；legacy bug note（50 份）经 `legacyAliases`/`legacy-map.yaml` 吸收（50/50）；审计 finding id 按映射规则处理；kms `GAP-*` 以 `kms:` 跨仓全限定形式在 README §3 记录。校验器 `tools/check-issues.mjs`。
 - **RUN**：无 `RUN-*` 编号。`_tmp/flux-runs/` 下 222 个运行目录 + 日志，runId 形态如 `2026-12-16T10-50-14-017Z-child-table-write`（无规范、无登记；归 WI12）。
-- **DOC**：`docs/context/doc-registry.yaml`（WI3 交付；368 条 `DOC-0001`…`DOC-0368`，计数以 `node tools/check-doc-registry.mjs --json` 为准）。样本 `DOC-0001`（`AGENTS.md`）。定义点 = 登记表 `documents`；校验器 `tools/check-doc-registry.mjs`；规范性文档的覆盖判据见 `docs/guides/doc-organization.md`。
+- **DOC**：`docs/context/doc-registry.yaml`（WI3 交付；368 条 `DOC-0001`…`DOC-0368`，计数以 `node tools/check-doc-registry.mjs --json` 为准）。样本 `DOC-0001`（`AGENTS.md`）。定义点 = 登记表 `documents`；校验器 `tools/check-doc-registry.mjs`；规范性文档的覆盖判据见 `docs/age-guides/doc-organization.md`。
 
 ## 7. 变更控制
 

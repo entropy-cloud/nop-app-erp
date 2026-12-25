@@ -7073,11 +7073,11 @@
       },
       "anchors": {
         "registry": "docs/context/doc-registry.yaml#DOC-0282",
-        "path": "docs/guides/application-development-workflow.md"
+        "path": "docs/age-guides/application-development-workflow.md"
       },
       "typedLinks": [],
       "payload": {
-        "path": "docs/guides/application-development-workflow.md",
+        "path": "docs/age-guides/application-development-workflow.md",
         "status": "active",
         "owner": "common",
         "features": []
@@ -7095,11 +7095,11 @@
       },
       "anchors": {
         "registry": "docs/context/doc-registry.yaml#DOC-0283",
-        "path": "docs/guides/audit-execution.md"
+        "path": "docs/age-guides/audit-execution.md"
       },
       "typedLinks": [],
       "payload": {
-        "path": "docs/guides/audit-execution.md",
+        "path": "docs/age-guides/audit-execution.md",
         "status": "active",
         "owner": "common",
         "features": []
@@ -7117,11 +7117,11 @@
       },
       "anchors": {
         "registry": "docs/context/doc-registry.yaml#DOC-0284",
-        "path": "docs/guides/bug-fix-note.md"
+        "path": "docs/age-guides/bug-fix-note.md"
       },
       "typedLinks": [],
       "payload": {
-        "path": "docs/guides/bug-fix-note.md",
+        "path": "docs/age-guides/bug-fix-note.md",
         "status": "active",
         "owner": "common",
         "features": []
@@ -7139,11 +7139,11 @@
       },
       "anchors": {
         "registry": "docs/context/doc-registry.yaml#DOC-0285",
-        "path": "docs/guides/change-handoff-checklist.md"
+        "path": "docs/age-guides/change-handoff-checklist.md"
       },
       "typedLinks": [],
       "payload": {
-        "path": "docs/guides/change-handoff-checklist.md",
+        "path": "docs/age-guides/change-handoff-checklist.md",
         "status": "active",
         "owner": "common",
         "features": []
@@ -7161,11 +7161,11 @@
       },
       "anchors": {
         "registry": "docs/context/doc-registry.yaml#DOC-0286",
-        "path": "docs/guides/coding-conventions.md"
+        "path": "docs/architecture/coding-conventions.md"
       },
       "typedLinks": [],
       "payload": {
-        "path": "docs/guides/coding-conventions.md",
+        "path": "docs/architecture/coding-conventions.md",
         "status": "active",
         "owner": "common",
         "features": []
@@ -7183,11 +7183,11 @@
       },
       "anchors": {
         "registry": "docs/context/doc-registry.yaml#DOC-0287",
-        "path": "docs/guides/discussion-writing.md"
+        "path": "docs/age-guides/discussion-writing.md"
       },
       "typedLinks": [],
       "payload": {
-        "path": "docs/guides/discussion-writing.md",
+        "path": "docs/age-guides/discussion-writing.md",
         "status": "active",
         "owner": "common",
         "features": []
@@ -7205,11 +7205,11 @@
       },
       "anchors": {
         "registry": "docs/context/doc-registry.yaml#DOC-0288",
-        "path": "docs/guides/doc-maintenance-checklist.md"
+        "path": "docs/age-guides/doc-maintenance-checklist.md"
       },
       "typedLinks": [],
       "payload": {
-        "path": "docs/guides/doc-maintenance-checklist.md",
+        "path": "docs/age-guides/doc-maintenance-checklist.md",
         "status": "active",
         "owner": "common",
         "features": []
@@ -7227,11 +7227,11 @@
       },
       "anchors": {
         "registry": "docs/context/doc-registry.yaml#DOC-0289",
-        "path": "docs/guides/doc-organization.md"
+        "path": "docs/age-guides/doc-organization.md"
       },
       "typedLinks": [],
       "payload": {
-        "path": "docs/guides/doc-organization.md",
+        "path": "docs/age-guides/doc-organization.md",
         "status": "active",
         "owner": "common",
         "features": []
@@ -7315,11 +7315,11 @@
       },
       "anchors": {
         "registry": "docs/context/doc-registry.yaml#DOC-0293",
-        "path": "docs/guides/input-processing.md"
+        "path": "docs/age-guides/input-processing.md"
       },
       "typedLinks": [],
       "payload": {
-        "path": "docs/guides/input-processing.md",
+        "path": "docs/age-guides/input-processing.md",
         "status": "active",
         "owner": "common",
         "features": []
@@ -7337,11 +7337,11 @@
       },
       "anchors": {
         "registry": "docs/context/doc-registry.yaml#DOC-0294",
-        "path": "docs/guides/log-writing.md"
+        "path": "docs/age-guides/log-writing.md"
       },
       "typedLinks": [],
       "payload": {
-        "path": "docs/guides/log-writing.md",
+        "path": "docs/age-guides/log-writing.md",
         "status": "active",
         "owner": "common",
         "features": []
@@ -7359,11 +7359,11 @@
       },
       "anchors": {
         "registry": "docs/context/doc-registry.yaml#DOC-0295",
-        "path": "docs/guides/parallel-roadmap-execution.md"
+        "path": "docs/age-guides/parallel-roadmap-execution.md"
       },
       "typedLinks": [],
       "payload": {
-        "path": "docs/guides/parallel-roadmap-execution.md",
+        "path": "docs/age-guides/parallel-roadmap-execution.md",
         "status": "active",
         "owner": "common",
         "features": []
@@ -7381,11 +7381,11 @@
       },
       "anchors": {
         "registry": "docs/context/doc-registry.yaml#DOC-0296",
-        "path": "docs/guides/plan-authoring-and-execution.md"
+        "path": "docs/age-guides/plan-authoring-and-execution.md"
       },
       "typedLinks": [],
       "payload": {
-        "path": "docs/guides/plan-authoring-and-execution.md",
+        "path": "docs/age-guides/plan-authoring-and-execution.md",
         "status": "active",
         "owner": "common",
         "features": []
@@ -7425,11 +7425,11 @@
       },
       "anchors": {
         "registry": "docs/context/doc-registry.yaml#DOC-0298",
-        "path": "docs/guides/requirements-synthesis.md"
+        "path": "docs/age-guides/requirements-synthesis.md"
       },
       "typedLinks": [],
       "payload": {
-        "path": "docs/guides/requirements-synthesis.md",
+        "path": "docs/age-guides/requirements-synthesis.md",
         "status": "active",
         "owner": "common",
         "features": []
@@ -7447,11 +7447,11 @@
       },
       "anchors": {
         "registry": "docs/context/doc-registry.yaml#DOC-0299",
-        "path": "docs/guides/roadmap-authoring.md"
+        "path": "docs/age-guides/roadmap-authoring.md"
       },
       "typedLinks": [],
       "payload": {
-        "path": "docs/guides/roadmap-authoring.md",
+        "path": "docs/age-guides/roadmap-authoring.md",
         "status": "active",
         "owner": "common",
         "features": []
@@ -7469,11 +7469,11 @@
       },
       "anchors": {
         "registry": "docs/context/doc-registry.yaml#DOC-0300",
-        "path": "docs/guides/roadmap-goal-execution.md"
+        "path": "docs/age-guides/roadmap-goal-execution.md"
       },
       "typedLinks": [],
       "payload": {
-        "path": "docs/guides/roadmap-goal-execution.md",
+        "path": "docs/age-guides/roadmap-goal-execution.md",
         "status": "active",
         "owner": "common",
         "features": []
@@ -7513,11 +7513,11 @@
       },
       "anchors": {
         "registry": "docs/context/doc-registry.yaml#DOC-0302",
-        "path": "docs/guides/testing-note.md"
+        "path": "docs/age-guides/testing-note.md"
       },
       "typedLinks": [],
       "payload": {
-        "path": "docs/guides/testing-note.md",
+        "path": "docs/age-guides/testing-note.md",
         "status": "active",
         "owner": "common",
         "features": []

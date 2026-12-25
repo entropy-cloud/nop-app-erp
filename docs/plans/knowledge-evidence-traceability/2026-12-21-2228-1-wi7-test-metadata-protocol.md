@@ -8,7 +8,7 @@ verify: [test-metadata, test-metadata-self-test, test-index, traceability, plan-
 # 2026-12-21-2228-1 WI7 简单测试注记协议与工具
 
 > Source: `docs/roadmaps/knowledge-evidence-traceability-roadmap.md` §M3 WI7（Java 侧 `@Feature`/`@TestCase`/`@CoversIssue`（共享注解放 module-common-test），flux 侧文件头 `feat:`/`tc:`/`issue:`；扫描器校验登记存在性与前缀一致；存量回溯已拆出：flux 归 WI13，Java 归 WI23–WI25）
-> Related: `docs/guides/test-annotation.md`（owner）· `docs/context/id-namespaces.md`（TC/FEAT/ISSUE 族）· `docs/guides/registry-schema.md` · `docs/testing/test-cases.yaml`（WI6）· `docs/guides/feature-coverage.md` · `docs/guides/plan-authoring-and-execution.md`
+> Related: `docs/guides/test-annotation.md`（owner）· `docs/context/id-namespaces.md`（TC/FEAT/ISSUE 族）· `docs/guides/registry-schema.md` · `docs/testing/test-cases.yaml`（WI6）· `docs/guides/feature-coverage.md` · `docs/age-guides/plan-authoring-and-execution.md`
 
 ## Current Baseline
 

@@ -8,7 +8,7 @@ verify: [registry-self-test, feature-registry, ai-annotations, traceability, pla
 # 2026-12-21-1716-1 WI2 统一登记表信封与共享校验库
 
 > Source: `docs/roadmaps/knowledge-evidence-traceability-roadmap.md` §M1 WI2（全部登记表采用同一信封：schema 版本、确定性排序、墓碑区、legacy alias；校验器共享一个库并带故障注入自检）
-> Related: `docs/context/id-namespaces.md`（WI1 交付：ID 族/生命周期/墓碑/别名的唯一规范面，commit `ae7ad7b65`）· `docs/requirements/features/README.md`（FEAT 登记表 schema）· `docs/architecture/ai-annotation-protocol.md`（ANN 登记面）· `docs/guides/plan-authoring-and-execution.md`
+> Related: `docs/context/id-namespaces.md`（WI1 交付：ID 族/生命周期/墓碑/别名的唯一规范面，commit `ae7ad7b65`）· `docs/requirements/features/README.md`（FEAT 登记表 schema）· `docs/architecture/ai-annotation-protocol.md`（ANN 登记面）· `docs/age-guides/plan-authoring-and-execution.md`
 
 ## Current Baseline
 

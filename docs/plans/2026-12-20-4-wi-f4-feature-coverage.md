@@ -48,7 +48,7 @@ verify: [feature-coverage-run, feature-coverage-check, feature-coverage-self-tes
 ## Task Route
 
 - Type: `implementation-only change`（一个 Node 对账脚本 + 一篇规范指南 + 生成物 JSON + package.json 脚本行；不改 Java、不改契约/页面行为、零运行时语义变化）
-- Owner Docs: `docs/roadmaps/feature-traceability-model-governance-roadmap.md`（范围与 Decision）；`docs/requirements/features/README.md` + `docs/context/feature-module-prefixes.md`（登记表 schema 与前缀权威）；`docs/guides/feature-annotation.md`（实现侧锚点语法与 §6 无锚点口径）；`docs/guides/test-annotation.md`（测试侧标注与索引边界声明）；`docs/guides/doc-organization.md`（生成物放置）；`docs/context/project-context.md`（验证命令基线）
+- Owner Docs: `docs/roadmaps/feature-traceability-model-governance-roadmap.md`（范围与 Decision）；`docs/requirements/features/README.md` + `docs/context/feature-module-prefixes.md`（登记表 schema 与前缀权威）；`docs/guides/feature-annotation.md`（实现侧锚点语法与 §6 无锚点口径）；`docs/guides/test-annotation.md`（测试侧标注与索引边界声明）；`docs/age-guides/doc-organization.md`（生成物放置）；`docs/context/project-context.md`（验证命令基线）
 - Skill Selection Basis: 本仓 `.agents/skills/` 仅 nop-git / nop-grillme；起草无匹配技能，Skill: none（执行/收口涉及提交时加载 Skill: git）
 
 ## Infrastructure And Config Prereqs

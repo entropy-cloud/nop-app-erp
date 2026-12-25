@@ -44,7 +44,7 @@ verify: [test-index-gen, test-index-check, test-index-self-test, feat-annotation
 ## Task Route
 
 - Type: `implementation-only change`（一个 Node 生成器脚本 + 一篇规范指南 + pilot flux spec 注释头 + 生成物 JSON；不改 Java、不改页面/契约行为、零运行时语义变化）
-- Owner Docs: `docs/roadmaps/feature-traceability-model-governance-roadmap.md`（范围与 Decision）；`docs/context/feature-module-prefixes.md` + `docs/requirements/features/README.md`（ID 格式权威）；`docs/guides/feature-annotation.md`（feat id 语法上游规范）；`docs/testing/e2e-runbook.md`（E2E spec 位置权威）；`docs/context/project-context.md`（验证命令基线）；`docs/guides/doc-organization.md`（guides 放置规则）
+- Owner Docs: `docs/roadmaps/feature-traceability-model-governance-roadmap.md`（范围与 Decision）；`docs/context/feature-module-prefixes.md` + `docs/requirements/features/README.md`（ID 格式权威）；`docs/guides/feature-annotation.md`（feat id 语法上游规范）；`docs/testing/e2e-runbook.md`（E2E spec 位置权威）；`docs/context/project-context.md`（验证命令基线）；`docs/age-guides/doc-organization.md`（guides 放置规则）
 - Skill Selection Basis: 本仓 `.agents/skills/` 仅 nop-git / nop-grillme；本计划起草无匹配技能，Skill: none（执行/收口涉及提交时由对应会话加载 Skill: git）
 
 ## Infrastructure And Config Prereqs

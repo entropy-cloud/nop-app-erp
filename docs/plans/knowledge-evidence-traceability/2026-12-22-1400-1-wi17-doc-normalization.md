@@ -8,7 +8,7 @@ verify: [doc-checkers, doc-index, doc-registry, traceability, plan-status]
 # 2026-12-22-1400-1 WI17 文档基线盘点与规范化
 
 > Source: `docs/roadmaps/knowledge-evidence-traceability-roadmap.md` §M6 WI17（按 normative/timeliness 与统一 rubric 盘点全部 md，登记所有权与关联特性，合并重复、废弃过期、补 owner 指针，产出生成式文档索引与孤儿/过期报告；三个文档检查器零发现或逐条豁免登记）
-> Related: `docs/guides/doc-organization.md`（owner）· `docs/context/doc-registry.yaml`（WI3）· `docs/guides/registry-schema.md`（WI2）· `docs/guides/test-annotation.md` · `docs/index.md`
+> Related: `docs/age-guides/doc-organization.md`（owner）· `docs/context/doc-registry.yaml`（WI3）· `docs/guides/registry-schema.md`（WI2）· `docs/guides/test-annotation.md` · `docs/index.md`
 
 ## Current Baseline（盘点起点 → 交付后）
 
@@ -51,7 +51,7 @@ verify: [doc-checkers, doc-index, doc-registry, traceability, plan-status]
 ## Task Route
 
 - Type: `implementation-only change`（索引/报告生成器 + 大规模文档修复与豁免登记）
-- Owner Docs: `docs/guides/doc-organization.md` · `docs/context/doc-registry.yaml` · `docs/testing/index.md`
+- Owner Docs: `docs/age-guides/doc-organization.md` · `docs/context/doc-registry.yaml` · `docs/testing/index.md`
 - Skill Selection Basis: 无匹配技能；实现 `Skill: none`；提交 `Skill: git`。
 
 ## Infrastructure And Config Prereqs

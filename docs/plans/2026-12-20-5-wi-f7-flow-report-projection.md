@@ -43,7 +43,7 @@ verify: [flow-report-run, flow-report-check, flow-report-self-test, md-projectio
 ## Task Route
 
 - Type: `implementation-only change`（两个 Node 脚本 + 一篇规范指南 + 生成物目录 + package.json 脚本行 + project-context 两行 + 共享面 tick；不改 Java、不改契约/页面行为、零运行时语义变化）
-- Owner Docs: `docs/roadmaps/feature-traceability-model-governance-roadmap.md`（§1 WI-F7 范围 + §0 Decision 渲染策略）；`docs/context/project-context.md`（验证命令基线）；`docs/guides/feature-coverage.md`（覆盖 JSON schema）；`docs/guides/doc-organization.md`（文档放置）；kms 仓 `docs/design/fsm-proof-toolchain.md` §8（check-report-v1 四态权威）
+- Owner Docs: `docs/roadmaps/feature-traceability-model-governance-roadmap.md`（§1 WI-F7 范围 + §0 Decision 渲染策略）；`docs/context/project-context.md`（验证命令基线）；`docs/guides/feature-coverage.md`（覆盖 JSON schema）；`docs/age-guides/doc-organization.md`（文档放置）；kms 仓 `docs/design/fsm-proof-toolchain.md` §8（check-report-v1 四态权威）
 - Skill Selection Basis: 本仓 `.agents/skills/` 仅 nop-git / nop-grillme；起草无匹配技能，Skill: none（执行/收口涉及提交时加载 Skill: git）
 
 ## Infrastructure And Config Prereqs

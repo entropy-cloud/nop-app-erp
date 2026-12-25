@@ -37,16 +37,16 @@
 | 运行或验证项目 | `docs/context/project-context.md` · `docs/context/codebase-map.md` |
 | 编写或修改 E2E 用例 | `docs/testing/e2e-runbook.md` 的「E2E 编写规范（强制）」节（**E2E 强制 flux 渲染模式运行**：`E2E_ENGINE` 缺省即 flux，见 runbook「渲染模式」节） · nop-chaos-next `packages/e2e-shared/` · `../nop-chaos-next/docs/design/e2e-shared-infrastructure.md` · nop-entropy-e2e 各包作写法范本 |
 | 排查前端渲染/控件问题（跨仓库） | `docs/testing/e2e-runbook.md` 的「渲染模式与 flux 调试三路径」节（**跨仓库原则**：可在 `nop-chaos-flux` 增测试/复现用例；修改其代码须双独立子 agent 批准） · `docs/context/ai-autonomy-policy.md` 保护区域「外部仓库代码」（auto + dual-agent-approval） |
-| 起草、执行或审计 `docs/plans/` 下的计划 | `docs/guides/plan-authoring-and-execution.md`（含 Local Additions）· `docs/guides/log-writing.md` |
-| 收口工作项并将已验收计划一次提交 | `docs/guides/roadmap-goal-execution.md` · `tools/commit-plan.mjs` |
-| run roadmap execution in explicit fast/parallel mode | `docs/guides/parallel-roadmap-execution.md` + `docs/guides/roadmap-goal-execution.md` |
+| 起草、执行或审计 `docs/plans/` 下的计划 | `docs/age-guides/plan-authoring-and-execution.md`（含 Local Additions）· `docs/age-guides/log-writing.md` |
+| 收口工作项并将已验收计划一次提交 | `docs/age-guides/roadmap-goal-execution.md` · `tools/commit-plan.mjs` |
+| run roadmap execution in explicit fast/parallel mode | `docs/age-guides/parallel-roadmap-execution.md` + `docs/age-guides/roadmap-goal-execution.md` |
 | 澄清模糊需求 | `.agents/skills/nop-grillme/SKILL.md` |
 | 提交、rebase、查历史 | `.agents/skills/nop-git/SKILL.md` |
-| 文档放置/命名 | `docs/guides/doc-organization.md` |
-| 变更后决定更新哪些文档 | `docs/guides/doc-maintenance-checklist.md` |
+| 文档放置/命名 | `docs/age-guides/doc-organization.md` |
+| 变更后决定更新哪些文档 | `docs/age-guides/doc-maintenance-checklist.md` |
 | 检查可复用技能 | `docs/skills/README.md` |
 
-**计划起草与执行**：创建、修订、执行或审计 `docs/plans/` 下的文件时，必须首先阅读 `docs/guides/plan-authoring-and-execution.md`。计划是具有明确状态、范围、退出标准和验证检查清单的执行文档。完成时勾选检查清单项。在声称完成之前，重新审计实时仓库。对于非平凡工作，在实现前记录所选路线和计划的技能使用情况。除非从相关需求和 owner docs 中路线已经很明显，否则不要从功能请求直接跳转到代码。
+**计划起草与执行**：创建、修订、执行或审计 `docs/plans/` 下的文件时，必须首先阅读 `docs/age-guides/plan-authoring-and-execution.md`。计划是具有明确状态、范围、退出标准和验证检查清单的执行文档。完成时勾选检查清单项。在声称完成之前，重新审计实时仓库。对于非平凡工作，在实现前记录所选路线和计划的技能使用情况。除非从相关需求和 owner docs 中路线已经很明显，否则不要从功能请求直接跳转到代码。
 
 ## 操作规则
 

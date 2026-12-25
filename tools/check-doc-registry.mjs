@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // check-doc-registry.mjs — 文档登记表门禁：结构 / 生命周期 / 路径历史 / 覆盖 / owner 映射 / 特性反向索引 + 写命令 + 故障注入自检。
 //
-// Spec: docs/guides/doc-organization.md（文档登记表契约）· docs/context/id-namespaces.md（DOC 族）
+// Spec: docs/age-guides/doc-organization.md（文档登记表契约）· docs/context/id-namespaces.md（DOC 族）
 // Envelope: docs/guides/registry-schema.md · tools/lib/registry.mjs（kind doc-registry）
 // Registry: docs/context/doc-registry.yaml（唯一写路径是本工具的四个写命令）
 //
@@ -30,7 +30,7 @@ const __dirname = fileURLToPath(new URL('.', import.meta.url));
 const rootDir = path.join(__dirname, '..');
 
 const DOC_REGISTRY = 'docs/context/doc-registry.yaml';
-const DOC_ORG = 'docs/guides/doc-organization.md';
+const DOC_ORG = 'docs/age-guides/doc-organization.md';
 const PREFIX_DOC = 'docs/context/feature-module-prefixes.md';
 const FEATURES_DIR = 'docs/requirements/features';
 const ARCHIVE_ROOT = 'docs/archive/';

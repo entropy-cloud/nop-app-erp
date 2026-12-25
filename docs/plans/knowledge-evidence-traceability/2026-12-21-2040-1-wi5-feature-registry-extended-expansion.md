@@ -8,7 +8,7 @@ verify: [feature-registry, adjudication, id-check, traceability, plan-status]
 # 2026-12-21-2040-1 WI5 特性登记扩面（扩展与第二批 9 域 + common）
 
 > Source: `docs/roadmaps/knowledge-evidence-traceability-roadmap.md` §M2 WI5（crm/cs/hr/aps/log/ct/drp/b2b/notify/common，口径同 WI4）
-> Related: `docs/requirements/features/README.md` §5（裁决方法，WI4 交付）· `docs/plans/knowledge-evidence-traceability/2026-12-21-1911-1-wi4-feature-registry-core-expansion.md`（同口径先例与 worked examples）· `docs/context/id-namespaces.md`（FEAT 族）· `docs/guides/doc-organization.md`（design 目录→MOD 表）
+> Related: `docs/requirements/features/README.md` §5（裁决方法，WI4 交付）· `docs/plans/knowledge-evidence-traceability/2026-12-21-1911-1-wi4-feature-registry-core-expansion.md`（同口径先例与 worked examples）· `docs/context/id-namespaces.md`（FEAT 族）· `docs/age-guides/doc-organization.md`（design 目录→MOD 表）
 
 ## Current Baseline
 
@@ -61,7 +61,7 @@ verify: [feature-registry, adjudication, id-check, traceability, plan-status]
 ## Task Route
 
 - Type: `implementation-only change`（登记表数据填充 + 账本 + 抽取器小扩展 + 生成物再生成）
-- Owner Docs: `docs/requirements/features/README.md` · `docs/context/id-namespaces.md` · `docs/guides/doc-organization.md` · `docs/guides/feature-coverage.md`
+- Owner Docs: `docs/requirements/features/README.md` · `docs/context/id-namespaces.md` · `docs/age-guides/doc-organization.md` · `docs/guides/feature-coverage.md`
 - Skill Selection Basis: 本会话 skill 目录（computer-use / dsh-doc / dsh-upgrade-plugin / git / grillme / office / official-plugins / personalized-pages）无特性裁决类方法；`grillme` 输入已细化。实现阶段 `Skill: none`；交付提交阶段 `Skill: git`。
 
 ## Infrastructure And Config Prereqs

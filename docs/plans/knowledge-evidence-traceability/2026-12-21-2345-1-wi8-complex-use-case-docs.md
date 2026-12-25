@@ -194,7 +194,7 @@ Non-blocking suggestions:
 - 评审状态词表 `draft|reviewed|approved` 与既有 ANN `review.status` 语言并行（`docs/architecture/ai-annotation-protocol.md:44-46`）；应复用或显式交叉引用。
 - Phase 3 把 `--update` 写命令藏在 Proof 项里（plan:129）；改为 Add 项。
 - 回滚列了 `package.json`（plan:89）但本计划不改任何 npm 脚本；应删除或说明原因。
-- `docs/testing/cases/*.test-cases.md` 在 timeliness 目录使用非日期名（`docs/guides/doc-organization.md:15`）；既有非日期 testing 文件是先例，但指南应说明这些是长期登记/人读文档而非一次性笔记。
+- `docs/testing/cases/*.test-cases.md` 在 timeliness 目录使用非日期名（`docs/age-guides/doc-organization.md:15`）；既有非日期 testing 文件是先例，但指南应说明这些是长期登记/人读文档而非一次性笔记。
 - 延后项称自动化回溯归 WI13（plan:162）；WI13 只标注既有 spec，不新建自动化。应修正 successor 描述。
 - 退出标准「自动化指针 100% 指向真实文件」（plan:120）没有对应命令；应给一行可复跑检查，或由校验器强制。
 
@@ -214,7 +214,7 @@ Non-blocking:
 - plan:54 仍说 roadmap「明列十一项」，而 plan:38 已正确说明 roadmap 是十项（自动化/录屏拆分）；改 plan:54。
 - plan:129 仍写「需 `--update`」，但 plan:128 已是 Add 项并执行；删除该括注。
 - pur 的 UC→PUR 特性映射（plan:62）仍是判断项；建议在指南给出 8 个 UC 的映射表或明确映射规则。
-- `docs/testing/cases/*.test-cases.md` 在 timeliness 目录用非日期名（`docs/guides/doc-organization.md:15`）；指南应说明它们是长期人读文档而非一次性笔记。
+- `docs/testing/cases/*.test-cases.md` 在 timeliness 目录用非日期名（`docs/age-guides/doc-organization.md:15`）；指南应说明它们是长期人读文档而非一次性笔记。
 
 - dispatch review #review-20261222T0645-2026-12-21-2345-1-wi8-complex-use-case-docs-3-5a9e1c73 to wi8-reviewer
 - 2026-12-22：iteration 3，共识 pass #review-20261222T0645-2026-12-21-2345-1-wi8-complex-use-case-docs-3-5a9e1c73
