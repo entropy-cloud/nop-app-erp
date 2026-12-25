@@ -1,6 +1,6 @@
 # 手段 G：模块化组装与垂直扩展工程（module-assembly）
 
-> 归属：[[erp-dev-guide/README.md](README.md)](README.md)。权威：`../../architecture/module-boundaries.md`（依赖方向）、`domain-module-split-analysis.md`（18 域拆分与命名映射）、`data-dependency-matrix.md`（DAG 实证）。
+> 归属：[[erp-dev-guide/README.md](README.md)](README.md)。权威：`../../docs/architecture/module-boundaries.md`（依赖方向）、`domain-module-split-analysis.md`（18 域拆分与命名映射）、`data-dependency-matrix.md`（DAG 实证）。
 
 ## 机制
 

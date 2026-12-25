@@ -1,6 +1,6 @@
 # 手段 B：Delta 差量覆盖（delta-customization）
 
-> 归属：[[erp-dev-guide/README.md](README.md)](README.md)。平台权威：`../nop-entropy/docs-for-ai/02-core-guides/delta-customization.md`；本项目能力口径：`../../architecture/customization-capabilities.md` §能力一。
+> 归属：[[erp-dev-guide/README.md](README.md)](README.md)。平台权威：`../nop-entropy/docs-for-ai/02-core-guides/delta-customization.md`；本项目能力口径：`../../docs/architecture/customization-capabilities.md` §能力一。
 
 ## 机制
 
@@ -16,7 +16,7 @@
 | 第二个平台页面 delta | `_delta/default/nop/auth/pages/NopAuthSession/NopAuthSession.view.xml` |
 | xlib 覆盖/新增 | `_delta/default/nop/web/xlib/flux-control.xlib`、`_delta/default/erp/xlib/erp-page-lib.xlib` |
 | IoC beans 覆盖（测试级） | `module-hr/erp-hr-service/src/test/resources/_vfs/_delta/test-hr-delta/erp/hr/beans/app-service.beans.xml`、`_delta/default/nop/sys/beans/app-dao.beans.xml` |
-| 状态机 Bean 同名覆盖 | `TestErpHrLeaveRequestStateMachineDeltaOverride.java`、`TestErpDrpPlanStateMachineDeltaOverride.java`、`TestErpMfgForecastStateMachineDeltaOverride.java`；契约 `../../architecture/entity-state-machine-bean.md` §5/§6 |
+| 状态机 Bean 同名覆盖 | `TestErpHrLeaveRequestStateMachineDeltaOverride.java`、`TestErpDrpPlanStateMachineDeltaOverride.java`、`TestErpMfgForecastStateMachineDeltaOverride.java`；契约 `../../docs/architecture/entity-state-machine-bean.md` §5/§6 |
 
 ## 步骤
 

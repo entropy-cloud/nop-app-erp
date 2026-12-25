@@ -1,6 +1,6 @@
 # 手段 D：Processor / protected step 派生覆盖（processor-extension）
 
-> 归属：[[erp-dev-guide/README.md](README.md)](README.md)。契约权威：`../../architecture/processor-extension-pattern.md`；编排取舍：`../../architecture/service-layer-orchestration.md`；per-mutation 豁免登记：`processor-per-mutation-exemption-registry.md`。
+> 归属：[[erp-dev-guide/README.md](README.md)](README.md)。契约权威：`../../docs/architecture/processor-extension-pattern.md`；编排取舍：`../../docs/architecture/service-layer-orchestration.md`；per-mutation 豁免登记：`processor-per-mutation-exemption-registry.md`。
 
 ## 适用
 

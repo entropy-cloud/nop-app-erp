@@ -3,7 +3,7 @@
 # 文档索引（生成式投影）
 
 > 权威源：`docs/context/doc-registry.yaml`（登记表）。本文件是投影，禁止手编辑；再生成：`node tools/wi17-doc-index.mjs`。
-> 文档总数：391 · 状态：active=391
+> 文档总数：392 · 状态：active=392
 
 ## 按 owner（域）
 
@@ -247,7 +247,7 @@
 - [`docs/design/notify/seed-data.md`](../../docs/design/notify/seed-data.md) — DOC-0233
 - [`docs/design/notify/use-cases.md`](../../docs/design/notify/use-cases.md) — DOC-0234
 
-### common（208 份）
+### common（209 份）
 
 - [`AGENTS.md`](../../AGENTS.md) — DOC-0001
 - [`docs/age-guides/application-development-workflow.md`](../../docs/age-guides/application-development-workflow.md) — DOC-0282
@@ -375,30 +375,11 @@
 - [`docs/index.md`](../../docs/index.md) — DOC-0303
 - [`docs/process/application-development-workflow.md`](../../docs/process/application-development-workflow.md) — DOC-0305
 - [`docs/process/README.md`](../../docs/process/README.md) — DOC-0304
-- [`docs/references/document-naming-and-timeliness.md`](../references/document-naming-and-timeliness.md) — DOC-0307
-- [`docs/manuals/erp-dev-guide/decision-matrix.md`](../manuals/erp-dev-guide/decision-matrix.md) — DOC-0373
-- [`docs/manuals/erp-dev-guide/delta-customization.md`](../manuals/erp-dev-guide/delta-customization.md) — DOC-0374
-- [`docs/manuals/erp-dev-guide/derived-fields.md`](../manuals/erp-dev-guide/derived-fields.md) — DOC-0375
-- [`docs/manuals/erp-dev-guide/dynamic-models.md`](../manuals/erp-dev-guide/dynamic-models.md) — DOC-0376
-- [`docs/manuals/erp-dev-guide/model-first.md`](../manuals/erp-dev-guide/model-first.md) — DOC-0377
-- [`docs/manuals/erp-dev-guide/module-assembly.md`](../manuals/erp-dev-guide/module-assembly.md) — DOC-0378
-- [`docs/manuals/erp-dev-guide/processor-extension.md`](../manuals/erp-dev-guide/processor-extension.md) — DOC-0379
-- [`docs/manuals/erp-dev-guide/README.md`](../manuals/erp-dev-guide/README.md) — DOC-0372
-- [`docs/manuals/erp-dev-guide/reserved-layer.md`](../manuals/erp-dev-guide/reserved-layer.md) — DOC-0380
-- [`docs/manuals/erp-dev-guide/tenant-overlay.md`](../manuals/erp-dev-guide/tenant-overlay.md) — DOC-0381
-- [`docs/manuals/erp-dev-guide/verification-checklist.md`](../manuals/erp-dev-guide/verification-checklist.md) — DOC-0382
-- [`docs/manuals/erp-impl-guide/deployment-config.md`](../manuals/erp-impl-guide/deployment-config.md) — DOC-0384
-- [`docs/manuals/erp-impl-guide/dictionaries.md`](../manuals/erp-impl-guide/dictionaries.md) — DOC-0385
-- [`docs/manuals/erp-impl-guide/feature-flags.md`](../manuals/erp-impl-guide/feature-flags.md) — DOC-0386
-- [`docs/manuals/erp-impl-guide/master-data-config.md`](../manuals/erp-impl-guide/master-data-config.md) — DOC-0387
-- [`docs/manuals/erp-impl-guide/permissions-config.md`](../manuals/erp-impl-guide/permissions-config.md) — DOC-0388
-- [`docs/manuals/erp-impl-guide/README.md`](../manuals/erp-impl-guide/README.md) — DOC-0383
-- [`docs/manuals/erp-impl-guide/recipes.md`](../manuals/erp-impl-guide/recipes.md) — DOC-0389
-- [`docs/manuals/erp-impl-guide/voucher-templates.md`](../manuals/erp-impl-guide/voucher-templates.md) — DOC-0390
-- [`docs/references/implementation-guide.md`](../references/implementation-guide.md) — DOC-0308
-- [`docs/references/maintenance-checklist.md`](../references/maintenance-checklist.md) — DOC-0309
-- [`docs/references/playwright-e2e-guide.md`](../references/playwright-e2e-guide.md) — DOC-0310
-- [`docs/references/README.md`](../references/README.md) — DOC-0306
+- [`docs/references/document-naming-and-timeliness.md`](../../docs/references/document-naming-and-timeliness.md) — DOC-0307
+- [`docs/references/implementation-guide.md`](../../docs/references/implementation-guide.md) — DOC-0308
+- [`docs/references/maintenance-checklist.md`](../../docs/references/maintenance-checklist.md) — DOC-0309
+- [`docs/references/playwright-e2e-guide.md`](../../docs/references/playwright-e2e-guide.md) — DOC-0310
+- [`docs/references/README.md`](../../docs/references/README.md) — DOC-0306
 - [`docs/requirements/00-requirement-synthesis-guide.md`](../../docs/requirements/00-requirement-synthesis-guide.md) — DOC-0311
 - [`docs/requirements/features/_candidates.md`](../../docs/requirements/features/_candidates.md) — DOC-0314
 - [`docs/requirements/features/README.md`](../../docs/requirements/features/README.md) — DOC-0313
@@ -457,6 +438,26 @@
 - [`docs/skills/requirement-compliance-audit-prompt.md`](../../docs/skills/requirement-compliance-audit-prompt.md) — DOC-0366
 - [`docs/skills/requirement-gap-retrospective-prompt.md`](../../docs/skills/requirement-gap-retrospective-prompt.md) — DOC-0367
 - [`docs/skills/state-machine-business-review-prompt.md`](../../docs/skills/state-machine-business-review-prompt.md) — DOC-0368
+- [`guide/dev-guide/decision-matrix.md`](../../guide/dev-guide/decision-matrix.md) — DOC-0373
+- [`guide/dev-guide/delta-customization.md`](../../guide/dev-guide/delta-customization.md) — DOC-0374
+- [`guide/dev-guide/derived-fields.md`](../../guide/dev-guide/derived-fields.md) — DOC-0375
+- [`guide/dev-guide/dynamic-models.md`](../../guide/dev-guide/dynamic-models.md) — DOC-0376
+- [`guide/dev-guide/model-first.md`](../../guide/dev-guide/model-first.md) — DOC-0377
+- [`guide/dev-guide/module-assembly.md`](../../guide/dev-guide/module-assembly.md) — DOC-0378
+- [`guide/dev-guide/processor-extension.md`](../../guide/dev-guide/processor-extension.md) — DOC-0379
+- [`guide/dev-guide/README.md`](../../guide/dev-guide/README.md) — DOC-0372
+- [`guide/dev-guide/reserved-layer.md`](../../guide/dev-guide/reserved-layer.md) — DOC-0380
+- [`guide/dev-guide/tenant-overlay.md`](../../guide/dev-guide/tenant-overlay.md) — DOC-0381
+- [`guide/dev-guide/verification-checklist.md`](../../guide/dev-guide/verification-checklist.md) — DOC-0382
+- [`guide/impl-guide/deployment-config.md`](../../guide/impl-guide/deployment-config.md) — DOC-0384
+- [`guide/impl-guide/dictionaries.md`](../../guide/impl-guide/dictionaries.md) — DOC-0385
+- [`guide/impl-guide/feature-flags.md`](../../guide/impl-guide/feature-flags.md) — DOC-0386
+- [`guide/impl-guide/master-data-config.md`](../../guide/impl-guide/master-data-config.md) — DOC-0387
+- [`guide/impl-guide/permissions-config.md`](../../guide/impl-guide/permissions-config.md) — DOC-0388
+- [`guide/impl-guide/README.md`](../../guide/impl-guide/README.md) — DOC-0383
+- [`guide/impl-guide/recipes.md`](../../guide/impl-guide/recipes.md) — DOC-0389
+- [`guide/impl-guide/voucher-templates.md`](../../guide/impl-guide/voucher-templates.md) — DOC-0390
+- [`guide/README.md`](../../guide/README.md) — DOC-0393
 
 ## 全量清单（按路径）
 
@@ -771,30 +772,11 @@
 | [`docs/index.md`](../../docs/index.md) | DOC-0303 | common | active |
 | [`docs/process/application-development-workflow.md`](../../docs/process/application-development-workflow.md) | DOC-0305 | common | active |
 | [`docs/process/README.md`](../../docs/process/README.md) | DOC-0304 | common | active |
-| [`docs/references/document-naming-and-timeliness.md`](../references/document-naming-and-timeliness.md) | DOC-0307 | common | active |
-| [`docs/manuals/erp-dev-guide/decision-matrix.md`](../manuals/erp-dev-guide/decision-matrix.md) | DOC-0373 | common | active |
-| [`docs/manuals/erp-dev-guide/delta-customization.md`](../manuals/erp-dev-guide/delta-customization.md) | DOC-0374 | common | active |
-| [`docs/manuals/erp-dev-guide/derived-fields.md`](../manuals/erp-dev-guide/derived-fields.md) | DOC-0375 | common | active |
-| [`docs/manuals/erp-dev-guide/dynamic-models.md`](../manuals/erp-dev-guide/dynamic-models.md) | DOC-0376 | common | active |
-| [`docs/manuals/erp-dev-guide/model-first.md`](../manuals/erp-dev-guide/model-first.md) | DOC-0377 | common | active |
-| [`docs/manuals/erp-dev-guide/module-assembly.md`](../manuals/erp-dev-guide/module-assembly.md) | DOC-0378 | common | active |
-| [`docs/manuals/erp-dev-guide/processor-extension.md`](../manuals/erp-dev-guide/processor-extension.md) | DOC-0379 | common | active |
-| [`docs/manuals/erp-dev-guide/README.md`](../manuals/erp-dev-guide/README.md) | DOC-0372 | common | active |
-| [`docs/manuals/erp-dev-guide/reserved-layer.md`](../manuals/erp-dev-guide/reserved-layer.md) | DOC-0380 | common | active |
-| [`docs/manuals/erp-dev-guide/tenant-overlay.md`](../manuals/erp-dev-guide/tenant-overlay.md) | DOC-0381 | common | active |
-| [`docs/manuals/erp-dev-guide/verification-checklist.md`](../manuals/erp-dev-guide/verification-checklist.md) | DOC-0382 | common | active |
-| [`docs/manuals/erp-impl-guide/deployment-config.md`](../manuals/erp-impl-guide/deployment-config.md) | DOC-0384 | common | active |
-| [`docs/manuals/erp-impl-guide/dictionaries.md`](../manuals/erp-impl-guide/dictionaries.md) | DOC-0385 | common | active |
-| [`docs/manuals/erp-impl-guide/feature-flags.md`](../manuals/erp-impl-guide/feature-flags.md) | DOC-0386 | common | active |
-| [`docs/manuals/erp-impl-guide/master-data-config.md`](../manuals/erp-impl-guide/master-data-config.md) | DOC-0387 | common | active |
-| [`docs/manuals/erp-impl-guide/permissions-config.md`](../manuals/erp-impl-guide/permissions-config.md) | DOC-0388 | common | active |
-| [`docs/manuals/erp-impl-guide/README.md`](../manuals/erp-impl-guide/README.md) | DOC-0383 | common | active |
-| [`docs/manuals/erp-impl-guide/recipes.md`](../manuals/erp-impl-guide/recipes.md) | DOC-0389 | common | active |
-| [`docs/manuals/erp-impl-guide/voucher-templates.md`](../manuals/erp-impl-guide/voucher-templates.md) | DOC-0390 | common | active |
-| [`docs/references/implementation-guide.md`](../references/implementation-guide.md) | DOC-0308 | common | active |
-| [`docs/references/maintenance-checklist.md`](../references/maintenance-checklist.md) | DOC-0309 | common | active |
-| [`docs/references/playwright-e2e-guide.md`](../references/playwright-e2e-guide.md) | DOC-0310 | common | active |
-| [`docs/references/README.md`](../references/README.md) | DOC-0306 | common | active |
+| [`docs/references/document-naming-and-timeliness.md`](../../docs/references/document-naming-and-timeliness.md) | DOC-0307 | common | active |
+| [`docs/references/implementation-guide.md`](../../docs/references/implementation-guide.md) | DOC-0308 | common | active |
+| [`docs/references/maintenance-checklist.md`](../../docs/references/maintenance-checklist.md) | DOC-0309 | common | active |
+| [`docs/references/playwright-e2e-guide.md`](../../docs/references/playwright-e2e-guide.md) | DOC-0310 | common | active |
+| [`docs/references/README.md`](../../docs/references/README.md) | DOC-0306 | common | active |
 | [`docs/requirements/00-requirement-synthesis-guide.md`](../../docs/requirements/00-requirement-synthesis-guide.md) | DOC-0311 | common | active |
 | [`docs/requirements/features/_candidates.md`](../../docs/requirements/features/_candidates.md) | DOC-0314 | common | active |
 | [`docs/requirements/features/README.md`](../../docs/requirements/features/README.md) | DOC-0313 | common | active |
@@ -853,3 +835,23 @@
 | [`docs/skills/requirement-compliance-audit-prompt.md`](../../docs/skills/requirement-compliance-audit-prompt.md) | DOC-0366 | common | active |
 | [`docs/skills/requirement-gap-retrospective-prompt.md`](../../docs/skills/requirement-gap-retrospective-prompt.md) | DOC-0367 | common | active |
 | [`docs/skills/state-machine-business-review-prompt.md`](../../docs/skills/state-machine-business-review-prompt.md) | DOC-0368 | common | active |
+| [`guide/dev-guide/decision-matrix.md`](../../guide/dev-guide/decision-matrix.md) | DOC-0373 | common | active |
+| [`guide/dev-guide/delta-customization.md`](../../guide/dev-guide/delta-customization.md) | DOC-0374 | common | active |
+| [`guide/dev-guide/derived-fields.md`](../../guide/dev-guide/derived-fields.md) | DOC-0375 | common | active |
+| [`guide/dev-guide/dynamic-models.md`](../../guide/dev-guide/dynamic-models.md) | DOC-0376 | common | active |
+| [`guide/dev-guide/model-first.md`](../../guide/dev-guide/model-first.md) | DOC-0377 | common | active |
+| [`guide/dev-guide/module-assembly.md`](../../guide/dev-guide/module-assembly.md) | DOC-0378 | common | active |
+| [`guide/dev-guide/processor-extension.md`](../../guide/dev-guide/processor-extension.md) | DOC-0379 | common | active |
+| [`guide/dev-guide/README.md`](../../guide/dev-guide/README.md) | DOC-0372 | common | active |
+| [`guide/dev-guide/reserved-layer.md`](../../guide/dev-guide/reserved-layer.md) | DOC-0380 | common | active |
+| [`guide/dev-guide/tenant-overlay.md`](../../guide/dev-guide/tenant-overlay.md) | DOC-0381 | common | active |
+| [`guide/dev-guide/verification-checklist.md`](../../guide/dev-guide/verification-checklist.md) | DOC-0382 | common | active |
+| [`guide/impl-guide/deployment-config.md`](../../guide/impl-guide/deployment-config.md) | DOC-0384 | common | active |
+| [`guide/impl-guide/dictionaries.md`](../../guide/impl-guide/dictionaries.md) | DOC-0385 | common | active |
+| [`guide/impl-guide/feature-flags.md`](../../guide/impl-guide/feature-flags.md) | DOC-0386 | common | active |
+| [`guide/impl-guide/master-data-config.md`](../../guide/impl-guide/master-data-config.md) | DOC-0387 | common | active |
+| [`guide/impl-guide/permissions-config.md`](../../guide/impl-guide/permissions-config.md) | DOC-0388 | common | active |
+| [`guide/impl-guide/README.md`](../../guide/impl-guide/README.md) | DOC-0383 | common | active |
+| [`guide/impl-guide/recipes.md`](../../guide/impl-guide/recipes.md) | DOC-0389 | common | active |
+| [`guide/impl-guide/voucher-templates.md`](../../guide/impl-guide/voucher-templates.md) | DOC-0390 | common | active |
+| [`guide/README.md`](../../guide/README.md) | DOC-0393 | common | active |

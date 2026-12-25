@@ -1986,97 +1986,97 @@ documents:
     owner: common
     features: []
   - id: DOC-0372
-    path: docs/manuals/erp-dev-guide/README.md
+    path: guide/dev-guide/README.md
     status: active
     owner: common
     features: []
   - id: DOC-0373
-    path: docs/manuals/erp-dev-guide/decision-matrix.md
+    path: guide/dev-guide/decision-matrix.md
     status: active
     owner: common
     features: []
   - id: DOC-0374
-    path: docs/manuals/erp-dev-guide/delta-customization.md
+    path: guide/dev-guide/delta-customization.md
     status: active
     owner: common
     features: []
   - id: DOC-0375
-    path: docs/manuals/erp-dev-guide/derived-fields.md
+    path: guide/dev-guide/derived-fields.md
     status: active
     owner: common
     features: []
   - id: DOC-0376
-    path: docs/manuals/erp-dev-guide/dynamic-models.md
+    path: guide/dev-guide/dynamic-models.md
     status: active
     owner: common
     features: []
   - id: DOC-0377
-    path: docs/manuals/erp-dev-guide/model-first.md
+    path: guide/dev-guide/model-first.md
     status: active
     owner: common
     features: []
   - id: DOC-0378
-    path: docs/manuals/erp-dev-guide/module-assembly.md
+    path: guide/dev-guide/module-assembly.md
     status: active
     owner: common
     features: []
   - id: DOC-0379
-    path: docs/manuals/erp-dev-guide/processor-extension.md
+    path: guide/dev-guide/processor-extension.md
     status: active
     owner: common
     features: []
   - id: DOC-0380
-    path: docs/manuals/erp-dev-guide/reserved-layer.md
+    path: guide/dev-guide/reserved-layer.md
     status: active
     owner: common
     features: []
   - id: DOC-0381
-    path: docs/manuals/erp-dev-guide/tenant-overlay.md
+    path: guide/dev-guide/tenant-overlay.md
     status: active
     owner: common
     features: []
   - id: DOC-0382
-    path: docs/manuals/erp-dev-guide/verification-checklist.md
+    path: guide/dev-guide/verification-checklist.md
     status: active
     owner: common
     features: []
   - id: DOC-0383
-    path: docs/manuals/erp-impl-guide/README.md
+    path: guide/impl-guide/README.md
     status: active
     owner: common
     features: []
   - id: DOC-0384
-    path: docs/manuals/erp-impl-guide/deployment-config.md
+    path: guide/impl-guide/deployment-config.md
     status: active
     owner: common
     features: []
   - id: DOC-0385
-    path: docs/manuals/erp-impl-guide/dictionaries.md
+    path: guide/impl-guide/dictionaries.md
     status: active
     owner: common
     features: []
   - id: DOC-0386
-    path: docs/manuals/erp-impl-guide/feature-flags.md
+    path: guide/impl-guide/feature-flags.md
     status: active
     owner: common
     features: []
   - id: DOC-0387
-    path: docs/manuals/erp-impl-guide/master-data-config.md
+    path: guide/impl-guide/master-data-config.md
     status: active
     owner: common
     features: []
   - id: DOC-0388
-    path: docs/manuals/erp-impl-guide/permissions-config.md
+    path: guide/impl-guide/permissions-config.md
     status: active
     owner: common
     features: []
   - id: DOC-0389
-    path: docs/manuals/erp-impl-guide/recipes.md
+    path: guide/impl-guide/recipes.md
     status: active
     owner: common
     features: []
   - id: DOC-0390
-    path: docs/manuals/erp-impl-guide/voucher-templates.md
+    path: guide/impl-guide/voucher-templates.md
     status: active
     owner: common
     features: []
@@ -2087,6 +2087,11 @@ documents:
     features: []
   - id: DOC-0392
     path: docs/architecture/knowledge-export-envelope.md
+    status: active
+    owner: common
+    features: []
+  - id: DOC-0393
+    path: guide/README.md
     status: active
     owner: common
     features: []

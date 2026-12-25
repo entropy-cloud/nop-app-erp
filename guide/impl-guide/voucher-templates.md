@@ -1,6 +1,6 @@
 # 配置面：凭证模板（voucher-templates）
 
-> 归属：[erp-impl-guide/README.md](README.md)。过账体系权威：`../../architecture/`（posting-exemptions.md、tax-framework.md）；模板实体 `ErpFinVoucherTemplateHead` / `ErpFinVoucherTemplateLine`。
+> 归属：[erp-impl-guide/README.md](README.md)。过账体系权威：`../../docs/architecture/`（posting-exemptions.md、tax-framework.md）；模板实体 `ErpFinVoucherTemplateHead` / `ErpFinVoucherTemplateLine`。
 
 ## 机制
 
@@ -33,4 +33,4 @@
 
 ## 与 Delta 的边界
 
-本面只吸收**数据级**定制（模板数据、科目映射值、账套差异化取值）；**结构级**定制（模板定义/表结构变化、新增科目维度字段）超出配置能力，转 dev 手段（见 `../erp-dev-guide/README.md`，判定以 `../../architecture/customization-capabilities.md` 为准）。
+本面只吸收**数据级**定制（模板数据、科目映射值、账套差异化取值）；**结构级**定制（模板定义/表结构变化、新增科目维度字段）超出配置能力，转 dev 手段（见 `../dev-guide/README.md`，判定以 `../../docs/architecture/customization-capabilities.md` 为准）。

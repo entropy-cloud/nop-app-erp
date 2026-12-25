@@ -2,7 +2,7 @@
 
 # Orphan 报告（无关联特性的文档）
 
-> 289 / 391 份文档暂无关联特性。这是增量登记线索（report-only），不是缺陷。
+> 290 / 392 份文档暂无关联特性。这是增量登记线索（report-only），不是缺陷。
 
 | 路径 | DOC id | owner |
 |---|---|---|
@@ -214,25 +214,6 @@
 | `docs/process/application-development-workflow.md` | DOC-0305 | common |
 | `docs/process/README.md` | DOC-0304 | common |
 | `docs/references/document-naming-and-timeliness.md` | DOC-0307 | common |
-| `docs/manuals/erp-dev-guide/decision-matrix.md` | DOC-0373 | common |
-| `docs/manuals/erp-dev-guide/delta-customization.md` | DOC-0374 | common |
-| `docs/manuals/erp-dev-guide/derived-fields.md` | DOC-0375 | common |
-| `docs/manuals/erp-dev-guide/dynamic-models.md` | DOC-0376 | common |
-| `docs/manuals/erp-dev-guide/model-first.md` | DOC-0377 | common |
-| `docs/manuals/erp-dev-guide/module-assembly.md` | DOC-0378 | common |
-| `docs/manuals/erp-dev-guide/processor-extension.md` | DOC-0379 | common |
-| `docs/manuals/erp-dev-guide/README.md` | DOC-0372 | common |
-| `docs/manuals/erp-dev-guide/reserved-layer.md` | DOC-0380 | common |
-| `docs/manuals/erp-dev-guide/tenant-overlay.md` | DOC-0381 | common |
-| `docs/manuals/erp-dev-guide/verification-checklist.md` | DOC-0382 | common |
-| `docs/manuals/erp-impl-guide/deployment-config.md` | DOC-0384 | common |
-| `docs/manuals/erp-impl-guide/dictionaries.md` | DOC-0385 | common |
-| `docs/manuals/erp-impl-guide/feature-flags.md` | DOC-0386 | common |
-| `docs/manuals/erp-impl-guide/master-data-config.md` | DOC-0387 | common |
-| `docs/manuals/erp-impl-guide/permissions-config.md` | DOC-0388 | common |
-| `docs/manuals/erp-impl-guide/README.md` | DOC-0383 | common |
-| `docs/manuals/erp-impl-guide/recipes.md` | DOC-0389 | common |
-| `docs/manuals/erp-impl-guide/voucher-templates.md` | DOC-0390 | common |
 | `docs/references/implementation-guide.md` | DOC-0308 | common |
 | `docs/references/maintenance-checklist.md` | DOC-0309 | common |
 | `docs/references/playwright-e2e-guide.md` | DOC-0310 | common |
@@ -295,3 +276,23 @@
 | `docs/skills/requirement-compliance-audit-prompt.md` | DOC-0366 | common |
 | `docs/skills/requirement-gap-retrospective-prompt.md` | DOC-0367 | common |
 | `docs/skills/state-machine-business-review-prompt.md` | DOC-0368 | common |
+| `guide/dev-guide/decision-matrix.md` | DOC-0373 | common |
+| `guide/dev-guide/delta-customization.md` | DOC-0374 | common |
+| `guide/dev-guide/derived-fields.md` | DOC-0375 | common |
+| `guide/dev-guide/dynamic-models.md` | DOC-0376 | common |
+| `guide/dev-guide/model-first.md` | DOC-0377 | common |
+| `guide/dev-guide/module-assembly.md` | DOC-0378 | common |
+| `guide/dev-guide/processor-extension.md` | DOC-0379 | common |
+| `guide/dev-guide/README.md` | DOC-0372 | common |
+| `guide/dev-guide/reserved-layer.md` | DOC-0380 | common |
+| `guide/dev-guide/tenant-overlay.md` | DOC-0381 | common |
+| `guide/dev-guide/verification-checklist.md` | DOC-0382 | common |
+| `guide/impl-guide/deployment-config.md` | DOC-0384 | common |
+| `guide/impl-guide/dictionaries.md` | DOC-0385 | common |
+| `guide/impl-guide/feature-flags.md` | DOC-0386 | common |
+| `guide/impl-guide/master-data-config.md` | DOC-0387 | common |
+| `guide/impl-guide/permissions-config.md` | DOC-0388 | common |
+| `guide/impl-guide/README.md` | DOC-0383 | common |
+| `guide/impl-guide/recipes.md` | DOC-0389 | common |
+| `guide/impl-guide/voucher-templates.md` | DOC-0390 | common |
+| `guide/README.md` | DOC-0393 | common |

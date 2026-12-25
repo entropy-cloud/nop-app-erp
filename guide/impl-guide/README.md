@@ -2,7 +2,7 @@
 
 > **定位**：面向实施顾问/交付工程师，回答"客户的定制需求能否只靠**配置**吸收、在哪里配、怎么配、怎么验证、升级是否受影响"。不写代码、不改模型是本指南的适用边界。
 >
-> **机制权威**：定制能力总览与 Model→Delta→Java 决策链见 `../../architecture/customization-capabilities.md`；需要改模型/写 Delta/写代码的需求转入 `../erp-dev-guide/README.md`。本目录只描述**配置面**，不重复平台机制细节。
+> **机制权威**：定制能力总览与 Model→Delta→Java 决策链见 `../../docs/architecture/customization-capabilities.md`；需要改模型/写 Delta/写代码的需求转入 `../dev-guide/README.md`。本目录只描述**配置面**，不重复平台机制细节。
 
 ## 文档索引
 
@@ -24,7 +24,7 @@
 2. **字典/选项值**能表达吗？→ [dictionaries.md](dictionaries.md)
 3. **基础数据/凭证模板**能表达吗（科目映射、定价、编码规则）？→ [voucher-templates.md](voucher-templates.md) / [master-data-config.md](master-data-config.md)
 4. **权限/角色**能表达吗？→ [permissions-config.md](permissions-config.md)
-5. 都不能 → 转 `../erp-dev-guide/README.md`（改模型、Delta 或代码），其索引处的决策矩阵给出首选手段。
+5. 都不能 → 转 `../dev-guide/README.md`（改模型、Delta 或代码），其索引处的决策矩阵给出首选手段。
 
 > 判断口径：配置定制**不改任何文件**，只改数据库数据、系统参数或部署配置，升级基线零影响。一旦需要新增字段、改页面布局、改业务逻辑，即超出本指南范围。
 

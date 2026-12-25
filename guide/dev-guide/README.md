@@ -2,7 +2,7 @@
 
 > **定位**：面向定制开发工程师，回答"在不修改基线源码的前提下，某类需求**在哪里定制、用什么手段、按什么步骤、怎么验证**"。
 >
-> **机制权威**：定制能力总览与实证状态注记见 `../../architecture/customization-capabilities.md`（本文不重复其细节，只给操作路径）。纯配置可吸收的需求先走 `../erp-impl-guide/README.md`。
+> **机制权威**：定制能力总览与实证状态注记见 `../../docs/architecture/customization-capabilities.md`（本文不重复其细节，只给操作路径）。纯配置可吸收的需求先走 `../impl-guide/README.md`。
 
 ## 决策链与硬规则
 
@@ -16,7 +16,7 @@
 
 **两层边界**：改**自己的**生成保留层用非下划线文件（扩展自己的产物）；定制**基线产品**（含平台模块）用 Delta（差量覆盖别人的产物）。
 
-**动态字段边界**：运行时字段演进由 nop-dyn EAV 手段吸收；模型结构定型后的字段/实体重构由 codegen（model-first）吸收。两类手段的取舍与判定以 `../../architecture/customization-capabilities.md` 为准。
+**动态字段边界**：运行时字段演进由 nop-dyn EAV 手段吸收；模型结构定型后的字段/实体重构由 codegen（model-first）吸收。两类手段的取舍与判定以 `../../docs/architecture/customization-capabilities.md` 为准。
 
 快速选手段：先查 [decision-matrix.md](decision-matrix.md)；按手段展开：
 

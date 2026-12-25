@@ -1,6 +1,6 @@
 # 配置面：业务开关参数（feature-flags）
 
-> 归属：[erp-impl-guide/README.md](README.md)。机制权威：各域 `ErpXxxConstants.java`（参数名、默认值、出处注释）与消费它的 Processor。配套开发手段见 `../erp-dev-guide/README.md`。
+> 归属：[erp-impl-guide/README.md](README.md)。机制权威：各域 `ErpXxxConstants.java`（参数名、默认值、出处注释）与消费它的 Processor。配套开发手段见 `../dev-guide/README.md`。
 
 ## 机制
 
