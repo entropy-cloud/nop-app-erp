@@ -129,3 +129,13 @@ npm run check:traceability      # v1 回滚面，保持不变
 ```
 
 v2 = v1 段 + trace-query 固定查询的**结构违规段**（gaps/orphans 清单为 report-only 输出，不阻塞 — Decision 2）。v2 不比 v1 更严：只增量加跨族视角；回滚面 = v1 独立存在。
+
+## 8 crm/inv/aps 的权威覆盖真相（KMS 对账替代声明）
+
+模块 **crm、inv、aps** 的权威覆盖真相是 KMS 侧（`nop-app-kms`，roadmap `erp-practice-absorption`，work-item M3-WI8）的对账结论，不再是本指南 §4 生成的 `docs/testing/feature-coverage.json` 中这三处的口径。KMS 对账面以真实 flux run 日志（`docs/testing/e2e-runs/RUN-20261224T201134Z-flux`）+ `docs/testing/test-index.json` SSOT 映射为输入：逐模块 spec→TC→`erp:<ID>` 特性集（归属规则 = spec 的 `feat[]` id 带模块前缀；计数口径 = results.json 295 条原始 spec 执行 = report.json/test-index 264 条头注册 + 31 条 reason `no-header` 未注册），以 `test-result-v1`（acs 承载真实覆盖的 `erp:<ID>` 集）+ verifies 链接落库，覆盖真相逐条为 `{implemented, verified, outcomes, gaps}`——covered 特性 `verified=true` + `outcomes` 跟随真实 run、未验证特性显式登记缺口、无粉饰。人读逐模块对照（KMS 对账行 vs 存档 run 日志）见 KMS 侧 `_tmp/wi8-corroboration.json` 与对应执行 plan（`docs/plans/erp-practice-absorption/2026-12-26-0330-wi8-erp-coverage-truth-plan.md`，KMS 仓）。
+
+相应地，`docs/testing/feature-coverage.json` 相对 crm/inv/aps 三模块**降级为遗留生成物**（legacy artifact）：其内容仍由 `node tools/check-feature-coverage.mjs` 按原口径确定性生成，但对这三模块的覆盖问题以 KMS 对账结论为准。其余模块继续按本指南原口径运行，直至逐模块接入 KMS 对账。
+
+### 8.1 对 WI6 §4 裁定的显式偏离登记
+
+WI6 §4 曾裁定「替代后旧 json 与其生成器在 ERP 侧退役（删除或归档由 ERP 仓自行决定）」。本仓库当前采取**仅文档声明降级、不退役生成器/门禁**的较小步：`check:feature-coverage` 位于 `check:traceability` 门禁链内，静默拆除会破坏 17+ 段既有 CI 门禁链（超出该替代变更的两文件范围，且其余 17 模块仍依赖旧口径运行）。**重开触发器**：其余模块接入 KMS 对账（后续路线），或 ERP 侧对 `check:traceability` 门禁链重组时，必须执行 §4 的退役裁定。**责任人**：ERP 仓维护者（退役执行归 ERP 仓决策；KMS 侧仅登记本偏离）。此为诚实登记，非静默缩水。
