@@ -200,6 +200,8 @@ java -Dfile.encoding=UTF8 \
 
 `BASE_URL` 缺省 `http://127.0.0.1:8011`。像素快照 `--visual write` 写基线；CI 与回归只用 `compare`（缺基线即失败，不自动写）。
 
+**并行度（实测 2026-12-27）**：运行器默认 `--workers = min(4, max(2, floor(CPU核数/4)))`（16 核机 = 4），显式传值仅按 spec 数钳制、无 CPU 上限。全套件（295 spec，串行总和 ~108min）实测：默认 4 workers 墙钟 **27.0min**；`--workers 8` 墙钟 **13.8min**（≈2x，295/295 全绿，H2 写路径 spec 并发下无锁竞争）。更高 workers 未验证——理论下限为最慢单 spec（business-actions.snapshot ~164s），且写路径并发上升会加大 H2 竞争风险，逐级实测后再用。日常开发优先用上面的分层命令，全套件回归可用 `--workers 8`。
+
 ## 数据驱动数值断言层
 
 冒烟套件（`*.smoke.spec.ts`）仅验证渲染存在性。在 1234-1 主数据 + 1445-1 P2P/O2C 交易 + 2210-1 运营域交易 + 0930-1 制造域 + 0930-2 维护+质量域 + 1045-1 CRM/CS/HR 域 + 1145-2 质量域 SPC + 0628-1 制造域工作中心配置链+crp_load 种子基线上，核心域（finance/sales/purchase）+ 运营域（inventory/assets/projects）+ 扩展域（manufacturing/maintenance/quality）+ 扩展域 CRM/客服/人力（纯报表域，无看板）+ 主数据域（master-data，看板 KPI + 2 预警 + 2 报表）叠加了**数据驱动数值断言层**（`*.value.spec.ts`，28 spec：dashboards/{finance,sales,purchase,inventory,assets,projects,manufacturing,maintenance,quality,master-data}.value + reports/fin-{balance-sheet,income-statement,ar-ap-aging}.value + reports/{ast-depreciation,inv-inventory-trace,prj-cost-summary,mfg-production-variance,mfg-forecast-variance,mfg-crp-load,mnt-maintenance-history,qa-inspection-summary}.value + reports/{crm-lead-conversion-funnel,crm-forecast-accuracy,cs-ticket-sla-csat,hr-employee-net-balance,hr-payroll-simulation-comparison}.value + reports/{md-material-price-list,md-partner-list}.value），验证「seed → 聚合 → GraphQL → 断言」端到端数值链。
