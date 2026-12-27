@@ -118,6 +118,8 @@
           class="app.erp.crm.service.processor.ErpCrmLeadLoseProcessor"/>
     <bean id="app.erp.crm.service.processor.ErpCrmLeadMoveStageProcessor"
           class="app.erp.crm.service.processor.ErpCrmLeadMoveStageProcessor"/>
+    <bean id="app.erp.crm.service.processor.ErpCrmLeadAssignLeadProcessor"
+          class="app.erp.crm.service.processor.ErpCrmLeadAssignLeadProcessor"/>
 
     <!-- per-mutation Cat-B D-mutation Processor beans (R6.6)：类别 B 内联 mutation 每 mutation 独立 Processor。
          自包含 body（VERBATIM 迁移 + CrudBizModel 管道方法替换为 raw dao 等价）；下游可经 Delta beans.xml 同名 bean id 覆盖。 -->

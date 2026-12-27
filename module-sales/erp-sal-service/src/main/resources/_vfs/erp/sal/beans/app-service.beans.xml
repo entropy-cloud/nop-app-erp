@@ -212,6 +212,8 @@
           class="app.erp.sal.service.processor.ErpSalOrderWithdrawApprovalProcessor"/>
     <bean id="app.erp.sal.service.processor.ErpSalOrderCancelProcessor"
           class="app.erp.sal.service.processor.ErpSalOrderCancelProcessor"/>
+    <bean id="app.erp.sal.service.processor.ErpSalOrderApplyPricingRulesProcessor"
+          class="app.erp.sal.service.processor.ErpSalOrderApplyPricingRulesProcessor"/>
     <bean id="app.erp.sal.service.processor.ErpSalQuotationSubmitForApprovalProcessor"
           class="app.erp.sal.service.processor.ErpSalQuotationSubmitForApprovalProcessor"/>
     <bean id="app.erp.sal.service.processor.ErpSalQuotationApproveProcessor"

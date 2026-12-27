@@ -14,6 +14,7 @@ import app.erp.crm.service.processor.ErpCrmConversionConvertToCustomerProcessor;
 import app.erp.crm.service.processor.ErpCrmConversionConvertToOpportunityProcessor;
 import app.erp.crm.service.processor.ErpCrmConversionConvertToQuotationProcessor;
 import app.erp.crm.service.processor.ErpCrmConversionProcessor;
+import app.erp.crm.service.processor.ErpCrmLeadAssignLeadProcessor;
 import app.erp.crm.service.processor.ErpCrmLeadCancelProcessor;
 import app.erp.crm.service.processor.ErpCrmLeadLoseProcessor;
 import app.erp.crm.service.processor.ErpCrmLeadMoveStageProcessor;
@@ -75,6 +76,9 @@ public class ErpCrmLeadBizModel extends AbstractErpCrudBizModel<ErpCrmLead> impl
 
     @Inject
     ErpCrmLeadCancelProcessor cancelProcessor;
+
+    @Inject
+    ErpCrmLeadAssignLeadProcessor assignLeadProcessor;
 
     @Inject
     ErpCrmConversionConvertToCustomerProcessor convertToCustomerProcessor;
@@ -144,27 +148,7 @@ public class ErpCrmLeadBizModel extends AbstractErpCrudBizModel<ErpCrmLead> impl
     @Override
     @BizMutation
     public ErpCrmLead assignLead(@Name("leadId") String leadId, IServiceContext context) {
-        ErpCrmLead lead = requireEntity(leadId, null, context);
-        List<ErpCrmTerritoryAssignmentRule> rules = loadActiveRules(lead.getOrgId());
-        ErpCrmTerritoryAssignmentRule defaultRule = loadDefaultRule(lead.getOrgId());
-        TerritoryAssignmentEngine.AssignmentResult result = assignmentEngine.assign(
-                lead, rules, defaultRule, buildTeamMemberResolver(), context);
-        if (result == null) {
-            return lead;
-        }
-        if (result.getTerritoryId() != null) {
-            lead.setTerritoryId(result.getTerritoryId());
-        }
-        if (result.getTeamId() != null) {
-            lead.setTeamId(result.getTeamId());
-        }
-        // ownerId 按分配方法（plan 2026-08-16-1634-1 RC-R1.57）：ROUND_ROBIN/LOAD_BALANCED 挑人回写；
-        // MANUAL 降级（无成员/resolver 关闭/查询失败）→ ownerId 留空标记"待分配"。
-        if (result.getOwnerId() != null) {
-            lead.setOwnerId(result.getOwnerId());
-        }
-        updateEntity(lead, null, context);
-        return lead;
+        return assignLeadProcessor.assignLead(leadId, context);
     }
 
     @Override

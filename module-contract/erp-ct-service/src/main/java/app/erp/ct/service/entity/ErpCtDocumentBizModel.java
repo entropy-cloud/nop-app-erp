@@ -17,7 +17,6 @@ import io.nop.biz.crud.EntityData;
 import io.nop.core.context.IServiceContext;
 import io.nop.core.lang.json.JsonTool;
 
-import app.erp.contract.dao.entity.ErpCtContract;
 import app.erp.contract.dao.entity.ErpCtDocument;
 import app.erp.ct.biz.IErpCtDocumentBiz;
 import app.erp.ct.dao.ErpCtDaoConstants;
@@ -25,21 +24,23 @@ import app.erp.ct.dao.dto.DocumentSearchResult;
 import app.erp.ct.service.ErpCtConfigs;
 import app.erp.ct.service.ErpCtConstants;
 import app.erp.ct.service.ErpCtErrors;
+import app.erp.ct.service.processor.ErpCtDocumentArchiveOverdueDocumentsProcessor;
+import app.erp.ct.service.processor.ErpCtDocumentArchiveProcessor;
+import app.erp.ct.service.processor.ErpCtDocumentPurgeOverdueDocumentsProcessor;
+import app.erp.ct.service.processor.ErpCtDocumentPurgeProcessor;
+import app.erp.ct.service.processor.ErpCtDocumentSetLegalHoldProcessor;
+import app.erp.ct.service.processor.ErpCtDocumentSubmitOcrTextProcessor;
 import app.erp.ct.service.spi.ErpCtOcrEngineRegistry;
 import app.erp.ct.service.spi.IErpCtOcrEngine;
 import app.erp.ct.service.spi.model.OcrRecognizeRequest;
 import app.erp.ct.service.spi.model.OcrRecognizeResponse;
-import app.erp.notify.biz.IErpSysNotificationBiz;
 import jakarta.inject.Inject;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
-import static io.nop.api.core.beans.FilterBeans.dateBetween;
 import static io.nop.api.core.beans.FilterBeans.eq;
 import static io.nop.api.core.beans.FilterBeans.ge;
 import static io.nop.api.core.beans.FilterBeans.le;
@@ -64,16 +65,28 @@ import static io.nop.api.core.beans.FilterBeans.contains;
 @BizModel("ErpCtDocument")
 public class ErpCtDocumentBizModel extends AbstractErpCrudBizModel<ErpCtDocument> implements IErpCtDocumentBiz {
 
-    static final Logger LOG = LoggerFactory.getLogger(ErpCtDocumentBizModel.class);
-
     static final int FULL_TEXT_MAX_LENGTH = 4000;
 
     @Inject
     ErpCtOcrEngineRegistry ocrEngineRegistry;
 
-    /** 销毁审计通知（可选依赖：notify 子系统缺失时 best-effort 跳过）。 */
     @Inject
-    IErpSysNotificationBiz notificationBiz;
+    ErpCtDocumentArchiveProcessor archiveProcessor;
+
+    @Inject
+    ErpCtDocumentArchiveOverdueDocumentsProcessor archiveOverdueDocumentsProcessor;
+
+    @Inject
+    ErpCtDocumentPurgeProcessor purgeProcessor;
+
+    @Inject
+    ErpCtDocumentPurgeOverdueDocumentsProcessor purgeOverdueDocumentsProcessor;
+
+    @Inject
+    ErpCtDocumentSetLegalHoldProcessor setLegalHoldProcessor;
+
+    @Inject
+    ErpCtDocumentSubmitOcrTextProcessor submitOcrTextProcessor;
 
     public ErpCtDocumentBizModel() {
         setEntityName(ErpCtDocument.class.getName());
@@ -95,11 +108,7 @@ public class ErpCtDocumentBizModel extends AbstractErpCrudBizModel<ErpCtDocument
     public ErpCtDocument setLegalHold(@Name("documentId") String documentId,
                                       @Name("legalHold") Boolean legalHold,
                                       IServiceContext context) {
-        checkLegalHoldRole();
-        ErpCtDocument doc = requireDocument(documentId, context);
-        doc.setLegalHold(legalHold);
-        updateEntity(doc, null, context);
-        return doc;
+        return setLegalHoldProcessor.setLegalHold(documentId, legalHold, context);
     }
 
     // ---------- 归档（retentionDate 到达自动归档经 job 复用本入口） ----------
@@ -112,24 +121,7 @@ public class ErpCtDocumentBizModel extends AbstractErpCrudBizModel<ErpCtDocument
     @Override
     @BizMutation
     public ErpCtDocument archive(@Name("documentId") String documentId, IServiceContext context) {
-        ErpCtDocument doc = requireDocument(documentId, context);
-        if (Boolean.TRUE.equals(doc.getIsArchived())) {
-            return doc;
-        }
-        if (Boolean.TRUE.equals(doc.getLegalHold())) {
-            throw new NopException(ErpCtErrors.ERR_CT_DOCUMENT_LEGAL_HOLD)
-                    .param(ErpCtErrors.ARG_DOCUMENT_CODE, doc.getCode());
-        }
-        ErpCtContract contract = doc.getContract();
-        if (contract != null && ErpCtConstants.CONTRACT_STATUS_ACTIVE.equals(contract.getStatus())) {
-            throw new NopException(ErpCtErrors.ERR_CT_DOCUMENT_CONTRACT_ACTIVE)
-                    .param(ErpCtErrors.ARG_CONTRACT_CODE, contract.getCode())
-                    .param(ErpCtErrors.ARG_CURRENT_STATUS, contract.getStatus());
-        }
-        doc.setIsArchived(true);
-        doc.setArchiveDate(CoreMetrics.today());
-        updateEntity(doc, null, context);
-        return doc;
+        return archiveProcessor.archive(documentId, context);
     }
 
     // ---------- 销毁（D4 裁决：逻辑删除 + 销毁前审计记录；双独立子 agent 批准 ses_fe312b7c5ffe8EW1Va8o42aJZ2 / ses_fe312882dffeVh8nosoYox3lGN） ----------
@@ -149,39 +141,7 @@ public class ErpCtDocumentBizModel extends AbstractErpCrudBizModel<ErpCtDocument
     @Override
     @BizMutation
     public ErpCtDocument purge(@Name("documentId") String documentId, IServiceContext context) {
-        checkPurgeRole();
-        ErpCtDocument doc = requireDocument(documentId, context);
-        if (Boolean.TRUE.equals(doc.getLegalHold())) {
-            throw new NopException(ErpCtErrors.ERR_CT_DOCUMENT_LEGAL_HOLD)
-                    .param(ErpCtErrors.ARG_DOCUMENT_CODE, doc.getCode());
-        }
-        if (!Boolean.TRUE.equals(doc.getIsArchived())) {
-            throw new NopException(ErpCtErrors.ERR_CT_DOCUMENT_PURGE_NOT_ARCHIVED)
-                    .param(ErpCtErrors.ARG_DOCUMENT_CODE, doc.getCode());
-        }
-        ErpCtContract contract = doc.getContract();
-        if (contract != null && ErpCtConstants.CONTRACT_STATUS_ACTIVE.equals(contract.getStatus())) {
-            throw new NopException(ErpCtErrors.ERR_CT_DOCUMENT_CONTRACT_ACTIVE)
-                    .param(ErpCtErrors.ARG_CONTRACT_CODE, contract.getCode())
-                    .param(ErpCtErrors.ARG_CURRENT_STATUS, contract.getStatus());
-        }
-        LocalDate today = CoreMetrics.today();
-        if (doc.getPurgeDate() == null || doc.getPurgeDate().isAfter(today)) {
-            throw new NopException(ErpCtErrors.ERR_CT_DOCUMENT_PURGE_NOT_DUE)
-                    .param(ErpCtErrors.ARG_DOCUMENT_CODE, doc.getCode())
-                    .param("purgeDate", doc.getPurgeDate());
-        }
-
-        String operator = resolveOperator();
-        doc.setRemark(appendRemark(doc.getRemark(),
-                "Purged: " + today + " by " + operator + " (D4 logical delete, physical delete is a successor)"));
-        updateEntity(doc, null, context);
-        notifyPurged(doc, context);
-
-        // 逻辑删除（useLogicalDelete=true → delVersion 软删；行从常规查询消失）
-        dao().deleteEntity(doc);
-        LOG.info("erp-ct-doc-purged: documentId={}, code={}, operator={}", doc.getId(), doc.getCode(), operator);
-        return doc;
+        return purgeProcessor.purge(documentId, context);
     }
 
     // ---------- 保留策略批量扫描（job 复用；单条失败隔离） ----------
@@ -193,24 +153,7 @@ public class ErpCtDocumentBizModel extends AbstractErpCrudBizModel<ErpCtDocument
     @Override
     @BizMutation
     public int archiveOverdueDocuments(IServiceContext context) {
-        QueryBean query = new QueryBean();
-        query.addFilter(eq("isArchived", false));
-        // retentionDate <= today 语义：dateBetween(epoch, today)（XMeta 默认过滤集不含 le，
-        // 对齐 expireOverdueContracts 注记）
-        query.addFilter(dateBetween("retentionDate", LocalDate.of(1970, 1, 1), CoreMetrics.today()));
-        @SuppressWarnings("unchecked")
-        List<ErpCtDocument> due = (List<ErpCtDocument>) findList(query, null, context);
-        int count = 0;
-        for (ErpCtDocument doc : due) {
-            try {
-                archive(doc.getId(), context);
-                count++;
-            } catch (Exception ex) {
-                LOG.warn("erp-ct-doc-retention: single-document archive failed (isolated, continuing): documentId={}, reason={}",
-                        doc.getId(), ex.getMessage());
-            }
-        }
-        return count;
+        return archiveOverdueDocumentsProcessor.archiveOverdueDocuments(context);
     }
 
     /**
@@ -220,22 +163,7 @@ public class ErpCtDocumentBizModel extends AbstractErpCrudBizModel<ErpCtDocument
     @Override
     @BizMutation
     public int purgeOverdueDocuments(IServiceContext context) {
-        QueryBean query = new QueryBean();
-        query.addFilter(eq("isArchived", true));
-        query.addFilter(dateBetween("purgeDate", LocalDate.of(1970, 1, 1), CoreMetrics.today()));
-        @SuppressWarnings("unchecked")
-        List<ErpCtDocument> due = (List<ErpCtDocument>) findList(query, null, context);
-        int count = 0;
-        for (ErpCtDocument doc : due) {
-            try {
-                purge(doc.getId(), context);
-                count++;
-            } catch (Exception ex) {
-                LOG.warn("erp-ct-doc-retention: single-document purge failed (isolated, continuing): documentId={}, reason={}",
-                        doc.getId(), ex.getMessage());
-            }
-        }
-        return count;
+        return purgeOverdueDocumentsProcessor.purgeOverdueDocuments(context);
     }
 
     // ---------- OCR 状态机（PENDING→PROCESSING→COMPLETED/FAILED） ----------
@@ -277,13 +205,7 @@ public class ErpCtDocumentBizModel extends AbstractErpCrudBizModel<ErpCtDocument
     public ErpCtDocument submitOcrText(@Name("documentId") String documentId,
                                        @Name("ocrText") String ocrText,
                                        IServiceContext context) {
-        ErpCtDocument doc = requireDocument(documentId, context);
-        checkOcrNotProcessing(doc);
-        doc.setOcrText(ocrText);
-        doc.setOcrStatus(ErpCtDaoConstants.OCR_STATUS_COMPLETED);
-        rebuildFullTextSearch(doc);
-        updateEntity(doc, null, context);
-        return doc;
+        return submitOcrTextProcessor.submitOcrText(documentId, ocrText, context);
     }
 
     // ---------- 全文 + 高级搜索（owner doc §高级搜索；L1 UC-CT-10 A「全文搜索或高级过滤器」） ----------
@@ -520,44 +442,11 @@ public class ErpCtDocumentBizModel extends AbstractErpCrudBizModel<ErpCtDocument
         checkRole(ErpCtConstants.LEGAL_HOLD_ROLE_ID);
     }
 
-    /**
-     * 销毁角色守卫（D4 双批准条件：人工销毁入口 fail-closed 角色守卫，admin 合规动作面）。
-     */
-    void checkPurgeRole() {
-        checkRole(ErpCtConstants.LEGAL_HOLD_ROLE_ID);
-    }
-
     private void checkRole(String roleId) {
         IUserContext userContext = IUserContext.get();
         if (userContext == null || !userContext.isUserInRole(roleId)) {
             throw new NopException(ErpCtErrors.ERR_CT_DOCUMENT_ROLE_REQUIRED)
                     .param(ErpCtErrors.ARG_ROLE_NAME, roleId);
-        }
-    }
-
-    private String resolveOperator() {
-        IUserContext userContext = IUserContext.get();
-        return userContext == null || userContext.getUserId() == null ? "system" : userContext.getUserId();
-    }
-
-    /**
-     * 销毁审计通知（best-effort：通知模板缺失/通知子系统不可用时静默跳过不阻断销毁主流程；
-     * 耐久审计载体 = 软删行 + remark，见 {@link #purge}）。
-     */
-    private void notifyPurged(ErpCtDocument doc, IServiceContext context) {
-        try {
-            IErpSysNotificationBiz notificationBiz = this.notificationBiz;
-            if (notificationBiz != null) {
-                Map<String, Object> payload = new java.util.LinkedHashMap<>();
-                payload.put("documentId", doc.getId());
-                payload.put("code", doc.getCode());
-                payload.put("docName", doc.getDocName());
-                payload.put("purgeDate", doc.getPurgeDate());
-                notificationBiz.notify(ErpCtConstants.NOTIFY_EVENT_DOCUMENT_PURGED, payload, context);
-            }
-        } catch (Exception ex) {
-            LOG.warn("erp-ct-doc-purged: audit notification dispatch failed (best-effort skip): documentId={}, reason={}",
-                    doc.getId(), ex.getMessage());
         }
     }
 

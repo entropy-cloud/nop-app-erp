@@ -113,4 +113,21 @@
           class="app.erp.ct.service.processor.ErpCtSignatureRequestHandleSignatureCallbackProcessor"/>
     <bean id="app.erp.ct.service.processor.ErpCtSignatureRequestQueryAndUpdateStatusProcessor"
           class="app.erp.ct.service.processor.ErpCtSignatureRequestQueryAndUpdateStatusProcessor"/>
+    <!-- PROC-01 Batch A（plan 2026-12-28-1）：每 mutation 一 Processor 整改 -->
+    <bean id="app.erp.ct.service.processor.ErpCtContractExpireOverdueContractsProcessor"
+          class="app.erp.ct.service.processor.ErpCtContractExpireOverdueContractsProcessor"/>
+    <bean id="app.erp.ct.service.processor.ErpCtDocumentArchiveProcessor"
+          class="app.erp.ct.service.processor.ErpCtDocumentArchiveProcessor"/>
+    <bean id="app.erp.ct.service.processor.ErpCtDocumentArchiveOverdueDocumentsProcessor"
+          class="app.erp.ct.service.processor.ErpCtDocumentArchiveOverdueDocumentsProcessor"/>
+    <bean id="app.erp.ct.service.processor.ErpCtDocumentPurgeProcessor"
+          class="app.erp.ct.service.processor.ErpCtDocumentPurgeProcessor"/>
+    <bean id="app.erp.ct.service.processor.ErpCtDocumentPurgeOverdueDocumentsProcessor"
+          class="app.erp.ct.service.processor.ErpCtDocumentPurgeOverdueDocumentsProcessor"/>
+    <bean id="app.erp.ct.service.processor.ErpCtDocumentSetLegalHoldProcessor"
+          class="app.erp.ct.service.processor.ErpCtDocumentSetLegalHoldProcessor"/>
+    <bean id="app.erp.ct.service.processor.ErpCtDocumentSubmitOcrTextProcessor"
+          class="app.erp.ct.service.processor.ErpCtDocumentSubmitOcrTextProcessor"/>
+    <bean id="app.erp.ct.service.processor.ErpCtRebateAgreementActivateProcessor"
+          class="app.erp.ct.service.processor.ErpCtRebateAgreementActivateProcessor"/>
 </beans>

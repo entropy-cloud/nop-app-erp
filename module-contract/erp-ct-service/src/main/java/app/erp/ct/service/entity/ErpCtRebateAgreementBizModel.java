@@ -7,8 +7,6 @@ import io.nop.api.core.annotations.biz.BizMutation;
 import io.nop.api.core.annotations.biz.ContextSource;
 import io.nop.api.core.annotations.core.Name;
 import io.nop.api.core.beans.query.QueryBean;
-import io.nop.api.core.exceptions.NopException;
-import io.nop.api.core.time.CoreMetrics;
 import io.nop.biz.crud.CrudBizModel;
 import app.erp.common.service.AbstractErpCrudBizModel;
 import io.nop.core.context.IServiceContext;
@@ -18,7 +16,7 @@ import app.erp.contract.dao.entity.ErpCtRebateAccrual;
 import app.erp.contract.dao.entity.ErpCtRebateAgreement;
 import app.erp.ct.biz.IErpCtRebateAgreementBiz;
 import app.erp.ct.service.ErpCtConstants;
-import app.erp.ct.service.ErpCtErrors;
+import app.erp.ct.service.processor.ErpCtRebateAgreementActivateProcessor;
 import app.erp.ct.service.processor.ErpCtRebateAgreementRunAccrualProcessor;
 import app.erp.ct.service.rebate.RebateEngine;
 import app.erp.pur.dao.entity.ErpPurInvoice;
@@ -58,7 +56,7 @@ public class ErpCtRebateAgreementBizModel extends AbstractErpCrudBizModel<ErpCtR
     ErpCtRebateAgreementRunAccrualProcessor runAccrualProcessor;
 
     @Inject
-    app.erp.ct.service.statemachine.ErpCtRebateAgreementStateMachine rebateAgreementStateMachine;
+    ErpCtRebateAgreementActivateProcessor activateProcessor;
 
     public ErpCtRebateAgreementBizModel() {
         setEntityName(ErpCtRebateAgreement.class.getName());
@@ -88,34 +86,10 @@ public class ErpCtRebateAgreementBizModel extends AbstractErpCrudBizModel<ErpCtR
     @Override
     @BizMutation
     public ErpCtRebateAgreement activate(@Name("agreementId") String agreementId, IServiceContext context) {
-        ErpCtRebateAgreement agreement = requireAgreement(agreementId, context);
-        try {
-            rebateAgreementStateMachine.assertCanActivate(agreement.getStatus());
-        } catch (NopException e) {
-            throw e.param(ErpCtErrors.ARG_REBATE_AGREEMENT_ID, agreementId);
-        }
-        LocalDate today = CoreMetrics.today();
-        if (agreement.getStartDate() != null && agreement.getStartDate().isAfter(today)) {
-            throw new NopException(ErpCtErrors.ERR_CT_REBATE_AGREEMENT_NOT_EFFECTIVE)
-                    .param(ErpCtErrors.ARG_REBATE_AGREEMENT_ID, agreementId)
-                    .param("startDate", agreement.getStartDate())
-                    .param("currentDate", today);
-        }
-        agreement.setStatus(ErpCtConstants.REBATE_AGREEMENT_STATUS_ACTIVE);
-        updateEntity(agreement, null, context);
-        return agreement;
+        return activateProcessor.activate(agreementId, context);
     }
 
     // ---------- helpers ----------
-
-    protected ErpCtRebateAgreement requireAgreement(String agreementId, IServiceContext context) {
-        ErpCtRebateAgreement agreement = get(agreementId, false, context);
-        if (agreement == null) {
-            throw new NopException(ErpCtErrors.ERR_CT_REBATE_AGREEMENT_NOT_ACTIVE)
-                    .param(ErpCtErrors.ARG_REBATE_AGREEMENT_ID, agreementId);
-        }
-        return agreement;
-    }
 
     protected Set<String> loadAccruedBillCodes(String agreementId) {
         QueryBean q = new QueryBean();

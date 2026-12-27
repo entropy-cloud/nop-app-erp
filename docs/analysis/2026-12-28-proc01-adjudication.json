@@ -1,0 +1,800 @@
+{
+ "schema": "proc01-adjudication-v1",
+ "date": "2026-12-28",
+ "source": "/Volumes/data2/app/nop-app-kms/docs/analysis/2026-12-28-wi24-arch-attribution.json (runId aa-d5a7d399ccb47cd3, category=erp-defect-awaiting-fix, 30 条)",
+ "erpHead": "67780e794",
+ "verdictRule": "confirm-defect=HEAD 实证 mutation 路径委托共享组件承载 mutation 专属逻辑或 ≥3 步内联且未登记豁免；exempt-register=共享计算/基础设施合理复用，仅提议登记（人工裁决面，本仓不代写 registry）；false-positive=归因证据实质在 HEAD 不成立。PROC-03 条目镜像同 subject 的 PROC-01 裁决。",
+ "reconciliation": {
+  "roadmapLedger": "roadmap 台账口径 ErpCrmLead 1/CtApprovalRecord 3/CtContract 4/CtDocument 2/CtRebateAgreement 2/FinEmployeeAdvance 4/InvStockTakeLine 6/SalOrder 8=30 与台账不符",
+  "ledgerActual": "台账实际：30 条 = PROC-01 21 条 + PROC-03 9 条（同 category）；PROC-01 实际类分布 CrmLead 1/CtApprovalRecord 3/CtContract 5/CtDocument 7/CtRebateAgreement 1/FinEmployeeAdvance 2/InvStockTakeLine 1/SalOrder 1。roadmap 自注明「条数以台账为准」，roadmap 文本待修订。",
+  "lineDrift": "部分 @BizMutation 行号存在 ±1-2 漂移（approve 55→57, reject 74→76, resubmit 98→100, cashRepay 65→66, reverseCashRepay 120→121），语义匹配，不影响裁决。"
+ },
+ "summary": {
+  "total": 30,
+  "confirm-defect": 13,
+  "exempt-register": 16,
+  "false-positive": 1
+ },
+ "entries": [
+  {
+   "seq": 1,
+   "check": "PROC-01",
+   "subject": "app.erp.crm.service.entity.ErpCrmLeadBizModel.assignLead",
+   "verdict": "confirm-defect",
+   "reason": "assignLead(@BizMutation CrmLeadBizModel:145-146) 将变异核心编排（规则排序/条件匹配/ROUND_ROBIN|LOAD_BALANCED 挑人/MANUAL 降级）整体委托共享 TerritoryAssignmentEngine.assign（:150→Engine:48）；同文件 cancel/moveStage 均已走专用 *Processor，assignLead 无 ErpCrmLeadAssignLeadProcessor 且注册表零命中（grep assignLead 无匹配）。引擎承载的是区域分配变异路径全部决策而非通用共享计算，构成未豁免 Engine 委托缺陷。",
+   "evidenceHead": [
+    {
+     "symbol": "app.erp.crm.service.entity.ErpCrmLeadBizModel.assignLead",
+     "file": "module-crm/erp-crm-service/src/main/java/app/erp/crm/service/entity/ErpCrmLeadBizModel.java",
+     "line": 144
+    },
+    {
+     "symbol": "app.erp.crm.dao.entity._gen._ErpCrmLead.setTeamId",
+     "file": "module-crm/erp-crm-dao/src/main/java/app/erp/crm/dao/entity/_gen/_ErpCrmLead.java",
+     "line": 1891
+    },
+    {
+     "symbol": "app.erp.crm.dao.entity._gen._ErpCrmLead.setOwnerId",
+     "file": "module-crm/erp-crm-dao/src/main/java/app/erp/crm/dao/entity/_gen/_ErpCrmLead.java",
+     "line": 1872
+    },
+    {
+     "symbol": "app.erp.crm.service.support.TerritoryAssignmentEngine.AssignmentResult.getTerritoryId",
+     "file": "module-crm/erp-crm-service/src/main/java/app/erp/crm/service/support/TerritoryAssignmentEngine.java",
+     "line": 341
+    }
+   ]
+  },
+  {
+   "seq": 2,
+   "check": "PROC-01",
+   "subject": "app.erp.ct.service.entity.ErpCtApprovalRecordBizModel.approve",
+   "verdict": "exempt-register",
+   "reason": "approve(:57) 本体编排（requireChainRecord+三守卫+setStatus(APPROVED)+updateEntity+activateNext）全在 BizModel；引擎调用仅经 guardNotLocked→rejectedCount 与 activateNext→findRecords/latestRecord，为跨 mutation 共享只读链状态推导（approve/reject/resubmit 守卫与 terminate 双轨同用），非 mutation 专属编排外溢。无 ErpCtApprovalRecordApproveProcessor，PROC-01 形式缺口存在，建议人工豁免登记（未登记）。",
+   "evidenceHead": [
+    {
+     "symbol": "app.erp.ct.service.entity.ErpCtApprovalRecordBizModel.approve",
+     "file": "module-contract/erp-ct-service/src/main/java/app/erp/ct/service/entity/ErpCtApprovalRecordBizModel.java",
+     "line": 55
+    },
+    {
+     "symbol": "app.erp.contract.dao.entity._gen._ErpCtApprovalRecord.getApprovalOrder",
+     "file": "module-contract/erp-ct-dao/src/main/java/app/erp/contract/dao/entity/_gen/_ErpCtApprovalRecord.java",
+     "line": 737
+    },
+    {
+     "symbol": "app.erp.contract.dao.entity._gen._ErpCtApprovalRecord.setApprovalStatus",
+     "file": "module-contract/erp-ct-dao/src/main/java/app/erp/contract/dao/entity/_gen/_ErpCtApprovalRecord.java",
+     "line": 783
+    },
+    {
+     "symbol": "app.erp.ct.service.entity.ErpCtApprovalRecordBizModel.guardApprover",
+     "file": "module-contract/erp-ct-service/src/main/java/app/erp/ct/service/entity/ErpCtApprovalRecordBizModel.java",
+     "line": 170
+    }
+   ]
+  },
+  {
+   "seq": 3,
+   "check": "PROC-01",
+   "subject": "app.erp.ct.service.entity.ErpCtApprovalRecordBizModel.reject",
+   "verdict": "exempt-register",
+   "reason": "reject(:76) 状态翻转+审计字段+notifyRejected/notifyLocked 均在 BizModel 内；唯一引擎调用 rejectedCount(Engine:191) 用于超限判断，同时被 guardNotLocked(:186) 三 mutation 共用守卫消费，属共享派生计算。未登记豁免，建议人工登记。",
+   "evidenceHead": [
+    {
+     "symbol": "app.erp.ct.service.entity.ErpCtApprovalRecordBizModel.reject",
+     "file": "module-contract/erp-ct-service/src/main/java/app/erp/ct/service/entity/ErpCtApprovalRecordBizModel.java",
+     "line": 74
+    },
+    {
+     "symbol": "app.erp.ct.service.entity.ErpCtApprovalRecordBizModel.guardPending",
+     "file": "module-contract/erp-ct-service/src/main/java/app/erp/ct/service/entity/ErpCtApprovalRecordBizModel.java",
+     "line": 160
+    },
+    {
+     "symbol": "app.erp.contract.dao.entity._gen._ErpCtApprovalRecord.getContractId",
+     "file": "module-contract/erp-ct-dao/src/main/java/app/erp/contract/dao/entity/_gen/_ErpCtApprovalRecord.java",
+     "line": 680
+    },
+    {
+     "symbol": "app.erp.ct.service.approval.ErpCtApprovalWorkflowEngine.rejectedCount",
+     "file": "module-contract/erp-ct-service/src/main/java/app/erp/ct/service/approval/ErpCtApprovalWorkflowEngine.java",
+     "line": 191
+    }
+   ]
+  },
+  {
+   "seq": 4,
+   "check": "PROC-01",
+   "subject": "app.erp.ct.service.entity.ErpCtApprovalRecordBizModel.resubmit",
+   "verdict": "exempt-register",
+   "reason": "resubmit(:100) 状态校验/D7 追加行循环(newResubmitRecord:221+saveEntity)/notifyTask:245 均在 BizModel；引擎调用 latestRejected:206/matchByAmount:110/resolveApproverId 皆为共享计算（matchByAmount 同时服务 submit 后 generateRecords）。记录写入未进引擎，无 mutation 专属编排外溢。建议豁免登记（未登记）。",
+   "evidenceHead": [
+    {
+     "symbol": "app.erp.ct.service.entity.ErpCtApprovalRecordBizModel.resubmit",
+     "file": "module-contract/erp-ct-service/src/main/java/app/erp/ct/service/entity/ErpCtApprovalRecordBizModel.java",
+     "line": 98
+    },
+    {
+     "symbol": "app.erp.contract.dao.entity._gen._ErpCtApprovalMatrix.getApprovalOrder",
+     "file": "module-contract/erp-ct-dao/src/main/java/app/erp/contract/dao/entity/_gen/_ErpCtApprovalMatrix.java",
+     "line": 769
+    },
+    {
+     "symbol": "app.erp.ct.service.entity.ErpCtApprovalRecordBizModel.notifyTask",
+     "file": "module-contract/erp-ct-service/src/main/java/app/erp/ct/service/entity/ErpCtApprovalRecordBizModel.java",
+     "line": 245
+    },
+    {
+     "symbol": "app.erp.contract.dao.entity._gen._ErpCtApprovalRecord.setApprovalStatus",
+     "file": "module-contract/erp-ct-dao/src/main/java/app/erp/contract/dao/entity/_gen/_ErpCtApprovalRecord.java",
+     "line": 783
+    }
+   ]
+  },
+  {
+   "seq": 5,
+   "check": "PROC-01",
+   "subject": "app.erp.ct.service.entity.ErpCtContractBizModel.approveTermination",
+   "verdict": "exempt-register",
+   "reason": "approveTermination(:251) SM 委托仅 terminateTargetStatus() 单点查表(:259,SM:115)；版本归档/InvoicePlan 截停/善后通知均在 BizModel。属通用目标态查表而非 SM 承载编排，建议人工豁免登记（未登记）。",
+   "evidenceHead": [
+    {
+     "symbol": "app.erp.ct.service.entity.ErpCtContractBizModel.approveTermination",
+     "file": "module-contract/erp-ct-service/src/main/java/app/erp/ct/service/entity/ErpCtContractBizModel.java",
+     "line": 250
+    },
+    {
+     "symbol": "app.erp.contract.dao.entity._gen._ErpCtApprovalRecord.setComment",
+     "file": "module-contract/erp-ct-dao/src/main/java/app/erp/contract/dao/entity/_gen/_ErpCtApprovalRecord.java",
+     "line": 802
+    },
+    {
+     "symbol": "app.erp.contract.dao.entity._gen._ErpCtContract.setStatus",
+     "file": "module-contract/erp-ct-dao/src/main/java/app/erp/contract/dao/entity/_gen/_ErpCtContract.java",
+     "line": 1152
+    },
+    {
+     "symbol": "app.erp.contract.dao.entity._gen._ErpCtContract.getId",
+     "file": "module-contract/erp-ct-dao/src/main/java/app/erp/contract/dao/entity/_gen/_ErpCtContract.java",
+     "line": 916
+    }
+   ]
+  },
+  {
+   "seq": 6,
+   "check": "PROC-01",
+   "subject": "app.erp.ct.service.entity.ErpCtContractBizModel.expireOverdueContracts",
+   "verdict": "confirm-defect",
+   "reason": "expireOverdueContracts(:334) 批量 job 变更：循环内逐合同 triggerDueInvoicesBeforeExpire(:350)+createRenewalDraftIfEnabled(:351)+状态写入(:354-355)。registry 仅登记单条 expire(:66) 不覆盖本批量方法；R6.9 先例明确批量循环内含写须拆独立 Processor（suspendByPartner），代码注释(:331)自证应对齐 hr ExpireOverdueContractsProcessor 范式。应拆 ErpCtContractExpireOverdueContractsProcessor。",
+   "evidenceHead": [
+    {
+     "symbol": "app.erp.ct.service.entity.ErpCtContractBizModel.expireOverdueContracts",
+     "file": "module-contract/erp-ct-service/src/main/java/app/erp/ct/service/entity/ErpCtContractBizModel.java",
+     "line": 333
+    },
+    {
+     "symbol": "app.erp.ct.service.entity.ErpCtContractBizModel.createRenewalDraftIfEnabled",
+     "file": "module-contract/erp-ct-service/src/main/java/app/erp/ct/service/entity/ErpCtContractBizModel.java",
+     "line": 406
+    },
+    {
+     "symbol": "app.erp.ct.service.statemachine.ErpCtContractStateMachine.expireTargetStatus",
+     "file": "module-contract/erp-ct-service/src/main/java/app/erp/ct/service/statemachine/ErpCtContractStateMachine.java",
+     "line": 125
+    },
+    {
+     "symbol": "app.erp.ct.service.entity.ErpCtContractBizModel.triggerDueInvoicesBeforeExpire",
+     "file": "module-contract/erp-ct-service/src/main/java/app/erp/ct/service/entity/ErpCtContractBizModel.java",
+     "line": 371
+    }
+   ]
+  },
+  {
+   "seq": 7,
+   "check": "PROC-01",
+   "subject": "app.erp.ct.service.entity.ErpCtContractBizModel.rejectAmend",
+   "verdict": "exempt-register",
+   "reason": "rejectAmend(:162) SM 委托=assertCanRejectAmend(:166,SM:145)+rejectAmendTargetStatus(:174,SM:151)，通用守卫/目标态查表；版本恢复 restoreCurrentVersion 编排在 BizModel。未登记，建议人工豁免登记。",
+   "evidenceHead": [
+    {
+     "symbol": "app.erp.ct.service.entity.ErpCtContractBizModel.rejectAmend",
+     "file": "module-contract/erp-ct-service/src/main/java/app/erp/ct/service/entity/ErpCtContractBizModel.java",
+     "line": 161
+    },
+    {
+     "symbol": "app.erp.ct.service.entity.ErpCtContractBizModel.restoreCurrentVersion",
+     "file": "module-contract/erp-ct-service/src/main/java/app/erp/ct/service/entity/ErpCtContractBizModel.java",
+     "line": 680
+    },
+    {
+     "symbol": "app.erp.ct.service.statemachine.ErpCtContractStateMachine.assertCanRejectAmend",
+     "file": "module-contract/erp-ct-service/src/main/java/app/erp/ct/service/statemachine/ErpCtContractStateMachine.java",
+     "line": 145
+    },
+    {
+     "symbol": "app.erp.ct.service.entity.ErpCtContractBizModel.requireContract",
+     "file": "module-contract/erp-ct-service/src/main/java/app/erp/ct/service/entity/ErpCtContractBizModel.java",
+     "line": 452
+    }
+   ]
+  },
+  {
+   "seq": 8,
+   "check": "PROC-01",
+   "subject": "app.erp.ct.service.entity.ErpCtContractBizModel.rejectTermination",
+   "verdict": "false-positive",
+   "reason": "rejectTermination(:275) 全方法体零 ErpCtContractStateMachine 引用（仅 requireTerminationRecord/guardTerminationRecord+审批记录置 REJECTED+通知），与 JSON 无 SM 帧一致但与「委托共享状态机」的归类前提矛盾——SM 委托型 PROC-01 归因证据在 HEAD 不成立。",
+   "evidenceHead": [
+    {
+     "symbol": "app.erp.ct.service.entity.ErpCtContractBizModel.rejectTermination",
+     "file": "module-contract/erp-ct-service/src/main/java/app/erp/ct/service/entity/ErpCtContractBizModel.java",
+     "line": 274
+    },
+    {
+     "symbol": "app.erp.contract.dao.entity._gen._ErpCtApprovalRecord.setApprovalStatus",
+     "file": "module-contract/erp-ct-dao/src/main/java/app/erp/contract/dao/entity/_gen/_ErpCtApprovalRecord.java",
+     "line": 783
+    },
+    {
+     "symbol": "app.erp.ct.service.entity.ErpCtContractBizModel.requireContract",
+     "file": "module-contract/erp-ct-service/src/main/java/app/erp/ct/service/entity/ErpCtContractBizModel.java",
+     "line": 452
+    },
+    {
+     "symbol": "app.erp.ct.service.entity.ErpCtContractBizModel.notifyTerminationRejected",
+     "file": "module-contract/erp-ct-service/src/main/java/app/erp/ct/service/entity/ErpCtContractBizModel.java",
+     "line": 564
+    }
+   ]
+  },
+  {
+   "seq": 9,
+   "check": "PROC-01",
+   "subject": "app.erp.ct.service.entity.ErpCtContractBizModel.submit",
+   "verdict": "exempt-register",
+   "reason": "submit(:118) 对状态机委托仅为通用迁移权威：assertCanSubmitForNegotiation(:122,SM:61)+submitTargetStatus(:133,SM:67)；SM 无状态零注入（契约§2），金额校验(:128)/版本创建(:132)/审批记录生成(:137)均在 BizModel。建议人工豁免登记（registry:66-69 仅有 expire/resume/suspend/terminate）。",
+   "evidenceHead": [
+    {
+     "symbol": "app.erp.ct.service.entity.ErpCtContractBizModel.submit",
+     "file": "module-contract/erp-ct-service/src/main/java/app/erp/ct/service/entity/ErpCtContractBizModel.java",
+     "line": 117
+    },
+    {
+     "symbol": "app.erp.contract.dao.entity._gen._ErpCtContract.setStatus",
+     "file": "module-contract/erp-ct-dao/src/main/java/app/erp/contract/dao/entity/_gen/_ErpCtContract.java",
+     "line": 1152
+    },
+    {
+     "symbol": "app.erp.contract.dao.entity._gen._ErpCtContract.getStatus",
+     "file": "module-contract/erp-ct-dao/src/main/java/app/erp/contract/dao/entity/_gen/_ErpCtContract.java",
+     "line": 1144
+    },
+    {
+     "symbol": "app.erp.ct.service.statemachine.ErpCtContractStateMachine.assertCanSubmitForNegotiation",
+     "file": "module-contract/erp-ct-service/src/main/java/app/erp/ct/service/statemachine/ErpCtContractStateMachine.java",
+     "line": 61
+    }
+   ]
+  },
+  {
+   "seq": 10,
+   "check": "PROC-01",
+   "subject": "app.erp.ct.service.entity.ErpCtDocumentBizModel.archive",
+   "verdict": "confirm-defect",
+   "reason": "archive(@BizMutation:113) 多步内联变更：加载→幂等→legalHold 守卫→合同 ACTIVE 守卫→setIsArchived/setArchiveDate→updateEntity，≥3 步含写副作用，注册表零命中（grep ErpCtDocument 无任何条目）。",
+   "evidenceHead": [
+    {
+     "symbol": "app.erp.ct.service.entity.ErpCtDocumentBizModel.archive",
+     "file": "module-contract/erp-ct-service/src/main/java/app/erp/ct/service/entity/ErpCtDocumentBizModel.java",
+     "line": 112
+    },
+    {
+     "symbol": "app.erp.ct.service.entity.ErpCtDocumentBizModel.requireDocument",
+     "file": "module-contract/erp-ct-service/src/main/java/app/erp/ct/service/entity/ErpCtDocumentBizModel.java",
+     "line": 564
+    },
+    {
+     "symbol": "app.erp.contract.dao.entity._gen._ErpCtDocument.setArchiveDate",
+     "file": "module-contract/erp-ct-dao/src/main/java/app/erp/contract/dao/entity/_gen/_ErpCtDocument.java",
+     "line": 1254
+    },
+    {
+     "symbol": "app.erp.contract.dao.entity._gen._ErpCtDocument.getLegalHold",
+     "file": "module-contract/erp-ct-dao/src/main/java/app/erp/contract/dao/entity/_gen/_ErpCtDocument.java",
+     "line": 1455
+    }
+   ]
+  },
+  {
+   "seq": 11,
+   "check": "PROC-01",
+   "subject": "app.erp.ct.service.entity.ErpCtDocumentBizModel.archiveOverdueDocuments",
+   "verdict": "confirm-defect",
+   "reason": "archiveOverdueDocuments(@BizMutation:194) 查询+循环逐条调用 archive(:206)，循环带写副作用+try/catch 单条隔离，典型 PROC-01 偏差，未登记豁免。",
+   "evidenceHead": [
+    {
+     "symbol": "app.erp.ct.service.entity.ErpCtDocumentBizModel.archiveOverdueDocuments",
+     "file": "module-contract/erp-ct-service/src/main/java/app/erp/ct/service/entity/ErpCtDocumentBizModel.java",
+     "line": 193
+    },
+    {
+     "symbol": "app.erp.ct.service.entity.ErpCtDocumentBizModel.archive",
+     "file": "module-contract/erp-ct-service/src/main/java/app/erp/ct/service/entity/ErpCtDocumentBizModel.java",
+     "line": 112
+    },
+    {
+     "symbol": "app.erp.contract.dao.entity._gen._ErpCtDocument.getId",
+     "file": "module-contract/erp-ct-dao/src/main/java/app/erp/contract/dao/entity/_gen/_ErpCtDocument.java",
+     "line": 961
+    },
+    {
+     "symbol": "app.erp.contract.dao.entity._gen._ErpCtDocument.getId",
+     "file": "module-contract/erp-ct-dao/src/main/java/app/erp/contract/dao/entity/_gen/_ErpCtDocument.java",
+     "line": 961
+    }
+   ]
+  },
+  {
+   "seq": 12,
+   "check": "PROC-01",
+   "subject": "app.erp.ct.service.entity.ErpCtDocumentBizModel.purge",
+   "verdict": "confirm-defect",
+   "reason": "purge(@BizMutation:150) 最重偏差：角色守卫+五守卫+appendRemark 审计追加(:176)+updateEntity(:178)+notifyPurged 通知副作用(:179)+软删(:182)，含通知副作用与多次写，未登记豁免。",
+   "evidenceHead": [
+    {
+     "symbol": "app.erp.ct.service.entity.ErpCtDocumentBizModel.purge",
+     "file": "module-contract/erp-ct-service/src/main/java/app/erp/ct/service/entity/ErpCtDocumentBizModel.java",
+     "line": 149
+    },
+    {
+     "symbol": "app.erp.contract.dao.entity._gen._ErpCtContract.getStatus",
+     "file": "module-contract/erp-ct-dao/src/main/java/app/erp/contract/dao/entity/_gen/_ErpCtContract.java",
+     "line": 1144
+    },
+    {
+     "symbol": "app.erp.contract.dao.entity._gen._ErpCtDocument.getCode",
+     "file": "module-contract/erp-ct-dao/src/main/java/app/erp/contract/dao/entity/_gen/_ErpCtDocument.java",
+     "line": 1018
+    },
+    {
+     "symbol": "app.erp.contract.dao.entity._gen._ErpCtDocument.getCode",
+     "file": "module-contract/erp-ct-dao/src/main/java/app/erp/contract/dao/entity/_gen/_ErpCtDocument.java",
+     "line": 1018
+    }
+   ]
+  },
+  {
+   "seq": 13,
+   "check": "PROC-01",
+   "subject": "app.erp.ct.service.entity.ErpCtDocumentBizModel.purgeOverdueDocuments",
+   "verdict": "confirm-defect",
+   "reason": "purgeOverdueDocuments(@BizMutation:221) 查询+循环逐条调用 purge(:231)，循环写+通知级联，未登记豁免。",
+   "evidenceHead": [
+    {
+     "symbol": "app.erp.ct.service.entity.ErpCtDocumentBizModel.purgeOverdueDocuments",
+     "file": "module-contract/erp-ct-service/src/main/java/app/erp/ct/service/entity/ErpCtDocumentBizModel.java",
+     "line": 220
+    },
+    {
+     "symbol": "app.erp.contract.dao.entity._gen._ErpCtDocument.getId",
+     "file": "module-contract/erp-ct-dao/src/main/java/app/erp/contract/dao/entity/_gen/_ErpCtDocument.java",
+     "line": 961
+    },
+    {
+     "symbol": "app.erp.contract.dao.entity._gen._ErpCtDocument.getId",
+     "file": "module-contract/erp-ct-dao/src/main/java/app/erp/contract/dao/entity/_gen/_ErpCtDocument.java",
+     "line": 961
+    },
+    {
+     "symbol": "app.erp.ct.service.entity.ErpCtDocumentBizModel.purge",
+     "file": "module-contract/erp-ct-service/src/main/java/app/erp/ct/service/entity/ErpCtDocumentBizModel.java",
+     "line": 149
+    }
+   ]
+  },
+  {
+   "seq": 14,
+   "check": "PROC-01",
+   "subject": "app.erp.ct.service.entity.ErpCtDocumentBizModel.setLegalHold",
+   "verdict": "confirm-defect",
+   "reason": "setLegalHold(@BizMutation:94) 无共享组件帧但按 ≥3 步规则仍是偏差：角色守卫(:98,checkLegalHoldRole:519 fail-closed)+requireDocument+setLegalHold+updateEntity 共 4 步内联编排，非琐碎字段落盘。",
+   "evidenceHead": [
+    {
+     "symbol": "app.erp.ct.service.entity.ErpCtDocumentBizModel.setLegalHold",
+     "file": "module-contract/erp-ct-service/src/main/java/app/erp/ct/service/entity/ErpCtDocumentBizModel.java",
+     "line": 93
+    },
+    {
+     "symbol": "app.erp.ct.service.entity.ErpCtDocumentBizModel.checkLegalHoldRole",
+     "file": "module-contract/erp-ct-service/src/main/java/app/erp/ct/service/entity/ErpCtDocumentBizModel.java",
+     "line": 519
+    },
+    {
+     "symbol": "app.erp.contract.dao.entity._gen._ErpCtDocument.setLegalHold",
+     "file": "module-contract/erp-ct-dao/src/main/java/app/erp/contract/dao/entity/_gen/_ErpCtDocument.java",
+     "line": 1463
+    },
+    {
+     "symbol": "app.erp.ct.service.entity.ErpCtDocumentBizModel.requireDocument",
+     "file": "module-contract/erp-ct-service/src/main/java/app/erp/ct/service/entity/ErpCtDocumentBizModel.java",
+     "line": 564
+    }
+   ]
+  },
+  {
+   "seq": 15,
+   "check": "PROC-01",
+   "subject": "app.erp.ct.service.entity.ErpCtDocumentBizModel.startOcr",
+   "verdict": "exempt-register",
+   "reason": "startOcr(@BizMutation:249) 偏差实体存在（状态机多次写+rebuildFullTextSearch），但其引擎委派属可插拔 SPI 共享基础设施：ErpCtOcrEngineRegistry.getEngine(:49) 按 config 派发 IErpCtOcrEngine.recognize(:33, manual/tesseract/cloud-ocr 多实现)，符合豁免注册条件，建议人工登记引擎委派豁免。注意：仅引擎委派部分可豁免，状态机多次写编排本身仍须按 PROC-01 拆 Processor。",
+   "evidenceHead": [
+    {
+     "symbol": "app.erp.ct.service.entity.ErpCtDocumentBizModel.startOcr",
+     "file": "module-contract/erp-ct-service/src/main/java/app/erp/ct/service/entity/ErpCtDocumentBizModel.java",
+     "line": 248
+    },
+    {
+     "symbol": "app.erp.ct.service.entity.ErpCtDocumentBizModel.requireDocument",
+     "file": "module-contract/erp-ct-service/src/main/java/app/erp/ct/service/entity/ErpCtDocumentBizModel.java",
+     "line": 564
+    },
+    {
+     "symbol": "app.erp.contract.dao.entity._gen._ErpCtDocument.setOcrStatus",
+     "file": "module-contract/erp-ct-dao/src/main/java/app/erp/contract/dao/entity/_gen/_ErpCtDocument.java",
+     "line": 1178
+    },
+    {
+     "symbol": "app.erp.contract.dao.entity._gen._ErpCtDocument.getDocName",
+     "file": "module-contract/erp-ct-dao/src/main/java/app/erp/contract/dao/entity/_gen/_ErpCtDocument.java",
+     "line": 1037
+    }
+   ]
+  },
+  {
+   "seq": 16,
+   "check": "PROC-01",
+   "subject": "app.erp.ct.service.entity.ErpCtDocumentBizModel.submitOcrText",
+   "verdict": "confirm-defect",
+   "reason": "submitOcrText(@BizMutation:276) 无共享组件帧，内联多步：requireDocument+checkOcrNotProcessing(:281,:490)+setOcrText/setStatus+rebuildFullTextSearch(:284,:419 内联私有 helper)+updateEntity，按 ≥3 步规则确认偏差。",
+   "evidenceHead": [
+    {
+     "symbol": "app.erp.ct.service.entity.ErpCtDocumentBizModel.submitOcrText",
+     "file": "module-contract/erp-ct-service/src/main/java/app/erp/ct/service/entity/ErpCtDocumentBizModel.java",
+     "line": 275
+    },
+    {
+     "symbol": "app.erp.ct.service.entity.ErpCtDocumentBizModel.requireDocument",
+     "file": "module-contract/erp-ct-service/src/main/java/app/erp/ct/service/entity/ErpCtDocumentBizModel.java",
+     "line": 564
+    },
+    {
+     "symbol": "app.erp.contract.dao.entity._gen._ErpCtDocument.setOcrStatus",
+     "file": "module-contract/erp-ct-dao/src/main/java/app/erp/contract/dao/entity/_gen/_ErpCtDocument.java",
+     "line": 1178
+    },
+    {
+     "symbol": "app.erp.ct.service.entity.ErpCtDocumentBizModel.checkOcrNotProcessing",
+     "file": "module-contract/erp-ct-service/src/main/java/app/erp/ct/service/entity/ErpCtDocumentBizModel.java",
+     "line": 490
+    }
+   ]
+  },
+  {
+   "seq": 17,
+   "check": "PROC-01",
+   "subject": "app.erp.ct.service.entity.ErpCtRebateAgreementBizModel.activate",
+   "verdict": "confirm-defect",
+   "reason": "activate(@BizMutation :89) 变更编排直接写在 BizModel（requireAgreement+assertCanActivate+生效日校验+setStatus(ACTIVE)+updateEntity :92-101），未委托专用 ActivateProcessor；对照同文件 runAccrual 已走 RunAccrualProcessor 委托模式。SM.assertCanActivate 仅守卫非编排，注册表无 ErpCtRebateAgreement 条目。",
+   "evidenceHead": [
+    {
+     "symbol": "app.erp.ct.service.entity.ErpCtRebateAgreementBizModel.activate",
+     "file": "module-contract/erp-ct-service/src/main/java/app/erp/ct/service/entity/ErpCtRebateAgreementBizModel.java",
+     "line": 88
+    },
+    {
+     "symbol": "app.erp.contract.dao.entity._gen._ErpCtRebateAgreement.getStartDate",
+     "file": "module-contract/erp-ct-dao/src/main/java/app/erp/contract/dao/entity/_gen/_ErpCtRebateAgreement.java",
+     "line": 914
+    },
+    {
+     "symbol": "app.erp.contract.dao.entity._gen._ErpCtRebateAgreement.getStartDate",
+     "file": "module-contract/erp-ct-dao/src/main/java/app/erp/contract/dao/entity/_gen/_ErpCtRebateAgreement.java",
+     "line": 914
+    },
+    {
+     "symbol": "app.erp.contract.dao.entity._gen._ErpCtRebateAgreement.getStatus",
+     "file": "module-contract/erp-ct-dao/src/main/java/app/erp/contract/dao/entity/_gen/_ErpCtRebateAgreement.java",
+     "line": 971
+    }
+   ]
+  },
+  {
+   "seq": 18,
+   "check": "PROC-01",
+   "subject": "app.erp.fin.service.entity.ErpFinEmployeeAdvanceBizModel.cashRepay",
+   "verdict": "exempt-register",
+   "reason": "cashRepay(@BizMutation:66) 委托 EmployeeAdvancePostingDispatcher.postCashRepay(:102→Dispatcher:95，组装 EMPLOYEE_ADVANCE_SETTLE PostingEvent→FinPostingExecutor)。规则3禁 *Dispatcher，但该 dispatcher 为共享财务过账基础设施（postSettle/reverseSettle/postCashRepay 共用 executor），同形于 R6.9 §Engine 豁免先例（§Engine 仅登记 ErpFinPostingProcessor）；未登记，建议人工按 §Engine 模式补登记。",
+   "evidenceHead": [
+    {
+     "symbol": "app.erp.fin.service.entity.ErpFinEmployeeAdvanceBizModel.cashRepay",
+     "file": "module-finance/erp-fin-service/src/main/java/app/erp/fin/service/entity/ErpFinEmployeeAdvanceBizModel.java",
+     "line": 65
+    },
+    {
+     "symbol": "app.erp.fin.service.entity.ErpFinEmployeeAdvanceBizModel.nz",
+     "file": "module-finance/erp-fin-service/src/main/java/app/erp/fin/service/entity/ErpFinEmployeeAdvanceBizModel.java",
+     "line": 189
+    },
+    {
+     "symbol": "app.erp.fin.dao.entity._gen._ErpFinEmployeeAdvance.getApproveStatus",
+     "file": "module-finance/erp-fin-dao/src/main/java/app/erp/fin/dao/entity/_gen/_ErpFinEmployeeAdvance.java",
+     "line": 1230
+    },
+    {
+     "symbol": "app.erp.fin.service.entity.ErpFinEmployeeAdvanceBizModel.nz",
+     "file": "module-finance/erp-fin-service/src/main/java/app/erp/fin/service/entity/ErpFinEmployeeAdvanceBizModel.java",
+     "line": 189
+    }
+   ]
+  },
+  {
+   "seq": 19,
+   "check": "PROC-01",
+   "subject": "app.erp.fin.service.entity.ErpFinEmployeeAdvanceBizModel.reverseCashRepay",
+   "verdict": "exempt-register",
+   "reason": "reverseCashRepay(@BizMutation:121) 委托 reverseSettle(:139→Dispatcher:84→executor.reverse)，共享过账基础设施同上；未登记，建议人工按 §Engine 模式补登记。",
+   "evidenceHead": [
+    {
+     "symbol": "app.erp.fin.service.entity.ErpFinEmployeeAdvanceBizModel.reverseCashRepay",
+     "file": "module-finance/erp-fin-service/src/main/java/app/erp/fin/service/entity/ErpFinEmployeeAdvanceBizModel.java",
+     "line": 120
+    },
+    {
+     "symbol": "app.erp.fin.dao.entity._gen._ErpFinEmployeeAdvance.getOutstandingAmount",
+     "file": "module-finance/erp-fin-dao/src/main/java/app/erp/fin/dao/entity/_gen/_ErpFinEmployeeAdvance.java",
+     "line": 1173
+    },
+    {
+     "symbol": "app.erp.fin.service.entity.ErpFinEmployeeAdvanceBizModel.nz",
+     "file": "module-finance/erp-fin-service/src/main/java/app/erp/fin/service/entity/ErpFinEmployeeAdvanceBizModel.java",
+     "line": 189
+    },
+    {
+     "symbol": "app.erp.fin.dao.entity._gen._ErpFinEmployeeAdvance.setOutstandingAmount",
+     "file": "module-finance/erp-fin-dao/src/main/java/app/erp/fin/dao/entity/_gen/_ErpFinEmployeeAdvance.java",
+     "line": 1181
+    }
+   ]
+  },
+  {
+   "seq": 20,
+   "check": "PROC-01",
+   "subject": "app.erp.inv.service.entity.ErpInvStockTakeLineBizModel.scanSave",
+   "verdict": "confirm-defect",
+   "reason": "scanSave(@BizMutation:67) 单 mutation 内联 ≥6 步多实体操作：盘点单定位(:86)+跨域 SKU 解析(:106)+跨域库位/仓库归属校验(:116)+库存余额读取(:136)+行实体构建与数量计算(:140)+saveEntity 落库(:151)+nextLineNo max+1(:155)，涉 5 实体 2 跨域。无 ScanSaveProcessor，注册表 inventory 段仅登记 ErpInvStockTake 单步翻转，不符豁免形态。应拆 ErpInvStockTakeLineScanSaveProcessor。",
+   "evidenceHead": [
+    {
+     "symbol": "app.erp.inv.service.entity.ErpInvStockTakeLineBizModel.scanSave",
+     "file": "module-inventory/erp-inv-service/src/main/java/app/erp/inv/service/entity/ErpInvStockTakeLineBizModel.java",
+     "line": 67
+    },
+    {
+     "symbol": "app.erp.md.dao.entity._gen._ErpMdLocation.setCode",
+     "file": "module-master-data/erp-md-dao/src/main/java/app/erp/md/dao/entity/_gen/_ErpMdLocation.java",
+     "line": 554
+    },
+    {
+     "symbol": "app.erp.inv.dao.entity._gen._ErpInvStockTakeLine.setUoMId",
+     "file": "module-inventory/erp-inv-dao/src/main/java/app/erp/inv/dao/entity/_gen/_ErpInvStockTakeLine.java",
+     "line": 860
+    },
+    {
+     "symbol": "app.erp.inv.dao.entity._gen._ErpInvStockTake.getWarehouseId",
+     "file": "module-inventory/erp-inv-dao/src/main/java/app/erp/inv/dao/entity/_gen/_ErpInvStockTake.java",
+     "line": 786
+    }
+   ]
+  },
+  {
+   "seq": 21,
+   "check": "PROC-01",
+   "subject": "app.erp.sal.service.entity.ErpSalOrderBizModel.applyPricingRules",
+   "verdict": "confirm-defect",
+   "reason": "applyPricingRules 本身即 @BizMutation(:138-139)，委托 ErpSalPricingRuleEngine.evaluate(:152→Engine:56)，且 BizModel 内联 persistPricingResult(:187-208, for 循环 saveEntity/updateEntity+金额重算持久化)，违反规则3/4/5。无专用 Processor，注册表零命中。注：引擎为纯计算可复用基础设施可考虑比照 §Engine 走人工豁免，但即便引擎豁免，持久化编排仍须拆 Processor，缺陷定性不变。",
+   "evidenceHead": [
+    {
+     "symbol": "app.erp.sal.service.entity.ErpSalOrderBizModel.applyPricingRules",
+     "file": "module-sales/erp-sal-service/src/main/java/app/erp/sal/service/entity/ErpSalOrderBizModel.java",
+     "line": 138
+    },
+    {
+     "symbol": "app.erp.sal.service.entity.ErpSalOrderBizModel.persistPricingResult",
+     "file": "module-sales/erp-sal-service/src/main/java/app/erp/sal/service/entity/ErpSalOrderBizModel.java",
+     "line": 187
+    },
+    {
+     "symbol": "app.erp.sal.dao.entity._gen._ErpSalOrder.getCustomerId",
+     "file": "module-sales/erp-sal-dao/src/main/java/app/erp/sal/dao/entity/_gen/_ErpSalOrder.java",
+     "line": 1341
+    },
+    {
+     "symbol": "app.erp.sal.service.entity.ErpSalOrderBizModel.loadOrderLines",
+     "file": "module-sales/erp-sal-service/src/main/java/app/erp/sal/service/entity/ErpSalOrderBizModel.java",
+     "line": 163
+    }
+   ]
+  },
+  {
+   "seq": 22,
+   "check": "PROC-03",
+   "subject": "app.erp.crm.service.entity.ErpCrmLeadBizModel.assignLead",
+   "verdict": "confirm-defect",
+   "reason": "PROC-03 镜像同 subject 的 PROC-01 裁决：assignLead(@BizMutation CrmLeadBizModel:145-146) 将变异核心编排（规则排序/条件匹配/ROUND_ROBIN|LOAD_BALANCED 挑人/MANUAL 降级）整体委托共享 TerritoryAssignmentEngine.assign（:150→Engine:48）；同文件 cancel/moveStage 均已走专用 *Processor，assignLead 无 ErpCrmLeadAssignLeadProcessor 且注册表零命中（grep assignLead 无匹配）。引擎承载的是区域分配变异路径全部决策而非通用共享计算，构成未豁免 Engine 委托缺陷。（PROC-03 证据行在 HEAD 逐行核实成立，与 PROC-01 判定一致。）",
+   "evidenceHead": [
+    {
+     "symbol": "app.erp.crm.service.entity.ErpCrmLeadBizModel.assignLead",
+     "file": "module-crm/erp-crm-service/src/main/java/app/erp/crm/service/entity/ErpCrmLeadBizModel.java",
+     "line": 144
+    },
+    {
+     "symbol": "TerritoryAssignmentEngine.assign",
+     "file": "module-crm/erp-crm-service/src/main/java/app/erp/crm/service/support/TerritoryAssignmentEngine.java",
+     "line": 48
+    }
+   ]
+  },
+  {
+   "seq": 23,
+   "check": "PROC-03",
+   "subject": "app.erp.ct.service.entity.ErpCtApprovalRecordBizModel.reject",
+   "verdict": "exempt-register",
+   "reason": "PROC-03 镜像同 subject 的 PROC-01 裁决：reject(:76) 状态翻转+审计字段+notifyRejected/notifyLocked 均在 BizModel 内；唯一引擎调用 rejectedCount(Engine:191) 用于超限判断，同时被 guardNotLocked(:186) 三 mutation 共用守卫消费，属共享派生计算。未登记豁免，建议人工登记。（PROC-03 证据行在 HEAD 逐行核实成立，与 PROC-01 判定一致。）",
+   "evidenceHead": [
+    {
+     "symbol": "app.erp.ct.service.entity.ErpCtApprovalRecordBizModel.reject",
+     "file": "module-contract/erp-ct-service/src/main/java/app/erp/ct/service/entity/ErpCtApprovalRecordBizModel.java",
+     "line": 74
+    },
+    {
+     "symbol": "ErpCtApprovalWorkflowEngine.rejectedCount",
+     "file": "module-contract/erp-ct-service/src/main/java/app/erp/ct/service/approval/ErpCtApprovalWorkflowEngine.java",
+     "line": 191
+    }
+   ]
+  },
+  {
+   "seq": 24,
+   "check": "PROC-03",
+   "subject": "app.erp.ct.service.entity.ErpCtApprovalRecordBizModel.resubmit",
+   "verdict": "exempt-register",
+   "reason": "PROC-03 镜像同 subject 的 PROC-01 裁决：resubmit(:100) 状态校验/D7 追加行循环(newResubmitRecord:221+saveEntity)/notifyTask:245 均在 BizModel；引擎调用 latestRejected:206/matchByAmount:110/resolveApproverId 皆为共享计算（matchByAmount 同时服务 submit 后 generateRecords）。记录写入未进引擎，无 mutation 专属编排外溢。建议豁免登记（未登记）。（PROC-03 证据行在 HEAD 逐行核实成立，与 PROC-01 判定一致。）",
+   "evidenceHead": [
+    {
+     "symbol": "app.erp.ct.service.entity.ErpCtApprovalRecordBizModel.resubmit",
+     "file": "module-contract/erp-ct-service/src/main/java/app/erp/ct/service/entity/ErpCtApprovalRecordBizModel.java",
+     "line": 98
+    },
+    {
+     "symbol": "ErpCtApprovalWorkflowEngine.latestRejected",
+     "file": "module-contract/erp-ct-service/src/main/java/app/erp/ct/service/approval/ErpCtApprovalWorkflowEngine.java",
+     "line": 206
+    }
+   ]
+  },
+  {
+   "seq": 25,
+   "check": "PROC-03",
+   "subject": "app.erp.ct.service.entity.ErpCtApprovalRecordBizModel.resubmit",
+   "verdict": "exempt-register",
+   "reason": "PROC-03 镜像同 subject 的 PROC-01 裁决：resubmit(:100) 状态校验/D7 追加行循环(newResubmitRecord:221+saveEntity)/notifyTask:245 均在 BizModel；引擎调用 latestRejected:206/matchByAmount:110/resolveApproverId 皆为共享计算（matchByAmount 同时服务 submit 后 generateRecords）。记录写入未进引擎，无 mutation 专属编排外溢。建议豁免登记（未登记）。（PROC-03 证据行在 HEAD 逐行核实成立，与 PROC-01 判定一致。）",
+   "evidenceHead": [
+    {
+     "symbol": "app.erp.ct.service.entity.ErpCtApprovalRecordBizModel.resubmit",
+     "file": "module-contract/erp-ct-service/src/main/java/app/erp/ct/service/entity/ErpCtApprovalRecordBizModel.java",
+     "line": 98
+    },
+    {
+     "symbol": "ErpCtApprovalWorkflowEngine.matchByAmount",
+     "file": "module-contract/erp-ct-service/src/main/java/app/erp/ct/service/approval/ErpCtApprovalWorkflowEngine.java",
+     "line": 110
+    }
+   ]
+  },
+  {
+   "seq": 26,
+   "check": "PROC-03",
+   "subject": "app.erp.ct.service.entity.ErpCtDocumentBizModel.startOcr",
+   "verdict": "exempt-register",
+   "reason": "PROC-03 镜像同 subject 的 PROC-01 裁决：startOcr(@BizMutation:249) 偏差实体存在（状态机多次写+rebuildFullTextSearch），但其引擎委派属可插拔 SPI 共享基础设施：ErpCtOcrEngineRegistry.getEngine(:49) 按 config 派发 IErpCtOcrEngine.recognize(:33, manual/tesseract/cloud-ocr 多实现)，符合豁免注册条件，建议人工登记引擎委派豁免。注意：仅引擎委派部分可豁免，状态机多次写编排本身仍须按 PROC-01 拆 Processor。（PROC-03 证据行在 HEAD 逐行核实成立，与 PROC-01 判定一致。）",
+   "evidenceHead": [
+    {
+     "symbol": "app.erp.ct.service.entity.ErpCtDocumentBizModel.startOcr",
+     "file": "module-contract/erp-ct-service/src/main/java/app/erp/ct/service/entity/ErpCtDocumentBizModel.java",
+     "line": 248
+    },
+    {
+     "symbol": "ErpCtOcrEngineRegistry.getEngine",
+     "file": "module-contract/erp-ct-service/src/main/java/app/erp/ct/service/spi/ErpCtOcrEngineRegistry.java",
+     "line": 49
+    }
+   ]
+  },
+  {
+   "seq": 27,
+   "check": "PROC-03",
+   "subject": "app.erp.ct.service.entity.ErpCtDocumentBizModel.startOcr",
+   "verdict": "exempt-register",
+   "reason": "PROC-03 镜像同 subject 的 PROC-01 裁决：startOcr(@BizMutation:249) 偏差实体存在（状态机多次写+rebuildFullTextSearch），但其引擎委派属可插拔 SPI 共享基础设施：ErpCtOcrEngineRegistry.getEngine(:49) 按 config 派发 IErpCtOcrEngine.recognize(:33, manual/tesseract/cloud-ocr 多实现)，符合豁免注册条件，建议人工登记引擎委派豁免。注意：仅引擎委派部分可豁免，状态机多次写编排本身仍须按 PROC-01 拆 Processor。（PROC-03 证据行在 HEAD 逐行核实成立，与 PROC-01 判定一致。）",
+   "evidenceHead": [
+    {
+     "symbol": "app.erp.ct.service.entity.ErpCtDocumentBizModel.startOcr",
+     "file": "module-contract/erp-ct-service/src/main/java/app/erp/ct/service/entity/ErpCtDocumentBizModel.java",
+     "line": 248
+    },
+    {
+     "symbol": "IErpCtOcrEngine.recognize",
+     "file": "module-contract/erp-ct-service/src/main/java/app/erp/ct/service/spi/IErpCtOcrEngine.java",
+     "line": 33
+    }
+   ]
+  },
+  {
+   "seq": 28,
+   "check": "PROC-03",
+   "subject": "app.erp.fin.service.entity.ErpFinEmployeeAdvanceBizModel.cashRepay",
+   "verdict": "exempt-register",
+   "reason": "PROC-03 镜像同 subject 的 PROC-01 裁决：cashRepay(@BizMutation:66) 委托 EmployeeAdvancePostingDispatcher.postCashRepay(:102→Dispatcher:95，组装 EMPLOYEE_ADVANCE_SETTLE PostingEvent→FinPostingExecutor)。规则3禁 *Dispatcher，但该 dispatcher 为共享财务过账基础设施（postSettle/reverseSettle/postCashRepay 共用 executor），同形于 R6.9 §Engine 豁免先例（§Engine 仅登记 ErpFinPostingProcessor）；未登记，建议人工按 §Engine 模式补登记。（PROC-03 证据行在 HEAD 逐行核实成立，与 PROC-01 判定一致。）",
+   "evidenceHead": [
+    {
+     "symbol": "app.erp.fin.service.entity.ErpFinEmployeeAdvanceBizModel.cashRepay",
+     "file": "module-finance/erp-fin-service/src/main/java/app/erp/fin/service/entity/ErpFinEmployeeAdvanceBizModel.java",
+     "line": 65
+    },
+    {
+     "symbol": "EmployeeAdvancePostingDispatcher.postCashRepay",
+     "file": "module-finance/erp-fin-service/src/main/java/app/erp/fin/service/posting/EmployeeAdvancePostingDispatcher.java",
+     "line": 95
+    }
+   ]
+  },
+  {
+   "seq": 29,
+   "check": "PROC-03",
+   "subject": "app.erp.fin.service.entity.ErpFinEmployeeAdvanceBizModel.reverseCashRepay",
+   "verdict": "exempt-register",
+   "reason": "PROC-03 镜像同 subject 的 PROC-01 裁决：reverseCashRepay(@BizMutation:121) 委托 reverseSettle(:139→Dispatcher:84→executor.reverse)，共享过账基础设施同上；未登记，建议人工按 §Engine 模式补登记。（PROC-03 证据行在 HEAD 逐行核实成立，与 PROC-01 判定一致。）",
+   "evidenceHead": [
+    {
+     "symbol": "app.erp.fin.service.entity.ErpFinEmployeeAdvanceBizModel.reverseCashRepay",
+     "file": "module-finance/erp-fin-service/src/main/java/app/erp/fin/service/entity/ErpFinEmployeeAdvanceBizModel.java",
+     "line": 120
+    },
+    {
+     "symbol": "EmployeeAdvancePostingDispatcher.reverseSettle",
+     "file": "module-finance/erp-fin-service/src/main/java/app/erp/fin/service/posting/EmployeeAdvancePostingDispatcher.java",
+     "line": 84
+    }
+   ]
+  },
+  {
+   "seq": 30,
+   "check": "PROC-03",
+   "subject": "app.erp.sal.service.entity.ErpSalOrderBizModel.applyPricingRules",
+   "verdict": "confirm-defect",
+   "reason": "PROC-03 镜像同 subject 的 PROC-01 裁决：applyPricingRules 本身即 @BizMutation(:138-139)，委托 ErpSalPricingRuleEngine.evaluate(:152→Engine:56)，且 BizModel 内联 persistPricingResult(:187-208, for 循环 saveEntity/updateEntity+金额重算持久化)，违反规则3/4/5。无专用 Processor，注册表零命中。注：引擎为纯计算可复用基础设施可考虑比照 §Engine 走人工豁免，但即便引擎豁免，持久化编排仍须拆 Processor，缺陷定性不变。（PROC-03 证据行在 HEAD 逐行核实成立，与 PROC-01 判定一致。）",
+   "evidenceHead": [
+    {
+     "symbol": "app.erp.sal.service.entity.ErpSalOrderBizModel.applyPricingRules",
+     "file": "module-sales/erp-sal-service/src/main/java/app/erp/sal/service/entity/ErpSalOrderBizModel.java",
+     "line": 138
+    },
+    {
+     "symbol": "ErpSalPricingRuleEngine.evaluate",
+     "file": "module-sales/erp-sal-service/src/main/java/app/erp/sal/service/support/ErpSalPricingRuleEngine.java",
+     "line": 56
+    }
+   ]
+  }
+ ]
+}

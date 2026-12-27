@@ -1,0 +1,220 @@
+package app.erp.sal.service.processor;
+
+import app.erp.md.biz.IErpMdMaterialSkuBiz;
+import app.erp.md.biz.IErpMdPartnerBiz;
+import app.erp.md.dao.dto.PriceValidationResult;
+import app.erp.md.dao.entity.ErpMdMaterial;
+import app.erp.md.dao.entity.ErpMdPartner;
+import app.erp.sal.dao.entity.ErpSalOrder;
+import app.erp.sal.dao.entity.ErpSalOrderLine;
+import app.erp.sal.dao.entity.ErpSalPricingRule;
+import app.erp.sal.service.support.ErpSalPricingRuleEngine;
+import io.nop.api.core.annotations.core.Name;
+import io.nop.api.core.beans.query.QueryBean;
+import io.nop.core.context.IServiceContext;
+import io.nop.dao.api.IDaoProvider;
+import io.nop.dao.api.IEntityDao;
+import jakarta.inject.Inject;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+import java.math.BigDecimal;
+import java.math.RoundingMode;
+import java.util.ArrayList;
+import java.util.List;
+
+import static io.nop.api.core.beans.FilterBeans.eq;
+
+/**
+ * ErpSalOrder applyPricingRules per-mutation Processor（processor-extension-pattern 每 mutation 一 Processor，
+ * plan 2026-12-28-1-proc01 Batch D）。
+ * 自包含 UC-SAL-11 促销规则应用编排：加载订单行 → 解析客户分组 → 取激活规则 →
+ * {@link ErpSalPricingRuleEngine#evaluate} 评估 → 持久化促销结果（行折扣改写 + 赠品行追加 +
+ * 头合计重算 + 最低价校验）。自 {@code ErpSalOrderBizModel.applyPricingRules} 纯代码迁出，行为等价。
+ */
+public class ErpSalOrderApplyPricingRulesProcessor {
+
+    private static final Logger LOG = LoggerFactory.getLogger(ErpSalOrderApplyPricingRulesProcessor.class);
+
+    @Inject
+    IDaoProvider daoProvider;
+
+    @Inject
+    ErpSalPricingRuleEngine pricingRuleEngine;
+
+    @Inject
+    IErpMdPartnerBiz mdPartnerBiz;
+
+    @Inject
+    IErpMdMaterialSkuBiz mdMaterialSkuBiz;
+
+    public void applyPricingRules(@Name("orderId") String orderId, IServiceContext context) {
+        ErpSalOrder order = daoProvider.daoFor(ErpSalOrder.class).getEntityById(orderId);
+        if (order == null) {
+            return;
+        }
+        List<ErpSalOrderLine> lines = loadOrderLines(order);
+        if (lines.isEmpty()) {
+            return;
+        }
+        String customerGroup = resolveCustomerGroup(order.getCustomerId(), context);
+        List<ErpSalPricingRule> activeRules = findActiveRules(context);
+
+        ErpSalPricingRuleEngine.EvaluationResult result =
+                pricingRuleEngine.evaluate(order, lines, customerGroup, activeRules);
+
+        persistPricingResult(order, result, context);
+    }
+
+    /**
+     * 通过 ORM to-many 关系 {@code ErpSalOrder.lines} 加载行（懒加载，复用主实体 session）。
+     * 取代 {@code daoProvider.daoFor(ErpSalOrderLine.class).findAllByQuery(eq("orderId", ...))}——
+     * 关系已在 {@code app-erp-sales.orm.xml} 声明，无需重复查询。
+     */
+    protected List<ErpSalOrderLine> loadOrderLines(ErpSalOrder order) {
+        return new ArrayList<>(order.getLines());
+    }
+
+    protected String resolveCustomerGroup(String partnerId, IServiceContext context) {
+        if (partnerId == null) {
+            return null;
+        }
+        ErpMdPartner partner = mdPartnerBiz.findById(partnerId, context);
+        return partner == null ? null : partner.getCustomerGroup();
+    }
+
+    protected List<ErpSalPricingRule> findActiveRules(IServiceContext context) {
+        IEntityDao<ErpSalPricingRule> ruleDao = daoProvider.daoFor(ErpSalPricingRule.class);
+        QueryBean q = new QueryBean();
+        q.addFilter(eq("isActive", Boolean.TRUE));
+        return new ArrayList<>(ruleDao.findAllByQuery(q));
+    }
+
+    /**
+     * 持久化促销结果：更新订单行折扣 + 追加赠品行 + 重算订单头合计。
+     * RC-R1.79 优先级语义：引用合同行（ctContractLineId 非空）的行跳过促销改写——
+     * 显式合同行引用（CT_VOLUME_DISCOUNT）优先于促销/目录价，促销引擎不叠加折扣。
+     */
+    protected void persistPricingResult(ErpSalOrder order,
+                                         ErpSalPricingRuleEngine.EvaluationResult result,
+                                         IServiceContext context) {
+        IEntityDao<ErpSalOrderLine> lineDao = daoProvider.daoFor(ErpSalOrderLine.class);
+        int lineNo = nextLineNo(result.getModifiedLines());
+        for (ErpSalOrderLine line : result.getModifiedLines()) {
+            if (line.getCtContractLineId() != null) {
+                continue;
+            }
+            recomputeLineAmount(line);
+            if (line.getId() == null) {
+                line.setOrderId(order.getId());
+                line.setLineNo(lineNo++);
+                lineDao.saveEntity(line);
+            } else {
+                lineDao.updateEntity(line);
+            }
+        }
+        recomputeOrderTotals(order, result.getModifiedLines(), result.getOrderDiscountAmount());
+        validatePromotionPrices(order, result.getModifiedLines(), context);
+        daoProvider.daoFor(ErpSalOrder.class).updateEntity(order);
+    }
+
+    protected int nextLineNo(List<ErpSalOrderLine> lines) {
+        int max = 0;
+        for (ErpSalOrderLine line : lines) {
+            if (line.getId() != null && line.getLineNo() != null && line.getLineNo() > max) {
+                max = line.getLineNo();
+            }
+        }
+        return max + 1;
+    }
+
+    protected void recomputeLineAmount(ErpSalOrderLine line) {
+        BigDecimal unitPrice = nullSafe(line.getUnitPrice());
+        BigDecimal qty = nullSafe(line.getQuantity());
+        BigDecimal gross = unitPrice.multiply(qty);
+        BigDecimal discountAmt = nullSafe(line.getDiscountAmount());
+        BigDecimal net = gross.subtract(discountAmt).max(BigDecimal.ZERO);
+        net = net.setScale(4, RoundingMode.HALF_UP);
+        line.setAmount(net);
+        // 价税分离（L1 公式：税额 = 折扣后金额 / (1 + 税率) × 税率；P1-RC-022）
+        BigDecimal taxRate = nullSafe(line.getTaxRate());
+        BigDecimal taxAmount;
+        if (taxRate.signum() == 0) {
+            taxAmount = BigDecimal.ZERO;
+        } else {
+            BigDecimal rate = taxRate.divide(BigDecimal.valueOf(100), 6, RoundingMode.HALF_UP);
+            taxAmount = net.multiply(rate).divide(BigDecimal.ONE.add(rate), 4, RoundingMode.HALF_UP);
+        }
+        line.setTaxAmount(taxAmount);
+        line.setAmountWithTax(net.add(taxAmount).setScale(4, RoundingMode.HALF_UP));
+    }
+
+    protected void recomputeOrderTotals(ErpSalOrder order, List<ErpSalOrderLine> lines,
+                                        BigDecimal promotionDiscount) {
+        BigDecimal totalAmount = BigDecimal.ZERO;
+        BigDecimal totalTaxAmount = BigDecimal.ZERO;
+        for (ErpSalOrderLine line : lines) {
+            totalAmount = totalAmount.add(nullSafe(line.getAmount()));
+            totalTaxAmount = totalTaxAmount.add(nullSafe(line.getTaxAmount()));
+        }
+        BigDecimal promotionDisc = nullSafe(promotionDiscount);
+        if (promotionDisc.signum() > 0) {
+            totalAmount = totalAmount.subtract(promotionDisc).max(BigDecimal.ZERO);
+            order.setDiscountAmount(promotionDisc);
+        }
+        order.setTotalAmount(totalAmount.setScale(4, RoundingMode.HALF_UP));
+        order.setTotalTaxAmount(totalTaxAmount.setScale(4, RoundingMode.HALF_UP));
+        order.setTotalAmountWithTax(totalAmount.add(totalTaxAmount).setScale(4, RoundingMode.HALF_UP));
+    }
+
+    protected BigDecimal nullSafe(BigDecimal v) {
+        return v == null ? BigDecimal.ZERO : v;
+    }
+
+    // ---------- 促销最低价校验（P1-RC-021，复用 master-data validatePrice 三级语义） ----------
+
+    /**
+     * 促销结果落地后逐行触发最低价校验（UC-SAL-11 ⑥）。复用 master-data
+     * {@link IErpMdMaterialSkuBiz#validatePrice} 的 OFF/WARN/HARD 三级语义：
+     * OFF 放行 / WARN 放行带 LOG.warn / HARD 抛 {@code ERR_PRICE_BELOW_MIN} propagate
+     * （整个 @BizMutation 事务回滚，促销变更不落库）。
+     *
+     * <p>赠品行（{@code amount==0}）显式跳过——L1 UC-SAL-08 要求赠品可成功生成（单价 0 语义），
+     * HARD 级别下不排除将整体拒绝含赠品的促销（相对基线行为回归）。
+     */
+    protected void validatePromotionPrices(ErpSalOrder order, List<ErpSalOrderLine> lines,
+                                           IServiceContext context) {
+        for (ErpSalOrderLine line : lines) {
+            String skuId = line.getSkuId();
+            if (skuId == null) {
+                continue;
+            }
+            // 赠品行（amount==0）跳过
+            if (nullSafe(line.getAmount()).signum() == 0) {
+                continue;
+            }
+            BigDecimal qty = nullSafe(line.getQuantity());
+            if (qty.signum() == 0) {
+                continue;
+            }
+            // finalPrice = 促销后行净单价（amount/quantity，对齐「最终售价」字面）
+            BigDecimal finalPrice = line.getAmount().divide(qty, 4, RoundingMode.HALF_UP);
+            String materialCategoryId = resolveMaterialCategoryId(line);
+            PriceValidationResult vr = mdMaterialSkuBiz.validatePrice(
+                    skuId, finalPrice, materialCategoryId, context);
+            if (vr.isWarning()) {
+                LOG.warn("Sales order {} after promotion line skuId={} final price {} below floor price {} (price check level={} WARN released)",
+                        order.getCode(), skuId, finalPrice, vr.getMinPrice(), vr.getLevel());
+            }
+        }
+    }
+
+    /**
+     * 经 ORM 关系 {@code ErpSalOrderLine.material} 解析物料分类 ID，
+     * 供 {@code validatePrice} 按 MaterialCategory.priceValidationLevel 分派级别。
+     */
+    protected String resolveMaterialCategoryId(ErpSalOrderLine line) {
+        ErpMdMaterial material = line.getMaterial();
+        return material == null ? null : material.getCategoryId();
+    }
+}
