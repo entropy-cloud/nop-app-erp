@@ -52,6 +52,13 @@ SPEC_ARGS=("$@")
 HAS_TIMEOUT=0
 for a in "${SPEC_ARGS[@]}"; do [[ "$a" == "--timeout" ]] && HAS_TIMEOUT=1; done
 if [[ $HAS_TIMEOUT -eq 0 ]]; then SPEC_ARGS=(--timeout 300000 "${SPEC_ARGS[@]}"); fi
+# 内核等待上限：runner 现默认注入 __FLUX_DEVTOOLS__（内核快速就绪，等待通常 <1s 即退出）；
+# 但对无内核页（内核 JAR 缺失/加载失败），15s 缺省等待是纯浪费 —— ERP 侧默认钳到 500ms。
+# 覆盖：FLUX_TEST_WAIT_KERNEL_MS=15000（恢复平台缺省）或显式传 --wait-for-kernel-ms。
+KERNEL_WAIT="${FLUX_TEST_WAIT_KERNEL_MS:-500}"
+HAS_KERNEL_WAIT=0
+for a in "${SPEC_ARGS[@]}"; do [[ "$a" == "--wait-for-kernel-ms" ]] && HAS_KERNEL_WAIT=1; done
+if [[ $HAS_KERNEL_WAIT -eq 0 ]]; then SPEC_ARGS=(--wait-for-kernel-ms "$KERNEL_WAIT" "${SPEC_ARGS[@]}"); fi
 if [[ ${#SPEC_ARGS[@]} -eq 1 ]]; then
   SPEC_ARGS+=(--dir "$REPO/tests/e2e/flux")
 else
