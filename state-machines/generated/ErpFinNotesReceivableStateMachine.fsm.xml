@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <!-- provenance: dynamic (erp-state-machine-guard-table/1 D.json sha256=53377e49cce23c6c116bc5c27f62f41e69ec1f2149645442ea22b250b5f742c4)；生成器 tools/extract-state-machines.mjs（D 驱动）；人工修订后请重跑校验 -->
-<state-machine initial="RECEIVED" stateProp="docStatus" stateValueType="string">
+<state-machine initial="RECEIVED" stateProp="status" stateValueType="string">
+  <var name="entity" type="ErpFinNotesReceivable" mandatory="true"/>
   <state id="COLLECTION_PENDING">
     <transition id="dishonor_COLLECTION_PENDING_to_DISHONORED" event="dishonor" target="DISHONORED"/>
     <transition id="honor_COLLECTION_PENDING_to_HONORED" event="honor" target="HONORED"/>

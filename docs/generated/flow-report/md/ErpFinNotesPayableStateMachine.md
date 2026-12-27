@@ -5,7 +5,7 @@
 
 - 来源：机械抽取（generated）
 - 文件：`state-machines/generated/ErpFinNotesPayableStateMachine.fsm.xml`
-- initial：`ISSUED` · stateProp：`docStatus`（string）
+- initial：`ISSUED` · stateProp：`status`（string）
 - 状态 4 · 迁移 4
 
 ## 状态表

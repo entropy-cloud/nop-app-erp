@@ -5,7 +5,7 @@
 
 - 来源：机械抽取（generated）
 - 文件：`state-machines/generated/ErpB2bAsnStateMachine.fsm.xml`
-- initial：`RECEIVED` · stateProp：`docStatus`（string）
+- initial：`RECEIVED` · stateProp：`status`（string）
 - 状态 3 · 迁移 2
 
 ## 状态表

@@ -5,7 +5,7 @@
 
 - 来源：机械抽取（generated）
 - 文件：`state-machines/generated/ErpPrjTaskStateMachine.fsm.xml`
-- initial：`TODO` · stateProp：`docStatus`（string）
+- initial：`TODO` · stateProp：`status`（string）
 - 状态 4 · 迁移 4
 
 ## 状态表

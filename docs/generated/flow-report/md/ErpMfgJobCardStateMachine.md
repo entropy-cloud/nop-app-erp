@@ -5,7 +5,7 @@
 
 - 来源：机械抽取（generated）
 - 文件：`state-machines/generated/ErpMfgJobCardStateMachine.fsm.xml`
-- initial：`OPEN` · stateProp：`docStatus`（string）
+- initial：`OPEN` · stateProp：`status`（string）
 - 状态 6 · 迁移 9
 
 ## 状态表

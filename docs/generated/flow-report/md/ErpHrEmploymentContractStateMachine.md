@@ -5,7 +5,7 @@
 
 - 来源：机械抽取（generated）
 - 文件：`state-machines/generated/ErpHrEmploymentContractStateMachine.fsm.xml`
-- initial：`ACTIVE` · stateProp：`docStatus`（string）
+- initial：`ACTIVE` · stateProp：`status`（string）
 - 状态 3 · 迁移 4
 
 ## 状态表

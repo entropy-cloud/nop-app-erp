@@ -5,7 +5,7 @@
 
 - 来源：机械抽取（generated）
 - 文件：`state-machines/generated/ErpMntVisitStateMachine.fsm.xml`
-- initial：`DRAFT` · stateProp：`docStatus`（string）
+- initial：`DRAFT` · stateProp：`status`（string）
 - 状态 5 · 迁移 6
 
 ## 状态表

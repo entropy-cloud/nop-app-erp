@@ -5,7 +5,7 @@
 
 - 来源：机械抽取（generated）
 - 文件：`state-machines/generated/ErpPrjTimesheetStateMachine.fsm.xml`
-- initial：`UNSUBMITTED` · stateProp：`docStatus`（string）
+- initial：`UNSUBMITTED` · stateProp：`status`（string）
 - 状态 4 · 迁移 7
 
 ## 状态表

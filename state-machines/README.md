@@ -148,7 +148,7 @@
 
 ### ct-contract
 
-文件 `state-machines/ct-contract.fsm.xml` · initial `DRAFT` · stateProp `docStatus` · 6 状态 / 8 迁移
+文件 `state-machines/ct-contract.fsm.xml` · initial `DRAFT` · stateProp `status` · 6 状态 / 8 迁移
 
 | id | displayName | 标记 | 迁移（event → target） |
 |---|---|---|---|

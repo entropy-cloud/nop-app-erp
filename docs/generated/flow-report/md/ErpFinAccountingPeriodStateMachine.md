@@ -5,7 +5,7 @@
 
 - 来源：机械抽取（generated）
 - 文件：`state-machines/generated/ErpFinAccountingPeriodStateMachine.fsm.xml`
-- initial：`NEVER_OPENED` · stateProp：`docStatus`（string）
+- initial：`NEVER_OPENED` · stateProp：`status`（string）
 - 状态 5 · 迁移 6
 
 ## 状态表

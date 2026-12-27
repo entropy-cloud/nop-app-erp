@@ -5,7 +5,7 @@
 
 - 来源：机械抽取（generated）
 - 文件：`state-machines/generated/ErpCsTicketStateMachine.fsm.xml`
-- initial：`NEW` · stateProp：`docStatus`（string）
+- initial：`NEW` · stateProp：`status`（string）
 - 状态 6 · 迁移 9
 
 ## 状态表

@@ -3,7 +3,7 @@
      规则来源：docs/design/inventory/state-machine.md -->
 <state-machine initial="DRAFT" stateProp="docStatus" stateValueType="string"
                x:schema="/nop/schema/biz/state-machine.xdef">
-  <var name="entity" type="ErpInvMove" mandatory="true"/>
+  <var name="entity" type="ErpInvStockMove" mandatory="true"/>
   <var name="ctx" type="MoveContext" mandatory="true"/>
   <state id="DRAFT" displayName="草稿">
     <transition id="confirm_CONFIRMED" event="confirm" target="CONFIRMED">

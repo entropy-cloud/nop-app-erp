@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <!-- provenance: dynamic (erp-state-machine-guard-table/1 D.json sha256=53377e49cce23c6c116bc5c27f62f41e69ec1f2149645442ea22b250b5f742c4)；生成器 tools/extract-state-machines.mjs（D 驱动）；人工修订后请重跑校验 -->
-<state-machine initial="UNSUBMITTED" stateProp="docStatus" stateValueType="string">
+<state-machine initial="UNSUBMITTED" stateProp="approveStatus" stateValueType="string">
+  <var name="entity" type="ErpSalDelivery" mandatory="true"/>
   <state id="APPROVED" final="true">
     <description>终态；可逆终态（isTerminal=true 但存在出边）</description>
     <transition id="reverseApprove_APPROVED_to_REJECTED" event="reverseApprove" target="REJECTED"/>

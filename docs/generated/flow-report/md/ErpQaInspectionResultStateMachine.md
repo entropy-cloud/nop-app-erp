@@ -5,7 +5,7 @@
 
 - 来源：机械抽取（generated）
 - 文件：`state-machines/generated/ErpQaInspectionResultStateMachine.fsm.xml`
-- initial：`PENDING` · stateProp：`docStatus`（string）
+- initial：`PENDING` · stateProp：`result`（string）
 - 状态 4 · 迁移 5
 
 ## 状态表

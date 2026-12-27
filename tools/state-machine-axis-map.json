@@ -1,0 +1,646 @@
+{
+  "schema": "erp-state-machine-axis-map/1",
+  "authority": [
+    "Java StateMachine Bean Javadoc ({@code ErpXxx})",
+    "module-*/model/*.orm.xml (entity/column/ext:dict)",
+    "_vfs/dict/**/*.dict.yaml",
+    "_dump/nop-app/dict/wf/approve-status.dict.yaml (platform whitelist)",
+    "_tmp/guard-table/D.json statusDomain"
+  ],
+  "overrides": {
+    "ErpHrEmployeeStateMachine": "javadoc dotted axis ErpHrEmployee.employmentStatus; degenerate state machine (no transitions)",
+    "ErpPrjProjectSettlementDocumentStateMachine": "documented APPROVED dict-value drift (doApprove writes APPROVED, shared erp-prj/project-status has no APPROVED); 1 residual business ruling left untouched"
+  },
+  "entries": [
+    {
+      "bean": "ErpApsOperationOrderStateMachine",
+      "entity": "ErpApsOperationOrder",
+      "stateProp": "status",
+      "dict": "erp-aps/operation-order-status"
+    },
+    {
+      "bean": "ErpAstAssetCapitalizationApprovalStateMachine",
+      "entity": "ErpAstAssetCapitalization",
+      "stateProp": "approveStatus",
+      "dict": "wf/approve-status"
+    },
+    {
+      "bean": "ErpAstAssetCapitalizationDocumentStateMachine",
+      "entity": "ErpAstAssetCapitalization",
+      "stateProp": "docStatus",
+      "dict": "erp/doc-status"
+    },
+    {
+      "bean": "ErpAstAssetStateMachine",
+      "entity": "ErpAstAsset",
+      "stateProp": "status",
+      "dict": "erp-ast/asset-status"
+    },
+    {
+      "bean": "ErpAstDepreciationScheduleStateMachine",
+      "entity": "ErpAstDepreciationSchedule",
+      "stateProp": "status",
+      "dict": "erp-ast/depreciation-schedule-status"
+    },
+    {
+      "bean": "ErpAstDisposalApprovalStateMachine",
+      "entity": "ErpAstDisposal",
+      "stateProp": "approveStatus",
+      "dict": "wf/approve-status"
+    },
+    {
+      "bean": "ErpAstDisposalDocumentStateMachine",
+      "entity": "ErpAstDisposal",
+      "stateProp": "docStatus",
+      "dict": "erp/doc-status"
+    },
+    {
+      "bean": "ErpAstInventoryStateMachine",
+      "entity": "ErpAstInventory",
+      "stateProp": "status",
+      "dict": "erp-ast/inventory-status"
+    },
+    {
+      "bean": "ErpAstMaintenanceStateMachine",
+      "entity": "ErpAstMaintenance",
+      "stateProp": "status",
+      "dict": "erp-ast/maintenance-status"
+    },
+    {
+      "bean": "ErpAstMergeApprovalStateMachine",
+      "entity": "ErpAstMerge",
+      "stateProp": "approveStatus",
+      "dict": "wf/approve-status"
+    },
+    {
+      "bean": "ErpAstMergeDocumentStateMachine",
+      "entity": "ErpAstMerge",
+      "stateProp": "docStatus",
+      "dict": "erp/doc-status"
+    },
+    {
+      "bean": "ErpAstMovementApprovalStateMachine",
+      "entity": "ErpAstMovement",
+      "stateProp": "approveStatus",
+      "dict": "wf/approve-status"
+    },
+    {
+      "bean": "ErpAstMovementDocumentStateMachine",
+      "entity": "ErpAstMovement",
+      "stateProp": "docStatus",
+      "dict": "erp/doc-status"
+    },
+    {
+      "bean": "ErpAstSplitApprovalStateMachine",
+      "entity": "ErpAstSplit",
+      "stateProp": "approveStatus",
+      "dict": "wf/approve-status"
+    },
+    {
+      "bean": "ErpAstSplitDocumentStateMachine",
+      "entity": "ErpAstSplit",
+      "stateProp": "docStatus",
+      "dict": "erp/doc-status"
+    },
+    {
+      "bean": "ErpAstValueAdjustmentApprovalStateMachine",
+      "entity": "ErpAstValueAdjustment",
+      "stateProp": "approveStatus",
+      "dict": "wf/approve-status"
+    },
+    {
+      "bean": "ErpAstValueAdjustmentDocumentStateMachine",
+      "entity": "ErpAstValueAdjustment",
+      "stateProp": "docStatus",
+      "dict": "erp/doc-status"
+    },
+    {
+      "bean": "ErpB2bAsnStateMachine",
+      "entity": "ErpB2bAsn",
+      "stateProp": "status",
+      "dict": "erp-b2b/asn-status"
+    },
+    {
+      "bean": "ErpB2bEdiDocStateMachine",
+      "entity": "ErpB2bEdiDoc",
+      "stateProp": "state",
+      "dict": "erp-b2b/edi-doc-state"
+    },
+    {
+      "bean": "ErpB2bPartnerProfileStateMachine",
+      "entity": "ErpB2bPartnerProfile",
+      "stateProp": "status",
+      "dict": "erp-b2b/partner-status"
+    },
+    {
+      "bean": "ErpCrmEventStateMachine",
+      "entity": "ErpCrmEvent",
+      "stateProp": "status",
+      "dict": "erp-crm/event-status"
+    },
+    {
+      "bean": "ErpCrmLeadStateMachine",
+      "entity": "ErpCrmLead",
+      "stateProp": "docStatus",
+      "dict": "erp-crm/lead-doc-status"
+    },
+    {
+      "bean": "ErpCsTicketStateMachine",
+      "entity": "ErpCsTicket",
+      "stateProp": "status",
+      "dict": "erp-cs/ticket-status"
+    },
+    {
+      "bean": "ErpCtContractStateMachine",
+      "entity": "ErpCtContract",
+      "stateProp": "status",
+      "dict": "erp-ct/contract-status"
+    },
+    {
+      "bean": "ErpCtContractVersionStateMachine",
+      "entity": "ErpCtContractVersion",
+      "stateProp": "status",
+      "dict": "erp-ct/version-status"
+    },
+    {
+      "bean": "ErpCtRebateAgreementStateMachine",
+      "entity": "ErpCtRebateAgreement",
+      "stateProp": "status",
+      "dict": "erp-ct/rebate-agreement-status"
+    },
+    {
+      "bean": "ErpCtRebateSettlementStateMachine",
+      "entity": "ErpCtRebateSettlement",
+      "stateProp": "status",
+      "dict": "erp-ct/settlement-status"
+    },
+    {
+      "bean": "ErpDrpLineStateMachine",
+      "entity": "ErpDrpLine",
+      "stateProp": "status",
+      "dict": "erp-drp/drp-line-status"
+    },
+    {
+      "bean": "ErpDrpPlanStateMachine",
+      "entity": "ErpDrpPlan",
+      "stateProp": "status",
+      "dict": "erp-drp/drp-plan-status"
+    },
+    {
+      "bean": "ErpFinAccountingPeriodStateMachine",
+      "entity": "ErpFinAccountingPeriod",
+      "stateProp": "status",
+      "dict": "erp-fin/period-status"
+    },
+    {
+      "bean": "ErpFinBadDebtApprovalStateMachine",
+      "entity": "ErpFinBadDebt",
+      "stateProp": "approvalStatus",
+      "dict": "wf/approve-status"
+    },
+    {
+      "bean": "ErpFinBudgetScenarioApprovalStateMachine",
+      "entity": "ErpFinBudgetScenario",
+      "stateProp": "approveStatus",
+      "dict": "wf/approve-status"
+    },
+    {
+      "bean": "ErpFinBudgetScenarioDocumentStateMachine",
+      "entity": "ErpFinBudgetScenario",
+      "stateProp": "docStatus",
+      "dict": "erp-fin/budget-status"
+    },
+    {
+      "bean": "ErpFinEmployeeAdvanceApprovalStateMachine",
+      "entity": "ErpFinEmployeeAdvance",
+      "stateProp": "approveStatus",
+      "dict": "wf/approve-status"
+    },
+    {
+      "bean": "ErpFinEmployeeAdvanceDocumentStateMachine",
+      "entity": "ErpFinEmployeeAdvance",
+      "stateProp": "docStatus",
+      "dict": "erp-fin/advance-status"
+    },
+    {
+      "bean": "ErpFinExpenseClaimApprovalStateMachine",
+      "entity": "ErpFinExpenseClaim",
+      "stateProp": "approveStatus",
+      "dict": "wf/approve-status"
+    },
+    {
+      "bean": "ErpFinExpenseClaimDocumentStateMachine",
+      "entity": "ErpFinExpenseClaim",
+      "stateProp": "docStatus",
+      "dict": "erp-fin/expense-claim-status"
+    },
+    {
+      "bean": "ErpFinNotesPayableStateMachine",
+      "entity": "ErpFinNotesPayable",
+      "stateProp": "status",
+      "dict": "erp-fin/notes-payable-status"
+    },
+    {
+      "bean": "ErpFinNotesReceivableStateMachine",
+      "entity": "ErpFinNotesReceivable",
+      "stateProp": "status",
+      "dict": "erp-fin/notes-receivable-status"
+    },
+    {
+      "bean": "ErpFinReconciliationDocumentStateMachine",
+      "entity": "ErpFinReconciliation",
+      "stateProp": "docStatus",
+      "dict": "erp-fin/reconciliation-status"
+    },
+    {
+      "bean": "ErpFinVoucherDocumentStateMachine",
+      "entity": "ErpFinVoucher",
+      "stateProp": "docStatus",
+      "dict": "erp-fin/voucher-status"
+    },
+    {
+      "bean": "ErpHrEmployeeStateMachine",
+      "entity": "ErpHrEmployee",
+      "stateProp": "employmentStatus",
+      "dict": "erp-hr/employment-status"
+    },
+    {
+      "bean": "ErpHrEmploymentContractStateMachine",
+      "entity": "ErpHrEmploymentContract",
+      "stateProp": "status",
+      "dict": "erp-hr/contract-status"
+    },
+    {
+      "bean": "ErpHrLeaveRequestStateMachine",
+      "entity": "ErpHrLeaveRequest",
+      "stateProp": "status",
+      "dict": "erp-hr/leave-status"
+    },
+    {
+      "bean": "ErpHrSalaryApprovalStateMachine",
+      "entity": "ErpHrSalary",
+      "stateProp": "approveStatus",
+      "dict": "wf/approve-status"
+    },
+    {
+      "bean": "ErpHrSalaryPaymentStateMachine",
+      "entity": "ErpHrSalary",
+      "stateProp": "paymentStatus",
+      "dict": "erp-hr/salary-payment-status"
+    },
+    {
+      "bean": "ErpHrTimesheetStateMachine",
+      "entity": "ErpHrTimesheet",
+      "stateProp": "status",
+      "dict": "erp-hr/timesheet-status"
+    },
+    {
+      "bean": "ErpInvCostAdjustStateMachine",
+      "entity": "ErpInvCostAdjust",
+      "stateProp": "docStatus",
+      "dict": "erp-inv/move-status"
+    },
+    {
+      "bean": "ErpInvLandedCostStateMachine",
+      "entity": "ErpInvLandedCost",
+      "stateProp": "docStatus",
+      "dict": "erp-inv/move-status"
+    },
+    {
+      "bean": "ErpInvOwnershipTransferStateMachine",
+      "entity": "ErpInvOwnershipTransfer",
+      "stateProp": "docStatus",
+      "dict": "erp-inv/ownership-transfer-status"
+    },
+    {
+      "bean": "ErpInvStockMoveStateMachine",
+      "entity": "ErpInvStockMove",
+      "stateProp": "docStatus",
+      "dict": "erp-inv/move-status"
+    },
+    {
+      "bean": "ErpInvStockTakeStateMachine",
+      "entity": "ErpInvStockTake",
+      "stateProp": "docStatus",
+      "dict": "erp-inv/move-status"
+    },
+    {
+      "bean": "ErpInvTransferOrderStateMachine",
+      "entity": "ErpInvTransferOrder",
+      "stateProp": "docStatus",
+      "dict": "erp-inv/move-status"
+    },
+    {
+      "bean": "ErpLogShipmentStateMachine",
+      "entity": "ErpLogShipment",
+      "stateProp": "status",
+      "dict": "erp-log/shipment-status"
+    },
+    {
+      "bean": "ErpMdSupplierApprovalStateMachine",
+      "entity": "ErpMdSupplierApproval",
+      "stateProp": "status",
+      "dict": "erp-md/supplier-approval-status"
+    },
+    {
+      "bean": "ErpMfgForecastStateMachine",
+      "entity": "ErpMfgForecast",
+      "stateProp": "status",
+      "dict": "erp-mfg/forecast-status"
+    },
+    {
+      "bean": "ErpMfgJobCardStateMachine",
+      "entity": "ErpMfgJobCard",
+      "stateProp": "status",
+      "dict": "erp-mfg/job-card-status"
+    },
+    {
+      "bean": "ErpMfgMaterialIssueStateMachine",
+      "entity": "ErpMfgMaterialIssue",
+      "stateProp": "docStatus",
+      "dict": "erp-mfg/issue-status"
+    },
+    {
+      "bean": "ErpMfgMrpPlanStateMachine",
+      "entity": "ErpMfgMrpPlan",
+      "stateProp": "status",
+      "dict": "erp-mfg/mrp-status"
+    },
+    {
+      "bean": "ErpMfgSubcontractOrderApprovalStateMachine",
+      "entity": "ErpMfgSubcontractOrder",
+      "stateProp": "approveStatus",
+      "dict": "wf/approve-status"
+    },
+    {
+      "bean": "ErpMfgSubcontractOrderDocumentStateMachine",
+      "entity": "ErpMfgSubcontractOrder",
+      "stateProp": "docStatus",
+      "dict": "erp-mfg/subcontract-status"
+    },
+    {
+      "bean": "ErpMfgWorkOrderApprovalStateMachine",
+      "entity": "ErpMfgWorkOrder",
+      "stateProp": "approveStatus",
+      "dict": "wf/approve-status"
+    },
+    {
+      "bean": "ErpMfgWorkOrderDocumentStateMachine",
+      "entity": "ErpMfgWorkOrder",
+      "stateProp": "docStatus",
+      "dict": "erp-mfg/work-order-status"
+    },
+    {
+      "bean": "ErpMntRequestStateMachine",
+      "entity": "ErpMntRequest",
+      "stateProp": "status",
+      "dict": "erp-mnt/request-status"
+    },
+    {
+      "bean": "ErpMntSparePartUsageApprovalStateMachine",
+      "entity": "ErpMntSparePartUsage",
+      "stateProp": "approveStatus",
+      "dict": "wf/approve-status"
+    },
+    {
+      "bean": "ErpMntSparePartUsageDocumentStateMachine",
+      "entity": "ErpMntSparePartUsage",
+      "stateProp": "docStatus",
+      "dict": "erp/doc-status"
+    },
+    {
+      "bean": "ErpMntVisitStateMachine",
+      "entity": "ErpMntVisit",
+      "stateProp": "status",
+      "dict": "erp-mnt/visit-status"
+    },
+    {
+      "bean": "ErpPrjProjectSettlementApprovalStateMachine",
+      "entity": "ErpPrjProjectSettlement",
+      "stateProp": "approveStatus",
+      "dict": "wf/approve-status"
+    },
+    {
+      "bean": "ErpPrjProjectSettlementDocumentStateMachine",
+      "entity": "ErpPrjProjectSettlement",
+      "stateProp": "docStatus",
+      "dict": "erp-prj/project-status"
+    },
+    {
+      "bean": "ErpPrjProjectStateMachine",
+      "entity": "ErpPrjProject",
+      "stateProp": "status",
+      "dict": "erp-prj/project-status"
+    },
+    {
+      "bean": "ErpPrjTaskStateMachine",
+      "entity": "ErpPrjTask",
+      "stateProp": "status",
+      "dict": "erp-prj/task-status"
+    },
+    {
+      "bean": "ErpPrjTimesheetStateMachine",
+      "entity": "ErpPrjTimesheet",
+      "stateProp": "status",
+      "dict": "wf/approve-status"
+    },
+    {
+      "bean": "ErpPurInvoiceApprovalStateMachine",
+      "entity": "ErpPurInvoice",
+      "stateProp": "approveStatus",
+      "dict": "wf/approve-status"
+    },
+    {
+      "bean": "ErpPurInvoiceDocumentStateMachine",
+      "entity": "ErpPurInvoice",
+      "stateProp": "docStatus",
+      "dict": "erp/doc-status"
+    },
+    {
+      "bean": "ErpPurOrderApprovalStateMachine",
+      "entity": "ErpPurOrder",
+      "stateProp": "approveStatus",
+      "dict": "wf/approve-status"
+    },
+    {
+      "bean": "ErpPurOrderDocumentStateMachine",
+      "entity": "ErpPurOrder",
+      "stateProp": "docStatus",
+      "dict": "erp/doc-status"
+    },
+    {
+      "bean": "ErpPurPaymentApprovalStateMachine",
+      "entity": "ErpPurPayment",
+      "stateProp": "approveStatus",
+      "dict": "wf/approve-status"
+    },
+    {
+      "bean": "ErpPurPaymentDocumentStateMachine",
+      "entity": "ErpPurPayment",
+      "stateProp": "docStatus",
+      "dict": "erp/doc-status"
+    },
+    {
+      "bean": "ErpPurQuotationApprovalStateMachine",
+      "entity": "ErpPurQuotation",
+      "stateProp": "approveStatus",
+      "dict": "wf/approve-status"
+    },
+    {
+      "bean": "ErpPurQuotationDocumentStateMachine",
+      "entity": "ErpPurQuotation",
+      "stateProp": "docStatus",
+      "dict": "erp/doc-status"
+    },
+    {
+      "bean": "ErpPurReceiveApprovalStateMachine",
+      "entity": "ErpPurReceive",
+      "stateProp": "approveStatus",
+      "dict": "wf/approve-status"
+    },
+    {
+      "bean": "ErpPurReceiveDocumentStateMachine",
+      "entity": "ErpPurReceive",
+      "stateProp": "docStatus",
+      "dict": "erp/doc-status"
+    },
+    {
+      "bean": "ErpPurRequisitionApprovalStateMachine",
+      "entity": "ErpPurRequisition",
+      "stateProp": "approveStatus",
+      "dict": "wf/approve-status"
+    },
+    {
+      "bean": "ErpPurRequisitionDocumentStateMachine",
+      "entity": "ErpPurRequisition",
+      "stateProp": "docStatus",
+      "dict": "erp/doc-status"
+    },
+    {
+      "bean": "ErpPurReturnApprovalStateMachine",
+      "entity": "ErpPurReturn",
+      "stateProp": "approveStatus",
+      "dict": "wf/approve-status"
+    },
+    {
+      "bean": "ErpPurReturnDocumentStateMachine",
+      "entity": "ErpPurReturn",
+      "stateProp": "docStatus",
+      "dict": "erp/doc-status"
+    },
+    {
+      "bean": "ErpPurRfqApprovalStateMachine",
+      "entity": "ErpPurRfq",
+      "stateProp": "approveStatus",
+      "dict": "wf/approve-status"
+    },
+    {
+      "bean": "ErpPurRfqDocumentStateMachine",
+      "entity": "ErpPurRfq",
+      "stateProp": "docStatus",
+      "dict": "erp/doc-status"
+    },
+    {
+      "bean": "ErpQaInspectionApprovalStateMachine",
+      "entity": "ErpQaInspection",
+      "stateProp": "approveStatus",
+      "dict": "wf/approve-status"
+    },
+    {
+      "bean": "ErpQaInspectionResultStateMachine",
+      "entity": "ErpQaInspection",
+      "stateProp": "result",
+      "dict": "erp-qa/inspection-result"
+    },
+    {
+      "bean": "ErpQaNonConformanceStateMachine",
+      "entity": "ErpQaNonConformance",
+      "stateProp": "status",
+      "dict": "erp-qa/ncr-status"
+    },
+    {
+      "bean": "ErpQaRecallApprovalStateMachine",
+      "entity": "ErpQaRecall",
+      "stateProp": "approveStatus",
+      "dict": "wf/approve-status"
+    },
+    {
+      "bean": "ErpQaRecallStateMachine",
+      "entity": "ErpQaRecall",
+      "stateProp": "status",
+      "dict": "erp-qa/recall-status"
+    },
+    {
+      "bean": "ErpSalDeliveryApprovalStateMachine",
+      "entity": "ErpSalDelivery",
+      "stateProp": "approveStatus",
+      "dict": "wf/approve-status"
+    },
+    {
+      "bean": "ErpSalDeliveryDocumentStateMachine",
+      "entity": "ErpSalDelivery",
+      "stateProp": "docStatus",
+      "dict": "erp/doc-status"
+    },
+    {
+      "bean": "ErpSalInvoiceApprovalStateMachine",
+      "entity": "ErpSalInvoice",
+      "stateProp": "approveStatus",
+      "dict": "wf/approve-status"
+    },
+    {
+      "bean": "ErpSalInvoiceDocumentStateMachine",
+      "entity": "ErpSalInvoice",
+      "stateProp": "docStatus",
+      "dict": "erp/doc-status"
+    },
+    {
+      "bean": "ErpSalOrderApprovalStateMachine",
+      "entity": "ErpSalOrder",
+      "stateProp": "approveStatus",
+      "dict": "wf/approve-status"
+    },
+    {
+      "bean": "ErpSalOrderDocumentStateMachine",
+      "entity": "ErpSalOrder",
+      "stateProp": "docStatus",
+      "dict": "erp/doc-status"
+    },
+    {
+      "bean": "ErpSalQuotationApprovalStateMachine",
+      "entity": "ErpSalQuotation",
+      "stateProp": "approveStatus",
+      "dict": "wf/approve-status"
+    },
+    {
+      "bean": "ErpSalQuotationDocumentStateMachine",
+      "entity": "ErpSalQuotation",
+      "stateProp": "docStatus",
+      "dict": "erp/doc-status"
+    },
+    {
+      "bean": "ErpSalReceiptApprovalStateMachine",
+      "entity": "ErpSalReceipt",
+      "stateProp": "approveStatus",
+      "dict": "wf/approve-status"
+    },
+    {
+      "bean": "ErpSalReceiptDocumentStateMachine",
+      "entity": "ErpSalReceipt",
+      "stateProp": "docStatus",
+      "dict": "erp/doc-status"
+    },
+    {
+      "bean": "ErpSalReturnApprovalStateMachine",
+      "entity": "ErpSalReturn",
+      "stateProp": "approveStatus",
+      "dict": "wf/approve-status"
+    },
+    {
+      "bean": "ErpSalReturnDocumentStateMachine",
+      "entity": "ErpSalReturn",
+      "stateProp": "docStatus",
+      "dict": "erp/doc-status"
+    }
+  ]
+}

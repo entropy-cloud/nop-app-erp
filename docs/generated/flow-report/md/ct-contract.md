@@ -5,7 +5,7 @@
 
 - 来源：手写轴模型
 - 文件：`state-machines/ct-contract.fsm.xml`
-- initial：`DRAFT` · stateProp：`docStatus`（string）
+- initial：`DRAFT` · stateProp：`status`（string）
 - 状态 6 · 迁移 8
 
 ## 状态表

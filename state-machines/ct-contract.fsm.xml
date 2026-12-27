@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <!-- 合同生命周期：ErpCtContractStateMachine 的 8 条显式边
      规则来源：module-contract/erp-ct-service/.../statemachine/ErpCtContractStateMachine.java:172-180 -->
-<state-machine initial="DRAFT" stateProp="docStatus" stateValueType="string"
+<state-machine initial="DRAFT" stateProp="status" stateValueType="string"
                x:schema="/nop/schema/biz/state-machine.xdef">
   <var name="entity" type="ErpCtContract" mandatory="true"/>
   <state id="DRAFT" displayName="起草">

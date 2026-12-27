@@ -5,7 +5,7 @@
 
 - 来源：机械抽取（generated）
 - 文件：`state-machines/generated/ErpB2bPartnerProfileStateMachine.fsm.xml`
-- initial：`REGISTERED` · stateProp：`docStatus`（string）
+- initial：`REGISTERED` · stateProp：`status`（string）
 - 状态 6 · 迁移 12
 
 ## 状态表

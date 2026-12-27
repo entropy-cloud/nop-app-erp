@@ -5,7 +5,7 @@
 
 - 来源：机械抽取（generated）
 - 文件：`state-machines/generated/ErpHrSalaryPaymentStateMachine.fsm.xml`
-- initial：`PENDING` · stateProp：`docStatus`（string）
+- initial：`PENDING` · stateProp：`paymentStatus`（string）
 - 状态 3 · 迁移 3
 
 ## 状态表

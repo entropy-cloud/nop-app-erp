@@ -5,7 +5,7 @@
 
 - 来源：机械抽取（generated）（final: inferred）
 - 文件：`state-machines/generated/ErpMdSupplierApprovalStateMachine.fsm.xml`
-- initial：`APPLIED` · stateProp：`docStatus`（string）
+- initial：`APPLIED` · stateProp：`status`（string）
 - 状态 5 · 迁移 9
 
 ## 状态表

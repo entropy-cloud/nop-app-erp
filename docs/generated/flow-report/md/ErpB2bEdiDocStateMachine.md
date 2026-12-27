@@ -5,7 +5,7 @@
 
 - 来源：机械抽取（generated）
 - 文件：`state-machines/generated/ErpB2bEdiDocStateMachine.fsm.xml`
-- initial：`TO_SEND` · stateProp：`docStatus`（string）
+- initial：`TO_SEND` · stateProp：`state`（string）
 - 状态 7 · 迁移 11
 
 ## 状态表

@@ -5,7 +5,7 @@
 
 - 来源：机械抽取（generated）
 - 文件：`state-machines/generated/ErpDrpLineStateMachine.fsm.xml`
-- initial：`SUGGESTED` · stateProp：`docStatus`（string）
+- initial：`SUGGESTED` · stateProp：`status`（string）
 - 状态 4 · 迁移 5
 
 ## 状态表

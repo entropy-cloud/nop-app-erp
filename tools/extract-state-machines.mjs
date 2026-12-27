@@ -30,15 +30,144 @@ const outIdx = args.indexOf('--out');
 const OUT_DIR = outIdx >= 0 ? args[outIdx + 1] : 'state-machines/generated';
 const dIdx = args.indexOf('--d');
 const D_PATH = dIdx >= 0 ? args[dIdx + 1] : '_tmp/guard-table/D.json';
+const axisIdx = args.indexOf('--axis-map');
+const AXIS_MAP_PATH = axisIdx >= 0 ? args[axisIdx + 1] : 'tools/state-machine-axis-map.json';
 const ROOT = process.cwd();
 const INCLUDE_DECLARED = !args.includes('--no-include-declared');
 
-function* walkJava(dir) {
+function* walkFiles(dir, accept) {
   for (const e of readdirSync(dir, { withFileTypes: true })) {
     if (e.name === 'target' || e.name === 'node_modules' || e.name === '_dump' || e.name === '_tmp') continue;
     const p = path.join(dir, e.name);
-    if (e.isDirectory()) yield* walkJava(p);
-    else if (e.name.endsWith('.java') && p.includes('/main/java/')) yield p;
+    if (e.isDirectory()) yield* walkFiles(p, accept);
+    else if (accept(p, e.name)) yield p;
+  }
+}
+
+function* walkJava(dir) {
+  yield* walkFiles(dir, (p, n) => n.endsWith('.java') && p.includes('/main/java/'));
+}
+
+function* walkOrm(dir) {
+  yield* walkFiles(dir, (p, n) => n.endsWith('.orm.xml') && p.includes('/module-'));
+}
+
+function* walkDictYaml(dir) {
+  yield* walkFiles(dir, (p, n) => n.endsWith('.dict.yaml'));
+}
+
+/** ORM authority: short entity name -> { fqn, columns: Map<name, dict> }. */
+export function loadOrmAuthority(root) {
+  const entities = new Map();
+  for (const f of walkOrm(root)) {
+    const s = readFileSync(f, 'utf8');
+    for (const m of s.matchAll(/<entity\s+[^>]*name="([^"]+)"[^>]*>([\s\S]*?)<\/entity>/g)) {
+      const fqn = m[1];
+      const short = fqn.split('.').pop();
+      if (!entities.has(short)) entities.set(short, { fqn, columns: new Map() });
+      const cols = entities.get(short).columns;
+      for (const c of m[2].matchAll(/<column\s+([^>]*)\/>/g)) {
+        const nm = c[1].match(/\bname="([^"]+)"/);
+        const dict = c[1].match(/ext:dict="([^"]+)"/);
+        if (nm && dict && !cols.has(nm[1])) cols.set(nm[1], dict[1]);
+      }
+    }
+  }
+  return entities;
+}
+
+/** Dict option sets: ORM <dicts> + _vfs/dict/**\/*.dict.yaml + platform whitelist. */
+export function loadDictAuthority(root, entities) {
+  const dicts = new Map();
+  for (const f of walkOrm(root)) {
+    const s = readFileSync(f, 'utf8');
+    for (const m of s.matchAll(/<dict\s+[^>]*name="([^"]+)"[^>]*>([\s\S]*?)<\/dict>/g)) {
+      if (!dicts.has(m[1])) dicts.set(m[1], new Set());
+      for (const o of m[2].matchAll(/\bvalue="([^"]+)"/g)) dicts.get(m[1]).add(o[1]);
+    }
+  }
+  for (const f of walkDictYaml(root)) {
+    const rel = path.relative(root, f).split(path.sep).join('/');
+    const name = rel.match(/_vfs\/dict\/(.*)\.dict\.yaml$/)?.[1];
+    if (!name) continue;
+    if (!dicts.has(name)) dicts.set(name, new Set());
+    for (const v of readFileSync(f, 'utf8').matchAll(/^\s*value:\s*(\S+)\s*$/gm)) dicts.get(name).add(v[1]);
+  }
+  // Add dicts referenced by columns but defined only as platform dicts (e.g. wf/approve-status).
+  const platformWhitelist = new Set(['wf/approve-status']);
+  const platformDictFile = path.join(root, '_dump/nop-app/dict/wf/approve-status.dict.yaml');
+  if (existsSync(platformDictFile)) {
+    const vals = new Set();
+    for (const v of readFileSync(platformDictFile, 'utf8').matchAll(/\bvalue="([^"]+)"/g)) vals.add(v[1]);
+    if (vals.size) dicts.set('wf/approve-status', vals);
+  }
+  for (const info of entities.values()) {
+    for (const dict of info.columns.values()) {
+      if (platformWhitelist.has(dict) && !dicts.has(dict)) {
+        throw new Error(`[axis-map] platform whitelist dict ${dict} has no option source`);
+      }
+    }
+  }
+  return dicts;
+}
+
+// Single documented business-ruling drift (consensus 2026-12-27-2000): writer doApprove
+// emits APPROVED into shared erp-prj/project-status; protected ORM left untouched.
+const KNOWN_DRIFT = new Set(['ErpPrjProjectSettlementDocumentStateMachine::APPROVED']);
+
+/** Validate sidecar against ORM/dict/D.json; fail loudly on any violation. */
+export function loadAxisMap(root, dDoc, entities, dicts) {
+  const doc = JSON.parse(readFileSync(path.join(root, AXIS_MAP_PATH), 'utf8'));
+  if (doc.schema !== 'erp-state-machine-axis-map/1') {
+    throw new Error(`[axis-map] unexpected schema: ${doc.schema}`);
+  }
+  const byBean = new Map();
+  for (const e of doc.entries) {
+    if (byBean.has(e.bean)) throw new Error(`[axis-map] duplicate bean ${e.bean}`);
+    byBean.set(e.bean, e);
+  }
+  const errors = [];
+  for (const dBean of dDoc.beans) {
+    const bean = dBean.bean.split('.').pop();
+    const entry = byBean.get(bean);
+    if (!entry) { errors.push(`${bean}: missing sidecar entry`); continue; }
+    const ent = entities.get(entry.entity);
+    if (!ent) { errors.push(`${bean}: entity ${entry.entity} not found in ORM`); continue; }
+    const colDict = ent.columns.get(entry.stateProp);
+    if (!colDict) { errors.push(`${bean}: stateProp ${entry.stateProp} is not a column of ${entry.entity}`); continue; }
+    if (colDict !== entry.dict) {
+      errors.push(`${bean}: dict ${entry.dict} != ORM column dict ${colDict} (${entry.entity}.${entry.stateProp})`);
+    }
+    const opts = dicts.get(entry.dict);
+    if (!opts || !opts.size) { errors.push(`${bean}: dict ${entry.dict} has no options`); continue; }
+    for (const s of (dBean.statusDomain ?? []).filter(Boolean)) {
+      if (!opts.has(s) && !KNOWN_DRIFT.has(`${bean}::${s}`)) {
+        errors.push(`${bean}: state ${s} not in dict ${entry.dict} (statusDomain)`);
+      }
+    }
+  }
+  if (byBean.size !== dDoc.beans.length) errors.push(`sidecar entries=${byBean.size} != D.json beans=${dDoc.beans.length}`);
+  if (errors.length) {
+    throw new Error(`[axis-map] validation failed (${errors.length}):\n  ` + errors.join('\n  '));
+  }
+  return byBean;
+}
+
+/** Fail-loud validation of generated XML binding against authority + sidecar. */
+function assertBinding(binding, entities, dicts, dBean) {
+  const ent = entities.get(binding.entity);
+  if (!ent) throw new Error(`[axis-map] ${binding.bean}: entity ${binding.entity} not in ORM`);
+  const colDict = ent.columns.get(binding.stateProp);
+  if (!colDict) throw new Error(`[axis-map] ${binding.bean}: ${binding.stateProp} not a column of ${binding.entity}`);
+  if (colDict !== binding.dict) {
+    throw new Error(`[axis-map] ${binding.bean}: dict ${binding.dict} != ORM ${colDict}`);
+  }
+  const opts = dicts.get(binding.dict);
+  if (!opts || !opts.size) throw new Error(`[axis-map] ${binding.bean}: no options for dict ${binding.dict}`);
+  for (const s of (dBean.statusDomain ?? []).filter(Boolean)) {
+    if (!opts.has(s) && !KNOWN_DRIFT.has(`${binding.bean}::${s}`)) {
+      throw new Error(`[axis-map] ${binding.bean}: state ${s} not in ${binding.dict}`);
+    }
   }
 }
 
@@ -159,7 +288,7 @@ function inferTerminal(bean) {
 }
 function snake(s) { return s.replace(/-/g, '_'); }
 
-export function toFsmXml(bean, dSha256) {
+export function toFsmXml(bean, dSha256, binding) {
   const initials = bean.initials.length ? bean.initials : inferInitial(bean);
   const initial = initials[0] ?? [...bean.states][0];
   const terminals = bean.terminals.length ? bean.terminals : inferTerminal(bean);
@@ -178,7 +307,8 @@ export function toFsmXml(bean, dSha256) {
   if (bean.edgesInferred) out.push('<!-- edges: inferred -->');
   if (!bean.terminals.length) out.push('<!-- final: inferred -->');
   if (!bean.initials.length) out.push('<!-- initial: inferred -->');
-  out.push(`<state-machine initial="${initial}" stateProp="docStatus" stateValueType="string">`);
+  out.push(`<state-machine initial="${initial}" stateProp="${binding.stateProp}" stateValueType="string">`);
+  out.push(`  <var name="entity" type="${binding.entity}" mandatory="true"/>`);
   for (const s of [...bean.states].sort()) {
     const isFinal = terminals.includes(s);
     const edgeList = byFrom.get(s) ?? [];
@@ -204,6 +334,9 @@ export function toFsmXml(bean, dSha256) {
 const dText = readFileSync(path.join(ROOT, D_PATH), 'utf8');
 const dDoc = JSON.parse(dText);
 const dSha256 = createHash('sha256').update(dText).digest('hex');
+const ormEntities = loadOrmAuthority(ROOT);
+const dicts = loadDictAuthority(ROOT, ormEntities);
+const axisMap = loadAxisMap(ROOT, dDoc, ormEntities, dicts);
 const constIndex = buildConstantIndex(ROOT);
 
 // 源文件索引（Bean 简名 -> 文件）
@@ -276,7 +409,11 @@ for (const dBean of dDoc.beans) {
   }
   const declaredStates = new Set(declaredEdges.flatMap((e) => [e.from, e.to]));
   const declaredOnly = [...states].filter((st) => !reachable.has(st) && !declaredStates.has(st)).sort();
-  const xml = toFsmXml(bean, dSha256);
+  const entry = axisMap.get(beanName);
+  if (!entry) throw new Error(`[axis-map] ${beanName}: missing sidecar entry`);
+  const binding = { bean: beanName, entity: entry.entity, stateProp: entry.stateProp, dict: entry.dict };
+  assertBinding(binding, ormEntities, dicts, dBean);
+  const xml = toFsmXml(bean, dSha256, binding);
   writeFileSync(path.join(OUT_DIR, `${beanName}.fsm.xml`), xml);
   okCount++;
   coverage.push({ bean: beanName, file: rel, status: 'OK',

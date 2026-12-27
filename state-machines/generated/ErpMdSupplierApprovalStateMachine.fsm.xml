@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <!-- provenance: dynamic (erp-state-machine-guard-table/1 D.json sha256=53377e49cce23c6c116bc5c27f62f41e69ec1f2149645442ea22b250b5f742c4)；生成器 tools/extract-state-machines.mjs（D 驱动）；人工修订后请重跑校验 -->
 <!-- final: inferred -->
-<state-machine initial="APPLIED" stateProp="docStatus" stateValueType="string">
+<state-machine initial="APPLIED" stateProp="status" stateValueType="string">
+  <var name="entity" type="ErpMdSupplierApproval" mandatory="true"/>
   <state id="APPLIED">
     <description>初始状态</description>
     <transition id="approve_APPLIED_to_APPROVED" event="approve" target="APPROVED"/>

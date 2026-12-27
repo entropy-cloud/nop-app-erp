@@ -5,7 +5,7 @@
 
 - 来源：机械抽取（generated）
 - 文件：`state-machines/generated/ErpCrmEventStateMachine.fsm.xml`
-- initial：`PLANNED` · stateProp：`docStatus`（string）
+- initial：`PLANNED` · stateProp：`status`（string）
 - 状态 3 · 迁移 2
 
 ## 状态表

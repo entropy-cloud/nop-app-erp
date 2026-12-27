@@ -5,7 +5,7 @@
 
 - 来源：机械抽取（generated）（final: inferred）
 - 文件：`state-machines/generated/ErpCtRebateAgreementStateMachine.fsm.xml`
-- initial：`DRAFT` · stateProp：`docStatus`（string）
+- initial：`DRAFT` · stateProp：`status`（string）
 - 状态 2 · 迁移 1
 
 ## 状态表
