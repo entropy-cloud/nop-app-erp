@@ -253,7 +253,12 @@
             <plugin>
                 <artifactId>maven-surefire-plugin</artifactId>
                 <configuration>
-                    <!-- 父 POM -Xmx8G 不足以装配 19 域 ORM/GraphQL 模型，项目级上调 -->
+                    <!-- 堆基线恢复父 POM -Xmx8G（2026-12-27 验证）。历史：8G 曾在 ~36/41 类处 OOM（Java heap space ×2），
+                         根因 = nop-entropy ResourceRetirementQueue.global() 退役队列无类边界排空（destroy() 从不调用
+                         drainAllNow），旧代对象图跨 41 类无界累积 ~7.5GB（SourceLocation 15.9M / GraphQL AST / XNode 等）。
+                         平台修复已落地：CoreInitialization.destroy() finally 末位增加 drainAllNow()（nop-core，
+                         commit 待提交）；修复后 8G 全量 80 tests 全绿、峰值堆 ~0.6G、Retirement 计数按类有界（~489↔0 锯齿）。
+                         诊断与验证全记录见 docs/bugs/2026-12-27-1345-app-erp-all-surefire-oom.md。 -->
                     <argLine>${jacocoArgLine} -Xmx8G -Xms512m -XX:MaxMetaspaceSize=2g -XX:+UseG1GC -XX:+UseStringDeduplication</argLine>
                     <!-- 模块级串行化（集成测试路线图已知约束 1）：覆盖父 POM forkCount=4+parallel=classes，
                          消除并行 fork × 共享文件型 H2（db/erp.mv.db）删除/初始化/写库竞态。 -->
