@@ -111,9 +111,11 @@ export function loadDictAuthority(root, entities) {
   return dicts;
 }
 
-// Single documented business-ruling drift (consensus 2026-12-27-2000): writer doApprove
-// emits APPROVED into shared erp-prj/project-status; protected ORM left untouched.
-const KNOWN_DRIFT = new Set(['ErpPrjProjectSettlementDocumentStateMachine::APPROVED']);
+// Drift registry (kept reusable; currently empty): the single registered drift
+// (ErpPrjProjectSettlementDocumentStateMachine::APPROVED) was resolved 2026-12-27 by
+// completing dict erp-prj/project-status with the APPROVED option (dual-agent consensus,
+// docs/discussions/2026-12-27-2100-consensus-{a3,b3}-approved-dict-ruling.md).
+const KNOWN_DRIFT = new Set([]);
 
 /** Validate sidecar against ORM/dict/D.json; fail loudly on any violation. */
 export function loadAxisMap(root, dDoc, entities, dicts) {

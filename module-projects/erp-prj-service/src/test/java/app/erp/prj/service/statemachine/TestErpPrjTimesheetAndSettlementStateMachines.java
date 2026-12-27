@@ -44,7 +44,7 @@ public class TestErpPrjTimesheetAndSettlementStateMachines {
             ErpPrjConstants.APPROVE_STATUS_APPROVED,
             ErpPrjConstants.APPROVE_STATUS_REJECTED);
 
-    // 结算 docStatus 实际使用态（APPROVED 被写入但不在 erp-prj/project-status 字典内——dict-value drift）
+    // 结算 docStatus 实际使用态（APPROVED 已于 2026-12-27 补入 erp-prj/project-status 字典，漂移已消除）
     private static final List<String> SETTLEMENT_DOC_STATUSES = Arrays.asList(
             ErpPrjConstants.DOC_STATUS_DRAFT,
             ErpPrjConstants.DOC_STATUS_APPROVED,
@@ -350,14 +350,14 @@ public class TestErpPrjTimesheetAndSettlementStateMachines {
     }
 
     /**
-     * APPROVED dict-value drift 核对：APPROVED 被 doApprove 写入（在 approve 边的 toStatus），
-     * 虽不在 erp-prj/project-status 字典内。Bean 按既有 writer 建模（保持行为）。
+     * APPROVED dict-value 核对：APPROVED 被 doApprove 写入（在 approve 边的 toStatus），
+     * 已于 2026-12-27 补入 erp-prj/project-status 字典（dual-agent consensus）。Bean 按既有 writer 建模（保持行为）。
      */
     @Test
     public void documentApprovedDictValueDriftModeledAsWritten() {
         boolean approvedWritten = documentSm.transitions().stream()
                 .anyMatch(e -> ErpPrjConstants.DOC_STATUS_APPROVED.equals(e.getToStatus()));
-        assertTrue(approvedWritten, "APPROVED 被 doApprove 写入（dict-value drift，Bean 按既有 writer 建模）");
+        assertTrue(approvedWritten, "APPROVED 被 doApprove 写入（2026-12-27 字典补全后为合法字典值）");
     }
 
     // ==================== helpers ====================

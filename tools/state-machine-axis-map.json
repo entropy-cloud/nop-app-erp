@@ -9,7 +9,7 @@
   ],
   "overrides": {
     "ErpHrEmployeeStateMachine": "javadoc dotted axis ErpHrEmployee.employmentStatus; degenerate state machine (no transitions)",
-    "ErpPrjProjectSettlementDocumentStateMachine": "documented APPROVED dict-value drift (doApprove writes APPROVED, shared erp-prj/project-status has no APPROVED); 1 residual business ruling left untouched"
+    "ErpPrjProjectSettlementDocumentStateMachine": "APPROVED dict-value drift resolved 2026-12-27 by adding the APPROVED option to shared erp-prj/project-status per dual-agent consensus (docs/discussions/2026-12-27-2100-consensus-{a3,b3}-approved-dict-ruling.md)"
   },
   "entries": [
     {

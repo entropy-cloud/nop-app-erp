@@ -29,6 +29,11 @@ public interface _ErpPrjDaoConstants {
     String PROJECT_STATUS_CANCELLED = "CANCELLED";
                     
     /**
+     * 项目状态: 已审批 
+     */
+    String PROJECT_STATUS_APPROVED = "APPROVED";
+                    
+    /**
      * 任务状态: 待开始 
      */
     String TASK_STATUS_TODO = "TODO";

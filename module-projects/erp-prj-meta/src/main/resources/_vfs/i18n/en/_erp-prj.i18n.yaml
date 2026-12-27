@@ -485,6 +485,7 @@ dict.option.label:
     ON_HOLD: Suspended
     COMPLETED: Completed
     CANCELLED: Cancelled
+    APPROVED: Approved
   erp-prj/task-status:
     TODO: Pending Start
     IN_PROGRESS: In Progress

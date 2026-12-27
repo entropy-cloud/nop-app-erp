@@ -41,10 +41,10 @@ import { findFirst, cleanupVoucherByBillCode, findVoucherIdByBillCode, assertVou
  *   createSettlement(UNSUBMITTED) --submit--> SUBMITTED --approve(doPost→posted)--> APPROVED
  *   FINAL/INTERIM transferToAsset=false（仅 CLOSE=true），故 approve 不建资产卡片（区别 CLOSE 0742-2）。
  *
- * docStatus 字典修正（执行期 Phase 2 捕获）：ErpPrjBilling/CostCollection.docStatus 绑定字典
- *   erp-prj/project-status（DRAFT/OPEN/ON_HOLD/COMPLETED/CANCELLED，无 APPROVED），__save 传 APPROVED 抛
- *   「非法的字典项:APPROVED」。同 0742-2 范式：docStatus=OPEN + approveStatus=APPROVED（sumRevenue/sumCostByCategory
- *   仅过滤 docStatus≠CANCELLED，OPEN 命中聚合）。
+ * docStatus 字典说明（2026-12-27 字典补全后）：erp-prj/project-status 已含 APPROVED（共识裁决
+ *   docs/discussions/2026-12-27-2100-consensus-{a3,b3}-approved-dict-ruling.md，补全后 __save 传 APPROVED 合法）。
+ *   本 spec 仍用 docStatus=OPEN + approveStatus=APPROVED（0742-2 范式：sumRevenue/sumCostByCategory
+ *   仅过滤 docStatus≠CANCELLED，OPEN 命中聚合），行为断言不受字典补全影响。
  *
  * 自包含隔离：建测试专用 Project(OPEN) + Billing + CostCollection + Line → refreshPnl 产 CALCULATED 快照 →
  *   createSettlement。cleanup 逐域删除：凭证（billHeadCode=settlement.code）→ 结算明细行 → 结算单 →

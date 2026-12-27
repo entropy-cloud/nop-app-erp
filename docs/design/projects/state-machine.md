@@ -305,7 +305,7 @@
 
 ### 5. 漂移与裁决（APPROVED dict-value drift + 共享 dict 死状态）
 
-- **docStatus APPROVED dict-value drift**：`doApprove` 写入 `DOC_STATUS_APPROVED="APPROVED"`，但 `erp-prj/project-status` 字典仅含 DRAFT/OPEN/ON_HOLD/COMPLETED/CANCELLED——APPROVED 被写入但不在字典内（对齐 `ErpPrjCostCollection` §适用对象三先例）。Bean 按既有 writer 建模该边（保持行为），按 dict 筛选层对该值失效。dict 补全/rebind 列 successor（ORM ask-first 保护区）。
+- **docStatus APPROVED dict-value**：`doApprove` 写入 `DOC_STATUS_APPROVED="APPROVED"`；原字典缺 APPROVED 选项的 drift 已于 2026-12-27 通过向 `erp-prj/project-status` 追加 `APPROVED`（已审批/Approved）选项解决（dual-agent consensus，见 KMS `docs/discussions/2026-12-27-2100-consensus-{a3,b3}-approved-dict-ruling.md`），APPROVED 现为字典内合法值，dict 筛选层对该值有效（对齐 `ErpPrjCostCollection` §适用对象三先例）。
 - **共享 dict 死状态保留（Decision）**：`erp-prj/project-status` 的 OPEN/ON_HOLD/COMPLETED 对结算单**无 writer**（死状态），保留为预留语义入口（对齐 §适用对象三 + assets 保留死状态先例），不从 ORM 删除。
 - **approve 的 config-gated 动态守卫**：`erp-prj.settlement-require-approval`（默认 true=STRICT，仅 SUBMITTED 可审批；false=RELAXED，允许 UNSUBMITTED 直审）。Approval Bean 承载默认 STRICT 矩阵（SUBMITTED 单源）；RELAXED 分支为 config-gated 动态扩展，保留在 `ErpPrjProjectSettlementProcessor.validateTransitionForApprove`。
 

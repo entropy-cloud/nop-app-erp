@@ -21,6 +21,7 @@
             <option code="ON_HOLD" label="暂停" value="ON_HOLD" i18n-en:label="Suspended"/>
             <option code="COMPLETED" label="已完成" value="COMPLETED" i18n-en:label="Completed"/>
             <option code="CANCELLED" label="已取消" value="CANCELLED" i18n-en:label="Cancelled"/>
+            <option code="APPROVED" label="已审批" value="APPROVED" i18n-en:label="Approved"/>
         </dict>
         <dict label="任务状态" name="erp-prj/task-status" valueType="string" i18n-en:label="Task Status">
             <option code="TODO" label="待开始" value="TODO" i18n-en:label="Pending Start"/>

@@ -32,10 +32,10 @@ import java.util.List;
  * <p>迁移矩阵（3 条边）：approve(DRAFT→APPROVED，doApprove 双轴同动触发)、cancel 多源 {DRAFT, APPROVED}→CANCELLED = 2 边。
  * {@code reverseSettlement} 不写 docStatus（纯 {@code posted} 轴冲销）→ 在本 Bean 中<b>无迁移边</b>。
  *
- * <p><b>docStatus dict-value 漂移（Phase 3 Fix 登记，不改 ORM，属 ask-first 保护区）</b>：{@code doApprove} 写入
- * {@code DOC_STATUS_APPROVED="APPROVED"}，但 {@code erp-prj/project-status} 字典仅含 DRAFT/OPEN/ON_HOLD/COMPLETED/
- * CANCELLED——APPROVED 被写入但不在字典内（对齐 {@code ErpPrjCostCollection} §适用对象三先例）。本 Bean 按既有 writer
- * 建模该边（保持行为），dict 补全/rebind 列 successor。
+ * <p><b>docStatus dict-value 漂移（已裁决补全，2026-12-27 dual-agent consensus）</b>：{@code doApprove} 写入
+ * {@code DOC_STATUS_APPROVED="APPROVED"}；原 {@code erp-prj/project-status} 字典缺该选项的漂移已于 2026-12-27 通过
+ * 向字典追加 APPROVED 选项解决（见 docs/discussions/2026-12-27-2100-consensus-{a3,b3}-approved-dict-ruling.md），
+ * APPROVED 现为字典内合法值。
  *
  * <p><b>共享 dict 死状态（Phase 3 Decision，保留不改绑）</b>：{@code erp-prj/project-status} 的 OPEN/ON_HOLD/COMPLETED
  * 对结算单<b>无 writer</b>（死状态），保留为预留语义入口（对齐 §适用对象三 + assets 保留死状态先例）。
@@ -82,7 +82,7 @@ public class ErpPrjProjectSettlementDocumentStateMachine {
 
     // ---------- 动作目标态（供 Processor 写回） ----------
 
-    /** doApprove 双轴同动时 docStatus 的目标态（APPROVED，dict-value drift 保留）。 */
+    /** doApprove 双轴同动时 docStatus 的目标态（APPROVED，2026-12-27 字典已补全）。 */
     public String approveTargetStatus() {
         return ErpPrjConstants.DOC_STATUS_APPROVED;
     }

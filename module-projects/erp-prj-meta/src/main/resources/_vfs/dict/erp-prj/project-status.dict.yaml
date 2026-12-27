@@ -25,3 +25,7 @@ options:
     value: CANCELLED
     description: 
   
+  - label: 已审批
+    value: APPROVED
+    description: 
+  
