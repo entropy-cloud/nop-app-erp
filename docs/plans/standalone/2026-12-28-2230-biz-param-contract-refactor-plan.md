@@ -118,10 +118,14 @@ Phase 3 执行备注：
 
 Targets: 全局复核 + 日志。
 
-- [ ] Proof `~/nop-ib/bin/ib-run check --paths <全部变更文件> --json` exit=0（ib-check）
-- [ ] Proof 源码级复核（kms codegraph 快照不重导，诚实登记口径）：`grep -rn "Map<String" module-quality/erp-qa-service/src/main/java module-hr/erp-hr-service/src/main/java module-crm/erp-crm-service/src/main/java --include="*.java" | grep -v _gen` 输出中不含本计划 4 方法的入参位（返回值/豁免形态除外）
-- [ ] Add `docs/logs/2026/12-28.md` 或次日日志：一条聚合收口条目（计划进度/验证细节留本计划，不重复）；记 record-note 评估结论（bug note / lesson 是否立项） Skill: none
-- [ ] Follow-up 豁免登记文档（A/B 类 26+2 + 本计划改判的 selectedFeatures/aggregatedLevels 2 条）转人工裁决工作项——promotion trigger：用户或 roadmap 认领登记文档创建 Skill: none
+- [x] Proof `~/nop-ib/bin/ib-run check --paths <全部变更文件> --json` exit=0（ib-check）
+- [x] Proof 源码级复核（kms codegraph 快照不重导，诚实登记口径）：`grep -rn "Map<String" module-quality/erp-qa-service/src/main/java module-hr/erp-hr-service/src/main/java module-crm/erp-crm-service/src/main/java --include="*.java" | grep -v _gen` 输出中不含本计划 4 方法的入参位（返回值/豁免形态除外）
+- [x] Add `docs/logs/2026/12-28.md` 或次日日志：一条聚合收口条目（计划进度/验证细节留本计划，不重复）；记 record-note 评估结论（bug note / lesson 是否立项） Skill: none
+- [x] Follow-up 豁免登记文档（A/B 类 26+2 + 本计划改判的 selectedFeatures/aggregatedLevels 2 条）转人工裁决工作项——promotion trigger：用户或 roadmap 认领登记文档创建 Skill: none
+
+Phase 4 执行备注：
+- 源码级复核实测：三模块 main 源 Map 命中全部为返回值聚合/报表行构造/其他方法（qa report、NcrReturnOrchestrator save(Map) 管道、hr summary/toStringKeyedMap LEVEL_MAP 双态、crm selectedFeatures 豁免与 convertToQuotation B 类豁免等），4 目标方法入参位零 Map 残留。
+- record-note 评估（已记入 12-28 日志收口条目）：不立 bug note（纯契约重构，三模块测试门全绿）；不立 lesson（checker 裁定规则由计划文档承载）。
 
 ## Execution
 
@@ -150,6 +154,9 @@ Targets: 全局复核 + 日志。
 
 - pass crm-test bpc-p3-crm exit=0
   - `mvn -pl module-crm/erp-crm-service test`：Tests run: 199, Failures: 0, Errors: 0, Skipped: 0，BUILD SUCCESS（前置 `mvn -pl module-crm/erp-crm-dao install -DskipTests` exit=0）。
+
+- pass ib-check bpc-p4-ib exit=0
+  - `~/nop-ib/bin/ib-run check --paths <15 个变更 Java 文件> --json`：exit=0（job-my7dlqa8-8；model-stale 触发 Maven 全量委托，surefire run=651 failed=0）。
 
 ## Closure
 
