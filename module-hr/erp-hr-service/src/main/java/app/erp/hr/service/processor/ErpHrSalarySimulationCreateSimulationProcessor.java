@@ -1,5 +1,6 @@
 package app.erp.hr.service.processor;
 
+import app.erp.hr.biz.SalarySimulationScopeInput;
 import app.erp.hr.dao.entity.ErpHrSalary;
 import app.erp.hr.dao.entity.ErpHrSalarySimulation;
 import app.erp.hr.service.ErpHrConstants;
@@ -22,7 +23,7 @@ public class ErpHrSalarySimulationCreateSimulationProcessor extends AbstractErpH
                                                   int simulationPeriodYear,
                                                   int simulationPeriodMonth,
                                                   String simulationName,
-                                                  Map<String, Object> employeeScope,
+                                                  SalarySimulationScopeInput employeeScope,
                                                   IServiceContext context) {
         List<ErpHrSalary> sourceSalaries = findSourceSalaries(sourceYear, sourceMonth, employeeScope, context);
         if (sourceSalaries.isEmpty()) {

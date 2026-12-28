@@ -87,11 +87,16 @@ Targets: `erp-qa-dao .../biz/RecallRegisterInput.java`（新增）、`erp-qa-dao
 
 Targets: `erp-hr-dao .../biz/SalarySimulationScopeInput.java`（新增）、`erp-hr-dao .../biz/IErpHrSalarySimulationBiz.java`、`erp-hr-service .../entity/ErpHrSalarySimulationBizModel.java`（含包私有 `findSourceSalaries` :375）、`erp-hr-service .../processor/AbstractErpHrSalarySimulationProcessor.java`、`ErpHrSalarySimulationCreateSimulationProcessor.java`、`ErpHrSalarySimulationApplyBatchAdjustmentProcessor.java`、`TestErpHrPayrollSimulation.java`。
 
-- [ ] Add `SalarySimulationScopeInput` @DataBean（D1 三键） Skill: none
-- [ ] Fix `createSimulation` / `applyBatchAdjustment`：BizModel + `IErpHrSalarySimulationBiz` 接口同步改签名（D2），`employeeScope`/`scope` → DTO；`filterByScope` 与两处 `findSourceSalaries`（Abstract + BizModel 副本）改收 DTO，`scope.get(...)` 手工取值删除，employeeIds 宽松解析按 D3 收敛 Skill: none
-- [ ] Fix `TestErpHrPayrollSimulation` 调用点（createSimulation ×3、applyBatchAdjustment ×1+）改 DTO 构造 Skill: none
-- [ ] Proof `mvn -pl module-hr/erp-hr-service test` 全绿（hr-test）
-- [ ] Proof grep 复核：两个 BizModel 方法与接口无 Map 入参残留；`grep -rn "scope.get" module-hr/erp-hr-service/src/main/java/app/erp/hr/service/processor/AbstractErpHrSalarySimulationProcessor.java` 归零
+- [x] Add `SalarySimulationScopeInput` @DataBean（D1 三键） Skill: none
+- [x] Fix `createSimulation` / `applyBatchAdjustment`：BizModel + `IErpHrSalarySimulationBiz` 接口同步改签名（D2），`employeeScope`/`scope` → DTO；`filterByScope` 与两处 `findSourceSalaries`（Abstract + BizModel 副本）改收 DTO，`scope.get(...)` 手工取值删除，employeeIds 宽松解析按 D3 收敛 Skill: none
+- [x] Fix `TestErpHrPayrollSimulation` 调用点（createSimulation ×3、applyBatchAdjustment ×1+）改 DTO 构造 Skill: none
+- [x] Proof `mvn -pl module-hr/erp-hr-service test` 全绿（hr-test）
+- [x] Proof grep 复核：两个 BizModel 方法与接口无 Map 入参残留；`grep -rn "scope.get" module-hr/erp-hr-service/src/main/java/app/erp/hr/service/processor/AbstractErpHrSalarySimulationProcessor.java` 归零（命中均为 DTO getter 调用，非 Map 取值）
+
+Phase 2 执行备注（D3 行为差异逐条，实测）：
+1. employeeIds 宽松解析（单标量→单元素、数组、任意元素类型 toString）收敛为 `List<String>` 单一路径：经 GraphQL 传单个字符串或非字符串元素将改为类型校验失败（原为静默 toString 转换）；Java 直调传非 List 不再编译。生产调用点 grep 全仓无（仅测试），受影响面为零。
+2. `filterByScope` 原 `scope == null || scope.isEmpty()` 早退收敛为 `scope == null`（DTO 无 isEmpty 语义）；DTO 全空字段与原空 Map 行为一致（两分支都落到 departmentId/positionId 双 null → 返回原列表），无可观测差异。
+3. `toStringIdList` / `toStringId`（Abstract 与 BizModel 副本）随宽松解析一并删除；测试调用点全部传 null scope，零改动即编译通过（TestErpHrPayrollSimulation createSimulation ×11、applyBatchAdjustment ×1）。
 
 ## Phase 3 — module-crm：generateQuote priceRuleContext 改 PriceRuleContextInput DTO
 
@@ -134,6 +139,9 @@ Targets: 全局复核 + 日志。
 
 - pass qa-test bpc-p1-qa exit=0
   - `mvn -pl module-quality/erp-qa-service test`：Tests run: 189, Failures: 0, Errors: 0, Skipped: 0，BUILD SUCCESS（前置 `mvn -pl module-quality/erp-qa-dao install -DskipTests` exit=0）。
+
+- pass hr-test bpc-p2-hr exit=0
+  - `mvn -pl module-hr/erp-hr-service test`：Tests run: 263, Failures: 0, Errors: 0, Skipped: 0，BUILD SUCCESS（前置 `mvn -pl module-hr/erp-hr-dao install -DskipTests` exit=0）。
 
 ## Closure
 

@@ -4,6 +4,7 @@ import app.erp.hr.biz.IErpHrSalaryBiz;
 import app.erp.hr.dao.entity.ErpHrDepartment;
 import app.erp.hr.dao.entity.ErpHrEmployee;
 import app.erp.hr.dao.entity.ErpHrPosition;
+import app.erp.hr.biz.SalarySimulationScopeInput;
 import app.erp.hr.dao.entity.ErpHrSalary;
 import app.erp.hr.dao.entity.ErpHrSalarySimulation;
 import app.erp.hr.dao.entity.ErpHrSalarySimulationItemAdjustment;
@@ -67,7 +68,7 @@ public abstract class AbstractErpHrSalarySimulationProcessor {
         return simulation;
     }
 
-    protected List<ErpHrSalary> findSourceSalaries(int year, int month, Map<String, Object> scope, IServiceContext context) {
+    protected List<ErpHrSalary> findSourceSalaries(int year, int month, SalarySimulationScopeInput scope, IServiceContext context) {
         QueryBean q = new QueryBean();
         q.addFilter(and(
                 eq("year", year),
@@ -229,23 +230,22 @@ public abstract class AbstractErpHrSalarySimulationProcessor {
         return result;
     }
 
-    protected List<String> filterByScope(List<String> employeeIds, Map<String, Object> scope) {
-        if (scope == null || scope.isEmpty()) {
+    protected List<String> filterByScope(List<String> employeeIds, SalarySimulationScopeInput scope) {
+        if (scope == null) {
             return employeeIds;
         }
-        Object employeeIdsRaw = scope.get("employeeIds");
-        if (employeeIdsRaw != null) {
-            List<Object> ids = toStringIdList(employeeIdsRaw);
+        List<String> scopedIds = scope.getEmployeeIds();
+        if (scopedIds != null) {
             List<String> result = new ArrayList<>();
-            for (Object o : ids) {
-                if (o instanceof String && employeeIds.contains(o)) {
-                    result.add((String) o);
+            for (String o : scopedIds) {
+                if (employeeIds.contains(o)) {
+                    result.add(o);
                 }
             }
             return result;
         }
-        Object departmentId = scope.get("departmentId");
-        Object positionId = scope.get("positionId");
+        String departmentId = scope.getDepartmentId();
+        String positionId = scope.getPositionId();
         if (departmentId == null && positionId == null) {
             return employeeIds;
         }
@@ -259,7 +259,7 @@ public abstract class AbstractErpHrSalarySimulationProcessor {
         return result;
     }
 
-    protected List<String> findEmployeeIdsByScope(Object departmentId, Object positionId) {
+    protected List<String> findEmployeeIdsByScope(String departmentId, String positionId) {
         if (departmentId == null && positionId == null) {
             return Collections.emptyList();
         }
@@ -267,10 +267,10 @@ public abstract class AbstractErpHrSalarySimulationProcessor {
         QueryBean q = new QueryBean();
         List<TreeBean> filters = new ArrayList<>();
         if (departmentId != null) {
-            filters.add(eq("departmentId", toStringId(departmentId)));
+            filters.add(eq("departmentId", departmentId));
         }
         if (positionId != null) {
-            filters.add(eq("positionId", toStringId(positionId)));
+            filters.add(eq("positionId", positionId));
         }
         if (!filters.isEmpty()) {
             q.addFilter(and(filters.toArray(new TreeBean[0])));
@@ -284,53 +284,22 @@ public abstract class AbstractErpHrSalarySimulationProcessor {
         return ids;
     }
 
-    protected void applyEmployeeScope(QueryBean salaryQuery, Map<String, Object> scope) {
-        Object departmentId = scope.get("departmentId");
-        Object positionId = scope.get("positionId");
-        Object employeeIds = scope.get("employeeIds");
+    protected void applyEmployeeScope(QueryBean salaryQuery, SalarySimulationScopeInput scope) {
+        List<String> employeeIds = scope == null ? null : scope.getEmployeeIds();
         if (employeeIds != null) {
-            List<Object> ids = toStringIdList(employeeIds);
-            if (!ids.isEmpty()) {
-                salaryQuery.addFilter(in("employeeId", ids));
+            if (!employeeIds.isEmpty()) {
+                salaryQuery.addFilter(in("employeeId", employeeIds));
             }
             return;
         }
+        String departmentId = scope == null ? null : scope.getDepartmentId();
+        String positionId = scope == null ? null : scope.getPositionId();
         List<String> matchedEmployeeIds = findEmployeeIdsByScope(departmentId, positionId);
         if (!matchedEmployeeIds.isEmpty()) {
             salaryQuery.addFilter(in("employeeId", matchedEmployeeIds));
         } else if (departmentId != null || positionId != null) {
             salaryQuery.addFilter(in("employeeId", Collections.singletonList("")));
         }
-    }
-
-    @SuppressWarnings("unchecked")
-    protected List<Object> toStringIdList(Object raw) {
-        if (raw == null) {
-            return Collections.emptyList();
-        }
-        List<Object> result = new ArrayList<>();
-        if (raw instanceof List) {
-            for (Object o : (List<Object>) raw) {
-                result.add(toStringId(o));
-            }
-        } else if (raw.getClass().isArray()) {
-            for (Object o : (Object[]) raw) {
-                result.add(toStringId(o));
-            }
-        } else {
-            result.add(toStringId(raw));
-        }
-        return result;
-    }
-
-    protected String toStringId(Object o) {
-        if (o == null) {
-            return null;
-        }
-        if (o instanceof String) {
-            return (String) o;
-        }
-        return o.toString();
     }
 
     protected Map<String, String> loadEmployeeJobGrades(Set<String> employeeIds) {

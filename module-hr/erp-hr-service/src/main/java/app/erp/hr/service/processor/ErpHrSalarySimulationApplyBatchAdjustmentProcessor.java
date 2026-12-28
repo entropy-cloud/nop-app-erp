@@ -1,5 +1,6 @@
 package app.erp.hr.service.processor;
 
+import app.erp.hr.biz.SalarySimulationScopeInput;
 import app.erp.hr.dao.entity.ErpHrSalary;
 import app.erp.hr.dao.entity.ErpHrSalarySimulation;
 import app.erp.hr.service.ErpHrConstants;
@@ -21,7 +22,7 @@ import java.util.Map;
 public class ErpHrSalarySimulationApplyBatchAdjustmentProcessor extends AbstractErpHrSalarySimulationProcessor {
 
     public Map<String, Object> applyBatchAdjustment(String simulationId,
-                                                    Map<String, Object> scope,
+                                                    SalarySimulationScopeInput scope,
                                                     String adjustType,
                                                     Object value,
                                                     IServiceContext context) {

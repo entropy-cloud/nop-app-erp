@@ -39,7 +39,7 @@ public interface IErpHrSalarySimulationBiz extends ICrudBiz<ErpHrSalarySimulatio
                                            @Name("simulationPeriodYear") int simulationPeriodYear,
                                            @Name("simulationPeriodMonth") int simulationPeriodMonth,
                                            @Name("simulationName") String simulationName,
-                                           @Name("employeeScope") Map<String, Object> employeeScope,
+                                           @Name("employeeScope") SalarySimulationScopeInput employeeScope,
                                            IServiceContext context);
 
     /**
@@ -112,7 +112,7 @@ public interface IErpHrSalarySimulationBiz extends ICrudBiz<ErpHrSalarySimulatio
      */
     @BizMutation
     Map<String, Object> applyBatchAdjustment(@Name("simulationId") String simulationId,
-                                             @Name("scope") Map<String, Object> scope,
+                                             @Name("scope") SalarySimulationScopeInput scope,
                                              @Name("adjustType") String adjustType,
                                              @Name("value") Object value,
                                              IServiceContext context);

@@ -2,6 +2,7 @@ package app.erp.hr.service.entity;
 
 import app.erp.hr.biz.IErpHrSalaryBiz;
 import app.erp.hr.biz.IErpHrSalarySimulationBiz;
+import app.erp.hr.biz.SalarySimulationScopeInput;
 import app.erp.hr.dao.entity.ErpHrEmployee;
 import app.erp.hr.dao.entity.ErpHrSalary;
 import app.erp.hr.dao.entity.ErpHrSalarySimulation;
@@ -87,7 +88,7 @@ public class ErpHrSalarySimulationBizModel extends AbstractErpCrudBizModel<ErpHr
                                                    @Name("simulationPeriodYear") int simulationPeriodYear,
                                                    @Name("simulationPeriodMonth") int simulationPeriodMonth,
                                                    @Name("simulationName") String simulationName,
-                                                   @Name("employeeScope") Map<String, Object> employeeScope,
+                                                   @Name("employeeScope") SalarySimulationScopeInput employeeScope,
                                                    IServiceContext context) {
         return createSimulationProcessor.createSimulation(sourceYear, sourceMonth,
                 simulationPeriodYear, simulationPeriodMonth, simulationName, employeeScope, context);
@@ -236,7 +237,7 @@ public class ErpHrSalarySimulationBizModel extends AbstractErpCrudBizModel<ErpHr
     @Override
     @BizMutation
     public Map<String, Object> applyBatchAdjustment(@Name("simulationId") String simulationId,
-                                                     @Name("scope") Map<String, Object> scope,
+                                                     @Name("scope") SalarySimulationScopeInput scope,
                                                      @Name("adjustType") String adjustType,
                                                      @Name("value") Object value,
                                                      IServiceContext context) {
@@ -372,7 +373,7 @@ public class ErpHrSalarySimulationBizModel extends AbstractErpCrudBizModel<ErpHr
         return requireEntity(String.valueOf(simulationId), null, context);
     }
 
-    List<ErpHrSalary> findSourceSalaries(int year, int month, Map<String, Object> scope, IServiceContext context) {
+    List<ErpHrSalary> findSourceSalaries(int year, int month, SalarySimulationScopeInput scope, IServiceContext context) {
         QueryBean q = new QueryBean();
         q.addFilter(and(
                 eq("year", year),
@@ -386,17 +387,16 @@ public class ErpHrSalarySimulationBizModel extends AbstractErpCrudBizModel<ErpHr
         return salaryBiz.findList(q, null, context);
     }
 
-    void applyEmployeeScope(QueryBean salaryQuery, Map<String, Object> scope) {
-        Object departmentId = scope.get("departmentId");
-        Object positionId = scope.get("positionId");
-        Object employeeIds = scope.get("employeeIds");
+    void applyEmployeeScope(QueryBean salaryQuery, SalarySimulationScopeInput scope) {
+        List<String> employeeIds = scope == null ? null : scope.getEmployeeIds();
         if (employeeIds != null) {
-            List<Object> ids = toStringIdList(employeeIds);
-            if (!ids.isEmpty()) {
-                salaryQuery.addFilter(in("employeeId", ids));
+            if (!employeeIds.isEmpty()) {
+                salaryQuery.addFilter(in("employeeId", employeeIds));
             }
             return;
         }
+        String departmentId = scope == null ? null : scope.getDepartmentId();
+        String positionId = scope == null ? null : scope.getPositionId();
         List<String> matchedEmployeeIds = findEmployeeIdsByScope(departmentId, positionId);
         if (!matchedEmployeeIds.isEmpty()) {
             salaryQuery.addFilter(in("employeeId", matchedEmployeeIds));
@@ -405,7 +405,7 @@ public class ErpHrSalarySimulationBizModel extends AbstractErpCrudBizModel<ErpHr
         }
     }
 
-    List<String> findEmployeeIdsByScope(Object departmentId, Object positionId) {
+    List<String> findEmployeeIdsByScope(String departmentId, String positionId) {
         if (departmentId == null && positionId == null) {
             return Collections.emptyList();
         }
@@ -413,10 +413,10 @@ public class ErpHrSalarySimulationBizModel extends AbstractErpCrudBizModel<ErpHr
         QueryBean q = new QueryBean();
         List<TreeBean> filters = new ArrayList<>();
         if (departmentId != null) {
-            filters.add(eq("departmentId", toStringId(departmentId)));
+            filters.add(eq("departmentId", departmentId));
         }
         if (positionId != null) {
-            filters.add(eq("positionId", toStringId(positionId)));
+            filters.add(eq("positionId", positionId));
         }
         if (!filters.isEmpty()) {
             q.addFilter(and(filters.toArray(new TreeBean[0])));
@@ -428,36 +428,6 @@ public class ErpHrSalarySimulationBizModel extends AbstractErpCrudBizModel<ErpHr
             ids.add(e.getId());
         }
         return ids;
-    }
-
-    @SuppressWarnings("unchecked")
-    List<Object> toStringIdList(Object raw) {
-        if (raw == null) {
-            return Collections.emptyList();
-        }
-        List<Object> result = new ArrayList<>();
-        if (raw instanceof List) {
-            for (Object o : (List<Object>) raw) {
-                result.add(toStringId(o));
-            }
-        } else if (raw.getClass().isArray()) {
-            for (Object o : (Object[]) raw) {
-                result.add(toStringId(o));
-            }
-        } else {
-            result.add(toStringId(raw));
-        }
-        return result;
-    }
-
-    String toStringId(Object o) {
-        if (o == null) {
-            return null;
-        }
-        if (o instanceof String) {
-            return (String) o;
-        }
-        return o.toString();
     }
 
     ErpHrSalary requireSourceSalary(String employeeId, ErpHrSalarySimulation simulation) {
@@ -594,23 +564,22 @@ public class ErpHrSalarySimulationBizModel extends AbstractErpCrudBizModel<ErpHr
         return result;
     }
 
-    List<String> filterByScope(List<String> employeeIds, Map<String, Object> scope) {
-        if (scope == null || scope.isEmpty()) {
+    List<String> filterByScope(List<String> employeeIds, SalarySimulationScopeInput scope) {
+        if (scope == null) {
             return employeeIds;
         }
-        Object employeeIdsRaw = scope.get("employeeIds");
-        if (employeeIdsRaw != null) {
-            List<Object> ids = toStringIdList(employeeIdsRaw);
+        List<String> scopedIds = scope.getEmployeeIds();
+        if (scopedIds != null) {
             List<String> result = new ArrayList<>();
-            for (Object o : ids) {
-                if (o instanceof String && employeeIds.contains(o)) {
-                    result.add((String) o);
+            for (String o : scopedIds) {
+                if (employeeIds.contains(o)) {
+                    result.add(o);
                 }
             }
             return result;
         }
-        Object departmentId = scope.get("departmentId");
-        Object positionId = scope.get("positionId");
+        String departmentId = scope.getDepartmentId();
+        String positionId = scope.getPositionId();
         if (departmentId == null && positionId == null) {
             return employeeIds;
         }
