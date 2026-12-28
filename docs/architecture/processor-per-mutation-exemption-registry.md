@@ -314,21 +314,21 @@ R6.0 扫描发现个别 `@BizMutation` 注解实际是非变异守卫/查询（�
 | purchase | ErpPurOrderBizModel.batchApprove | plan `2026-07-25-1057-2` Decision #3 例外明列 batchApprove 保留原状，且 :262 记录逐行委托 approveProcessor 为认可形态；无循环内联写（双审实测） |
 | sales | ErpSalOrderBizModel.batchApprove | 同 purchase 条目：plan `2026-07-25-1057-2` Decision #3 例外 + 逐行委托 approveProcessor，BatchOperationResult 仅行级簿记 |
 
-### F.2 须拆待办（9，登记后转后续 roadmap/backlog，不属豁免）
+### F.2 须拆待办（9，✅ 2026-12-28 已全部拆分——M4+M5 落地，见下表状态列；原始须拆理由保留备查）
 
-| 域 | 位置（空格书写，勿机械抽取） | 须拆理由 |
-|----|-----------------|---------|
-| hr | ErpHrSurveyBizModel close | 翻转后调用 surveyResultBiz 的 aggregateResult（可分离副作用+跨实体 I*Biz 编排），同 §C cs ticket reopen 先例 |
-| hr | ErpHrSurveyResponseBizModel submitResponse | newEntity 主表 + 循环新建子答案行 + 回写 survey totalResponses（双实体写+循环写） |
-| hr | ErpHrSurveyResultBizModel aggregateResult | 跨 5 个 I*Biz 聚合读 + 按部门循环 upsert 结果行 + 回写 survey 多字段 |
-| inventory | ErpInvReservationBizModel consumeReservation | 循环逐行 updateEntity + BigDecimal 算术 + bookkeeper 余额写（判定规则 4/5） |
-| inventory | ErpInvReservationBizModel createReservation | 建头 + 循环 createReservationLine（多实体创建，同 §C qa recall register 先例） |
-| inventory | ErpInvReservationBizModel releaseReservation | 行循环 releaseBalance + updateEntity + BigDecimal 归位算术 + 头状态映射 |
-| inventory | ErpInvReservationBizModel unconsumeReservation | 与 consumeReservation 对称：循环回退 + restoreBalance + BigDecimal 封顶 |
-| logistics | ErpLogDeliveryBookingBizModel book | newEntity 创建预约 + 回写窗口 currentBooked：双实体写+容量编排（R6.9 suspendByPartner 同型须拆） |
-| logistics | ErpLogDeliveryBookingBizModel releaseForShipment | 取消预约 + 递减窗口 currentBooked：跨实体回写编排 |
+| 域 | 位置（空格书写，勿机械抽取） | 须拆理由 | 拆分状态 ✅ |
+|----|-----------------|---------|-----------|
+| hr | ErpHrSurveyBizModel close | 翻转后调用 surveyResultBiz 的 aggregateResult（可分离副作用+跨实体 I*Biz 编排），同 §C cs ticket reopen 先例 | ✅ ErpHrSurveyCloseProcessor |
+| hr | ErpHrSurveyResponseBizModel submitResponse | newEntity 主表 + 循环新建子答案行 + 回写 survey totalResponses（双实体写+循环写） | ✅ ErpHrSurveyResponseSubmitResponseProcessor |
+| hr | ErpHrSurveyResultBizModel aggregateResult | 跨 5 个 I*Biz 聚合读 + 按部门循环 upsert 结果行 + 回写 survey 多字段 | ✅ ErpHrSurveyResultAggregateResultProcessor |
+| inventory | ErpInvReservationBizModel consumeReservation | 循环逐行 updateEntity + BigDecimal 算术 + bookkeeper 余额写（判定规则 4/5） | ✅ ErpInvReservationConsumeReservationProcessor（共享基类 AbstractErpInvReservationWriteProcessor） |
+| inventory | ErpInvReservationBizModel createReservation | 建头 + 循环 createReservationLine（多实体创建，同 §C qa recall register 先例） | ✅ ErpInvReservationCreateReservationProcessor（同上基类） |
+| inventory | ErpInvReservationBizModel releaseReservation | 行循环 releaseBalance + updateEntity + BigDecimal 归位算术 + 头状态映射 | ✅ ErpInvReservationReleaseReservationProcessor（同上基类） |
+| inventory | ErpInvReservationBizModel unconsumeReservation | 与 consumeReservation 对称：循环回退 + restoreBalance + BigDecimal 封顶 | ✅ ErpInvReservationUnconsumeReservationProcessor（同上基类；前置直接测试 TestErpInvReservationUnconsumeApi 先行落地） |
+| logistics | ErpLogDeliveryBookingBizModel book | newEntity 创建预约 + 回写窗口 currentBooked：双实体写+容量编排（R6.9 suspendByPartner 同型须拆） | ✅ ErpLogDeliveryBookingBookProcessor |
+| logistics | ErpLogDeliveryBookingBizModel releaseForShipment | 取消预约 + 递减窗口 currentBooked：跨实体回写编排 | ✅ ErpLogDeliveryBookingReleaseForShipmentProcessor（GatewayDispatcher no-throw/no-op 语义逐位保留） |
 
-> F.2 备注：ErpInvReservationBizModel 类 javadoc 内嵌 D4 裁决（「不拆 per-mutation Processor」）与判定规则 4/5 冲突——后续处置须一并复议该 javadoc 或补共享-step 豁免条款，不得静默只登记须拆。
+> F.2 备注（2026-12-28 处置完毕）：ErpInvReservationBizModel 类 javadoc D4「不拆」裁决已由双独立裁决共识**推翻**并改写 javadoc（PROC-01 复议，M4+M5 提交 `48a73a323`）；未新设共享-step 豁免条款（helpers 抽 protected 不构成豁免理由，维持 270 项既判基数一致性）。WI6 复算（runId `aa-fc338ac43260d130`，HEAD `48a73a323`）：candidate 10→1（仅剩 §F.3 escalateToQuality 已合规记录）。
 
 ### F.3 false-positive（1，不登记豁免）
 
