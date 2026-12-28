@@ -211,7 +211,7 @@ java -Dfile.encoding=UTF8 \
 - **看板 KPI**：spec 内 `page.request.post('/graphql', { query, variables })`（复用 UI 登录会话 cookie）取后端 `ErpXxxDashboard__getDashboardKpi` 原始返回 Map，与期望值表逐字段 `expect(Number(field)).toBe(expected)` 比对。
   - **日期漂移防护**：销售/采购/库存/维护/质量看板 KPI 默认区间依赖服务端当前日期。spec **显式传 `startDate=2026-07-01` / `endDate=2026-07-31`** 覆盖种子日期区间（制造看板传 `2026-06-01`/`2026-07-31` 覆盖跨 6/7 月 COMPLETED 工单），使断言确定性不依赖运行时日期。财务看板传 `periodId=1` 锁定种子期间；资产看板传 `periodId="2026-07"` 锁定种子折旧期间；项目看板 `getDashboardKpi()`/`getProjectGrossMargin()` 无日期参数，聚合域表全量。质量看板 `getSpcOutOfControlWarning`（无参数）确定性断言非零 1/1/1（SPC 三表已 seed，1145-2）。
 - **报表渲染**：`page.request.post` 取 `Erp{Fin,Ast,Inv,Prj,Mfg,Mnt,Qa,Crm,Cs,Hr,Md}Report__renderHtml` 返回 HTML 字符串，断言含期望数值 token（剥离千分位逗号后匹配，规避 AMIS 渲染层 DOM 抖动）。CRM/CS/HR 三域为**纯报表域（无看板）**，故仅有报表渲染断言；可选入参经 `data:{forecastId|ticketType|simulationId:...}` 内联 map 传入（镜像 fin-income-statement `data:{periodId}` 范式）。master-data 两报表（物料价格清单/往来单位清单）零参全量渲染，token 含 materialCode/partnerCode + dict code（materialType/partnerType 经 `orm_propValueByName` 取原始值）+ 数值（NumberFormat `#,##0.00` 剥离千分位）。
-- **主数据域看板/预警**：master-data `ErpMdDashboard__getDashboardKpi` 零参全表内存聚合（materialCount/customerCount/vendorCount/inactiveMaterialCount/inactivePartnerCount），无 trend（设计权威 `dashboards.md` 明示「主数据看板无趋势图」）；2 预警（`findMaterialWithoutSkuAlert`/`findSkuWithoutPriceAlert`）断言空集（种子真实态：4 material 全有 SKU、4 SKU 全有 purchasePrice>0）。vendorCount 经 1145-1 修复（常量 `"VENDOR"`→`"SUPPLIER"` 对齐权威字典 `erp-md/partner-type`）后返回真实供应商计数 2。
+- **主数据域看板/预警**：master-data `ErpMdDashboard__getDashboardKpi` 零参全表内存聚合（materialCount/customerCount/vendorCount/inactiveMaterialCount/inactivePartnerCount），无 trend（设计权威 `dashboards.md` 明示「主数据看板无趋势图」）；2 预警（`findMaterialWithoutSkuAlert`/`findSkuWithoutPriceAlert`）为**自包含功能断言**（2026-12-28 隔离修复）：`createViaSave` 自建探针（无 SKU 物料 / 无价格 SKU，唯一 `E2E-MD-*` code + 自建 UoM）→ 断言预警命中探针 → `finally` 按反依赖 `deleteById` 清理，对 258 spec 共享 H2 库的脏数据免疫（旧「空集 = 种子基线」断言已废弃）；种子真实态仍为 4 material 全有 SKU、4 SKU 全有 purchasePrice>0（由 fresh-DB 全量回归门承载）。vendorCount 经 1145-1 修复（常量 `"VENDOR"`→`"SUPPLIER"` 对齐权威字典 `erp-md/partner-type`）后返回真实供应商计数 2。
 
 ### 期望值表（确定性派生）
 
@@ -252,7 +252,7 @@ java -Dfile.encoding=UTF8 \
 | HR 员工净余额 | partnerName + advance/expense/netBalance token | 张三员工往来 / 1000.00 / 700.00 / 员工欠公司 |
 | HR 薪酬模拟对比 | employeeName + salaryItemCode + original/adjusted + 部门小计 token（simulationId=1） | 赵明 / 钱华 / BASE_SALARY / 10000.00 / 11000.00 / 部门小计 |
 | master-data 看板 | materialCount / customerCount / vendorCount / inactiveMaterialCount / inactivePartnerCount | 4 / 2 / 2（修复后）/ 0 / 0 |
-| master-data 预警 | findMaterialWithoutSkuAlert / findSkuWithoutPriceAlert 行数 | 0 / 0（种子全有 SKU、全有 purchase 价） |
+| master-data 预警 | findMaterialWithoutSkuAlert / findSkuWithoutPriceAlert | 自包含探针命中（非行数 = 0）：自建无 SKU 物料 / 无价格 SKU 被预警命中 → finally 清理（2026-12-28 隔离修复） |
 | 物料价格清单报表 | materialCode + materialType code + 采购/销售/零售价 token | MAT-001 / MAT-002 / FINISHED_PRODUCT / 120.00 / 200.00 / 280.00 / 300.00 / 500.00 / 680.00 |
 | 往来单位清单报表 | partnerCode + partnerType code + creditLimit token | CUST-001 / CUST-002 / SUP-001 / SUP-002 / CUSTOMER / SUPPLIER / 500000.00 / 300000.00 |
 
