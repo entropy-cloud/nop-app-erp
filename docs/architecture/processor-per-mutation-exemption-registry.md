@@ -32,6 +32,12 @@
 | 类别 A 单 D-mutation facade（R6.8 backstop） | 1 | 1（`ErpPurRequisition.convertToOrder`） | — |
 | **合计须拆** | — | **261**（166+94+1） | — |
 
+> 2026-12-28 PROC-01 WI3（plan processor-per-mutation-remediation-roadmap，ask-first 双审授权）增补 §F：36 条 candidate 复审 = **27 豁免**（§F.1，其中 6 项 rule-3 engine/查表式豁免走边界争议复议条款 + 4 项 plan `2026-07-25-1057-2` Decision #3 例外引用）+ **9 须拆**（§F.2 待办，转后续 roadmap）+ 1 false-positive（§F.3，已合规无需登记）。历史 261 须拆基数不变，新须拆待办 9 项另计（261+9=270 为含 §F.2 待办的参考合计）。
+
+| 类别 | 总计 | 须拆 | 合法豁免 |
+|------|------|------|---------|
+| 类别 B（PROC-01 WI3 增补，§F.1） | 36 复审 | 9（§F.2 待办） | **27** |
+
 ---
 
 ## A. 类别 B 合法豁免清单（76，按域分组）
@@ -267,3 +273,65 @@ R6.0 扫描发现个别 `@BizMutation` 注解实际是非变异守卫/查询（�
 
 > 本节为 R6.8 核验产出的诚实登记。R6.0–R6.7 的 256 须拆 + 77 已登记豁免结论不变；本节是 R6.8 全量核验暴露的 triage 边界遗漏。**R6.9 已全部消解**（4 处拆 Processor + 1 处 engine 豁免 + 6 项补登记），MR6 完成判据闭合。
 
+
+---
+
+## F. PROC-01 candidate 裁决豁免清单（2026-12-28，roadmap processor-per-mutation WI3）
+
+> 来源：KMS 归因 runId `aa-9c60d76d137cea53`（ERP HEAD `88f2921c4`）36 条 `exemption-registry-candidate` + 1 条 `erp-defect-awaiting-fix`（startOcr）。
+> 授权：WI3 ask-first（用户明确授权 AI 起草 + 双独立子代理审批，2026-12-28）。每条由独立子代理读取 HEAD 方法体后裁决，另经双独立审批（事实核查审 + 一致性/先例审），REVISE 项已全部落实。
+> 本节各「豁免依据」行内提及的参照先例一律用空格/描述形式书写，避免机械抽取误登记（抽取口径见 KMS `tools/arch-attribution.mjs loadDeclaredExemptions`）。
+
+### F.1 合法豁免（27）
+
+| 域 | BizModel.method | 豁免依据 |
+|----|-----------------|---------|
+| contract | ErpCtApprovalRecordBizModel.approve | 单实体状态翻转（PENDING→APPROVED）+ 共享引擎派生计数守卫（guardNotLocked 与 rejectedCount 跨 3 mutation 复用）；engine 使用走 rule-3 复议条款（共享派生计数，非 mutation 专属编排） |
+| contract | ErpCtApprovalRecordBizModel.reject | 单实体翻转+通知；rejectedCount 共享派生计数被 guardNotLocked 跨 3 mutation 复用（rule-3 复议：共享派生计算） |
+| contract | ErpCtApprovalRecordBizModel.resubmit | latestRejected、matchByAmount、resolveApproverId 均共享引擎计算（rule-3 复议：共享矩阵匹配/链状态推导）；链重建编排依赖 plan `2026-07-25-1057-2` Decision #3 域特定 D-mutation 例外 |
+| contract | ErpCtContractBizModel.submit | 状态机 assertCanSubmitForNegotiation + submitTargetStatus 为无状态通用迁移权威（rule-3 复议：通用守卫/目标态查表）；版本与审批记录编排依赖 plan `2026-07-25-1057-2` Decision #3 域特定 D-mutation 例外 |
+| contract | ErpCtContractBizModel.rejectAmend | SM assert + rejectAmendTargetStatus 单查询（rule-3 复议：通用守卫/查表）；restoreCurrentVersion 域特定版本恢复（plan `2026-07-25-1057-2` Decision #3 例外） |
+| contract | ErpCtContractBizModel.approveTermination | terminateTargetStatus 单一共享查表（rule-3 复议：通用查表）；善后编排 plan `2026-07-25-1057-2` Decision #3 已裁决保留 |
+| contract | ErpCtContractBizModel.rejectTermination | 无状态机使用（WI1 归因 false-positive 成立）；本体=守卫+单记录 REJECTED 翻转+通知，与同登记 reject 条目同型 |
+| contract | ErpCtDocumentBizModel.startOcr | **rule-3 边界争议复议登记（engine/SPI 式豁免）**：OCR 经 ErpCtOcrEngineRegistry + IErpCtOcrEngine 可插拔 SPI，config `erp-ct.ocr-engine` 选 manual/tesseract/cloud-ocr；Registry 为纯 engineCode→engine 查表、零 mutation 专属逻辑（双审实测）；BizModel 仅承载状态编排。对齐 §Engine「共享基础设施例外」裁决格式并独立背书（config 驱动可插拔 SPI ≠ mutation 专属编排） |
+| finance | ErpFinEmployeeAdvanceBizModel.cashRepay | **rule-3 边界争议复议登记（dispatcher 式豁免）**：委托 EmployeeAdvancePostingDispatcher 组装 EMPLOYEE_ADVANCE_SETTLE 事件，与 postSettle/reverseSettle 共享 FinPostingExecutor 执行通路；dispatcher 为共享过账基础设施（javadoc 引 plan `2026-07-18-0718-2`），金额业务语义仍在 BizModel 实体字段 |
+| finance | ErpFinEmployeeAdvanceBizModel.reverseCashRepay | 同上 rule-3 复议：reverseSettle 红冲与 postCashRepay/postSettle 共享 FinPostingExecutor 反向通路，正/反对称共享基础设施 |
+| finance | ErpFinVoucherBizModel.postVoucher | documentStateMachine 无状态 assertCanPost + postVoucherTargetStatus 共享权威（rule-3 复议：通用守卫/目标态查表）；本体单实体 DRAFT→POSTED 翻转 |
+| finance | ErpFinVoucherBizModel.reverseVoucher | 单实体 isReversed 标记翻转；isPosted/bill-link 守卫复用共享 SM helper（契约 §3），非迁移边 |
+| cs | ErpCsTimeEntryBizModel.approve | 单实体翻转：require + PENDING 守卫 + setApprovalStatus(APPROVED) + approvedBy/At + updateEntity（同 §A salary-simulation approve 先例形状，双审实测一致） |
+| cs | ErpCsTimeEntryBizModel.reject | 单实体翻转：require + PENDING 守卫 + setApprovalStatus(REJECTED) + description 附注 + 审计字段 + updateEntity（同 §A salary-simulation reject） |
+| cs | ErpCsTimeEntryBizModel.submit | 守卫 + ErpCsConfigs 只读 + 审计日志簿记 + setStatus + updateEntity，核心单实体翻转（config 读取非跨域编排；同 §A hr timesheet submit） |
+| hr | ErpHrAttendanceBizModel.makeUpClockIn | doMakeUp 角色守卫+单实体 upsert（clockIn 写+MANUAL/remark 审计），无跨域无循环；缺行回退补建仍限同一实体（边界项） |
+| hr | ErpHrAttendanceBizModel.makeUpClockOut | 同 doMakeUp：守卫+单实体补写 clockOut+workHours 同实体派生+saveOrUpdate，无可分离副作用（边界项） |
+| hr | ErpHrSurveyBizModel.archive | require + requireTransition 守卫 + setStatus(ARCHIVED) + updateEntity，纯单实体翻转（同 §A aps schedule archive/publish 先例） |
+| hr | ErpHrSurveyBizModel.publish | requireTransition + 起止日/题目非空守卫（校验查询）+ setStatus(OPEN) + updateEntity，翻转+校验守卫（同 §A submitAssessment 先例） |
+| inventory | ErpInvSerialNumberBizModel.markOutbound | findSerial 只读 + IN_STOCK 守卫 + setStatus(OUT) + 出库审计字段 + updateEntity，单实体翻转 |
+| aps | ErpApsOperationOrderBizModel.batchScheduleForward | 循环行仅委托既有 scheduleForwardProcessor，无内联写；plan `2026-07-25-1057-2` Decision #3 例外明列批量域特定 mutation 保留原状 |
+| b2b | ErpB2bPartnerProfileBizModel.promoteToTesting | :46 单步翻转——require + assertCan + 配置完整性守卫 + setStatus + 单次 updateEntity，无跨域编排（同 §A activate/deactivate/suspend） |
+| b2b | ErpB2bPartnerProfileBizModel.promoteToCertified | :46 单步翻转 + 只读前置守卫（TestExchange/checklist 查询仅校验，非跨域编排写），与已登记 activate 同型 |
+| logistics | ErpLogDeliveryBookingBizModel.markArrived | :46 单步翻转——requireActiveBooking + 状态守卫 + setStatus + 单次 updateEntity |
+| logistics | ErpLogDeliveryBookingBizModel.markMissed | :46 单步翻转——守卫 + setStatus + 爽约费配置读取与计数递增（consumeEntitlement 边界先例），单次 update |
+| purchase | ErpPurOrderBizModel.batchApprove | plan `2026-07-25-1057-2` Decision #3 例外明列 batchApprove 保留原状，且 :262 记录逐行委托 approveProcessor 为认可形态；无循环内联写（双审实测） |
+| sales | ErpSalOrderBizModel.batchApprove | 同 purchase 条目：plan `2026-07-25-1057-2` Decision #3 例外 + 逐行委托 approveProcessor，BatchOperationResult 仅行级簿记 |
+
+### F.2 须拆待办（9，登记后转后续 roadmap/backlog，不属豁免）
+
+| 域 | 位置（空格书写，勿机械抽取） | 须拆理由 |
+|----|-----------------|---------|
+| hr | ErpHrSurveyBizModel close | 翻转后调用 surveyResultBiz 的 aggregateResult（可分离副作用+跨实体 I*Biz 编排），同 §C cs ticket reopen 先例 |
+| hr | ErpHrSurveyResponseBizModel submitResponse | newEntity 主表 + 循环新建子答案行 + 回写 survey totalResponses（双实体写+循环写） |
+| hr | ErpHrSurveyResultBizModel aggregateResult | 跨 5 个 I*Biz 聚合读 + 按部门循环 upsert 结果行 + 回写 survey 多字段 |
+| inventory | ErpInvReservationBizModel consumeReservation | 循环逐行 updateEntity + BigDecimal 算术 + bookkeeper 余额写（判定规则 4/5） |
+| inventory | ErpInvReservationBizModel createReservation | 建头 + 循环 createReservationLine（多实体创建，同 §C qa recall register 先例） |
+| inventory | ErpInvReservationBizModel releaseReservation | 行循环 releaseBalance + updateEntity + BigDecimal 归位算术 + 头状态映射 |
+| inventory | ErpInvReservationBizModel unconsumeReservation | 与 consumeReservation 对称：循环回退 + restoreBalance + BigDecimal 封顶 |
+| logistics | ErpLogDeliveryBookingBizModel book | newEntity 创建预约 + 回写窗口 currentBooked：双实体写+容量编排（R6.9 suspendByPartner 同型须拆） |
+| logistics | ErpLogDeliveryBookingBizModel releaseForShipment | 取消预约 + 递减窗口 currentBooked：跨实体回写编排 |
+
+> F.2 备注：ErpInvReservationBizModel 类 javadoc 内嵌 D4 裁决（「不拆 per-mutation Processor」）与判定规则 4/5 冲突——后续处置须一并复议该 javadoc 或补共享-step 豁免条款，不得静默只登记须拆。
+
+### F.3 false-positive（1，不登记豁免）
+
+| 域 | 位置 | 理由 |
+|----|------|------|
+| cs | ErpCsTicketBizModel escalateToQuality | 方法体已是 ErpCsTicketEscalateToQualityProcessor 单行委托（合规形态）；gate 证据 requireTicket 为 facade 取参噪声 |
