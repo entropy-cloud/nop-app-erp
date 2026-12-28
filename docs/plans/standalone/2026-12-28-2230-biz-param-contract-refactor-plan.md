@@ -160,7 +160,10 @@ Phase 4 执行备注：
 
 ## Closure
 
+- dispatch audit #audit-20261228-biz-param-contract-refactor-1-9c22d47e to audit-1
+- accepted #audit-20261228-biz-param-contract-refactor-1-9c22d47e: 5 commit 变更面与计划 Targets 一致，DTO 键全集/豁免形态/无残留均实测通过，hr 模块 263 测试独立复跑全绿复现
 （append-only）
+- 审计明细（audit-1，2026-12-28，独立 closure auditor 实测）：①5 commit（8f030479e/7c8eecd13/7cb6f6768/a573a48b7/520dbfd2e）git show --stat 逐一核对，变更文件与各 Phase Targets 一致，无超范围/遗漏，无并行会话无关文件混入；qa commit 含计划文件创建与生产调用点 ErpQaNonConformanceUpgradeToRecallProcessor。②DTO 字段全集实测：RecallRegisterInput 11 字段（含 remark、businessDate:LocalDate）、SalarySimulationScopeInput 3 字段、PriceRuleContextInput 5 字段，与原 Map 键一致；switch binder/readString/readBigDecimal/scope.get 无残留（grep 归零，applyRecallFields 保留为 DTO 版 null-safe setter，符合 D3）。③豁免形态未误改：selectedFeatures 仍 Map<String,String>（IErpCrmProductConfiguratorBiz:36/BizModel:40）、convertToQuotation quotationData Map、createFromCatalog、Report/notify 路径 commit 未触碰。④D3 三条行为差异备注核实成立：hr 测试 scope 全传 null（零改动即编译通过，TestErpHrPayrollSimulation L108/L220 实读）；qa/hr/crm 测试均经 IGraphQLEngine 或 null 入参调用，「测试零改动」成立（测试文件 git log 无本计划 commit）。⑤Verification 4 个 pass 行格式合规；hr-test 独立复跑 `mvn -pl module-hr/erp-hr-service test` exit=0，surefire 汇总 263 run 0 fail 0 err 0 skip，与计划记录一致。⑥docs/logs/2026/12-28.md 收口条目存在且含 record-note 评估结论（不立 bug note/lesson）；plan-status --check 唯一 FAIL 为本 audit dispatch pending 态，accepted 后复跑确认干净。
 
 ## Closure Findings
 
