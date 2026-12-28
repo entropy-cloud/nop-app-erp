@@ -3,6 +3,7 @@
 import { test, expect, loginAndNavigate } from '../../flux/runtime';
 import { assertDashboardKpiValues } from './_helper';
 import { GraphQLClient } from '../../flux/pages';
+import { createViaSave, deleteById } from '../business-actions/_helper';
 
 assertDashboardKpiValues({
   domain: 'master-data',
@@ -19,23 +20,61 @@ assertDashboardKpiValues({
   },
 });
 
-test.describe('master-data dashboard alerts empty-set', () => {
-  test('findMaterialWithoutSkuAlert returns empty list (seed: all materials have SKU)', async ({ page }) => {
+// 隔离修复（audit 2026-07-29-1430-arm-ma5 P2-MA5-005）：258 个 E2E spec 共享一个 H2 库，其它 spec
+// 的「无 SKU 物料 / 无价格 SKU」测试数据会让旧的「空集 = 种子基线」断言在脏库下误报。改为自包含
+// 功能断言（自建探针 → 断言预警命中 → finally 清理），与 assertDashboardKpiDelta 的写后读范式一致，
+// 对共享库污染免疫；种子数据质量本身仍由 fresh-DB 全量回归门承载（known-good-baselines）。
+test.describe('master-data dashboard alerts (self-contained, shared-DB immune)', () => {
+  test('findMaterialWithoutSkuAlert flags a SKU-less material it creates', async ({ page }) => {
     await loginAndNavigate(page, '/md-dashboard-main');
 
-    const json: any = await new GraphQLClient(page).raw('{ ErpMdDashboard__findMaterialWithoutSkuAlert }');
-    const list = json?.data?.ErpMdDashboard__findMaterialWithoutSkuAlert;
-    expect(Array.isArray(list), 'alert should be a list').toBe(true);
-    expect(list.length, 'no material without SKU in seed baseline').toBe(0);
+    const suffix = String(Date.now()).slice(-6);
+    const uom = await createViaSave(page, 'ErpMdUoM',
+      { code: `E2E-MD-UOM-${suffix}`, name: 'e2e alert probe uom' }, 'id');
+    const material = await createViaSave(page, 'ErpMdMaterial',
+      { code: `E2E-MD-NOSKU-${suffix}`, name: 'e2e alert probe material', materialType: 'GOODS', uoMId: uom.id, status: 'ACTIVE' },
+      'id code');
+
+    try {
+      const json: any = await new GraphQLClient(page).raw('{ ErpMdDashboard__findMaterialWithoutSkuAlert }');
+      const list = json?.data?.ErpMdDashboard__findMaterialWithoutSkuAlert;
+      expect(Array.isArray(list), 'alert should be a list').toBe(true);
+      expect(
+        list.some((m: any) => m.materialCode === material.code),
+        'alert must flag the SKU-less probe material',
+      ).toBe(true);
+    } finally {
+      await deleteById(page, 'ErpMdMaterial', material.id);
+      await deleteById(page, 'ErpMdUoM', uom.id);
+    }
   });
 
-  test('findSkuWithoutPriceAlert returns empty list (seed: all SKUs have purchase price)', async ({ page }) => {
+  test('findSkuWithoutPriceAlert flags a price-less SKU it creates', async ({ page }) => {
     await loginAndNavigate(page, '/md-dashboard-main');
 
-    const json2: any = await new GraphQLClient(page).raw('{ ErpMdDashboard__findSkuWithoutPriceAlert }');
-    const list = json2?.data?.ErpMdDashboard__findSkuWithoutPriceAlert;
-    expect(Array.isArray(list), 'alert should be a list').toBe(true);
-    expect(list.length, 'no SKU without price in seed baseline').toBe(0);
+    const suffix = String(Date.now()).slice(-6);
+    const uom = await createViaSave(page, 'ErpMdUoM',
+      { code: `E2E-MD-UOM-${suffix}`, name: 'e2e alert probe uom' }, 'id');
+    const material = await createViaSave(page, 'ErpMdMaterial',
+      { code: `E2E-MD-NOPRICE-${suffix}`, name: 'e2e alert probe material', materialType: 'GOODS', uoMId: uom.id, status: 'ACTIVE' },
+      'id code');
+    const sku = await createViaSave(page, 'ErpMdMaterialSku',
+      { skuCode: `E2E-MD-SKUP-${suffix}`, barcode: `690${suffix.padStart(10, '0')}`, materialId: material.id, uoMId: uom.id },
+      'id skuCode');
+
+    try {
+      const json: any = await new GraphQLClient(page).raw('{ ErpMdDashboard__findSkuWithoutPriceAlert }');
+      const list = json?.data?.ErpMdDashboard__findSkuWithoutPriceAlert;
+      expect(Array.isArray(list), 'alert should be a list').toBe(true);
+      expect(
+        list.some((s: any) => s.skuCode === sku.skuCode),
+        'alert must flag the price-less probe SKU',
+      ).toBe(true);
+    } finally {
+      await deleteById(page, 'ErpMdMaterialSku', sku.id);
+      await deleteById(page, 'ErpMdMaterial', material.id);
+      await deleteById(page, 'ErpMdUoM', uom.id);
+    }
   });
 });
 
