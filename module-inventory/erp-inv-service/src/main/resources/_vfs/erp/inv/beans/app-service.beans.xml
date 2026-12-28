@@ -141,6 +141,17 @@
     <bean id="app.erp.inv.service.processor.ErpInvLandedCostReverseApproveProcessor"
           class="app.erp.inv.service.processor.ErpInvLandedCostReverseApproveProcessor"/>
 
+    <!-- 库存预留写路径 per-mutation Processor beans（WI5，roadmap M4–M6 §F.2 拆分；
+         共享 helper 基类 AbstractErpInvReservationWriteProcessor，随子类实例化注入）。 -->
+    <bean id="app.erp.inv.service.processor.ErpInvReservationCreateReservationProcessor"
+          class="app.erp.inv.service.processor.ErpInvReservationCreateReservationProcessor"/>
+    <bean id="app.erp.inv.service.processor.ErpInvReservationConsumeReservationProcessor"
+          class="app.erp.inv.service.processor.ErpInvReservationConsumeReservationProcessor"/>
+    <bean id="app.erp.inv.service.processor.ErpInvReservationReleaseReservationProcessor"
+          class="app.erp.inv.service.processor.ErpInvReservationReleaseReservationProcessor"/>
+    <bean id="app.erp.inv.service.processor.ErpInvReservationUnconsumeReservationProcessor"
+          class="app.erp.inv.service.processor.ErpInvReservationUnconsumeReservationProcessor"/>
+
     <!-- D-mutation per-mutation Processor beans (plan R6.4) -->
     <bean id="app.erp.inv.service.processor.ErpInvCostAdjustApplyCostAdjustProcessor"
           class="app.erp.inv.service.processor.ErpInvCostAdjustApplyCostAdjustProcessor"/>

@@ -2,17 +2,14 @@
 package app.erp.log.service.entity;
 
 import app.erp.log.biz.IErpLogDeliveryBookingBiz;
-import app.erp.log.biz.IErpLogDeliveryWindowBiz;
-import app.erp.log.biz.IErpLogShipmentBiz;
 import app.erp.log.dao.entity.ErpLogDeliveryBooking;
-import app.erp.log.dao.entity.ErpLogDeliveryWindow;
-import app.erp.log.dao.entity.ErpLogShipment;
+import app.erp.log.service.processor.ErpLogDeliveryBookingBookProcessor;
+import app.erp.log.service.processor.ErpLogDeliveryBookingReleaseForShipmentProcessor;
 import app.erp.log.service.ErpLogConstants;
 import app.erp.log.service.ErpLogErrors;
 import io.nop.api.core.beans.query.QueryBean;
 import io.nop.api.core.config.AppConfig;
 import io.nop.api.core.exceptions.NopException;
-import io.nop.api.core.time.CoreMetrics;
 import io.nop.api.core.annotations.biz.BizAction;
 import io.nop.api.core.annotations.biz.BizModel;
 import io.nop.api.core.annotations.biz.BizMutation;
@@ -47,9 +44,9 @@ import static io.nop.api.core.beans.FilterBeans.eq;
 public class ErpLogDeliveryBookingBizModel extends AbstractErpCrudBizModel<ErpLogDeliveryBooking> implements IErpLogDeliveryBookingBiz {
 
     @Inject
-    IErpLogShipmentBiz shipmentBiz;
+    ErpLogDeliveryBookingBookProcessor bookProcessor;
     @Inject
-    IErpLogDeliveryWindowBiz deliveryWindowBiz;
+    ErpLogDeliveryBookingReleaseForShipmentProcessor releaseForShipmentProcessor;
 
     public ErpLogDeliveryBookingBizModel() {
         setEntityName(ErpLogDeliveryBooking.class.getName());
@@ -61,70 +58,13 @@ public class ErpLogDeliveryBookingBizModel extends AbstractErpCrudBizModel<ErpLo
                                       @Name("windowId") String windowId,
                                       @Name("bookedDate") LocalDate bookedDate,
                                       IServiceContext context) {
-        ErpLogShipment shipment = shipmentBiz.requireEntity(shipmentId, null, context);
-        // 预约时机白名单（P3-CK-log-013-r3 修复面，owner doc delivery-window.md D2 裁决）：
-        // BOOKED = 预约创建态，仅发运单 DRAFT/ADVISED 期可预约占窗；DISPATCHED/IN_TRANSIT 在途运单
-        // 不再放行（原仅拒 CANCELLED/DELIVERED 使在途单可预约新窗口侵占容量）。
-        if (!ErpLogConstants.SHIPMENT_STATUS_DRAFT.equals(shipment.getStatus())
-                && !ErpLogConstants.SHIPMENT_STATUS_ADVISED.equals(shipment.getStatus())) {
-            throw new NopException(ErpLogErrors.ERR_LOG_SHIPMENT_ILLEGAL_TRANSITION)
-                    .param(ErpLogErrors.ARG_SHIPMENT_CODE, shipment.getCode())
-                    .param(ErpLogErrors.ARG_CURRENT_STATUS, shipment.getStatus())
-                    .param(ErpLogErrors.ARG_EXPECTED_STATUS,
-                            ErpLogConstants.SHIPMENT_STATUS_DRAFT + "/" + ErpLogConstants.SHIPMENT_STATUS_ADVISED);
-        }
-        if (findActiveByShipment(shipmentId, context) != null) {
-            throw new NopException(ErpLogErrors.ERR_LOG_BOOKING_DUPLICATE)
-                    .param(ErpLogErrors.ARG_SHIPMENT_ID, shipmentId);
-        }
-
-        ErpLogDeliveryWindow window = deliveryWindowBiz.get(windowId, false, context);
-        if (window == null) {
-            throw new NopException(ErpLogErrors.ERR_LOG_BOOKING_WINDOW_NOT_BOOKABLE)
-                    .param(ErpLogErrors.ARG_WINDOW_ID, windowId)
-                    .param(ErpLogErrors.ARG_BOOKED_DATE, bookedDate);
-        }
-        validateWindowBookable(window, bookedDate);
-
-        Integer current = window.getCurrentBooked() == null ? 0 : window.getCurrentBooked();
-        Integer max = window.getMaxCapacity() == null ? 0 : window.getMaxCapacity();
-        if (current >= max) {
-            throw new NopException(ErpLogErrors.ERR_LOG_BOOKING_CAPACITY_FULL)
-                    .param(ErpLogErrors.ARG_WINDOW_ID, windowId)
-                    .param(ErpLogErrors.ARG_CURRENT_BOOKED, current)
-                    .param(ErpLogErrors.ARG_MAX_CAPACITY, max);
-        }
-
-        ErpLogDeliveryBooking booking = newEntity();
-        booking.setShipmentId(shipmentId);
-        booking.setWindowId(windowId);
-        booking.setOrgId(window.getOrgId());
-        booking.setBookedDate(bookedDate);
-        booking.setBookedTime(window.getStartTime());
-        booking.setStatus(ErpLogConstants.BOOKING_STATUS_BOOKED);
-        booking.setPriorityScore(0);
-        saveEntity(booking, null, context);
-
-        window.setCurrentBooked(current + 1);
-        deliveryWindowBiz.updateEntity(window, null, context);
-        return booking;
+        return bookProcessor.book(shipmentId, windowId, bookedDate, context);
     }
 
     @Override
     @BizMutation
     public void releaseForShipment(@Name("shipmentId") String shipmentId, IServiceContext context) {
-        ErpLogDeliveryBooking booking = findActiveByShipment(shipmentId, context);
-        if (booking == null) {
-            return;
-        }
-        booking.setStatus(ErpLogConstants.BOOKING_STATUS_CANCELLED);
-        updateEntity(booking, null, context);
-
-        ErpLogDeliveryWindow window = deliveryWindowBiz.get(booking.getWindowId(), false, context);
-        if (window != null && window.getCurrentBooked() != null && window.getCurrentBooked() > 0) {
-            window.setCurrentBooked(window.getCurrentBooked() - 1);
-            deliveryWindowBiz.updateEntity(window, null, context);
-        }
+        releaseForShipmentProcessor.releaseForShipment(shipmentId, context);
     }
 
     @Override
@@ -201,24 +141,4 @@ public class ErpLogDeliveryBookingBizModel extends AbstractErpCrudBizModel<ErpLo
         return booking;
     }
 
-    /** 窗口可预约性：isActive + 预约日期在 [effectiveFrom, effectiveTo] 生效期内 + 星期匹配（L1 按星期过滤）。 */
-    private void validateWindowBookable(ErpLogDeliveryWindow window, LocalDate bookedDate) {
-        LocalDate today = CoreMetrics.today();
-        boolean active = !Boolean.FALSE.equals(window.getIsActive());
-        LocalDate from = window.getEffectiveFrom();
-        LocalDate to = window.getEffectiveTo();
-        boolean inEffect = (from == null || !today.isBefore(from)) && (to == null || !today.isAfter(to));
-        if (!active || !inEffect) {
-            throw new NopException(ErpLogErrors.ERR_LOG_BOOKING_WINDOW_NOT_BOOKABLE)
-                    .param(ErpLogErrors.ARG_WINDOW_ID, window.getId())
-                    .param(ErpLogErrors.ARG_BOOKED_DATE, bookedDate);
-        }
-        if (bookedDate != null && window.getWeekday() != null
-                && window.getWeekday() != bookedDate.getDayOfWeek().getValue()) {
-            throw new NopException(ErpLogErrors.ERR_LOG_BOOKING_WEEKDAY_MISMATCH)
-                    .param(ErpLogErrors.ARG_BOOKED_DATE, bookedDate)
-                    .param(ErpLogErrors.ARG_WINDOW_ID, window.getId())
-                    .param(ErpLogErrors.ARG_WEEKDAY, window.getWeekday());
-        }
-    }
 }

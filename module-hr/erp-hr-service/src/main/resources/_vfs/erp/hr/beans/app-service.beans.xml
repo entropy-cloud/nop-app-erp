@@ -111,6 +111,13 @@
           class="app.erp.hr.service.processor.ErpHrGapAnalysisRefreshGapAnalysisWithLevelsProcessor"/>
     <bean id="app.erp.hr.service.processor.ErpHrRecruitmentHireProcessor"
           class="app.erp.hr.service.processor.ErpHrRecruitmentHireProcessor"/>
+    <!-- UC-HR-11 问卷 3 per-mutation Processor beans（R6.7）：close / submitResponse / aggregateResult 编排自 BizModel VERBATIM 下沉。 -->
+    <bean id="app.erp.hr.service.processor.ErpHrSurveyCloseProcessor"
+          class="app.erp.hr.service.processor.ErpHrSurveyCloseProcessor"/>
+    <bean id="app.erp.hr.service.processor.ErpHrSurveyResponseSubmitResponseProcessor"
+          class="app.erp.hr.service.processor.ErpHrSurveyResponseSubmitResponseProcessor"/>
+    <bean id="app.erp.hr.service.processor.ErpHrSurveyResultAggregateResultProcessor"
+          class="app.erp.hr.service.processor.ErpHrSurveyResultAggregateResultProcessor"/>
 
     <!-- 实体级 StateMachine Bean（契约 docs/architecture/entity-state-machine-bean.md §5）：一 Bean 对应
           ErpHrLeaveRequest.status 轴 / ErpHrEmploymentContract.status 轴 / ErpHrTimesheet.status 轴 /

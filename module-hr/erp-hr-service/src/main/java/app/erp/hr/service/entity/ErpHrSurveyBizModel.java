@@ -14,10 +14,10 @@ import io.nop.core.context.IServiceContext;
 
 import app.erp.hr.biz.IErpHrSurveyBiz;
 import app.erp.hr.biz.IErpHrSurveyQuestionBiz;
-import app.erp.hr.biz.IErpHrSurveyResultBiz;
 import app.erp.hr.dao.entity.ErpHrSurvey;
 import app.erp.hr.service.ErpHrConstants;
 import app.erp.hr.service.ErpHrErrors;
+import app.erp.hr.service.processor.ErpHrSurveyCloseProcessor;
 import jakarta.inject.Inject;
 
 import java.util.Map;
@@ -38,7 +38,7 @@ public class ErpHrSurveyBizModel extends AbstractErpCrudBizModel<ErpHrSurvey> im
     IErpHrSurveyQuestionBiz surveyQuestionBiz;
 
     @Inject
-    IErpHrSurveyResultBiz surveyResultBiz;
+    ErpHrSurveyCloseProcessor closeProcessor;
 
     public ErpHrSurveyBizModel() {
         setEntityName(ErpHrSurvey.class.getName());
@@ -71,12 +71,7 @@ public class ErpHrSurveyBizModel extends AbstractErpCrudBizModel<ErpHrSurvey> im
     @Override
     @BizMutation
     public ErpHrSurvey close(@Name("surveyId") String surveyId, IServiceContext context) {
-        ErpHrSurvey survey = requireEntity(surveyId, null, context);
-        requireTransition(surveyId, survey.getStatus(), ErpHrConstants.SURVEY_STATUS_OPEN, context);
-        survey.setStatus(ErpHrConstants.SURVEY_STATUS_CLOSED);
-        updateEntity(survey, null, context);
-        surveyResultBiz.aggregateResult(surveyId, context);
-        return survey;
+        return closeProcessor.close(surveyId, context);
     }
 
     @Override
