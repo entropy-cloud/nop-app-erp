@@ -29,7 +29,15 @@ audit-rounds: 0
 graph TD
   WI1[M1 逐条确认裁决] --> WI2[M2 分批修复/豁免]
   WI2 --> WI3[M3 复核闭环]
+  WI4[M4 前置补测] --> WI5[M5 分批拆分]
+  WI5 --> WI6[M6 复核闭环]
 ```
+
+## M4–M6 — §F.2 须拆待办收口（2026-12-28 增补，双独立裁决共识：9 项全部 split-now，D4 javadoc 裁决推翻，不新设共享-step 豁免条款）
+
+- [ ] WI4 前置补测：`ErpInvStockTakeLineBizModel` 无关；为 `ErpInvReservationBizModel.unconsumeReservation` 补红冲直接测试（现仅经 mfg ReverseConfirmProcessor 间接覆盖，双裁决一致判高危前置） (Autonomy: implement; Deliverable: module-inventory 测试类新增直接用例并全绿; deps: none)
+- [ ] WI5 §F.2 九项拆分为 per-mutation Processor（模式沿用 plan `2026-12-28-1` 已批形态：BizModel 单行委托 + Processor 承载编排 + beans 注册）：hr 批（`ErpHrSurveyCloseProcessor`/`ErpHrSurveyResponseSubmitResponseProcessor`/`ErpHrSurveyResultAggregateResultProcessor`）· inv 批（4 个薄 Processor 继承共享基类承载 consumeFromLines/matchLines/findBalance 等 protected helper，方案 A 同 plan `2026-07-25-1057-2` BudgetScenario 先例；同步删除/改写 ErpInvReservationBizModel D4 javadoc 段，注明 PROC-01 复议推翻）· logistics 批（`ErpLogDeliveryBookingBookProcessor`/`ErpLogDeliveryBookingReleaseForShipmentProcessor`，GatewayDispatcher no-throw/no-op 失败隔离语义必须原样保留） (Autonomy: plan-first（跨 3 模块，沿用 WI2 已批模板快速审计）; Deliverable: 9 Processor + 测试全绿 + javadoc 复议落地; deps: WI4)
+- [ ] WI6 复核闭环：KMS 侧重索引+归因复算（预期 candidate 10→1，仅剩 escalateToQuality false-positive 记录）；registry §F.2 表更新为已拆状态；`docs/logs/` 记录 (Autonomy: implement; deps: WI5)
 
 ## Cross-Cutting
 
