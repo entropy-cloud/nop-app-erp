@@ -21,7 +21,7 @@ audit-rounds: 0
 
 ### M3 — 关闭复核
 
-- [ ] WI3 修复后复核与登记闭环 (Autonomy: implement; Deliverable: 全部条目处置完毕后，在 KMS 仓重跑 `npm run check:arch` 对照 136 基线的增量（预期 PROC-01 相关 FAIL 数下降且每条变化可归因），并同步 39 条 `exemption-registry-candidate` 的登记裁决结果（与本 roadmap WI1/WI2 的豁免登记合并处理）；`docs/logs/<date>.md` 记录闭环结论; deps: WI2)
+- [ ] WI3 修复后复核与登记闭环 (Autonomy: implement; Deliverable: 全部条目处置完毕后，在 KMS 仓重跑 `npm run check:arch` 对照 136 基线的增量（预期 PROC-01 相关 FAIL 数下降且每条变化可归因），并同步 39 条 `exemption-registry-candidate` 的登记裁决结果（与本 roadmap WI1/WI2 的豁免登记合并处理）；`docs/logs/<date>.md` 记录闭环结论; deps: WI2) **◐ 2026-12-28 AI 侧完成，登记裁决待人工**：ERP HEAD `88f2921c4` 重索引→导出→摄入→归因复算（runId `aa-9c60d76d137cea53`，KMS `_tmp/arch-patterns/attribution-wi3.json`）：**总 FAIL 136→95，erp-defect-awaiting-fix 30→2**（仅剩 `ErpCtDocumentBizModel.startOcr` PROC-01+PROC-03，WI1 已裁 exempt-register——OCR SPI 共享基础设施，待人工登记即消解）；declared-exemption 77→57 / candidates 39→36（原 exempt-register 提议 16 条并入 candidates 面），95 条全部 attributed、unexplained=0，每条增量可归因。**剩余人工动作（AI 不代写 registry）**：① 登记 startOcr OCR SPI 豁免（消解最后 2 条 defect）；② 裁决 36 条 exemption-registry-candidate + WI1 16 条 exempt-register 提议。完成后本项可勾选闭环。
 
 ## Dependency Graph
 
