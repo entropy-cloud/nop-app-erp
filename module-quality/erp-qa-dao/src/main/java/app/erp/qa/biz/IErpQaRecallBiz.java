@@ -7,7 +7,6 @@ import io.nop.api.core.annotations.core.Name;
 import io.nop.core.context.IServiceContext;
 import io.nop.orm.biz.ICrudBiz;
 
-import java.util.Map;
 
 /**
  * 召回事件业务接口。除标准 CRUD 外，定义召回 5 态状态机
@@ -35,7 +34,7 @@ import java.util.Map;
 public interface IErpQaRecallBiz extends ICrudBiz<ErpQaRecall> {
 
     @BizMutation
-    ErpQaRecall register(@Name("data") Map<String, Object> data, IServiceContext context);
+    ErpQaRecall register(@Name("data") RecallRegisterInput data, IServiceContext context);
 
     @BizMutation
     ErpQaRecall cancel(@Name("recallId") String recallId, IServiceContext context);

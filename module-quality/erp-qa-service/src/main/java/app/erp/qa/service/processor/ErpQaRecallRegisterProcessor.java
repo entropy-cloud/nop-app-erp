@@ -1,12 +1,10 @@
 package app.erp.qa.service.processor;
 
+import app.erp.qa.biz.RecallRegisterInput;
 import app.erp.qa.dao.entity.ErpQaRecall;
 import app.erp.qa.service.ErpQaConstants;
 import io.nop.api.core.time.CoreMetrics;
 import io.nop.core.context.IServiceContext;
-
-import java.time.LocalDate;
-import java.util.Map;
 
 /**
  * ErpQaRecall register per-mutation Processor（R6.6，{@code processor-extension-pattern.md} 每 mutation 一 Processor）。
@@ -15,7 +13,7 @@ import java.util.Map;
  */
 public class ErpQaRecallRegisterProcessor extends AbstractErpQaRecallProcessor {
 
-    public ErpQaRecall register(Map<String, Object> data, IServiceContext context) {
+    public ErpQaRecall register(RecallRegisterInput data, IServiceContext context) {
         ErpQaRecall recall = recallDao().newEntity();
         if (data != null) {
             applyRecallFields(recall, data);
@@ -30,76 +28,39 @@ public class ErpQaRecallRegisterProcessor extends AbstractErpQaRecallProcessor {
         return recall;
     }
 
-    @SuppressWarnings("unchecked")
-    private void applyRecallFields(ErpQaRecall recall, Map<String, Object> data) {
-        for (Map.Entry<String, Object> e : data.entrySet()) {
-            String key = e.getKey();
-            Object value = e.getValue();
-            if (value == null) {
-                continue;
-            }
-            switch (key) {
-                case "code":
-                    recall.setCode(asString(value));
-                    break;
-                case "recallName":
-                    recall.setRecallName(asString(value));
-                    break;
-                case "triggerType":
-                    recall.setTriggerType(asString(value));
-                    break;
-                case "sourceNcrId":
-                    recall.setSourceNcrId(asString(value));
-                    break;
-                case "materialId":
-                    recall.setMaterialId(asString(value));
-                    break;
-                case "batchId":
-                    recall.setBatchId(asString(value));
-                    break;
-                case "serialNo":
-                    recall.setSerialNo(asString(value));
-                    break;
-                case "rootCause":
-                    recall.setRootCause(asString(value));
-                    break;
-                case "severityLevel":
-                    recall.setSeverityLevel(asString(value));
-                    break;
-                case "businessDate":
-                    recall.setBusinessDate(asLocalDate(value));
-                    break;
-                case "remark":
-                    recall.setRemark(asString(value));
-                    break;
-                default:
-                    // 忽略未识别字段（status/approveStatus 等状态由状态机控制，不允许经 register 直接设入）
-                    break;
-            }
+    private void applyRecallFields(ErpQaRecall recall, RecallRegisterInput data) {
+        if (data.getCode() != null) {
+            recall.setCode(data.getCode());
         }
-    }
-
-    private static String asString(Object value) {
-        return value == null ? null : value.toString();
-    }
-
-    private static Integer asInt(Object value) {
-        if (value == null) {
-            return null;
+        if (data.getRecallName() != null) {
+            recall.setRecallName(data.getRecallName());
         }
-        if (value instanceof Number) {
-            return ((Number) value).intValue();
+        if (data.getTriggerType() != null) {
+            recall.setTriggerType(data.getTriggerType());
         }
-        return Integer.valueOf(value.toString().trim());
-    }
-
-    private static LocalDate asLocalDate(Object value) {
-        if (value == null) {
-            return null;
+        if (data.getSourceNcrId() != null) {
+            recall.setSourceNcrId(data.getSourceNcrId());
         }
-        if (value instanceof LocalDate) {
-            return (LocalDate) value;
+        if (data.getMaterialId() != null) {
+            recall.setMaterialId(data.getMaterialId());
         }
-        return LocalDate.parse(value.toString().trim());
+        if (data.getBatchId() != null) {
+            recall.setBatchId(data.getBatchId());
+        }
+        if (data.getSerialNo() != null) {
+            recall.setSerialNo(data.getSerialNo());
+        }
+        if (data.getRootCause() != null) {
+            recall.setRootCause(data.getRootCause());
+        }
+        if (data.getSeverityLevel() != null) {
+            recall.setSeverityLevel(data.getSeverityLevel());
+        }
+        if (data.getBusinessDate() != null) {
+            recall.setBusinessDate(data.getBusinessDate());
+        }
+        if (data.getRemark() != null) {
+            recall.setRemark(data.getRemark());
+        }
     }
 }

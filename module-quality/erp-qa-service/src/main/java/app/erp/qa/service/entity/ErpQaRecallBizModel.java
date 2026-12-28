@@ -2,6 +2,7 @@
 package app.erp.qa.service.entity;
 
 import app.erp.qa.biz.IErpQaRecallBiz;
+import app.erp.qa.biz.RecallRegisterInput;
 import app.erp.qa.dao.entity.ErpQaRecall;
 import app.erp.qa.service.ErpQaErrors;
 import app.erp.qa.service.processor.ErpQaRecallCloseProcessor;
@@ -19,7 +20,6 @@ import app.erp.common.service.AbstractErpCrudBizModel;
 import io.nop.core.context.IServiceContext;
 import jakarta.inject.Inject;
 
-import java.util.Map;
 
 /**
  * 召回事件 BizModel（Facade，{@code processor-extension-pattern.md} 两层结构）。在 {@link CrudBizModel} 标准 CRUD 之上
@@ -55,7 +55,7 @@ public class ErpQaRecallBizModel extends AbstractErpCrudBizModel<ErpQaRecall> im
 
     @Override
     @BizMutation
-    public ErpQaRecall register(@Name("data") Map<String, Object> data, IServiceContext context) {
+    public ErpQaRecall register(@Name("data") RecallRegisterInput data, IServiceContext context) {
         return registerProcessor.register(data, context);
     }
 

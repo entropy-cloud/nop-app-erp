@@ -1,6 +1,7 @@
 package app.erp.qa.service.processor;
 
 import app.erp.qa.biz.IErpQaRecallBiz;
+import app.erp.qa.biz.RecallRegisterInput;
 import app.erp.qa.dao.entity.ErpQaNonConformance;
 import app.erp.qa.dao.entity.ErpQaRecall;
 import app.erp.qa.service.ErpQaConstants;
@@ -10,9 +11,6 @@ import io.nop.api.core.exceptions.NopException;
 import io.nop.api.core.time.CoreMetrics;
 import io.nop.core.context.IServiceContext;
 import jakarta.inject.Inject;
-
-import java.util.LinkedHashMap;
-import java.util.Map;
 
 /**
  * ErpQaNonConformance upgradeToRecall per-mutation Processor（R6.6，{@code processor-extension-pattern.md} 每 mutation 一 Processor）。
@@ -41,20 +39,20 @@ public class ErpQaNonConformanceUpgradeToRecallProcessor extends AbstractErpQaNo
         ncr.setStatus(ncrStateMachine.upgradeToRecallTargetStatus());
         ncrDao().updateEntity(ncr);
 
-        Map<String, Object> data = new LinkedHashMap<>();
-        data.put("code", "RC-FROM-NCR-" + ncr.getId());
-        data.put("recallName", "NCR upgrade recall: " + ncr.getCode());
-        data.put("triggerType", ErpQaConstants.RECALL_TRIGGER_BATCH_NCR_UPGRADE);
-        data.put("sourceNcrId", ncr.getId());
+        RecallRegisterInput data = new RecallRegisterInput();
+        data.setCode("RC-FROM-NCR-" + ncr.getId());
+        data.setRecallName("NCR upgrade recall: " + ncr.getCode());
+        data.setTriggerType(ErpQaConstants.RECALL_TRIGGER_BATCH_NCR_UPGRADE);
+        data.setSourceNcrId(ncr.getId());
         if (ncr.getMaterialId() != null) {
-            data.put("materialId", ncr.getMaterialId());
+            data.setMaterialId(ncr.getMaterialId());
         }
         // NCR severity(erp-qa/severity) 与 recall-severity 字典值域不同：recall-severity 仅
         // LOW/MEDIUM/HIGH/CRITICAL（无 NORMAL）。NORMAL（NCR 默认中等严重程度）显式映射 MEDIUM，
         // LOW/HIGH/CRITICAL 码值一致直通（P2-CK-qa-026-r3）。
-        data.put("severityLevel", mapSeverityToRecall(ncr.getSeverity()));
-        data.put("businessDate", CoreMetrics.today().toString());
-        data.put("rootCause", ncr.getDescription());
+        data.setSeverityLevel(mapSeverityToRecall(ncr.getSeverity()));
+        data.setBusinessDate(CoreMetrics.today());
+        data.setRootCause(ncr.getDescription());
         return recallBiz.register(data, context);
     }
 
