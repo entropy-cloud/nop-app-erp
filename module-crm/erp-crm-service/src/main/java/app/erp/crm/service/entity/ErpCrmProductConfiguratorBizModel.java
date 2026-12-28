@@ -2,6 +2,7 @@
 package app.erp.crm.service.entity;
 
 import app.erp.crm.biz.IErpCrmProductConfiguratorBiz;
+import app.erp.crm.biz.PriceRuleContextInput;
 import app.erp.crm.dao.entity.ErpCrmProductConfigurator;
 import app.erp.crm.service.processor.ErpCrmProductConfiguratorGenerateQuoteProcessor;
 import app.erp.sal.dao.entity.ErpSalQuotation;
@@ -38,7 +39,7 @@ public class ErpCrmProductConfiguratorBizModel extends AbstractErpCrudBizModel<E
     public ErpSalQuotation generateQuote(@Name("configuratorId") String configuratorId,
                                          @Name("selectedFeatures") Map<String, String> selectedFeatures,
                                          @Optional @Name("bundlePricingId") String bundlePricingId,
-                                         @Optional @Name("priceRuleContext") Map<String, Object> priceRuleContext,
+                                         @Optional @Name("priceRuleContext") PriceRuleContextInput priceRuleContext,
                                          @Optional @Name("leadId") String leadId,
                                          IServiceContext context) {
         return generateQuoteProcessor.generateQuote(configuratorId, selectedFeatures, bundlePricingId,

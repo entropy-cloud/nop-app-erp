@@ -35,7 +35,7 @@ public interface IErpCrmProductConfiguratorBiz extends ICrudBiz<ErpCrmProductCon
     ErpSalQuotation generateQuote(@Name("configuratorId") String configuratorId,
                                   @Name("selectedFeatures") Map<String, String> selectedFeatures,
                                   @Optional @Name("bundlePricingId") String bundlePricingId,
-                                  @Optional @Name("priceRuleContext") Map<String, Object> priceRuleContext,
+                                  @Optional @Name("priceRuleContext") PriceRuleContextInput priceRuleContext,
                                   @Optional @Name("leadId") String leadId,
                                   IServiceContext context);
 }

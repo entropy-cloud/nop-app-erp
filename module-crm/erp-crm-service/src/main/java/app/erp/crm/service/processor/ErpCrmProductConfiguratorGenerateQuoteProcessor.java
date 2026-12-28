@@ -1,5 +1,6 @@
 package app.erp.crm.service.processor;
 
+import app.erp.crm.biz.PriceRuleContextInput;
 import app.erp.crm.dao.entity.ErpCrmBundlePricing;
 import app.erp.crm.dao.entity.ErpCrmBundlePricingLine;
 import app.erp.crm.dao.entity.ErpCrmConfigRule;
@@ -59,7 +60,7 @@ public class ErpCrmProductConfiguratorGenerateQuoteProcessor {
     public ErpSalQuotation generateQuote(String configuratorId,
                                          Map<String, String> selectedFeatures,
                                          String bundlePricingId,
-                                         Map<String, Object> priceRuleContext,
+                                         PriceRuleContextInput priceRuleContext,
                                          String leadId,
                                          IServiceContext context) {
         ErpCrmProductConfigurator configurator = requireConfiguratorActive(configuratorId);
@@ -71,40 +72,29 @@ public class ErpCrmProductConfiguratorGenerateQuoteProcessor {
         String configSnapshot = buildConfigSnapshot(selectedFeatures, eval);
 
         // 定价计算（currencyId 优先取 priceRuleContext.currencyId）
-        String currencyId = readString(priceRuleContext, "currencyId");
+        String currencyId = priceRuleContext == null ? null : priceRuleContext.getCurrencyId();
         BigDecimal totalAmount;
         String pricingSource;
         if (bundlePricingId != null) {
             BundlePricingCalculator.BundleResult br = computeBundle(bundlePricingId);
             totalAmount = br.getFinalAmount();
             pricingSource = "BUNDLE:" + br.getAppliedRule();
-        } else if (priceRuleContext != null && !priceRuleContext.isEmpty()) {
+        } else if (priceRuleContext != null) {
             PriceRuleEngine.PriceResult pr = computePriceRule(priceRuleContext);
-            if (!pr.isMatched() && readBigDecimal(priceRuleContext, "basePrice") == null) {
-                throw new NopException(ErpCrmErrors.ERR_CPQ_NO_PRICE_MATCHED)
-                        .param(ErpCrmErrors.ARG_PRODUCT_ID, readString(priceRuleContext, "productId"))
-                        .param(ErpCrmErrors.ARG_CUSTOMER_ID, readString(priceRuleContext, "customerId"))
-                        .param(ErpCrmErrors.ARG_QUANTITY, readBigDecimal(priceRuleContext, "quantity"));
+            if (!pr.isMatched() && priceRuleContext.getBasePrice() == null) {
+                throw noPriceMatched(priceRuleContext);
             }
-            totalAmount = pr.isMatched()
-                    ? pr.getFinalPrice()
-                    : readBigDecimal(priceRuleContext, "basePrice");
+            totalAmount = pr.isMatched() ? pr.getFinalPrice() : priceRuleContext.getBasePrice();
             pricingSource = pr.isMatched() ? "PRICE_RULE" : "BASE_PRICE";
         } else {
-            throw new NopException(ErpCrmErrors.ERR_CPQ_NO_PRICE_MATCHED)
-                    .param(ErpCrmErrors.ARG_PRODUCT_ID, null)
-                    .param(ErpCrmErrors.ARG_CUSTOMER_ID, null)
-                    .param(ErpCrmErrors.ARG_QUANTITY, null);
+            throw noPriceMatched(null);
         }
         if (totalAmount == null) {
             totalAmount = BigDecimal.ZERO;
         }
         if (currencyId == null) {
             // 无显式 currencyId：拒绝（report quotation save 强制 currencyId 非空）
-            throw new NopException(ErpCrmErrors.ERR_CPQ_NO_PRICE_MATCHED)
-                    .param(ErpCrmErrors.ARG_PRODUCT_ID, readString(priceRuleContext, "productId"))
-                    .param(ErpCrmErrors.ARG_CUSTOMER_ID, readString(priceRuleContext, "customerId"))
-                    .param(ErpCrmErrors.ARG_QUANTITY, readBigDecimal(priceRuleContext, "quantity"));
+            throw noPriceMatched(priceRuleContext);
         }
 
         // 跨域建报价单（IErpSalQuotationBiz.save，0549-2 范式）
@@ -172,12 +162,12 @@ public class ErpCrmProductConfiguratorGenerateQuoteProcessor {
         return bundlePricingCalculator.calculate(bundle, lines);
     }
 
-    protected PriceRuleEngine.PriceResult computePriceRule(Map<String, Object> ctx) {
-        String productId = readString(ctx, "productId");
-        String customerId = readString(ctx, "customerId");
-        BigDecimal quantity = readBigDecimal(ctx, "quantity");
-        String ctxCurrency = readString(ctx, "currencyId");
-        BigDecimal basePrice = readBigDecimal(ctx, "basePrice");
+    protected PriceRuleEngine.PriceResult computePriceRule(PriceRuleContextInput ctx) {
+        String productId = ctx.getProductId();
+        String customerId = ctx.getCustomerId();
+        BigDecimal quantity = ctx.getQuantity();
+        String ctxCurrency = ctx.getCurrencyId();
+        BigDecimal basePrice = ctx.getBasePrice();
         LocalDate now = CoreMetrics.today();
         String productCategory = resolveProductCategoryCode(productId);
         List<ErpCrmPriceRule> activeRules = loadActivePriceRules(productId, customerId, ctxCurrency);
@@ -241,17 +231,14 @@ public class ErpCrmProductConfiguratorGenerateQuoteProcessor {
                                                      BigDecimal totalAmount, String currencyId,
                                                      String leadOrgId, String leadCustomerId,
                                                      String pricingSource,
-                                                     Map<String, Object> priceRuleContext) {
+                                                     PriceRuleContextInput priceRuleContext) {
         Map<String, Object> data = new LinkedHashMap<>();
         data.put("code", "CPQ-" + configurator.getId() + "-" + CoreMetrics.currentTimeMillis());
         data.put("orgId", leadOrgId != null ? leadOrgId : configurator.getOrgId());
         if (leadCustomerId != null) {
             data.put("customerId", leadCustomerId);
-        } else if (priceRuleContext != null) {
-            String ctxCustomer = readString(priceRuleContext, "customerId");
-            if (ctxCustomer != null) {
-                data.put("customerId", ctxCustomer);
-            }
+        } else if (priceRuleContext != null && priceRuleContext.getCustomerId() != null) {
+            data.put("customerId", priceRuleContext.getCustomerId());
         }
         LocalDate today = CoreMetrics.today();
         data.put("businessDate", today);
@@ -277,33 +264,11 @@ public class ErpCrmProductConfiguratorGenerateQuoteProcessor {
 
     // ---------- 辅助 ----------
 
-    protected String readString(Map<String, Object> ctx, String key) {
-        if (ctx == null) {
-            return null;
-        }
-        Object v = ctx.get(key);
-        return v != null ? String.valueOf(v) : null;
-    }
-
-    protected BigDecimal readBigDecimal(Map<String, Object> ctx, String key) {
-        if (ctx == null) {
-            return null;
-        }
-        Object v = ctx.get(key);
-        if (v == null) {
-            return null;
-        }
-        if (v instanceof BigDecimal) {
-            return (BigDecimal) v;
-        }
-        if (v instanceof Number) {
-            return BigDecimal.valueOf(((Number) v).doubleValue());
-        }
-        try {
-            return new BigDecimal(String.valueOf(v));
-        } catch (NumberFormatException e) {
-            return null;
-        }
+    private NopException noPriceMatched(PriceRuleContextInput ctx) {
+        return new NopException(ErpCrmErrors.ERR_CPQ_NO_PRICE_MATCHED)
+                .param(ErpCrmErrors.ARG_PRODUCT_ID, ctx == null ? null : ctx.getProductId())
+                .param(ErpCrmErrors.ARG_CUSTOMER_ID, ctx == null ? null : ctx.getCustomerId())
+                .param(ErpCrmErrors.ARG_QUANTITY, ctx == null ? null : ctx.getQuantity());
     }
 
     private IEntityDao<ErpCrmProductConfigurator> dao() {

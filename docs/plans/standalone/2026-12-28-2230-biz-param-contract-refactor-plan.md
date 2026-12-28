@@ -102,12 +102,17 @@ Phase 2 执行备注（D3 行为差异逐条，实测）：
 
 Targets: `erp-crm-dao .../biz/PriceRuleContextInput.java`（新增）、`erp-crm-dao .../biz/IErpCrmProductConfiguratorBiz.java`、`erp-crm-service .../entity/ErpCrmProductConfiguratorBizModel.java`、`erp-crm-service .../processor/ErpCrmProductConfiguratorGenerateQuoteProcessor.java`、`TestErpCrmCpqGenerateQuote.java`。
 
-- [ ] Add `PriceRuleContextInput` @DataBean（D1；键全集以 Processor readString/readBigDecimal 实读为准） Skill: none
-- [ ] Fix BizModel + `IErpCrmProductConfiguratorBiz` 接口：`priceRuleContext` → `@Optional @Name("priceRuleContext") PriceRuleContextInput`；`selectedFeatures Map<String,String>` **保持不动**（裁定修订为豁免形态，见 Current Baseline） Skill: none
-- [ ] Fix Processor：`readString/readBigDecimal(priceRuleContext, key)` 取值改 DTO getter；`computePriceRule` 入参适配（内部仍可用 map 则由 DTO 转 map 一次，注明转换点） Skill: none
-- [ ] Fix `TestErpCrmCpqGenerateQuote`（GraphQL 引擎调用，variables 形状 Map→input bean） Skill: none
-- [ ] Proof `mvn -pl module-crm/erp-crm-service test` 全绿（crm-test）
-- [ ] Proof grep 复核：generateQuote 签名仅剩 selectedFeatures 一处 Map（豁免形态）
+- [x] Add `PriceRuleContextInput` @DataBean（D1；键全集以 Processor readString/readBigDecimal 实读为准） Skill: none
+- [x] Fix BizModel + `IErpCrmProductConfiguratorBiz` 接口：`priceRuleContext` → `@Optional @Name("priceRuleContext") PriceRuleContextInput`；`selectedFeatures Map<String,String>` **保持不动**（裁定修订为豁免形态，见 Current Baseline） Skill: none
+- [x] Fix Processor：`readString/readBigDecimal(priceRuleContext, key)` 取值改 DTO getter；`computePriceRule` 入参适配（内部仍可用 map 则由 DTO 转 map 一次，注明转换点） Skill: none
+- [x] Fix `TestErpCrmCpqGenerateQuote`（GraphQL 引擎调用，variables 形状 Map→input bean） Skill: none
+- [x] Proof `mvn -pl module-crm/erp-crm-service test` 全绿（crm-test）
+- [x] Proof grep 复核：generateQuote 签名仅剩 selectedFeatures 一处 Map（豁免形态）
+
+Phase 3 执行备注：
+- computePriceRule 直接收 `PriceRuleContextInput`（无需 DTO→map 转换点，readString/readBigDecimal 删除后全部 getter 直读）；三处 ERR_CPQ_NO_PRICE_MATCHED 抛出点收敛为私有 helper `noPriceMatched(ctx)`，参数取值与原 readString/readBigDecimal 逐键一致。
+- 测试经 GraphQL 调用（variables Map 形状不变，平台 Bean 转换 Map→DTO），TestErpCrmCpqGenerateQuote 零改动全绿。
+- 微小内部分支差异（无可观测影响）：原空 Map `{}` 上下文走 `!isEmpty()` 早退抛错分支，DTO 化后空上下文进入 price-rule 计算分支，因五键全 null 同样命中 `ERR_CPQ_NO_PRICE_MATCHED`（错误码与 ARG 取值一致，测试 testNoPriceContextRejected/testNoPriceMatchedRejected 验证）。
 
 ## Phase 4 — 汇总复核与收口
 
@@ -142,6 +147,9 @@ Targets: 全局复核 + 日志。
 
 - pass hr-test bpc-p2-hr exit=0
   - `mvn -pl module-hr/erp-hr-service test`：Tests run: 263, Failures: 0, Errors: 0, Skipped: 0，BUILD SUCCESS（前置 `mvn -pl module-hr/erp-hr-dao install -DskipTests` exit=0）。
+
+- pass crm-test bpc-p3-crm exit=0
+  - `mvn -pl module-crm/erp-crm-service test`：Tests run: 199, Failures: 0, Errors: 0, Skipped: 0，BUILD SUCCESS（前置 `mvn -pl module-crm/erp-crm-dao install -DskipTests` exit=0）。
 
 ## Closure
 
