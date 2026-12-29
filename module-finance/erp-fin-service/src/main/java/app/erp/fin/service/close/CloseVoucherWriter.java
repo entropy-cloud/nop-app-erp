@@ -4,6 +4,7 @@ import app.erp.fin.dao.entity.ErpFinVoucher;
 import app.erp.fin.dao.entity.ErpFinVoucherBillR;
 import app.erp.fin.dao.entity.ErpFinVoucherLine;
 import app.erp.fin.service.ErpFinConstants;
+import app.erp.fin.service.ErpFinErrors;
 import io.nop.api.core.exceptions.NopException;
 import io.nop.api.core.time.CoreMetrics;
 import io.nop.commons.util.StringHelper;
@@ -29,10 +30,6 @@ public final class CloseVoucherWriter {
 
     public static final String POSTING_TYPE_NORMAL = "NORMAL";
     public static final String VOUCHER_TYPE_TRANSFER = "TRANSFER";
-
-    private static final io.nop.api.core.exceptions.ErrorCode ERR_PERIOD_CLOSE_UNBALANCED =
-            io.nop.api.core.exceptions.ErrorCode.define(
-                    "erp.err.fin.period-close.unbalanced", "期末结账凭证借贷不平衡：借={td}, 贷={tc}");
 
     private CloseVoucherWriter() {
     }
@@ -86,7 +83,7 @@ public final class CloseVoucherWriter {
             return null;
         }
         if (totalDebit.compareTo(totalCredit) != 0) {
-            throw new NopException(ERR_PERIOD_CLOSE_UNBALANCED)
+            throw new NopException(ErpFinErrors.ERR_PERIOD_CLOSE_UNBALANCED)
                     .param("td", totalDebit.toPlainString()).param("tc", totalCredit.toPlainString());
         }
 

@@ -349,4 +349,10 @@ public interface ErpHrErrors {
             "erp.err.hr.timesheet-reject-reason-required",
             "驳回工时表[{timesheetId}]必须填写驳回原因（reason）",
             ARG_TIMESHEET_ID);
+
+    // --- 胜任力评估聚合（AssessmentAggregator，plan 2026-12-29-0700-erp-rule-checker-remediation） ---
+    ErrorCode ERR_ASSESSMENT_AGGREGATE_NO_DETAILS = ErrorCode.define(
+            "erp.err.hr.assessment-aggregate-no-details",
+            "胜任力 {competencyId} 无可聚合的评估明细",
+            ARG_COMPETENCY_ID);
 }

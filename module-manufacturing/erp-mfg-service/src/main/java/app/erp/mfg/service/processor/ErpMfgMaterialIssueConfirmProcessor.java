@@ -215,9 +215,11 @@ public class ErpMfgMaterialIssueConfirmProcessor extends AbstractErpMfgMaterialI
                 continue;
             }
             if (ErpMfgConstants.CONSUMPTION_STRICT.equals(consumption)) {
-                throw new IllegalStateException("P2-CK-mfg-008: STRICT consumption control, work order " + wo.getCode()
-                        + " workOrderLine " + e.getKey() + " projected=" + projected.toPlainString()
-                        + " > planned=" + wol.getPlannedQuantity().toPlainString());
+                throw new NopException(ErpMfgErrors.ERR_ISSUE_STRICT_CONSUMPTION_EXCEEDED)
+                        .param(ErpMfgErrors.ARG_WORK_ORDER_CODE, wo.getCode())
+                        .param(ErpMfgErrors.ARG_WORK_ORDER_LINE_ID, e.getKey())
+                        .param(ErpMfgErrors.ARG_PROJECTED_QTY, projected.toPlainString())
+                        .param(ErpMfgErrors.ARG_PLANNED_QTY, wol.getPlannedQuantity().toPlainString());
             }
             LOG.warn("Work order {} workOrderLine {} over BOM consumption: projected={} planned={} (consumption=WARNING, allowing)",
                     wo.getCode(), e.getKey(), projected.toPlainString(), wol.getPlannedQuantity().toPlainString());

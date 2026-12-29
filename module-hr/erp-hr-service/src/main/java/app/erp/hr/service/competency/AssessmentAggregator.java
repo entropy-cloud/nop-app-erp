@@ -138,12 +138,8 @@ public class AssessmentAggregator {
     }
 
     /**
-     * 本类私有错误码——聚合层无可评估数据时抛出。BizModel 调用方应在外层将"提交时无明细"映射为
+     * 聚合层无可评估数据时抛出。BizModel 调用方应在外层将"提交时无明细"映射为
      * {@link app.erp.hr.service.ErpHrErrors#ERR_ASSESSMENT_NO_DETAILS}（评估提交语义）。
-     * 这里独立定义避免循环依赖 service 接口。
      */
-    static final ErrorCode ERR_AGGREGATE_NO_DETAILS = ErrorCode.define(
-            "erp.err.hr.assessment-aggregate-no-details",
-            "胜任力 {competencyId} 无可聚合的评估明细",
-            "competencyId");
+    static final ErrorCode ERR_AGGREGATE_NO_DETAILS = app.erp.hr.service.ErpHrErrors.ERR_ASSESSMENT_AGGREGATE_NO_DETAILS;
 }

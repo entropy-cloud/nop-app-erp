@@ -589,4 +589,13 @@ public interface ErpFinErrors {
     ErrorCode ERR_AP_DOC_DUPLICATE_UPLOAD = ErrorCode.define("erp.err.fin.ap-doc.duplicate-upload",
             "文件 {fileName} 与未完结文档 {documentId} 内容相同（非终态 {status}），禁止重复上传；完结后重传或走既有文档处理",
             ARG_FILE_NAME, ARG_DOCUMENT_ID, ARG_STATUS);
+
+    /** 期末结账凭证写入器（CloseVoucherWriter）借贷平衡守卫。 */
+    String ARG_DEBIT_TOTAL = "td";
+    String ARG_CREDIT_TOTAL = "tc";
+
+    ErrorCode ERR_PERIOD_CLOSE_UNBALANCED = ErrorCode.define(
+            "erp.err.fin.period-close.unbalanced",
+            "期末结账凭证借贷不平衡：借={td}, 贷={tc}",
+            ARG_DEBIT_TOTAL, ARG_CREDIT_TOTAL);
 }

@@ -335,4 +335,34 @@ public interface ErpMfgErrors {
             "erp.err.mfg.work-order.reverse-approve-doc-status-forbidden",
             "工单[{workOrderCode}]当前单据状态[{currentStatus}]不允许反审核，仅未开工(NOT_STARTED)的工单可反审核",
             ARG_WORK_ORDER_CODE, ARG_CURRENT_STATUS);
+
+    // --- 快照不可变 + 领料 STRICT 消费控制 + 委外收货守卫（plan 2026-12-29-0700-erp-rule-checker-remediation D3） ---
+    String ARG_WORK_ORDER_LINE_ID = "workOrderLineId";
+    String ARG_PROJECTED_QTY = "projectedQty";
+    String ARG_RECEIVED_QTY = "receivedQty";
+    String ARG_ORDERED_QTY = "orderedQty";
+
+    ErrorCode ERR_SNAPSHOT_IMMUTABLE = ErrorCode.define(
+            "erp.err.mfg.snapshot.immutable",
+            "快照不可变（SNAPSHOT_IMMUTABLE），禁止修改已生成的快照记录");
+
+    ErrorCode ERR_ISSUE_STRICT_CONSUMPTION_EXCEEDED = ErrorCode.define(
+            "erp.err.mfg.issue.strict-consumption-exceeded",
+            "工单[{workOrderCode}]行[{workOrderLineId}]STRICT 消费控制下预计消耗[{projectedQty}]超过计划数量[{plannedQty}]",
+            ARG_WORK_ORDER_CODE, ARG_WORK_ORDER_LINE_ID, ARG_PROJECTED_QTY, ARG_PLANNED_QTY);
+
+    ErrorCode ERR_SUBCONTRACT_DEST_WAREHOUSE_REQUIRED = ErrorCode.define(
+            "erp.err.mfg.subcontract-order.dest-warehouse-required",
+            "委外单[{subcontractOrderId}]收货必须指定目标仓库 destWarehouseId",
+            ARG_SUBCONTRACT_ORDER_ID);
+
+    ErrorCode ERR_SUBCONTRACT_RECEIVE_QTY_NOT_POSITIVE = ErrorCode.define(
+            "erp.err.mfg.subcontract-order.receive-qty-not-positive",
+            "委外单[{subcontractOrderId}]收货数量必须为正数",
+            ARG_SUBCONTRACT_ORDER_ID);
+
+    ErrorCode ERR_SUBCONTRACT_RECEIVE_QTY_EXCEEDS_ORDERED = ErrorCode.define(
+            "erp.err.mfg.subcontract-order.receive-qty-exceeds-ordered",
+            "委外单[{subcontractOrderId}]收货数量[{receivedQty}]超过委外行数量合计[{orderedQty}]（100% 严格上限）",
+            ARG_SUBCONTRACT_ORDER_ID, ARG_RECEIVED_QTY, ARG_ORDERED_QTY);
 }

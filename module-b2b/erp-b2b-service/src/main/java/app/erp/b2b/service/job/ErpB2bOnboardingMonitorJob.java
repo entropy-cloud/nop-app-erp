@@ -20,8 +20,10 @@ import jakarta.inject.Inject;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import java.time.Instant;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.LinkedHashMap;
@@ -216,9 +218,12 @@ public class ErpB2bOnboardingMonitorJob {
         if (profile.getOrgId() != null) {
             q.addFilter(eq("orgId", profile.getOrgId()));
         }
-        // createTime ≥ goLiveDate 且 ≤ now（XMeta 白名单无 ge/le，经 dateTimeBetween 表达；上界兜底防未来事务）
+        // createTime ≥ goLiveDate 且 ≤ now（XMeta 白名单无 ge/le，经 dateTimeBetween 表达；上界兜底防未来事务）。
+        // 上界走 CoreMetrics.currentTimeMillis()（真实墙钟，冻结日期测试时钟不冻结毫秒面），而非 currentDateTime()——
+        // 后者在冻结时钟测试下固定为参考日 00:00，会误杀当日日内事务。
         q.addFilter(dateTimeBetween("createTime",
-                profile.getGoLiveDate().atStartOfDay(), LocalDateTime.now()));
+                profile.getGoLiveDate().atStartOfDay(),
+                LocalDateTime.ofInstant(Instant.ofEpochMilli(CoreMetrics.currentTimeMillis()), ZoneId.systemDefault())));
         if (onlyErrors) {
             q.addFilter(eq("state", ErpB2bConstants.EDI_DOC_STATE_ERROR));
         }

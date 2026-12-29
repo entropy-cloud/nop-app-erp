@@ -2,10 +2,12 @@
 package app.erp.mfg.service.entity;
 
 import io.nop.api.core.annotations.biz.BizModel;
+import io.nop.api.core.exceptions.NopException;
 import io.nop.biz.crud.CrudBizModel;
 import io.nop.biz.crud.EntityData;
 import app.erp.common.service.AbstractErpCrudBizModel;
 
+import app.erp.mfg.service.ErpMfgErrors;
 import app.erp.mfg.biz.IErpMfgWorkOrderBomOperationSnapshotBiz;
 import app.erp.mfg.dao.entity.ErpMfgWorkOrderBomOperationSnapshot;
 
@@ -16,7 +18,8 @@ public class ErpMfgWorkOrderBomOperationSnapshotBizModel extends AbstractErpCrud
     @SuppressWarnings("unchecked")
     @Override
     protected void defaultPrepareUpdate(EntityData entityData, io.nop.core.context.IServiceContext context) {
-        throw new IllegalStateException("SNAPSHOT_IMMUTABLE");
+        super.defaultPrepareUpdate(entityData, context);
+        throw new NopException(ErpMfgErrors.ERR_SNAPSHOT_IMMUTABLE);
     }
 
 

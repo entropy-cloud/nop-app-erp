@@ -325,7 +325,10 @@ public class ErpMfgSubcontractOrderProcessor {
         // P2-CK-mfg3-012：docStatus 守卫——仅 APPROVED（未发料）可反审核
         String _ds = order.getDocStatus();
         if (_ds != null && !"APPROVED".equals(_ds)) {
-            throw new IllegalStateException("Subcontract order docStatus=" + _ds + ", only APPROVED allows reverseApprove (P2-CK-mfg3-012)");
+            throw new NopException(ErpMfgErrors.ERR_SUBCONTRACT_ILLEGAL_STATUS_TRANSITION)
+                    .param(ErpMfgErrors.ARG_SUBCONTRACT_ORDER_CODE, order.getCode())
+                    .param(ErpMfgErrors.ARG_CURRENT_STATUS, _ds)
+                    .param(ErpMfgErrors.ARG_EXPECTED_STATUS, "APPROVED");
         }
         String status = order.getApproveStatus();
         try {

@@ -207,7 +207,7 @@ public class ErpMdSupplierApprovalBizModel extends AbstractErpCrudBizModel<ErpMd
         // P1-CK-md-001（plan 2026-09-16-1000-1 Phase 1）：补日期窗口过滤 + 确定性排序——
         // 修复前无 validFrom/validTo 过滤且无 orderBy，可能返回过期记录。
         // 改为内存侧过滤：先按 partnerId 取全部，再按日期窗口 + 最新优先排序。
-        java.time.LocalDate today = java.time.LocalDate.now();
+        LocalDate today = CoreMetrics.currentDate();
         QueryBean q = new QueryBean();
         q.addFilter(eq("partnerId", partnerId));
         List<ErpMdSupplierApproval> all = findList(q, null, context);
