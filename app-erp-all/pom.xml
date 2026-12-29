@@ -27,6 +27,13 @@
             <artifactId>nop-quarkus-web-orm-starter</artifactId>
         </dependency>
 
+        <!-- R2.1（plan 2715）：recorder SPI 装配——DevToolsGatewayHandler 的 record.* 依赖
+             IRecordingGatewaySpi 实现；经 nop-devtools-gateway 的 SPI 注入点接入。 -->
+        <dependency>
+            <groupId>io.github.entropy-cloud</groupId>
+            <artifactId>nop-devtools-recorder</artifactId>
+        </dependency>
+
         <!-- 项目级共享模块（plan 2026-07-24-2200-1）。service compile 传递；test 仅注册到聚合 app 用于全局可见性 -->
         <dependency>
             <groupId>io.nop.app</groupId>
