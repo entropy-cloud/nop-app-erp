@@ -128,7 +128,7 @@
                 </to-one>
             </relations>
             <unique-keys>
-                <unique-key name="UK_PRJ_PROJECT_CODE_ORG" columns="code,orgId"/>
+                <unique-key name="UK_PRJ_PROJECT_CODE_ORG" constraint="UK_PRJ_PROJECT_CODE_ORG" columns="code,orgId"/>
             </unique-keys>
             <indexes>
                 <index name="IDX_PRJ_PROJECT_ORG_STATUS" unique="false">
@@ -248,7 +248,7 @@
                 </to-one>
             </relations>
             <unique-keys>
-                <unique-key name="UK_PRJ_TIMESHEET_CODE_ORG" columns="code,orgId"/>
+                <unique-key name="UK_PRJ_TIMESHEET_CODE_ORG" constraint="UK_PRJ_TIMESHEET_CODE_ORG" columns="code,orgId"/>
             </unique-keys>
             <indexes>
                 <index name="IDX_PRJ_TIMESHEET_ORG_STATUS" unique="false">
@@ -294,7 +294,7 @@
                 <to-one name="defaultSubject" refEntityName="app.erp.md.dao.entity.ErpMdSubject" tagSet="pub" i18n-en:displayName='Default Account'><join><on leftProp="defaultSubjectId" rightProp="id"/></join></to-one>
             </relations>
             <unique-keys>
-                <unique-key name="UK_PRJ_PROJECT_TYPE_CODE" columns="code"/>
+                <unique-key name="UK_PRJ_PROJECT_TYPE_CODE" constraint="UK_PRJ_PROJECT_TYPE_CODE" columns="code"/>
             </unique-keys>
             <indexes>
                 <index name="IDX_PRJ_PROJECT_TYPE_DEFAULT_SUBJECT_ID" unique="false">
@@ -325,7 +325,7 @@
                 <to-one name="subject" refEntityName="app.erp.md.dao.entity.ErpMdSubject" tagSet="pub" i18n-en:displayName='Account'><join><on leftProp="subjectId" rightProp="id"/></join></to-one>
             </relations>
             <unique-keys>
-                <unique-key name="UK_PRJ_ACTIVITY_TYPE_CODE" columns="code"/>
+                <unique-key name="UK_PRJ_ACTIVITY_TYPE_CODE" constraint="UK_PRJ_ACTIVITY_TYPE_CODE" columns="code"/>
             </unique-keys>
             <indexes>
                 <index name="IDX_PRJ_ACTIVITY_TYPE_SUBJECT_ID" unique="false">
@@ -385,7 +385,7 @@
                 <column name="updateTime" code="UPDATE_TIME" displayName="修改时间" propId="11" domain="updateTime" stdSqlType="TIMESTAMP" stdDataType="timestamp" mandatory="true" i18n-en:displayName='Update Time' />
             </columns>
             <unique-keys>
-                <unique-key name="UK_PRJ_ROLE_CODE" columns="code"/>
+                <unique-key name="UK_PRJ_ROLE_CODE" constraint="UK_PRJ_ROLE_CODE" columns="code"/>
             </unique-keys>
         </entity>
 
@@ -424,7 +424,7 @@
                 </to-one>
             </relations>
             <unique-keys>
-                <unique-key name="UK_PRJ_BUDGET_CODE_ORG" columns="code,orgId"/>
+                <unique-key name="UK_PRJ_BUDGET_CODE_ORG" constraint="UK_PRJ_BUDGET_CODE_ORG" columns="code,orgId"/>
             </unique-keys>
             <indexes>
                 <index name="IDX_PRJ_BUDGET_ORG_DOC_STATUS" unique="false">
@@ -527,7 +527,7 @@
                 </to-one>
             </relations>
             <unique-keys>
-                <unique-key name="UK_PRJ_COST_COLLECTION_CODE_ORG" columns="code,orgId"/>
+                <unique-key name="UK_PRJ_COST_COLLECTION_CODE_ORG" constraint="UK_PRJ_COST_COLLECTION_CODE_ORG" columns="code,orgId"/>
             </unique-keys>
             <indexes>
                 <index name="IDX_PRJ_COST_COLLECTION_ORG_DOC_STATUS" unique="false">
@@ -615,7 +615,7 @@
                 <to-one name="project" refEntityName="app.erp.prj.dao.entity.ErpPrjProject" tagSet="pub" i18n-en:displayName='Project'><join><on leftProp="projectId" rightProp="id"/></join></to-one>
             </relations>
             <unique-keys>
-                <unique-key name="UK_PRJ_MILESTONE_CODE" columns="code"/>
+                <unique-key name="UK_PRJ_MILESTONE_CODE" constraint="UK_PRJ_MILESTONE_CODE" columns="code"/>
             </unique-keys>
             <indexes>
                 <index name="IDX_PRJ_MILESTONE_STATUS" unique="false">
@@ -672,7 +672,7 @@
                 </to-one>
             </relations>
             <unique-keys>
-                <unique-key name="UK_PRJ_BILLING_CODE_ORG" columns="code,orgId"/>
+                <unique-key name="UK_PRJ_BILLING_CODE_ORG" constraint="UK_PRJ_BILLING_CODE_ORG" columns="code,orgId"/>
             </unique-keys>
             <indexes>
                 <index name="IDX_PRJ_BILLING_ORG_DOC_STATUS" unique="false">
@@ -784,7 +784,7 @@
                 <to-one name="org" refEntityName="app.erp.md.dao.entity.ErpMdOrganization" tagSet="pub"><join><on leftProp="orgId" rightProp="id"/></join></to-one>
             </relations>
             <unique-keys>
-                <unique-key name="UK_PRJ_PROJECT_PNL_CODE_ORG" columns="code,orgId"/>
+                <unique-key name="UK_PRJ_PROJECT_PNL_CODE_ORG" constraint="UK_PRJ_PROJECT_PNL_CODE_ORG" columns="code,orgId"/>
             </unique-keys>
             <indexes>
                 <index name="IDX_PRJ_PROJECT_PNL_PROJECT_PERIOD" unique="false">
@@ -848,7 +848,7 @@
                 <to-one name="org" refEntityName="app.erp.md.dao.entity.ErpMdOrganization" tagSet="pub"><join><on leftProp="orgId" rightProp="id"/></join></to-one>
             </relations>
             <unique-keys>
-                <unique-key name="UK_PRJ_PROJECT_SETTLEMENT_CODE_ORG" columns="code,orgId"/>
+                <unique-key name="UK_PRJ_PROJECT_SETTLEMENT_CODE_ORG" constraint="UK_PRJ_PROJECT_SETTLEMENT_CODE_ORG" columns="code,orgId"/>
             </unique-keys>
             <indexes>
                 <index name="IDX_PRJ_PROJECT_SETTLEMENT_ORG_DOC_STATUS" unique="false">

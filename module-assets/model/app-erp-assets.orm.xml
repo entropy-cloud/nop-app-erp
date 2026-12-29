@@ -243,7 +243,7 @@
                 <to-one name="staff" refEntityName="app.erp.md.dao.entity.ErpMdEmployee" tagSet="pub" i18n-en:displayName='Staff'><join><on leftProp="staffId" rightProp="id"/></join></to-one>
             </relations>
             <unique-keys>
-                <unique-key name="UK_AST_ASSET_CODE_ORG" columns="code,orgId"/>
+                <unique-key name="UK_AST_ASSET_CODE_ORG" constraint="UK_AST_ASSET_CODE_ORG" columns="code,orgId"/>
             </unique-keys>
             <indexes>
                 <index name="IDX_AST_ASSET_ORG_STATUS" unique="false">
@@ -320,7 +320,7 @@
                 </to-one>
             </relations>
             <unique-keys>
-                <unique-key name="UK_AST_ASSET_CATEGORY_CODE" columns="code"/>
+                <unique-key name="UK_AST_ASSET_CATEGORY_CODE" constraint="UK_AST_ASSET_CATEGORY_CODE" columns="code"/>
             </unique-keys>
             <indexes>
                 <index name="IDX_AST_ASSET_CATEGORY_SUBJECT_ID" unique="false">
@@ -368,7 +368,7 @@
                 </to-one>
             </relations>
             <unique-keys>
-                <unique-key name="UK_AST_ASSET_MODEL_CODE" columns="code"/>
+                <unique-key name="UK_AST_ASSET_MODEL_CODE" constraint="UK_AST_ASSET_MODEL_CODE" columns="code"/>
             </unique-keys>
             <indexes>
                 <index name="IDX_AST_ASSET_MODEL_CATEGORY_ID" unique="false">
@@ -465,7 +465,7 @@
                 </to-one>
             </relations>
             <unique-keys>
-                <unique-key name="UK_AST_DEPRECIATION_ASSET_PERIOD" columns="assetId,period,delVersion"/>
+                <unique-key name="UK_AST_DEPRECIATION_ASSET_PERIOD" constraint="UK_AST_DEPRECIATION_ASSET_PERIOD" columns="assetId,period,delVersion"/>
             </unique-keys>
             <indexes>
                 <index name="IDX_AST_DEPRECIATION_SCHEDULE_ORG_STATUS" unique="false">
@@ -563,7 +563,7 @@
                 </to-one>
             </relations>
             <unique-keys>
-                <unique-key name="UK_AST_MOVEMENT_CODE_ORG" columns="code,orgId"/>
+                <unique-key name="UK_AST_MOVEMENT_CODE_ORG" constraint="UK_AST_MOVEMENT_CODE_ORG" columns="code,orgId"/>
             </unique-keys>
             <indexes>
                 <index name="IDX_AST_MOVEMENT_ORG_DOC_STATUS" unique="false">
@@ -651,7 +651,7 @@
                 </to-one>
             </relations>
             <unique-keys>
-                <unique-key name="UK_AST_VALUE_ADJUSTMENT_CODE_ORG" columns="code,orgId"/>
+                <unique-key name="UK_AST_VALUE_ADJUSTMENT_CODE_ORG" constraint="UK_AST_VALUE_ADJUSTMENT_CODE_ORG" columns="code,orgId"/>
             </unique-keys>
             <indexes>
                 <index name="IDX_AST_VALUE_ADJUSTMENT_ORG_DOC_STATUS" unique="false">
@@ -720,7 +720,7 @@
                 </to-one>
             </relations>
             <unique-keys>
-                <unique-key name="UK_AST_DISPOSAL_CODE_ORG" columns="code,orgId"/>
+                <unique-key name="UK_AST_DISPOSAL_CODE_ORG" constraint="UK_AST_DISPOSAL_CODE_ORG" columns="code,orgId"/>
             </unique-keys>
             <indexes>
                 <index name="IDX_AST_DISPOSAL_ORG_DOC_STATUS" unique="false">
@@ -790,7 +790,7 @@
                 </to-one>
             </relations>
             <unique-keys>
-                <unique-key name="UK_AST_ASSET_CAPITALIZATION_CODE_ORG" columns="code,orgId"/>
+                <unique-key name="UK_AST_ASSET_CAPITALIZATION_CODE_ORG" constraint="UK_AST_ASSET_CAPITALIZATION_CODE_ORG" columns="code,orgId"/>
             </unique-keys>
             <indexes>
                 <index name="IDX_AST_ASSET_CAPITALIZATION_ORG_DOC_STATUS" unique="false">
@@ -864,7 +864,7 @@
                 </to-one>
             </relations>
             <unique-keys>
-                <unique-key name="UK_AST_CIP_CODE_ORG" columns="code,orgId"/>
+                <unique-key name="UK_AST_CIP_CODE_ORG" constraint="UK_AST_CIP_CODE_ORG" columns="code,orgId"/>
             </unique-keys>
             <indexes>
                 <index name="IDX_AST_CIP_ORG_STATUS" unique="false">
@@ -1035,7 +1035,7 @@
                 </to-one>
             </relations>
             <unique-keys>
-                <unique-key name="UK_AST_SPLIT_CODE_ORG" columns="code,orgId"/>
+                <unique-key name="UK_AST_SPLIT_CODE_ORG" constraint="UK_AST_SPLIT_CODE_ORG" columns="code,orgId"/>
             </unique-keys>
             <indexes>
                 <index name="IDX_AST_SPLIT_ORG_DOC_STATUS" unique="false">
@@ -1100,7 +1100,7 @@
                 </to-one>
             </relations>
             <unique-keys>
-                <unique-key name="UK_AST_MERGE_CODE_ORG" columns="code,orgId"/>
+                <unique-key name="UK_AST_MERGE_CODE_ORG" constraint="UK_AST_MERGE_CODE_ORG" columns="code,orgId"/>
             </unique-keys>
             <indexes>
                 <index name="IDX_AST_MERGE_ORG_DOC_STATUS" unique="false">
@@ -1287,7 +1287,7 @@
                 </to-many>
             </relations>
             <unique-keys>
-                <unique-key name="UK_AST_INVENTORY_CODE_ORG" columns="code,orgId"/>
+                <unique-key name="UK_AST_INVENTORY_CODE_ORG" constraint="UK_AST_INVENTORY_CODE_ORG" columns="code,orgId"/>
             </unique-keys>
             <indexes>
                 <index name="IDX_AST_INVENTORY_ORG_STATUS" unique="false">
@@ -1439,7 +1439,7 @@
                 </to-many>
             </relations>
             <unique-keys>
-                <unique-key name="UK_AST_MAINTENANCE_CODE_ORG" columns="code,orgId"/>
+                <unique-key name="UK_AST_MAINTENANCE_CODE_ORG" constraint="UK_AST_MAINTENANCE_CODE_ORG" columns="code,orgId"/>
             </unique-keys>
             <indexes>
                 <index name="IDX_AST_MAINTENANCE_ORG_STATUS" unique="false">
