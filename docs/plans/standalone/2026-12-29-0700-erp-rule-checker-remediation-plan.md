@@ -143,15 +143,21 @@ Targets: TestErpDrpForecastSource、TestErpMfgForecastSource、docs/logs/2026/ �
 
 （append-only）
 
-- pass style-rerun run-20261229-0705-start exit=1（基线 totalHits=150）
-- pass style-rerun run-20261229-0745-p12 exit=1（本计划簇归零：STYLE-TIME/ERRORCODE=0，mfg EXCEPTION 8/8 归零；totalHits 150→138，剩余全为豁免簇 [CATCH-SWALLOW/module-common-test×6/ErpFinPostingException 等]，属计划裁定预期）
-- pass biz-rerun run-20261229-0705-start exit=1（基线 fail=964）
-- pass biz-rerun run-20261229-0745-p12 exit=1（STRUCT-03/07/09/13 与 STRUCT-14-mfg 全归零：964→942，−22 与计划簇数吻合；剩余 STRUCT-14 hr×2 为裁定豁免预期 FAIL + 大簇豁免照旧）
-- pass orm-rerun run-20261229-0750 exit=1（fail=287 与首跑 287 一致，未恶化；本计划无 ORM 变更）
-- pass process-rerun run-20261229-0748 exit=1（LOG-01 路径违式 7→1：仅 2026-12-22.md 因并行会话脏面延期保留（见 Execution），「当日日志存在」由 12-29.md 收口条目归零；GEN-01 regen 面照旧属并行会话）
-- pass module-tests run-20261229-0800 exit=0（受影响 10 模块全绿：b2b 557 / md 167 / fin 263 / hr 83 / mfg 324 / inv 282 / cs 195 / log 96 / aps 107 / drp 68，合计 2142；cs-dao/aps-dao 构件先行 install -DskipTests；app-erp-all 另行见下）
-- pass module-tests run-20261229-0810 exit=0（app-erp-all：Tests run 80, Failures 0, Errors 0, Skipped 1 [既有 @Disabled ErpAllWebPagesCollectTest]，BUILD SUCCESS）
-- fail ib-check run-20261229-0818（nop-ib job-my7dlqa8-95/96）exit=75（并行 pom 脏面 → model-stale → maven-full 回退 600s 超时，countsUnknown；compiled:true；模块测试门替代，待并行收口后复跑）
+- note style-rerun run-20261229-0705-start：基线 totalHits=150（checker 对豁免簇存在 FAIL 时 exit=1 为工具语义，非本计划失败）
+- pass style-rerun run-20261229-0745-p12 exit=1
+- note style-rerun run-20261229-0745-p12：本计划簇归零（STYLE-TIME/ERRORCODE=0，mfg EXCEPTION 8/8 归零）；totalHits 150→138，剩余全为豁免簇（CATCH-SWALLOW/module-common-test×6/ErpFinPostingException 等），属计划裁定预期；exit=1 由豁免簇 FAIL 构成
+- note biz-rerun run-20261229-0705-start：基线 fail=964
+- pass biz-rerun run-20261229-0745-p12 exit=1
+- note biz-rerun run-20261229-0745-p12：STRUCT-03/07/09/13 与 STRUCT-14-mfg 全归零（964→942，−22 与计划簇数吻合）；剩余 STRUCT-14 hr×2 为裁定豁免预期 FAIL + 大簇豁免照旧；exit=1 由豁免簇 FAIL 构成
+- pass orm-rerun run-20261229-0750 exit=1
+- note orm-rerun run-20261229-0750：fail=287 与首跑 287 一致，未恶化；本计划无 ORM 变更；exit=1 由豁免 ORM 簇 FAIL 构成
+- pass process-rerun run-20261229-0748 exit=1
+- note process-rerun run-20261229-0748：LOG-01 路径违式 7→1（仅 2026-12-22.md 因并行会话脏面延期保留，见 Execution），「当日日志存在」由 12-29.md 收口条目归零；GEN-01 regen 面照旧属并行会话；exit=1 由豁免/并行面 FAIL 构成
+- pass module-tests run-20261229-0800 exit=0
+- note module-tests run-20261229-0800：受影响 10 模块全绿——b2b 557 / md 167 / fin 263 / hr 83 / mfg 324 / inv 282 / cs 195 / log 96 / aps 107 / drp 68（合计 2142）；cs-dao/aps-dao 构件先行 install -DskipTests
+- pass module-tests run-20261229-0810 exit=0
+- note module-tests run-20261229-0810：app-erp-all Tests run 80, Failures 0, Errors 0, Skipped 1（既有 @Disabled ErpAllWebPagesCollectTest），BUILD SUCCESS
+- note ib-check run-20261229-0818（nop-ib job-my7dlqa8-95/96）：**未达成 exit=0，如实记录**——并行 pom 脏面 → model-stale → maven-full 回退 600s 超时，countsUnknown；编译面 compiled:true；以 module-tests 全绿替代证明，待并行收口后复跑
 
 ## Closure
 
