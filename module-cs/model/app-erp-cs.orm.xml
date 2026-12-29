@@ -969,5 +969,13 @@
             </columns>
         </entity>
 
+        <entity ext:web-renderer="flux" displayName="ErpMdCurrency" name="app.erp.md.dao.entity.ErpMdCurrency"
+                notGenCode="true" biz:moduleId="erp/md" tableName="erp_md_currency">
+            <columns>
+                <column name="id" code="ID" stdSqlType="BIGINT" primary="true" mandatory="true" tagSet="seq-default" stdDataType="string" />
+                            <column name="name" code="NAME" stdSqlType="VARCHAR" precision="200" stdDataType="string" tagSet="disp" />
+            </columns>
+        </entity>
+
     </entities>
 </orm>
