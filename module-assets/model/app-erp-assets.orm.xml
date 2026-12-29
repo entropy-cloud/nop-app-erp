@@ -443,7 +443,7 @@
                 <column name="voucherId" code="VOUCHER_ID" displayName="凭证ID" propId="14" stdSqlType="BIGINT" stdDataType="string" i18n-en:displayName='Voucher' />
                                 <column name="businessDate" displayName="业务日期" stdSqlType="DATE" code="BUSINESS_DATE" propId="15" tagSet="clock" i18n-en:displayName='Business Date' />
                 <column name="currencyId" displayName="币种" stdSqlType="BIGINT" stdDataType="string" code="CURRENCY_ID" propId="16" i18n-en:displayName='Currency' />
-                <column name="exchangeRate" displayName="汇率" stdSqlType="DECIMAL" precision="20" scale="8" defaultValue="1" mandatory="true"  code="EXCHANGE_RATE" propId="17" i18n-en:displayName='Exchange Rate' />
+                <column name="exchangeRate" displayName="汇率" domain="exchangeRate" stdSqlType="DECIMAL" precision="20" scale="8" defaultValue="1" mandatory="true"  code="EXCHANGE_RATE" propId="17" i18n-en:displayName='Exchange Rate' />
                 <column name="amountSource" displayName="源币种金额" stdSqlType="DECIMAL" precision="20" scale="4" defaultValue="0"  code="AMOUNT_SOURCE" propId="18" i18n-en:displayName='Amt (Source)' />
                 <column name="amountFunctional" displayName="本位币金额" stdSqlType="DECIMAL" precision="20" scale="4" defaultValue="0"  code="AMOUNT_FUNCTIONAL" propId="19" i18n-en:displayName='Amt (Functional)' />
 <column name="delVersion" code="DEL_VERSION" displayName="逻辑删除版本" propId="20" domain="delVersion" stdSqlType="BIGINT" stdDataType="long" mandatory="true" defaultValue="0" i18n-en:displayName='Del Flag'  ui:show="R"/>
@@ -518,7 +518,7 @@
                 <column name="postedAt" tagSet="clock" code="POSTED_AT" displayName="过账时间" propId="20" stdSqlType="TIMESTAMP" i18n-en:displayName='Posted At'  ui:show="R"/>
                 <column name="postedBy" stdDomain="userId" code="POSTED_BY" displayName="过账人" propId="21" stdSqlType="VARCHAR" precision="36" stdDataType="string" i18n-en:displayName='Posted By'  ui:show="R"/>
                                 <column name="currencyId" displayName="币种" stdSqlType="BIGINT" stdDataType="string" code="CURRENCY_ID" propId="22" i18n-en:displayName='Currency' />
-                <column name="exchangeRate" displayName="汇率" stdSqlType="DECIMAL" precision="20" scale="8" mandatory="true" code="EXCHANGE_RATE" propId="23" i18n-en:displayName='Exchange Rate' />
+                <column name="exchangeRate" displayName="汇率" domain="exchangeRate" stdSqlType="DECIMAL" precision="20" scale="8" mandatory="true" code="EXCHANGE_RATE" propId="23" i18n-en:displayName='Exchange Rate' />
                 <column name="amountSource" displayName="源币种金额" stdSqlType="DECIMAL" precision="20" scale="4" defaultValue="0" code="AMOUNT_SOURCE" propId="24" i18n-en:displayName='Amt (Source)' />
                 <column name="amountFunctional" displayName="本位币金额" stdSqlType="DECIMAL" precision="20" scale="4" defaultValue="0" code="AMOUNT_FUNCTIONAL" propId="25" i18n-en:displayName='Amt (Functional)' />
                 <column name="docVersion" code="DOC_VERSION" displayName="单据版本" propId="26" stdSqlType="VARCHAR" precision="20" stdDataType="string" mandatory="true" defaultValue="1" i18n-en:displayName='Doc Version' />
@@ -767,7 +767,7 @@
                 <column name="approvedBy" stdDomain="userId" code="APPROVED_BY" displayName="审核人" propId="17" stdSqlType="VARCHAR" precision="36" stdDataType="string" i18n-en:displayName='Approved By'  ui:show="R"/>
                 <column name="approvedAt" tagSet="clock" code="APPROVED_AT" displayName="审核时间" propId="18" stdSqlType="TIMESTAMP" i18n-en:displayName='Approved At'  ui:show="R"/>
                                 <column name="businessDate" displayName="业务日期" stdSqlType="DATE" code="BUSINESS_DATE" propId="19" tagSet="clock" i18n-en:displayName='Business Date' />
-                <column name="exchangeRate" displayName="汇率" stdSqlType="DECIMAL" precision="20" scale="8" mandatory="true" code="EXCHANGE_RATE" propId="20" i18n-en:displayName='Exchange Rate' />
+                <column name="exchangeRate" displayName="汇率" domain="exchangeRate" stdSqlType="DECIMAL" precision="20" scale="8" mandatory="true" code="EXCHANGE_RATE" propId="20" i18n-en:displayName='Exchange Rate' />
                 <column name="amountSource" displayName="源币种金额" stdSqlType="DECIMAL" precision="20" scale="4" defaultValue="0" code="AMOUNT_SOURCE" propId="21" i18n-en:displayName='Amt (Source)' />
                 <column name="amountFunctional" displayName="本位币金额" stdSqlType="DECIMAL" precision="20" scale="4" defaultValue="0" code="AMOUNT_FUNCTIONAL" propId="22" i18n-en:displayName='Amt (Functional)' />
 <column name="delVersion" code="DEL_VERSION" displayName="逻辑删除版本" propId="23" domain="delVersion" stdSqlType="BIGINT" stdDataType="long" mandatory="true" defaultValue="0" i18n-en:displayName='Del Flag'  ui:show="R"/>
@@ -833,7 +833,7 @@
                                 <column name="posted" displayName="是否已过账" stdSqlType="BOOLEAN" stdDataType="boolean" defaultValue="false" code="POSTED" propId="13" i18n-en:displayName='Posted'  ui:show="R"/>
                 <column name="postedAt" displayName="过账时间" tagSet="clock" stdSqlType="TIMESTAMP" stdDataType="timestamp" code="POSTED_AT" propId="14" i18n-en:displayName='Posted At'  ui:show="R"/>
                 <column name="postedBy" stdDomain="userId" displayName="过账人" stdSqlType="VARCHAR" precision="50" stdDataType="string" code="POSTED_BY" propId="15" i18n-en:displayName='Posted By'  ui:show="R"/>
-                <column name="exchangeRate" displayName="汇率" stdSqlType="DECIMAL" precision="20" scale="8" mandatory="true" code="EXCHANGE_RATE" propId="16" i18n-en:displayName='Exchange Rate' />
+                <column name="exchangeRate" displayName="汇率" domain="exchangeRate" stdSqlType="DECIMAL" precision="20" scale="8" mandatory="true" code="EXCHANGE_RATE" propId="16" i18n-en:displayName='Exchange Rate' />
                 <column name="amountSource" displayName="源币种金额" stdSqlType="DECIMAL" precision="20" scale="4" defaultValue="0" code="AMOUNT_SOURCE" propId="17" i18n-en:displayName='Amt (Source)' />
                 <column name="amountFunctional" displayName="本位币金额" stdSqlType="DECIMAL" precision="20" scale="4" defaultValue="0" code="AMOUNT_FUNCTIONAL" propId="18" i18n-en:displayName='Amt (Functional)' />
                 <!-- 关联项目（可空弱引用，不强外键，本期 Non-Goal 强关联） -->
@@ -901,7 +901,7 @@
                 <column name="lineNo" code="LINE_NO" displayName="行号" propId="4" stdSqlType="INTEGER" stdDataType="int" i18n-en:displayName='Line No' />
                 <column name="costType" code="COST_TYPE" displayName="成本类型" propId="5" stdSqlType="VARCHAR" precision="30" stdDataType="string" mandatory="true" ext:dict="erp-ast/cip-cost-type" i18n-en:displayName='Cost Type' />
                 <column name="amountSource" code="AMOUNT_SOURCE" displayName="源币种金额" propId="6" stdSqlType="DECIMAL" precision="20" scale="4" defaultValue="0" i18n-en:displayName='Amt (Source)' />
-                <column name="exchangeRate" code="EXCHANGE_RATE" displayName="汇率" propId="7" stdSqlType="DECIMAL" precision="20" scale="8" defaultValue="1" mandatory="true" i18n-en:displayName='Exchange Rate' />
+                <column name="exchangeRate" code="EXCHANGE_RATE" displayName="汇率" propId="7" domain="exchangeRate" stdSqlType="DECIMAL" precision="20" scale="8" defaultValue="1" mandatory="true" i18n-en:displayName='Exchange Rate' />
                 <column name="amountFunctional" code="AMOUNT_FUNCTIONAL" displayName="本位币金额" propId="8" stdSqlType="DECIMAL" precision="20" scale="4" defaultValue="0" mandatory="true" i18n-en:displayName='Amt (Functional)' />
                 <column name="sourceBillType" code="SOURCE_BILL_TYPE" displayName="来源单据类型" propId="9" stdSqlType="VARCHAR" precision="30" stdDataType="string" i18n-en:displayName='Source Bill Type' />
                 <column name="sourceBillCode" tagSet="var" code="SOURCE_BILL_CODE" displayName="来源单据号" propId="10" stdSqlType="VARCHAR" precision="50" stdDataType="string" i18n-en:displayName='Source Bill Code' />
@@ -956,7 +956,7 @@
                 <column name="paymentDate" code="PAYMENT_DATE" displayName="付款日期" propId="5" stdSqlType="DATE" mandatory="true" i18n-en:displayName='Payment Date' />
                 <column name="billingMilestone" code="BILLING_MILESTONE" displayName="里程碑" propId="6" stdSqlType="VARCHAR" precision="200" stdDataType="string" i18n-en:displayName='Billing Milestone' />
                 <column name="amountSource" code="AMOUNT_SOURCE" displayName="源币种金额" propId="7" stdSqlType="DECIMAL" precision="20" scale="4" defaultValue="0" i18n-en:displayName='Amt (Source)' />
-                <column name="exchangeRate" code="EXCHANGE_RATE" displayName="汇率" propId="8" stdSqlType="DECIMAL" precision="20" scale="8" defaultValue="1" mandatory="true" i18n-en:displayName='Exchange Rate' />
+                <column name="exchangeRate" code="EXCHANGE_RATE" displayName="汇率" propId="8" domain="exchangeRate" stdSqlType="DECIMAL" precision="20" scale="8" defaultValue="1" mandatory="true" i18n-en:displayName='Exchange Rate' />
                 <column name="amountFunctional" code="AMOUNT_FUNCTIONAL" displayName="本位币金额" propId="9" stdSqlType="DECIMAL" precision="20" scale="4" defaultValue="0" mandatory="true" i18n-en:displayName='Amt (Functional)' />
                 <column name="paymentVoucherCode" code="PAYMENT_VOUCHER_CODE" displayName="付款凭证号" propId="10" stdSqlType="VARCHAR" precision="50" stdDataType="string" i18n-en:displayName='Payment Voucher Code' />
                 <column name="paidFlag" code="PAID_FLAG" displayName="已付标记" propId="11" stdSqlType="BOOLEAN" stdDataType="boolean" defaultValue="false" i18n-en:displayName='Paid Flag' />
@@ -1012,7 +1012,7 @@
                 <column name="postedBy" stdDomain="userId" code="POSTED_BY" displayName="过账人" propId="12" stdSqlType="VARCHAR" precision="36" stdDataType="string" i18n-en:displayName='Posted By'  ui:show="R"/>
                 <column name="approvedBy" stdDomain="userId" code="APPROVED_BY" displayName="审核人" propId="13" stdSqlType="VARCHAR" precision="36" stdDataType="string" i18n-en:displayName='Approved By'  ui:show="R"/>
                 <column name="approvedAt" tagSet="clock" code="APPROVED_AT" displayName="审核时间" propId="14" stdSqlType="TIMESTAMP" i18n-en:displayName='Approved At'  ui:show="R"/>
-                <column name="exchangeRate" displayName="汇率" stdSqlType="DECIMAL" precision="20" scale="8" mandatory="true" code="EXCHANGE_RATE" propId="15" i18n-en:displayName='Exchange Rate' />
+                <column name="exchangeRate" displayName="汇率" domain="exchangeRate" stdSqlType="DECIMAL" precision="20" scale="8" mandatory="true" code="EXCHANGE_RATE" propId="15" i18n-en:displayName='Exchange Rate' />
                 <column name="amountSource" displayName="源币种金额" stdSqlType="DECIMAL" precision="20" scale="4" defaultValue="0" code="AMOUNT_SOURCE" propId="16" i18n-en:displayName='Amt (Source)' />
                 <column name="amountFunctional" displayName="本位币金额" stdSqlType="DECIMAL" precision="20" scale="4" defaultValue="0" code="AMOUNT_FUNCTIONAL" propId="17" i18n-en:displayName='Amt (Functional)' />
 <column name="delVersion" code="DEL_VERSION" displayName="逻辑删除版本" propId="18" domain="delVersion" stdSqlType="BIGINT" stdDataType="long" mandatory="true" defaultValue="0" i18n-en:displayName='Del Flag'  ui:show="R"/>
@@ -1077,7 +1077,7 @@
                 <column name="postedBy" stdDomain="userId" code="POSTED_BY" displayName="过账人" propId="12" stdSqlType="VARCHAR" precision="36" stdDataType="string" i18n-en:displayName='Posted By'  ui:show="R"/>
                 <column name="approvedBy" stdDomain="userId" code="APPROVED_BY" displayName="审核人" propId="13" stdSqlType="VARCHAR" precision="36" stdDataType="string" i18n-en:displayName='Approved By'  ui:show="R"/>
                 <column name="approvedAt" tagSet="clock" code="APPROVED_AT" displayName="审核时间" propId="14" stdSqlType="TIMESTAMP" i18n-en:displayName='Approved At'  ui:show="R"/>
-                <column name="exchangeRate" displayName="汇率" stdSqlType="DECIMAL" precision="20" scale="8" mandatory="true" code="EXCHANGE_RATE" propId="15" i18n-en:displayName='Exchange Rate' />
+                <column name="exchangeRate" displayName="汇率" domain="exchangeRate" stdSqlType="DECIMAL" precision="20" scale="8" mandatory="true" code="EXCHANGE_RATE" propId="15" i18n-en:displayName='Exchange Rate' />
                 <column name="amountSource" displayName="源币种金额" stdSqlType="DECIMAL" precision="20" scale="4" defaultValue="0" code="AMOUNT_SOURCE" propId="16" i18n-en:displayName='Amt (Source)' />
                 <column name="amountFunctional" displayName="本位币金额" stdSqlType="DECIMAL" precision="20" scale="4" defaultValue="0" code="AMOUNT_FUNCTIONAL" propId="17" i18n-en:displayName='Amt (Functional)' />
 <column name="delVersion" code="DEL_VERSION" displayName="逻辑删除版本" propId="18" domain="delVersion" stdSqlType="BIGINT" stdDataType="long" mandatory="true" defaultValue="0" i18n-en:displayName='Del Flag'  ui:show="R"/>
@@ -1137,8 +1137,8 @@
                 <column name="categoryId" code="CATEGORY_ID" displayName="目标资产类别" propId="7" stdSqlType="BIGINT" stdDataType="string" i18n-en:displayName='Category' />
                 <column name="allocationMethod" code="ALLOCATION_METHOD" displayName="分摊方式" propId="8" stdSqlType="VARCHAR" precision="20" stdDataType="string" ext:dict="erp-ast/allocation-method" i18n-en:displayName='Allocation Method' />
                 <column name="proportion" code="PROPORTION" displayName="比例" propId="9" stdSqlType="DECIMAL" precision="8" scale="6" stdDataType="decimal" defaultValue="0" i18n-en:displayName='Proportion' />
-                <column name="originalCostAmount" code="ORIGINAL_COST_AMOUNT" displayName="原值金额" propId="10" stdSqlType="DECIMAL" precision="20" scale="4" defaultValue="0" mandatory="true" i18n-en:displayName='Original Cost Amount' />
-                <column name="accumulatedDepreciationAmount" code="ACCUMULATED_DEPRECIATION_AMOUNT" displayName="累计折旧金额" propId="11" stdSqlType="DECIMAL" precision="20" scale="4" defaultValue="0" i18n-en:displayName='Accumulated Depreciation Amount' />
+                <column name="originalCostAmount" code="ORIGINAL_COST_AMOUNT" displayName="原值金额" propId="10" domain="amount" stdSqlType="DECIMAL" precision="20" scale="4" defaultValue="0" mandatory="true" i18n-en:displayName='Original Cost Amount' />
+                <column name="accumulatedDepreciationAmount" code="ACCUMULATED_DEPRECIATION_AMOUNT" displayName="累计折旧金额" propId="11" domain="amount" stdSqlType="DECIMAL" precision="20" scale="4" defaultValue="0" i18n-en:displayName='Accumulated Depreciation Amount' />
                 <column name="netBookValue" code="NET_BOOK_VALUE" displayName="账面净值" propId="12" stdSqlType="DECIMAL" precision="20" scale="4" defaultValue="0" i18n-en:displayName='Net Book Value' />
                 <column name="targetAssetId" code="TARGET_ASSET_ID" displayName="目标资产" propId="13" stdSqlType="BIGINT" stdDataType="string" i18n-en:displayName='Target Asset' />
                 <column name="delVersion" code="DEL_VERSION" displayName="逻辑删除版本" propId="14" domain="delVersion" stdSqlType="BIGINT" stdDataType="long" mandatory="true" defaultValue="0" i18n-en:displayName='Del Flag'  ui:show="R"/>
@@ -1190,8 +1190,8 @@
                 <column name="lineNo" code="LINE_NO" displayName="行号" propId="4" stdSqlType="INTEGER" stdDataType="int" i18n-en:displayName='Line No' />
                 <column name="sourceAssetId" code="SOURCE_ASSET_ID" displayName="源资产" propId="5" stdSqlType="BIGINT" stdDataType="string" mandatory="true" i18n-en:displayName='Source Asset' />
                 <column name="contributionProportion" code="CONTRIBUTION_PROPORTION" displayName="贡献比例" propId="6" stdSqlType="DECIMAL" precision="8" scale="6" stdDataType="decimal" defaultValue="0" i18n-en:displayName='Contribution Proportion' />
-                <column name="originalCostAmount" code="ORIGINAL_COST_AMOUNT" displayName="原值金额" propId="7" stdSqlType="DECIMAL" precision="20" scale="4" defaultValue="0" mandatory="true" i18n-en:displayName='Original Cost Amount' />
-                <column name="accumulatedDepreciationAmount" code="ACCUMULATED_DEPRECIATION_AMOUNT" displayName="累计折旧金额" propId="8" stdSqlType="DECIMAL" precision="20" scale="4" defaultValue="0" i18n-en:displayName='Accumulated Depreciation Amount' />
+                <column name="originalCostAmount" code="ORIGINAL_COST_AMOUNT" displayName="原值金额" propId="7" domain="amount" stdSqlType="DECIMAL" precision="20" scale="4" defaultValue="0" mandatory="true" i18n-en:displayName='Original Cost Amount' />
+                <column name="accumulatedDepreciationAmount" code="ACCUMULATED_DEPRECIATION_AMOUNT" displayName="累计折旧金额" propId="8" domain="amount" stdSqlType="DECIMAL" precision="20" scale="4" defaultValue="0" i18n-en:displayName='Accumulated Depreciation Amount' />
                 <column name="netBookValue" code="NET_BOOK_VALUE" displayName="账面净值" propId="9" stdSqlType="DECIMAL" precision="20" scale="4" defaultValue="0" i18n-en:displayName='Net Book Value' />
                 <column name="delVersion" code="DEL_VERSION" displayName="逻辑删除版本" propId="10" domain="delVersion" stdSqlType="BIGINT" stdDataType="long" mandatory="true" defaultValue="0" i18n-en:displayName='Del Flag'  ui:show="R"/>
                 <column name="version" code="VERSION" displayName="数据版本" propId="11" domain="version" stdSqlType="INTEGER" stdDataType="int" mandatory="true" defaultValue="0" i18n-en:displayName='Version' />

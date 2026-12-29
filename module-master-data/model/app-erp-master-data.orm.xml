@@ -43,6 +43,8 @@
         <domain name="quantity" stdSqlType="DECIMAL" precision="20" scale="4"/>
         <domain name="unitPrice" stdSqlType="DECIMAL" precision="20" scale="4"/>
         <domain name="exchangeRate" stdSqlType="DECIMAL" precision="20" scale="8"/>
+        <domain name="conversionRate" stdSqlType="DECIMAL" precision="20" scale="8"/>
+        <domain name="taxRate" stdSqlType="DECIMAL" precision="6" scale="4"/>
         <domain name="idRef" stdSqlType="BIGINT"/>
     </domains>
 
@@ -218,7 +220,7 @@
                 <column name="updateTime" code="UPDATE_TIME" displayName="修改时间" propId="24" domain="updateTime" stdSqlType="TIMESTAMP" stdDataType="timestamp" mandatory="true" i18n-en:displayName='Update Time' />
                 <column name="remark" code="REMARK" displayName="备注" propId="25" domain="remark" stdSqlType="VARCHAR" precision="1000" i18n-en:displayName='Remark' />
                 <!-- C2 跨境贸易扩展字段（docs/design/master-data/cross-border-trade.md §2）：全部 nullable + 默认 null + 不 mandatory，向后兼容既有 INSERT/UPDATE 测试 -->
-                <column name="vatRate" code="VAT_RATE" displayName="增值税率(报关快查)" propId="26" stdSqlType="DECIMAL" precision="6" scale="4" stdDataType="decimal" i18n-en:displayName='VAT Rate (Customs)' /><!-- 冗余快查于 defaultTaxRateId→ErpMdTaxRate.rate，报关场景高频查询；详见 tax-framework.md 物料层跨境税快查段 -->
+                <column name="vatRate" code="VAT_RATE" displayName="增值税率(报关快查)" propId="26" domain="taxRate" stdSqlType="DECIMAL" precision="6" scale="4" stdDataType="decimal" i18n-en:displayName='VAT Rate (Customs)' /><!-- 冗余快查于 defaultTaxRateId→ErpMdTaxRate.rate，报关场景高频查询；详见 tax-framework.md 物料层跨境税快查段 -->
                 <column name="drawbackRate" code="DRAWBACK_RATE" displayName="退税率(报关快查)" propId="27" stdSqlType="DECIMAL" precision="6" scale="4" stdDataType="decimal" i18n-en:displayName='Drawback Rate (Customs)' /><!-- 中国出口退税核心字段快查 -->
                 <column name="customsHS" code="CUSTOMS_HS" displayName="海关HS编码" propId="28" stdSqlType="VARCHAR" precision="12" stdDataType="string" i18n-en:displayName='Customs HS Code' /><!-- Harmonized System Code 国际标准 6 位 + 中国延伸 8/10 位；不做字典约束（全集上万条） -->
                 <column name="countryOfOrigin" code="COUNTRY_OF_ORIGIN" displayName="原产地" propId="29" stdSqlType="VARCHAR" precision="2" stdDataType="string" i18n-en:displayName='Country of Origin' /><!-- ISO 3166-1 alpha-2 国家代码（如 CN/US/VN），FTA 判定依据；详见 l10n-strategy.md 原产地与 FTA 段 -->
@@ -284,8 +286,8 @@
                 <column name="currencyId" code="CURRENCY_ID" displayName="申报币种" propId="10" stdSqlType="BIGINT" stdDataType="string" i18n-en:displayName='Currency' />
                 <column name="exchangeRate" code="EXCHANGE_RATE" displayName="报关日汇率" propId="11" domain="exchangeRate" stdSqlType="DECIMAL" precision="20" scale="8" stdDataType="decimal" i18n-en:displayName='Exchange Rate' />
                 <column name="amountFunctional" code="AMOUNT_FUNCTIONAL" displayName="本位币金额" propId="12" stdSqlType="DECIMAL" precision="18" scale="2" stdDataType="decimal" i18n-en:displayName='Amount Functional' />
-                <column name="dutyAmount" code="DUTY_AMOUNT" displayName="关税金额" propId="13" stdSqlType="DECIMAL" precision="18" scale="2" stdDataType="decimal" i18n-en:displayName='Duty Amount' /><!-- 由 finance successor 关税计算引擎填充；本计划仅落地字段 -->
-                <column name="vatAmount" code="VAT_AMOUNT" displayName="增值税金额" propId="14" stdSqlType="DECIMAL" precision="18" scale="2" stdDataType="decimal" i18n-en:displayName='VAT Amount' /><!-- 同上 -->
+                <column name="dutyAmount" code="DUTY_AMOUNT" displayName="关税金额" propId="13" domain="amount" stdSqlType="DECIMAL" precision="18" scale="2" stdDataType="decimal" i18n-en:displayName='Duty Amount' /><!-- 由 finance successor 关税计算引擎填充；本计划仅落地字段 -->
+                <column name="vatAmount" code="VAT_AMOUNT" displayName="增值税金额" propId="14" domain="amount" stdSqlType="DECIMAL" precision="18" scale="2" stdDataType="decimal" i18n-en:displayName='VAT Amount' /><!-- 同上 -->
                 <column name="drawbackReceiptNo" code="DRAWBACK_RECEIPT_NO" displayName="退税收据号" propId="15" stdSqlType="VARCHAR" precision="50" stdDataType="string" i18n-en:displayName='Drawback Receipt No' />
                 <column name="sourceBillType" code="SOURCE_BILL_TYPE" displayName="业务单据类型" propId="16" stdSqlType="VARCHAR" precision="50" stdDataType="string" i18n-en:displayName='Source Bill Type' /><!-- 与 sourceBillCode 至少一个非空（BizModel 校验） -->
                 <column name="sourceBillCode" code="SOURCE_BILL_CODE" displayName="业务单据编码" propId="17" stdSqlType="VARCHAR" precision="50" stdDataType="string" i18n-en:displayName='Source Bill Code' />
@@ -380,11 +382,11 @@
                 <column name="skuCode" code="SKU_CODE" displayName="SKU编码" propId="3" stdSqlType="VARCHAR" precision="50" mandatory="true" i18n-en:displayName='Sku Code' />
                 <column name="barcode" code="BARCODE" displayName="条码" propId="4" stdSqlType="VARCHAR" precision="50" i18n-en:displayName='Barcode' />
                 <column name="uoMId" code="UOM_ID" displayName="计量单位" propId="5" stdSqlType="BIGINT" stdDataType="string" mandatory="true" i18n-en:displayName='UoM' />
-                <column name="conversionRate" code="CONVERSION_RATE" displayName="换算系数" propId="6" stdSqlType="DECIMAL" precision="12" scale="4" defaultValue="1" i18n-en:displayName='Conversion Rate' />
-                <column name="purchasePrice" code="PURCHASE_PRICE" displayName="采购价(不含税)" propId="7" stdSqlType="DECIMAL" precision="20" scale="4" i18n-en:displayName='Purchase Price' />
-                <column name="salePrice" code="SALE_PRICE" displayName="销售价(不含税)" propId="8" stdSqlType="DECIMAL" precision="20" scale="4" i18n-en:displayName='Sale Price' />
-                <column name="wholesalePrice" code="WHOLESALE_PRICE" displayName="批发价(不含税)" propId="9" stdSqlType="DECIMAL" precision="20" scale="4" i18n-en:displayName='Wholesale Price' />
-                <column name="retailPrice" code="RETAIL_PRICE" displayName="零售价(不含税)" propId="10" stdSqlType="DECIMAL" precision="20" scale="4" i18n-en:displayName='Retail Price' />
+                <column name="conversionRate" code="CONVERSION_RATE" displayName="换算系数" propId="6" domain="conversionRate" stdSqlType="DECIMAL" precision="12" scale="4" defaultValue="1" i18n-en:displayName='Conversion Rate' />
+                <column name="purchasePrice" code="PURCHASE_PRICE" displayName="采购价(不含税)" propId="7" domain="unitPrice" stdSqlType="DECIMAL" precision="20" scale="4" i18n-en:displayName='Purchase Price' />
+                <column name="salePrice" code="SALE_PRICE" displayName="销售价(不含税)" propId="8" domain="unitPrice" stdSqlType="DECIMAL" precision="20" scale="4" i18n-en:displayName='Sale Price' />
+                <column name="wholesalePrice" code="WHOLESALE_PRICE" displayName="批发价(不含税)" propId="9" domain="unitPrice" stdSqlType="DECIMAL" precision="20" scale="4" i18n-en:displayName='Wholesale Price' />
+                <column name="retailPrice" code="RETAIL_PRICE" displayName="零售价(不含税)" propId="10" domain="unitPrice" stdSqlType="DECIMAL" precision="20" scale="4" i18n-en:displayName='Retail Price' />
                 <column name="taxRateId" code="TAX_RATE_ID" displayName="默认税率" propId="11" stdSqlType="BIGINT" stdDataType="string" i18n-en:displayName='Tax Rate' />
                 <column name="isDefault" code="IS_DEFAULT" displayName="是否默认SKU" propId="12" stdSqlType="BOOLEAN" stdDataType="boolean" defaultValue="false" i18n-en:displayName='Is Default' />
                 <column name="delVersion" code="DEL_VERSION" displayName="逻辑删除版本" propId="13" domain="delVersion" stdSqlType="BIGINT" stdDataType="long" mandatory="true" defaultValue="0" i18n-en:displayName='Del Flag'  ui:show="R"/>
@@ -667,7 +669,7 @@
                 <column name="materialId" code="MATERIAL_ID" displayName="物料(空表示通用)" propId="2" stdSqlType="BIGINT" stdDataType="string" i18n-en:displayName='Material' />
                 <column name="fromUoMId" code="FROM_UOM_ID" displayName="源单位" propId="3" stdSqlType="BIGINT" stdDataType="string" mandatory="true" i18n-en:displayName='From Uo M' />
                 <column name="toUoMId" code="TO_UOM_ID" displayName="目标单位" propId="4" stdSqlType="BIGINT" stdDataType="string" mandatory="true" i18n-en:displayName='To Uo M' />
-                <column name="conversionRate" code="CONVERSION_RATE" displayName="换算系数" propId="5" stdSqlType="DECIMAL" precision="20" scale="8" mandatory="true" i18n-en:displayName='Conversion Rate' />
+                <column name="conversionRate" code="CONVERSION_RATE" displayName="换算系数" propId="5" domain="conversionRate" stdSqlType="DECIMAL" precision="20" scale="8" mandatory="true" i18n-en:displayName='Conversion Rate' />
                 <column name="delVersion" code="DEL_VERSION" displayName="逻辑删除版本" propId="6" domain="delVersion" stdSqlType="BIGINT" stdDataType="long" mandatory="true" defaultValue="0" i18n-en:displayName='Del Flag'  ui:show="R"/>
                 <column name="version" code="VERSION" displayName="数据版本" propId="7" domain="version" stdSqlType="INTEGER" stdDataType="int" mandatory="true" defaultValue="0" i18n-en:displayName='Version' />
                 <column name="createdBy" code="CREATED_BY" displayName="创建人" propId="8" domain="createdBy" stdSqlType="VARCHAR" precision="50" mandatory="true" i18n-en:displayName='Created By' />

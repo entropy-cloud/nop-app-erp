@@ -172,6 +172,7 @@
         <domain name="quantity" stdSqlType="DECIMAL" precision="20" scale="4"/>
         <domain name="unitPrice" stdSqlType="DECIMAL" precision="20" scale="4"/>
         <domain name="exchangeRate" stdSqlType="DECIMAL" precision="20" scale="8"/>
+        <domain name="conversionRate" stdSqlType="DECIMAL" precision="10" scale="4"/>
         <domain name="orderCode" precision="50" stdSqlType="VARCHAR"/>
         <domain name="probability" stdSqlType="INTEGER"/>
         <domain name="duration" stdSqlType="INTEGER"/>
@@ -1525,7 +1526,7 @@
                 <column name="leadCountIn" displayName="进入本阶段线索数" stdSqlType="INTEGER" defaultValue="0" code="LEAD_COUNT_IN" propId="7" stdDataType="int" i18n-en:displayName='Lead Count In' />
                 <column name="leadCountOut" displayName="流出本阶段线索数" stdSqlType="INTEGER" defaultValue="0" code="LEAD_COUNT_OUT" propId="8" stdDataType="int" i18n-en:displayName='Lead Count Out' />
                 <column name="leadCountRemaining" displayName="期末仍在本阶段数" stdSqlType="INTEGER" defaultValue="0" code="LEAD_COUNT_REMAINING" propId="9" stdDataType="int" i18n-en:displayName='Lead Count Remaining' />
-                <column name="conversionRate" displayName="转化率" stdSqlType="DECIMAL" precision="10" scale="4" code="CONVERSION_RATE" propId="10" stdDataType="decimal" i18n-en:displayName='Conversion Rate' />
+                <column name="conversionRate" displayName="转化率" domain="conversionRate" stdSqlType="DECIMAL" precision="10" scale="4" code="CONVERSION_RATE" propId="10" stdDataType="decimal" i18n-en:displayName='Conversion Rate' />
                 <column name="dropOffRate" displayName="流失率" stdSqlType="DECIMAL" precision="10" scale="4" code="DROP_OFF_RATE" propId="11" stdDataType="decimal" i18n-en:displayName='Drop Off Rate' />
                 <column name="avgDaysInStage" displayName="平均停留天数" stdSqlType="DECIMAL" precision="10" scale="2" code="AVG_DAYS_IN_STAGE" propId="12" stdDataType="decimal" i18n-en:displayName='Avg Days In Stage' />
                 <column name="lostCount" displayName="本阶段丢失数" stdSqlType="INTEGER" defaultValue="0" code="LOST_COUNT" propId="13" stdDataType="int" i18n-en:displayName='Lost Count' />
