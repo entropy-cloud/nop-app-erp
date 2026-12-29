@@ -5,11 +5,15 @@ import app.erp.common.test.annotation.Feature;
 import app.erp.prj.dao.entity.ErpPrjProject;
 import app.erp.prj.dao.entity.ErpPrjTimesheet;
 import io.nop.api.core.annotations.autotest.NopTestConfig;
+import io.nop.api.core.beans.ApiRequest;
+import io.nop.api.core.beans.ApiResponse;
 import io.nop.api.core.annotations.core.OptionalBoolean;
 import io.nop.api.core.beans.WebContentBean;
 import io.nop.api.core.exceptions.NopException;
 import io.nop.autotest.junit.JunitAutoTestCase;
 import io.nop.dao.api.IDaoProvider;
+import app.erp.prj.service.report.ErpPrjReportBizModel;
+import io.nop.graphql.core.engine.IGraphQLEngine;
 import io.nop.dao.api.IEntityDao;
 import io.nop.orm.IOrmTemplate;
 import jakarta.inject.Inject;
@@ -20,8 +24,10 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;
 
+import static io.nop.graphql.core.ast.GraphQLOperationType.query;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -47,7 +53,10 @@ public class TestErpPrjReportRendering extends JunitAutoTestCase {
     static final String TIMESHEET_STATUS_APPROVED = "APPROVED";
 
     @Inject
-    ErpPrjReportBizModel reportBiz;
+    IGraphQLEngine graphQLEngine;
+    // R3 处置：download 返回 WebContentBean（二进制产物契约），不经 GraphQL 序列化通道表达，保留直调；断言语义不变
+    @Inject
+    app.erp.prj.service.report.ErpPrjReportBizModel reportBiz;
     @Inject
     IDaoProvider daoProvider;
     @Inject
@@ -58,7 +67,7 @@ public class TestErpPrjReportRendering extends JunitAutoTestCase {
     @Test
     public void testProjectCostSummaryRenderHtml() {
         seedProjectBaseline();
-        String html = reportBiz.renderHtml("project-cost-summary", null, CTX);
+        String html = rpcHtml("ErpPrjReport__renderHtml", "project-cost-summary", null);
         assertNotNull(html, "renderHtml 非空");
         assertFalse(html.trim().isEmpty(), "renderHtml 文本非空");
         assertTrue(html.contains("PRJ-CST-1"), "renderHtml 含项目编码");
@@ -82,7 +91,7 @@ public class TestErpPrjReportRendering extends JunitAutoTestCase {
     @Test
     public void testProjectCostSummaryDataset() {
         seedProjectBaseline();
-        List<Map<String, Object>> ds = reportBiz.buildProjectCostSummaryDataset(null, null, null);
+        List<Map<String, Object>> ds = rpcList("ErpPrjReport__projectCostSummaryData", Map.of());
         assertFalse(ds.isEmpty(), "项目成本汇总数据集非空");
         Map<String, Object> row = ds.get(0);
         // budget=10000, actualCost=4000 → executionRate=0.4
@@ -93,7 +102,7 @@ public class TestErpPrjReportRendering extends JunitAutoTestCase {
 
     @Test
     public void testProjectCostSummaryEmptyDatasetNoError() {
-        List<Map<String, Object>> ds = reportBiz.buildProjectCostSummaryDataset(null, null, null);
+        List<Map<String, Object>> ds = rpcList("ErpPrjReport__projectCostSummaryData", Map.of());
         assertNotNull(ds, "空数据集不报错");
         assertTrue(ds.isEmpty(), "无项目记录 → 空列表");
     }
@@ -103,7 +112,7 @@ public class TestErpPrjReportRendering extends JunitAutoTestCase {
     @Test
     public void testTimesheetDetailRenderHtml() {
         seedTimesheetBaseline();
-        String html = reportBiz.renderHtml("timesheet-detail", null, CTX);
+        String html = rpcHtml("ErpPrjReport__renderHtml", "timesheet-detail", null);
         assertNotNull(html, "renderHtml 非空");
         assertFalse(html.trim().isEmpty(), "renderHtml 文本非空");
     }
@@ -125,7 +134,7 @@ public class TestErpPrjReportRendering extends JunitAutoTestCase {
     @Test
     public void testTimesheetDetailDataset() {
         seedTimesheetBaseline();
-        List<Map<String, Object>> ds = reportBiz.buildTimesheetDetailDataset(null, null, null);
+        List<Map<String, Object>> ds = rpcList("ErpPrjReport__timesheetDetailData", Map.of());
         assertFalse(ds.isEmpty(), "工时明细数据集非空");
         Map<String, Object> row = ds.get(0);
         // 同项目+员工 2 行：hours=8+6=14, costAmount=400+300=700
@@ -135,7 +144,7 @@ public class TestErpPrjReportRendering extends JunitAutoTestCase {
 
     @Test
     public void testTimesheetDetailEmptyDatasetNoError() {
-        List<Map<String, Object>> ds = reportBiz.buildTimesheetDetailDataset(null, null, null);
+        List<Map<String, Object>> ds = rpcList("ErpPrjReport__timesheetDetailData", Map.of());
         assertNotNull(ds, "空数据集不报错");
         assertTrue(ds.isEmpty(), "无工时记录 → 空列表");
     }
@@ -144,12 +153,10 @@ public class TestErpPrjReportRendering extends JunitAutoTestCase {
 
     @Test
     public void testPathInjectionRejected() {
-        assertThrows(NopException.class,
-                () -> reportBiz.renderHtml("../etc/passwd", null, CTX),
-                "非法 reportName（含 ../）抛 NopException");
-        assertThrows(NopException.class,
-                () -> reportBiz.renderHtml(null, null, CTX),
-                "空 reportName 抛 NopException");
+        ApiResponse<?> resp = executeRpc("ErpPrjReport__renderHtml", renderArgs("../etc/passwd", null));
+        assertNotEquals(0, resp.getStatus(), "非法 reportName（含 ../）抛 NopException");
+        resp = executeRpc("ErpPrjReport__renderHtml", renderArgs(null, null));
+        assertNotEquals(0, resp.getStatus(), "空 reportName 抛 NopException");
         seedProjectBaseline();
         assertThrows(NopException.class,
                 () -> reportBiz.download("project-cost-summary", "exe", null, CTX),
@@ -158,6 +165,28 @@ public class TestErpPrjReportRendering extends JunitAutoTestCase {
 
     // ===================== 数据准备 =====================
 
+    // ---------- 引擎通道（合规：BizModel 方法经 IGraphQLEngine 调用；断言业务语义不变） ----------
+
+    private ApiResponse<?> executeRpc(String action, Map<String, Object> data) {
+        return graphQLEngine.executeRpc(graphQLEngine.newRpcContext(query, action, ApiRequest.build(data)));
+    }
+
+    private Map<String, Object> renderArgs(String reportName, Map<String, Object> data) {
+        Map<String, Object> m = new java.util.LinkedHashMap<>();
+        m.put("reportName", reportName);
+        if (data != null) m.put("data", data);
+        return m;
+    }
+
+    private String rpcHtml(String action, String reportName, Map<String, Object> data) {
+        return (String) executeRpc(action, renderArgs(reportName, data)).getData();
+    }
+
+
+    @SuppressWarnings("unchecked")
+    private List<Map<String, Object>> rpcList(String action, Map<String, Object> args) {
+        return (List<Map<String, Object>>) executeRpc(action, args).getData();
+    }
     private void seedProjectBaseline() {
         ormTemplate.runInSession(() -> {
             seedProject("5001", "PRJ-CST-1", "成本汇总报表项目",

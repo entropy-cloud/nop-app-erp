@@ -11,12 +11,15 @@ import app.erp.fin.service.FinFrozenClockExtension;
 import app.erp.md.dao.entity.ErpMdSubject;
 import io.nop.api.core.annotations.autotest.EnableSnapshot;
 import io.nop.api.core.annotations.autotest.NopTestConfig;
+import io.nop.api.core.beans.ApiRequest;
+import io.nop.api.core.beans.ApiResponse;
 import io.nop.api.core.annotations.core.OptionalBoolean;
 import io.nop.api.core.config.AppConfig;
 import io.nop.autotest.junit.JunitAutoTestCase;
 import io.nop.core.context.IServiceContext;
 import io.nop.core.context.ServiceContextImpl;
 import io.nop.dao.api.IDaoProvider;
+import io.nop.graphql.core.engine.IGraphQLEngine;
 import io.nop.dao.api.IEntityDao;
 import io.nop.orm.IOrmTemplate;
 import jakarta.inject.Inject;
@@ -28,6 +31,7 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;
 
+import static io.nop.graphql.core.ast.GraphQLOperationType.query;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -56,11 +60,11 @@ public class TestErpFinDashboard extends JunitAutoTestCase {
     @Inject
     IOrmTemplate ormTemplate;
     @Inject
-    ErpFinDashboardBizModel dashboardBiz;
+    IGraphQLEngine graphQLEngine;
 
     @Test
     public void testKpiEmptyDatasetReturnsZeros() {
-        Map<String, Object> kpi = dashboardBiz.getDashboardKpi(null, CTX);
+        Map<String, Object> kpi = rpcMap("ErpFinDashboard__getDashboardKpi", Map.of());
         assertEquals(0, ((BigDecimal) kpi.get("revenue")).compareTo(BigDecimal.ZERO));
         assertEquals(0, ((BigDecimal) kpi.get("expense")).compareTo(BigDecimal.ZERO));
         assertEquals(0, ((BigDecimal) kpi.get("netProfit")).compareTo(BigDecimal.ZERO));
@@ -92,7 +96,7 @@ public class TestErpFinDashboard extends JunitAutoTestCase {
             seedArApItem("502", ErpFinConstants.DIRECTION_PAYABLE, ErpFinConstants.AR_AP_STATUS_OPEN, new BigDecimal("400"));
         });
 
-        Map<String, Object> kpi = dashboardBiz.getDashboardKpi("201", CTX);
+        Map<String, Object> kpi = rpcMap("ErpFinDashboard__getDashboardKpi", Map.of("periodId", "201"));
         assertEquals(0, ((BigDecimal) kpi.get("revenue")).compareTo(new BigDecimal("1000")));
         assertEquals(0, ((BigDecimal) kpi.get("expense")).compareTo(new BigDecimal("300")));
         assertEquals(0, ((BigDecimal) kpi.get("netProfit")).compareTo(new BigDecimal("700")));
@@ -122,7 +126,7 @@ public class TestErpFinDashboard extends JunitAutoTestCase {
                     BigDecimal.ZERO, new BigDecimal("300"));
         });
 
-        List<Map<String, Object>> trend = dashboardBiz.getDashboardTrend(2, CTX);
+        List<Map<String, Object>> trend = rpcList("ErpFinDashboard__getDashboardTrend", Map.of("months", 2));
         assertEquals(2, trend.size(), "近 2 月序列长度");
         String prevSuffix = String.format("-%02d", prev.getMonthValue());
         String currSuffix = String.format("-%02d", now.getMonthValue());
@@ -151,7 +155,7 @@ public class TestErpFinDashboard extends JunitAutoTestCase {
         AppConfig.getConfigProvider().assignConfigValue(
                 ErpFinConstants.CONFIG_DASH_FIN_CASH_FLOW_THRESHOLD,
                 ErpFinConstants.DEFAULT_DASH_FIN_CASH_FLOW_THRESHOLD.toString());
-        List<Map<String, Object>> alerts = dashboardBiz.findCashFlowAlert(CTX);
+        List<Map<String, Object>> alerts = rpcList("ErpFinDashboard__findCashFlowAlert", Map.of());
         assertTrue(alerts.isEmpty(), "阈值=0 默认关闭 → 不触发预警");
     }
 
@@ -163,7 +167,7 @@ public class TestErpFinDashboard extends JunitAutoTestCase {
         AppConfig.getConfigProvider().assignConfigValue(
                 ErpFinConstants.CONFIG_DASH_FIN_CASH_FLOW_THRESHOLD, "500");
         try {
-            List<Map<String, Object>> alerts = dashboardBiz.findCashFlowAlert(CTX);
+            List<Map<String, Object>> alerts = rpcList("ErpFinDashboard__findCashFlowAlert", Map.of());
             assertEquals(1, alerts.size(), "余额 100 < 阈值 500 → 触发 1 条预警");
             Map<String, Object> a = alerts.get(0);
             assertEquals(0, ((BigDecimal) a.get("bankBalance")).compareTo(new BigDecimal("100")));
@@ -177,6 +181,30 @@ public class TestErpFinDashboard extends JunitAutoTestCase {
 
     // ---------- helpers ----------
 
+    // ---------- 引擎通道（合规：BizModel 方法经 IGraphQLEngine 调用；断言业务语义不变） ----------
+
+    private ApiResponse<?> executeRpc(String action, Map<String, Object> data) {
+        return graphQLEngine.executeRpc(graphQLEngine.newRpcContext(query, action, ApiRequest.build(data)));
+    }
+
+    private ApiResponse<?> executeRpcCtx(String action, Map<String, Object> data, IServiceContext ctx) {
+        return graphQLEngine.executeRpc(graphQLEngine.newRpcContext(query, action, ApiRequest.build(data), ctx));
+    }
+
+    @SuppressWarnings("unchecked")
+    private Map<String, Object> rpcMap(String action, Map<String, Object> args) {
+        return (Map<String, Object>) executeRpc(action, args).getData();
+    }
+
+    @SuppressWarnings("unchecked")
+    private List<Map<String, Object>> rpcList(String action, Map<String, Object> args) {
+        return (List<Map<String, Object>>) executeRpc(action, args).getData();
+    }
+
+    @SuppressWarnings("unchecked")
+    private Map<String, Object> rpcMapCtx(String action, IServiceContext ctx) {
+        return (Map<String, Object>) executeRpcCtx(action, Map.of(), ctx).getData();
+    }
     private ErpMdSubject seedSubject(String id, String code, String subjectClass, String direction) {
         IEntityDao<ErpMdSubject> dao = daoProvider.daoFor(ErpMdSubject.class);
         ErpMdSubject s = dao.newEntity();

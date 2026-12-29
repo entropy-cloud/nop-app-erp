@@ -9,12 +9,15 @@ import app.erp.cs.dao.entity.ErpCsTicket;
 import app.erp.cs.service.ErpCsConstants;
 import io.nop.api.core.annotations.autotest.EnableSnapshot;
 import io.nop.api.core.annotations.autotest.NopTestConfig;
+import io.nop.api.core.beans.ApiRequest;
+import io.nop.api.core.beans.ApiResponse;
 import io.nop.api.core.annotations.core.OptionalBoolean;
 import io.nop.api.core.time.CoreMetrics;
 import io.nop.autotest.junit.JunitAutoTestCase;
 import io.nop.core.context.IServiceContext;
 import io.nop.core.context.ServiceContextImpl;
 import io.nop.dao.api.IDaoProvider;
+import io.nop.graphql.core.engine.IGraphQLEngine;
 import io.nop.dao.api.IEntityDao;
 import io.nop.orm.IOrmTemplate;
 import jakarta.inject.Inject;
@@ -25,6 +28,7 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;
 
+import static io.nop.graphql.core.ast.GraphQLOperationType.query;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
@@ -56,11 +60,11 @@ public class TestErpCsQualityDashboard extends JunitAutoTestCase {
     @Inject
     IOrmTemplate ormTemplate;
     @Inject
-    ErpCsQualityDashboardBizModel dashboardBiz;
+    IGraphQLEngine graphQLEngine;
 
     @Test
     public void testKpiEmptyDatasetReturnsZeros() {
-        Map<String, Object> kpi = dashboardBiz.getDashboardKpi(null, null, CTX);
+        Map<String, Object> kpi = rpcMap("ErpCsQualityDashboard__getDashboardKpi", Map.of());
         assertEquals(0, kpi.get("totalTickets"));
         assertEquals(0, kpi.get("slaCompletedCount"));
         assertEquals(0, kpi.get("slaBreachedCount"));
@@ -76,7 +80,7 @@ public class TestErpCsQualityDashboard extends JunitAutoTestCase {
             seedClosedTicket("9503", "TK-KPI-3", false, 30, today);
         });
 
-        Map<String, Object> kpi = dashboardBiz.getDashboardKpi(null, null, CTX);
+        Map<String, Object> kpi = rpcMap("ErpCsQualityDashboard__getDashboardKpi", Map.of());
         assertEquals(3, kpi.get("totalTickets"), "3 张已关闭工单");
         assertEquals(2, kpi.get("slaCompletedCount"), "2 张 SLA 达标");
         assertEquals(1, kpi.get("slaBreachedCount"), "1 张 SLA 超时");
@@ -95,7 +99,7 @@ public class TestErpCsQualityDashboard extends JunitAutoTestCase {
             seedClosedTicketWithSla("9511", "TK-TEAM-2", false, 30, today, slaPolicyId);
         });
 
-        List<Map<String, Object>> rows = dashboardBiz.getTeamSlaRanking(null, null, CTX);
+        List<Map<String, Object>> rows = rpcList("ErpCsQualityDashboard__getTeamSlaRanking", Map.of());
         assertFalse(rows.isEmpty(), "团队排名应返回非空");
         boolean found = false;
         for (Map<String, Object> r : rows) {
@@ -116,7 +120,7 @@ public class TestErpCsQualityDashboard extends JunitAutoTestCase {
             seedSurvey("9701", ticketId, 5, 9, 4);
         });
 
-        List<Map<String, Object>> rows = dashboardBiz.getAgentCsatBreakdown(null, null, CTX);
+        List<Map<String, Object>> rows = rpcList("ErpCsQualityDashboard__getAgentCsatBreakdown", Map.of());
         assertFalse(rows.isEmpty(), "客服 CSAT 明细应返回非空");
         boolean found = false;
         for (Map<String, Object> r : rows) {
@@ -132,6 +136,30 @@ public class TestErpCsQualityDashboard extends JunitAutoTestCase {
 
     // ---------- helpers ----------
 
+    // ---------- 引擎通道（合规：BizModel 方法经 IGraphQLEngine 调用；断言业务语义不变） ----------
+
+    private ApiResponse<?> executeRpc(String action, Map<String, Object> data) {
+        return graphQLEngine.executeRpc(graphQLEngine.newRpcContext(query, action, ApiRequest.build(data)));
+    }
+
+    private ApiResponse<?> executeRpcCtx(String action, Map<String, Object> data, IServiceContext ctx) {
+        return graphQLEngine.executeRpc(graphQLEngine.newRpcContext(query, action, ApiRequest.build(data), ctx));
+    }
+
+    @SuppressWarnings("unchecked")
+    private Map<String, Object> rpcMap(String action, Map<String, Object> args) {
+        return (Map<String, Object>) executeRpc(action, args).getData();
+    }
+
+    @SuppressWarnings("unchecked")
+    private List<Map<String, Object>> rpcList(String action, Map<String, Object> args) {
+        return (List<Map<String, Object>>) executeRpc(action, args).getData();
+    }
+
+    @SuppressWarnings("unchecked")
+    private Map<String, Object> rpcMapCtx(String action, IServiceContext ctx) {
+        return (Map<String, Object>) executeRpcCtx(action, Map.of(), ctx).getData();
+    }
     private void seedClosedTicket(String id, String code, boolean slaCompleted, int durationMin, LocalDate createDate) {
         seedCustomerIfNeeded();
         IEntityDao<ErpCsTicket> dao = daoProvider.daoFor(ErpCsTicket.class);
@@ -253,7 +281,7 @@ public class TestErpCsQualityDashboard extends JunitAutoTestCase {
             dao.saveEntity(pending);
         });
 
-        List<Map<String, Object>> rows = dashboardBiz.getAgentCsatBreakdown(null, null, CTX);
+        List<Map<String, Object>> rows = rpcList("ErpCsQualityDashboard__getAgentCsatBreakdown", Map.of());
         boolean found = false;
         for (Map<String, Object> r : rows) {
             if ("agent-002".equals(r.get("agentId"))) {

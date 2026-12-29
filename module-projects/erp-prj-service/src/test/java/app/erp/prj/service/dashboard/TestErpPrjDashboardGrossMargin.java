@@ -5,11 +5,14 @@ import app.erp.common.test.annotation.Feature;
 import app.erp.prj.dao.entity.ErpPrjProjectPnl;
 import app.erp.prj.service.ErpPrjConstants;
 import io.nop.api.core.annotations.autotest.NopTestConfig;
+import io.nop.api.core.beans.ApiRequest;
+import io.nop.api.core.beans.ApiResponse;
 import io.nop.api.core.annotations.core.OptionalBoolean;
 import io.nop.autotest.junit.JunitAutoTestCase;
 import io.nop.core.context.IServiceContext;
 import io.nop.core.context.ServiceContextImpl;
 import io.nop.dao.api.IDaoProvider;
+import io.nop.graphql.core.engine.IGraphQLEngine;
 import io.nop.dao.api.IEntityDao;
 import io.nop.orm.IOrmTemplate;
 import jakarta.inject.Inject;
@@ -17,8 +20,10 @@ import org.junit.jupiter.api.Test;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.util.List;
 import java.util.Map;
 
+import static io.nop.graphql.core.ast.GraphQLOperationType.query;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**
@@ -39,11 +44,11 @@ public class TestErpPrjDashboardGrossMargin extends JunitAutoTestCase {
     @Inject
     IOrmTemplate ormTemplate;
     @Inject
-    ErpPrjDashboardBizModel dashboardBiz;
+    IGraphQLEngine graphQLEngine;
 
     @Test
     public void testEmptyDatasetReturnsZeros() {
-        Map<String, Object> kpi = dashboardBiz.getProjectGrossMargin(null, CTX);
+        Map<String, Object> kpi = rpcMap("ErpPrjDashboard__getProjectGrossMargin", Map.of());
         assertEquals(0L, kpi.get("projectCount"));
         assertEquals(0, ((BigDecimal) kpi.get("totalRevenue")).compareTo(BigDecimal.ZERO));
         assertEquals(0, ((BigDecimal) kpi.get("totalCost")).compareTo(BigDecimal.ZERO));
@@ -58,7 +63,7 @@ public class TestErpPrjDashboardGrossMargin extends JunitAutoTestCase {
             seedPnl("PNL-S-1", "101", "10000", "6000", "4000");
         });
 
-        Map<String, Object> kpi = dashboardBiz.getProjectGrossMargin(null, CTX);
+        Map<String, Object> kpi = rpcMap("ErpPrjDashboard__getProjectGrossMargin", Map.of());
         assertEquals(1L, kpi.get("projectCount"));
         assertEquals(0, ((BigDecimal) kpi.get("totalRevenue")).compareTo(new BigDecimal("10000")));
         assertEquals(0, ((BigDecimal) kpi.get("totalCost")).compareTo(new BigDecimal("6000")));
@@ -75,7 +80,7 @@ public class TestErpPrjDashboardGrossMargin extends JunitAutoTestCase {
             seedPnl("PNL-M-2", "202", "5000", "4000", "1000");
         });
 
-        Map<String, Object> kpi = dashboardBiz.getProjectGrossMargin(null, CTX);
+        Map<String, Object> kpi = rpcMap("ErpPrjDashboard__getProjectGrossMargin", Map.of());
         assertEquals(2L, kpi.get("projectCount"));
         // Σ revenue 15000, Σ cost 10000, Σ profit 5000
         assertEquals(0, ((BigDecimal) kpi.get("totalRevenue")).compareTo(new BigDecimal("15000")));
@@ -92,7 +97,7 @@ public class TestErpPrjDashboardGrossMargin extends JunitAutoTestCase {
             seedPnl("PNL-F-2", "302", "5000", "4000", "1000");
         });
 
-        Map<String, Object> kpi = dashboardBiz.getProjectGrossMargin("301", CTX);
+        Map<String, Object> kpi = rpcMap("ErpPrjDashboard__getProjectGrossMargin", Map.of("projectId", "301"));
         assertEquals(1L, kpi.get("projectCount"), "仅 301 项目");
         assertEquals(0, ((BigDecimal) kpi.get("totalRevenue")).compareTo(new BigDecimal("10000")));
         assertEquals(0, ((BigDecimal) kpi.get("grossMarginPct")).compareTo(new BigDecimal("0.4000")));
@@ -118,7 +123,7 @@ public class TestErpPrjDashboardGrossMargin extends JunitAutoTestCase {
                     "99999", "99999", "99999");
         });
 
-        Map<String, Object> kpi = dashboardBiz.getProjectGrossMargin(null, CTX);
+        Map<String, Object> kpi = rpcMap("ErpPrjDashboard__getProjectGrossMargin", Map.of());
         assertEquals(2L, kpi.get("projectCount"), "2 个不同项目（CALCULATED 各一份最新）");
         // 5001 最新=5000；5002=8000；合计 13000
         assertEquals(0, ((BigDecimal) kpi.get("totalRevenue")).compareTo(new BigDecimal("13000")),
@@ -131,6 +136,30 @@ public class TestErpPrjDashboardGrossMargin extends JunitAutoTestCase {
 
     // ---------- helpers ----------
 
+    // ---------- 引擎通道（合规：BizModel 方法经 IGraphQLEngine 调用；断言业务语义不变） ----------
+
+    private ApiResponse<?> executeRpc(String action, Map<String, Object> data) {
+        return graphQLEngine.executeRpc(graphQLEngine.newRpcContext(query, action, ApiRequest.build(data)));
+    }
+
+    private ApiResponse<?> executeRpcCtx(String action, Map<String, Object> data, IServiceContext ctx) {
+        return graphQLEngine.executeRpc(graphQLEngine.newRpcContext(query, action, ApiRequest.build(data), ctx));
+    }
+
+    @SuppressWarnings("unchecked")
+    private Map<String, Object> rpcMap(String action, Map<String, Object> args) {
+        return (Map<String, Object>) executeRpc(action, args).getData();
+    }
+
+    @SuppressWarnings("unchecked")
+    private List<Map<String, Object>> rpcList(String action, Map<String, Object> args) {
+        return (List<Map<String, Object>>) executeRpc(action, args).getData();
+    }
+
+    @SuppressWarnings("unchecked")
+    private Map<String, Object> rpcMapCtx(String action, IServiceContext ctx) {
+        return (Map<String, Object>) executeRpcCtx(action, Map.of(), ctx).getData();
+    }
     private void seedPnl(String code, String projectId, String revenue, String cost, String profit) {
         seedPnl(code, projectId, "2026-01-01", "2026-01-31", revenue, cost, profit);
     }

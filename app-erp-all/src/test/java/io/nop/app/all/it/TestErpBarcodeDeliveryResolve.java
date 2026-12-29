@@ -5,6 +5,8 @@ import app.erp.common.test.annotation.Feature;
 import app.erp.inv.service.barcode.ErpInvBarcodeBizModel;
 import app.erp.sal.dao.entity.ErpSalDelivery;
 import io.nop.api.core.ioc.BeanContainer;
+import io.nop.graphql.core.engine.IGraphQLEngine;
+import jakarta.inject.Inject;
 import org.junit.jupiter.api.Test;
 
 import java.util.Map;
@@ -23,6 +25,9 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 @Feature("SAL-SHIPMENT-003")
 public class TestErpBarcodeDeliveryResolve extends ErpIntegrationTestCase {
 
+    @Inject
+    IGraphQLEngine graphQLEngine;
+
     @Test
     public void testDeliveryDocCodeResolved() {
         // 1. DAO 直种 Delivery（resolveBarcode 只需单号存在；mandatory 列按最小集赋值）
@@ -38,8 +43,11 @@ public class TestErpBarcodeDeliveryResolve extends ErpIntegrationTestCase {
         daoProvider().daoFor(ErpSalDelivery.class).saveEntity(delivery);
 
         // 2. 反射直查分支（Class.forName app.erp.sal.dao.entity.ErpSalDelivery 在聚合 classpath 命中）
-        ErpInvBarcodeBizModel biz = BeanContainer.getBeanByType(ErpInvBarcodeBizModel.class);
-        Map<String, Object> r = biz.resolveBarcode("BAR-DLV-001", null, null);
+        @SuppressWarnings("unchecked")
+        Map<String, Object> r = (Map<String, Object>) graphQLEngine.executeRpc(
+                graphQLEngine.newRpcContext(io.nop.graphql.core.ast.GraphQLOperationType.query,
+                        "ErpInvBarcode__resolveBarcode",
+                        io.nop.api.core.beans.ApiRequest.build(Map.of("code", "BAR-DLV-001")))).getData();
 
         assertNotNull(r, "Delivery 单号应可解析");
         assertEquals("SAL_DELIVERY", r.get("refType"));

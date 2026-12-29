@@ -9,6 +9,8 @@ import app.erp.sal.dao.entity.ErpSalInvoice;
 import app.erp.sal.dao.entity.ErpSalOrder;
 import app.erp.sal.service.ErpSalConstants;
 import io.nop.api.core.annotations.autotest.NopTestConfig;
+import io.nop.api.core.beans.ApiRequest;
+import io.nop.api.core.beans.ApiResponse;
 import io.nop.api.core.annotations.core.OptionalBoolean;
 import io.nop.api.core.config.AppConfig;
 import io.nop.api.core.time.CoreMetrics;
@@ -16,6 +18,7 @@ import io.nop.autotest.junit.JunitAutoTestCase;
 import io.nop.core.context.IServiceContext;
 import io.nop.core.context.ServiceContextImpl;
 import io.nop.dao.api.IDaoProvider;
+import io.nop.graphql.core.engine.IGraphQLEngine;
 import io.nop.dao.api.IEntityDao;
 import io.nop.orm.IOrmTemplate;
 import jakarta.inject.Inject;
@@ -29,6 +32,7 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;
 
+import static io.nop.graphql.core.ast.GraphQLOperationType.query;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -53,11 +57,11 @@ public class TestErpSalDashboard extends JunitAutoTestCase {
     @Inject
     IOrmTemplate ormTemplate;
     @Inject
-    ErpSalDashboardBizModel dashboardBiz;
+    IGraphQLEngine graphQLEngine;
 
     @Test
     public void testKpiEmptyDatasetReturnsZeros() {
-        Map<String, Object> kpi = dashboardBiz.getDashboardKpi(null, null, CTX);
+        Map<String, Object> kpi = rpcMap("ErpSalDashboard__getDashboardKpi", Map.of());
         assertEquals(0, ((BigDecimal) kpi.get("salesAmount")).compareTo(BigDecimal.ZERO));
         assertEquals(0L, kpi.get("orderCount"));
         assertEquals(0.0, (double) kpi.get("conversionRate"), 0.001);
@@ -83,7 +87,7 @@ public class TestErpSalDashboard extends JunitAutoTestCase {
             seedArApItem("901", "601", new BigDecimal("500"));
         });
 
-        Map<String, Object> kpi = dashboardBiz.getDashboardKpi(null, null, CTX);
+        Map<String, Object> kpi = rpcMap("ErpSalDashboard__getDashboardKpi", Map.of());
         assertEquals(0, ((BigDecimal) kpi.get("salesAmount")).compareTo(new BigDecimal("300")));
         assertEquals(4L, kpi.get("orderCount"));
         assertEquals(2L, kpi.get("invoiceCount"));
@@ -103,7 +107,7 @@ public class TestErpSalDashboard extends JunitAutoTestCase {
             seedOrder("822", "621", ErpSalConstants.DOC_STATUS_CANCELLED);
         });
 
-        Map<String, Object> kpi = dashboardBiz.getDashboardKpi(null, null, CTX);
+        Map<String, Object> kpi = rpcMap("ErpSalDashboard__getDashboardKpi", Map.of());
         assertEquals(1L, kpi.get("orderCount"),
                 "真实 DRAFT+APPROVED 订单计入（修复前 ACTIVE 过滤恒 0）；CANCELLED 不计入");
     }
@@ -115,7 +119,7 @@ public class TestErpSalDashboard extends JunitAutoTestCase {
             seedInvoice("711", "611", new BigDecimal("150"), CoreMetrics.currentDate().minusMonths(1), true);
             seedInvoice("712", "611", new BigDecimal("250"), CoreMetrics.currentDate(), true);
         });
-        List<Map<String, Object>> trend = dashboardBiz.getDashboardTrend(2, CTX);
+        List<Map<String, Object>> trend = rpcList("ErpSalDashboard__getDashboardTrend", Map.of("months", 2));
         assertEquals(2, trend.size());
         // 逐月桶断言（perf-ux plan 0325-2：SQL 聚合改造前钉死月桶 key+值，防月桶错位）
         // 冻结时钟 REFERENCE_DATE=2026-07-17 → 近 2 个月 = 2026-06（-1 月）与 2026-07（当月）
@@ -141,7 +145,7 @@ public class TestErpSalDashboard extends JunitAutoTestCase {
             seedInvoice("722", "622", new BigDecimal("100"), CoreMetrics.currentDate(), true);
             seedInvoice("723", "621", new BigDecimal("50"), CoreMetrics.currentDate(), true);
         });
-        List<Map<String, Object>> top = dashboardBiz.findCustomerTopN(10, CTX);
+        List<Map<String, Object>> top = rpcList("ErpSalDashboard__findCustomerTopN", Map.of("limit", 10));
         assertEquals(2, top.size(), "2 个客户");
         // 621 累计 350 > 622 累计 100 → 621 排第一
         assertEquals("621", top.get(0).get("customerId"));
@@ -160,7 +164,7 @@ public class TestErpSalDashboard extends JunitAutoTestCase {
         AppConfig.getConfigProvider().assignConfigValue(
                 ErpSalConstants.CONFIG_DASH_SAL_AR_OVERDUE_AMOUNT,
                 ErpSalConstants.DEFAULT_DASH_SAL_AR_OVERDUE_AMOUNT.toString());
-        List<Map<String, Object>> alerts = dashboardBiz.findArOverdueAlert(CTX);
+        List<Map<String, Object>> alerts = rpcList("ErpSalDashboard__findArOverdueAlert", Map.of());
         assertTrue(alerts.isEmpty(), "天数/金额阈值默认 0=关闭 → 不触发预警");
     }
 
@@ -177,7 +181,7 @@ public class TestErpSalDashboard extends JunitAutoTestCase {
         AppConfig.getConfigProvider().assignConfigValue(
                 ErpSalConstants.CONFIG_DASH_SAL_AR_OVERDUE_AMOUNT, "500");
         try {
-            List<Map<String, Object>> alerts = dashboardBiz.findArOverdueAlert(CTX);
+            List<Map<String, Object>> alerts = rpcList("ErpSalDashboard__findArOverdueAlert", Map.of());
             assertEquals(1, alerts.size(), "账龄 100>90 且金额 800>500 → 触发");
             assertEquals("641", alerts.get(0).get("partnerId"));
         } finally {
@@ -202,7 +206,7 @@ public class TestErpSalDashboard extends JunitAutoTestCase {
         AppConfig.getConfigProvider().assignConfigValue(
                 ErpSalConstants.CONFIG_DASH_SAL_AR_OVERDUE_DAYS, "90");
         try {
-            List<Map<String, Object>> alerts = dashboardBiz.findArOverdueAlert(CTX);
+            List<Map<String, Object>> alerts = rpcList("ErpSalDashboard__findArOverdueAlert", Map.of());
             assertEquals(1, alerts.size(),
                     "仅天数阈值 90（金额维度停用）→ 账龄 100>90 触发（修复前 AND 耦合永不触发）");
             assertEquals("651", alerts.get(0).get("partnerId"));
@@ -214,6 +218,30 @@ public class TestErpSalDashboard extends JunitAutoTestCase {
 
     // ---------- helpers ----------
 
+    // ---------- 引擎通道（合规：BizModel 方法经 IGraphQLEngine 调用；断言业务语义不变） ----------
+
+    private ApiResponse<?> executeRpc(String action, Map<String, Object> data) {
+        return graphQLEngine.executeRpc(graphQLEngine.newRpcContext(query, action, ApiRequest.build(data)));
+    }
+
+    private ApiResponse<?> executeRpcCtx(String action, Map<String, Object> data, IServiceContext ctx) {
+        return graphQLEngine.executeRpc(graphQLEngine.newRpcContext(query, action, ApiRequest.build(data), ctx));
+    }
+
+    @SuppressWarnings("unchecked")
+    private Map<String, Object> rpcMap(String action, Map<String, Object> args) {
+        return (Map<String, Object>) executeRpc(action, args).getData();
+    }
+
+    @SuppressWarnings("unchecked")
+    private List<Map<String, Object>> rpcList(String action, Map<String, Object> args) {
+        return (List<Map<String, Object>>) executeRpc(action, args).getData();
+    }
+
+    @SuppressWarnings("unchecked")
+    private Map<String, Object> rpcMapCtx(String action, IServiceContext ctx) {
+        return (Map<String, Object>) executeRpcCtx(action, Map.of(), ctx).getData();
+    }
     private void seedCustomer(String id, String code) {
         IEntityDao<ErpMdPartner> dao = daoProvider.daoFor(ErpMdPartner.class);
         ErpMdPartner p = dao.newEntity();

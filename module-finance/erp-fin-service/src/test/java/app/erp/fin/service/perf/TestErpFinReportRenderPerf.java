@@ -17,12 +17,17 @@ import app.erp.fin.service.report.ErpFinReportBizModel;
 import app.erp.md.dao.entity.ErpMdCurrency;
 import app.erp.md.dao.entity.ErpMdSubject;
 import io.nop.api.core.annotations.autotest.NopTestConfig;
+import static io.nop.graphql.core.ast.GraphQLOperationType.query;
+
+import io.nop.api.core.beans.ApiRequest;
+import io.nop.api.core.beans.ApiResponse;
 import io.nop.api.core.annotations.core.OptionalBoolean;
 import io.nop.api.core.time.CoreMetrics;
 import io.nop.autotest.junit.JunitAutoTestCase;
 import io.nop.core.context.IServiceContext;
 import io.nop.core.context.ServiceContextImpl;
 import io.nop.dao.api.IDaoProvider;
+import io.nop.graphql.core.engine.IGraphQLEngine;
 import io.nop.dao.api.IEntityDao;
 import jakarta.inject.Inject;
 import org.junit.jupiter.api.Tag;
@@ -81,7 +86,7 @@ public class TestErpFinReportRenderPerf extends JunitAutoTestCase {
     static final double VARIANCE_THRESHOLD_PERCENT = 15.0;
 
     @Inject
-    ErpFinReportBizModel reportBiz;
+    IGraphQLEngine graphQLEngine;
     @Inject
     IDaoProvider daoProvider;
 
@@ -104,7 +109,7 @@ public class TestErpFinReportRenderPerf extends JunitAutoTestCase {
                 perReportData.put("asOfDate", CoreMetrics.currentDate().toString());
             }
             PerfTiming.Measurement m = PerfTiming.measure(() -> {
-                String html = reportBiz.renderHtml(reportName, perReportData, CTX);
+                String html = rpcHtml("ErpFinReport__renderHtml", reportName, perReportData);
                 if (html == null || html.trim().isEmpty()) {
                     throw new AssertionError("renderHtml empty for " + reportName);
                 }
@@ -129,6 +134,18 @@ public class TestErpFinReportRenderPerf extends JunitAutoTestCase {
 
     // ---------- seed ----------
 
+    // ---------- 引擎通道（合规：BizModel 方法经 IGraphQLEngine 调用；断言业务语义不变） ----------
+
+    private String rpcHtml(String action, String reportName, Map<String, Object> data) {
+        Map<String, Object> args = new java.util.LinkedHashMap<>();
+        args.put("reportName", reportName);
+        if (data != null) args.put("data", data);
+        return (String) executeRpc(action, args).getData();
+    }
+
+    private ApiResponse<?> executeRpc(String action, Map<String, Object> data) {
+        return graphQLEngine.executeRpc(graphQLEngine.newRpcContext(query, action, ApiRequest.build(data)));
+    }
     private void seed() {
         periodId = seedPeriod("2025-06", 2025, 6);
         seedCurrency("1", "CNY");

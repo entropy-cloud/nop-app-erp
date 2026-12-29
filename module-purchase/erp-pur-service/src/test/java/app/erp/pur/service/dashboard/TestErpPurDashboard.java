@@ -14,6 +14,8 @@ import app.erp.pur.dao.entity.ErpPurReceiveLine;
 import app.erp.pur.service.ErpPurConstants;
 import app.erp.pur.service.PurFrozenClockExtension;
 import io.nop.api.core.annotations.autotest.NopTestConfig;
+import io.nop.api.core.beans.ApiRequest;
+import io.nop.api.core.beans.ApiResponse;
 import io.nop.api.core.annotations.core.OptionalBoolean;
 import io.nop.api.core.config.AppConfig;
 import io.nop.api.core.time.CoreMetrics;
@@ -21,6 +23,7 @@ import io.nop.autotest.junit.JunitAutoTestCase;
 import io.nop.core.context.IServiceContext;
 import io.nop.core.context.ServiceContextImpl;
 import io.nop.dao.api.IDaoProvider;
+import io.nop.graphql.core.engine.IGraphQLEngine;
 import io.nop.dao.api.IEntityDao;
 import io.nop.orm.IOrmTemplate;
 import jakarta.inject.Inject;
@@ -32,6 +35,7 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;
 
+import static io.nop.graphql.core.ast.GraphQLOperationType.query;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -56,11 +60,11 @@ public class TestErpPurDashboard extends JunitAutoTestCase {
     @Inject
     IOrmTemplate ormTemplate;
     @Inject
-    ErpPurDashboardBizModel dashboardBiz;
+    IGraphQLEngine graphQLEngine;
 
     @Test
     public void testKpiEmptyDatasetReturnsZeros() {
-        Map<String, Object> kpi = dashboardBiz.getDashboardKpi(null, null, CTX);
+        Map<String, Object> kpi = rpcMap("ErpPurDashboard__getDashboardKpi", Map.of());
         assertEquals(0, ((BigDecimal) kpi.get("purchaseAmount")).compareTo(BigDecimal.ZERO));
         assertEquals(0L, kpi.get("orderCount"));
         assertEquals(0, ((BigDecimal) kpi.get("apBalance")).compareTo(BigDecimal.ZERO));
@@ -83,7 +87,7 @@ public class TestErpPurDashboard extends JunitAutoTestCase {
             seedArApItem("901", "501", new BigDecimal("600"));
         });
 
-        Map<String, Object> kpi = dashboardBiz.getDashboardKpi(null, null, CTX);
+        Map<String, Object> kpi = rpcMap("ErpPurDashboard__getDashboardKpi", Map.of());
         assertEquals(0, ((BigDecimal) kpi.get("purchaseAmount")).compareTo(new BigDecimal("300")));
         assertEquals(2L, kpi.get("orderCount"));
         assertEquals(0, ((BigDecimal) kpi.get("apBalance")).compareTo(new BigDecimal("600")));
@@ -103,7 +107,7 @@ public class TestErpPurDashboard extends JunitAutoTestCase {
             seedOrder("722", "521", ErpPurConstants.DOC_STATUS_CANCELLED, CoreMetrics.currentDate().plusDays(7));
         });
 
-        Map<String, Object> kpi = dashboardBiz.getDashboardKpi(null, null, CTX);
+        Map<String, Object> kpi = rpcMap("ErpPurDashboard__getDashboardKpi", Map.of());
         assertEquals(1L, kpi.get("orderCount"),
                 "真实 DRAFT+APPROVED 订单计入（修复前 ACTIVE 过滤恒 0）；CANCELLED 不计入");
     }
@@ -118,7 +122,7 @@ public class TestErpPurDashboard extends JunitAutoTestCase {
             seedReceive("811", "711", "511", CoreMetrics.currentDate().plusDays(1));
             seedReceive("812", "712", "511", CoreMetrics.currentDate().plusDays(10));
         });
-        Map<String, Object> kpi = dashboardBiz.getDashboardKpi(null, null, CTX);
+        Map<String, Object> kpi = rpcMap("ErpPurDashboard__getDashboardKpi", Map.of());
         assertEquals(0.5, (double) kpi.get("onTimeRate"), 0.001, "一早一晚 → 0.5");
     }
 
@@ -129,7 +133,7 @@ public class TestErpPurDashboard extends JunitAutoTestCase {
             seedInvoice("621", "521", new BigDecimal("150"), CoreMetrics.currentDate().minusMonths(1));
             seedInvoice("622", "521", new BigDecimal("250"), CoreMetrics.currentDate());
         });
-        List<Map<String, Object>> trend = dashboardBiz.getDashboardTrend(2, CTX);
+        List<Map<String, Object>> trend = rpcList("ErpPurDashboard__getDashboardTrend", Map.of("months", 2));
         assertEquals(2, trend.size());
         // 逐月桶断言（perf-ux plan 0325-2：SQL 聚合改造前钉死月桶 key+值，防月桶错位）
         // 冻结时钟 REFERENCE_DATE=2026-07-17 → 近 2 个月 = 2026-06（-1 月）与 2026-07（当月）
@@ -155,7 +159,7 @@ public class TestErpPurDashboard extends JunitAutoTestCase {
             seedInvoice("632", "532", new BigDecimal("100"), CoreMetrics.currentDate());
             seedInvoice("633", "531", new BigDecimal("50"), CoreMetrics.currentDate());
         });
-        List<Map<String, Object>> top = dashboardBiz.findVendorTopN(10, CTX);
+        List<Map<String, Object>> top = rpcList("ErpPurDashboard__findVendorTopN", Map.of("limit", 10));
         assertEquals(2, top.size());
         assertEquals("531", top.get(0).get("supplierId"));
         assertEquals("S-TOP1", top.get(0).get("supplierName"), "供应商名称已解析");
@@ -173,7 +177,7 @@ public class TestErpPurDashboard extends JunitAutoTestCase {
             seedInvoiceLine("1001", "641", "901", new BigDecimal("110"));
             // 第二条发票行无差异（价差 0%）— 仅作对照，hasPriceVariance 一旦命中即返回 true
         });
-        List<Map<String, Object>> alerts = dashboardBiz.findThreeWayMatchDiffAlert(CTX);
+        List<Map<String, Object>> alerts = rpcList("ErpPurDashboard__findThreeWayMatchDiffAlert", Map.of());
         assertEquals(1, alerts.size(), "10% 价差 > 5% 容差 → 触发 1 条预警");
         assertEquals("641", alerts.get(0).get("invoiceId"));
     }
@@ -189,7 +193,7 @@ public class TestErpPurDashboard extends JunitAutoTestCase {
             seedReceiveLine("902", "802", "802");
             seedInvoiceLine("1002", "642", "902", new BigDecimal("104"));
         });
-        List<Map<String, Object>> alerts = dashboardBiz.findThreeWayMatchDiffAlert(CTX);
+        List<Map<String, Object>> alerts = rpcList("ErpPurDashboard__findThreeWayMatchDiffAlert", Map.of());
         assertTrue(alerts.isEmpty(), "4% 价差 ≤ 默认 5% 容差 → 不触发");
     }
 
@@ -206,7 +210,7 @@ public class TestErpPurDashboard extends JunitAutoTestCase {
                 seedReceiveLine("903", "803", "803");
                 seedInvoiceLine("1003", "643", "903", new BigDecimal("101"));
             });
-            List<Map<String, Object>> alerts = dashboardBiz.findThreeWayMatchDiffAlert(CTX);
+            List<Map<String, Object>> alerts = rpcList("ErpPurDashboard__findThreeWayMatchDiffAlert", Map.of());
             assertEquals(1, alerts.size(), "零容差下 1% 价差也触发（修复前 0 被静默回退 5% 而漏报）");
             assertEquals("643", alerts.get(0).get("invoiceId"));
         } finally {
@@ -223,7 +227,7 @@ public class TestErpPurDashboard extends JunitAutoTestCase {
         AppConfig.getConfigProvider().assignConfigValue(
                 ErpPurConstants.CONFIG_DASH_PUR_AP_OVERDUE_DAYS,
                 String.valueOf(ErpPurConstants.DEFAULT_DASH_PUR_AP_OVERDUE_DAYS));
-        List<Map<String, Object>> alerts = dashboardBiz.findApOverdueAlert(CTX);
+        List<Map<String, Object>> alerts = rpcList("ErpPurDashboard__findApOverdueAlert", Map.of());
         assertTrue(alerts.isEmpty(), "天数阈值默认 0=关闭 → 不触发预警");
     }
 
@@ -237,7 +241,7 @@ public class TestErpPurDashboard extends JunitAutoTestCase {
         AppConfig.getConfigProvider().assignConfigValue(
                 ErpPurConstants.CONFIG_DASH_PUR_AP_OVERDUE_DAYS, "90");
         try {
-            List<Map<String, Object>> alerts = dashboardBiz.findApOverdueAlert(CTX);
+            List<Map<String, Object>> alerts = rpcList("ErpPurDashboard__findApOverdueAlert", Map.of());
             assertEquals(1, alerts.size(), "账龄 100>90 → 触发");
             assertEquals("561", alerts.get(0).get("partnerId"));
         } finally {
@@ -248,6 +252,30 @@ public class TestErpPurDashboard extends JunitAutoTestCase {
 
     // ---------- helpers ----------
 
+    // ---------- 引擎通道（合规：BizModel 方法经 IGraphQLEngine 调用；断言业务语义不变） ----------
+
+    private ApiResponse<?> executeRpc(String action, Map<String, Object> data) {
+        return graphQLEngine.executeRpc(graphQLEngine.newRpcContext(query, action, ApiRequest.build(data)));
+    }
+
+    private ApiResponse<?> executeRpcCtx(String action, Map<String, Object> data, IServiceContext ctx) {
+        return graphQLEngine.executeRpc(graphQLEngine.newRpcContext(query, action, ApiRequest.build(data), ctx));
+    }
+
+    @SuppressWarnings("unchecked")
+    private Map<String, Object> rpcMap(String action, Map<String, Object> args) {
+        return (Map<String, Object>) executeRpc(action, args).getData();
+    }
+
+    @SuppressWarnings("unchecked")
+    private List<Map<String, Object>> rpcList(String action, Map<String, Object> args) {
+        return (List<Map<String, Object>>) executeRpc(action, args).getData();
+    }
+
+    @SuppressWarnings("unchecked")
+    private Map<String, Object> rpcMapCtx(String action, IServiceContext ctx) {
+        return (Map<String, Object>) executeRpcCtx(action, Map.of(), ctx).getData();
+    }
     private void seedSupplier(String id, String code) {
         IEntityDao<ErpMdPartner> dao = daoProvider.daoFor(ErpMdPartner.class);
         ErpMdPartner p = dao.newEntity();

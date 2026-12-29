@@ -11,6 +11,8 @@ import app.erp.sal.dao.entity.ErpSalInvoice;
 import app.erp.sal.dao.entity.ErpSalOrder;
 import app.erp.sal.service.ErpSalConstants;
 import io.nop.api.core.annotations.autotest.NopTestConfig;
+import io.nop.api.core.beans.ApiRequest;
+import io.nop.api.core.beans.ApiResponse;
 import io.nop.api.core.annotations.core.OptionalBoolean;
 import io.nop.api.core.auth.IUserContext;
 import io.nop.api.core.beans.query.QueryBean;
@@ -22,6 +24,7 @@ import io.nop.autotest.junit.JunitAutoTestCase;
 import io.nop.core.context.IServiceContext;
 import io.nop.core.context.ServiceContextImpl;
 import io.nop.dao.api.IDaoProvider;
+import io.nop.graphql.core.engine.IGraphQLEngine;
 import io.nop.dao.api.IEntityDao;
 import io.nop.orm.IOrmTemplate;
 import jakarta.inject.Inject;
@@ -38,6 +41,7 @@ import java.util.Map;
 import java.util.Set;
 
 import static io.nop.api.core.beans.FilterBeans.in;
+import static io.nop.graphql.core.ast.GraphQLOperationType.query;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -79,7 +83,7 @@ public class TestErpSalDashboardRowFilterCoverage extends JunitAutoTestCase {
     @Inject
     IOrmTemplate ormTemplate;
     @Inject
-    ErpSalDashboardBizModel dashboardBiz;
+    IGraphQLEngine graphQLEngine;
     @Inject
     IErpSalOrderBiz salOrderBiz;
 
@@ -123,14 +127,14 @@ public class TestErpSalDashboardRowFilterCoverage extends JunitAutoTestCase {
         // 1. 缺口实证：销售员 saleA 的看板 KPI 跨用户聚合（= admin 同值，未经 role-row-filter）
         IServiceContext ctxA = ctxFor("saleA", Set.of(ROLE_SALESPERSON));
         ctxA.setDataAuthChecker(checker);
-        Map<String, Object> kpiA = dashboardBiz.getDashboardKpi(null, null, ctxA);
+        Map<String, Object> kpiA = rpcMapCtx("ErpSalDashboard__getDashboardKpi", ctxA);
         assertEquals(2L, kpiA.get("orderCount"), "缺口：orderCount 聚合 saleB 的订单（直连 DAO 不过检查点）");
         assertEquals(0, ((BigDecimal) kpiA.get("salesAmount")).compareTo(new BigDecimal("300")),
                 "缺口：salesAmount 聚合 saleB 的发票金额");
 
         IServiceContext ctxAdmin = ctxFor("dashAdmin", Set.of(ROLE_ADMIN));
         ctxAdmin.setDataAuthChecker(checker);
-        Map<String, Object> kpiAdmin = dashboardBiz.getDashboardKpi(null, null, ctxAdmin);
+        Map<String, Object> kpiAdmin = rpcMapCtx("ErpSalDashboard__getDashboardKpi", ctxAdmin);
         assertEquals(kpiAdmin.get("orderCount"), kpiA.get("orderCount"),
                 "销售员与 admin 看板同值（行级过滤对看板无效）");
         assertEquals(0, ((BigDecimal) kpiAdmin.get("salesAmount")).compareTo(
@@ -155,10 +159,34 @@ public class TestErpSalDashboardRowFilterCoverage extends JunitAutoTestCase {
                 seedOrder("503", "523", ErpSalConstants.DOC_STATUS_ACTIVE)));
 
         IServiceContext ctxOff = ctxFor("saleC", Set.of(ROLE_SALESPERSON));
-        Map<String, Object> kpi = dashboardBiz.getDashboardKpi(null, null, ctxOff);
+        Map<String, Object> kpi = rpcMapCtx("ErpSalDashboard__getDashboardKpi", ctxOff);
         assertEquals(1L, kpi.get("orderCount"), "灰度 OFF：正常计数（零回归基线）");
     }
 
+    // ---------- 引擎通道（合规：BizModel 方法经 IGraphQLEngine 调用；断言业务语义不变） ----------
+
+    private ApiResponse<?> executeRpc(String action, Map<String, Object> data) {
+        return graphQLEngine.executeRpc(graphQLEngine.newRpcContext(query, action, ApiRequest.build(data)));
+    }
+
+    private ApiResponse<?> executeRpcCtx(String action, Map<String, Object> data, IServiceContext ctx) {
+        return graphQLEngine.executeRpc(graphQLEngine.newRpcContext(query, action, ApiRequest.build(data), ctx));
+    }
+
+    @SuppressWarnings("unchecked")
+    private Map<String, Object> rpcMap(String action, Map<String, Object> args) {
+        return (Map<String, Object>) executeRpc(action, args).getData();
+    }
+
+    @SuppressWarnings("unchecked")
+    private List<Map<String, Object>> rpcList(String action, Map<String, Object> args) {
+        return (List<Map<String, Object>>) executeRpc(action, args).getData();
+    }
+
+    @SuppressWarnings("unchecked")
+    private Map<String, Object> rpcMapCtx(String action, IServiceContext ctx) {
+        return (Map<String, Object>) executeRpcCtx(action, Map.of(), ctx).getData();
+    }
     private ErpRoleDataAuthChecker getChecker() {
         if (SHARED_CHECKER == null) {
             SHARED_CHECKER = new ErpRoleDataAuthChecker();

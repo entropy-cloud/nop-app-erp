@@ -8,11 +8,14 @@ import app.erp.fin.service.ErpFinConstants;
 import app.erp.md.dao.entity.ErpMdAcctSchema;
 import app.erp.md.dao.entity.ErpMdSubject;
 import io.nop.api.core.annotations.autotest.NopTestConfig;
+import io.nop.api.core.beans.ApiRequest;
+import io.nop.api.core.beans.ApiResponse;
 import io.nop.api.core.annotations.core.OptionalBoolean;
 import io.nop.autotest.junit.JunitAutoTestCase;
 import io.nop.core.context.IServiceContext;
 import io.nop.core.context.ServiceContextImpl;
 import io.nop.dao.api.IDaoProvider;
+import io.nop.graphql.core.engine.IGraphQLEngine;
 import io.nop.dao.api.IEntityDao;
 import io.nop.orm.IOrmTemplate;
 import jakarta.inject.Inject;
@@ -23,6 +26,7 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;
 
+import static io.nop.graphql.core.ast.GraphQLOperationType.query;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**
@@ -45,7 +49,7 @@ public class TestErpFinMultiSchemaReportIsolation extends JunitAutoTestCase {
     @Inject
     IOrmTemplate ormTemplate;
     @Inject
-    ErpFinReportBizModel reportBiz;
+    IGraphQLEngine graphQLEngine;
 
     @Test
     public void testBalanceSheetScopedToPrimarySchema() {
@@ -63,7 +67,7 @@ public class TestErpFinMultiSchemaReportIsolation extends JunitAutoTestCase {
         });
 
         String periodId = "801";
-        List<Map<String, Object>> rows = reportBiz.balanceSheetData(periodId, CTX);
+        List<Map<String, Object>> rows = rpcList("ErpFinReport__balanceSheetData", Map.of("periodId", periodId));
 
         BigDecimal totalAsset = BigDecimal.ZERO;
         for (Map<String, Object> r : rows) {
@@ -78,6 +82,16 @@ public class TestErpFinMultiSchemaReportIsolation extends JunitAutoTestCase {
 
     // ---------- helpers ----------
 
+    // ---------- 引擎通道（合规：BizModel 方法经 IGraphQLEngine 调用；断言业务语义不变） ----------
+
+    private ApiResponse<?> executeRpc(String action, Map<String, Object> data) {
+        return graphQLEngine.executeRpc(graphQLEngine.newRpcContext(query, action, ApiRequest.build(data)));
+    }
+
+    @SuppressWarnings("unchecked")
+    private List<Map<String, Object>> rpcList(String action, Map<String, Object> args) {
+        return (List<Map<String, Object>>) executeRpc(action, args).getData();
+    }
     private String seedPeriod(String id, String orgId, int year, int month) {
         IEntityDao<ErpFinAccountingPeriod> dao = daoProvider.daoFor(ErpFinAccountingPeriod.class);
         ErpFinAccountingPeriod p = dao.newEntity();

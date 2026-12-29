@@ -12,6 +12,10 @@ import app.erp.md.dao.entity.ErpMdWarehouse;
 import app.erp.md.dao.entity.ErpMdUoM;
 import app.erp.pur.dao.entity.ErpPurReceive;
 import io.nop.api.core.annotations.autotest.NopTestConfig;
+import io.nop.graphql.core.engine.IGraphQLEngine;
+
+import io.nop.api.core.beans.ApiRequest;
+import io.nop.api.core.beans.ApiResponse;
 import io.nop.api.core.annotations.core.OptionalBoolean;
 import io.nop.autotest.junit.JunitAutoTestCase;
 import io.nop.api.core.exceptions.NopException;
@@ -20,7 +24,9 @@ import org.junit.jupiter.api.Test;
 
 import java.util.Map;
 
+import static io.nop.graphql.core.ast.GraphQLOperationType.query;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -38,7 +44,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @Feature("INV-MOVE-001")
 public class TestErpInvBarcodeResolve extends JunitAutoTestCase {
     @Inject
-    ErpInvBarcodeBizModel barcodeBizModel;
+    IGraphQLEngine graphQLEngine;
 
     @Inject
     io.nop.dao.api.IDaoProvider daoProvider;
@@ -59,7 +65,7 @@ public class TestErpInvBarcodeResolve extends JunitAutoTestCase {
         receive.setBusinessDate(java.time.LocalDate.of(2026, 10, 1));
         receive.setDocStatus("DRAFT");
         daoProvider.daoFor(ErpPurReceive.class).saveEntity(receive);
-        Map<String, Object> r = barcodeBizModel.resolveBarcode("BAR-RCV-001", null, null);
+        Map<String, Object> r = rpcMap("ErpInvBarcode__resolveBarcode", Map.of("code", "BAR-RCV-001"));
         assertEquals("PUR_RECEIVE", r.get("refType"));
         assertEquals("BAR-RCV-001", r.get("refCode"));
     }
@@ -76,7 +82,7 @@ public class TestErpInvBarcodeResolve extends JunitAutoTestCase {
         issue.setBusinessDate(java.time.LocalDate.of(2026, 10, 1));
         issue.setDocStatus("DRAFT");
         daoProvider.daoFor(ErpMfgMaterialIssue.class).saveEntity(issue);
-        Map<String, Object> r = barcodeBizModel.resolveBarcode("BAR-ISS-001", null, null);
+        Map<String, Object> r = rpcMap("ErpInvBarcode__resolveBarcode", Map.of("code", "BAR-ISS-001"));
         assertEquals("MFG_MATERIAL_ISSUE", r.get("refType"));
     }
 
@@ -106,13 +112,23 @@ public class TestErpInvBarcodeResolve extends JunitAutoTestCase {
         daoProvider.daoFor(ErpInvStockTake.class).saveEntity(take);
 
         // 门控默认 true：STOCK_TAKE 分支必须带 locationCode（专项门控测试见 testStockTakeRequiresLocationWhenGateOn）
-        Map<String, Object> r = barcodeBizModel.resolveBarcode("BAR-TAKE-001", "BAR-TAKE-LOC", null);
+        Map<String, Object> r = rpcMap("ErpInvBarcode__resolveBarcode", Map.of("code", "BAR-TAKE-001", "locationCode", "BAR-TAKE-LOC"));
         assertEquals("STOCK_TAKE", r.get("refType"));
         @SuppressWarnings("unchecked")
         Map<String, Object> location = (Map<String, Object>) r.get("location");
         org.junit.jupiter.api.Assertions.assertEquals("BAR-TAKE-LOC", location.get("locationCode"));
     }
 
+    // ---------- 引擎通道（合规：BizModel 方法经 IGraphQLEngine 调用；断言业务语义不变） ----------
+
+    private ApiResponse<?> executeRpc(String action, Map<String, Object> data) {
+        return graphQLEngine.executeRpc(graphQLEngine.newRpcContext(query, action, ApiRequest.build(data)));
+    }
+
+    @SuppressWarnings("unchecked")
+    private Map<String, Object> rpcMap(String action, Map<String, Object> args) {
+        return (Map<String, Object>) executeRpc(action, args).getData();
+    }
     private ErpMdLocation locExampleProbe() {
         ErpMdLocation ex = new ErpMdLocation();
         ex.setCode("BAR-TAKE-LOC");
@@ -128,10 +144,11 @@ public class TestErpInvBarcodeResolve extends JunitAutoTestCase {
         take.setBusinessDate(java.time.LocalDate.of(2026, 10, 1));
         take.setDocStatus("DRAFT");
         daoProvider.daoFor(ErpInvStockTake.class).saveEntity(take);
-        // 默认 pda-require-location-scan=true：STOCK_TAKE 分支缺 locationCode 抛门控错
-        NopException e = assertThrows(NopException.class,
-                () -> barcodeBizModel.resolveBarcode("BAR-TAKE-LOC", null, null));
-        assertTrue(String.valueOf(e.getMessage()).contains("库位"));
+        // 默认 pda-require-location-scan=true：STOCK_TAKE 分支缺 locationCode 门控拒绝
+        // （引擎通道语义：NopException 经 executeRpc 包装为非 0 status + description 错误消息）
+        ApiResponse<?> resp = executeRpc("ErpInvBarcode__resolveBarcode", Map.of("code", "BAR-TAKE-LOC"));
+        assertNotEquals(0, resp.getStatus(), "STOCK_TAKE 缺 locationCode 应被门控拒绝");
+        assertTrue(String.valueOf(resp.getMsg()).contains("库位"), "门控错误消息含库位");
     }
 
     @Test
@@ -143,7 +160,7 @@ public class TestErpInvBarcodeResolve extends JunitAutoTestCase {
         daoProvider.daoFor(ErpMdLocation.class).saveEntity(loc);
         ormTemplate.flushSession();
         System.out.println("[probe-early] locId=" + loc.getId());
-        Map<String, Object> r = barcodeBizModel.resolveBarcode("NO-SUCH-DOC", "BAR-LOC-001", null);
+        Map<String, Object> r = rpcMap("ErpInvBarcode__resolveBarcode", Map.of("code", "NO-SUCH-DOC", "locationCode", "BAR-LOC-001"));
         assertEquals("LOCATION", r.get("type"));
         assertEquals("BAR-LOC-001", r.get("refCode"));
     }
@@ -176,7 +193,7 @@ public class TestErpInvBarcodeResolve extends JunitAutoTestCase {
             daoProvider.daoFor(ErpMdMaterialSku.class).saveEntity(sku);
         });
 
-        Map<String, Object> r = barcodeBizModel.resolveBarcode(barcode, null, null);
+        Map<String, Object> r = rpcMap("ErpInvBarcode__resolveBarcode", Map.of("code", barcode));
         org.junit.jupiter.api.Assertions.assertEquals("SKU", r.get("type"));
         @SuppressWarnings("unchecked")
         Map<String, Object> skuInfo = (Map<String, Object>) r.get("skuInfo");
@@ -185,7 +202,8 @@ public class TestErpInvBarcodeResolve extends JunitAutoTestCase {
 
     @Test
     public void testUnresolvedBarcodeThrows() {
-        assertThrows(NopException.class,
-                () -> barcodeBizModel.resolveBarcode("NO-SUCH-BARCODE-XYZ-000", null, null));
+        // 引擎通道语义：未命中条码的 NopException 经 executeRpc 包装为非 0 status
+        ApiResponse<?> resp = executeRpc("ErpInvBarcode__resolveBarcode", Map.of("code", "NO-SUCH-BARCODE-XYZ-000"));
+        assertNotEquals(0, resp.getStatus(), "未命中条码应解析失败");
     }
 }

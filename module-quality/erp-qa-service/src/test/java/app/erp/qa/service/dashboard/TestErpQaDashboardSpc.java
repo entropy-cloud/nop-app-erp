@@ -7,6 +7,8 @@ import app.erp.qa.dao.entity.ErpQaSpcCapability;
 import app.erp.qa.dao.entity.ErpQaSpcSample;
 import app.erp.qa.service.ErpQaConstants;
 import io.nop.api.core.annotations.autotest.NopTestConfig;
+import io.nop.api.core.beans.ApiRequest;
+import io.nop.api.core.beans.ApiResponse;
 import io.nop.api.core.annotations.core.OptionalBoolean;
 import io.nop.api.core.config.AppConfig;
 import io.nop.api.core.time.CoreMetrics;
@@ -14,6 +16,7 @@ import io.nop.autotest.junit.JunitAutoTestCase;
 import io.nop.core.context.IServiceContext;
 import io.nop.core.context.ServiceContextImpl;
 import io.nop.dao.api.IDaoProvider;
+import io.nop.graphql.core.engine.IGraphQLEngine;
 import io.nop.dao.api.IEntityDao;
 import io.nop.orm.IOrmTemplate;
 import jakarta.inject.Inject;
@@ -25,8 +28,10 @@ import app.erp.qa.service.QaFrozenClockExtension;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.util.List;
 import java.util.Map;
 
+import static io.nop.graphql.core.ast.GraphQLOperationType.query;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -52,7 +57,7 @@ public class TestErpQaDashboardSpc extends JunitAutoTestCase {
     @Inject
     IOrmTemplate ormTemplate;
     @Inject
-    ErpQaDashboardBizModel dashboardBiz;
+    IGraphQLEngine graphQLEngine;
 
     @AfterEach
     void clearConfig() {
@@ -62,7 +67,7 @@ public class TestErpQaDashboardSpc extends JunitAutoTestCase {
 
     @Test
     public void testEmptyDatasetReturnsZeros() {
-        Map<String, Object> w = dashboardBiz.getSpcOutOfControlWarning(CTX);
+        Map<String, Object> w = rpcMap("ErpQaDashboard__getSpcOutOfControlWarning", Map.of());
         assertEquals(0L, w.get("outOfControlChartCount"));
         assertEquals(0L, w.get("inadequateCapabilityCount"));
         assertEquals(0L, w.get("openSpcNcrCount"));
@@ -84,7 +89,7 @@ public class TestErpQaDashboardSpc extends JunitAutoTestCase {
                     ErpQaConstants.SPC_CAPABILITY_INADEQUATE);
         });
 
-        Map<String, Object> w = dashboardBiz.getSpcOutOfControlWarning(CTX);
+        Map<String, Object> w = rpcMap("ErpQaDashboard__getSpcOutOfControlWarning", Map.of());
         assertEquals(2L, w.get("inadequateCapabilityCount"), "distinct chart 601/602");
     }
 
@@ -98,7 +103,7 @@ public class TestErpQaDashboardSpc extends JunitAutoTestCase {
             seedSample("9704", "703", 1, false);
         });
 
-        Map<String, Object> w = dashboardBiz.getSpcOutOfControlWarning(CTX);
+        Map<String, Object> w = rpcMap("ErpQaDashboard__getSpcOutOfControlWarning", Map.of());
         assertEquals(2L, w.get("outOfControlChartCount"), "distinct chart 701/702");
     }
 
@@ -115,7 +120,7 @@ public class TestErpQaDashboardSpc extends JunitAutoTestCase {
             seedNcr("5004", today, ErpQaConstants.NCR_STATUS_OPEN, ErpQaConstants.NCR_SOURCE_TYPE_INSPECTION);
         });
 
-        Map<String, Object> w = dashboardBiz.getSpcOutOfControlWarning(CTX);
+        Map<String, Object> w = rpcMap("ErpQaDashboard__getSpcOutOfControlWarning", Map.of());
         assertEquals(3L, w.get("openSpcNcrCount"), "OPEN+IN_REVIEW=3，RESOLVED 与 INSPECTION 来源不计");
     }
 
@@ -131,7 +136,7 @@ public class TestErpQaDashboardSpc extends JunitAutoTestCase {
         AppConfig.getConfigProvider().assignConfigValue(ErpQaConstants.CONFIG_DASH_QA_SPC_INCLUDE_INADEQUATE, "false");
         AppConfig.getConfigProvider().assignConfigValue(ErpQaConstants.CONFIG_DASH_QA_SPC_INCLUDE_NCR, "false");
 
-        Map<String, Object> w = dashboardBiz.getSpcOutOfControlWarning(CTX);
+        Map<String, Object> w = rpcMap("ErpQaDashboard__getSpcOutOfControlWarning", Map.of());
         assertEquals(0L, w.get("inadequateCapabilityCount"), "config 关闭 → INADEQUATE 计数归零");
         assertEquals(0L, w.get("openSpcNcrCount"), "config 关闭 → SPC NCR 计数归零");
         assertEquals(false, w.get("includeInadequate"));
@@ -140,6 +145,30 @@ public class TestErpQaDashboardSpc extends JunitAutoTestCase {
 
     // ---------- helpers ----------
 
+    // ---------- 引擎通道（合规：BizModel 方法经 IGraphQLEngine 调用；断言业务语义不变） ----------
+
+    private ApiResponse<?> executeRpc(String action, Map<String, Object> data) {
+        return graphQLEngine.executeRpc(graphQLEngine.newRpcContext(query, action, ApiRequest.build(data)));
+    }
+
+    private ApiResponse<?> executeRpcCtx(String action, Map<String, Object> data, IServiceContext ctx) {
+        return graphQLEngine.executeRpc(graphQLEngine.newRpcContext(query, action, ApiRequest.build(data), ctx));
+    }
+
+    @SuppressWarnings("unchecked")
+    private Map<String, Object> rpcMap(String action, Map<String, Object> args) {
+        return (Map<String, Object>) executeRpc(action, args).getData();
+    }
+
+    @SuppressWarnings("unchecked")
+    private List<Map<String, Object>> rpcList(String action, Map<String, Object> args) {
+        return (List<Map<String, Object>>) executeRpc(action, args).getData();
+    }
+
+    @SuppressWarnings("unchecked")
+    private Map<String, Object> rpcMapCtx(String action, IServiceContext ctx) {
+        return (Map<String, Object>) executeRpcCtx(action, Map.of(), ctx).getData();
+    }
     private void seedSample(String id, String chartId, int subgroupNo, boolean outOfControl) {
         IEntityDao<ErpQaSpcSample> dao = daoProvider.daoFor(ErpQaSpcSample.class);
         ErpQaSpcSample s = dao.newEntity();

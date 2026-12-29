@@ -10,6 +10,8 @@ import app.erp.inv.service.ErpInvConstants;
 import app.erp.md.dao.entity.ErpMdMaterial;
 import app.erp.md.dao.entity.ErpMdWarehouse;
 import io.nop.api.core.annotations.autotest.NopTestConfig;
+import io.nop.api.core.beans.ApiRequest;
+import io.nop.api.core.beans.ApiResponse;
 import io.nop.api.core.annotations.core.OptionalBoolean;
 import io.nop.api.core.config.AppConfig;
 import io.nop.api.core.time.CoreMetrics;
@@ -17,6 +19,7 @@ import io.nop.autotest.junit.JunitAutoTestCase;
 import io.nop.core.context.IServiceContext;
 import io.nop.core.context.ServiceContextImpl;
 import io.nop.dao.api.IDaoProvider;
+import io.nop.graphql.core.engine.IGraphQLEngine;
 import io.nop.dao.api.IEntityDao;
 import app.erp.inv.service.InvFrozenClockExtension;
 import io.nop.orm.IOrmTemplate;
@@ -29,6 +32,7 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;
 
+import static io.nop.graphql.core.ast.GraphQLOperationType.query;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -53,11 +57,11 @@ public class TestErpInvDashboard extends JunitAutoTestCase {
     @Inject
     IOrmTemplate ormTemplate;
     @Inject
-    ErpInvDashboardBizModel dashboardBiz;
+    IGraphQLEngine graphQLEngine;
 
     @Test
     public void testKpiEmptyDatasetReturnsZeros() {
-        Map<String, Object> kpi = dashboardBiz.getDashboardKpi(null, null, CTX);
+        Map<String, Object> kpi = rpcMap("ErpInvDashboard__getDashboardKpi", Map.of());
         assertEquals(0, ((BigDecimal) kpi.get("totalValue")).compareTo(BigDecimal.ZERO));
         assertEquals(0, ((BigDecimal) kpi.get("incomingQty")).compareTo(BigDecimal.ZERO));
         assertEquals(0, ((BigDecimal) kpi.get("outgoingQty")).compareTo(BigDecimal.ZERO));
@@ -77,7 +81,7 @@ public class TestErpInvDashboard extends JunitAutoTestCase {
             ErpInvStockMove m2 = seedMove("302", ErpInvConstants.MOVE_TYPE_INCOMING, ErpInvConstants.DOC_STATUS_DONE, CoreMetrics.currentDate());
             seedMoveLine("402", "302", "101", new BigDecimal("50"), new BigDecimal("500"));
         });
-        Map<String, Object> kpi = dashboardBiz.getDashboardKpi(null, null, CTX);
+        Map<String, Object> kpi = rpcMap("ErpInvDashboard__getDashboardKpi", Map.of());
         assertEquals(0, ((BigDecimal) kpi.get("totalValue")).compareTo(new BigDecimal("1000")));
         assertEquals(0, ((BigDecimal) kpi.get("incomingQty")).compareTo(new BigDecimal("50")));
         assertEquals(0, ((BigDecimal) kpi.get("outgoingQty")).compareTo(new BigDecimal("10")));
@@ -97,7 +101,7 @@ public class TestErpInvDashboard extends JunitAutoTestCase {
             seedMoveLine("451", "351", "151", new BigDecimal("300"), new BigDecimal("3000"));
             seedMoveLine("452", "351", "151", new BigDecimal("-200"), new BigDecimal("-2000"));
         });
-        Map<String, Object> kpi = dashboardBiz.getDashboardKpi(null, null, CTX);
+        Map<String, Object> kpi = rpcMap("ErpInvDashboard__getDashboardKpi", Map.of());
         assertEquals(0, ((BigDecimal) kpi.get("outgoingQty")).compareTo(new BigDecimal("500")),
                 "混合符号出库量 = 行级 abs 求和 300+200=500（符号拆分聚合等价性）");
     }
@@ -111,7 +115,7 @@ public class TestErpInvDashboard extends JunitAutoTestCase {
             seedBalance("211", "111", "1", new BigDecimal("10"), new BigDecimal("100"));
             seedBalance("212", "111", "2", new BigDecimal("20"), new BigDecimal("300"));
         });
-        List<Map<String, Object>> dist = dashboardBiz.findWarehouseDistribution(CTX);
+        List<Map<String, Object>> dist = rpcList("ErpInvDashboard__findWarehouseDistribution", Map.of());
         assertEquals(2, dist.size());
         // 仓库 2 (300) > 仓库 1 (100) → 排序后仓库 2 在前
         assertEquals("2", dist.get(0).get("warehouseId"));
@@ -129,7 +133,7 @@ public class TestErpInvDashboard extends JunitAutoTestCase {
             // 余量 60 > 50 → 不缺料
             seedBalance("222", "121", "1", new BigDecimal("60"), new BigDecimal("200"));
         });
-        List<Map<String, Object>> alerts = dashboardBiz.findShortageAlert(CTX);
+        List<Map<String, Object>> alerts = rpcList("ErpInvDashboard__findShortageAlert", Map.of());
         assertEquals(1, alerts.size(), "30 < 50 触发 1 条缺料预警");
         assertEquals("121", alerts.get(0).get("materialId"));
     }
@@ -143,7 +147,7 @@ public class TestErpInvDashboard extends JunitAutoTestCase {
         AppConfig.getConfigProvider().assignConfigValue(
                 ErpInvConstants.CONFIG_DASH_INV_SLOW_MOVING_DAYS,
                 String.valueOf(ErpInvConstants.DEFAULT_DASH_INV_SLOW_MOVING_DAYS));
-        List<Map<String, Object>> alerts = dashboardBiz.findSlowMovingAlert(CTX);
+        List<Map<String, Object>> alerts = rpcList("ErpInvDashboard__findSlowMovingAlert", Map.of());
         assertTrue(alerts.isEmpty(), "天数阈值默认 0=关闭 → 不触发预警");
     }
 
@@ -157,7 +161,7 @@ public class TestErpInvDashboard extends JunitAutoTestCase {
         AppConfig.getConfigProvider().assignConfigValue(
                 ErpInvConstants.CONFIG_DASH_INV_SLOW_MOVING_DAYS, "30");
         try {
-            List<Map<String, Object>> alerts = dashboardBiz.findSlowMovingAlert(CTX);
+            List<Map<String, Object>> alerts = rpcList("ErpInvDashboard__findSlowMovingAlert", Map.of());
             assertEquals(1, alerts.size(), "无出库记录 + 库存 > 0 → 滞销");
             assertEquals("141", alerts.get(0).get("materialId"));
         } finally {
@@ -175,7 +179,7 @@ public class TestErpInvDashboard extends JunitAutoTestCase {
         AppConfig.getConfigProvider().assignConfigValue(
                 ErpInvConstants.CONFIG_DASH_INV_BATCH_EXPIRY_DAYS,
                 String.valueOf(ErpInvConstants.DEFAULT_DASH_INV_BATCH_EXPIRY_DAYS));
-        List<Map<String, Object>> alerts = dashboardBiz.findBatchExpiryAlert(CTX);
+        List<Map<String, Object>> alerts = rpcList("ErpInvDashboard__findBatchExpiryAlert", Map.of());
         assertTrue(alerts.isEmpty(), "天数阈值默认 0=关闭 → 不触发预警");
     }
 
@@ -191,7 +195,7 @@ public class TestErpInvDashboard extends JunitAutoTestCase {
         AppConfig.getConfigProvider().assignConfigValue(
                 ErpInvConstants.CONFIG_DASH_INV_BATCH_EXPIRY_DAYS, "30");
         try {
-            List<Map<String, Object>> alerts = dashboardBiz.findBatchExpiryAlert(CTX);
+            List<Map<String, Object>> alerts = rpcList("ErpInvDashboard__findBatchExpiryAlert", Map.of());
             assertEquals(1, alerts.size(), "7 天 < 30 天阈值 → 触发 1 条");
             assertEquals("BAT-7D", alerts.get(0).get("batchNo"));
         } finally {
@@ -202,6 +206,30 @@ public class TestErpInvDashboard extends JunitAutoTestCase {
 
     // ---------- helpers ----------
 
+    // ---------- 引擎通道（合规：BizModel 方法经 IGraphQLEngine 调用；断言业务语义不变） ----------
+
+    private ApiResponse<?> executeRpc(String action, Map<String, Object> data) {
+        return graphQLEngine.executeRpc(graphQLEngine.newRpcContext(query, action, ApiRequest.build(data)));
+    }
+
+    private ApiResponse<?> executeRpcCtx(String action, Map<String, Object> data, IServiceContext ctx) {
+        return graphQLEngine.executeRpc(graphQLEngine.newRpcContext(query, action, ApiRequest.build(data), ctx));
+    }
+
+    @SuppressWarnings("unchecked")
+    private Map<String, Object> rpcMap(String action, Map<String, Object> args) {
+        return (Map<String, Object>) executeRpc(action, args).getData();
+    }
+
+    @SuppressWarnings("unchecked")
+    private List<Map<String, Object>> rpcList(String action, Map<String, Object> args) {
+        return (List<Map<String, Object>>) executeRpc(action, args).getData();
+    }
+
+    @SuppressWarnings("unchecked")
+    private Map<String, Object> rpcMapCtx(String action, IServiceContext ctx) {
+        return (Map<String, Object>) executeRpcCtx(action, Map.of(), ctx).getData();
+    }
     private void seedMaterial(String id, BigDecimal safetyStock) {
         IEntityDao<ErpMdMaterial> dao = daoProvider.daoFor(ErpMdMaterial.class);
         ErpMdMaterial m = dao.newEntity();

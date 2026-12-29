@@ -7,6 +7,8 @@ import app.erp.common.service.MaskHelper;
 import app.erp.hr.dao.entity.ErpHrEmployee;
 import app.erp.hr.dao.entity.ErpHrSalarySimulationItemAdjustment;
 import io.nop.api.core.annotations.autotest.NopTestConfig;
+import io.nop.api.core.beans.ApiRequest;
+import io.nop.api.core.beans.ApiResponse;
 import io.nop.api.core.annotations.core.OptionalBoolean;
 import io.nop.api.core.audit.AuditRequest;
 import io.nop.api.core.audit.IAuditService;
@@ -15,6 +17,7 @@ import io.nop.api.core.config.AppConfig;
 import io.nop.auth.core.login.UserContextImpl;
 import io.nop.autotest.junit.JunitAutoTestCase;
 import io.nop.dao.api.IDaoProvider;
+import io.nop.graphql.core.engine.IGraphQLEngine;
 import io.nop.dao.api.IEntityDao;
 import io.nop.orm.IOrmTemplate;
 import jakarta.inject.Inject;
@@ -29,6 +32,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
+import static io.nop.graphql.core.ast.GraphQLOperationType.query;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
@@ -64,7 +68,7 @@ public class TestErpHrPayrollReportReadPathMasking extends JunitAutoTestCase {
     static final String SIMULATION_ID = "8101";
 
     @Inject
-    ErpHrReportBizModel reportBiz;
+    IGraphQLEngine graphQLEngine;
     @Inject
     IDaoProvider daoProvider;
     @Inject
@@ -105,7 +109,7 @@ public class TestErpHrPayrollReportReadPathMasking extends JunitAutoTestCase {
         seedPayrollSimulationBaseline();
         loginAs(MaskHelper.ROLE_SALARY_APPROVER);
 
-        List<Map<String, Object>> ds = reportBiz.buildPayrollSimulationComparisonDataset(SIMULATION_ID, CTX);
+        List<Map<String, Object>> ds = rpcList("ErpHrReport__payrollSimulationComparisonData", Map.of("simulationId", SIMULATION_ID));
         assertFalseEmpty(ds);
 
         Map<String, Object> basicRow = findRow(ds, EMP_SIM_1, "basicSalary");
@@ -138,7 +142,7 @@ public class TestErpHrPayrollReportReadPathMasking extends JunitAutoTestCase {
         seedPayrollSimulationBaseline();
         loginAs("STAFF");
 
-        List<Map<String, Object>> ds = reportBiz.buildPayrollSimulationComparisonDataset(SIMULATION_ID, CTX);
+        List<Map<String, Object>> ds = rpcList("ErpHrReport__payrollSimulationComparisonData", Map.of("simulationId", SIMULATION_ID));
         assertFalseEmpty(ds);
 
         Map<String, Object> basicRow = findRow(ds, EMP_SIM_1, "basicSalary");
@@ -159,7 +163,7 @@ public class TestErpHrPayrollReportReadPathMasking extends JunitAutoTestCase {
         seedPayrollSimulationBaseline();
         IUserContext.set(null);
 
-        List<Map<String, Object>> ds = reportBiz.buildPayrollSimulationComparisonDataset(SIMULATION_ID, CTX);
+        List<Map<String, Object>> ds = rpcList("ErpHrReport__payrollSimulationComparisonData", Map.of("simulationId", SIMULATION_ID));
         assertFalseEmpty(ds);
 
         for (Map<String, Object> row : ds) {
@@ -172,6 +176,17 @@ public class TestErpHrPayrollReportReadPathMasking extends JunitAutoTestCase {
 
     // ---------- helpers ----------
 
+    // ---------- 引擎通道（合规：BizModel 方法经 IGraphQLEngine 调用；断言业务语义不变） ----------
+
+    private ApiResponse<?> executeRpc(String action, Map<String, Object> data) {
+        return graphQLEngine.executeRpc(graphQLEngine.newRpcContext(query, action, ApiRequest.build(data)));
+    }
+
+
+    @SuppressWarnings("unchecked")
+    private List<Map<String, Object>> rpcList(String action, Map<String, Object> args) {
+        return (List<Map<String, Object>>) executeRpc(action, args).getData();
+    }
     private void loginAs(String... roles) {
         UserContextImpl ctx = new UserContextImpl();
         ctx.setUserId("hr-rpt-mask-test");

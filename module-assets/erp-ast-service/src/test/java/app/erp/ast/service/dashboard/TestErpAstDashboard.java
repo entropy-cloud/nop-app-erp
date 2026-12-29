@@ -9,12 +9,13 @@ import app.erp.ast.dao.entity.ErpAstDepreciationSchedule;
 import app.erp.ast.service.AstFrozenClockExtension;
 import app.erp.ast.service.ErpAstConstants;
 import io.nop.api.core.annotations.autotest.NopTestConfig;
+import io.nop.api.core.beans.ApiRequest;
+import io.nop.api.core.beans.ApiResponse;
 import io.nop.api.core.annotations.core.OptionalBoolean;
 import io.nop.api.core.time.CoreMetrics;
 import io.nop.autotest.junit.JunitAutoTestCase;
-import io.nop.core.context.IServiceContext;
-import io.nop.core.context.ServiceContextImpl;
 import io.nop.dao.api.IDaoProvider;
+import io.nop.graphql.core.engine.IGraphQLEngine;
 import io.nop.dao.api.IEntityDao;
 import io.nop.orm.IOrmTemplate;
 import jakarta.inject.Inject;
@@ -26,6 +27,7 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;
 
+import static io.nop.graphql.core.ast.GraphQLOperationType.query;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -43,7 +45,6 @@ public class TestErpAstDashboard extends JunitAutoTestCase {
     @RegisterExtension
     static AstFrozenClockExtension astClock = new AstFrozenClockExtension();
 
-    private static final IServiceContext CTX = new ServiceContextImpl();
     // 冻结时钟硬化（plan 2026-08-01-1357-1 Phase 3）：期间由冻结参考日派生为常量，
     // 与 ErpAstDashboardBizModel 经 CoreMetrics.currentDate() 派生的当期一致，消除月初翻车税。
     private static final String CURRENT_PERIOD =
@@ -54,11 +55,11 @@ public class TestErpAstDashboard extends JunitAutoTestCase {
     @Inject
     IOrmTemplate ormTemplate;
     @Inject
-    ErpAstDashboardBizModel dashboardBiz;
+    IGraphQLEngine graphQLEngine;
 
     @Test
     public void testKpiEmptyDatasetReturnsZeros() {
-        Map<String, Object> kpi = dashboardBiz.getDashboardKpi(null, CTX);
+        Map<String, Object> kpi = kpi();
         assertEquals(0, ((BigDecimal) kpi.get("originalValue")).compareTo(BigDecimal.ZERO));
         assertEquals(0, ((BigDecimal) kpi.get("accumulatedDepreciation")).compareTo(BigDecimal.ZERO));
         assertEquals(0, ((BigDecimal) kpi.get("netBookValue")).compareTo(BigDecimal.ZERO));
@@ -95,7 +96,7 @@ public class TestErpAstDashboard extends JunitAutoTestCase {
             seedCipCostItem("3012", "302", new BigDecimal("100"), true);
         });
 
-        Map<String, Object> kpi = dashboardBiz.getDashboardKpi(null, CTX);
+        Map<String, Object> kpi = kpi();
         // 原值 1000+3000=4000（SCRAPPED 不计入）
         assertEquals(0, ((BigDecimal) kpi.get("originalValue")).compareTo(new BigDecimal("4000")));
         // 累计折旧 200+500=700
@@ -123,7 +124,7 @@ public class TestErpAstDashboard extends JunitAutoTestCase {
             seedAsset("113", "22", new BigDecimal("2000"), new BigDecimal("0"),
                     ErpAstConstants.ASSET_STATUS_IN_SERVICE);
         });
-        List<Map<String, Object>> dist = dashboardBiz.getAssetCategoryDistribution(CTX);
+        List<Map<String, Object>> dist = categoryDistribution();
         assertEquals(2, dist.size(), "2 个类别");
         // 类别 22 净值 2000 > 类别 21 净值 1200 → 22 排第一
         assertEquals("22", dist.get(0).get("categoryId"));
@@ -149,7 +150,7 @@ public class TestErpAstDashboard extends JunitAutoTestCase {
             seedAsset("123", "31", new BigDecimal("3000"), new BigDecimal("0"),
                     ErpAstConstants.ASSET_STATUS_IDLE);
         });
-        List<Map<String, Object>> alerts = dashboardBiz.findDepreciationMissingAlert(CTX);
+        List<Map<String, Object>> alerts = depreciationAlerts();
         assertEquals(1, alerts.size(), "仅资产 A 触发预警");
         assertEquals("121", alerts.get(0).get("assetId"));
     }
@@ -163,7 +164,7 @@ public class TestErpAstDashboard extends JunitAutoTestCase {
             seedDepreciationSchedule("232", "142", lastMonth,
                     new BigDecimal("250"), ErpAstConstants.SCHEDULE_STATUS_EXECUTED);
         });
-        List<Map<String, Object>> trend = dashboardBiz.getDashboardTrend(2, CTX);
+        List<Map<String, Object>> trend = dashboardTrend(2);
         assertEquals(2, trend.size(), "近 2 月序列长度");
         BigDecimal total = BigDecimal.ZERO;
         for (Map<String, Object> row : trend) {
@@ -193,12 +194,36 @@ public class TestErpAstDashboard extends JunitAutoTestCase {
             seedCipCostItem("4031", "403", new BigDecimal("999"), false);
         });
 
-        Map<String, Object> kpi = dashboardBiz.getDashboardKpi(null, CTX);
+        Map<String, Object> kpi = kpi();
         assertEquals(0, ((BigDecimal) kpi.get("cipBalance")).compareTo(new BigDecimal("1000")),
                 "cipBalance = 未转固成本 400+600=1000（已转固 100 与完工 CIP 999 均不计入；修复前=1707 双计）");
     }
 
-    // ---------- helpers ----------
+    // ---------- 引擎通道（合规：BizModel 方法经 IGraphQLEngine 调用，业务断言不变） ----------
+
+    @SuppressWarnings("unchecked")
+    private Map<String, Object> kpi() {
+        return (Map<String, Object>) executeRpc("ErpAstDashboard__getDashboardKpi", Map.of()).getData();
+    }
+
+    @SuppressWarnings("unchecked")
+    private List<Map<String, Object>> categoryDistribution() {
+        return (List<Map<String, Object>>) executeRpc("ErpAstDashboard__getAssetCategoryDistribution", Map.of()).getData();
+    }
+
+    @SuppressWarnings("unchecked")
+    private List<Map<String, Object>> depreciationAlerts() {
+        return (List<Map<String, Object>>) executeRpc("ErpAstDashboard__findDepreciationMissingAlert", Map.of()).getData();
+    }
+
+    @SuppressWarnings("unchecked")
+    private List<Map<String, Object>> dashboardTrend(int months) {
+        return (List<Map<String, Object>>) executeRpc("ErpAstDashboard__getDashboardTrend", Map.of("months", months)).getData();
+    }
+
+    private ApiResponse<?> executeRpc(String action, Map<String, Object> data) {
+        return graphQLEngine.executeRpc(graphQLEngine.newRpcContext(query, action, ApiRequest.build(data)));
+    }
 
     private void seedCategory(String id, String name) {
         IEntityDao<ErpAstAssetCategory> dao = daoProvider.daoFor(ErpAstAssetCategory.class);

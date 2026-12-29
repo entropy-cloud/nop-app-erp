@@ -10,12 +10,15 @@ import app.erp.mfg.dao.entity.ErpMfgWorkcenterCalendar;
 import app.erp.mfg.dao.entity.ErpMfgWorkcenterCapacity;
 import app.erp.mfg.service.ErpMfgConstants;
 import io.nop.api.core.annotations.autotest.NopTestConfig;
+import io.nop.api.core.beans.ApiRequest;
+import io.nop.api.core.beans.ApiResponse;
 import io.nop.api.core.annotations.core.OptionalBoolean;
 import io.nop.api.core.time.CoreMetrics;
 import io.nop.autotest.junit.JunitAutoTestCase;
 import io.nop.core.context.IServiceContext;
 import io.nop.core.context.ServiceContextImpl;
 import io.nop.dao.api.IDaoProvider;
+import io.nop.graphql.core.engine.IGraphQLEngine;
 import io.nop.dao.api.IEntityDao;
 import io.nop.orm.IOrmTemplate;
 import jakarta.inject.Inject;
@@ -26,6 +29,8 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;
 
+import static io.nop.graphql.core.ast.GraphQLOperationType.mutation;
+import static io.nop.graphql.core.ast.GraphQLOperationType.query;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
@@ -60,14 +65,12 @@ public class TestErpMfgDashboardCrpChart extends JunitAutoTestCase {
     @Inject
     IOrmTemplate ormTemplate;
     @Inject
-    ErpMfgDashboardBizModel dashboardBiz;
-    @Inject
-    app.erp.mfg.service.entity.ErpMfgCrpLoadBizModel crpLoadBiz;
+    IGraphQLEngine graphQLEngine;
 
     @Test
     public void testEmptyDatasetReturnsZeroValueStructure() {
         // 无任何工单/工作中心 → 委派 getLoadReport 返回空 list → 聚合后 series 为窗口日数（默认 7）全 0
-        Map<String, Object> result = dashboardBiz.getCrpLoadChartData(null, null, null, CTX);
+        Map<String, Object> result = rpcMap("ErpMfgDashboard__getCrpLoadChartData", Map.of());
         assertNotNull(result, "空数据返回零值结构非 null");
         assertNotNull(result.get("series"), "series 列表非 null");
         List<?> series = (List<?>) result.get("series");
@@ -98,8 +101,7 @@ public class TestErpMfgDashboardCrpChart extends JunitAutoTestCase {
         runCalculateLoad(LocalDate.of(2026, 7, 1), LocalDate.of(2026, 7, 1));
 
         // 窗口仅 7-1 一天
-        Map<String, Object> result = dashboardBiz.getCrpLoadChartData(null,
-                "2026-07-01", "2026-07-01", CTX);
+        Map<String, Object> result = rpcMap("ErpMfgDashboard__getCrpLoadChartData", Map.of("dateFrom", "2026-07-01", "dateTo", "2026-07-01"));
         List<?> series = (List<?>) result.get("series");
         assertEquals(1, series.size(), "单日窗口仅 1 行");
         Map<?, ?> row = (Map<?, ?>) series.get(0);
@@ -131,8 +133,7 @@ public class TestErpMfgDashboardCrpChart extends JunitAutoTestCase {
         runCalculateLoad(LocalDate.of(2026, 7, 2), LocalDate.of(2026, 7, 2));
 
         // 仅筛 WC1
-        Map<String, Object> only1 = dashboardBiz.getCrpLoadChartData(WC1,
-                "2026-07-02", "2026-07-02", CTX);
+        Map<String, Object> only1 = rpcMap("ErpMfgDashboard__getCrpLoadChartData", Map.of("workcenterId", WC1, "dateFrom", "2026-07-02", "dateTo", "2026-07-02"));
         List<?> series1 = (List<?>) only1.get("series");
         assertEquals(1, series1.size());
         // 仅 WC1 的 8h 计入
@@ -140,8 +141,7 @@ public class TestErpMfgDashboardCrpChart extends JunitAutoTestCase {
                 "workcenterId=WC1 仅聚 WC1 负荷（8h）");
 
         // 不过滤 → 聚合 WC1+WC2 = 8+4 = 12h
-        Map<String, Object> all = dashboardBiz.getCrpLoadChartData(null,
-                "2026-07-02", "2026-07-02", CTX);
+        Map<String, Object> all = rpcMap("ErpMfgDashboard__getCrpLoadChartData", Map.of("dateFrom", "2026-07-02", "dateTo", "2026-07-02"));
         List<?> seriesAll = (List<?>) all.get("series");
         assertEquals(0, bd("12").compareTo((BigDecimal) ((Map<?, ?>) seriesAll.get(0)).get("loadHours")),
                 "无过滤 → WC1+WC2 累加 = 12h");
@@ -150,7 +150,7 @@ public class TestErpMfgDashboardCrpChart extends JunitAutoTestCase {
     @Test
     public void testNearNDaysDefaultWindow() {
         // 无 dateFrom/dateTo → 默认近 7 天；每个日期行均存在
-        Map<String, Object> result = dashboardBiz.getCrpLoadChartData(null, null, null, CTX);
+        Map<String, Object> result = rpcMap("ErpMfgDashboard__getCrpLoadChartData", Map.of());
         List<?> series = (List<?>) result.get("series");
         LocalDate today = CoreMetrics.today();
         assertEquals(7, series.size(), "默认窗口 7 天");
@@ -173,8 +173,7 @@ public class TestErpMfgDashboardCrpChart extends JunitAutoTestCase {
                 ErpMfgConstants.WORK_ORDER_STATUS_NOT_STARTED);
         runCalculateLoad(LocalDate.of(2026, 7, 3), LocalDate.of(2026, 7, 3));
 
-        Map<String, Object> result = dashboardBiz.getCrpLoadChartData(WC2,
-                "2026-07-03", "2026-07-03", CTX);
+        Map<String, Object> result = rpcMap("ErpMfgDashboard__getCrpLoadChartData", Map.of("workcenterId", WC2, "dateFrom", "2026-07-03", "dateTo", "2026-07-03"));
         List<?> series = (List<?>) result.get("series");
         assertEquals(1, series.size());
         Map<?, ?> row = (Map<?, ?>) series.get(0);
@@ -190,8 +189,38 @@ public class TestErpMfgDashboardCrpChart extends JunitAutoTestCase {
 
     // ---------- helpers ----------
 
+    // ---------- 引擎通道（合规：BizModel 方法经 IGraphQLEngine 调用；断言业务语义不变） ----------
+
+    private ApiResponse<?> executeMutation(String action, Map<String, Object> data) {
+        return graphQLEngine.executeRpc(graphQLEngine.newRpcContext(mutation, action, ApiRequest.build(data)));
+    }
+
+    private ApiResponse<?> executeRpc(String action, Map<String, Object> data) {
+        return graphQLEngine.executeRpc(graphQLEngine.newRpcContext(query, action, ApiRequest.build(data)));
+    }
+
+    private ApiResponse<?> executeRpcCtx(String action, Map<String, Object> data, IServiceContext ctx) {
+        return graphQLEngine.executeRpc(graphQLEngine.newRpcContext(query, action, ApiRequest.build(data), ctx));
+    }
+
+    @SuppressWarnings("unchecked")
+    private Map<String, Object> rpcMap(String action, Map<String, Object> args) {
+        return (Map<String, Object>) executeRpc(action, args).getData();
+    }
+
+    @SuppressWarnings("unchecked")
+    private List<Map<String, Object>> rpcList(String action, Map<String, Object> args) {
+        return (List<Map<String, Object>>) executeRpc(action, args).getData();
+    }
+
+    @SuppressWarnings("unchecked")
+    private Map<String, Object> rpcMapCtx(String action, IServiceContext ctx) {
+        return (Map<String, Object>) executeRpcCtx(action, Map.of(), ctx).getData();
+    }
     private void runCalculateLoad(LocalDate from, LocalDate to) {
-        ormTemplate.runInSession(() -> crpLoadBiz.calculateLoad(from, to, null, CTX));
+        // calculateLoad 为 @BizMutation：经引擎走 mutation 通道
+        ormTemplate.runInSession(() -> executeMutation("ErpMfgCrpLoad__calculateLoad",
+                Map.of("periodFrom", from, "periodTo", to)));
     }
 
     private void seedWorkcenter(String id, String code) {

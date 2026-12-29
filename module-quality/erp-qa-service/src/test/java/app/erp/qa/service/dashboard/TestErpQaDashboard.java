@@ -7,6 +7,8 @@ import app.erp.qa.dao.entity.ErpQaInspection;
 import app.erp.qa.dao.entity.ErpQaNonConformance;
 import app.erp.qa.service.ErpQaConstants;
 import io.nop.api.core.annotations.autotest.NopTestConfig;
+import io.nop.api.core.beans.ApiRequest;
+import io.nop.api.core.beans.ApiResponse;
 import io.nop.api.core.annotations.core.OptionalBoolean;
 import io.nop.api.core.config.AppConfig;
 import io.nop.api.core.time.CoreMetrics;
@@ -14,6 +16,7 @@ import io.nop.autotest.junit.JunitAutoTestCase;
 import io.nop.core.context.IServiceContext;
 import io.nop.core.context.ServiceContextImpl;
 import io.nop.dao.api.IDaoProvider;
+import io.nop.graphql.core.engine.IGraphQLEngine;
 import io.nop.dao.api.IEntityDao;
 import io.nop.orm.IOrmTemplate;
 import jakarta.inject.Inject;
@@ -26,6 +29,7 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;
 
+import static io.nop.graphql.core.ast.GraphQLOperationType.query;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**
@@ -49,11 +53,11 @@ public class TestErpQaDashboard extends JunitAutoTestCase {
     @Inject
     IOrmTemplate ormTemplate;
     @Inject
-    ErpQaDashboardBizModel dashboardBiz;
+    IGraphQLEngine graphQLEngine;
 
     @Test
     public void testKpiEmptyDatasetReturnsZeros() {
-        Map<String, Object> kpi = dashboardBiz.getDashboardKpi(null, null, CTX);
+        Map<String, Object> kpi = rpcMap("ErpQaDashboard__getDashboardKpi", Map.of());
         assertEquals(0L, kpi.get("inspectionCount"));
         assertEquals(0.0, (double) kpi.get("passRate"), 0.001);
         assertEquals(0L, kpi.get("rejectedCount"));
@@ -77,7 +81,7 @@ public class TestErpQaDashboard extends JunitAutoTestCase {
             seedNcr("203", today, ErpQaConstants.NCR_STATUS_RESOLVED, ErpQaConstants.DISPOSITION_TYPE_SCRAP);
         });
 
-        Map<String, Object> kpi = dashboardBiz.getDashboardKpi(null, null, CTX);
+        Map<String, Object> kpi = rpcMap("ErpQaDashboard__getDashboardKpi", Map.of());
         assertEquals(4L, kpi.get("inspectionCount"));
         assertEquals(0.5, (double) kpi.get("passRate"), 0.001);
         assertEquals(1L, kpi.get("rejectedCount"));
@@ -94,7 +98,7 @@ public class TestErpQaDashboard extends JunitAutoTestCase {
             // 上月 1 质检：1 ACCEPTED → 合格率 1.0
             seedInspection("113", today.minusMonths(1), ErpQaConstants.INSPECTION_RESULT_ACCEPTED);
         });
-        List<Map<String, Object>> trend = dashboardBiz.getDashboardTrend(2, CTX);
+        List<Map<String, Object>> trend = rpcList("ErpQaDashboard__getDashboardTrend", Map.of("months", 2));
         assertEquals(2, trend.size());
         // 找到本月和上月的数据
         String currentMonth = today.getYear() + "-" + String.format("%02d", today.getMonthValue());
@@ -117,7 +121,7 @@ public class TestErpQaDashboard extends JunitAutoTestCase {
             seedNcr("223", today, ErpQaConstants.NCR_STATUS_OPEN, ErpQaConstants.DISPOSITION_TYPE_SCRAP);
             seedNcr("224", today, ErpQaConstants.NCR_STATUS_OPEN, ErpQaConstants.DISPOSITION_TYPE_RETURN);
         });
-        List<Map<String, Object>> top = dashboardBiz.findDefectTopN(10, CTX);
+        List<Map<String, Object>> top = rpcList("ErpQaDashboard__findDefectTopN", Map.of("limit", 10));
         assertEquals(2, top.size(), "2 种处置类型");
         // SCRAP 3 > RETURN 1 → SCRAP 排第一
         assertEquals(ErpQaConstants.DISPOSITION_TYPE_SCRAP, top.get(0).get("dispositionType"));
@@ -139,7 +143,7 @@ public class TestErpQaDashboard extends JunitAutoTestCase {
         AppConfig.getConfigProvider().assignConfigValue(
                 ErpQaConstants.CONFIG_DASH_QA_CAPA_OVERDUE_DAYS,
                 String.valueOf(ErpQaConstants.DEFAULT_DASH_QA_CAPA_OVERDUE_DAYS));
-        List<Map<String, Object>> alerts = dashboardBiz.findCapaOverdueAlert(CTX);
+        List<Map<String, Object>> alerts = rpcList("ErpQaDashboard__findCapaOverdueAlert", Map.of());
         assertEquals(1, alerts.size(), "仅 Action A 触发");
         assertEquals("301", alerts.get(0).get("actionId"));
         assertEquals(10L, alerts.get(0).get("overdueDays"));
@@ -147,6 +151,30 @@ public class TestErpQaDashboard extends JunitAutoTestCase {
 
     // ---------- helpers ----------
 
+    // ---------- 引擎通道（合规：BizModel 方法经 IGraphQLEngine 调用；断言业务语义不变） ----------
+
+    private ApiResponse<?> executeRpc(String action, Map<String, Object> data) {
+        return graphQLEngine.executeRpc(graphQLEngine.newRpcContext(query, action, ApiRequest.build(data)));
+    }
+
+    private ApiResponse<?> executeRpcCtx(String action, Map<String, Object> data, IServiceContext ctx) {
+        return graphQLEngine.executeRpc(graphQLEngine.newRpcContext(query, action, ApiRequest.build(data), ctx));
+    }
+
+    @SuppressWarnings("unchecked")
+    private Map<String, Object> rpcMap(String action, Map<String, Object> args) {
+        return (Map<String, Object>) executeRpc(action, args).getData();
+    }
+
+    @SuppressWarnings("unchecked")
+    private List<Map<String, Object>> rpcList(String action, Map<String, Object> args) {
+        return (List<Map<String, Object>>) executeRpc(action, args).getData();
+    }
+
+    @SuppressWarnings("unchecked")
+    private Map<String, Object> rpcMapCtx(String action, IServiceContext ctx) {
+        return (Map<String, Object>) executeRpcCtx(action, Map.of(), ctx).getData();
+    }
     private void seedInspection(String id, LocalDate inspectionDate, String result) {
         IEntityDao<ErpQaInspection> dao = daoProvider.daoFor(ErpQaInspection.class);
         ErpQaInspection i = dao.newEntity();

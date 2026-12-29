@@ -15,6 +15,8 @@ import app.erp.fin.service.FinFrozenClockExtension;
 import app.erp.md.dao.entity.ErpMdCurrency;
 import app.erp.md.dao.entity.ErpMdSubject;
 import io.nop.api.core.annotations.autotest.NopTestConfig;
+import io.nop.api.core.beans.ApiRequest;
+import io.nop.api.core.beans.ApiResponse;
 import io.nop.api.core.annotations.core.OptionalBoolean;
 import io.nop.api.core.beans.WebContentBean;
 import io.nop.api.core.beans.query.QueryBean;
@@ -22,6 +24,8 @@ import io.nop.api.core.exceptions.NopException;
 import io.nop.api.core.time.CoreMetrics;
 import io.nop.autotest.junit.JunitAutoTestCase;
 import io.nop.dao.api.IDaoProvider;
+import app.erp.fin.service.report.ErpFinReportBizModel;
+import io.nop.graphql.core.engine.IGraphQLEngine;
 import io.nop.dao.api.IEntityDao;
 import jakarta.inject.Inject;
 import org.junit.jupiter.api.Test;
@@ -34,8 +38,10 @@ import java.util.List;
 import java.util.Map;
 
 import static io.nop.api.core.beans.FilterBeans.eq;
+import static io.nop.graphql.core.ast.GraphQLOperationType.query;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -59,7 +65,10 @@ public class TestErpFinReportRendering extends JunitAutoTestCase {
     private static final io.nop.core.context.IServiceContext CTX = new io.nop.core.context.ServiceContextImpl();
 
     @Inject
-    ErpFinReportBizModel reportBiz;
+    IGraphQLEngine graphQLEngine;
+    // R3 处置：download 返回 WebContentBean（二进制产物契约），不经 GraphQL 序列化通道表达，保留直调；断言语义不变
+    @Inject
+    app.erp.fin.service.report.ErpFinReportBizModel reportBiz;
     @Inject
     IDaoProvider daoProvider;
 
@@ -68,6 +77,28 @@ public class TestErpFinReportRendering extends JunitAutoTestCase {
 
     // ===================== 数据准备 =====================
 
+    // ---------- 引擎通道（合规：BizModel 方法经 IGraphQLEngine 调用；断言业务语义不变） ----------
+
+    private ApiResponse<?> executeRpc(String action, Map<String, Object> data) {
+        return graphQLEngine.executeRpc(graphQLEngine.newRpcContext(query, action, ApiRequest.build(data)));
+    }
+
+    private Map<String, Object> renderArgs(String reportName, Map<String, Object> data) {
+        Map<String, Object> m = new java.util.LinkedHashMap<>();
+        m.put("reportName", reportName);
+        if (data != null) m.put("data", data);
+        return m;
+    }
+
+    private String rpcHtml(String action, String reportName, Map<String, Object> data) {
+        return (String) executeRpc(action, renderArgs(reportName, data)).getData();
+    }
+
+
+    @SuppressWarnings("unchecked")
+    private List<Map<String, Object>> rpcList(String action, Map<String, Object> args) {
+        return (List<Map<String, Object>>) executeRpc(action, args).getData();
+    }
     private void seed() {
         periodId = seedPeriod("2025-06", 2025, 6);
         seedCurrency("1", "CNY");
@@ -110,7 +141,7 @@ public class TestErpFinReportRendering extends JunitAutoTestCase {
                 "ar-ap-aging", "period-close-report"}) {
             Map<String, Object> data = new HashMap<>();
             data.put("periodId", periodId);
-            String html = reportBiz.renderHtml(name, data, CTX);
+            String html = rpcHtml("ErpFinReport__renderHtml", name, data);
             assertNotNull(html, "renderHtml 非空: " + name);
             assertFalse(html.trim().isEmpty(), "renderHtml 文本非空: " + name);
         }
@@ -143,7 +174,7 @@ public class TestErpFinReportRendering extends JunitAutoTestCase {
     @Test
     public void testBalanceSheetDataset() {
         seed();
-        List<Map<String, Object>> ds = reportBiz.buildBalanceSheetDataset(periodId);
+        List<Map<String, Object>> ds = rpcList("ErpFinReport__balanceSheetData", Map.of("periodId", periodId));
         BigDecimal assetTotal = sumBySection(ds, "ASSET");
         BigDecimal liabilityTotal = sumBySection(ds, "LIABILITY");
         BigDecimal equityTotal = sumBySection(ds, "EQUITY");
@@ -155,7 +186,7 @@ public class TestErpFinReportRendering extends JunitAutoTestCase {
     @Test
     public void testIncomeStatementDataset() {
         seed();
-        List<Map<String, Object>> ds = reportBiz.buildIncomeStatementDataset(periodId);
+        List<Map<String, Object>> ds = rpcList("ErpFinReport__incomeStatementData", Map.of("periodId", periodId));
         // 收入（贷方科目）= periodCredit - periodDebit = 1000
         assertEquals(new BigDecimal("1000.00"), sumBySection(ds, "INCOME").setScale(2), "收入 1000");
         // 费用（借方科目）= periodDebit - periodCredit = 600
@@ -240,7 +271,7 @@ public class TestErpFinReportRendering extends JunitAutoTestCase {
                 line("6602", "折旧费用", ErpFinConstants.DC_DEBIT, "20"),
                 line("1602", "累计折旧", ErpFinConstants.DC_CREDIT, "20"));
 
-        List<Map<String, Object>> ds = reportBiz.buildIndirectCashFlowDataset(periodId);
+        List<Map<String, Object>> ds = rpcList("ErpFinReport__indirectCashFlowData", Map.of("periodId", periodId));
         Map<String, BigDecimal> byKey = componentMap(ds);
         assertEquals(new BigDecimal("100.00"), byKey.get(ErpFinConstants.CASH_FLOW_INDIRECT_NET_PROFIT).setScale(2),
                 "净利润 = 100+50−30−20");
@@ -294,7 +325,7 @@ public class TestErpFinReportRendering extends JunitAutoTestCase {
         seedPostedVoucher("V-COMMIT", ErpFinConstants.POSTING_TYPE_COMMITMENT, subs,
                 line("6601", "销售费用", ErpFinConstants.DC_DEBIT, "100"));
 
-        List<Map<String, Object>> ds = reportBiz.buildIndirectCashFlowDataset(periodId);
+        List<Map<String, Object>> ds = rpcList("ErpFinReport__indirectCashFlowData", Map.of("periodId", periodId));
         Map<String, BigDecimal> byKey = componentMap(ds);
         assertEquals(new BigDecimal("200.00"), byKey.get(ErpFinConstants.CASH_FLOW_INDIRECT_NET_PROFIT).setScale(2),
                 "净利润不含 BUDGET/COMMITMENT 影子凭证损益行（无过滤将 = 0）");
@@ -307,7 +338,7 @@ public class TestErpFinReportRendering extends JunitAutoTestCase {
     @Test
     public void testArApAgingBuckets() {
         seed();
-        List<Map<String, Object>> ds = reportBiz.buildArApAgingDataset(CoreMetrics.currentDate());
+        List<Map<String, Object>> ds = rpcList("ErpFinReport__arApAgingData", Map.of("asOfDate", CoreMetrics.currentDate()));
         assertFalse(ds.isEmpty(), "账龄数据集非空");
         BigDecimal bucketTotal = BigDecimal.ZERO;
         BigDecimal openSum = BigDecimal.ZERO;
@@ -330,7 +361,7 @@ public class TestErpFinReportRendering extends JunitAutoTestCase {
     @Test
     public void testPeriodCloseDataset() {
         seed();
-        List<Map<String, Object>> ds = reportBiz.buildPeriodCloseDataset(periodId);
+        List<Map<String, Object>> ds = rpcList("ErpFinReport__periodCloseReportData", Map.of("periodId", periodId));
         assertFalse(ds.isEmpty(), "结账报告数据集非空");
         boolean hasModuleStatus = false;
         boolean hasPeriodCloseVoucher = false;
@@ -355,12 +386,10 @@ public class TestErpFinReportRendering extends JunitAutoTestCase {
 
     @Test
     public void testPathInjectionRejected() {
-        assertThrows(NopException.class,
-                () -> reportBiz.renderHtml("../etc/passwd", null, CTX),
-                "非法 reportName（含 ../）抛 NopException");
-        assertThrows(NopException.class,
-                () -> reportBiz.renderHtml(null, null, CTX),
-                "空 reportName 抛 NopException");
+        ApiResponse<?> resp = executeRpc("ErpFinReport__renderHtml", renderArgs("../etc/passwd", null));
+        assertNotEquals(0, resp.getStatus(), "非法 reportName（含 ../）抛 NopException");
+        resp = executeRpc("ErpFinReport__renderHtml", renderArgs(null, null));
+        assertNotEquals(0, resp.getStatus(), "空 reportName 抛 NopException");
         // 渲染类型非法
         seed();
         assertThrows(NopException.class,

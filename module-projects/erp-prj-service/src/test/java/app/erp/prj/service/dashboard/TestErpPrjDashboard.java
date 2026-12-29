@@ -8,12 +8,15 @@ import app.erp.prj.dao.entity.ErpPrjProject;
 import app.erp.prj.service.ErpPrjConstants;
 import app.erp.prj.service.PrjFrozenClockExtension;
 import io.nop.api.core.annotations.autotest.NopTestConfig;
+import io.nop.api.core.beans.ApiRequest;
+import io.nop.api.core.beans.ApiResponse;
 import io.nop.api.core.annotations.core.OptionalBoolean;
 import io.nop.api.core.time.CoreMetrics;
 import io.nop.autotest.junit.JunitAutoTestCase;
 import io.nop.core.context.IServiceContext;
 import io.nop.core.context.ServiceContextImpl;
 import io.nop.dao.api.IDaoProvider;
+import io.nop.graphql.core.engine.IGraphQLEngine;
 import io.nop.dao.api.IEntityDao;
 import io.nop.orm.IOrmTemplate;
 import jakarta.inject.Inject;
@@ -25,6 +28,7 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;
 
+import static io.nop.graphql.core.ast.GraphQLOperationType.query;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -49,11 +53,11 @@ public class TestErpPrjDashboard extends JunitAutoTestCase {
     @Inject
     IOrmTemplate ormTemplate;
     @Inject
-    ErpPrjDashboardBizModel dashboardBiz;
+    IGraphQLEngine graphQLEngine;
 
     @Test
     public void testKpiEmptyDatasetReturnsZeros() {
-        Map<String, Object> kpi = dashboardBiz.getDashboardKpi(CTX);
+        Map<String, Object> kpi = rpcMap("ErpPrjDashboard__getDashboardKpi", Map.of());
         assertEquals(0L, kpi.get("openProjectCount"));
         assertEquals(0, ((BigDecimal) kpi.get("totalBudget")).compareTo(BigDecimal.ZERO));
         assertEquals(0, ((BigDecimal) kpi.get("incurredCost")).compareTo(BigDecimal.ZERO));
@@ -77,7 +81,7 @@ public class TestErpPrjDashboard extends JunitAutoTestCase {
             seedCost("303", "103", new BigDecimal("9999"));
         });
 
-        Map<String, Object> kpi = dashboardBiz.getDashboardKpi(CTX);
+        Map<String, Object> kpi = rpcMap("ErpPrjDashboard__getDashboardKpi", Map.of());
         // 2 个 OPEN 项目
         assertEquals(2L, kpi.get("openProjectCount"));
         // 预算 1000+2000=3000（P3 COMPLETED 不计入）
@@ -95,7 +99,7 @@ public class TestErpPrjDashboard extends JunitAutoTestCase {
             seedProject("112", "B", ErpPrjConstants.PROJECT_STATUS_OPEN, null);
             seedProject("113", "C", ErpPrjConstants.PROJECT_STATUS_COMPLETED, null);
         });
-        List<Map<String, Object>> dist = dashboardBiz.getProjectStatusDistribution(CTX);
+        List<Map<String, Object>> dist = rpcList("ErpPrjDashboard__getProjectStatusDistribution", Map.of());
         assertEquals(2, dist.size(), "2 种状态");
         // OPEN 2 > COMPLETED 1 → OPEN 排第一
         assertEquals(ErpPrjConstants.PROJECT_STATUS_OPEN, dist.get(0).get("status"));
@@ -114,7 +118,7 @@ public class TestErpPrjDashboard extends JunitAutoTestCase {
             seedBudget("212", "122", new BigDecimal("1000"));
             seedCost("312", "122", new BigDecimal("200"));
         });
-        List<Map<String, Object>> alerts = dashboardBiz.findCostOverrunAlert(CTX);
+        List<Map<String, Object>> alerts = rpcList("ErpPrjDashboard__findCostOverrunAlert", Map.of());
         assertEquals(1, alerts.size(), "仅 P1 超支");
         assertEquals("121", alerts.get(0).get("projectId"));
         assertEquals(0, ((BigDecimal) alerts.get(0).get("overrunAmount")).compareTo(new BigDecimal("300")));
@@ -132,7 +136,7 @@ public class TestErpPrjDashboard extends JunitAutoTestCase {
             // P3: endDate 未来, status=OPEN → 不触发（未到期）
             seedProject("133", "FUTURE", ErpPrjConstants.PROJECT_STATUS_OPEN, future);
         });
-        List<Map<String, Object>> alerts = dashboardBiz.findDelayedProjectAlert(CTX);
+        List<Map<String, Object>> alerts = rpcList("ErpPrjDashboard__findDelayedProjectAlert", Map.of());
         assertEquals(1, alerts.size(), "仅 P1 延期");
         assertEquals("131", alerts.get(0).get("projectId"));
         assertEquals(10L, alerts.get(0).get("overdueDays"));
@@ -140,6 +144,30 @@ public class TestErpPrjDashboard extends JunitAutoTestCase {
 
     // ---------- helpers ----------
 
+    // ---------- 引擎通道（合规：BizModel 方法经 IGraphQLEngine 调用；断言业务语义不变） ----------
+
+    private ApiResponse<?> executeRpc(String action, Map<String, Object> data) {
+        return graphQLEngine.executeRpc(graphQLEngine.newRpcContext(query, action, ApiRequest.build(data)));
+    }
+
+    private ApiResponse<?> executeRpcCtx(String action, Map<String, Object> data, IServiceContext ctx) {
+        return graphQLEngine.executeRpc(graphQLEngine.newRpcContext(query, action, ApiRequest.build(data), ctx));
+    }
+
+    @SuppressWarnings("unchecked")
+    private Map<String, Object> rpcMap(String action, Map<String, Object> args) {
+        return (Map<String, Object>) executeRpc(action, args).getData();
+    }
+
+    @SuppressWarnings("unchecked")
+    private List<Map<String, Object>> rpcList(String action, Map<String, Object> args) {
+        return (List<Map<String, Object>>) executeRpc(action, args).getData();
+    }
+
+    @SuppressWarnings("unchecked")
+    private Map<String, Object> rpcMapCtx(String action, IServiceContext ctx) {
+        return (Map<String, Object>) executeRpcCtx(action, Map.of(), ctx).getData();
+    }
     private void seedProject(String id, String code, String status, LocalDate endDate) {
         IEntityDao<ErpPrjProject> dao = daoProvider.daoFor(ErpPrjProject.class);
         ErpPrjProject p = dao.newEntity();

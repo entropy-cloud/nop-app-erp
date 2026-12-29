@@ -6,12 +6,15 @@ import app.erp.mfg.dao.entity.ErpMfgWorkOrder;
 import app.erp.mfg.service.ErpMfgConstants;
 import app.erp.common.org.ErpOrgContext;
 import io.nop.api.core.annotations.autotest.NopTestConfig;
+import io.nop.api.core.beans.ApiRequest;
+import io.nop.api.core.beans.ApiResponse;
 import io.nop.api.core.annotations.core.OptionalBoolean;
 import io.nop.api.core.time.CoreMetrics;
 import io.nop.autotest.junit.JunitAutoTestCase;
 import io.nop.core.context.IServiceContext;
 import io.nop.core.context.ServiceContextImpl;
 import io.nop.dao.api.IDaoProvider;
+import io.nop.graphql.core.engine.IGraphQLEngine;
 import io.nop.dao.api.IEntityDao;
 import io.nop.orm.IOrmTemplate;
 import jakarta.inject.Inject;
@@ -25,6 +28,7 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;
 
+import static io.nop.graphql.core.ast.GraphQLOperationType.query;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -49,11 +53,11 @@ public class TestErpMfgDashboard extends JunitAutoTestCase {
     @Inject
     IOrmTemplate ormTemplate;
     @Inject
-    ErpMfgDashboardBizModel dashboardBiz;
+    IGraphQLEngine graphQLEngine;
 
     @Test
     public void testKpiEmptyDatasetReturnsZeros() {
-        Map<String, Object> kpi = dashboardBiz.getDashboardKpi(null, null, CTX);
+        Map<String, Object> kpi = rpcMap("ErpMfgDashboard__getDashboardKpi", Map.of());
         assertEquals(0L, kpi.get("inProcessCount"));
         assertEquals(0, ((BigDecimal) kpi.get("periodCompletedQty")).compareTo(BigDecimal.ZERO));
         assertEquals(0L, kpi.get("stockPartialCount"));
@@ -81,7 +85,7 @@ public class TestErpMfgDashboard extends JunitAutoTestCase {
                     new BigDecimal("999"), today.minusMonths(2), today.minusMonths(3));
         });
 
-        Map<String, Object> kpi = dashboardBiz.getDashboardKpi(null, null, CTX);
+        Map<String, Object> kpi = rpcMap("ErpMfgDashboard__getDashboardKpi", Map.of());
         // 在制 2 个
         assertEquals(2L, kpi.get("inProcessCount"));
         // 本期完工量 100+200=300（106 不在本期）
@@ -102,7 +106,7 @@ public class TestErpMfgDashboard extends JunitAutoTestCase {
             seedWorkOrder("112", ErpMfgConstants.WORK_ORDER_STATUS_IN_PROCESS, null, null, null);
             seedWorkOrder("113", ErpMfgConstants.WORK_ORDER_STATUS_COMPLETED, null, null, null);
         });
-        List<Map<String, Object>> dist = dashboardBiz.getWorkOrderStatusDistribution(CTX);
+        List<Map<String, Object>> dist = rpcList("ErpMfgDashboard__getWorkOrderStatusDistribution", Map.of());
         assertEquals(2, dist.size(), "2 种状态");
         assertEquals(ErpMfgConstants.WORK_ORDER_STATUS_IN_PROCESS, dist.get(0).get("status"));
         assertEquals(2L, dist.get(0).get("count"));
@@ -117,7 +121,7 @@ public class TestErpMfgDashboard extends JunitAutoTestCase {
             seedWorkOrder("122", ErpMfgConstants.WORK_ORDER_STATUS_COMPLETED,
                     new BigDecimal("70"), today.minusMonths(1), today.minusMonths(2));
         });
-        List<Map<String, Object>> trend = dashboardBiz.getDashboardTrend(2, CTX);
+        List<Map<String, Object>> trend = rpcList("ErpMfgDashboard__getDashboardTrend", Map.of("months", 2));
         assertEquals(2, trend.size());
         BigDecimal total = BigDecimal.ZERO;
         for (Map<String, Object> row : trend) {
@@ -138,7 +142,7 @@ public class TestErpMfgDashboard extends JunitAutoTestCase {
             // W3: plannedEndDate 未来, IN_PROCESS → 不触发（未到期）
             seedWorkOrder("133", ErpMfgConstants.WORK_ORDER_STATUS_IN_PROCESS, null, null, future);
         });
-        List<Map<String, Object>> alerts = dashboardBiz.findDelayedWorkOrderAlert(CTX);
+        List<Map<String, Object>> alerts = rpcList("ErpMfgDashboard__findDelayedWorkOrderAlert", Map.of());
         assertEquals(1, alerts.size(), "仅 W1 延期");
         assertEquals("131", alerts.get(0).get("workOrderId"));
         assertEquals(10L, alerts.get(0).get("overdueDays"));
@@ -160,19 +164,43 @@ public class TestErpMfgDashboard extends JunitAutoTestCase {
 
         IServiceContext ctxB = new ServiceContextImpl();
         ErpOrgContext.setCurrentOrgId(ctxB, "2");
-        Map<String, Object> kpiB = dashboardBiz.getDashboardKpi(null, null, ctxB);
+        Map<String, Object> kpiB = rpcMapCtx("ErpMfgDashboard__getDashboardKpi", ctxB);
         assertEquals(1L, kpiB.get("inProcessCount"), "org B 视角在制 = 自身 1（org A 的 141 不可见）");
         assertEquals(0L, kpiB.get("stockPartialCount"), "org B 视角齐套待产 = 0（142 属 org A）");
 
         IServiceContext ctxA = new ServiceContextImpl();
         ErpOrgContext.setCurrentOrgId(ctxA, "1");
-        Map<String, Object> kpiA = dashboardBiz.getDashboardKpi(null, null, ctxA);
+        Map<String, Object> kpiA = rpcMapCtx("ErpMfgDashboard__getDashboardKpi", ctxA);
         assertEquals(1L, kpiA.get("inProcessCount"), "org A 视角在制 = 自身 1（143 不计入）");
         assertEquals(1L, kpiA.get("stockPartialCount"), "org A 视角齐套待产 = 1");
     }
 
     // ---------- helpers ----------
 
+    // ---------- 引擎通道（合规：BizModel 方法经 IGraphQLEngine 调用；断言业务语义不变） ----------
+
+    private ApiResponse<?> executeRpc(String action, Map<String, Object> data) {
+        return graphQLEngine.executeRpc(graphQLEngine.newRpcContext(query, action, ApiRequest.build(data)));
+    }
+
+    private ApiResponse<?> executeRpcCtx(String action, Map<String, Object> data, IServiceContext ctx) {
+        return graphQLEngine.executeRpc(graphQLEngine.newRpcContext(query, action, ApiRequest.build(data), ctx));
+    }
+
+    @SuppressWarnings("unchecked")
+    private Map<String, Object> rpcMap(String action, Map<String, Object> args) {
+        return (Map<String, Object>) executeRpc(action, args).getData();
+    }
+
+    @SuppressWarnings("unchecked")
+    private List<Map<String, Object>> rpcList(String action, Map<String, Object> args) {
+        return (List<Map<String, Object>>) executeRpc(action, args).getData();
+    }
+
+    @SuppressWarnings("unchecked")
+    private Map<String, Object> rpcMapCtx(String action, IServiceContext ctx) {
+        return (Map<String, Object>) executeRpcCtx(action, Map.of(), ctx).getData();
+    }
     private void seedWorkOrder(String id, String docStatus, BigDecimal completedQty,
                                LocalDate actualEndDate, LocalDate plannedEndDate) {
         seedWorkOrderInOrg(id, docStatus, "1", completedQty, actualEndDate, plannedEndDate);

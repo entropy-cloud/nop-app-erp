@@ -7,6 +7,8 @@ import app.erp.md.dao.entity.ErpMdMaterial;
 import app.erp.md.dao.entity.ErpMdMaterialSku;
 import app.erp.md.dao.entity.ErpMdPartner;
 import io.nop.api.core.annotations.autotest.NopTestConfig;
+import io.nop.api.core.beans.ApiRequest;
+import io.nop.api.core.beans.ApiResponse;
 import io.nop.api.core.annotations.core.OptionalBoolean;
 import io.nop.api.core.auth.IUserContext;
 import io.nop.api.core.beans.WebContentBean;
@@ -14,6 +16,8 @@ import io.nop.api.core.exceptions.NopException;
 import io.nop.auth.core.login.UserContextImpl;
 import io.nop.autotest.junit.JunitAutoTestCase;
 import io.nop.dao.api.IDaoProvider;
+import app.erp.md.service.report.ErpMdReportBizModel;
+import io.nop.graphql.core.engine.IGraphQLEngine;
 import io.nop.dao.api.IEntityDao;
 import io.nop.orm.IOrmTemplate;
 import jakarta.inject.Inject;
@@ -24,8 +28,10 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
+import static io.nop.graphql.core.ast.GraphQLOperationType.query;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -47,7 +53,10 @@ public class TestErpMdReportRendering extends JunitAutoTestCase {
     private static final io.nop.core.context.IServiceContext CTX = new io.nop.core.context.ServiceContextImpl();
 
     @Inject
-    ErpMdReportBizModel reportBiz;
+    IGraphQLEngine graphQLEngine;
+    // R3 处置：download 返回 WebContentBean（二进制产物契约），不经 GraphQL 序列化通道表达，保留直调；断言语义不变
+    @Inject
+    app.erp.md.service.report.ErpMdReportBizModel reportBiz;
     @Inject
     IDaoProvider daoProvider;
     @Inject
@@ -70,7 +79,7 @@ public class TestErpMdReportRendering extends JunitAutoTestCase {
     @Test
     public void testMaterialPriceListRenderHtml() {
         seedMaterialBaseline();
-        String html = reportBiz.renderHtml("material-price-list", null, CTX);
+        String html = rpcHtml("ErpMdReport__renderHtml", "material-price-list", null);
         assertNotNull(html, "renderHtml 非空");
         assertFalse(html.trim().isEmpty(), "renderHtml 文本非空");
         assertTrue(html.contains("MAT-MD-RPT"), "renderHtml 含物料编码");
@@ -96,7 +105,7 @@ public class TestErpMdReportRendering extends JunitAutoTestCase {
         seedMaterialBaseline();
         // 读取面脱敏（plan 2026-08-25-1956-1）：明文断言改在授权角色（采购员，PRICE_ROLES 同源）上下文运行（兼作正向 Proof）
         loginAs(MaskHelper.ROLE_PURCHASER);
-        List<Map<String, Object>> ds = reportBiz.buildMaterialPriceListDataset(null);
+        List<Map<String, Object>> ds = rpcList("ErpMdReport__materialPriceListData", Map.of());
         assertFalse(ds.isEmpty(), "物料价格清单数据集非空");
         Map<String, Object> row = ds.get(0);
         // 默认 SKU 四档价格：100/200/180/220
@@ -106,7 +115,7 @@ public class TestErpMdReportRendering extends JunitAutoTestCase {
         assertEquals(0, bd("220").compareTo(toBd(row.get("retailPrice"))), "retailPrice=220");
         // 无用户上下文 fail-closed：四价格列 null（数值零泄漏）
         IUserContext.set(null);
-        List<Map<String, Object>> masked = reportBiz.buildMaterialPriceListDataset(null);
+        List<Map<String, Object>> masked = rpcList("ErpMdReport__materialPriceListData", Map.of());
         assertFalse(masked.isEmpty(), "fail-closed 数据集仍非空（行结构保持）");
         Map<String, Object> maskedRow = masked.get(0);
         assertNull(maskedRow.get("purchasePrice"), "无上下文 purchasePrice=null");
@@ -117,7 +126,7 @@ public class TestErpMdReportRendering extends JunitAutoTestCase {
 
     @Test
     public void testMaterialPriceListEmptyDatasetNoError() {
-        List<Map<String, Object>> ds = reportBiz.buildMaterialPriceListDataset(null);
+        List<Map<String, Object>> ds = rpcList("ErpMdReport__materialPriceListData", Map.of());
         assertNotNull(ds, "空数据集不报错");
         assertTrue(ds.isEmpty(), "无物料记录 → 空列表");
     }
@@ -127,7 +136,7 @@ public class TestErpMdReportRendering extends JunitAutoTestCase {
     @Test
     public void testPartnerListRenderHtml() {
         seedPartnerBaseline();
-        String html = reportBiz.renderHtml("partner-list", null, CTX);
+        String html = rpcHtml("ErpMdReport__renderHtml", "partner-list", null);
         assertNotNull(html, "renderHtml 非空");
         assertFalse(html.trim().isEmpty(), "renderHtml 文本非空");
         assertTrue(html.contains("P-MD-RPT"), "renderHtml 含往来单位编码");
@@ -150,7 +159,7 @@ public class TestErpMdReportRendering extends JunitAutoTestCase {
     @Test
     public void testPartnerListDataset() {
         seedPartnerBaseline();
-        List<Map<String, Object>> ds = reportBiz.buildPartnerListDataset(null);
+        List<Map<String, Object>> ds = rpcList("ErpMdReport__partnerListData", Map.of());
         assertFalse(ds.isEmpty(), "往来单位清单数据集非空");
         boolean hasCustomer = false;
         for (Map<String, Object> row : ds) {
@@ -164,7 +173,7 @@ public class TestErpMdReportRendering extends JunitAutoTestCase {
 
     @Test
     public void testPartnerListEmptyDatasetNoError() {
-        List<Map<String, Object>> ds = reportBiz.buildPartnerListDataset(null);
+        List<Map<String, Object>> ds = rpcList("ErpMdReport__partnerListData", Map.of());
         assertNotNull(ds, "空数据集不报错");
         assertTrue(ds.isEmpty(), "无往来单位记录 → 空列表");
     }
@@ -173,12 +182,10 @@ public class TestErpMdReportRendering extends JunitAutoTestCase {
 
     @Test
     public void testPathInjectionRejected() {
-        assertThrows(NopException.class,
-                () -> reportBiz.renderHtml("../etc/passwd", null, CTX),
-                "非法 reportName（含 ../）抛 NopException");
-        assertThrows(NopException.class,
-                () -> reportBiz.renderHtml(null, null, CTX),
-                "空 reportName 抛 NopException");
+        ApiResponse<?> resp = executeRpc("ErpMdReport__renderHtml", renderArgs("../etc/passwd", null));
+        assertNotEquals(0, resp.getStatus(), "非法 reportName（含 ../）抛 NopException");
+        resp = executeRpc("ErpMdReport__renderHtml", renderArgs(null, null));
+        assertNotEquals(0, resp.getStatus(), "空 reportName 抛 NopException");
         seedMaterialBaseline();
         assertThrows(NopException.class,
                 () -> reportBiz.download("material-price-list", "exe", null, CTX),
@@ -187,6 +194,28 @@ public class TestErpMdReportRendering extends JunitAutoTestCase {
 
     // ===================== 数据准备 =====================
 
+    // ---------- 引擎通道（合规：BizModel 方法经 IGraphQLEngine 调用；断言业务语义不变） ----------
+
+    private ApiResponse<?> executeRpc(String action, Map<String, Object> data) {
+        return graphQLEngine.executeRpc(graphQLEngine.newRpcContext(query, action, ApiRequest.build(data)));
+    }
+
+    private Map<String, Object> renderArgs(String reportName, Map<String, Object> data) {
+        Map<String, Object> m = new java.util.LinkedHashMap<>();
+        m.put("reportName", reportName);
+        if (data != null) m.put("data", data);
+        return m;
+    }
+
+    private String rpcHtml(String action, String reportName, Map<String, Object> data) {
+        return (String) executeRpc(action, renderArgs(reportName, data)).getData();
+    }
+
+
+    @SuppressWarnings("unchecked")
+    private List<Map<String, Object>> rpcList(String action, Map<String, Object> args) {
+        return (List<Map<String, Object>>) executeRpc(action, args).getData();
+    }
     private void seedMaterialBaseline() {
         ormTemplate.runInSession(() -> {
             Long matId = 8001L;

@@ -10,6 +10,8 @@ import app.erp.mnt.dao.entity.ErpMntSchedule;
 import app.erp.mnt.dao.entity.ErpMntVisit;
 import app.erp.mnt.service.ErpMntConstants;
 import io.nop.api.core.annotations.autotest.NopTestConfig;
+import io.nop.api.core.beans.ApiRequest;
+import io.nop.api.core.beans.ApiResponse;
 import io.nop.api.core.annotations.core.OptionalBoolean;
 import io.nop.api.core.config.AppConfig;
 import io.nop.api.core.time.CoreMetrics;
@@ -17,6 +19,7 @@ import io.nop.autotest.junit.JunitAutoTestCase;
 import io.nop.core.context.IServiceContext;
 import io.nop.core.context.ServiceContextImpl;
 import io.nop.dao.api.IDaoProvider;
+import io.nop.graphql.core.engine.IGraphQLEngine;
 import io.nop.dao.api.IEntityDao;
 import io.nop.orm.IOrmTemplate;
 import jakarta.inject.Inject;
@@ -31,6 +34,7 @@ import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Map;
 
+import static io.nop.graphql.core.ast.GraphQLOperationType.query;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -55,11 +59,11 @@ public class TestErpMntDashboard extends JunitAutoTestCase {
     @Inject
     IOrmTemplate ormTemplate;
     @Inject
-    ErpMntDashboardBizModel dashboardBiz;
+    IGraphQLEngine graphQLEngine;
 
     @Test
     public void testKpiEmptyDatasetReturnsZeros() {
-        Map<String, Object> kpi = dashboardBiz.getDashboardKpi(null, null, CTX);
+        Map<String, Object> kpi = rpcMap("ErpMntDashboard__getDashboardKpi", Map.of());
         assertEquals(0L, kpi.get("equipmentTotal"));
         assertEquals(0L, kpi.get("runningCount"));
         assertEquals(0L, kpi.get("openRequestCount"));
@@ -82,7 +86,7 @@ public class TestErpMntDashboard extends JunitAutoTestCase {
             seedVisit("302", "102", today.minusMonths(2), ErpMntDaoConstants.VISIT_STATUS_COMPLETED);
         });
 
-        Map<String, Object> kpi = dashboardBiz.getDashboardKpi(null, null, CTX);
+        Map<String, Object> kpi = rpcMap("ErpMntDashboard__getDashboardKpi", Map.of());
         // 设备总数 2（不含 DECOMMISSIONED）
         assertEquals(2L, kpi.get("equipmentTotal"));
         // 运行中 1
@@ -100,7 +104,7 @@ public class TestErpMntDashboard extends JunitAutoTestCase {
             seedEquipment("112", "R2", ErpMntDaoConstants.EQUIPMENT_STATUS_RUNNING);
             seedEquipment("113", "I1", ErpMntDaoConstants.EQUIPMENT_STATUS_IDLE);
         });
-        List<Map<String, Object>> dist = dashboardBiz.getEquipmentStatusDistribution(CTX);
+        List<Map<String, Object>> dist = rpcList("ErpMntDashboard__getEquipmentStatusDistribution", Map.of());
         assertEquals(2, dist.size());
         assertEquals(ErpMntDaoConstants.EQUIPMENT_STATUS_RUNNING, dist.get(0).get("status"));
         assertEquals(2L, dist.get(0).get("count"));
@@ -119,7 +123,7 @@ public class TestErpMntDashboard extends JunitAutoTestCase {
             seedEquipment("123", "RUN-C", ErpMntDaoConstants.EQUIPMENT_STATUS_RUNNING);
             seedDowntimeEntry("203", "123", null);
         });
-        List<Map<String, Object>> alerts = dashboardBiz.findEquipmentDowntimeAlert(CTX);
+        List<Map<String, Object>> alerts = rpcList("ErpMntDashboard__findEquipmentDowntimeAlert", Map.of());
         assertEquals(1, alerts.size(), "仅设备 121 触发");
         assertEquals("121", alerts.get(0).get("equipmentId"));
     }
@@ -142,7 +146,7 @@ public class TestErpMntDashboard extends JunitAutoTestCase {
         AppConfig.getConfigProvider().assignConfigValue(
                 ErpMntConstants.CONFIG_DASH_MNT_MAINTENANCE_OVERDUE_DAYS,
                 String.valueOf(ErpMntConstants.DEFAULT_DASH_MNT_MAINTENANCE_OVERDUE_DAYS));
-        List<Map<String, Object>> alerts = dashboardBiz.findMaintenanceOverdueAlert(CTX);
+        List<Map<String, Object>> alerts = rpcList("ErpMntDashboard__findMaintenanceOverdueAlert", Map.of());
         assertEquals(1, alerts.size(), "仅计划 A 触发");
         assertEquals("301", alerts.get(0).get("scheduleId"));
         assertEquals(10L, alerts.get(0).get("overdueDays"));
@@ -150,6 +154,30 @@ public class TestErpMntDashboard extends JunitAutoTestCase {
 
     // ---------- helpers ----------
 
+    // ---------- 引擎通道（合规：BizModel 方法经 IGraphQLEngine 调用；断言业务语义不变） ----------
+
+    private ApiResponse<?> executeRpc(String action, Map<String, Object> data) {
+        return graphQLEngine.executeRpc(graphQLEngine.newRpcContext(query, action, ApiRequest.build(data)));
+    }
+
+    private ApiResponse<?> executeRpcCtx(String action, Map<String, Object> data, IServiceContext ctx) {
+        return graphQLEngine.executeRpc(graphQLEngine.newRpcContext(query, action, ApiRequest.build(data), ctx));
+    }
+
+    @SuppressWarnings("unchecked")
+    private Map<String, Object> rpcMap(String action, Map<String, Object> args) {
+        return (Map<String, Object>) executeRpc(action, args).getData();
+    }
+
+    @SuppressWarnings("unchecked")
+    private List<Map<String, Object>> rpcList(String action, Map<String, Object> args) {
+        return (List<Map<String, Object>>) executeRpc(action, args).getData();
+    }
+
+    @SuppressWarnings("unchecked")
+    private Map<String, Object> rpcMapCtx(String action, IServiceContext ctx) {
+        return (Map<String, Object>) executeRpcCtx(action, Map.of(), ctx).getData();
+    }
     private void seedEquipment(String id, String code, String status) {
         IEntityDao<ErpMntEquipment> dao = daoProvider.daoFor(ErpMntEquipment.class);
         ErpMntEquipment e = dao.newEntity();
