@@ -199,7 +199,7 @@ public class ErpCsEntitlementBizModel extends AbstractErpCrudBizModel<ErpCsEntit
      * config-gated 由调用方（ErpCsTicketBizModel）控制是否调用本方法。
      */
     @Override
-    public ErpCsEntitlement matchForCustomer(String customerIdAsPartnerId) {
+    public ErpCsEntitlement matchForCustomer(@Name("customerIdAsPartnerId") String customerIdAsPartnerId, IServiceContext context) {
         LocalDate now = CoreMetrics.currentDateTime().toLocalDate();
         return EntitlementMatcher.match(customerIdAsPartnerId, now, this::loadActiveByPartner);
     }

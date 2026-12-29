@@ -39,7 +39,7 @@ public class TestErpBarcodeDeliveryResolve extends ErpIntegrationTestCase {
 
         // 2. 反射直查分支（Class.forName app.erp.sal.dao.entity.ErpSalDelivery 在聚合 classpath 命中）
         ErpInvBarcodeBizModel biz = BeanContainer.getBeanByType(ErpInvBarcodeBizModel.class);
-        Map<String, Object> r = biz.resolveBarcode("BAR-DLV-001", null);
+        Map<String, Object> r = biz.resolveBarcode("BAR-DLV-001", null, null);
 
         assertNotNull(r, "Delivery 单号应可解析");
         assertEquals("SAL_DELIVERY", r.get("refType"));

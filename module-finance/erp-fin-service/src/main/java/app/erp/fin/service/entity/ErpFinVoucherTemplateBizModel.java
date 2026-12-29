@@ -8,6 +8,7 @@ import io.nop.api.core.annotations.biz.BizModel;
 import io.nop.api.core.annotations.biz.BizMutation;
 import io.nop.api.core.annotations.core.Name;
 import io.nop.biz.crud.CrudBizModel;
+import io.nop.core.context.IServiceContext;
 import app.erp.common.service.AbstractErpCrudBizModel;
 
 import jakarta.inject.Inject;
@@ -30,9 +31,7 @@ public class ErpFinVoucherTemplateBizModel extends AbstractErpCrudBizModel<ErpFi
      * 仅用于前端预览，不触碰过账引擎。
      */
     @BizMutation
-    public List<Map<String, Object>> renderTemplate(
-            @Name("businessType") String businessType,
-            @Name("context") Map<String, Object> context) {
+    public List<Map<String, Object>> renderTemplate(@Name("businessType") String businessType, @Name("context") Map<String, Object> context, IServiceContext bizCtx) {
         return renderTemplateProcessor.renderTemplate(businessType, context);
     }
 }

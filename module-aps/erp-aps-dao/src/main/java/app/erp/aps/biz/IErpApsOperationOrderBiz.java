@@ -117,7 +117,7 @@ public interface IErpApsOperationOrderBiz extends ICrudBiz<ErpApsOperationOrder>
      * 最早可交付日期（ATP/CTP）：ATP 充足立即承诺，否则影子模拟最早完工。
      */
     @BizQuery
-    LocalDateTime earliestCompletionDate(@Name("materialId") String materialId, @Name("qty") BigDecimal qty);
+    LocalDateTime earliestCompletionDate(@Name("materialId") String materialId, @Name("qty") BigDecimal qty, IServiceContext context);
 
     /**
      * 期望交期可行性检查（CTP）：返回 {@link CtpResult}。
@@ -125,7 +125,8 @@ public interface IErpApsOperationOrderBiz extends ICrudBiz<ErpApsOperationOrder>
     @BizQuery
     CtpResult checkFeasibility(@Name("materialId") String materialId,
                                @Name("qty") BigDecimal qty,
-                               @Name("desiredDate") LocalDateTime desiredDate);
+                               @Name("desiredDate") LocalDateTime desiredDate,
+                               IServiceContext context);
 
     /**
      * 启动工序工单：PLANNED→IN_PROGRESS。

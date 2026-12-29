@@ -93,7 +93,7 @@ public class ErpCsTicketMatchAndAttachSlaProcessor {
         if (ticket.getCatalogItemId() != null) {
             return null;
         }
-        ErpCsEntitlement matched = entitlementBiz.matchForCustomer(ticket.getCustomerId());
+        ErpCsEntitlement matched = entitlementBiz.matchForCustomer(ticket.getCustomerId(), context);
         if (matched == null) {
             if (!ErpCsConfigs.isAllowNoEntitlement()) {
                 throw new NopException(ErpCsErrors.ERR_ENTITLEMENT_NONE_ACTIVE)

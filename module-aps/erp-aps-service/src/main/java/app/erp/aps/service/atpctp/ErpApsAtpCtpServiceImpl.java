@@ -18,6 +18,7 @@ import io.nop.api.core.annotations.biz.BizModel;
 import io.nop.api.core.beans.query.QueryBean;
 import io.nop.api.core.config.AppConfig;
 import io.nop.api.core.time.CoreMetrics;
+import io.nop.core.context.IServiceContext;
 import io.nop.dao.api.IDaoProvider;
 import io.nop.dao.api.IEntityDao;
 import jakarta.inject.Inject;
@@ -50,7 +51,7 @@ public class ErpApsAtpCtpServiceImpl implements IErpApsAtpCtpService {
     IDaoProvider daoProvider;
 
     @Override
-    public LocalDateTime earliestCompletionDate(String materialId, BigDecimal qty) {
+    public LocalDateTime earliestCompletionDate(String materialId, BigDecimal qty, IServiceContext context) {
         if (atpAvailable(materialId, qty)) {
             return CoreMetrics.currentDateTime();
         }
@@ -59,7 +60,7 @@ public class ErpApsAtpCtpServiceImpl implements IErpApsAtpCtpService {
     }
 
     @Override
-    public CtpResult checkFeasibility(String materialId, BigDecimal qty, LocalDateTime desiredDate) {
+    public CtpResult checkFeasibility(String materialId, BigDecimal qty, LocalDateTime desiredDate, IServiceContext context) {
         if (atpAvailable(materialId, qty)) {
             CtpResult ok = new CtpResult();
             ok.setFeasible(true);

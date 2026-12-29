@@ -227,16 +227,17 @@ public class ErpApsOperationOrderBizModel extends AbstractErpCrudBizModel<ErpAps
 
     @Override
     @BizQuery
-    public LocalDateTime earliestCompletionDate(@Name("materialId") String materialId, @Name("qty") BigDecimal qty) {
-        return atpCtpService.earliestCompletionDate(materialId, qty);
+    public LocalDateTime earliestCompletionDate(@Name("materialId") String materialId, @Name("qty") BigDecimal qty, IServiceContext context) {
+        return atpCtpService.earliestCompletionDate(materialId, qty, context);
     }
 
     @Override
     @BizQuery
     public CtpResult checkFeasibility(@Name("materialId") String materialId,
                                       @Name("qty") BigDecimal qty,
-                                      @Name("desiredDate") LocalDateTime desiredDate) {
-        return atpCtpService.checkFeasibility(materialId, qty, desiredDate);
+                                      @Name("desiredDate") LocalDateTime desiredDate,
+                                      IServiceContext context) {
+        return atpCtpService.checkFeasibility(materialId, qty, desiredDate, context);
     }
 
     @Override

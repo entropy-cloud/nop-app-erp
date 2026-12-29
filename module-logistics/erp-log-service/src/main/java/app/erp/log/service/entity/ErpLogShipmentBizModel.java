@@ -112,7 +112,7 @@ public class ErpLogShipmentBizModel extends AbstractErpCrudBizModel<ErpLogShipme
      */
     @Override
     @BizMutation
-    public ErpLogShipment save(java.util.Map<String, Object> data, IServiceContext context) {
+    public ErpLogShipment save(@Name("data") java.util.Map<String, Object> data, IServiceContext context) {
         return saveProcessor.save(super.save(data, context));
     }
 

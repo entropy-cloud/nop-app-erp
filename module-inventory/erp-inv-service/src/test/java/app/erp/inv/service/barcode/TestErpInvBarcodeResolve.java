@@ -59,7 +59,7 @@ public class TestErpInvBarcodeResolve extends JunitAutoTestCase {
         receive.setBusinessDate(java.time.LocalDate.of(2026, 10, 1));
         receive.setDocStatus("DRAFT");
         daoProvider.daoFor(ErpPurReceive.class).saveEntity(receive);
-        Map<String, Object> r = barcodeBizModel.resolveBarcode("BAR-RCV-001", null);
+        Map<String, Object> r = barcodeBizModel.resolveBarcode("BAR-RCV-001", null, null);
         assertEquals("PUR_RECEIVE", r.get("refType"));
         assertEquals("BAR-RCV-001", r.get("refCode"));
     }
@@ -76,7 +76,7 @@ public class TestErpInvBarcodeResolve extends JunitAutoTestCase {
         issue.setBusinessDate(java.time.LocalDate.of(2026, 10, 1));
         issue.setDocStatus("DRAFT");
         daoProvider.daoFor(ErpMfgMaterialIssue.class).saveEntity(issue);
-        Map<String, Object> r = barcodeBizModel.resolveBarcode("BAR-ISS-001", null);
+        Map<String, Object> r = barcodeBizModel.resolveBarcode("BAR-ISS-001", null, null);
         assertEquals("MFG_MATERIAL_ISSUE", r.get("refType"));
     }
 
@@ -106,7 +106,7 @@ public class TestErpInvBarcodeResolve extends JunitAutoTestCase {
         daoProvider.daoFor(ErpInvStockTake.class).saveEntity(take);
 
         // 门控默认 true：STOCK_TAKE 分支必须带 locationCode（专项门控测试见 testStockTakeRequiresLocationWhenGateOn）
-        Map<String, Object> r = barcodeBizModel.resolveBarcode("BAR-TAKE-001", "BAR-TAKE-LOC");
+        Map<String, Object> r = barcodeBizModel.resolveBarcode("BAR-TAKE-001", "BAR-TAKE-LOC", null);
         assertEquals("STOCK_TAKE", r.get("refType"));
         @SuppressWarnings("unchecked")
         Map<String, Object> location = (Map<String, Object>) r.get("location");
@@ -130,7 +130,7 @@ public class TestErpInvBarcodeResolve extends JunitAutoTestCase {
         daoProvider.daoFor(ErpInvStockTake.class).saveEntity(take);
         // 默认 pda-require-location-scan=true：STOCK_TAKE 分支缺 locationCode 抛门控错
         NopException e = assertThrows(NopException.class,
-                () -> barcodeBizModel.resolveBarcode("BAR-TAKE-LOC", null));
+                () -> barcodeBizModel.resolveBarcode("BAR-TAKE-LOC", null, null));
         assertTrue(String.valueOf(e.getMessage()).contains("库位"));
     }
 
@@ -143,7 +143,7 @@ public class TestErpInvBarcodeResolve extends JunitAutoTestCase {
         daoProvider.daoFor(ErpMdLocation.class).saveEntity(loc);
         ormTemplate.flushSession();
         System.out.println("[probe-early] locId=" + loc.getId());
-        Map<String, Object> r = barcodeBizModel.resolveBarcode("NO-SUCH-DOC", "BAR-LOC-001");
+        Map<String, Object> r = barcodeBizModel.resolveBarcode("NO-SUCH-DOC", "BAR-LOC-001", null);
         assertEquals("LOCATION", r.get("type"));
         assertEquals("BAR-LOC-001", r.get("refCode"));
     }
@@ -176,7 +176,7 @@ public class TestErpInvBarcodeResolve extends JunitAutoTestCase {
             daoProvider.daoFor(ErpMdMaterialSku.class).saveEntity(sku);
         });
 
-        Map<String, Object> r = barcodeBizModel.resolveBarcode(barcode, null);
+        Map<String, Object> r = barcodeBizModel.resolveBarcode(barcode, null, null);
         org.junit.jupiter.api.Assertions.assertEquals("SKU", r.get("type"));
         @SuppressWarnings("unchecked")
         Map<String, Object> skuInfo = (Map<String, Object>) r.get("skuInfo");
@@ -186,6 +186,6 @@ public class TestErpInvBarcodeResolve extends JunitAutoTestCase {
     @Test
     public void testUnresolvedBarcodeThrows() {
         assertThrows(NopException.class,
-                () -> barcodeBizModel.resolveBarcode("NO-SUCH-BARCODE-XYZ-000", null));
+                () -> barcodeBizModel.resolveBarcode("NO-SUCH-BARCODE-XYZ-000", null, null));
     }
 }

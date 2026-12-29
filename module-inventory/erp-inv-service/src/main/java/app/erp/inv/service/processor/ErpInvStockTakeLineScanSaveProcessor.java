@@ -3,10 +3,15 @@ package app.erp.inv.service.processor;
 import app.erp.inv.dao.entity.ErpInvStockBalance;
 import app.erp.inv.dao.entity.ErpInvStockTake;
 import app.erp.inv.dao.entity.ErpInvStockTakeLine;
+import app.erp.inv.biz.IErpInvStockBalanceBiz;
+import app.erp.inv.biz.IErpInvStockTakeBiz;
+import app.erp.inv.biz.IErpInvStockTakeLineBiz;
 import app.erp.inv.service.ErpInvConstants;
 import app.erp.inv.service.ErpInvErrors;
 import app.erp.md.dao.entity.ErpMdLocation;
 import app.erp.md.dao.entity.ErpMdMaterialSku;
+import app.erp.md.biz.IErpMdLocationBiz;
+import app.erp.md.biz.IErpMdMaterialSkuBiz;
 import io.nop.api.core.beans.query.QueryBean;
 import io.nop.api.core.config.AppConfig;
 import io.nop.api.core.annotations.core.Name;
@@ -60,6 +65,21 @@ public class ErpInvStockTakeLineScanSaveProcessor {
     @Inject
     IDaoProvider daoProvider;
 
+    @Inject
+    IErpInvStockTakeBiz stockTakeBiz;
+
+    @Inject
+    IErpMdMaterialSkuBiz materialSkuBiz;
+
+    @Inject
+    IErpMdLocationBiz mdLocationBiz;
+
+    @Inject
+    IErpInvStockBalanceBiz stockBalanceBiz;
+
+    @Inject
+    IErpInvStockTakeLineBiz stockTakeLineBiz;
+
     public ErpInvStockTakeLine scanSave(@Name("takeId") String takeId,
                                         @Name("takeCode") String takeCode,
                                         @Name("skuBarcode") String skuBarcode,
@@ -80,7 +100,7 @@ public class ErpInvStockTakeLineScanSaveProcessor {
         if (takeId != null && !takeId.isEmpty()) {
             take = daoFor(ErpInvStockTake.class).getEntityById(takeId);
         } else if (takeCode != null && !takeCode.isEmpty()) {
-            ErpInvStockTake codeExample = new ErpInvStockTake();
+            ErpInvStockTake codeExample = stockTakeBiz.newEntity();
             codeExample.setCode(takeCode);
             take = daoFor(ErpInvStockTake.class).findFirstByExample(codeExample);
         }
@@ -96,7 +116,7 @@ public class ErpInvStockTakeLineScanSaveProcessor {
                     .param(ARG_LOCATION_CODE, locationCode);
         }
 
-        ErpMdMaterialSku skuExample = new ErpMdMaterialSku();
+        ErpMdMaterialSku skuExample = materialSkuBiz.newEntity();
         skuExample.setBarcode(skuBarcode);
         ErpMdMaterialSku sku = daoFor(ErpMdMaterialSku.class).findFirstByExample(skuExample);
         if (sku == null) {
@@ -106,7 +126,7 @@ public class ErpInvStockTakeLineScanSaveProcessor {
 
         ErpMdLocation location = null;
         if (locationCode != null && !locationCode.isEmpty()) {
-            ErpMdLocation locExample = new ErpMdLocation();
+            ErpMdLocation locExample = mdLocationBiz.newEntity();
             locExample.setCode(locationCode);
             location = daoFor(ErpMdLocation.class).findFirstByExample(locExample);
             if (location == null) {
@@ -123,7 +143,7 @@ public class ErpInvStockTakeLineScanSaveProcessor {
         }
 
         // bookQuantity：StockBalance 落行时点快照（仓库+SKU[+库位]），无余额行=账面 0（全量盘点口径）
-        ErpInvStockBalance balExample = new ErpInvStockBalance();
+        ErpInvStockBalance balExample = stockBalanceBiz.newEntity();
         balExample.setWarehouseId(take.getWarehouseId());
         balExample.setSkuId(sku.getId());
         if (location != null)
@@ -132,7 +152,7 @@ public class ErpInvStockTakeLineScanSaveProcessor {
         BigDecimal bookQuantity = balance == null || balance.getTotalQuantity() == null
                 ? BigDecimal.ZERO : balance.getTotalQuantity();
 
-        ErpInvStockTakeLine line = new ErpInvStockTakeLine();
+        ErpInvStockTakeLine line = stockTakeLineBiz.newEntity();
         line.setTakeId(take.getId());
         line.setLineNo(nextLineNo(take.getId()));
         line.setSkuId(sku.getId());

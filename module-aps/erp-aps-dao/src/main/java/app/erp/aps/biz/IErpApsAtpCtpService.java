@@ -2,6 +2,7 @@ package app.erp.aps.biz;
 
 import io.nop.api.core.annotations.biz.BizQuery;
 import io.nop.api.core.annotations.core.Name;
+import io.nop.core.context.IServiceContext;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -22,7 +23,7 @@ public interface IErpApsAtpCtpService {
      * 最早可交付日期：ATP 充足返回当前时间（立即承诺）；不足触发 CTP 模拟。
      */
     @BizQuery
-    LocalDateTime earliestCompletionDate(@Name("materialId") String materialId, @Name("qty") java.math.BigDecimal qty);
+    LocalDateTime earliestCompletionDate(@Name("materialId") String materialId, @Name("qty") java.math.BigDecimal qty, IServiceContext context);
 
     /**
      * 检查期望交期是否可行：CTP 模拟，返回 {@link CtpResult}。
@@ -30,7 +31,8 @@ public interface IErpApsAtpCtpService {
     @BizQuery
     CtpResult checkFeasibility(@Name("materialId") String materialId,
                                @Name("qty") java.math.BigDecimal qty,
-                               @Name("desiredDate") LocalDateTime desiredDate);
+                               @Name("desiredDate") LocalDateTime desiredDate,
+                               IServiceContext context);
 
     /**
      * 模拟排程：返回模拟得出的各工序时间（用于展示承诺排程，不落库）。

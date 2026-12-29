@@ -92,7 +92,7 @@ public class ErpCsServiceCatalogItemCreateFromCatalogProcessor {
         if (customerId == null) {
             return null;
         }
-        ErpCsEntitlement matched = entitlementBiz.matchForCustomer(customerId);
+        ErpCsEntitlement matched = entitlementBiz.matchForCustomer(customerId, context);
         if (matched == null) {
             if (!ErpCsConfigs.isAllowNoEntitlement()) {
                 throw new NopException(ErpCsErrors.ERR_ENTITLEMENT_NONE_ACTIVE)

@@ -3,6 +3,7 @@ package app.erp.all.meta;
 import io.nop.api.core.annotations.biz.BizModel;
 import io.nop.api.core.annotations.biz.BizQuery;
 import io.nop.api.core.annotations.core.Name;
+import io.nop.core.context.IServiceContext;
 import jakarta.inject.Inject;
 
 import java.util.List;
@@ -34,7 +35,7 @@ public class ErpModuleMetaBizModel {
     }
 
     @BizQuery
-    public ModuleMetaBean getModule(@Name("moduleId") String moduleId) {
+    public ModuleMetaBean getModule(@Name("moduleId") String moduleId, IServiceContext context) {
         return moduleMetaReader.getModule(moduleId);
     }
 

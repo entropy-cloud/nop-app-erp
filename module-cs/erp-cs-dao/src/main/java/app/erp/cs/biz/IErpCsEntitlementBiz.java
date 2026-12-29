@@ -55,7 +55,9 @@ public interface IErpCsEntitlementBiz extends ICrudBiz<ErpCsEntitlement> {
     /**
      * 公开匹配入口：工单建单时调用，返回最优先的有效权益（或 null）。
      * config-gated 由调用方（ErpCsTicketBizModel）控制是否调用本方法。
-     * 此方法为内部业务调用（非 GraphQL 暴露），不加 @BizQuery/@BizMutation。
+     * 以 @BizQuery 暴露（checker STRUCT-07 契约面）；GraphQL schema 含 context 参数除外，
+     * 语义与既有内部调用一致（plan 2026-12-29-0700-erp-rule-checker-remediation D5）。
      */
-    ErpCsEntitlement matchForCustomer(String customerIdAsPartnerId);
+    @BizQuery
+    ErpCsEntitlement matchForCustomer(@Name("customerIdAsPartnerId") String customerIdAsPartnerId, IServiceContext context);
 }

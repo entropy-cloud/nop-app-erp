@@ -3,9 +3,12 @@ package app.erp.inv.service.barcode;
 import app.erp.inv.dao.entity.ErpInvStockTake;
 import app.erp.inv.service.ErpInvConstants;
 import app.erp.inv.service.ErpInvErrors;
+import app.erp.inv.biz.IErpInvStockTakeBiz;
 import app.erp.mfg.dao.entity.ErpMfgMaterialIssue;
 import app.erp.md.dao.entity.ErpMdLocation;
 import app.erp.md.dao.entity.ErpMdMaterialSku;
+import app.erp.md.biz.IErpMdLocationBiz;
+import app.erp.md.biz.IErpMdMaterialSkuBiz;
 import app.erp.pur.dao.entity.ErpPurReceive;
 import io.nop.api.core.annotations.biz.BizModel;
 import io.nop.api.core.annotations.biz.BizQuery;
@@ -17,6 +20,7 @@ import io.nop.api.core.exceptions.NopException;
 
 import io.nop.dao.api.IDaoProvider;
 import io.nop.dao.api.IEntityDao;
+import io.nop.core.context.IServiceContext;
 import jakarta.inject.Inject;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -60,10 +64,20 @@ public class ErpInvBarcodeBizModel {
     @Inject
     IDaoProvider daoProvider;
 
+    @Inject
+    IErpMdMaterialSkuBiz materialSkuBiz;
+
+    @Inject
+    IErpMdLocationBiz mdLocationBiz;
+
+    @Inject
+    IErpInvStockTakeBiz stockTakeBiz;
+
     @Description("条码解析路由：SKU/单据（收货单/领料单/盘点单/发货单）/库位")
     @BizQuery
     public Map<String, Object> resolveBarcode(@Name("code") @Description("条码值") String code,
-                                              @Name("locationCode") @Optional @Description("库位编码（pda-require-location-scan 时盘点解析必填）") String locationCode) {
+                                              @Name("locationCode") @Optional @Description("库位编码（pda-require-location-scan 时盘点解析必填）") String locationCode,
+                                              IServiceContext context) {
         if (!AppConfig.var(CONFIG_BARCODE_ENABLED, DEFAULT_BARCODE_ENABLED)) {
             throw new NopException(ERR_BARCODE_DISABLED);
         }
@@ -115,7 +129,7 @@ public class ErpInvBarcodeBizModel {
         // AGENTS.md I*Biz-first 规则偏离说明：IErpMdMaterialSkuBiz.findSkuByBarcode 为 @BizQuery，
         // Direct Java 调用缺 IServiceContext 会 NPE（getEvalScope）——同语义改走 barcode 列 example
         // 查询（唯一性由 erp-md.sku-barcode-unique 门控保证，与 md 域查重门控不同面）。
-        ErpMdMaterialSku skuExample = new ErpMdMaterialSku();
+        ErpMdMaterialSku skuExample = materialSkuBiz.newEntity();
         skuExample.setBarcode(code);
         ErpMdMaterialSku sku = daoProvider.daoFor(ErpMdMaterialSku.class).findFirstByExample(skuExample);
         if (sku == null)
@@ -137,7 +151,10 @@ public class ErpInvBarcodeBizModel {
     private Map<String, Object> resolveDocument(String code) {
         // 单据直查走 IDaoProvider example（AGENTS.md I*Biz-first 偏离说明：findPage 型查询
         // 经注入接口需 IServiceContext/GraphQL 层，Direct Java 面以 example 直查等价实现）
-        ErpPurReceive receiveExample = new ErpPurReceive();
+        // D4 偏离说明：pur/mfg 探针构造走 dao.newEntity()（同 orm_attach 通道）——I*Biz 代理 bean
+        // 位于 pur/mfg-service 模块，inv-service 单域测试 classpath 无（mfg-service→inventory-service
+        // DAG 反向，不可加依赖）；与成本模块既有 dao.newEntity() 惯例一致。
+        ErpPurReceive receiveExample = daoProvider.daoFor(ErpPurReceive.class).newEntity();
         receiveExample.setCode(code);
         ErpPurReceive receive = daoProvider.daoFor(ErpPurReceive.class).findFirstByExample(receiveExample);
         if (receive != null) {
@@ -145,13 +162,13 @@ public class ErpInvBarcodeBizModel {
             return doc("PUR_RECEIVE", receive.getId(), receive.getCode());
         }
         // 领料单（mfg dao 依赖在案）
-        ErpMfgMaterialIssue issueExample = new ErpMfgMaterialIssue();
+        ErpMfgMaterialIssue issueExample = daoProvider.daoFor(ErpMfgMaterialIssue.class).newEntity();
         issueExample.setCode(code);
         ErpMfgMaterialIssue issue = daoProvider.daoFor(ErpMfgMaterialIssue.class).findFirstByExample(issueExample);
         if (issue != null)
             return doc("MFG_MATERIAL_ISSUE", issue.getId(), issue.getCode());
         // 盘点单（同域）
-        ErpInvStockTake takeExample = new ErpInvStockTake();
+        ErpInvStockTake takeExample = stockTakeBiz.newEntity();
         takeExample.setCode(code);
         ErpInvStockTake take = daoProvider.daoFor(ErpInvStockTake.class).findFirstByExample(takeExample);
         if (take != null)
@@ -195,7 +212,7 @@ public class ErpInvBarcodeBizModel {
     }
 
     private Map<String, Object> resolveLocation(String locationCode) {
-        ErpMdLocation locExample = new ErpMdLocation();
+        ErpMdLocation locExample = mdLocationBiz.newEntity();
         locExample.setCode(locationCode);
         ErpMdLocation loc = daoProvider.daoFor(ErpMdLocation.class).findFirstByExample(locExample);
         if (loc == null)
