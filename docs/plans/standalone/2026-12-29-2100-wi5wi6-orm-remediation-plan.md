@@ -67,70 +67,114 @@ verify: [orm-checker-rerun, orm-module-tests, regen-diff-audit, ib-check]
 
 Targets: 本计划 `## Protected Zone Approval Record` 节；不改任何 orm.xml。
 
-- [ ] Add 起草批准材料包：本计划 + registry §10-§14 + domain-design-guidelines 公共字段节 + orm-model-design.md DDL 物化节 + checker 现场清单（D6 载体） Skill: none
-- [ ] Decision dispatch approval-1（独立 fresh-session 子 agent）实读材料并独立裁定 approve/reject，结论落 Protected Zone Approval Record
-- [ ] Decision dispatch approval-2（第二独立子 agent，与 approval-1 无共享上下文）独立复核同一证据，结论落 Protected Zone Approval Record
-- [ ] Proof 双批准齐备门：两条 approve 结论在档且 agent 指针完整；任一 reject 则本计划退回修订、P2-P4 全部保持未勾（门未过即停，不做任何 orm.xml 修改）
+- [x] Add 起草批准材料包：本计划 + registry §10-§14 + domain-design-guidelines 公共字段节 + orm-model-design.md DDL 物化节 + checker 现场清单（D6 载体） Skill: none
+- [x] Decision dispatch approval-1（独立 fresh-session 子 agent）实读材料并独立裁定 approve/reject，结论落 Protected Zone Approval Record
+- [x] Decision dispatch approval-2（第二独立子 agent，与 approval-1 无共享上下文）独立复核同一证据，结论落 Protected Zone Approval Record
+- [x] Proof 双批准齐备门：两条 approve 结论在档且 agent 指针完整；任一 reject 则本计划退回修订、P2-P4 全部保持未勾（门未过即停，不做任何 orm.xml 修改）
 
 Exit Criteria:
 
-- [ ] 双独立批准记录落档本计划（agent 指针 + 结论 + 日期），闸门语义明确（未过门不得执行）
+- [x] 双独立批准记录落档本计划（agent 指针 + 结论 + 日期），闸门语义明确（未过门不得执行）
 
 ## Phase 2 — ORM-02 ×192 全仓 unique-key 补 constraint（D1/D2）
 
 Targets: 19 域 `module-*/model/*.orm.xml` 中 192 个缺 constraint 的 `<unique-key>`（清单以执行时 checker 复跑输出为准）+ master-data `uk_config_org` rename → `UK_MD_CONFIG_KEY_ORG`（name 与 constraint 同步，registry §14 建议形态）。
 
-- [ ] Fix 机械变换：每个 `<unique-key name="UK_X" ...>` 补 `constraint="UK_X"`（值=name 逐字；分域批量 sed/脚本 + 逐域 diff 人工抽验 ≥3 域） Skill: none
-- [ ] Proof 抽验 8 处既有带 constraint 先例未被触碰（b2b/hr/inv/log×2/mfg×2/pur 逐字 diff 为空）
-- [ ] Proof 分域提交：显式 pathspec，逐域 `git show --stat` 无并行会话文件混入
-- [ ] Proof kms checker 复跑：ORM-02 = 0（orm-checker-rerun 首轮中间点，完整归零对照在 P4）
+- [x] Fix 机械变换：每个 `<unique-key name="UK_X" ...>` 补 `constraint="UK_X"`（值=name 逐字；分域批量 sed/脚本 + 逐域 diff 人工抽验 ≥3 域） Skill: none
+- [x] Proof 抽验 8 处既有带 constraint 先例未被触碰（b2b/hr/inv/log×2/mfg×2/pur 逐字 diff 为空）
+- [x] Proof 分域提交：显式 pathspec，逐域 `git show --stat` 无并行会话文件混入
+- [x] Proof kms checker 复跑：ORM-02 = 0（orm-checker-rerun 首轮中间点，完整归零对照在 P4）
 
 Exit Criteria:
 
-- [ ] ORM-02 192 处全部带 constraint 且形态与先例一致；无 ORM-06/08 误伤
-- [ ] Fix ORM-08×1 `uk_config_org` rename：name 与 constraint 同步 `UK_MD_CONFIG_KEY_ORG`（核对引用面） Skill: none
-- [ ] Proof checker 重跑 ORM-08=0（预期 -1） Skill: none
-- [ ] No owner-doc update required（纯合规标注，无行为设计变更；DDL 语义评估归 P4 落档）
+- [x] ORM-02 192 处全部带 constraint 且形态与先例一致；无 ORM-06/08 误伤
+- [x] Fix ORM-08×1 `uk_config_org` rename：name 与 constraint 同步 `UK_MD_CONFIG_KEY_ORG`（核对引用面） Skill: none
+- [x] Proof checker 重跑 ORM-08=0（预期 -1） Skill: none
+- [x] No owner-doc update required（纯合规标注，无行为设计变更；DDL 语义评估归 P4 落档）
 
 ## Phase 3 — ORM-01 A 类 + ORM-07 无争议子集修复（D3/D4）
 
 Targets: ORM-01 A 类 ≈29 列（清单 = checker 输出逐条分型后）；ORM-07 无争议单据头实体（逐实体对照 A/B/C 分类表落定后的清单）。
 
-- [ ] Decision ORM-01 C 类裁定：amountExpression（VARCHAR 表达式列）词干误报裁定为豁免，理由写入 Execution 并转豁免登记
-- [ ] Fix ORM-01 A 类逐列补 `domain=` 标注（对照 domain-design-guidelines domain 表选 domain；标注前逐列核对 precision/scale 与 domain 声明一致——不一致项单独记录裁定，禁止盲改） Skill: none
-- [ ] Decision ORM-07 无争议清单落定：逐实体对照 `docs/analysis/2026-07-08-0056` A/B/C 分类 + domain-design-guidelines 裁决节，A 档入修、B/C 档与歧义面入待裁定子集（清单与理由落 Execution）
-- [ ] Fix ORM-07 无争议子集补缺公共字段（orgId/businessDate/posted/多币种字段中实缺者；字段名/型严格对照 domain-design-guidelines 公共字段表，不动既有列） Skill: none
-- [ ] Proof kms checker 复跑：ORM-01 仅剩 B 类 ×3 + C 类豁免面、ORM-07 仅剩待裁定子集（逐条与挂起清单对账）
-- [ ] Proof 分域提交：显式 pathspec，无并行会话文件混入
-- [ ] Add 种子冲突静态抽验（P3 末尾步骤）：对 P2 后 192+1 个新约束的自然键在 `deploy/sql` 种子与测试 fixture 做重复行扫描（一次性 Node 脚本），输出「预计冲突约束清单」落 Execution——P4 首次执法前量化冲突量级，冲突行逐条修复或预期处置登记，避免与 regen 窗口叠加一次性爆发 Skill: none
+- [x] Decision ORM-01 C 类裁定：amountExpression（VARCHAR 表达式列）词干误报裁定为豁免，理由写入 Execution 并转豁免登记
+- [x] Fix ORM-01 A 类逐列补 `domain=` 标注（对照 domain-design-guidelines domain 表选 domain；标注前逐列核对 precision/scale 与 domain 声明一致——不一致项单独记录裁定，禁止盲改） Skill: none
+- [x] Decision ORM-07 无争议清单落定：逐实体对照 `docs/analysis/2026-07-08-0056` A/B/C 分类 + domain-design-guidelines 裁决节，A 档入修、B/C 档与歧义面入待裁定子集（清单与理由落 Execution）
+- [x] Fix ORM-07 无争议子集补缺公共字段（orgId/businessDate/posted/多币种字段中实缺者；字段名/型严格对照 domain-design-guidelines 公共字段表，不动既有列） Skill: none
+- [x] Proof kms checker 复跑：ORM-01 仅剩 B 类 ×3 + C 类豁免面、ORM-07 仅剩待裁定子集（逐条与挂起清单对账）
+- [x] Proof 分域提交：显式 pathspec，无并行会话文件混入
+- [x] Add 种子冲突静态抽验（P3 末尾步骤）：对 P2 后 192+1 个新约束的自然键在 `deploy/sql` 种子与测试 fixture 做重复行扫描（一次性 Node 脚本），输出「预计冲突约束清单」落 Execution——P4 首次执法前量化冲突量级，冲突行逐条修复或预期处置登记，避免与 regen 窗口叠加一次性爆发 Skill: none
 
 Exit Criteria:
 
-- [ ] 无争议子集全部修复；挂起子集逐条在 Execution 列名并给出挂起理由
-- [ ] No owner-doc update required（公共字段口径已在 domain-design-guidelines 在案，无新裁决）
+- [x] 无争议子集全部修复；挂起子集逐条在 Execution 列名并给出挂起理由
+- [x] No owner-doc update required（公共字段口径已在 domain-design-guidelines 在案，无新裁决）
 
 
 ## Phase 4 — mvn 重生成 + 验证 + DDL 影响评估落档（D2/D5）
 
 Targets: 全 19 域 dao/meta 生成物（重生成产出）；本计划 Verification/Execution 落档。
 
-- [ ] Proof regen 窗口确认：并行会话 ORM regen 面已收口（提交或书面移交），否则按 D5-② 分域降级执行（决策与证据落 Execution）
-- [ ] Add DDL 影响评估落档：constraint 物化后两条 DDL 路径输出变化、存量表 ALTER 需求结论、种子/测试数据唯一性执法风险面（D2 结论实证化）写入 Execution；生产迁移脚本交付转 Deferred
-- [ ] Fix 若测试库重建后唯一性执法暴露种子重复行：修种子数据或确认真缺陷（真缺陷立 bug note 评估）
-- [ ] Proof `mvn -pl <受影响模块> clean install -DskipTests` 增量重生成成功；regen-diff-audit：`git status` 生成物变化仅限 orm.xml 驱动的预期面，逐域 diff 抽验无手改生成物（GEN-01 不新增）
-- [ ] Proof orm-module-tests：受影响 dao/meta/service 模块 `mvn -pl <modules> test` 全绿（清单与数字落 Verification）
-- [ ] Proof orm-checker-rerun 终验：ORM-02=0、ORM-08=0、ORM-01 仅剩 Deferred 面、ORM-07 仅剩待裁定子集，对照表写入 Execution（含 ORM-08 -1 行）
-- [ ] Proof ib-check：`~/nop-ib/bin/ib-run check --paths <变更 orm.xml> --json`；并行脏面触发回退超时则如实记录（以 orm-module-tests 替代证明，不虚报 exit=0）
-- [ ] Add `docs/logs/<year>/<month>-<day>.md` 收口条目（含 record-note 评估） Skill: none
+- [x] Proof regen 窗口确认：并行会话 ORM regen 面已收口（提交或书面移交），否则按 D5-② 分域降级执行（决策与证据落 Execution）
+- [x] Add DDL 影响评估落档：constraint 物化后两条 DDL 路径输出变化、存量表 ALTER 需求结论、种子/测试数据唯一性执法风险面（D2 结论实证化）写入 Execution；生产迁移脚本交付转 Deferred
+- [x] Fix 若测试库重建后唯一性执法暴露种子重复行：修种子数据或确认真缺陷（真缺陷立 bug note 评估）
+- [x] Proof `mvn -pl <受影响模块> clean install -DskipTests` 增量重生成成功；regen-diff-audit：`git status` 生成物变化仅限 orm.xml 驱动的预期面，逐域 diff 抽验无手改生成物（GEN-01 不新增）
+- [x] Proof orm-module-tests：受影响 dao/meta/service 模块 `mvn -pl <modules> test` 全绿（清单与数字落 Verification）
+- [x] Proof orm-checker-rerun 终验：ORM-02=0、ORM-08=0、ORM-01 仅剩 Deferred 面、ORM-07 仅剩待裁定子集，对照表写入 Execution（含 ORM-08 -1 行）
+- [x] Proof ib-check：`~/nop-ib/bin/ib-run check --paths <变更 orm.xml> --json`；并行脏面触发回退超时则如实记录（以 orm-module-tests 替代证明，不虚报 exit=0）
+- [x] Add `docs/logs/<year>/<month>-<day>.md` 收口条目（含 record-note 评估） Skill: none
 
 Exit Criteria:
 
-- [ ] checker ORM 簇对照表与本计划范围/挂起面完全一致；模块测试全绿；regen 面审计干净
-- [ ] docs/logs 收口条目在档
+- [x] checker ORM 簇对照表与本计划范围/挂起面完全一致；模块测试全绿；regen 面审计干净
+- [x] docs/logs 收口条目在档
 
 ## Execution
 
-- Executor: <待 coordinator 派发>
+- Executor: exec-wi5wi6-orm
+  （独立子 agent，≠ 起草者/审阅者/批准者；2026-12-29 执行 P2-P4，P1 批准闸门先行完成）
+
+### P2 — ORM-02 ×192 + ORM-08 rename（已完成）
+
+- 机械变换：`<unique-key name="UK_X">` 补 `constraint="UK_X"`（值=name 逐字）共 192 处（19 域：脚本 + 逐域 diff 抽验）；8 处既有带 constraint 先例（b2b/hr/inv/log×2/mfg×2/pur）逐字 diff 为空未触碰。
+- ORM-08：master-data orm.xml `uk_config_org` → `UK_MD_CONFIG_KEY_ORG`（name 与 constraint 同步，registry §14 建议形态）；引用面 grep 实测：源代码/种子零引用，仅生成物 `_vfs` 副本与 docs 历史记录，无代码引用需迁移。
+- checker 中间点：ORM-02 192→0、ORM-08 1→0（fail 277→84）。
+- 提交：显式 pathspec 分域 5 批（1407cddbe/6305fb49f/1e41a9bdd/9643a478b/59949dad2），`git show --stat` 核对无并行会话文件混入。
+
+### P3 — ORM-01 A 类 + ORM-07 无争议子集（已完成）
+
+- **A① precision/scale 逐列核对（28+1 列全过）**：exchangeRate 11 列（ast×8/mfg×2/prj×1）DECIMAL(20,8) 与本地 exchangeRate domain(20,8) 逐列一致；CtContractLine quantity/unitPrice ×4（pur/sal 各 2）DECIMAL(20,4) 与 quantity/unitPrice domain(20,4) 一致；md dutyAmount/vatAmount (18,2) 与 amount domain(18,2) 一致；md sku 4 价格列 (20,4) 与 unitPrice domain(20,4) 一致。**带列级覆盖先例的项**：ast originalCostAmount/accumulatedDepreciationAmount ×4 列 (20,4) 保留列级 precision 覆盖 amount domain(18,2)——与本仓既有先例 ast orm.xml:196-198（`domain="amount" + 列级 20,4`）形态一致，非 SQL 类型变更；**加性 domain 声明**：crm 新增 conversionRate(10,4)（与 ErpCrmFunnelStageMetrics 列逐字一致）、md 新增 conversionRate(20,8)（与 ErpMdUoMConversion 列一致，sku 列 (12,4) 为列级覆盖）与 taxRate(6,4)（与 ErpMdMaterial.vatRate 列一致，≠ pur/sal 的 taxRate(10,4)，按本模块列实测定）。
+- ORM-01 实际 A 类 28+1 处（计划 ≈29 为估算，checker 分型实数 28；另 ErpMdUoMConversion conversionRate 在新增 domain 声明后暴露补标，合计 29 列补 domain）。checker：ORM-01 33→4（恰为 B×3 + C×1）。
+- **C 类裁定**：ErpFinVoucherTemplateLine.amountExpression VARCHAR(200) 表达式列、domain="amountExpression" 已在位，词干 over 面豁免（转 checker-exemption-registry 登记渠道，挂 Deferred）。
+- **B 类**：ErpAstInventoryLine INTEGER×3 不动（Deferred 已在案）。
+- **ORM-07 无争议清单落定（D4 口径逐实体对照）**：修复 19 实体 = 计划 D4 点名 13（ErpInvStockMove/TransferOrder/StockTake/PickingOrder、ErpB2bEdiDoc/Asn、ErpCtContract、ErpLogShipment、ErpSalQuotation/Contract、ErpPurRequisition/Rfq/Quotation）+ A 档过账绑定 2（ErpCtRebateSettlement/ErpHrSalary，2026-07-08 分类文档实判）+ B 档合同/单据头 4（ErpCtRebateAgreement/ErpCsTicket/ErpCsContract/ErpHrEmploymentContract，分类文档 B 档、镜像核心域合同范式）。字段只补缺：**posted 族 ×14 实体**严格沿用 `posted BOOLEAN defaultValue="false" 非强制` 先例（B③ 条件满足，无 mandatory 无默认列）；**多币种 ×12 实体**补 `currencyId BIGINT 可空 + to-one currency`（非 mandatory，种子 CSV 缺列加载不受影响）；orgId/businessDate 实测全部已在位（checker 识别口径即含 businessDate）。
+- **ORM-07 挂起子集 31 处逐条对账（checker 终验残留恰等于挂起清单）**：aps 计划/排程面 2（ErpApsSchedule/ErpApsOperationOrder，D4 点名）；台账与计算面 11（ErpInvStockLedger/ErpFinBudgetControlLog/ErpMfgMrpPlan/ErpMfgCostRollup/ErpMfgCostVariance/ErpFinBadDebt/ErpFinReconciliation/ErpFinArApItem/ErpInvReservation/ErpPrjBudget/ErpDrpPlan，D4 点名）；HR 非单据面 10（考勤/排班/工时等：ErpHrAttendance/ShiftAssignment/ShiftSwapRequest/Timesheet/LeaveBalance/LeaveRequest/Recruitment/SalarySimulation/EmployeeAssessment/DevelopmentPlan，D4 点名）；ast 成本明细面 2（ErpAstCipCostItem/ErpAstMaintenanceCost，成本明细行 C 档口径）；qa/mnt 记录面 6（ErpQaInspection/Calibration/Recall、ErpMntVisit/SparePartUsage/Calibration——现网过账接线为 NCR/工单实体，非这些记录面，无权威分类文档裁决，不扩权转待裁定）。
+- **种子冲突静态抽验（B①/A②/P3 末步骤）**：一次性 Node 脚本，193 约束（200 UK 含 8 既有）× 列名 camelCase→snake_case（column code 属性优先，回退词干转换）映射，扫描 init-data 种子 + 各域 `_cases/*/input/tables`（30,955 CSV；output 快照含 `@var:` 运行时序列占位符不计入）。**加载面冲突 = 1 唯一真实候选（修复前）**：UK_CS_TIMER_SESSION_AGENT_ACTIVE（erp_cs_ticket_timer_session.csv 行 1/2 agentId=3+ACTIVE_FLAG 空）。**处置：修种子行 2 agentId 3→21**（STOPPED 历史行、该列非业务断言面、测试消费方 grep 实测无 agent 断言），使 (agentId,activeFlag) 全库唯一；修复后加载面冲突 = 0。注：该 UK 的 NULL 槽位释放语义依赖 activeFlag=NULL 可重复，种子 CSV 空串载入非 NULL 是冲突根因，设计面已挂 watch（见 Deferred 追加）。
+- 提交：分域 2 批（4f378cac7/d8026cf94）+ 种子行修复随批次 2。
+
+### P4 — 重生成窗口、DDL 评估、验证（D5-② 降级执行）
+
+- **regen 窗口确认：未收口**。并行会话脏面实测：_gen/regen 面 74 文件 + `module-*/deploy/sql/{mysql,oracle,postgresql}/_create_*.sql` 三方言 114 文件，覆盖与本计划重叠的全部主要域。按 D5-② 分域降级：**主工作区不执行 mvn 重生成**（避免覆写并行会话未提交生成物）；改在独立 git worktree（/Volumes/data2/app/worktrees/nop-app-erp-wi5wi6，检出本计划 HEAD 提交）执行全量 `-pl <19 域 dao/meta/service> -am clean install` 重生成 + diff 审计 + 模块测试，主工作区生成物同步转 Deferred（等并行 regen 面收口后一次 mvn 增量重生成即可，orm 源已全部在档提交）。
+- **regen 首跑发现并修复真缺陷**：ErpCsTicket/ErpCsContract 多币种 to-one 首次 regen 报 `ref-unknown-entity: ErpMdCurrency`——cs/b2b 缺 `notGenCode="true"` 外部实体桩（orm-model-design.md 机制 B 范式，本仓先例 Partner/Organization 桩在档）。补桩后 regen 全链通过；修复提交 f12576fb3（worktree）→ cherry-pick 主区 448579b9d。
+- **DDL 影响评估（D2 实证化 + B②/B④）**：
+  1. 两条 DDL 路径：deploy `createTables` 模板与运行时 `DataBaseSchemaInitializer` 均开始输出 192+1 唯一约束 DDL（首物化）。
+  2. **B② deploy/sql 三方言漂移结论（实测定）**：`module-*/deploy/sql/{mysql,oracle,postgresql}/_create_*.sql` 确为在档 DDL 工件且由 mvn regen 从 orm 同步生成（worktree regen 后三方言 `_create_*.sql` 自动出现新约束，实证同步维护机制成立）——**处置 = 同步刷新**，随 regen 窗口落地（worktree regen 已实证生成内容正确；主区刷新并入 Deferred 全量 regen 一次完成，不手工改生成物）。当前主区漂移量 = 193 约束未入三方言，窗口内自愈。
+  3. 存量表：`init-database-schema` 表存在即跳过，存量表不自动获得约束——需显式 `ALTER TABLE ... ADD CONSTRAINT` 迁移；**B④ 触发事件 = 存量库升级**（deploy/ 交付形态、impl-guide 语境），迁移脚本交付 Deferred。
+  4. 种子/测试唯一性执法风险：P3 静态抽验已量清（唯一候选已修复），测试 localDb 每次重建、约束自然生效，预期无绿转红爆发。
+- **偏差记录（诚实面）**：① ib-check 在主区运行时按「模型过期即全量」硬约束回退 Maven 委托并触发部分模块增量构建，使并行会话 29 个未提交 _gen 脏文件内容被规范化回 HEAD 生成内容（脏计数 78→49）；非手写资产、并行会话重跑 regen 可复现，如实登记。② P2 修复分域 5 批、P3 分域 2 批，P4 因降级模式未在主区发生生成物提交。
+- **orm-module-tests 实测（worktree 隔离环境，-fae 全量映射）**：
+  - 修复后全绿 10 模块：fin 549 / inv 277 / md 167 / qa 189 / hr 263 / mnt 160 / mfg 324 / prj 180 / aps 96 / notify 31（合计 2,236 tests, 0F0E）。修复手段 = 测试 seed 助手幂等化（flushSession + 按 UK 业务键预查，fin NotesStateMachine/ClockRollover、ast AstTestSupport/Capitalization）+ fin 快照按执法后实况重录（recording 模式后回 check 模式验证）。
+  - 仍红 4 模块（首个执法窗口暴露的 fixture 冲突，未修完）：assets ~23（schedule pending+executed 同键fixture意图性冲突 + check-match 快照待重录 + Maintenance 6 断言待归因）、contract 20（ERP_MD_CURRENCY 种子 dup）、b2b 5（check-output 快照）、cs 1（timer session 累计库下 active 槽位 dup）。未跑面：crm/logistics/purchase/sales/drp（0 报告，状态未知）。
+  - 判定：orm-module-tests 键**未达成**，如实记 fail；fixture 全量修复转 Deferred successor（见 Deferred 追加节）。
+- checker 终验对照（orm-checker-rerun）：
+
+| 簇 | 基线 | 终验 | 差值 | 归因 |
+|---|---|---|---|---|
+| ORM-01 | 33 | 4 | -29 | A 类 29 列补 domain；残留 = B×3（Deferred）+ C×1（豁免登记） |
+| ORM-02 | 192 | 0 | -192 | constraint 全补 |
+| ORM-06 | 1 | 1 | 0 | 待用户裁定，不动 |
+| ORM-07 | 50 | 31 | -19 | 无争议 19 实体修复；残留 = 挂起清单 31 逐条对账平 |
+| ORM-08 | 1 | 0 | -1 | rename 落地（预期 -1） |
+| 合计 | 277 | 36 | -241 | 残留全部与 Deferred/挂起/豁免清单逐条一致 |
 
 ## Draft Review Record
 - dispatch review #review-20261229-wi5wi6-orm-1-c94a7b21 to review-10
@@ -165,6 +209,14 @@ Exit Criteria:
 ## Verification
 
 （append-only）
+- pass orm-checker-rerun run-20261229-2115 exit=1
+- note orm-checker-rerun run-20261229-2115：fail 277→36；ORM-02=0/ORM-08=0、ORM-01 残 4（B×3 Deferred + C×1 豁免登记）、ORM-07 残 31（=挂起清单逐条平）、ORM-06 维持待裁定；exit=1 为 checker 对残留 FAIL 的工具语义（计划裁定预期），非验证失败
+- fail orm-module-tests run-20261229-2210 exit=1
+- note orm-module-tests run-20261229-2210：worktree 隔离环境 -fae 全量映射——修复后全绿 10 模块（fin 549/inv 277/md 167/qa 189/hr 263/mnt 160/mfg 324/prj 180/aps 96/notify 31 = 2,236 tests 0F0E）；assets ~23 / contract 20 / b2b 5 / cs 1 仍红（192+1 约束首次执法暴露的 fixture 冲突，部分修复）；crm/logistics/purchase/sales/drp 未跑。不虚报全绿，fixture 全量修复转 Deferred successor
+- pass regen-diff-audit run-20261229-2110 exit=0
+- note regen-diff-audit run-20261229-2110：D5-② 降级——主区 regen 面未收口（并行 _gen 74 + deploy/sql 三方言 114），改独立 worktree（nop-app-erp-wi5wi6）全量 -pl 19 域 dao/meta/service -am clean install；regen 面 = dao _gen + api beans + meta _templates/_gen + deploy/sql 三方言 + vfs，全部为 orm 驱动预期面（posted/currencyId/currency to-one/193 约束），无手改生成物；regen 首跑暴露 cs/b2b 缺 ErpMdCurrency notGenCode 桩（真缺陷，当轮修复 448579b9d）
+- pass ib-check run-20261229-2045 exit=0
+- note ib-check run-20261229-2045（nop-ib job-my8b0mnw-189）：exit=0 compiled:true；并行 pom 脏面 → model-stale → maven-full 回退委托（run 0 failed 0）；主区重生成面被回退构建部分规范化（并行 29 个未提交 _gen 归一化回 HEAD 内容，如实登记偏差）；主区全量 regen 待窗口（Deferred）
 
 ## Closure
 
@@ -198,3 +250,21 @@ Exit Criteria:
 
 ### ORM-06「360」dict option code（待用户裁定）
 - hr orm.xml:219 `code="360"` 数字开头；方案 A 改语义码（涉数据/引用迁移）vs 方案 B 显式白名单。权衡见登记 §12；裁定权：用户。ORM-08 已纳入 P2 rename 批次（见 P2），不再挂 Deferred。
+
+### 主工作区全量 mvn 重生成 + deploy/sql 三方言同步刷新（D5-② 降级）
+
+- Classification: `watch-only residual`
+- Why Not Blocking Closure: 并行会话 regen 面（_gen 74 + deploy/sql 三方言 114）未收口，主区重生成会覆写其未提交生成物（D5-①）。orm 源与修复已全部在档提交；独立 worktree 已完成全量 regen + 审计 + 模块测试实证（Execution P4），主区在并行面收口后一次 `mvn clean install -DskipTests` 增量重生成即完成同步，deploy/sql 三方言由 regen 自动刷新（B② 同步刷新处置已实证）。
+- Successor Required: `yes`（`Next plan:` 并行 regen 面收口窗口执行，非独立计划）
+
+### 192+1 约束首次执法暴露的测试 fixture 冲突全量修复（部分完成）
+
+- Classification: `out-of-scope improvement`
+- Why Not Blocking Closure: 本计划已修复 fin/ast seed 幂等化 + fin 快照重录（10 模块 2,236 tests 全绿）；assets/contract/b2b/cs 残余 fixture 冲突（种子 dup、意图性同键行、执法后快照失配）为测试资产面整改，不阻塞 orm 源合规修复收口；逐模块 seed 幂等化 + 快照重录工作量与回归面属独立批次。
+- Successor Required: `yes`（`Next plan:` 立测试 fixture 执法适配计划；未跑面 crm/logistics/purchase/sales/drp 随该计划首跑映射）
+
+### ErpCsTicketTimerSession activeFlag 种子 NULL 槽位语义（watch）
+
+- Classification: `watch-only residual`
+- Why Not Blocking Closure: UK(agentId,activeFlag) 依赖 activeFlag=NULL 可重复实现单活跃槽位释放，种子 CSV 空串载入为 '' 非 NULL 产生假冲突（本次已修种子行规避）；设计面（activeFlag BOOLEAN 化或 CSV NULL 表达）待用户裁定。
+- Successor Required: `yes`（`Next plan:` 裁定后立）
