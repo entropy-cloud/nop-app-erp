@@ -12,6 +12,8 @@ import app.erp.md.dao.entity.ErpMdMaterial;
 import io.nop.api.core.beans.ApiRequest;
 import io.nop.api.core.beans.ApiResponse;
 import io.nop.api.core.beans.query.QueryBean;
+import io.nop.api.core.annotations.autotest.NopTestConfig;
+import io.nop.api.core.annotations.core.OptionalBoolean;
 import io.nop.autotest.junit.JunitAutoTestCase;
 import io.nop.dao.api.IDaoProvider;
 import io.nop.dao.api.IEntityDao;
@@ -43,9 +45,9 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  *   <li>config-gated erp-mfg.forecast-consume-enabled=false 时不消费</li>
  * </ul>
  */
-@io.nop.api.core.annotations.autotest.NopTestConfig(localDb = true,
-        initDatabaseSchema = io.nop.api.core.annotations.core.OptionalBoolean.TRUE,
-        enableActionAuth = io.nop.api.core.annotations.core.OptionalBoolean.FALSE)
+@NopTestConfig(localDb = true,
+        initDatabaseSchema = OptionalBoolean.TRUE,
+        enableActionAuth = OptionalBoolean.FALSE)
 @TestCase("TC-MFG-0035")
 @Feature("MFG-STATE-003")
 public class TestErpMfgForecastSource extends JunitAutoTestCase {
