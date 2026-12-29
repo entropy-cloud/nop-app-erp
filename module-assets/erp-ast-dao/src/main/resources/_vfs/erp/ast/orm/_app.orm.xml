@@ -298,7 +298,7 @@
                 </to-one>
             </relations>
             <unique-keys>
-                <unique-key columns="code,orgId" name="UK_AST_ASSET_CODE_ORG"/>
+                <unique-key columns="code,orgId" constraint="UK_AST_ASSET_CODE_ORG" name="UK_AST_ASSET_CODE_ORG"/>
             </unique-keys>
         </entity>
         <entity className="app.erp.ast.dao.entity.ErpAstAssetCategory" createTimeProp="createTime"
@@ -398,7 +398,7 @@
                 </to-one>
             </relations>
             <unique-keys>
-                <unique-key columns="code" name="UK_AST_ASSET_CATEGORY_CODE"/>
+                <unique-key columns="code" constraint="UK_AST_ASSET_CATEGORY_CODE" name="UK_AST_ASSET_CATEGORY_CODE"/>
             </unique-keys>
         </entity>
         <entity className="app.erp.ast.dao.entity.ErpAstAssetModel" createTimeProp="createTime" createrProp="createdBy"
@@ -450,7 +450,7 @@
                 </to-one>
             </relations>
             <unique-keys>
-                <unique-key columns="code" name="UK_AST_ASSET_MODEL_CODE"/>
+                <unique-key columns="code" constraint="UK_AST_ASSET_MODEL_CODE" name="UK_AST_ASSET_MODEL_CODE"/>
             </unique-keys>
         </entity>
         <entity className="app.erp.ast.dao.entity.ErpAstAssetActionLog" createTimeProp="createTime"
@@ -567,9 +567,9 @@
                         stdSqlType="DATE" tagSet="clock" i18n-en:displayName="Business Date"/>
                 <column code="CURRENCY_ID" displayName="币种" name="currencyId" propId="16" stdDataType="string"
                         stdSqlType="BIGINT" i18n-en:displayName="Currency"/>
-                <column code="EXCHANGE_RATE" defaultValue="1" displayName="汇率" mandatory="true" name="exchangeRate"
-                        precision="20" propId="17" scale="8" stdDataType="decimal" stdSqlType="DECIMAL"
-                        i18n-en:displayName="Exchange Rate"/>
+                <column code="EXCHANGE_RATE" defaultValue="1" displayName="汇率" domain="exchangeRate" mandatory="true"
+                        name="exchangeRate" precision="20" propId="17" scale="8" stdDataType="decimal"
+                        stdSqlType="DECIMAL" i18n-en:displayName="Exchange Rate"/>
                 <column code="AMOUNT_SOURCE" defaultValue="0" displayName="源币种金额" name="amountSource" precision="20"
                         propId="18" scale="4" stdDataType="decimal" stdSqlType="DECIMAL"
                         i18n-en:displayName="Amt (Source)"/>
@@ -632,7 +632,8 @@
                 </to-one>
             </relations>
             <unique-keys>
-                <unique-key columns="assetId,period,delVersion" name="UK_AST_DEPRECIATION_ASSET_PERIOD"/>
+                <unique-key columns="assetId,period,delVersion" constraint="UK_AST_DEPRECIATION_ASSET_PERIOD"
+                            name="UK_AST_DEPRECIATION_ASSET_PERIOD"/>
             </unique-keys>
         </entity>
         <entity className="app.erp.ast.dao.entity.ErpAstMovement" createTimeProp="createTime" createrProp="createdBy"
@@ -689,8 +690,8 @@
                         ui:show="R"/>
                 <column code="CURRENCY_ID" displayName="币种" name="currencyId" propId="22" stdDataType="string"
                         stdSqlType="BIGINT" i18n-en:displayName="Currency"/>
-                <column code="EXCHANGE_RATE" displayName="汇率" mandatory="true" name="exchangeRate" precision="20"
-                        propId="23" scale="8" stdDataType="decimal" stdSqlType="DECIMAL"
+                <column code="EXCHANGE_RATE" displayName="汇率" domain="exchangeRate" mandatory="true" name="exchangeRate"
+                        precision="20" propId="23" scale="8" stdDataType="decimal" stdSqlType="DECIMAL"
                         i18n-en:displayName="Exchange Rate"/>
                 <column code="AMOUNT_SOURCE" defaultValue="0" displayName="源币种金额" name="amountSource" precision="20"
                         propId="24" scale="4" stdDataType="decimal" stdSqlType="DECIMAL"
@@ -819,7 +820,7 @@
                 </to-one>
             </relations>
             <unique-keys>
-                <unique-key columns="code,orgId" name="UK_AST_MOVEMENT_CODE_ORG"/>
+                <unique-key columns="code,orgId" constraint="UK_AST_MOVEMENT_CODE_ORG" name="UK_AST_MOVEMENT_CODE_ORG"/>
             </unique-keys>
         </entity>
         <entity className="app.erp.ast.dao.entity.ErpAstValueAdjustment" createTimeProp="createTime"
@@ -931,7 +932,8 @@
                 </to-one>
             </relations>
             <unique-keys>
-                <unique-key columns="code,orgId" name="UK_AST_VALUE_ADJUSTMENT_CODE_ORG"/>
+                <unique-key columns="code,orgId" constraint="UK_AST_VALUE_ADJUSTMENT_CODE_ORG"
+                            name="UK_AST_VALUE_ADJUSTMENT_CODE_ORG"/>
             </unique-keys>
         </entity>
         <entity className="app.erp.ast.dao.entity.ErpAstDisposal" createTimeProp="createTime" createrProp="createdBy"
@@ -1048,7 +1050,7 @@
                 </to-one>
             </relations>
             <unique-keys>
-                <unique-key columns="code,orgId" name="UK_AST_DISPOSAL_CODE_ORG"/>
+                <unique-key columns="code,orgId" constraint="UK_AST_DISPOSAL_CODE_ORG" name="UK_AST_DISPOSAL_CODE_ORG"/>
             </unique-keys>
         </entity>
         <entity className="app.erp.ast.dao.entity.ErpAstAssetCapitalization" createTimeProp="createTime"
@@ -1103,8 +1105,8 @@
                         stdSqlType="TIMESTAMP" tagSet="clock" i18n-en:displayName="Approved At" ui:show="R"/>
                 <column code="BUSINESS_DATE" displayName="业务日期" name="businessDate" propId="19" stdDataType="date"
                         stdSqlType="DATE" tagSet="clock" i18n-en:displayName="Business Date"/>
-                <column code="EXCHANGE_RATE" displayName="汇率" mandatory="true" name="exchangeRate" precision="20"
-                        propId="20" scale="8" stdDataType="decimal" stdSqlType="DECIMAL"
+                <column code="EXCHANGE_RATE" displayName="汇率" domain="exchangeRate" mandatory="true" name="exchangeRate"
+                        precision="20" propId="20" scale="8" stdDataType="decimal" stdSqlType="DECIMAL"
                         i18n-en:displayName="Exchange Rate"/>
                 <column code="AMOUNT_SOURCE" defaultValue="0" displayName="源币种金额" name="amountSource" precision="20"
                         propId="21" scale="4" stdDataType="decimal" stdSqlType="DECIMAL"
@@ -1167,7 +1169,8 @@
                 </to-one>
             </relations>
             <unique-keys>
-                <unique-key columns="code,orgId" name="UK_AST_ASSET_CAPITALIZATION_CODE_ORG"/>
+                <unique-key columns="code,orgId" constraint="UK_AST_ASSET_CAPITALIZATION_CODE_ORG"
+                            name="UK_AST_ASSET_CAPITALIZATION_CODE_ORG"/>
             </unique-keys>
         </entity>
         <entity className="app.erp.ast.dao.entity.ErpAstCip" createTimeProp="createTime" createrProp="createdBy"
@@ -1209,8 +1212,8 @@
                 <column code="POSTED_BY" displayName="过账人" name="postedBy" precision="50" propId="15"
                         stdDataType="string" stdDomain="userId" stdSqlType="VARCHAR" i18n-en:displayName="Posted By"
                         ui:show="R"/>
-                <column code="EXCHANGE_RATE" displayName="汇率" mandatory="true" name="exchangeRate" precision="20"
-                        propId="16" scale="8" stdDataType="decimal" stdSqlType="DECIMAL"
+                <column code="EXCHANGE_RATE" displayName="汇率" domain="exchangeRate" mandatory="true" name="exchangeRate"
+                        precision="20" propId="16" scale="8" stdDataType="decimal" stdSqlType="DECIMAL"
                         i18n-en:displayName="Exchange Rate"/>
                 <column code="AMOUNT_SOURCE" defaultValue="0" displayName="源币种金额" name="amountSource" precision="20"
                         propId="17" scale="4" stdDataType="decimal" stdSqlType="DECIMAL"
@@ -1287,7 +1290,7 @@
                 </to-one>
             </relations>
             <unique-keys>
-                <unique-key columns="code,orgId" name="UK_AST_CIP_CODE_ORG"/>
+                <unique-key columns="code,orgId" constraint="UK_AST_CIP_CODE_ORG" name="UK_AST_CIP_CODE_ORG"/>
             </unique-keys>
         </entity>
         <entity className="app.erp.ast.dao.entity.ErpAstCipCostItem" createTimeProp="createTime" createrProp="createdBy"
@@ -1311,9 +1314,9 @@
                 <column code="AMOUNT_SOURCE" defaultValue="0" displayName="源币种金额" name="amountSource" precision="20"
                         propId="6" scale="4" stdDataType="decimal" stdSqlType="DECIMAL"
                         i18n-en:displayName="Amt (Source)"/>
-                <column code="EXCHANGE_RATE" defaultValue="1" displayName="汇率" mandatory="true" name="exchangeRate"
-                        precision="20" propId="7" scale="8" stdDataType="decimal" stdSqlType="DECIMAL"
-                        i18n-en:displayName="Exchange Rate"/>
+                <column code="EXCHANGE_RATE" defaultValue="1" displayName="汇率" domain="exchangeRate" mandatory="true"
+                        name="exchangeRate" precision="20" propId="7" scale="8" stdDataType="decimal"
+                        stdSqlType="DECIMAL" i18n-en:displayName="Exchange Rate"/>
                 <column code="AMOUNT_FUNCTIONAL" defaultValue="0" displayName="本位币金额" mandatory="true"
                         name="amountFunctional" precision="20" propId="8" scale="4" stdDataType="decimal"
                         stdSqlType="DECIMAL" i18n-en:displayName="Amt (Functional)"/>
@@ -1402,9 +1405,9 @@
                 <column code="AMOUNT_SOURCE" defaultValue="0" displayName="源币种金额" name="amountSource" precision="20"
                         propId="7" scale="4" stdDataType="decimal" stdSqlType="DECIMAL"
                         i18n-en:displayName="Amt (Source)"/>
-                <column code="EXCHANGE_RATE" defaultValue="1" displayName="汇率" mandatory="true" name="exchangeRate"
-                        precision="20" propId="8" scale="8" stdDataType="decimal" stdSqlType="DECIMAL"
-                        i18n-en:displayName="Exchange Rate"/>
+                <column code="EXCHANGE_RATE" defaultValue="1" displayName="汇率" domain="exchangeRate" mandatory="true"
+                        name="exchangeRate" precision="20" propId="8" scale="8" stdDataType="decimal"
+                        stdSqlType="DECIMAL" i18n-en:displayName="Exchange Rate"/>
                 <column code="AMOUNT_FUNCTIONAL" defaultValue="0" displayName="本位币金额" mandatory="true"
                         name="amountFunctional" precision="20" propId="9" scale="4" stdDataType="decimal"
                         stdSqlType="DECIMAL" i18n-en:displayName="Amt (Functional)"/>
@@ -1499,8 +1502,8 @@
                         ui:show="R"/>
                 <column code="APPROVED_AT" displayName="审核时间" name="approvedAt" propId="14" stdDataType="timestamp"
                         stdSqlType="TIMESTAMP" tagSet="clock" i18n-en:displayName="Approved At" ui:show="R"/>
-                <column code="EXCHANGE_RATE" displayName="汇率" mandatory="true" name="exchangeRate" precision="20"
-                        propId="15" scale="8" stdDataType="decimal" stdSqlType="DECIMAL"
+                <column code="EXCHANGE_RATE" displayName="汇率" domain="exchangeRate" mandatory="true" name="exchangeRate"
+                        precision="20" propId="15" scale="8" stdDataType="decimal" stdSqlType="DECIMAL"
                         i18n-en:displayName="Exchange Rate"/>
                 <column code="AMOUNT_SOURCE" defaultValue="0" displayName="源币种金额" name="amountSource" precision="20"
                         propId="16" scale="4" stdDataType="decimal" stdSqlType="DECIMAL"
@@ -1563,7 +1566,7 @@
                 </to-one>
             </relations>
             <unique-keys>
-                <unique-key columns="code,orgId" name="UK_AST_SPLIT_CODE_ORG"/>
+                <unique-key columns="code,orgId" constraint="UK_AST_SPLIT_CODE_ORG" name="UK_AST_SPLIT_CODE_ORG"/>
             </unique-keys>
         </entity>
         <entity className="app.erp.ast.dao.entity.ErpAstMerge" createTimeProp="createTime" createrProp="createdBy"
@@ -1604,8 +1607,8 @@
                         ui:show="R"/>
                 <column code="APPROVED_AT" displayName="审核时间" name="approvedAt" propId="14" stdDataType="timestamp"
                         stdSqlType="TIMESTAMP" tagSet="clock" i18n-en:displayName="Approved At" ui:show="R"/>
-                <column code="EXCHANGE_RATE" displayName="汇率" mandatory="true" name="exchangeRate" precision="20"
-                        propId="15" scale="8" stdDataType="decimal" stdSqlType="DECIMAL"
+                <column code="EXCHANGE_RATE" displayName="汇率" domain="exchangeRate" mandatory="true" name="exchangeRate"
+                        precision="20" propId="15" scale="8" stdDataType="decimal" stdSqlType="DECIMAL"
                         i18n-en:displayName="Exchange Rate"/>
                 <column code="AMOUNT_SOURCE" defaultValue="0" displayName="源币种金额" name="amountSource" precision="20"
                         propId="16" scale="4" stdDataType="decimal" stdSqlType="DECIMAL"
@@ -1668,7 +1671,7 @@
                 </to-one>
             </relations>
             <unique-keys>
-                <unique-key columns="code,orgId" name="UK_AST_MERGE_CODE_ORG"/>
+                <unique-key columns="code,orgId" constraint="UK_AST_MERGE_CODE_ORG" name="UK_AST_MERGE_CODE_ORG"/>
             </unique-keys>
         </entity>
         <entity className="app.erp.ast.dao.entity.ErpAstSplitLine" createTimeProp="createTime" createrProp="createdBy"
@@ -1698,10 +1701,10 @@
                         i18n-en:displayName="Allocation Method"/>
                 <column code="PROPORTION" defaultValue="0" displayName="比例" name="proportion" precision="8" propId="9"
                         scale="6" stdDataType="decimal" stdSqlType="DECIMAL" i18n-en:displayName="Proportion"/>
-                <column code="ORIGINAL_COST_AMOUNT" defaultValue="0" displayName="原值金额" mandatory="true"
+                <column code="ORIGINAL_COST_AMOUNT" defaultValue="0" displayName="原值金额" domain="amount" mandatory="true"
                         name="originalCostAmount" precision="20" propId="10" scale="4" stdDataType="decimal"
                         stdSqlType="DECIMAL" i18n-en:displayName="Original Cost Amount"/>
-                <column code="ACCUMULATED_DEPRECIATION_AMOUNT" defaultValue="0" displayName="累计折旧金额"
+                <column code="ACCUMULATED_DEPRECIATION_AMOUNT" defaultValue="0" displayName="累计折旧金额" domain="amount"
                         name="accumulatedDepreciationAmount" precision="20" propId="11" scale="4" stdDataType="decimal"
                         stdSqlType="DECIMAL" i18n-en:displayName="Accumulated Depreciation Amount"/>
                 <column code="NET_BOOK_VALUE" defaultValue="0" displayName="账面净值" name="netBookValue" precision="20"
@@ -1784,10 +1787,10 @@
                 <column code="CONTRIBUTION_PROPORTION" defaultValue="0" displayName="贡献比例" name="contributionProportion"
                         precision="8" propId="6" scale="6" stdDataType="decimal" stdSqlType="DECIMAL"
                         i18n-en:displayName="Contribution Proportion"/>
-                <column code="ORIGINAL_COST_AMOUNT" defaultValue="0" displayName="原值金额" mandatory="true"
+                <column code="ORIGINAL_COST_AMOUNT" defaultValue="0" displayName="原值金额" domain="amount" mandatory="true"
                         name="originalCostAmount" precision="20" propId="7" scale="4" stdDataType="decimal"
                         stdSqlType="DECIMAL" i18n-en:displayName="Original Cost Amount"/>
-                <column code="ACCUMULATED_DEPRECIATION_AMOUNT" defaultValue="0" displayName="累计折旧金额"
+                <column code="ACCUMULATED_DEPRECIATION_AMOUNT" defaultValue="0" displayName="累计折旧金额" domain="amount"
                         name="accumulatedDepreciationAmount" precision="20" propId="8" scale="4" stdDataType="decimal"
                         stdSqlType="DECIMAL" i18n-en:displayName="Accumulated Depreciation Amount"/>
                 <column code="NET_BOOK_VALUE" defaultValue="0" displayName="账面净值" name="netBookValue" precision="20"
@@ -1982,7 +1985,7 @@
                 </to-many>
             </relations>
             <unique-keys>
-                <unique-key columns="code,orgId" name="UK_AST_INVENTORY_CODE_ORG"/>
+                <unique-key columns="code,orgId" constraint="UK_AST_INVENTORY_CODE_ORG" name="UK_AST_INVENTORY_CODE_ORG"/>
             </unique-keys>
         </entity>
         <entity className="app.erp.ast.dao.entity.ErpAstInventoryLine" createTimeProp="createTime"
@@ -2236,7 +2239,8 @@
                 </to-many>
             </relations>
             <unique-keys>
-                <unique-key columns="code,orgId" name="UK_AST_MAINTENANCE_CODE_ORG"/>
+                <unique-key columns="code,orgId" constraint="UK_AST_MAINTENANCE_CODE_ORG"
+                            name="UK_AST_MAINTENANCE_CODE_ORG"/>
             </unique-keys>
         </entity>
         <entity className="app.erp.ast.dao.entity.ErpAstMaintenanceCost" createTimeProp="createTime"

@@ -130,6 +130,12 @@ public class TestClockRolloverFinance extends JunitBaseTestCase {
 
     private void seedSubject(String code, String name) {
         IEntityDao<ErpMdSubject> dao = daoProvider.daoFor(ErpMdSubject.class);
+        // UK_MD_SUBJECT_CODE(code) 首次物化后，init-data 种子已含同码科目；幂等查找避免重复插入
+        dao.flushSession();
+        java.util.List<ErpMdSubject> existing = dao.findAllByQuery(new io.nop.api.core.beans.query.QueryBean()
+                .addFilter(io.nop.api.core.beans.FilterBeans.eq("code", code)));
+        if (!existing.isEmpty())
+            return;
         ErpMdSubject subject = new ErpMdSubject();
         subject.setCode(code);
         subject.setName(name);
@@ -141,6 +147,12 @@ public class TestClockRolloverFinance extends JunitBaseTestCase {
 
     private void seedAcctSchema(String orgId) {
         IEntityDao<ErpMdAcctSchema> dao = daoProvider.daoFor(ErpMdAcctSchema.class);
+        // UK_MD_ACCT_SCHEMA_CODE_ORG 首次物化后，init-data 种子可能已含同码账套；幂等查找避免重复插入
+        dao.flushSession();
+        java.util.List<ErpMdAcctSchema> existing = dao.findAllByQuery(new io.nop.api.core.beans.query.QueryBean()
+                .addFilter(io.nop.api.core.beans.FilterBeans.eq("code", "AS-" + orgId)));
+        if (!existing.isEmpty())
+            return;
         ErpMdAcctSchema schema = new ErpMdAcctSchema();
         schema.setCode("AS-" + orgId);
         schema.setName("账套-" + orgId);

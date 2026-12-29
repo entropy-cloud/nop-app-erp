@@ -537,7 +537,7 @@
                 </to-one>
             </relations>
             <unique-keys>
-                <unique-key columns="code,orgId" name="UK_FIN_VOUCHER_CODE_ORG"/>
+                <unique-key columns="code,orgId" constraint="UK_FIN_VOUCHER_CODE_ORG" name="UK_FIN_VOUCHER_CODE_ORG"/>
             </unique-keys>
         </entity>
         <entity className="app.erp.fin.dao.entity.ErpFinVoucherLine" createTimeProp="createTime" createrProp="createdBy"
@@ -785,7 +785,7 @@
                 </to-many>
             </relations>
             <unique-keys>
-                <unique-key columns="code" name="UK_FIN_VOUCHER_TEMPLATE_CODE"/>
+                <unique-key columns="code" constraint="UK_FIN_VOUCHER_TEMPLATE_CODE" name="UK_FIN_VOUCHER_TEMPLATE_CODE"/>
             </unique-keys>
         </entity>
         <entity className="app.erp.fin.dao.entity.ErpFinVoucherTemplateLine" createTimeProp="createTime"
@@ -980,7 +980,8 @@
                 </to-one>
             </relations>
             <unique-keys>
-                <unique-key columns="code,orgId" name="UK_FIN_ACCOUNTING_PERIOD_CODE_ORG"/>
+                <unique-key columns="code,orgId" constraint="UK_FIN_ACCOUNTING_PERIOD_CODE_ORG"
+                            name="UK_FIN_ACCOUNTING_PERIOD_CODE_ORG"/>
             </unique-keys>
         </entity>
         <entity className="app.erp.fin.dao.entity.ErpFinAccountingPeriodStatus" createTimeProp="createTime"
@@ -1189,7 +1190,8 @@
                 </to-one>
             </relations>
             <unique-keys>
-                <unique-key columns="code,orgId" name="UK_FIN_AR_AP_ITEM_CODE_ORG"/>
+                <unique-key columns="code,orgId" constraint="UK_FIN_AR_AP_ITEM_CODE_ORG"
+                            name="UK_FIN_AR_AP_ITEM_CODE_ORG"/>
             </unique-keys>
         </entity>
         <entity className="app.erp.fin.dao.entity.ErpFinReconciliation" createTimeProp="createTime"
@@ -1306,7 +1308,8 @@
                 </to-one>
             </relations>
             <unique-keys>
-                <unique-key columns="code,orgId" name="UK_FIN_RECONCILIATION_CODE_ORG"/>
+                <unique-key columns="code,orgId" constraint="UK_FIN_RECONCILIATION_CODE_ORG"
+                            name="UK_FIN_RECONCILIATION_CODE_ORG"/>
             </unique-keys>
         </entity>
         <entity className="app.erp.fin.dao.entity.ErpFinReconciliationLine" createTimeProp="createTime"
@@ -1525,7 +1528,8 @@
                 </to-one>
             </relations>
             <unique-keys>
-                <unique-key columns="orgId,acctSchemaId,periodId,subjectId,currencyId" name="UK_FIN_GL_BALANCE_NATURAL"/>
+                <unique-key columns="orgId,acctSchemaId,periodId,subjectId,currencyId"
+                            constraint="UK_FIN_GL_BALANCE_NATURAL" name="UK_FIN_GL_BALANCE_NATURAL"/>
             </unique-keys>
         </entity>
         <entity className="app.erp.fin.dao.entity.ErpFinTrialBalance" createTimeProp="createTime"
@@ -1708,7 +1712,8 @@
                 </to-one>
             </relations>
             <unique-keys>
-                <unique-key columns="code,orgId" name="UK_FIN_FUND_ACCOUNT_CODE_ORG"/>
+                <unique-key columns="code,orgId" constraint="UK_FIN_FUND_ACCOUNT_CODE_ORG"
+                            name="UK_FIN_FUND_ACCOUNT_CODE_ORG"/>
             </unique-keys>
         </entity>
         <entity className="app.erp.fin.dao.entity.ErpFinBankStatement" createTimeProp="createTime"
@@ -1786,7 +1791,8 @@
                 </to-one>
             </relations>
             <unique-keys>
-                <unique-key columns="code,orgId" name="UK_FIN_BANK_STATEMENT_CODE_ORG"/>
+                <unique-key columns="code,orgId" constraint="UK_FIN_BANK_STATEMENT_CODE_ORG"
+                            name="UK_FIN_BANK_STATEMENT_CODE_ORG"/>
             </unique-keys>
         </entity>
         <entity className="app.erp.fin.dao.entity.ErpFinBankStatementLine" createTimeProp="createTime"
@@ -1975,7 +1981,8 @@
                 </to-one>
             </relations>
             <unique-keys>
-                <unique-key columns="code,orgId" name="UK_FIN_BANK_RECONCILIATION_CODE_ORG"/>
+                <unique-key columns="code,orgId" constraint="UK_FIN_BANK_RECONCILIATION_CODE_ORG"
+                            name="UK_FIN_BANK_RECONCILIATION_CODE_ORG"/>
             </unique-keys>
         </entity>
         <entity className="app.erp.fin.dao.entity.ErpFinBankReconciliationLine" createTimeProp="createTime"
@@ -2177,7 +2184,8 @@
                 </to-many>
             </relations>
             <unique-keys>
-                <unique-key columns="code,orgId" name="UK_FIN_EXPENSE_CLAIM_CODE_ORG"/>
+                <unique-key columns="code,orgId" constraint="UK_FIN_EXPENSE_CLAIM_CODE_ORG"
+                            name="UK_FIN_EXPENSE_CLAIM_CODE_ORG"/>
             </unique-keys>
         </entity>
         <entity className="app.erp.fin.dao.entity.ErpFinExpenseClaimLine" createTimeProp="createTime"
@@ -2395,7 +2403,8 @@
                 </to-one>
             </relations>
             <unique-keys>
-                <unique-key columns="code,orgId" name="UK_FIN_EMPLOYEE_ADVANCE_CODE_ORG"/>
+                <unique-key columns="code,orgId" constraint="UK_FIN_EMPLOYEE_ADVANCE_CODE_ORG"
+                            name="UK_FIN_EMPLOYEE_ADVANCE_CODE_ORG"/>
             </unique-keys>
         </entity>
         <entity className="app.erp.fin.dao.entity.ErpFinNotesReceivable" createTimeProp="createTime"
@@ -3054,7 +3063,7 @@
                 </to-one>
             </relations>
             <unique-keys>
-                <unique-key columns="code,orgId" name="UK_FIN_BAD_DEBT_CODE_ORG"/>
+                <unique-key columns="code,orgId" constraint="UK_FIN_BAD_DEBT_CODE_ORG" name="UK_FIN_BAD_DEBT_CODE_ORG"/>
             </unique-keys>
         </entity>
         <entity className="app.erp.fin.dao.entity.ErpFinBudgetScenario" createTimeProp="createTime"
@@ -3192,7 +3201,8 @@
                 </to-many>
             </relations>
             <unique-keys>
-                <unique-key columns="code,orgId" name="UK_FIN_BUDGET_SCENARIO_CODE_ORG"/>
+                <unique-key columns="code,orgId" constraint="UK_FIN_BUDGET_SCENARIO_CODE_ORG"
+                            name="UK_FIN_BUDGET_SCENARIO_CODE_ORG"/>
             </unique-keys>
         </entity>
         <entity className="app.erp.fin.dao.entity.ErpFinBudgetLine" createTimeProp="createTime" createrProp="createdBy"
@@ -3348,7 +3358,8 @@
                 </to-one>
             </relations>
             <unique-keys>
-                <unique-key columns="scenarioId,lineNo" name="UK_FIN_BUDGET_LINE_SCENARIO_LINE"/>
+                <unique-key columns="scenarioId,lineNo" constraint="UK_FIN_BUDGET_LINE_SCENARIO_LINE"
+                            name="UK_FIN_BUDGET_LINE_SCENARIO_LINE"/>
             </unique-keys>
         </entity>
         <entity className="app.erp.fin.dao.entity.ErpFinBudgetControlLog" createTimeProp="createTime"
@@ -3757,8 +3768,8 @@
             <unique-keys>
                 <unique-key
                             columns="orgId,businessType,accountKey,acctSchemaId,partnerGroupId,materialCategoryId,warehouseId,departmentId,projectId"
-                            name="UK_FIN_GL_MAPPING_RULE_BIZ"/>
-                <unique-key columns="code" name="UK_FIN_GL_MAPPING_RULE_CODE"/>
+                            constraint="UK_FIN_GL_MAPPING_RULE_BIZ" name="UK_FIN_GL_MAPPING_RULE_BIZ"/>
+                <unique-key columns="code" constraint="UK_FIN_GL_MAPPING_RULE_CODE" name="UK_FIN_GL_MAPPING_RULE_CODE"/>
             </unique-keys>
         </entity>
         <entity className="app.erp.fin.dao.entity.ErpFinIntercompanyTransferPrice" createTimeProp="createTime"
@@ -3862,7 +3873,8 @@
                 </to-one>
             </relations>
             <unique-keys>
-                <unique-key columns="code" name="UK_FIN_INTERCOMPANY_TRANSFER_PRICE_CODE"/>
+                <unique-key columns="code" constraint="UK_FIN_INTERCOMPANY_TRANSFER_PRICE_CODE"
+                            name="UK_FIN_INTERCOMPANY_TRANSFER_PRICE_CODE"/>
             </unique-keys>
         </entity>
         <entity className="app.erp.fin.dao.entity.ErpFinIntercompanyMatch" createTimeProp="createTime"
@@ -3970,8 +3982,10 @@
                 </to-one>
             </relations>
             <unique-keys>
-                <unique-key columns="code" name="UK_FIN_INTERCOMPANY_MATCH_CODE"/>
-                <unique-key columns="pairKey,periodId" name="UK_FIN_INTERCOMPANY_MATCH_PAIR_PERIOD"/>
+                <unique-key columns="code" constraint="UK_FIN_INTERCOMPANY_MATCH_CODE"
+                            name="UK_FIN_INTERCOMPANY_MATCH_CODE"/>
+                <unique-key columns="pairKey,periodId" constraint="UK_FIN_INTERCOMPANY_MATCH_PAIR_PERIOD"
+                            name="UK_FIN_INTERCOMPANY_MATCH_PAIR_PERIOD"/>
             </unique-keys>
         </entity>
         <entity className="app.erp.fin.dao.entity.ErpFinConsolidationElimination" createTimeProp="createTime"
@@ -4075,7 +4089,8 @@
                 </to-one>
             </relations>
             <unique-keys>
-                <unique-key columns="code" name="UK_FIN_CONSOLIDATION_ELIMINATION_CODE"/>
+                <unique-key columns="code" constraint="UK_FIN_CONSOLIDATION_ELIMINATION_CODE"
+                            name="UK_FIN_CONSOLIDATION_ELIMINATION_CODE"/>
             </unique-keys>
         </entity>
         <entity className="app.erp.fin.dao.entity.ErpFinApDocument" createTimeProp="createTime" createrProp="createdBy"

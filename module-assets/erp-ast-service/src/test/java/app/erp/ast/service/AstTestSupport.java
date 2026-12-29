@@ -22,6 +22,12 @@ final class AstTestSupport {
 
     static String seedSubject(IDaoProvider daoProvider, String code, String name) {
         IEntityDao<ErpMdSubject> dao = daoProvider.daoFor(ErpMdSubject.class);
+        // UK_MD_SUBJECT_CODE 首次物化后与 init-data 种子可能同码；幂等查找避免重复插入
+        dao.flushSession();
+        java.util.List<ErpMdSubject> existing = dao.findAllByQuery(new io.nop.api.core.beans.query.QueryBean()
+                .addFilter(io.nop.api.core.beans.FilterBeans.eq("code", code)));
+        if (!existing.isEmpty())
+            return existing.get(0).getId();
         ErpMdSubject subject = new ErpMdSubject();
         subject.setCode(code);
         subject.setName(name);
@@ -34,6 +40,11 @@ final class AstTestSupport {
 
     static void seedAcctSchema(IDaoProvider daoProvider, String orgId) {
         IEntityDao<ErpMdAcctSchema> dao = daoProvider.daoFor(ErpMdAcctSchema.class);
+        // UK_MD_ACCT_SCHEMA_CODE_ORG 首次物化后幂等查找避免重复插入
+        java.util.List<ErpMdAcctSchema> existing = dao.findAllByQuery(new io.nop.api.core.beans.query.QueryBean()
+                .addFilter(io.nop.api.core.beans.FilterBeans.eq("code", "AS-" + orgId)));
+        if (!existing.isEmpty())
+            return;
         ErpMdAcctSchema schema = new ErpMdAcctSchema();
         schema.setCode("AS-" + orgId);
         schema.setName("账套-" + orgId);
@@ -46,6 +57,13 @@ final class AstTestSupport {
 
     static void seedPeriod(IDaoProvider daoProvider, String code, int year, int month, String status) {
         IEntityDao<ErpFinAccountingPeriod> dao = daoProvider.daoFor(ErpFinAccountingPeriod.class);
+        // UK_FIN_ACCOUNTING_PERIOD_CODE_ORG 首次物化后幂等查找避免重复插入
+        dao.flushSession();
+        java.util.List<ErpFinAccountingPeriod> existing = dao.findAllByQuery(new io.nop.api.core.beans.query.QueryBean()
+                .addFilter(io.nop.api.core.beans.FilterBeans.eq("code", code))
+                .addFilter(io.nop.api.core.beans.FilterBeans.eq("orgId", "1")));
+        if (!existing.isEmpty())
+            return;
         ErpFinAccountingPeriod period = new ErpFinAccountingPeriod();
         period.setCode(code);
         period.setName(code);
@@ -99,6 +117,13 @@ final class AstTestSupport {
 
     static void seedPendingSchedule(IDaoProvider daoProvider, String assetId, String orgId, String period) {
         IEntityDao<ErpAstDepreciationSchedule> dao = daoProvider.daoFor(ErpAstDepreciationSchedule.class);
+        // UK_AST_DEPRECIATION_ASSET_PERIOD 首次物化后幂等查找避免重复插入
+        dao.flushSession();
+        java.util.List<ErpAstDepreciationSchedule> existing = dao.findAllByQuery(new io.nop.api.core.beans.query.QueryBean()
+                .addFilter(io.nop.api.core.beans.FilterBeans.eq("assetId", assetId))
+                .addFilter(io.nop.api.core.beans.FilterBeans.eq("period", period)));
+        if (!existing.isEmpty())
+            return;
         ErpAstDepreciationSchedule s = new ErpAstDepreciationSchedule();
         s.setAssetId(assetId);
         s.setOrgId(orgId);

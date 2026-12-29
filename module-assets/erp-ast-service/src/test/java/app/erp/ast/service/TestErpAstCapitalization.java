@@ -253,6 +253,12 @@ public class TestErpAstCapitalization extends JunitAutoTestCase {
 
     private String seedSubject(String code, String name) {
         IEntityDao<ErpMdSubject> dao = daoProvider.daoFor(ErpMdSubject.class);
+        // UK_MD_SUBJECT_CODE 首次物化后幂等查找避免重复插入
+        dao.flushSession();
+        java.util.List<ErpMdSubject> existing = dao.findAllByQuery(new io.nop.api.core.beans.query.QueryBean()
+                .addFilter(io.nop.api.core.beans.FilterBeans.eq("code", code)));
+        if (!existing.isEmpty())
+            return existing.get(0).getId();
         ErpMdSubject subject = new ErpMdSubject();
         subject.setCode(code);
         subject.setName(name);

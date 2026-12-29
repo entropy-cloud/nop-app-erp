@@ -57,12 +57,12 @@
         </prop>
         <prop name="originalCostAmount" displayName="原值金额" propId="10" i18n-en:displayName="Original Cost Amount"
               mandatory="true" queryable="true" sortable="true" insertable="true" updatable="true" defaultValue="0">
-            <schema type="java.math.BigDecimal" precision="20" scale="4"/>
+            <schema domain="amount" type="java.math.BigDecimal" precision="20" scale="4"/>
         </prop>
         <prop name="accumulatedDepreciationAmount" displayName="累计折旧金额" propId="11"
               i18n-en:displayName="Accumulated Depreciation Amount" queryable="true" sortable="true" insertable="true"
               updatable="true" defaultValue="0">
-            <schema type="java.math.BigDecimal" precision="20" scale="4"/>
+            <schema domain="amount" type="java.math.BigDecimal" precision="20" scale="4"/>
         </prop>
         <prop name="netBookValue" displayName="账面净值" propId="12" i18n-en:displayName="Net Book Value" queryable="true"
               sortable="true" insertable="true" updatable="true" defaultValue="0">
