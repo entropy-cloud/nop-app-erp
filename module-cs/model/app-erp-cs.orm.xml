@@ -211,7 +211,7 @@
                 <to-many name="actions" refEntityName="app.erp.cs.dao.entity.ErpCsTicketAction" tagSet="pub,cascade-delete,insertable,updatable" i18n-en:displayName='Actions' ext:estRows="20"><join><on leftProp="id" rightProp="ticketId"/></join></to-many>
             </relations>
             <unique-keys>
-                <unique-key name="UK_CS_TICKET_CODE_ORG" columns="code,orgId"/>
+                <unique-key name="UK_CS_TICKET_CODE_ORG" constraint="UK_CS_TICKET_CODE_ORG" columns="code,orgId"/>
             </unique-keys>
             <indexes>
                 <index name="IDX_CS_TICKET_ORG_DOC_STATUS" unique="false">
@@ -269,7 +269,7 @@
                 </to-one>
             </relations>
             <unique-keys>
-                <unique-key name="UK_CS_TICKET_TYPE_CODE" columns="code"/>
+                <unique-key name="UK_CS_TICKET_TYPE_CODE" constraint="UK_CS_TICKET_TYPE_CODE" columns="code"/>
             </unique-keys>
             <indexes>
                 <index name="IDX_CS_TICKET_TYPE_DEFAULT_SLA_POLICY_ID" unique="false">
@@ -308,7 +308,7 @@
                 <to-one name="team" refEntityName="app.erp.cs.dao.entity.ErpCsTeam" tagSet="pub" i18n-en:displayName='Team'><join><on leftProp="teamId" rightProp="id"/></join></to-one>
             </relations>
             <unique-keys>
-                <unique-key name="UK_CS_SLA_POLICY_CODE" columns="code"/>
+                <unique-key name="UK_CS_SLA_POLICY_CODE" constraint="UK_CS_SLA_POLICY_CODE" columns="code"/>
             </unique-keys>
             <indexes>
                 <index name="IDX_CS_SLA_POLICY_TICKET_TYPE_ID" unique="false">
@@ -343,7 +343,7 @@
             <relations>
             </relations>
             <unique-keys>
-                <unique-key name="UK_CS_TEAM_CODE" columns="code"/>
+                <unique-key name="UK_CS_TEAM_CODE" constraint="UK_CS_TEAM_CODE" columns="code"/>
             </unique-keys>
             <indexes>
                 <index name="IDX_CS_TEAM_TEAM_LEADER_ID" unique="false">
@@ -410,7 +410,7 @@
                 </to-one>
             </relations>
             <unique-keys>
-                <unique-key name="UK_CS_KNOWLEDGE_BASE_CODE" columns="code"/>
+                <unique-key name="UK_CS_KNOWLEDGE_BASE_CODE" constraint="UK_CS_KNOWLEDGE_BASE_CODE" columns="code"/>
             </unique-keys>
             <indexes>
                 <index name="IDX_CS_KNOWLEDGE_BASE_CATEGORY_ID" unique="false">
@@ -445,7 +445,7 @@
                 </to-one>
             </relations>
             <unique-keys>
-                <unique-key name="UK_CS_CANNED_CATEGORY_CODE_ORG" columns="code,orgId"/>
+                <unique-key name="UK_CS_CANNED_CATEGORY_CODE_ORG" constraint="UK_CS_CANNED_CATEGORY_CODE_ORG" columns="code,orgId"/>
             </unique-keys>
             <indexes>
                 <index name="IDX_CS_CANNED_CATEGORY_PARENT_ID" unique="false">
@@ -486,7 +486,7 @@
                 </to-one>
             </relations>
             <unique-keys>
-                <unique-key name="UK_CS_CANNED_RESPONSE_CODE_ORG" columns="code,orgId"/>
+                <unique-key name="UK_CS_CANNED_RESPONSE_CODE_ORG" constraint="UK_CS_CANNED_RESPONSE_CODE_ORG" columns="code,orgId"/>
             </unique-keys>
             <indexes>
                 <index name="IDX_CS_CANNED_RESPONSE_CATEGORY_ID" unique="false">
@@ -600,7 +600,7 @@
 
             </relations>
             <unique-keys>
-                <unique-key name="UK_CS_CONTRACT_CODE_ORG" columns="code,orgId"/>
+                <unique-key name="UK_CS_CONTRACT_CODE_ORG" constraint="UK_CS_CONTRACT_CODE_ORG" columns="code,orgId"/>
             </unique-keys>
             <indexes>
                 <index name="IDX_CS_CONTRACT_ORG_STATUS" unique="false">
@@ -656,7 +656,7 @@
                 </to-one>
             </relations>
             <unique-keys>
-                <unique-key name="UK_CS_ENTITLEMENT_CODE_ORG" columns="code,orgId"/>
+                <unique-key name="UK_CS_ENTITLEMENT_CODE_ORG" constraint="UK_CS_ENTITLEMENT_CODE_ORG" columns="code,orgId"/>
             </unique-keys>
             <indexes>
                 <index name="IDX_CS_ENTITLEMENT_PARTNER_ID" unique="false">
@@ -698,7 +698,7 @@
                 </to-one>
             </relations>
             <unique-keys>
-                <unique-key name="UK_CS_CATALOG_CATEGORY_CODE_ORG" columns="code,orgId"/>
+                <unique-key name="UK_CS_CATALOG_CATEGORY_CODE_ORG" constraint="UK_CS_CATALOG_CATEGORY_CODE_ORG" columns="code,orgId"/>
             </unique-keys>
             <indexes>
                 <index name="IDX_CS_CATALOG_CATEGORY_PARENT_ID" unique="false">
@@ -745,7 +745,7 @@
                 </to-one>
             </relations>
             <unique-keys>
-                <unique-key name="UK_CS_SERVICE_CATALOG_ITEM_CODE_ORG" columns="code,orgId"/>
+                <unique-key name="UK_CS_SERVICE_CATALOG_ITEM_CODE_ORG" constraint="UK_CS_SERVICE_CATALOG_ITEM_CODE_ORG" columns="code,orgId"/>
             </unique-keys>
             <indexes>
                 <index name="IDX_CS_SERVICE_CATALOG_ITEM_CATEGORY_ID" unique="false">
@@ -795,7 +795,7 @@
                 </to-one>
             </relations>
             <unique-keys>
-                <unique-key name="UK_CS_CATALOG_FULFILLMENT_CODE_ORG" columns="code,orgId"/>
+                <unique-key name="UK_CS_CATALOG_FULFILLMENT_CODE_ORG" constraint="UK_CS_CATALOG_FULFILLMENT_CODE_ORG" columns="code,orgId"/>
             </unique-keys>
             <indexes>
                 <index name="IDX_CS_CATALOG_FULFILLMENT_CATALOG_ITEM_ID" unique="false">
@@ -886,7 +886,7 @@
                 <to-one name="org" refEntityName="app.erp.md.dao.entity.ErpMdOrganization" tagSet="pub" i18n-en:displayName='Org'><join><on leftProp="orgId" rightProp="id"/></join></to-one>
             </relations>
             <unique-keys>
-                <unique-key name="UK_CS_TIMER_SESSION_AGENT_ACTIVE" columns="agentId,activeFlag"/>
+                <unique-key name="UK_CS_TIMER_SESSION_AGENT_ACTIVE" constraint="UK_CS_TIMER_SESSION_AGENT_ACTIVE" columns="agentId,activeFlag"/>
             </unique-keys>
             <indexes>
                 <index name="IDX_CS_TIMER_SESSION_TICKET_ID" unique="false">
@@ -932,7 +932,7 @@
                 <to-one name="org" refEntityName="app.erp.md.dao.entity.ErpMdOrganization" tagSet="pub"><join><on leftProp="orgId" rightProp="id"/></join></to-one>
             </relations>
             <unique-keys>
-                <unique-key name="UK_CS_TICKET_FULFILLMENT_STEP" columns="ticketId,fulfillmentId"/>
+                <unique-key name="UK_CS_TICKET_FULFILLMENT_STEP" constraint="UK_CS_TICKET_FULFILLMENT_STEP" columns="ticketId,fulfillmentId"/>
             </unique-keys>
             <indexes>
                 <index name="IDX_CS_TICKET_FULFILLMENT_STEP_TICKET_ID" unique="false">

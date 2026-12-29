@@ -110,7 +110,7 @@
                 <to-one name="org" refEntityName="app.erp.md.dao.entity.ErpMdOrganization" tagSet="pub" i18n-en:displayName='Org'><join><on leftProp="orgId" rightProp="id"/></join></to-one>
             </relations>
             <unique-keys>
-                <unique-key name="UK_APS_OPERATION_ORDER_CODE_ORG" columns="code,orgId"/>
+                <unique-key name="UK_APS_OPERATION_ORDER_CODE_ORG" constraint="UK_APS_OPERATION_ORDER_CODE_ORG" columns="code,orgId"/>
             </unique-keys>
             <indexes>
                 <index name="IDX_APS_OPERATION_ORDER_ORG_STATUS" unique="false">
@@ -160,7 +160,7 @@
                 <to-one name="org" refEntityName="app.erp.md.dao.entity.ErpMdOrganization" tagSet="pub" i18n-en:displayName='Org'><join><on leftProp="orgId" rightProp="id"/></join></to-one>
             </relations>
             <unique-keys>
-                <unique-key name="UK_APS_SCHEDULE_CODE_ORG" columns="code,orgId"/>
+                <unique-key name="UK_APS_SCHEDULE_CODE_ORG" constraint="UK_APS_SCHEDULE_CODE_ORG" columns="code,orgId"/>
             </unique-keys>
             <indexes>
                 <index name="IDX_APS_SCHEDULE_ORG_STATUS" unique="false">
@@ -350,7 +350,7 @@
             </columns>
             <unique-keys>
                 <!-- 同一工作中心同一时段至多一条预留（capacity=1 兜底，覆盖跨实体产能聚合不变量） -->
-                <unique-key name="UK_APS_CAPACITY_RESERVATION_SLOT" columns="machineId,plannedStartT,plannedEndT"/>
+                <unique-key name="UK_APS_CAPACITY_RESERVATION_SLOT" constraint="UK_APS_CAPACITY_RESERVATION_SLOT" columns="machineId,plannedStartT,plannedEndT"/>
             </unique-keys>
             <indexes>
                 <index name="IDX_APS_CAPACITY_RESERVATION_OP_ORDER_ID" unique="false">

@@ -321,7 +321,7 @@
                 <to-one name="org" refEntityName="app.erp.md.dao.entity.ErpMdOrganization" tagSet="pub" i18n-en:displayName='Org'><join><on leftProp="orgId" rightProp="id"/></join></to-one>
             </relations>
             <unique-keys>
-                <unique-key name="UK_HR_EMPLOYEE_CODE_ORG" columns="code,orgId"/>
+                <unique-key name="UK_HR_EMPLOYEE_CODE_ORG" constraint="UK_HR_EMPLOYEE_CODE_ORG" columns="code,orgId"/>
             </unique-keys>
             <indexes>
                 <index name="IDX_HR_EMPLOYEE_DEPARTMENT_ID" unique="false">
@@ -372,7 +372,7 @@
                 <to-one name="org" refEntityName="app.erp.md.dao.entity.ErpMdOrganization" tagSet="pub" i18n-en:displayName='Org'><join><on leftProp="orgId" rightProp="id"/></join></to-one>
             </relations>
             <unique-keys>
-                <unique-key name="UK_HR_DEPARTMENT_CODE_ORG" columns="code,orgId"/>
+                <unique-key name="UK_HR_DEPARTMENT_CODE_ORG" constraint="UK_HR_DEPARTMENT_CODE_ORG" columns="code,orgId"/>
             </unique-keys>
             <indexes>
                 <index name="IDX_HR_DEPARTMENT_PARENT_ID" unique="false">
@@ -412,7 +412,7 @@
                 <to-one name="org" refEntityName="app.erp.md.dao.entity.ErpMdOrganization" tagSet="pub" i18n-en:displayName='Org'><join><on leftProp="orgId" rightProp="id"/></join></to-one>
             </relations>
             <unique-keys>
-                <unique-key name="UK_HR_POSITION_CODE_ORG" columns="code,orgId"/>
+                <unique-key name="UK_HR_POSITION_CODE_ORG" constraint="UK_HR_POSITION_CODE_ORG" columns="code,orgId"/>
             </unique-keys>
             <indexes>
                 <index name="IDX_HR_POSITION_DEPARTMENT_ID" unique="false">
@@ -460,7 +460,7 @@
                 <to-one name="org" refEntityName="app.erp.md.dao.entity.ErpMdOrganization" tagSet="pub" i18n-en:displayName='Org'><join><on leftProp="orgId" rightProp="id"/></join></to-one>
             </relations>
             <unique-keys>
-                <unique-key name="UK_HR_EMPLOYMENT_CONTRACT_CODE_ORG" columns="code,orgId"/>
+                <unique-key name="UK_HR_EMPLOYMENT_CONTRACT_CODE_ORG" constraint="UK_HR_EMPLOYMENT_CONTRACT_CODE_ORG" columns="code,orgId"/>
             </unique-keys>
             <indexes>
                 <index name="IDX_HR_EMPLOYMENT_CONTRACT_ORG_STATUS" unique="false">
@@ -515,7 +515,7 @@
                 <to-one name="org" refEntityName="app.erp.md.dao.entity.ErpMdOrganization" tagSet="pub" i18n-en:displayName='Org'><join><on leftProp="orgId" rightProp="id"/></join></to-one>
             </relations>
             <unique-keys>
-                <unique-key name="UK_HR_LEAVE_REQUEST_CODE_ORG" columns="code,orgId"/>
+                <unique-key name="UK_HR_LEAVE_REQUEST_CODE_ORG" constraint="UK_HR_LEAVE_REQUEST_CODE_ORG" columns="code,orgId"/>
             </unique-keys>
             <indexes>
                 <index name="IDX_HR_LEAVE_REQUEST_ORG_STATUS" unique="false">
@@ -562,7 +562,7 @@
                 <to-one name="org" refEntityName="app.erp.md.dao.entity.ErpMdOrganization" tagSet="pub" i18n-en:displayName='Org'><join><on leftProp="orgId" rightProp="id"/></join></to-one>
             </relations>
             <unique-keys>
-                <unique-key name="UK_HR_LEAVE_BALANCE_EMP_TYPE_YEAR_ORG" columns="employeeId,leaveType,fiscalYear,orgId"/>
+                <unique-key name="UK_HR_LEAVE_BALANCE_EMP_TYPE_YEAR_ORG" constraint="UK_HR_LEAVE_BALANCE_EMP_TYPE_YEAR_ORG" columns="employeeId,leaveType,fiscalYear,orgId"/>
             </unique-keys>
             <indexes>
                 <index name="IDX_HR_LEAVE_BALANCE_EMPLOYEE_ID" unique="false">
@@ -607,7 +607,7 @@
                 <to-one name="org" refEntityName="app.erp.md.dao.entity.ErpMdOrganization" tagSet="pub" i18n-en:displayName='Org'><join><on leftProp="orgId" rightProp="id"/></join></to-one>
             </relations>
             <unique-keys>
-                <unique-key name="UK_HR_TIMESHEET_CODE_ORG" columns="code,orgId"/>
+                <unique-key name="UK_HR_TIMESHEET_CODE_ORG" constraint="UK_HR_TIMESHEET_CODE_ORG" columns="code,orgId"/>
             </unique-keys>
             <indexes>
                 <index name="IDX_HR_TIMESHEET_ORG_STATUS" unique="false">
@@ -700,7 +700,7 @@
             </relations>
             <unique-keys>
                 <!-- 防止同员工同日多条打卡记录（UC-HR-06 打卡唯一约束） -->
-                <unique-key name="UK_HR_ATTENDANCE_EMP_DATE" columns="employeeId,date"/>
+                <unique-key name="UK_HR_ATTENDANCE_EMP_DATE" constraint="UK_HR_ATTENDANCE_EMP_DATE" columns="employeeId,date"/>
             </unique-keys>
             <indexes>
                 <index name="IDX_HR_ATTENDANCE_EMPLOYEE_ID" unique="false">
@@ -827,7 +827,7 @@
                 <to-one name="org" refEntityName="app.erp.md.dao.entity.ErpMdOrganization" tagSet="pub" i18n-en:displayName='Org'><join><on leftProp="orgId" rightProp="id"/></join></to-one>
             </relations>
             <unique-keys>
-                <unique-key name="UK_HR_RECRUITMENT_CODE_ORG" columns="code,orgId"/>
+                <unique-key name="UK_HR_RECRUITMENT_CODE_ORG" constraint="UK_HR_RECRUITMENT_CODE_ORG" columns="code,orgId"/>
             </unique-keys>
             <indexes>
                 <index name="IDX_HR_RECRUITMENT_ORG_STATUS" unique="false">
@@ -889,7 +889,7 @@
                 <to-one name="org" refEntityName="app.erp.md.dao.entity.ErpMdOrganization" tagSet="pub" i18n-en:displayName='Org'><join><on leftProp="orgId" rightProp="id"/></join></to-one>
             </relations>
             <unique-keys>
-                <unique-key name="UK_HR_SALARY_SIMULATION_CODE_ORG" columns="code,orgId"/>
+                <unique-key name="UK_HR_SALARY_SIMULATION_CODE_ORG" constraint="UK_HR_SALARY_SIMULATION_CODE_ORG" columns="code,orgId"/>
             </unique-keys>
             <indexes>
                 <index name="IDX_HR_SALARY_SIMULATION_ORG_STATUS" unique="false">
@@ -977,7 +977,7 @@
                 <to-one name="org" refEntityName="app.erp.md.dao.entity.ErpMdOrganization" tagSet="pub" i18n-en:displayName='Org'><join><on leftProp="orgId" rightProp="id"/></join></to-one>
             </relations>
             <unique-keys>
-                <unique-key name="UK_HR_SALARY_ITEM_CODE_ORG" columns="code,orgId"/>
+                <unique-key name="UK_HR_SALARY_ITEM_CODE_ORG" constraint="UK_HR_SALARY_ITEM_CODE_ORG" columns="code,orgId"/>
             </unique-keys>
         </entity>
 
@@ -1168,7 +1168,7 @@
                 <to-one name="org" refEntityName="app.erp.md.dao.entity.ErpMdOrganization" tagSet="pub" i18n-en:displayName='Org'><join><on leftProp="orgId" rightProp="id"/></join></to-one>
             </relations>
             <unique-keys>
-                <unique-key name="UK_HR_SHIFT_CODE_ORG" columns="code,orgId"/>
+                <unique-key name="UK_HR_SHIFT_CODE_ORG" constraint="UK_HR_SHIFT_CODE_ORG" columns="code,orgId"/>
             </unique-keys>
         </entity>
 
@@ -1262,7 +1262,7 @@
                 <to-one name="org" refEntityName="app.erp.md.dao.entity.ErpMdOrganization" tagSet="pub" i18n-en:displayName='Org'><join><on leftProp="orgId" rightProp="id"/></join></to-one>
             </relations>
             <unique-keys>
-                <unique-key name="UK_HR_SHIFT_ROTATION_PATTERN_CODE_ORG" columns="code,orgId"/>
+                <unique-key name="UK_HR_SHIFT_ROTATION_PATTERN_CODE_ORG" constraint="UK_HR_SHIFT_ROTATION_PATTERN_CODE_ORG" columns="code,orgId"/>
             </unique-keys>
             <indexes>
                 <index name="IDX_HR_SHIFT_ROTATION_PATTERN_GROUP_ID" unique="false">
@@ -1303,7 +1303,7 @@
                 <to-one name="org" refEntityName="app.erp.md.dao.entity.ErpMdOrganization" tagSet="pub" i18n-en:displayName='Org'><join><on leftProp="orgId" rightProp="id"/></join></to-one>
             </relations>
             <unique-keys>
-                <unique-key name="UK_HR_SHIFT_SWAP_REQUEST_CODE_ORG" columns="code,orgId"/>
+                <unique-key name="UK_HR_SHIFT_SWAP_REQUEST_CODE_ORG" constraint="UK_HR_SHIFT_SWAP_REQUEST_CODE_ORG" columns="code,orgId"/>
             </unique-keys>
             <indexes>
                 <index name="IDX_HR_SHIFT_SWAP_REQUEST_ORG_STATUS" unique="false">
@@ -1371,7 +1371,7 @@
                 <to-one name="org" refEntityName="app.erp.md.dao.entity.ErpMdOrganization" tagSet="pub" i18n-en:displayName='Org'><join><on leftProp="orgId" rightProp="id"/></join></to-one>
             </relations>
             <unique-keys>
-                <unique-key name="UK_HR_SURVEY_CODE_ORG" columns="code,orgId"/>
+                <unique-key name="UK_HR_SURVEY_CODE_ORG" constraint="UK_HR_SURVEY_CODE_ORG" columns="code,orgId"/>
             </unique-keys>
             <indexes>
                 <index name="IDX_HR_SURVEY_ORG_STATUS" unique="false">
@@ -1550,7 +1550,7 @@
                 <to-one name="org" refEntityName="app.erp.md.dao.entity.ErpMdOrganization" tagSet="pub" i18n-en:displayName='Org'><join><on leftProp="orgId" rightProp="id"/></join></to-one>
             </relations>
             <unique-keys>
-                <unique-key name="UK_HR_COMPETENCY_CODE_ORG" columns="code,orgId"/>
+                <unique-key name="UK_HR_COMPETENCY_CODE_ORG" constraint="UK_HR_COMPETENCY_CODE_ORG" columns="code,orgId"/>
             </unique-keys>
             <indexes>
                 <index name="IDX_HR_COMPETENCY_PARENT_ID" unique="false">

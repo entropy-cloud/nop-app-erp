@@ -242,7 +242,7 @@
                 <to-many name="convLogs" refEntityName="app.erp.crm.dao.entity.ErpCrmLeadConvLog" tagSet="pub" i18n-en:displayName='Conv Logs' ext:estRows="50"><join><on leftProp="id" rightProp="leadId"/></join></to-many>
             </relations>
             <unique-keys>
-                <unique-key name="UK_CRM_LEAD_CODE_ORG" columns="code,orgId"/>
+                <unique-key name="UK_CRM_LEAD_CODE_ORG" constraint="UK_CRM_LEAD_CODE_ORG" columns="code,orgId"/>
             </unique-keys>
             <indexes>
                 <index name="IDX_CRM_LEAD_ORG_DOC_STATUS" unique="false">
@@ -298,7 +298,7 @@
                 <column name="updateTime" code="UPDATE_TIME" displayName="修改时间" propId="12" domain="updateTime" stdSqlType="TIMESTAMP" stdDataType="timestamp" mandatory="true" i18n-en:displayName='Update Time' />
             </columns>
             <unique-keys>
-                <unique-key name="UK_CRM_LEAD_STATUS_CODE" columns="code"/>
+                <unique-key name="UK_CRM_LEAD_STATUS_CODE" constraint="UK_CRM_LEAD_STATUS_CODE" columns="code"/>
             </unique-keys>
         </entity>
 
@@ -328,7 +328,7 @@
                 <to-one name="org" refEntityName="app.erp.md.dao.entity.ErpMdOrganization" tagSet="pub" i18n-en:displayName='Org'><join><on leftProp="orgId" rightProp="id"/></join></to-one>
             </relations>
             <unique-keys>
-                <unique-key name="UK_CRM_STAGE_CODE_ORG" columns="code,orgId"/>
+                <unique-key name="UK_CRM_STAGE_CODE_ORG" constraint="UK_CRM_STAGE_CODE_ORG" columns="code,orgId"/>
             </unique-keys>
             <indexes>
                 <index name="IDX_CRM_STAGE_TEAM_ID" unique="false">
@@ -355,7 +355,7 @@
                 <column name="updateTime" code="UPDATE_TIME" displayName="修改时间" propId="11" domain="updateTime" stdSqlType="TIMESTAMP" stdDataType="timestamp" mandatory="true" i18n-en:displayName='Update Time' />
             </columns>
             <unique-keys>
-                <unique-key name="UK_CRM_SOURCE_CODE" columns="code"/>
+                <unique-key name="UK_CRM_SOURCE_CODE" constraint="UK_CRM_SOURCE_CODE" columns="code"/>
             </unique-keys>
         </entity>
 
@@ -377,7 +377,7 @@
                 <column name="updateTime" code="UPDATE_TIME" displayName="修改时间" propId="11" domain="updateTime" stdSqlType="TIMESTAMP" stdDataType="timestamp" mandatory="true" i18n-en:displayName='Update Time' />
             </columns>
             <unique-keys>
-                <unique-key name="UK_CRM_LOST_REASON_CODE" columns="code"/>
+                <unique-key name="UK_CRM_LOST_REASON_CODE" constraint="UK_CRM_LOST_REASON_CODE" columns="code"/>
             </unique-keys>
         </entity>
 
@@ -403,7 +403,7 @@
                 <to-one name="org" refEntityName="app.erp.md.dao.entity.ErpMdOrganization" tagSet="pub" i18n-en:displayName='Org'><join><on leftProp="orgId" rightProp="id"/></join></to-one>
             </relations>
             <unique-keys>
-                <unique-key name="UK_CRM_TEAM_CODE_ORG" columns="code,orgId"/>
+                <unique-key name="UK_CRM_TEAM_CODE_ORG" constraint="UK_CRM_TEAM_CODE_ORG" columns="code,orgId"/>
             </unique-keys>
             <indexes>
                 <index name="IDX_CRM_TEAM_TEAM_LEADER_ID" unique="false">
@@ -432,7 +432,7 @@
                 <to-one name="team" refEntityName="app.erp.crm.dao.entity.ErpCrmTeam" tagSet="pub" i18n-en:displayName='Team'><join><on leftProp="teamId" rightProp="id"/></join></to-one>
             </relations>
             <unique-keys>
-                <unique-key name="UK_CRM_TEAM_MEMBER_TEAM_USER" columns="teamId,userId"/>
+                <unique-key name="UK_CRM_TEAM_MEMBER_TEAM_USER" constraint="UK_CRM_TEAM_MEMBER_TEAM_USER" columns="teamId,userId"/>
             </unique-keys>
             <indexes>
                 <index name="IDX_CRM_TEAM_MEMBER_TEAM_ID" unique="false">
@@ -472,7 +472,7 @@
                 <to-one name="org" refEntityName="app.erp.md.dao.entity.ErpMdOrganization" tagSet="pub" i18n-en:displayName='Org'><join><on leftProp="orgId" rightProp="id"/></join></to-one>
             </relations>
             <unique-keys>
-                <unique-key name="UK_CRM_CAMPAIGN_CODE_ORG" columns="code,orgId"/>
+                <unique-key name="UK_CRM_CAMPAIGN_CODE_ORG" constraint="UK_CRM_CAMPAIGN_CODE_ORG" columns="code,orgId"/>
             </unique-keys>
         </entity>
 
@@ -519,7 +519,7 @@
                 <to-one name="contact" refEntityName="app.erp.md.dao.entity.ErpMdPartnerContact" i18n-en:displayName='Contact'><join><on leftProp="contactId" rightProp="id"/></join></to-one>
             </relations>
             <unique-keys>
-                <unique-key name="UK_CRM_EVENT_CODE_ORG" columns="code,orgId"/>
+                <unique-key name="UK_CRM_EVENT_CODE_ORG" constraint="UK_CRM_EVENT_CODE_ORG" columns="code,orgId"/>
             </unique-keys>
             <indexes>
                 <index name="IDX_CRM_EVENT_ORG_STATUS" unique="false">
@@ -565,7 +565,7 @@
                 <column name="updateTime" code="UPDATE_TIME" displayName="修改时间" propId="11" domain="updateTime" stdSqlType="TIMESTAMP" stdDataType="timestamp" mandatory="true" i18n-en:displayName='Update Time' />
             </columns>
             <unique-keys>
-                <unique-key name="UK_CRM_EVENT_CATEGORY_CODE" columns="code"/>
+                <unique-key name="UK_CRM_EVENT_CATEGORY_CODE" constraint="UK_CRM_EVENT_CATEGORY_CODE" columns="code"/>
             </unique-keys>
         </entity>
 
@@ -661,7 +661,7 @@
                 <column name="updateTime" code="UPDATE_TIME" displayName="修改时间" propId="12" domain="updateTime" stdSqlType="TIMESTAMP" stdDataType="timestamp" mandatory="true" i18n-en:displayName='Update Time' />
             </columns>
             <unique-keys>
-                <unique-key name="UK_CRM_QUOTE_TEMPLATE_CODE" columns="code"/>
+                <unique-key name="UK_CRM_QUOTE_TEMPLATE_CODE" constraint="UK_CRM_QUOTE_TEMPLATE_CODE" columns="code"/>
             </unique-keys>
         </entity>
 
@@ -691,7 +691,7 @@
                 <to-one name="org" refEntityName="app.erp.md.dao.entity.ErpMdOrganization" tagSet="pub" i18n-en:displayName='Org'><join><on leftProp="orgId" rightProp="id"/></join></to-one>
             </relations>
             <unique-keys>
-                <unique-key name="UK_CRM_LEAD_SCORE_CONFIG_CODE_ORG" columns="code,orgId"/>
+                <unique-key name="UK_CRM_LEAD_SCORE_CONFIG_CODE_ORG" constraint="UK_CRM_LEAD_SCORE_CONFIG_CODE_ORG" columns="code,orgId"/>
             </unique-keys>
         </entity>
 
@@ -832,7 +832,7 @@
                 <to-one name="org" refEntityName="app.erp.md.dao.entity.ErpMdOrganization" tagSet="pub" i18n-en:displayName='Org'><join><on leftProp="orgId" rightProp="id"/></join></to-one>
             </relations>
             <unique-keys>
-                <unique-key name="UK_CRM_FORECAST_PERIOD_CODE_ORG" columns="code,orgId"/>
+                <unique-key name="UK_CRM_FORECAST_PERIOD_CODE_ORG" constraint="UK_CRM_FORECAST_PERIOD_CODE_ORG" columns="code,orgId"/>
             </unique-keys>
             <indexes>
                 <index name="IDX_CRM_FORECAST_PERIOD_ORG_STATUS" unique="false">
@@ -1023,7 +1023,7 @@
                 <to-one name="org" refEntityName="app.erp.md.dao.entity.ErpMdOrganization" tagSet="pub" i18n-en:displayName='Org'><join><on leftProp="orgId" rightProp="id"/></join></to-one>
             </relations>
             <unique-keys>
-                <unique-key name="UK_CRM_TERRITORY_CODE_ORG" columns="code,orgId"/>
+                <unique-key name="UK_CRM_TERRITORY_CODE_ORG" constraint="UK_CRM_TERRITORY_CODE_ORG" columns="code,orgId"/>
             </unique-keys>
             <indexes>
                 <index name="IDX_CRM_TERRITORY_PARENT_ID" unique="false">
@@ -1151,7 +1151,7 @@
                 <to-one name="org" refEntityName="app.erp.md.dao.entity.ErpMdOrganization" tagSet="pub" i18n-en:displayName='Org'><join><on leftProp="orgId" rightProp="id"/></join></to-one>
             </relations>
             <unique-keys>
-                <unique-key name="UK_CRM_PRODUCT_CONFIGURATOR_CODE_ORG" columns="code,orgId"/>
+                <unique-key name="UK_CRM_PRODUCT_CONFIGURATOR_CODE_ORG" constraint="UK_CRM_PRODUCT_CONFIGURATOR_CODE_ORG" columns="code,orgId"/>
             </unique-keys>
         </entity>
 
@@ -1218,7 +1218,7 @@
                 <to-one name="org" refEntityName="app.erp.md.dao.entity.ErpMdOrganization" tagSet="pub" i18n-en:displayName='Org'><join><on leftProp="orgId" rightProp="id"/></join></to-one>
             </relations>
             <unique-keys>
-                <unique-key name="UK_CRM_BUNDLE_PRICING_CODE_ORG" columns="code,orgId"/>
+                <unique-key name="UK_CRM_BUNDLE_PRICING_CODE_ORG" constraint="UK_CRM_BUNDLE_PRICING_CODE_ORG" columns="code,orgId"/>
             </unique-keys>
         </entity>
 
@@ -1304,7 +1304,7 @@
                 </to-one>
             </relations>
             <unique-keys>
-                <unique-key name="UK_CRM_PRICE_RULE_CODE_ORG" columns="code,orgId"/>
+                <unique-key name="UK_CRM_PRICE_RULE_CODE_ORG" constraint="UK_CRM_PRICE_RULE_CODE_ORG" columns="code,orgId"/>
             </unique-keys>
             <indexes>
                 <index name="IDX_CRM_PRICE_RULE_PRODUCT_ID" unique="false">
@@ -1347,7 +1347,7 @@
                 <to-one name="org" refEntityName="app.erp.md.dao.entity.ErpMdOrganization" tagSet="pub" i18n-en:displayName='Org'><join><on leftProp="orgId" rightProp="id"/></join></to-one>
             </relations>
             <unique-keys>
-                <unique-key name="UK_CRM_SEQUENCE_CODE_ORG" columns="code,orgId"/>
+                <unique-key name="UK_CRM_SEQUENCE_CODE_ORG" constraint="UK_CRM_SEQUENCE_CODE_ORG" columns="code,orgId"/>
             </unique-keys>
         </entity>
 
