@@ -165,8 +165,8 @@
                 <to-many name="downtimeEntries" refEntityName="app.erp.mnt.dao.entity.ErpMntDowntimeEntry" tagSet="pub,cascade-delete,insertable,updatable" i18n-en:displayName='Downtime Entries' ext:estRows="20"><join><on leftProp="id" rightProp="equipmentId"/></join></to-many>
             </relations>
             <unique-keys>
-                <unique-key name="UK_MNT_EQUIPMENT_CODE_ORG" columns="code,orgId"/>
-                <unique-key name="UK_MNT_EQUIPMENT_SERIAL_NO" columns="serialNo"/>
+                <unique-key name="UK_MNT_EQUIPMENT_CODE_ORG" constraint="UK_MNT_EQUIPMENT_CODE_ORG" columns="code,orgId"/>
+                <unique-key name="UK_MNT_EQUIPMENT_SERIAL_NO" constraint="UK_MNT_EQUIPMENT_SERIAL_NO" columns="serialNo"/>
             </unique-keys>
             <indexes>
                 <index name="IDX_MNT_EQUIPMENT_ORG_STATUS" unique="false">
@@ -209,7 +209,7 @@
                 <to-one name="parent" refEntityName="app.erp.mnt.dao.entity.ErpMntEquipmentCategory" tagSet="pub" i18n-en:displayName='Parent'><join><on leftProp="parentId" rightProp="id"/></join></to-one>
             </relations>
             <unique-keys>
-                <unique-key name="UK_MNT_EQUIPMENT_CATEGORY_CODE" columns="code"/>
+                <unique-key name="UK_MNT_EQUIPMENT_CATEGORY_CODE" constraint="UK_MNT_EQUIPMENT_CATEGORY_CODE" columns="code"/>
             </unique-keys>
             <indexes>
                 <index name="IDX_MNT_EQUIPMENT_CATEGORY_PARENT_ID" unique="false">
@@ -253,7 +253,7 @@
                 <to-one name="equipment" refEntityName="app.erp.mnt.dao.entity.ErpMntEquipment" tagSet="pub" i18n-en:displayName='Equipment'><join><on leftProp="equipmentId" rightProp="id"/></join></to-one>
             </relations>
             <unique-keys>
-                <unique-key name="UK_MNT_SCHEDULE_CODE" columns="code"/>
+                <unique-key name="UK_MNT_SCHEDULE_CODE" constraint="UK_MNT_SCHEDULE_CODE" columns="code"/>
             </unique-keys>
             <indexes>
                 <index name="IDX_MNT_SCHEDULE_EQUIPMENT_ID" unique="false">
@@ -308,7 +308,7 @@
                 </to-one>
             </relations>
             <unique-keys>
-                <unique-key name="UK_MNT_VISIT_CODE_ORG" columns="code,orgId"/>
+                <unique-key name="UK_MNT_VISIT_CODE_ORG" constraint="UK_MNT_VISIT_CODE_ORG" columns="code,orgId"/>
             </unique-keys>
             <indexes>
                 <index name="IDX_MNT_VISIT_ORG_STATUS" unique="false">
@@ -389,7 +389,7 @@
                 <to-many name="lines" refEntityName="app.erp.mnt.dao.entity.ErpMntTaskTemplateLine" tagSet="pub,cascade-delete,insertable,updatable" i18n-en:displayName='Lines' ext:estRows="10"><join><on leftProp="id" rightProp="templateId"/></join></to-many>
             </relations>
             <unique-keys>
-                <unique-key name="UK_MNT_TASK_TEMPLATE_CODE" columns="code"/>
+                <unique-key name="UK_MNT_TASK_TEMPLATE_CODE" constraint="UK_MNT_TASK_TEMPLATE_CODE" columns="code"/>
             </unique-keys>
             <indexes>
                 <index name="IDX_MNT_TASK_TEMPLATE_EQUIPMENT_CATEGORY_ID" unique="false">
@@ -461,7 +461,7 @@
                 <to-one name="equipment" refEntityName="app.erp.mnt.dao.entity.ErpMntEquipment" tagSet="pub" i18n-en:displayName='Equipment'><join><on leftProp="equipmentId" rightProp="id"/></join></to-one>
             </relations>
             <unique-keys>
-                <unique-key name="UK_MNT_REQUEST_CODE" columns="code"/>
+                <unique-key name="UK_MNT_REQUEST_CODE" constraint="UK_MNT_REQUEST_CODE" columns="code"/>
             </unique-keys>
             <indexes>
                 <index name="IDX_MNT_REQUEST_STATUS" unique="false">
@@ -568,7 +568,7 @@
                 </to-one>
             </relations>
             <unique-keys>
-                <unique-key name="UK_MNT_MAINTENANCE_TEAM_CODE_ORG" columns="code,orgId"/>
+                <unique-key name="UK_MNT_MAINTENANCE_TEAM_CODE_ORG" constraint="UK_MNT_MAINTENANCE_TEAM_CODE_ORG" columns="code,orgId"/>
             </unique-keys>
             <indexes>
                 <index name="IDX_MNT_MAINTENANCE_TEAM_LEADER_ID" unique="false">
@@ -651,7 +651,7 @@
                 </to-one>
             </relations>
             <unique-keys>
-                <unique-key name="UK_MNT_SPARE_PART_USAGE_CODE_ORG" columns="code,orgId"/>
+                <unique-key name="UK_MNT_SPARE_PART_USAGE_CODE_ORG" constraint="UK_MNT_SPARE_PART_USAGE_CODE_ORG" columns="code,orgId"/>
             </unique-keys>
             <indexes>
                 <index name="IDX_MNT_SPARE_PART_USAGE_ORG_DOC_STATUS" unique="false">
@@ -754,7 +754,7 @@
                 </to-one>
             </relations>
             <unique-keys>
-                <unique-key name="UK_MNT_CALIBRATION_CODE_ORG" columns="code,orgId"/>
+                <unique-key name="UK_MNT_CALIBRATION_CODE_ORG" constraint="UK_MNT_CALIBRATION_CODE_ORG" columns="code,orgId"/>
             </unique-keys>
             <indexes>
                 <index name="IDX_MNT_CALIBRATION_ORG_DOC_STATUS" unique="false">

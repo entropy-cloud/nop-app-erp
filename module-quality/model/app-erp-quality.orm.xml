@@ -211,7 +211,7 @@
                 <to-one name="org" refEntityName="app.erp.md.dao.entity.ErpMdOrganization" tagSet="pub" i18n-en:displayName='Org'><join><on leftProp="orgId" rightProp="id"/></join></to-one>
             </relations>
             <unique-keys>
-                <unique-key name="UK_QA_INSPECTION_CODE_ORG" columns="code,orgId"/>
+                <unique-key name="UK_QA_INSPECTION_CODE_ORG" constraint="UK_QA_INSPECTION_CODE_ORG" columns="code,orgId"/>
             </unique-keys>
             <indexes>
                 <index name="IDX_QA_INSPECTION_ORG_DOC_STATUS" unique="false">
@@ -304,7 +304,7 @@
                 </to-one>
             </relations>
             <unique-keys>
-                <unique-key name="UK_QA_INSPECTION_TEMPLATE_CODE" columns="code"/>
+                <unique-key name="UK_QA_INSPECTION_TEMPLATE_CODE" constraint="UK_QA_INSPECTION_TEMPLATE_CODE" columns="code"/>
             </unique-keys>
             <indexes>
                 <index name="IDX_QA_INSPECTION_TEMPLATE_MATERIAL_ID" unique="false">
@@ -397,7 +397,7 @@
                 </to-one>
             </relations>
             <unique-keys>
-                <unique-key name="UK_QA_NON_CONFORMANCE_CODE" columns="code"/>
+                <unique-key name="UK_QA_NON_CONFORMANCE_CODE" constraint="UK_QA_NON_CONFORMANCE_CODE" columns="code"/>
             </unique-keys>
             <indexes>
                 <index name="IDX_QA_NON_CONFORMANCE_STATUS" unique="false">
@@ -480,7 +480,7 @@
             <relations>
             </relations>
             <unique-keys>
-                <unique-key name="UK_QA_RISK_REGISTER_CODE" columns="code"/>
+                <unique-key name="UK_QA_RISK_REGISTER_CODE" constraint="UK_QA_RISK_REGISTER_CODE" columns="code"/>
             </unique-keys>
             <indexes>
                 <index name="IDX_QA_RISK_REGISTER_STATUS" unique="false">
@@ -520,7 +520,7 @@
                 <to-one name="responsiblePerson" refEntityName="app.erp.md.dao.entity.ErpMdEmployee" tagSet="pub" i18n-en:displayName='Responsible Person'><join><on leftProp="responsiblePersonId" rightProp="id"/></join></to-one>
             </relations>
             <unique-keys>
-                <unique-key name="UK_QA_QUALITY_GOAL_CODE" columns="code"/>
+                <unique-key name="UK_QA_QUALITY_GOAL_CODE" constraint="UK_QA_QUALITY_GOAL_CODE" columns="code"/>
             </unique-keys>
             <indexes>
                 <index name="IDX_QA_QUALITY_GOAL_STATUS" unique="false">
@@ -566,7 +566,7 @@
                 </to-one>
             </relations>
             <unique-keys>
-                <unique-key name="UK_QA_REVIEW_CODE_ORG" columns="code,orgId"/>
+                <unique-key name="UK_QA_REVIEW_CODE_ORG" constraint="UK_QA_REVIEW_CODE_ORG" columns="code,orgId"/>
             </unique-keys>
             <indexes>
                 <index name="IDX_QA_REVIEW_ORG_DOC_STATUS" unique="false">
@@ -600,7 +600,7 @@
                 <column name="updateTime" code="UPDATE_TIME" displayName="修改时间" propId="17" domain="updateTime" stdSqlType="TIMESTAMP" stdDataType="timestamp" mandatory="true" i18n-en:displayName='Update Time' />
             </columns>
             <unique-keys>
-                <unique-key name="UK_QA_SAMPLING_PLAN_CODE" columns="code"/>
+                <unique-key name="UK_QA_SAMPLING_PLAN_CODE" constraint="UK_QA_SAMPLING_PLAN_CODE" columns="code"/>
             </unique-keys>
         </entity>
 
@@ -641,7 +641,7 @@
                 </to-one>
             </relations>
             <unique-keys>
-                <unique-key name="UK_QA_CALIBRATION_CODE_ORG" columns="code,orgId"/>
+                <unique-key name="UK_QA_CALIBRATION_CODE_ORG" constraint="UK_QA_CALIBRATION_CODE_ORG" columns="code,orgId"/>
             </unique-keys>
             <indexes>
                 <index name="IDX_QA_CALIBRATION_ORG_DOC_STATUS" unique="false">
@@ -690,7 +690,7 @@
                 <to-many name="targets" refEntityName="app.erp.qa.dao.entity.ErpQaRecallTarget" tagSet="pub,cascade-delete,insertable,updatable" i18n-en:displayName='Targets' ext:estRows="50"><join><on leftProp="id" rightProp="recallId"/></join></to-many>
             </relations>
             <unique-keys>
-                <unique-key name="UK_QA_RECALL_CODE" columns="code"/>
+                <unique-key name="UK_QA_RECALL_CODE" constraint="UK_QA_RECALL_CODE" columns="code"/>
             </unique-keys>
             <indexes>
                 <index name="IDX_QA_RECALL_APPROVE_STATUS" unique="false">
@@ -797,7 +797,7 @@
                 <to-many name="samples" refEntityName="app.erp.qa.dao.entity.ErpQaSpcSample" tagSet="pub,cascade-delete,insertable,updatable" i18n-en:displayName='Samples' ext:estRows="200"><join><on leftProp="id" rightProp="chartId"/></join></to-many>
             </relations>
             <unique-keys>
-                <unique-key name="UK_QA_SPC_CHART_CODE_ORG" columns="code,orgId"/>
+                <unique-key name="UK_QA_SPC_CHART_CODE_ORG" constraint="UK_QA_SPC_CHART_CODE_ORG" columns="code,orgId"/>
             </unique-keys>
             <indexes>
                 <index name="IDX_QA_SPC_CHART_ORG_DOC_STATUS" unique="false">
@@ -863,7 +863,7 @@
                 </index>
             </indexes>
             <unique-keys>
-                <unique-key name="UK_QA_SPC_SAMPLE_CHART_SUBGROUP" columns="chartId,subgroupNo"/>
+                <unique-key name="UK_QA_SPC_SAMPLE_CHART_SUBGROUP" constraint="UK_QA_SPC_SAMPLE_CHART_SUBGROUP" columns="chartId,subgroupNo"/>
             </unique-keys>
         </entity>
 

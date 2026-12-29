@@ -73,7 +73,7 @@
                 <column name="updateTime" code="UPDATE_TIME" displayName="修改时间" propId="18" domain="updateTime" stdSqlType="TIMESTAMP" stdDataType="timestamp" mandatory="true" i18n-en:displayName='Update Time' />
             </columns>
             <unique-keys>
-                <unique-key name="UK_SYS_NOTIFY_TPL_TYPE" columns="notificationType"/>
+                <unique-key name="UK_SYS_NOTIFY_TPL_TYPE" constraint="UK_SYS_NOTIFY_TPL_TYPE" columns="notificationType"/>
             </unique-keys>
             <indexes>
                 <index name="IDX_SYS_NOTIFY_TPL_STATUS" unique="false">
@@ -148,7 +148,7 @@
                 <to-one name="notification" refEntityName="app.erp.notify.dao.entity.ErpSysNotification" tagSet="pub" i18n-en:displayName='Notification'><join><on leftProp="notificationId" rightProp="id"/></join></to-one>
             </relations>
             <unique-keys>
-                <unique-key name="UK_SYS_NOTIFY_READ_NOTIF_USER" columns="notificationId,userId"/>
+                <unique-key name="UK_SYS_NOTIFY_READ_NOTIF_USER" constraint="UK_SYS_NOTIFY_READ_NOTIF_USER" columns="notificationId,userId"/>
             </unique-keys>
             <indexes>
                 <index name="IDX_SYS_NOTIFY_READ_USER" unique="false">
