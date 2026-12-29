@@ -154,13 +154,12 @@ public class TestErpC13FinPeriodCloseReverse extends ErpIntegrationTestCase {
         output("2_period_pre_check_response.json5", preCheckState(preCheck));
         assertEquals(0, preCheck.getStatus(), "前置检查应成功");
         @SuppressWarnings("unchecked")
-        List<String> unsettled = (List<String>) ((Map<?, ?>) preCheck.getData()).get("unsettledArApCodes");
+        List<String> unsettled = (List<String>) fieldOf(preCheck, "unsettledArApCodes");
         assertTrue(unsettled.contains("ARAP-EA-001"), "preCheck 列出 seed OPEN 应收 EMPLOYEE_ADVANCE");
         assertTrue(unsettled.contains("ARAP-EC-001"), "preCheck 列出 seed OPEN 应付 EXPENSE_CLAIM");
         assertTrue(unsettled.contains(FX_ITEM_CODE), "preCheck 列出自包含外币应收项");
         @SuppressWarnings("unchecked")
-        List<String> exceptionKeys = (List<String>) ((Map<?, ?>) preCheck.getData())
-                .get("unresolvedPostingExceptionKeys");
+        List<String> exceptionKeys = (List<String>) fieldOf(preCheck, "unresolvedPostingExceptionKeys");
         assertTrue(exceptionKeys.contains("depreciation:2#2026-07"),
                 "preCheck 列出 seed 折旧计划未过账悬挂键（auto-post-on-close=true 降级为提示）");
 

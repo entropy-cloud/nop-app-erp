@@ -81,7 +81,7 @@ public class TestErpP2pPilot extends ErpIntegrationTestCase {
         output("5_receive_save_response.json5", rcvSave);
         assertEquals(0, rcvSave.getStatus(), "收货单保存应成功");
         String receiveId = idOf(rcvSave);
-        String receiveCode = String.valueOf(((Map<?, ?>) rcvSave.getData()).get("code"));
+        String receiveCode = String.valueOf(fieldOf(rcvSave, "code"));
         addVar("receiveId", receiveId);
         addVar("receiveCode", receiveCode);
 
@@ -117,7 +117,7 @@ public class TestErpP2pPilot extends ErpIntegrationTestCase {
         output("9_invoice_save_response.json5", invSave);
         assertEquals(0, invSave.getStatus(), "发票保存应成功");
         String invoiceId = idOf(invSave);
-        String invoiceCode = String.valueOf(((Map<?, ?>) invSave.getData()).get("code"));
+        String invoiceCode = String.valueOf(fieldOf(invSave, "code"));
         addVar("invoiceId", invoiceId);
         addVar("invoiceCode", invoiceCode);
 

@@ -158,7 +158,7 @@ public class TestErpC04SalReturnWithCs extends ErpIntegrationTestCase {
         output("10_delivery_save_response.json5", deliverySave);
         assertEquals(0, deliverySave.getStatus(), "出库单保存应成功");
         String deliveryId = idOf(deliverySave);
-        String deliveryCode = String.valueOf(((Map<?, ?>) deliverySave.getData()).get("code"));
+        String deliveryCode = String.valueOf(fieldOf(deliverySave, "code"));
         addVar("deliveryId", deliveryId);
         addVar("deliveryCode", deliveryCode);
 
@@ -181,7 +181,7 @@ public class TestErpC04SalReturnWithCs extends ErpIntegrationTestCase {
         output("14_invoice_save_response.json5", invoiceSave);
         assertEquals(0, invoiceSave.getStatus(), "销售发票保存应成功");
         String invoiceId = idOf(invoiceSave);
-        String invoiceCode = String.valueOf(((Map<?, ?>) invoiceSave.getData()).get("code"));
+        String invoiceCode = String.valueOf(fieldOf(invoiceSave, "code"));
         addVar("invoiceId", invoiceId);
         addVar("invoiceCode", invoiceCode);
 
@@ -214,7 +214,7 @@ public class TestErpC04SalReturnWithCs extends ErpIntegrationTestCase {
             output("18_return_save_response.json5", returnSave);
             assertEquals(0, returnSave.getStatus(), "退货单保存应成功");
             String returnId = idOf(returnSave);
-            String returnCode = String.valueOf(((Map<?, ?>) returnSave.getData()).get("code"));
+            String returnCode = String.valueOf(fieldOf(returnSave, "code"));
             addVar("returnId", returnId);
             addVar("returnCode", returnCode);
 

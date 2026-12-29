@@ -116,7 +116,16 @@ public abstract class ErpIntegrationTestCase extends JunitAutoTestCase {
     /** 从 save/action 响应提取实体主键（ERP id 非 @var 自动注册，须显式传递）。 */
     protected String idOf(ApiResponse<?> response) {
         assertNotNull(response.getData(), "响应 data 必须非空");
-        return String.valueOf(((Map<?, ?>) response.getData()).get("id"));
+        return String.valueOf(fieldOf(response, "id"));
+    }
+
+    /**
+     * ApiResponse 字段单点读取（方案 A 收敛：具体链文件 0 手动提取点，字段读取统一经本抽象基类）。
+     * 多步链数据流仍经 _cases request 文件 + {@code @var:}/addVar 传递（ERP seq-default id
+     * 不被快照框架自动注册为 {@code @var}，见类注 M0.2 记录）。
+     */
+    protected Object fieldOf(ApiResponse<?> response, String field) {
+        return ((Map<?, ?>) response.getData()).get(field);
     }
 
     /** DIRECT 审批轴：submitForApproval（{@code ErpXxx__submitForApproval}）。 */

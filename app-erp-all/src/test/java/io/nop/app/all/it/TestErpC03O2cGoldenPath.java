@@ -106,10 +106,10 @@ public class TestErpC03O2cGoldenPath extends ErpIntegrationTestCase {
         output("1_edi_inbound_response.json5", ediResp);
         assertEquals(0, ediResp.getStatus(), "EDI 入站接收应成功");
         String ediDocId = idOf(ediResp);
-        String ediCode = String.valueOf(((Map<?, ?>) ediResp.getData()).get("code"));
+        String ediCode = String.valueOf(fieldOf(ediResp, "code"));
         addVar("ediDocId", ediDocId);
         addVar("ediCode", ediCode);
-        assertEquals("RECEIVED", String.valueOf(((Map<?, ?>) ediResp.getData()).get("state")),
+        assertEquals("RECEIVED", String.valueOf(fieldOf(ediResp, "state")),
                 "EDI 信封状态=RECEIVED（入站终态前状态）");
 
         // ---------- 2. CRM 机会自包含建数（以当前实现为准：商机 = ErpCrmLead leadType=OPPORTUNITY） ----------
@@ -123,9 +123,9 @@ public class TestErpC03O2cGoldenPath extends ErpIntegrationTestCase {
                 request("3_crm_opportunity_get.json5", Map.class));
         output("3_crm_opportunity_get_response.json5", oppGet);
         assertEquals(0, oppGet.getStatus(), "CRM 机会读取应成功");
-        assertEquals("OPPORTUNITY", String.valueOf(((Map<?, ?>) oppGet.getData()).get("leadType")),
+        assertEquals("OPPORTUNITY", String.valueOf(fieldOf(oppGet, "leadType")),
                 "商机 leadType=OPPORTUNITY（转化来源核对）");
-        assertEquals("1", String.valueOf(((Map<?, ?>) oppGet.getData()).get("partnerId")), "商机 partnerId=客户 1");
+        assertEquals("1", String.valueOf(fieldOf(oppGet, "partnerId")), "商机 partnerId=客户 1");
 
         // ---------- 3. 销售订单（自包含 1 行，EDI 订单转化）→ submit → approve ----------
         ApiResponse<?> orderSave = rpcMutation("ErpSalOrder__save", request("4_order_save.json5", Map.class));
@@ -155,7 +155,7 @@ public class TestErpC03O2cGoldenPath extends ErpIntegrationTestCase {
         output("8_delivery_save_response.json5", deliverySave);
         assertEquals(0, deliverySave.getStatus(), "出库单保存应成功");
         String deliveryId = idOf(deliverySave);
-        String deliveryCode = String.valueOf(((Map<?, ?>) deliverySave.getData()).get("code"));
+        String deliveryCode = String.valueOf(fieldOf(deliverySave, "code"));
         addVar("deliveryId", deliveryId);
         addVar("deliveryCode", deliveryCode);
 
@@ -202,7 +202,7 @@ public class TestErpC03O2cGoldenPath extends ErpIntegrationTestCase {
         output("12_invoice_save_response.json5", invoiceSave);
         assertEquals(0, invoiceSave.getStatus(), "销售发票保存应成功");
         String invoiceId = idOf(invoiceSave);
-        String invoiceCode = String.valueOf(((Map<?, ?>) invoiceSave.getData()).get("code"));
+        String invoiceCode = String.valueOf(fieldOf(invoiceSave, "code"));
         addVar("invoiceId", invoiceId);
         addVar("invoiceCode", invoiceCode);
 
@@ -257,7 +257,7 @@ public class TestErpC03O2cGoldenPath extends ErpIntegrationTestCase {
         output("16_receipt_save_response.json5", receiptSave);
         assertEquals(0, receiptSave.getStatus(), "收款单保存应成功");
         String receiptId = idOf(receiptSave);
-        String receiptCode = String.valueOf(((Map<?, ?>) receiptSave.getData()).get("code"));
+        String receiptCode = String.valueOf(fieldOf(receiptSave, "code"));
         addVar("receiptId", receiptId);
         addVar("receiptCode", receiptCode);
 

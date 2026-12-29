@@ -105,7 +105,7 @@ public class TestErpC05InvLandedCost extends ErpIntegrationTestCase {
         output("6_receive_save_response.json5", rcvSave);
         assertEquals(0, rcvSave.getStatus(), "收货单保存应成功");
         String receiveId = idOf(rcvSave);
-        String receiveCode = String.valueOf(((Map<?, ?>) rcvSave.getData()).get("code"));
+        String receiveCode = String.valueOf(fieldOf(rcvSave, "code"));
         addVar("receiveId", receiveId);
         addVar("receiveCode", receiveCode);
 
@@ -150,8 +150,8 @@ public class TestErpC05InvLandedCost extends ErpIntegrationTestCase {
                 request("12_shipment_get.json5", Map.class));
         output("12_shipment_get_response.json5", shipGet);
         assertEquals(0, shipGet.getStatus(), "发运单读取应成功");
-        assertEquals(SHIPMENT_CODE, String.valueOf(((Map<?, ?>) shipGet.getData()).get("code")), "运费来源核对：单号一致");
-        assertEquals(0, FREIGHT.compareTo(new BigDecimal(String.valueOf(((Map<?, ?>) shipGet.getData()).get("freightAmount")))),
+        assertEquals(SHIPMENT_CODE, String.valueOf(fieldOf(shipGet, "code")), "运费来源核对：单号一致");
+        assertEquals(0, FREIGHT.compareTo(new BigDecimal(String.valueOf(fieldOf(shipGet, "freightAmount")))),
                 "运费来源核对：freightAmount=15");
 
         // ---------- 5. 到岸成本单 save + FREIGHT 行 → approve（approve-only，Phase 1 Decision） ----------

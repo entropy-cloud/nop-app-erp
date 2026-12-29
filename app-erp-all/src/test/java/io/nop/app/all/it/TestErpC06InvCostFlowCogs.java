@@ -125,7 +125,7 @@ public class TestErpC06InvCostFlowCogs extends ErpIntegrationTestCase {
         output("8_receive_pos_save_response.json5", rcvPosSave);
         assertEquals(0, rcvPosSave.getStatus(), "收货单（正路径）保存应成功");
         String posReceiveId = idOf(rcvPosSave);
-        String posReceiveCode = String.valueOf(((Map<?, ?>) rcvPosSave.getData()).get("code"));
+        String posReceiveCode = String.valueOf(fieldOf(rcvPosSave, "code"));
         addVar("posReceiveId", posReceiveId);
         addVar("posReceiveCode", posReceiveCode);
 
@@ -189,7 +189,7 @@ public class TestErpC06InvCostFlowCogs extends ErpIntegrationTestCase {
         output("16_delivery_save_response.json5", deliverySave);
         assertEquals(0, deliverySave.getStatus(), "出库单保存应成功");
         String deliveryId = idOf(deliverySave);
-        String deliveryCode = String.valueOf(((Map<?, ?>) deliverySave.getData()).get("code"));
+        String deliveryCode = String.valueOf(fieldOf(deliverySave, "code"));
         addVar("deliveryId", deliveryId);
         addVar("deliveryCode", deliveryCode);
 

@@ -129,7 +129,7 @@ public class TestErpC01P2pGoldenPath extends ErpIntegrationTestCase {
         output("6_receive_save_response.json5", rcvSave);
         assertEquals(0, rcvSave.getStatus(), "收货单保存应成功");
         String receiveId = idOf(rcvSave);
-        String receiveCode = String.valueOf(((Map<?, ?>) rcvSave.getData()).get("code"));
+        String receiveCode = String.valueOf(fieldOf(rcvSave, "code"));
         addVar("receiveId", receiveId);
         addVar("receiveCode", receiveCode);
 
@@ -163,7 +163,7 @@ public class TestErpC01P2pGoldenPath extends ErpIntegrationTestCase {
         output("11_invoice_save_response.json5", invSave);
         assertEquals(0, invSave.getStatus(), "发票保存应成功");
         String invoiceId = idOf(invSave);
-        String invoiceCode = String.valueOf(((Map<?, ?>) invSave.getData()).get("code"));
+        String invoiceCode = String.valueOf(fieldOf(invSave, "code"));
         addVar("invoiceId", invoiceId);
         addVar("invoiceCode", invoiceCode);
 
@@ -210,7 +210,7 @@ public class TestErpC01P2pGoldenPath extends ErpIntegrationTestCase {
         output("16_payment_save_response.json5", paySave);
         assertEquals(0, paySave.getStatus(), "付款单保存应成功");
         String paymentId = idOf(paySave);
-        String paymentCode = String.valueOf(((Map<?, ?>) paySave.getData()).get("code"));
+        String paymentCode = String.valueOf(fieldOf(paySave, "code"));
         addVar("paymentId", paymentId);
         addVar("paymentCode", paymentCode);
 

@@ -81,7 +81,7 @@ public class TestErpC02PurReturnRefund extends ErpIntegrationTestCase {
                 request("2_contract_get.json5", Map.class));
         output("2_contract_get_response.json5", ctGet);
         assertEquals(0, ctGet.getStatus(), "合同读取应成功");
-        String description = String.valueOf(((Map<?, ?>) ctGet.getData()).get("description"));
+        String description = String.valueOf(fieldOf(ctGet, "description"));
         assertTrue(description != null && description.contains("退货条款"),
                 "合同应含退货条款（前置核对）：" + description);
 
@@ -108,7 +108,7 @@ public class TestErpC02PurReturnRefund extends ErpIntegrationTestCase {
         output("7_receive_save_response.json5", rcvSave);
         assertEquals(0, rcvSave.getStatus(), "收货单保存应成功");
         String receiveId = idOf(rcvSave);
-        String receiveCode = String.valueOf(((Map<?, ?>) rcvSave.getData()).get("code"));
+        String receiveCode = String.valueOf(fieldOf(rcvSave, "code"));
         addVar("receiveId", receiveId);
         addVar("receiveCode", receiveCode);
 
@@ -131,7 +131,7 @@ public class TestErpC02PurReturnRefund extends ErpIntegrationTestCase {
         output("11_invoice_save_response.json5", invSave);
         assertEquals(0, invSave.getStatus(), "发票保存应成功");
         String invoiceId = idOf(invSave);
-        String invoiceCode = String.valueOf(((Map<?, ?>) invSave.getData()).get("code"));
+        String invoiceCode = String.valueOf(fieldOf(invSave, "code"));
         addVar("invoiceId", invoiceId);
         addVar("invoiceCode", invoiceCode);
 
@@ -161,7 +161,7 @@ public class TestErpC02PurReturnRefund extends ErpIntegrationTestCase {
         output("15_return_save_response.json5", rtSave);
         assertEquals(0, rtSave.getStatus(), "退货单保存应成功");
         String returnId = idOf(rtSave);
-        String returnCode = String.valueOf(((Map<?, ?>) rtSave.getData()).get("code"));
+        String returnCode = String.valueOf(fieldOf(rtSave, "code"));
         addVar("returnId", returnId);
         addVar("returnCode", returnCode);
 
