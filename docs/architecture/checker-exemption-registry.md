@@ -188,6 +188,12 @@
 
 **checker 处置建议（WI2）**：路径白名单 `**/spi/**/model/**`（或「字段所在类实现 Serializable 且位于 spi 包」判据）；其余面保留 FAIL。
 
+### 9b. PARAM-01 id→值映射豁免 ×2（check-biz-param-contract `biz-param-no-raw-map`，WI3 审计补登记）
+
+- 命中：`ErpCrmProductConfiguratorBizModel.generateQuote(selectedFeatures Map<String,String>)`、`ErpHrGapAnalysisBizModel.refreshGapAnalysisWithLevels(aggregatedLevels Map<String,Integer>)`。
+- 事实：二者为 id→值真映射语义（featureId→optionId 进规则引擎求值；competencyId→level），DTO 化是反模式（biz-param-contract-refactor-plan Current Baseline「裁定修订」节已裁定，深度分析报告 §4 采纳）。
+- 裁定：豁免（map-semantics）。checker 对应 FAIL 维持，待 WI2 之外的能力（登记表驱动豁免或 checker 读取本登记）消解；本节即人工归因记录。
+
 ### 10. ORM-01 ×43（check-orm-model-rules `money-decimal`）
 
 **抽样证据（实读 1 模型多列 + 全量词干分布 43）**：
