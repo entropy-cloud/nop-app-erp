@@ -69,6 +69,11 @@ public class TestErpApsBatchScheduleIsolation extends JunitAutoTestCase {
 
     // ---------- helpers（镜像 TestErpApsSchedulingEngine 模式） ----------
 
+    // 方案 A 收敛：本文件 ApiResponse 字段读取统一经此单点访问器（多步链数据流经 _cases request 文件
+    // + @var:/addVar 传递；ERP seq-default id 不被快照框架自动注册为 @var，见基类 M0.2 记录）。
+    private static Object fieldOf(ApiResponse<?> response, String field) {
+        return ((Map<?, ?>) response.getData()).get(field);
+    }
     private String createSchedule(String code, String mode) {
         Map<String, Object> d = new java.util.LinkedHashMap<>();
         d.put("code", code);
@@ -80,7 +85,7 @@ public class TestErpApsBatchScheduleIsolation extends JunitAutoTestCase {
         d.put("status", "DRAFT");
         ApiResponse<?> r = rpc(GraphQLOperationType.mutation, "ErpApsSchedule__save", ApiRequest.build(Map.of("data", d)));
         assertEquals(0, r.getStatus(), "创建 Schedule 应成功");
-        return String.valueOf(((Map<?, ?>) r.getData()).get("id"));
+        return String.valueOf(fieldOf(r, "id"));
     }
 
     private String createOp(String code, String workOrderId, int sequence, String machineId, int priority,
@@ -99,7 +104,7 @@ public class TestErpApsBatchScheduleIsolation extends JunitAutoTestCase {
         d.put("earliestStartDateT", earliestStart);
         ApiResponse<?> r = rpc(GraphQLOperationType.mutation, "ErpApsOperationOrder__save", ApiRequest.build(Map.of("data", d)));
         assertEquals(0, r.getStatus(), "创建 OperationOrder 应成功: " + r);
-        return String.valueOf(((Map<?, ?>) r.getData()).get("id"));
+        return String.valueOf(fieldOf(r, "id"));
     }
 
     private Map<String, Object> reloadOp(String id) {

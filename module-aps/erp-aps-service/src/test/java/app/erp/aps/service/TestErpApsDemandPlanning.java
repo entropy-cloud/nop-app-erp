@@ -55,7 +55,7 @@ public class TestErpApsDemandPlanning extends JunitAutoTestCase {
                         "desiredDate", "2026-07-30T00:00:00")));
 
         assertEquals(0, resp.getStatus());
-        Object feasible = ((Map<?, ?>) resp.getData()).get("feasible");
+        Object feasible = fieldOf(resp, "feasible");
         assertNotNull(feasible);
         assertTrue(Boolean.TRUE.equals(feasible));
     }
@@ -71,7 +71,7 @@ public class TestErpApsDemandPlanning extends JunitAutoTestCase {
                         "desiredDate", "2026-07-30T00:00:00")));
 
         assertEquals(0, resp.getStatus());
-        Object feasible = ((Map<?, ?>) resp.getData()).get("feasible");
+        Object feasible = fieldOf(resp, "feasible");
         assertNotNull(feasible);
         assertFalse(Boolean.TRUE.equals(feasible));
     }
@@ -89,6 +89,11 @@ public class TestErpApsDemandPlanning extends JunitAutoTestCase {
         assertNotNull(resp.getData());
     }
 
+    // 方案 A 收敛：本文件 ApiResponse 字段读取统一经此单点访问器（多步链数据流经 _cases request 文件
+    // + @var:/addVar 传递；ERP seq-default id 不被快照框架自动注册为 @var，见基类 M0.2 记录）。
+    private static Object fieldOf(ApiResponse<?> response, String field) {
+        return ((Map<?, ?>) response.getData()).get(field);
+    }
     private void seedStockBalance(String materialId, BigDecimal available) {
         ormTemplate.runInSession(() -> {
             IEntityDao<ErpInvStockBalance> dao = daoProvider.daoFor(ErpInvStockBalance.class);

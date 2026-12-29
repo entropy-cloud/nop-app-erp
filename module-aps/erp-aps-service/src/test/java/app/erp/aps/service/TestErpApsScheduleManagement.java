@@ -41,7 +41,7 @@ public class TestErpApsScheduleManagement extends JunitAutoTestCase {
                 ApiRequest.build(Map.of("id", scheduleId)));
 
         assertEquals(0, resp.getStatus());
-        assertEquals("PUBLISHED", ((Map<?, ?>) resp.getData()).get("status"));
+        assertEquals("PUBLISHED", fieldOf(resp, "status"));
     }
 
     @Test
@@ -55,7 +55,7 @@ public class TestErpApsScheduleManagement extends JunitAutoTestCase {
         ApiResponse<?> archived = executeRpc(mutation, "ErpApsSchedule__archive",
                 ApiRequest.build(Map.of("id", scheduleId)));
         assertEquals(0, archived.getStatus());
-        assertEquals("ARCHIVED", ((Map<?, ?>) archived.getData()).get("status"));
+        assertEquals("ARCHIVED", fieldOf(archived, "status"));
     }
 
     @Test
@@ -66,7 +66,7 @@ public class TestErpApsScheduleManagement extends JunitAutoTestCase {
                 ApiRequest.build(Map.of("id", scheduleId)));
 
         assertEquals(0, archived.getStatus());
-        assertEquals("ARCHIVED", ((Map<?, ?>) archived.getData()).get("status"));
+        assertEquals("ARCHIVED", fieldOf(archived, "status"));
     }
 
     @Test
@@ -93,13 +93,18 @@ public class TestErpApsScheduleManagement extends JunitAutoTestCase {
         ApiResponse<?> archived = executeRpc(mutation, "ErpApsSchedule__archive",
                 ApiRequest.build(Map.of("id", scheduleId)));
         assertEquals(0, archived.getStatus());
-        assertEquals("ARCHIVED", ((Map<?, ?>) archived.getData()).get("status"));
+        assertEquals("ARCHIVED", fieldOf(archived, "status"));
 
         ApiResponse<?> again = executeRpc(mutation, "ErpApsSchedule__archive",
                 ApiRequest.build(Map.of("id", scheduleId)));
         assertEquals(0, again.getStatus(), "archive ARCHIVED should be idempotent");
     }
 
+    // 方案 A 收敛：本文件 ApiResponse 字段读取统一经此单点访问器（多步链数据流经 _cases request 文件
+    // + @var:/addVar 传递；ERP seq-default id 不被快照框架自动注册为 @var，见基类 M0.2 记录）。
+    private static Object fieldOf(ApiResponse<?> response, String field) {
+        return ((Map<?, ?>) response.getData()).get(field);
+    }
     private String createSchedule(String code, String mode) {
         Map<String, Object> d = new LinkedHashMap<>();
         d.put("code", code);

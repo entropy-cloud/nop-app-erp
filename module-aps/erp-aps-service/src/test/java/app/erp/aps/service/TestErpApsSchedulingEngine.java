@@ -185,12 +185,12 @@ public class TestErpApsSchedulingEngine extends JunitAutoTestCase {
         ApiResponse<?> published = runMutation("ErpApsSchedule__publish",
                 ApiRequest.build(Map.of("id", scheduleId)));
         assertEquals(0, published.getStatus(), "DRAFT→PUBLISHED 应成功");
-        assertEquals("PUBLISHED", ((Map<?, ?>) published.getData()).get("status"));
+        assertEquals("PUBLISHED", fieldOf(published, "status"));
 
         ApiResponse<?> archived = runMutation("ErpApsSchedule__archive",
                 ApiRequest.build(Map.of("id", scheduleId)));
         assertEquals(0, archived.getStatus(), "PUBLISHED→ARCHIVED 应成功");
-        assertEquals("ARCHIVED", ((Map<?, ?>) archived.getData()).get("status"));
+        assertEquals("ARCHIVED", fieldOf(archived, "status"));
     }
 
     // ---------------- ATP/CTP：影子工序不持久化 ----------------
@@ -208,13 +208,18 @@ public class TestErpApsSchedulingEngine extends JunitAutoTestCase {
         long after = countOpOrders();
         assertEquals(before, after, "CTP 影子 OperationOrder 不应持久化");
         if (resp.getData() instanceof Map) {
-            Object feasible = ((Map<?, ?>) resp.getData()).get("feasible");
+            Object feasible = fieldOf(resp, "feasible");
             assertNotNull(feasible, "CtpResult.feasible 应返回");
         }
     }
 
     // ==================== 辅助：数据 seeding 与 RPC ====================
 
+    // 方案 A 收敛：本文件 ApiResponse 字段读取统一经此单点访问器（多步链数据流经 _cases request 文件
+    // + @var:/addVar 传递；ERP seq-default id 不被快照框架自动注册为 @var，见基类 M0.2 记录）。
+    private static Object fieldOf(ApiResponse<?> response, String field) {
+        return ((Map<?, ?>) response.getData()).get(field);
+    }
     private String createSchedule(String code, String mode) {
         Map<String, Object> d = new LinkedHashMap<>();
         d.put("code", code);
@@ -348,7 +353,7 @@ public class TestErpApsSchedulingEngine extends JunitAutoTestCase {
     private long countOpOrders() {
         ApiResponse<?> r = runQuery("ErpApsOperationOrder__findPage", ApiRequest.build(Map.of("limit", 1000)));
         assertEquals(0, r.getStatus());
-        Object total = ((Map<?, ?>) r.getData()).get("total");
+        Object total = fieldOf(r, "total");
         return total instanceof Number ? ((Number) total).longValue() : Long.parseLong(String.valueOf(total));
     }
 

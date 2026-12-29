@@ -49,7 +49,7 @@ public class TestErpApsOperationOrderStateGuards extends JunitAutoTestCase {
                 ApiRequest.build(Map.of("operationOrderId", id)));
 
         assertEquals(0, resp.getStatus());
-        assertEquals(OP_STATUS_IN_PROGRESS, ((Map<?, ?>) resp.getData()).get("status"));
+        assertEquals(OP_STATUS_IN_PROGRESS, fieldOf(resp, "status"));
     }
 
     @Test
@@ -80,7 +80,7 @@ public class TestErpApsOperationOrderStateGuards extends JunitAutoTestCase {
                 ApiRequest.build(Map.of("operationOrderId", id)));
 
         assertEquals(0, resp.getStatus());
-        assertEquals(OP_STATUS_FINISHED, ((Map<?, ?>) resp.getData()).get("status"));
+        assertEquals(OP_STATUS_FINISHED, fieldOf(resp, "status"));
     }
 
     @Test
@@ -111,7 +111,7 @@ public class TestErpApsOperationOrderStateGuards extends JunitAutoTestCase {
                 ApiRequest.build(Map.of("operationOrderId", id)));
 
         assertEquals(0, resp.getStatus());
-        assertEquals(OP_STATUS_CANCELLED, ((Map<?, ?>) resp.getData()).get("status"));
+        assertEquals(OP_STATUS_CANCELLED, fieldOf(resp, "status"));
     }
 
     @Test
@@ -122,7 +122,7 @@ public class TestErpApsOperationOrderStateGuards extends JunitAutoTestCase {
                 ApiRequest.build(Map.of("operationOrderId", id)));
 
         assertEquals(0, resp.getStatus());
-        assertEquals(OP_STATUS_CANCELLED, ((Map<?, ?>) resp.getData()).get("status"));
+        assertEquals(OP_STATUS_CANCELLED, fieldOf(resp, "status"));
     }
 
     @Test
@@ -133,7 +133,7 @@ public class TestErpApsOperationOrderStateGuards extends JunitAutoTestCase {
                 ApiRequest.build(Map.of("operationOrderId", id)));
 
         assertEquals(0, resp.getStatus());
-        assertEquals(OP_STATUS_CANCELLED, ((Map<?, ?>) resp.getData()).get("status"));
+        assertEquals(OP_STATUS_CANCELLED, fieldOf(resp, "status"));
     }
 
     @Test
@@ -162,6 +162,11 @@ public class TestErpApsOperationOrderStateGuards extends JunitAutoTestCase {
     private static final String OP_STATUS_FINISHED = "FINISHED";
     private static final String OP_STATUS_CANCELLED = "CANCELLED";
 
+    // 方案 A 收敛：本文件 ApiResponse 字段读取统一经此单点访问器（多步链数据流经 _cases request 文件
+    // + @var:/addVar 传递；ERP seq-default id 不被快照框架自动注册为 @var，见基类 M0.2 记录）。
+    private static Object fieldOf(ApiResponse<?> response, String field) {
+        return ((Map<?, ?>) response.getData()).get(field);
+    }
     private String createOrder(String code, String status) {
         Map<String, Object> d = new LinkedHashMap<>();
         d.put("code", code);
