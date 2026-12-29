@@ -18,6 +18,8 @@ nop-app-erp 是基于 Nop Platform 构建的产品化通用 ERP，覆盖 **18 �
 
 产品能力边界由 18 个业务域承载，每个域的核心能力见 `product-scope.md` 的业务域范围表。本文不重复罗列，以 `product-scope.md` 为唯一权威。
 
+- 凭证过账时借贷必须平衡（Σ借方发生额 == Σ贷方发生额），失衡过账被拒绝。
+
 ## First Complete Loop
 
 第一个完整循环应证明正式的端到端路径（采购到付款 P2P）：
