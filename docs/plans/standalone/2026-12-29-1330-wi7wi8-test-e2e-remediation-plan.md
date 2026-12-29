@@ -130,6 +130,8 @@ Targets: 须修 7 文件（placeholder-pages.smoke 对、dashboards/finance.smok
 
 ## Closure
 
+- 簿记补登（audit-7 F1，coordinator）：commit b0f37ac34 实含 34 文件（计划/文案原记 32）——TestErpMntDowntimeSchedulingLinkage、TestErpMfgJobCardDowntimeGate 两文件无 fieldOf 改动，实为 `LocalDateTime.now()`→`CoreMetrics.currentDateTime()` 时钟线统一（C10/C12 flake 根因缓解、断言语义保持），补登记如上；F2 共享 server 瞬态（复跑即绿）为观察项无行动。
+
 ## Deferred But Adjudicated
 
 - R5 误纳面（Phase 1 实读裁定，维持 FAIL，豁免登记条目追加归 kms 侧豁免登记工作项）：TEST-GRAPHQL-ENGINE 残余 7 文件 = masking 白盒×5（ct/hr/mfg/md/pur `new XxxBizModel()` 直调 @BizLoader mask 纯函数）+ 纯函数×2（ct TestVolumeDiscountBandBoundary、hr TestErpHrSalarySimulationFieldReader）。Reopening event：kms 豁免登记工作项落地后本计划收口复跑核对归零。
