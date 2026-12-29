@@ -20,11 +20,10 @@ import type { Page } from '../pw-page';
 //
 // AMIS layout: asideFilter renders as a left sidebar with vertical-stacked form
 // items; query renders as a top horizontal form above the table. AMIS classes
-// `.cxd-AsideForm` / `.nop-form--filter` etc. may be present depending on the
+// 引擎侧筛选表单控件类名可能因引擎而异（由 SpecDom 语义方法承载），取决于
 // page schema; we fall back to counting any form input inside the crud region.
 
 import { test, expect, loginAndNavigate } from '../../flux/runtime';
-import { getEngineType } from '../../flux/pages';
 
 interface ListQueryFilterAssertion {
   /** Hash route, e.g. '/ErpPurOrder-main'. */
@@ -158,16 +157,12 @@ test.describe('List page query/asideFilter dual-filter surfaces (F8)', () => {
   test('ErpPurOrder page load triggers the findPage data query', async ({ page }) => {
     // Register the page-data response listener BEFORE navigation so we capture
     // the initial findPage call as well as any subsequent reload triggered by
-    // asideFilter submitOnChange. Flux loads via REST RPC
-    // (/r/ErpPurOrder__findPage); amis uses /graphql.
-    const engineType = getEngineType();
+    // asideFilter submitOnChange. Page data loads via REST RPC
+    // (/r/ErpPurOrder__findPage)（唯一渲染目标 flux）.
     const pageDataResponses: number[] = [];
     page.on('response', (resp) => {
       const url = resp.url();
-      const isPageData =
-        engineType === 'flux'
-          ? url.includes('/r/ErpPurOrder__findPage')
-          : url.includes('/graphql');
+      const isPageData = url.includes('/r/ErpPurOrder__findPage');
       if (isPageData) {
         pageDataResponses.push(resp.status());
       }
@@ -190,6 +185,7 @@ test.describe('List page query/asideFilter dual-filter surfaces (F8)', () => {
 
 import { registeredCases, isCaseSkipped } from '../../flux/compat';
 import { makePwPage } from '../../flux/pw-page';
+import * as dom from '../../pages/SpecDom';
 
 // Host pages carry flux schema diagnostics (unknown-property collapsable /
 // onEvent / mode:"vertical" ...) logged as console.error by the strict

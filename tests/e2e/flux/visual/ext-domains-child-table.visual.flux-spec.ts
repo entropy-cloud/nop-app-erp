@@ -71,8 +71,8 @@ test.describe('F4 Phase 2 P3 — ext 8 域 child-table-editor DOM rendering', ()
       // If no row exists (ext domain may have no seed data), the contract is
       // still satisfied at codegen level (proven by ErpAllWebPagesTest); skip
       // DOM assertion gracefully without failing.
-      const crud = page.locator('main table.nop-table');
-      const firstRow = crud.locator('tbody tr').first();
+      const crud = dom.mainTable(page);
+      const firstRow = dom.bodyRows(crud).first();
       const hasRow = await firstRow.count().then(c => c > 0).catch(() => false);
       if (!hasRow) {
         test.skip(true, `${assertion.label}: no seed row available — codegen-level coverage via ErpAllWebPagesTest`);
@@ -91,10 +91,8 @@ test.describe('F4 Phase 2 P3 — ext 8 域 child-table-editor DOM rendering', ()
       );
 
       // Wait for drawer/dialog to render and input-table to mount inside.
-      const drawer = page
-        .locator(
-          '[role="dialog"], [data-slot="drawer-surface"], [data-slot="dialog-surface"], [data-slot="drawer-content"], [data-slot="dialog-content"]',
-        )
+      const drawer = dom
+        .overlayContainer(page)
         .first();
       await drawer.waitFor({ state: 'visible', timeout: 15_000 });
 
@@ -108,13 +106,13 @@ test.describe('F4 Phase 2 P3 — ext 8 域 child-table-editor DOM rendering', ()
       }
 
       await expect.poll(
-        async () => drawer.locator('table, [data-slot="array-editor-control"]').count(),
+        async () => dom.tableOrArrayEditor(drawer).count(),
         { timeout: 30_000, message: `${assertion.label}: child-table surface should render in drawer/modal` },
       ).toBeGreaterThan(0);
 
       // Assert at least one child-table surface is rendered: flux renders the
       // edit modes as array-editor and the view mode as a table.
-      const inputTableCount = await drawer.locator('table, [data-slot="array-editor-control"]').count();
+      const inputTableCount = await dom.tableOrArrayEditor(drawer).count();
       expect(inputTableCount).toBeGreaterThanOrEqual(1);
     });
   }
@@ -137,6 +135,7 @@ test.describe('F4 Phase 2 P3 — ext picker pick-list rendering (ErpLogCarrier +
 
 import { registeredCases, isCaseSkipped } from '../../flux/compat';
 import { makePwPage } from '../../flux/pw-page';
+import * as dom from '../../pages/SpecDom';
 
 // Host pages carry flux schema diagnostics (unknown-property collapsable /
 // onEvent / mode:"vertical" ...) logged as console.error by the strict

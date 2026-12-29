@@ -21,6 +21,7 @@
 // F5 visual spec uses a similar token-matching approach for span.label tokens.
 
 import { test, expect, loginAndNavigate } from '../fixtures';
+import * as dom from '../pages/SpecDom';
 
 interface FieldFormatAssertion {
   /** Hash route, e.g. '/ErpPurOrder-main'. */
@@ -38,12 +39,12 @@ async function navigateAndWaitForTable(page: import('@playwright/test').Page, ro
     { timeout: 20_000, message: `${route}: URL should include "${route}"` },
   ).toContain(route);
   await expect(
-    page.locator('table tbody tr').first(),
+    dom.tableRows(page).first(),
     `${route}: crud table should render at least one row`,
   ).toBeVisible({ timeout: 30_000 });
   await page.waitForTimeout(2000);
   // Scroll horizontally to expose amount/date columns (virtualization).
-  const scrollContainer = page.locator('main table.nop-table,.ant-table-body,table').first();
+  const scrollContainer = dom.mainTableLoose(page).first();
   if (await scrollContainer.isVisible().catch(() => false)) {
     await scrollContainer.evaluate((el) => {
       el.scrollLeft = (el.scrollWidth || 5000);
@@ -83,7 +84,7 @@ test.describe('Field formatting 千分位 + date + precision (F6)', () => {
     test(`${a.route} :: ${a.label}`, async ({ page }) => {
       await navigateAndWaitForTable(page, a.route);
 
-      const cells = page.locator('table tbody tr td');
+      const cells = dom.tableCells(page);
       const cellCount = await cells.count();
       expect(cellCount, `${a.route}: table should have cells`).toBeGreaterThan(0);
 
@@ -104,7 +105,7 @@ test.describe('Field formatting 千分位 + date + precision (F6)', () => {
   for (const a of SOFT_PROBES) {
     test(`${a.route} :: ${a.label}`, async ({ page }) => {
       await navigateAndWaitForTable(page, a.route).catch(() => {});
-      const cells = page.locator('table tbody tr td');
+      const cells = dom.tableCells(page);
       const cellCount = await cells.count();
       if (cellCount > 0) {
         const cellTexts: string[] = [];

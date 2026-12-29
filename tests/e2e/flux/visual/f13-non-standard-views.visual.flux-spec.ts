@@ -34,7 +34,7 @@ async function navigateAndWait(page: Page, route: string, waitRoot?: Locator): P
 test.describe('F13 — flux kanban DOM rendering', () => {
   test('projects task-kanban renders flux kanban with columns', async ({ page }) => {
     await navigateAndWait(page, '/prj-task-kanban', flux.kanbanRoot(page).first());
-    await expect(page.locator('text=任务看板').first()).toBeVisible({ timeout: 10_000 });
+    await expect(dom.textNode(page, '任务看板').first()).toBeVisible({ timeout: 10_000 });
     await expect(flux.kanbanRoot(page).first()).toBeVisible({ timeout: 10_000 });
     const colCount = await flux.kanbanColumn(page).count();
     expect(colCount, 'task-kanban should render >=1 kanban columns').toBeGreaterThanOrEqual(1);
@@ -42,7 +42,7 @@ test.describe('F13 — flux kanban DOM rendering', () => {
 
   test('cs ticket-kanban renders flux kanban with columns', async ({ page }) => {
     await navigateAndWait(page, '/cs-ticket-kanban', flux.kanbanRoot(page).first());
-    await expect(page.locator('text=工单看板').first()).toBeVisible({ timeout: 10_000 });
+    await expect(dom.textNode(page, '工单看板').first()).toBeVisible({ timeout: 10_000 });
     await expect(flux.kanbanRoot(page).first()).toBeVisible({ timeout: 10_000 });
     const colCount = await flux.kanbanColumn(page).count();
     expect(colCount, 'ticket-kanban should render >=1 kanban columns').toBeGreaterThanOrEqual(1);
@@ -51,7 +51,7 @@ test.describe('F13 — flux kanban DOM rendering', () => {
   test('crm opportunity-kanban renders flux kanban or empty placeholder', async ({ page }) => {
     await navigateAndWait(page, '/crm-opportunity-kanban',
       flux.kanbanRoot(page).first().or(flux.kanbanEmpty(page).first()));
-    await expect(page.locator('text=商机看板').first()).toBeVisible({ timeout: 10_000 });
+    await expect(dom.textNode(page, '商机看板').first()).toBeVisible({ timeout: 10_000 });
     const kanbanCount = await flux.kanbanRoot(page).count().catch(() => 0);
     const emptyCount = await flux.kanbanEmpty(page).count().catch(() => 0);
     expect(kanbanCount + emptyCount, 'opportunity-kanban should render kanban or empty placeholder').toBeGreaterThan(0);
@@ -61,13 +61,13 @@ test.describe('F13 — flux kanban DOM rendering', () => {
 test.describe('F13 — flux timeline DOM rendering', () => {
   test('crm activity-timeline renders flux timeline', async ({ page }) => {
     await navigateAndWait(page, '/crm-activity-timeline', flux.timelineRoot(page).first());
-    await expect(page.locator('text=活动时间线').first()).toBeVisible({ timeout: 10_000 });
+    await expect(dom.textNode(page, '活动时间线').first()).toBeVisible({ timeout: 10_000 });
     await expect(flux.timelineRoot(page).first()).toBeVisible({ timeout: 10_000 });
   });
 
   test('cs ticket-action-timeline renders flux timeline', async ({ page }) => {
     await navigateAndWait(page, '/cs-action-log', flux.timelineRoot(page).first());
-    await expect(page.locator('text=工单操作').first()).toBeVisible({ timeout: 10_000 });
+    await expect(dom.textNode(page, '工单操作').first()).toBeVisible({ timeout: 10_000 });
     await expect(flux.timelineRoot(page).first()).toBeVisible({ timeout: 10_000 });
   });
 });
@@ -75,13 +75,13 @@ test.describe('F13 — flux timeline DOM rendering', () => {
 test.describe('F13 — flux calendar DOM rendering', () => {
   test('crm activity-calendar renders flux calendar', async ({ page }) => {
     await navigateAndWait(page, '/crm-activity-calendar', flux.calendarRoot(page).first());
-    await expect(page.locator('text=活动日历').first()).toBeVisible({ timeout: 10_000 });
+    await expect(dom.textNode(page, '活动日历').first()).toBeVisible({ timeout: 10_000 });
     await expect(flux.calendarRoot(page).first()).toBeVisible({ timeout: 10_000 });
   });
 
   test('hr team-vacation-calendar renders flux calendar', async ({ page }) => {
     await navigateAndWait(page, '/hr-team-vacation-calendar', flux.calendarRoot(page).first());
-    await expect(page.locator('text=团队休假日历').first()).toBeVisible({ timeout: 10_000 });
+    await expect(dom.textNode(page, '团队休假日历').first()).toBeVisible({ timeout: 10_000 });
     await expect(flux.calendarRoot(page).first()).toBeVisible({ timeout: 10_000 });
   });
 });
@@ -89,7 +89,7 @@ test.describe('F13 — flux calendar DOM rendering', () => {
 test.describe('F13 — flux tree DOM rendering (org-chart)', () => {
   test('hr org-chart renders flux tree', async ({ page }) => {
     await navigateAndWait(page, '/hr-org-chart', flux.treeRoot(page).first());
-    await expect(page.locator('text=组织架构图').first()).toBeVisible({ timeout: 10_000 });
+    await expect(dom.textNode(page, '组织架构图').first()).toBeVisible({ timeout: 10_000 });
     await expect(flux.treeRoot(page).first()).toBeVisible({ timeout: 10_000 });
     const nodeCount = await flux.treeNode(page).count();
     expect(nodeCount, 'org-chart should render >=1 tree nodes').toBeGreaterThanOrEqual(1);
@@ -98,6 +98,7 @@ test.describe('F13 — flux tree DOM rendering (org-chart)', () => {
 
 import { registeredCases, isCaseSkipped } from '../../flux/compat';
 import { makePwPage } from '../../flux/pw-page';
+import * as dom from '../../pages/SpecDom';
 
 // Host pages carry flux schema diagnostics (unknown-property collapsable /
 // onEvent / mode:"vertical" ...) logged as console.error by the strict

@@ -39,12 +39,12 @@ async function navigateAndWaitForTable(page: Page, route: string): Promise<void>
     { timeout: 20_000, message: `${route}: URL should include "${route}"` },
   ).toContain(route);
   await expect(
-    page.locator('table tbody tr').first(),
+    dom.tableRows(page).first(),
     `${route}: crud table should render at least one row`,
   ).toBeVisible({ timeout: 30_000 });
   await page.waitForTimeout(2000);
   // Scroll horizontally to expose amount/date columns (virtualization).
-  const scrollContainer = page.locator('main table.nop-table,.ant-table-body,table').first();
+  const scrollContainer = dom.mainTableLoose(page).first();
   if (await scrollContainer.isVisible().catch(() => false)) {
     await scrollContainer.evaluate((el) => {
       el.scrollLeft = (el.scrollWidth || 5000);
@@ -84,7 +84,7 @@ test.describe('Field formatting 千分位 + date + precision (F6)', () => {
     test(`${a.route} :: ${a.label}`, async ({ page }) => {
       await navigateAndWaitForTable(page, a.route);
 
-      const cells = page.locator('table tbody tr td');
+      const cells = dom.tableCells(page);
       const cellCount = await cells.count();
       expect(cellCount, `${a.route}: table should have cells`).toBeGreaterThan(0);
 
@@ -105,7 +105,7 @@ test.describe('Field formatting 千分位 + date + precision (F6)', () => {
   for (const a of SOFT_PROBES) {
     test(`${a.route} :: ${a.label}`, async ({ page }) => {
       await navigateAndWaitForTable(page, a.route).catch(() => {});
-      const cells = page.locator('table tbody tr td');
+      const cells = dom.tableCells(page);
       const cellCount = await cells.count();
       if (cellCount > 0) {
         const cellTexts: string[] = [];
@@ -124,6 +124,7 @@ test.describe('Field formatting 千分位 + date + precision (F6)', () => {
 
 import { registeredCases, isCaseSkipped } from '../../flux/compat';
 import { makePwPage } from '../../flux/pw-page';
+import * as dom from '../../pages/SpecDom';
 
 // Host pages carry flux schema diagnostics (unknown-property collapsable /
 // onEvent / mode:"vertical" ...) logged as console.error by the strict

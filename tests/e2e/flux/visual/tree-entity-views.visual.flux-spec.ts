@@ -94,9 +94,9 @@ test.describe('Tree entity views (F10)', () => {
       const captured = await navigateAndCaptureFindList(page, a.route, a.entityName);
 
       // 1. CRUD + table render.
-      const crud = page.locator('main table.nop-table').first();
+      const crud = dom.mainTable(page).first();
       await expect(crud, `${a.route}: main table.nop-table should render`).toBeVisible({ timeout: 15_000 });
-      const table = page.locator('main table.nop-table').first();
+      const table = dom.mainTable(page).first();
       await expect(table, `${a.route}: main table.nop-table should render`).toBeVisible({ timeout: 15_000 });
 
       // 2. __findList endpoint called (NOT __findPage) — proves tree-list grid
@@ -124,7 +124,7 @@ test.describe('Tree entity views (F10)', () => {
 
       // 3. row-add-child-button (新增子节点) visible in rowActions when a row exists.
       //    The button only renders in row context; if seed data has rows, it will appear.
-      const addChildBtn = crud.locator('button, a').filter({ hasText: /新增子节点|Add Child/ });
+      const addChildBtn = dom.actionLinks(crud).filter({ hasText: /新增子节点|Add Child/ });
       const addChildCount = await addChildBtn.count();
       // If seed data has no rows, the button won't render — soft-probe and at least
       // prove the page didn't crash. Either count >= 0 is fine; we mainly need >= 1
@@ -134,12 +134,12 @@ test.describe('Tree entity views (F10)', () => {
 
     test(`${a.route} :: ${a.label} add-child dialog opens with parentId tree-select`, async ({ page }) => {
       await navigateAndCaptureFindList(page, a.route, a.entityName);
-      const crud = page.locator('main table.nop-table').first();
+      const crud = dom.mainTable(page).first();
       await expect(crud, `${a.route}: main table.nop-table should render`).toBeVisible({ timeout: 15_000 });
 
       // Wait for the add-child button to appear in row context (rows render
       // after GraphQL response; allow up to 10s for AMIS to render row actions).
-      const addChildBtn = crud.locator('button, a').filter({ hasText: /新增子节点|Add Child/ }).first();
+      const addChildBtn = dom.actionLinks(crud).filter({ hasText: /新增子节点|Add Child/ }).first();
       await addChildBtn.waitFor({ state: 'visible', timeout: 10_000 }).catch(() => {});
       const visible = await addChildBtn.isVisible().catch(() => false);
       if (!visible) {
@@ -151,7 +151,7 @@ test.describe('Tree entity views (F10)', () => {
       await addChildBtn.click({ force: true }).catch(() => {});
       await page.waitForTimeout(2000);
 
-      const modal = page.locator('[role="dialog"], [role="dialog"]').first();
+      const modal = dom.dialog(page).first();
       const modalVisible = await modal.isVisible().catch(() => false);
       if (!modalVisible) {
         console.log(`[soft-probe] ${a.route}: add-child dialog not visible after click`);
@@ -167,7 +167,7 @@ test.describe('Tree entity views (F10)', () => {
 
       // Tree-select renders as a clickable input with class containing "Tree" or "Select".
       // AMIS tree-select produces `[data-renderer="tree-select"]` or `[data-renderer="select"]` with tree behavior.
-      const treeSelectVisible = await modal.locator('[data-renderer="tree-select"], [data-renderer="select"]').first().isVisible().catch(() => false);
+      const treeSelectVisible = await dom.selectRenderers(modal).first().isVisible().catch(() => false);
       // Soft assertion: tree-select may or may not be visible if AMIS lazy-renders;
       // the structural proof is the modal + parentId label presence.
       if (!treeSelectVisible) {
@@ -180,7 +180,7 @@ test.describe('Tree entity views (F10)', () => {
 
       // 5. Picker dialog table renders (proves picker.page.yaml was wired through).
       //    The picker page is the wrapper that AMIS renders when navigated to directly.
-      const crud = page.locator('main table.nop-table, [data-slot="picker-dialog-content"]').first();
+      const crud = dom.mainTableOrPicker(page).first();
       const crudVisible = await crud.isVisible({ timeout: 15_000 }).catch(() => false);
       if (!crudVisible) {
         console.log(`[soft-probe] ${a.pickerRoute}: picker crud not visible (page may require consumer context)`);
@@ -199,6 +199,7 @@ test.describe('Tree entity views (F10)', () => {
 
 import { registeredCases, isCaseSkipped } from '../../flux/compat';
 import { makePwPage } from '../../flux/pw-page';
+import * as dom from '../../pages/SpecDom';
 
 // Host pages carry flux schema diagnostics (unknown-property collapsable /
 // onEvent / mode:"vertical" ...) logged as console.error by the strict

@@ -40,7 +40,7 @@ test.describe('Cross-domain voucher back-link bidirectional navigation (plan 202
     try {
       const invoiceCode = r.codes.invoice;
 
-      // ---- Phase 1 / Phase 0 PoC：业务→凭证（voucher-by-bill.page.yaml 数据路径）----
+      // - Phase 1 / Phase 0 PoC：业务→凭证（voucher-by-bill.page.yaml 数据路径）-
       // 复刻 page.yaml 的 GraphQL：filter billCode $type:eq + voucher relation selection。
       // billCode 服务端仅允许 [eq,in,...]（like/contains 禁用），AP_INVOICE 的 billCode=invoice.code 无修饰，eq 命中。
       const links = await findItems<any>(
@@ -64,7 +64,7 @@ test.describe('Cross-domain voucher back-link bidirectional navigation (plan 202
       expect(Number(voucher!.totalCredit), 'voucher.totalCredit').toBeGreaterThan(0);
       expect(voucher!.isReversed, 'original voucher isReversed should be false').toBe(false);
 
-      // ---- Phase 2：凭证→业务（bills-by-voucher.page.yaml 数据路径）----
+      // - Phase 2：凭证→业务（bills-by-voucher.page.yaml 数据路径）-
       // 经 voucherId 反查（page.yaml 用 voucherId eq）。
       const voucherId = await findVoucherIdByBillCode(page, invoiceCode, 'NORMAL');
       expect(voucherId, 'should resolve voucherId for the posted invoice').toBeTruthy();
@@ -118,19 +118,19 @@ test.describe('Cross-domain voucher back-link bidirectional navigation (plan 202
       } catch {
         return null;
       }
-      return page.locator('.nop-crud');
+      return dom.crudContainer(page);
     };
 
-    // ---- 业务→凭证 drawer（ErpPurInvoice 关联凭证）----
+    // - 业务→凭证 drawer（ErpPurInvoice 关联凭证）-
     const crud = await softNavAndCrud('/ErpPurInvoice-main');
     // 定位已知种子 AP_INVOICE（PINV-2026-001 → 凭证 PZ-2026-001），避免「首行」不确定性
-    const targetRow = crud?.locator('tbody tr').filter({ hasText: 'PINV-2026-001' }).first();
+    const targetRow = dom.bodyRows(crud!).filter({ hasText: 'PINV-2026-001' }).first();
     if (!targetRow || (await targetRow.count().catch(() => 0)) === 0) {
       test.skip(true, 'seed AP_INVOICE PINV-2026-001 not present in list (env-flaky on shared H2)');
       return;
     }
     await targetRow.hover();
-    const voucherBtn = targetRow.locator('button, a').filter({ hasText: /关联凭证|Linked Voucher/ }).first();
+    const voucherBtn = dom.actionLinks(targetRow).filter({ hasText: /关联凭证|Linked Voucher/ }).first();
     await expect.poll(async () => voucherBtn.count(), { timeout: 10_000 }).toBeGreaterThan(0);
     await voucherBtn.click();
     await page.waitForTimeout(1500);
@@ -143,12 +143,12 @@ test.describe('Cross-domain voucher back-link bidirectional navigation (plan 202
     })()`);
     console.log('[vdiag]', JSON.stringify(diag));
 
-const drawer = page.locator('[role="dialog"]').last();
+const drawer = dom.dialog(page).last();
     let lastRows = -1;
     {
       const deadline = Date.now() + 20_000;
       for (;;) {
-        lastRows = await drawer.locator('tbody tr').count().catch(() => 0);
+        lastRows = await dom.bodyRows(drawer).count().catch(() => 0);
         if (lastRows > 0) break;
         if (Date.now() > deadline) {
           const diag = await page.evaluate(`(function(){
@@ -165,32 +165,32 @@ const drawer = page.locator('[role="dialog"]').last();
     }
     // 凭证数据落到 table cell——证明 voucher.* relation selection 经 adaptor 落到渲染
     await expect.poll(
-      async () => drawer.locator('table').filter({ hasText: 'AP_INVOICE' }).count(),
+      async () => dom.tableAny(drawer).filter({ hasText: 'AP_INVOICE' }).count(),
       { timeout: 15_000, message: 'bill→voucher table should render AP_INVOICE businessType' },
     ).toBeGreaterThan(0);
-    await page.locator('[role="dialog"] button, button:has-text("关闭"), button:has-text("Close")').first().click().catch(() => {});
+    await dom.dialogCloseButtons(page).first().click().catch(() => {});
     await page.waitForTimeout(800);
 
-    // ---- 凭证→业务 drawer（ErpFinVoucher 源单据）----
+    // - 凭证→业务 drawer（ErpFinVoucher 源单据）-
     const vCrud = await softNavAndCrud('/ErpFinVoucher-main');
-    const vTargetRow = vCrud?.locator('tbody tr').filter({ hasText: 'PZ-2026-001' }).first();
+    const vTargetRow = dom.bodyRows(vCrud!).filter({ hasText: 'PZ-2026-001' }).first();
     if (!vTargetRow || (await vTargetRow.count().catch(() => 0)) === 0) {
       // 前向已验证；反向 UI 渲染归视觉 spec（与 cross-doc-navigation 范式一致）
       return;
     }
     await vTargetRow.hover();
-    const srcBtn = vTargetRow.locator('button, a').filter({ hasText: /源单据|Source Bills/ }).first();
+    const srcBtn = dom.actionLinks(vTargetRow).filter({ hasText: /源单据|Source Bills/ }).first();
     await expect.poll(async () => srcBtn.count(), { timeout: 10_000 }).toBeGreaterThan(0);
     await srcBtn.click();
 
-    const srcDrawer = page.locator('[role="dialog"]').last();
+    const srcDrawer = dom.dialog(page).last();
     await expect.poll(
-      async () => srcDrawer.locator('tbody tr').count(),
+      async () => dom.bodyRows(srcDrawer).count(),
       { timeout: 20_000, message: 'voucher→bill drawer should render a non-empty table' },
     ).toBeGreaterThan(0);
     // 反向跳转按钮（type:operation + button actionType:link）渲染——证明路由映射 + cleanCode 落到 link
     await expect.poll(
-      async () => srcDrawer.locator('a, button').filter({ hasText: /跳转源单据|Go to source bill/ }).count(),
+      async () => dom.actionLinksAny(srcDrawer).filter({ hasText: /跳转源单据|Go to source bill/ }).count(),
       { timeout: 15_000, message: 'reverse jump button should render for mapped billType' },
     ).toBeGreaterThan(0);
   });
@@ -198,6 +198,7 @@ const drawer = page.locator('[role="dialog"]').last();
 
 import { registeredCases, isCaseSkipped } from '../../flux/compat';
 import { makePwPage } from '../../flux/pw-page';
+import * as dom from '../../pages/SpecDom';
 
 // Host pages carry flux schema diagnostics (unknown-property collapsable /
 // onEvent / mode:"vertical" ...) logged as console.error by the strict

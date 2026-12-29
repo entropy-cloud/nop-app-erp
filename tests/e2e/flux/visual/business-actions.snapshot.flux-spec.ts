@@ -48,12 +48,12 @@ async function driveActionAndSnapshot(page: Page, cfg: ActionSnapshotCfg): Promi
   }
 
   // Look for the action button in the row's action column
-  const actionBtn = row.locator(`button, [role="button"]`).filter({ hasText: cfg.actionLabel }).first();
+  const actionBtn = dom.scopedRoleButtons(row).filter({ hasText: cfg.actionLabel }).first();
   const actionExists = await actionBtn.isVisible().catch(() => false);
 
   if (!actionExists) {
     // Try clicking the row action menu first
-    const moreBtn = row.locator('[class*="action"], [class*="menu"], [class*="more"]').first();
+    const moreBtn = dom.overflowActionRegion(row).first();
     const moreExists = await moreBtn.isVisible().catch(() => false);
     if (moreExists) {
       await moreBtn.click();
@@ -62,7 +62,7 @@ async function driveActionAndSnapshot(page: Page, cfg: ActionSnapshotCfg): Promi
   }
 
   // Click the action
-  const finalBtn = row.locator(`button, [role="button"]`).filter({ hasText: cfg.actionLabel }).first();
+  const finalBtn = dom.scopedRoleButtons(row).filter({ hasText: cfg.actionLabel }).first();
   const finalExists = await finalBtn.isVisible().catch(() => false);
 
   if (finalExists) {
@@ -71,10 +71,10 @@ async function driveActionAndSnapshot(page: Page, cfg: ActionSnapshotCfg): Promi
 
     // Wait for dialog/drawer if specified
     if (cfg.waitForSelector) {
-      await page.locator(cfg.waitForSelector).waitFor({ state: 'visible', timeout: 5_000 }).catch(() => {});
+      await dom.waitForSelectorVisible(page, cfg.waitForSelector);
     } else {
       // Default: wait for any dialog/drawer to appear
-      await page.locator('[data-slot="drawer-surface"], [role="dialog"]').first()
+      await dom.drawerOrDialog(page).first()
         .waitFor({ state: 'visible', timeout: 5_000 }).catch(() => {});
     }
 
@@ -146,8 +146,6 @@ for (const [batch, cfgs] of [
 //            render (waitForSelector throws on absence) and is masked.
 // ═══════════════════════════════════════════════════════════════════════════
 
-const ALERT_DIALOG = '[data-slot="alert-dialog-content"], [role="alertdialog"], [role="dialog"]';
-const TOAST = '[data-sonner-toast]';
 
 interface MatrixRowCfg {
   domain: string;
@@ -173,7 +171,7 @@ async function surfaceFor(page: Page, kind: MatrixRowCfg['surface']): Promise<Lo
   // employee archive / transfer → drawer). Wait the union, mirroring
   // CrudListPage.clickEdit's dialog.or(drawer) precedent.
   if (kind === 'page') return engine.dialog(page).or(engine.drawer(page)).first();
-  return page.locator(ALERT_DIALOG).first();
+  return dom.alertDialogRegion(page).first();
 }
 
 async function findMatrixRow(page: Page, entity: string, rowCode: string): Promise<Locator> {
@@ -309,8 +307,8 @@ async function reloadMatrixList(page: Page, entity: string): Promise<CrudListPag
 // filter-based pin is unreachable. Instead raise the page size and walk the
 // pagination links until the seeded row is on screen.
 async function findRowAcrossPages(page: Page, crud: CrudListPage, code: string): Promise<Locator | null> {
-  await page
-    .locator('[data-slot="table-pagination"] select')
+  await dom
+    .paginationSelect(page)
     .first()
     .selectOption('100')
     .catch(() => {});
@@ -318,7 +316,7 @@ async function findRowAcrossPages(page: Page, crud: CrudListPage, code: string):
   for (let i = 0; i < 8; i++) {
     const row = await crud.findRowByText(code);
     if (row) return row;
-    const next = page.locator('[data-slot="pagination-link"][aria-label="下一页"]').first();
+    const next = dom.paginationLink(page, '下一页').first();
     if (!(await next.isVisible().catch(() => false))) return null;
     if ((await next.getAttribute('aria-disabled')) === 'true') return null;
     await next.click();
@@ -340,14 +338,14 @@ async function driveModeB(page: Page, setup: ModeBSetup, actionLabel: string, su
     const row = await findRowAcrossPages(page, crud, setup.cleanupFilterValue);
     if (!row) throw new Error(`[M2.2-B] row ${setup.cleanupFilterValue} not found in ${setup.entity} list`);
     await engine.rowAction(row, new RegExp(actionLabel));
-    const dialog = page.locator(ALERT_DIALOG).first();
+    const dialog = dom.alertDialogRegion(page).first();
     await dialog.waitFor({ state: 'visible', timeout: 8_000 });
     await dialog.getByRole('button', { name: /确定|确认|OK/ }).first().click();
 
     // Mutation executed (success toast). Wait it gone, then force a
     // deterministic list reload and wait for the flipped status cell.
-    await page.locator(TOAST).first().waitFor({ state: 'visible', timeout: 8_000 }).catch(() => {});
-    await page.locator(TOAST).first().waitFor({ state: 'hidden', timeout: 10_000 }).catch(() => {});
+    await dom.toastRegion(page).first().waitFor({ state: 'visible', timeout: 8_000 }).catch(() => {});
+    await dom.toastRegion(page).first().waitFor({ state: 'hidden', timeout: 10_000 }).catch(() => {});
     const refresh = engine.refreshButton(page);
     if (await refresh.isVisible().catch(() => false)) {
       await refresh.click();
@@ -363,8 +361,8 @@ async function driveModeB(page: Page, setup: ModeBSetup, actionLabel: string, su
     // baseline (plan-audit m-2 zero-match guard semantics preserved).
     const newRow = await findRowAcrossPages(page, crud, setup.cleanupFilterValue);
     if (!newRow) throw new Error(`[M2.2-B] row ${setup.cleanupFilterValue} vanished after mutation`);
-    const idCell = newRow
-      .locator('td')
+    const idCell = dom
+      .cells(newRow)
       .filter({ hasText: new RegExp(`^${String(saved.id)}$`) })
       .first();
     await idCell.waitFor({ state: 'visible', timeout: 5_000 });
@@ -398,10 +396,10 @@ for (const { setup, actionLabel, suffix } of MODE_B_ROWS) {
 
 async function pickAssignee(page: Page, dialog: Locator): Promise<void> {
   await dialog.getByRole('button', { name: '未选择' }).first().click();
-  const picker = page.locator('[role="dialog"]').nth(1);
+  const picker = dom.dialog(page).nth(1);
   await picker.waitFor({ state: 'visible', timeout: 8_000 });
-  await picker
-    .locator('tr, [role="row"], [data-slot*="row"]')
+  await dom
+    .anyRow(picker)
     .filter({ hasText: 'nop' })
     .first()
     .click();
@@ -410,7 +408,7 @@ async function pickAssignee(page: Page, dialog: Locator): Promise<void> {
 }
 
 async function fillResolution(page: Page): Promise<void> {
-  const field = page.locator('input[name="resolution"], textarea[name="resolution"]').first();
+  const field = dom.formInput(page, 'resolution').first();
   if (await field.count()) {
     await field.fill('E2E guard probe resolution');
   }
@@ -420,19 +418,19 @@ async function driveModeC(page: Page, cfg: MatrixRowCfg): Promise<void> {
   const engine = getEngine();
   const row = await findMatrixRow(page, cfg.entity, cfg.rowCode);
   await engine.rowAction(row, new RegExp(cfg.actionLabel));
-  const dialog = page.locator(ALERT_DIALOG).first();
+  const dialog = dom.alertDialogRegion(page).first();
   await dialog.waitFor({ state: 'visible', timeout: 8_000 });
   if (cfg.prepare) await cfg.prepare(page, dialog);
   await dialog.getByRole('button', { name: /确定|确认|OK/ }).first().click();
   // The rejection toast MUST render; absence is a failure (waitFor throws).
   await assertBusinessActionPixelSnapshot(page, {
     name: `${cfg.entity}-${cfg.suffix}.png`,
-    waitForSelector: TOAST,
-    mask: [page.locator('[data-sonner-toaster]')],
+    waitForSelector: dom.TOAST_SELECTOR,
+    mask: [dom.toastRegion(page)],
   });
   // A bare "some toast appeared" assertion would also accept transport or
   // client-validation failures. Each row pins the domain guard it must hit.
-  const rejection = page.locator(TOAST).filter({ hasText: cfg.guardPattern! }).first();
+  const rejection = dom.toastRegion(page).filter({ hasText: cfg.guardPattern! }).first();
   await rejection.waitFor({ state: 'visible', timeout: 10_000 });
   await page.keyboard.press('Escape');
   await dialog.waitFor({ state: 'hidden', timeout: 5_000 }).catch(() => {});
@@ -467,6 +465,7 @@ for (const cfg of MODE_C_ROWS) {
 
 import { registeredCases, isCaseSkipped } from '../../flux/compat';
 import { makePwPage } from '../../flux/pw-page';
+import * as dom from '../../pages/SpecDom';
 
 // Host pages carry flux schema diagnostics (unknown-property collapsable /
 // onEvent / mode:"vertical" ...) logged as console.error by the strict

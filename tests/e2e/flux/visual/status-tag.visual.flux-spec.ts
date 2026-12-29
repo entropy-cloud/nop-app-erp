@@ -59,14 +59,14 @@ async function navigateAndWaitForTable(page: Page, route: string): Promise<void>
   ).toContain(route);
   // Wait for at least one row in the crud table
   await expect(
-    page.locator('table tbody tr').first(),
+    dom.tableRows(page).first(),
     `${route}: crud table should render at least one row`,
   ).toBeVisible({ timeout: 30_000 });
   // Wait for the page to settle (table data load)
   await page.waitForTimeout(2000);
   // Scroll the crud table horizontally to expose off-screen status columns
   // (AMIS uses column virtualization; without scroll, status col cells aren't in DOM)
-  const scrollContainer = page.locator('main table.nop-table').first();
+  const scrollContainer = dom.mainTable(page).first();
   if (await scrollContainer.isVisible().catch(() => false)) {
     await scrollContainer.evaluate((el) => {
       el.scrollLeft = (el.scrollWidth || 5000);
@@ -83,7 +83,7 @@ test.describe('Status tag coloring (F5)', () => {
 
       // Flux renders gen-control status markup as escaped text inside .nop-text,
       // so assert on the rendered token text instead of the legacy AMIS span DOM.
-      const statusCells = page.locator('table tbody tr td .nop-text');
+      const statusCells = dom.tableCellTextSpans(page);
       const cellTexts = await statusCells.allTextContents();
       const statusTexts = cellTexts.filter((t) => t.includes('label-'));
       expect(statusTexts.length, `${a.route}: at least one status tag should render`).toBeGreaterThan(0);
@@ -103,7 +103,7 @@ test.describe('Status tag coloring (F5)', () => {
       await navigateAndWaitForTable(page, a.route);
       // Soft pass: page loads without console errors (the fixtures.ts page fixture
       // already asserts no console errors after test). Span assertion is best-effort.
-      const spanCount = await page.locator('table tbody tr td .nop-text').filter({ hasText: 'label-' }).count();
+      const spanCount = await dom.tableCellTextSpans(page).filter({ hasText: 'label-' }).count();
       // We accept spanCount >= 0; the test passes as long as the page loaded.
       // Log for visibility but do not hard-assert.
       console.log(`[soft-probe] ${a.route}: status tag count = ${spanCount}`);
@@ -114,7 +114,7 @@ test.describe('Status tag coloring (F5)', () => {
     // CANCELLED documents are rare in seed; this is a placeholder contract:
     // if a CANCELLED row appears, its span must have inline style text-decoration:line-through.
     await navigateAndWaitForTable(page, '/ErpPurOrder-main');
-    const cancelledSpans = page.locator('table tbody tr td .nop-text').filter({ hasText: 'line-through' });
+    const cancelledSpans = dom.tableCellTextSpans(page).filter({ hasText: 'line-through' });
     const count = await cancelledSpans.count();
     if (count > 0) {
       const style = await cancelledSpans.first().getAttribute('style') || '';
@@ -128,12 +128,12 @@ test.describe('Status tag coloring (F5)', () => {
     // ErpPurOrder has 4 status columns: docStatus, approveStatus, paidStatus, receiveStatus.
     // Even with column virtualization, scrolling right should reveal more status spans.
     // We at least verify the first row has 1+ status span (proving gen-control works).
-    const firstRowSpans = page.locator('table tbody tr').first().locator('td .nop-text').filter({ hasText: 'label-' });
+    const firstRowSpans = dom.rowCellTextSpans(dom.tableRows(page).first()).filter({ hasText: 'label-' });
     const count = await firstRowSpans.count();
     expect(count, 'ErpPurOrder first row should have at least 1 status span').toBeGreaterThan(0);
 
     // Scroll the crud table horizontally to reveal more status columns and re-check
-    const crudTable = page.locator('main table.nop-table').first();
+    const crudTable = dom.mainTable(page).first();
     if (await crudTable.isVisible().catch(() => false)) {
       await crudTable.evaluate((el) => el.scrollLeft = 5000).catch(() => {});
       await page.waitForTimeout(500);
@@ -147,6 +147,7 @@ test.describe('Status tag coloring (F5)', () => {
 
 import { registeredCases, isCaseSkipped } from '../../flux/compat';
 import { makePwPage } from '../../flux/pw-page';
+import * as dom from '../../pages/SpecDom';
 
 // Host pages carry flux schema diagnostics (unknown-property collapsable /
 // onEvent / mode:"vertical" ...) logged as console.error by the strict

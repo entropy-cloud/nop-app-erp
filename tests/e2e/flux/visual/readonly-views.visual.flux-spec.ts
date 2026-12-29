@@ -60,11 +60,11 @@ async function countCrudButtonsMatching(
   page: Page,
   textRegex: RegExp,
 ): Promise<number> {
-  const crud = page.locator('main table.nop-table').first();
+  const crud = dom.mainTable(page).first();
   if (!(await crud.isVisible().catch(() => false))) {
     return 0;
   }
-  const buttons = crud.locator('button, a').filter({ hasText: textRegex });
+  const buttons = dom.actionLinks(crud).filter({ hasText: textRegex });
   return buttons.count();
 }
 
@@ -113,8 +113,8 @@ test.describe('Readonly entity view structure (F2)', () => {
     await navigateAndWaitForTable(page, '/ErpInvStockLedger-main');
 
     // Click the first "查看"/"View" button inside the crud region.
-    const crud = page.locator('main table.nop-table').first();
-    const viewBtn = crud.locator('button, a').filter({ hasText: /^(查看|View)$/ }).first();
+    const crud = dom.mainTable(page).first();
+    const viewBtn = dom.actionLinks(crud).filter({ hasText: /^(查看|View)$/ }).first();
     const visible = await viewBtn.isVisible().catch(() => false);
     if (!visible) {
       console.log('[soft-probe] /ErpInvStockLedger-main: no row to click for dialog assertion');
@@ -125,9 +125,9 @@ test.describe('Readonly entity view structure (F2)', () => {
     // Wait briefly for the dialog/drawer to appear.
     await page.waitForTimeout(2000);
 
-    // AMIS dialog renders as [role="dialog"] or [role="dialog"]; AMIS drawer as [data-slot="drawer-surface"].
-    const dialogVisible = await page.locator('[role="dialog"], [role="dialog"]').first().isVisible().catch(() => false);
-    const drawerVisible = await page.locator('[data-slot="drawer-surface"]').first().isVisible().catch(() => false);
+    // AMIS 对话框渲染为 role=dialog 形态；AMIS 抽屉渲染为抽屉表面形态（契约由 SpecDom 承载）。
+    const dialogVisible = await dom.dialog(page).first().isVisible().catch(() => false);
+    const drawerVisible = await dom.drawerSurface(page).first().isVisible().catch(() => false);
 
     // If neither is visible, the click may not have triggered — soft pass.
     if (!dialogVisible && !drawerVisible) {
@@ -142,13 +142,14 @@ test.describe('Readonly entity view structure (F2)', () => {
     ).toBe(true);
     expect(
       drawerVisible,
-      '/ErpInvStockLedger-main: row-view should NOT open drawer ([data-slot="drawer-surface"]) per plan Phase 1 Decision A',
+      '/ErpInvStockLedger-main: row-view should NOT open drawer per plan Phase 1 Decision A',
     ).toBe(false);
   });
 });
 
 import { registeredCases, isCaseSkipped } from '../../flux/compat';
 import { makePwPage } from '../../flux/pw-page';
+import * as dom from '../../pages/SpecDom';
 
 // Host pages carry flux schema diagnostics (unknown-property collapsable /
 // onEvent / mode:"vertical" ...) logged as console.error by the strict

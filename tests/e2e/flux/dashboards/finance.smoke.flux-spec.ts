@@ -8,14 +8,14 @@ test.describe('Finance dashboard smoke', () => {
     const dataResponses: { status: number; url: string }[] = [];
     page.on('response', (resp) => {
       const url = resp.url();
-      if (url.includes('/graphql') || url.includes('/r/')) {
+      if (url.includes('/r/')) {
         dataResponses.push({ status: resp.status(), url });
       }
     });
 
     await loginAndNavigate(page, '/fin-dashboard-main');
 
-    await expect(page.locator('body')).not.toBeEmpty();
+    await expect(dom.pageBody(page)).not.toBeEmpty();
 
     const bodyText = (await page.textContent('body')) || '';
     expect(bodyText.length).toBeGreaterThan(100);
@@ -34,6 +34,7 @@ test.describe('Finance dashboard smoke', () => {
 
 import { registeredCases, isCaseSkipped } from '../../flux/compat';
 import { makePwPage } from '../../flux/pw-page';
+import * as dom from '../../pages/SpecDom';
 
 // Host pages carry flux schema diagnostics (unknown-property collapsable /
 // onEvent / mode:"vertical" ...) logged as console.error by the strict

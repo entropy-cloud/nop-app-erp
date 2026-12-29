@@ -1,5 +1,6 @@
 import { test, expect, loginAndNavigate } from './_helper';
 import { GraphQLClient, CrudListPage, getEngine, getEngineType } from '../pages';
+import * as dom from '../pages/SpecDom';
 
 /**
  * F4 Phase 2 P2 — assets ErpAstInventory 子表行内编辑写路径 E2E
@@ -109,7 +110,7 @@ test.describe('assets domain child-table write', () => {
  */
 test.describe('AMIS input-table DOM verification (assets)', () => {
   test('ErpAstInventory edit form renders input-table for lines', async ({ page }) => {
-    test.skip(getEngineType() === 'flux', 'AMIS-specific DOM assertion (.cxd-InputTable) not applicable under flux engine');
+    test.skip(getEngineType() === 'flux', 'AMIS-specific DOM assertion (input-table control) not applicable under flux engine');
     await loginAndNavigate(page, '/ErpAstInventory-main');
 
     const engine = getEngine();
@@ -120,7 +121,7 @@ test.describe('AMIS input-table DOM verification (assets)', () => {
 
     await crud.clickAdd();
 
-    const inputTable = page.locator('.cxd-InputTable').first();
+    const inputTable = dom.amisInputTable(page).first();
     await inputTable.waitFor({ state: 'visible', timeout: 20_000 });
     expect(
       await inputTable.isVisible(),

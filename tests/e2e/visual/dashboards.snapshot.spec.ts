@@ -1,6 +1,7 @@
 import { test, loginAndNavigate } from '../fixtures';
 import { assertSnapshot, pickFluxDate } from './_helper';
 import type { Page, Locator } from '@playwright/test';
+import * as dom from '../pages/SpecDom';
 
 // Pixel-snapshot layer (plan 2026-07-17-2010-2 Phase 2; inventory determinism
 // by plan 2026-09-01-0527-2).
@@ -61,7 +62,7 @@ async function driveAndSnapshot(page: Page, cfg: DashboardSnapshot): Promise<voi
   const hasDates = cfg.filterDates && Object.keys(cfg.filterDates).length > 0;
   if (hasValues || hasDates) {
     for (const [name, value] of Object.entries(cfg.filterValues ?? {})) {
-      await page.locator(`input[name="${name}"]`).first().fill(value);
+      await dom.formInput(page, name).first().fill(value);
     }
     for (const [label, value] of Object.entries(cfg.filterDates ?? {})) {
       await pickFluxDate(page, label, value);
@@ -83,7 +84,7 @@ async function driveAndSnapshot(page: Page, cfg: DashboardSnapshot): Promise<voi
   }
 
   if (!cfg.skipKpiWait) {
-    await page.locator('.border.rounded.p-3').first().waitFor({ state: 'visible', timeout: 15_000 });
+    await dom.infoCard(page).first().waitFor({ state: 'visible', timeout: 15_000 });
   } else {
     // For non-KPI dashboards, wait for any content to render
     await page.waitForLoadState('networkidle', { timeout: 15_000 }).catch(() => {});
@@ -138,7 +139,7 @@ test.describe('Dashboard pixel-snapshot baseline (10 domains)', () => {
       // each month boundary and it renders as recharts SVG (not covered by the
       // canvas canonical mask). Mask it; the warehouse pie + alert tables
       // (config-gated off, static 暂无数据) stay unmasked.
-      maskLocators: (page) => [page.locator('svg.recharts-surface').first()],
+      maskLocators: (page) => [dom.chartSurface(page).first()],
     });
   });
 

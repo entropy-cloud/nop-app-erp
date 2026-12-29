@@ -1,6 +1,7 @@
 import { test, expect, loginAndNavigate } from '../business-actions/_helper';
 import { callMutationOk, callMutation, verifyState, createViaSave } from '../business-actions/_helper';
 import type { Page } from '@playwright/test';
+import * as dom from '../pages/SpecDom';
 
 /**
  * USC-04 移动可达 Web 审批与待办体验（plan 2026-10-01-0830-1）。
@@ -45,10 +46,10 @@ test.describe('USC-04 mobile viewport: inbox + responsive + DIRECT approval', ()
     await loginAndNavigate(page, '/ErpSysNotification-inbox');
     // 未读 tab 与列表容器渲染（类待办面页面可达性证明）
     // 手写 flux 页（非 GenPage crud）：可达性断言 = 页面数据源/组件树实际渲染（非 .nop-crud 容器）
-    await expect(page.locator('main, [class*="flux"], #app, body >> visible=true').first())
+    await expect(dom.firstVisibleContainer(page).first())
       .toBeVisible({ timeout: 15000 });
     await page.waitForTimeout(1500);
-    const bodyText = await page.locator('body').innerText();
+    const bodyText = await dom.pageBody(page).innerText();
     expect(bodyText.length, '375px 下 inbox 页面应渲染实质内容（非空白/错误页）').toBeGreaterThan(50);
   });
 
@@ -58,11 +59,11 @@ test.describe('USC-04 mobile viewport: inbox + responsive + DIRECT approval', ()
     await page.waitForTimeout(2000);
 
     // 最小证据集四字段（落盘 runbook）
-    const responsiveMarker = await page.locator('[data-responsive="narrow"]').count();
-    const cardDom = await page.locator('[data-slot="table-responsive-expanded"]').count();
-    const desktopRows = await page.locator('[data-slot="table-body"] tr[data-slot="table-row"]').count();
+    const responsiveMarker = await dom.narrowLayout(page).count();
+    const cardDom = await dom.expandedRowRegion(page).count();
+    const desktopRows = await dom.slotTableRows(page).count();
     // 行操作可定位性：row-approve-button（无条件渲染，需 SUBMITTED 行才出现；此处仅探测容器形态）
-    const rowActionProbe = await page.locator('.nop-crud').count();
+    const rowActionProbe = await dom.crudContainer(page).count();
 
     // 证据落盘（spec 注释 + runbook 由计划 Phase 2 汇总）
     console.log('[USC-04 证据集]',
@@ -98,28 +99,28 @@ test.describe('USC-04 mobile viewport: inbox + responsive + DIRECT approval', ()
     await page.waitForTimeout(2000);
 
     // 定位目标行（code 列匹配）；窄屏卡片化时回退 D5(b)
-    const row = page.locator(`[data-slot="table-row"]`, { hasText: code }).first();
+    const row = dom.slotTableRowByText(page, code).first();
     const rowVisible = await row.isVisible().catch(() => false);
 
     if (rowVisible) {
       // D5(a) 主路径：桌面定位契约成立 → 行内 approve 按钮 → 确认框
-      const approveBtn = row.locator('button', { hasText: '批准' }).first();
+      const approveBtn = row.first();
       if (await approveBtn.isVisible().catch(() => false)) {
         await approveBtn.click();
         // confirmDialogAction 范式（FluxAdapter :455 alert-dialog 槽位）
-        const confirmBtn = page.locator('[role="alertdialog"] button', { hasText: '确定' })
-          .or(page.locator('[role="alertdialog"] button', { hasText: '确认' }))
-          .or(page.locator('.amis-dialog button', { hasText: '确定' }))
+        const confirmBtn = dom.confirmButtonOk(page)
+          .or(dom.confirmButtonOkAlt(page))
+          .or(dom.amisConfirmButtonOk(page))
           .first();
         await confirmBtn.click({ timeout: 10000 });
       } else {
         // 「更多」dropdown 回退
-        const moreBtn = row.locator('button', { hasText: '更多' }).first();
+        const moreBtn = dom.scopedButtonByText(row, '更多').first();
         await moreBtn.click();
-        const approveInMenu = page.locator('[role="menu"] >> text=批准').first();
+        const approveInMenu = dom.menuByText(page, '批准').first();
         await approveInMenu.click({ timeout: 10000 });
-        const confirmBtn = page.locator('[role="alertdialog"] button', { hasText: '确定' })
-          .or(page.locator('[role="alertdialog"] button', { hasText: '确认' })).first();
+        const confirmBtn = dom.confirmButtonOk(page)
+          .or(dom.confirmButtonOkAlt(page)).first();
         await confirmBtn.click({ timeout: 10000 });
       }
     } else {

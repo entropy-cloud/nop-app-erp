@@ -29,7 +29,7 @@ async function waitForCrud(page: Page): Promise<void> {
     { timeout: 20_000, message: `${ROUTE}: URL should include "${ROUTE}"` },
   ).toContain(ROUTE);
   await expect(
-    page.locator('main table.nop-table').first(),
+    dom.mainTable(page).first(),
     'ErpFinGlMappingRule list Crud should render',
   ).toBeVisible({ timeout: 20_000 });
 }
@@ -40,7 +40,7 @@ test.describe('A1 ErpFinGlMappingRule operator UI', () => {
 
     // Crud container rendered (proves page route + permission + codegen pipeline all wired)
     await expect(
-      page.locator('main table.nop-table').first(),
+      dom.mainTable(page).first(),
       'ErpFinGlMappingRule list Crud should render',
     ).toBeVisible({ timeout: 10_000 });
 
@@ -64,7 +64,7 @@ test.describe('A1 ErpFinGlMappingRule operator UI', () => {
 
     // Verify Crud region rendered (post-reload)
     await expect(
-      page.locator('main table.nop-table').first(),
+      dom.mainTable(page).first(),
       'Crud should render after reload',
     ).toBeVisible({ timeout: 15_000 });
 
@@ -78,6 +78,7 @@ test.describe('A1 ErpFinGlMappingRule operator UI', () => {
 
 import { registeredCases, isCaseSkipped } from '../../flux/compat';
 import { makePwPage } from '../../flux/pw-page';
+import * as dom from '../../pages/SpecDom';
 
 // Host pages carry flux schema diagnostics (unknown-property collapsable /
 // onEvent / mode:"vertical" ...) logged as console.error by the strict

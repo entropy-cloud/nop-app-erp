@@ -154,3 +154,8 @@ Flux 适配器预期使用以下 data 属性：
 | `DEFAULT_LIST_TIMEOUT` | 15000ms | 列表渲染等待 |
 | `DEFAULT_DIALOG_TIMEOUT` | 15000ms | 对话框渲染等待 |
 | `DEFAULT_NAV_TIMEOUT` | 30000ms | 页面导航等待 |
+
+
+## 本地差异记录（冻结源副本规则）
+
+- `SpecDom.ts`（2026-12-29，plan `2026-12-29-1330-wi7wi8-test-e2e-remediation-plan.md` Phase 3）：spec 侧 DOM 断言访问层，将 38 个须修 spec 的内联框架选择器收敛为业务语义方法（mainTable/tableRows/buttons/alertDialogRegion/amis* 对照面等）。selector 字符串与改造前 spec 内联形态逐字一致（行为保持），仅载体下沉本层；本文件为本仓本地新增，不在 e2e-shared 源版内，后续对齐源版时按「flux 能力先进 nop-chaos-flux 测试与契约，再进 e2e-shared 源版，最后同步回本项目」规则处理。

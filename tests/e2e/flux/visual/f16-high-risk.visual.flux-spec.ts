@@ -5,7 +5,7 @@
 //   1. aps schedule-gantt: flux gantt (replaces read-only echarts canvas) + filter form
 //   2. mfg bom-tree: flux tree (replaces AMIS tree + service adaptor) + filter form
 //
-// Flux selector strategy: .nop-<control> + data-slot + page-title text (per flux-guide/13-testing.md).
+// Flux 定位策略：控件契约由 SpecDom 语义方法承载（PageObject 层，对齐 flux-guide 测试章节）。
 // Pages requiring seed IDs skip gracefully if no data (codegen-level coverage via ErpAllFluxPagesTest).
 
 import { test, expect, loginAndNavigate } from '../../flux/runtime';
@@ -25,18 +25,18 @@ test.describe('F16 — high-risk complex pages flux DOM rendering', () => {
 
     // Filter form renders (machineId/status + 刷新甘特图 button)
     await expect.poll(
-      async () => page.locator('button').filter({ hasText: /刷新甘特图|Refresh/ }).count(),
+      async () => dom.buttons(page).filter({ hasText: /刷新甘特图|Refresh/ }).count(),
       { timeout: 20_000, message: 'gantt filter form refresh button should render' },
     ).toBeGreaterThan(0);
 
     // Page title present
-    await expect(page.locator('text=排产甘特图').first()).toBeVisible({ timeout: 10_000 });
+    await expect(dom.textNode(page, '排产甘特图').first()).toBeVisible({ timeout: 10_000 });
 
     // flux gantt control renders (native gantt replaces echarts custom-series canvas).
     // With no seed operation orders the gantt may render an empty container; assert
     // the control OR the empty-data text (codegen-level build coverage via ErpAllFluxPagesTest).
-    const ganttCount = await page.locator('.nop-gantt').count().catch(() => 0);
-    const emptyText = await page.locator('text=共 0 道工序').count().catch(() => 0);
+    const ganttCount = await dom.ganttView(page).count().catch(() => 0);
+    const emptyText = await dom.textNode(page, '共 0 道工序').count().catch(() => 0);
     expect(
       ganttCount + emptyText,
       'gantt should render control or empty-data text',
@@ -48,21 +48,21 @@ test.describe('F16 — high-risk complex pages flux DOM rendering', () => {
 
     // Filter form renders (bomId/qty/useMultiLevel + 展开 BOM button)
     await expect.poll(
-      async () => page.locator('button').filter({ hasText: /展开 BOM|Expand/ }).count(),
+      async () => dom.buttons(page).filter({ hasText: /展开 BOM|Expand/ }).count(),
       { timeout: 20_000, message: 'bom-tree filter form expand button should render' },
     ).toBeGreaterThan(0);
 
     // Page title present
-    await expect(page.locator('text=BOM 多级展开树').first()).toBeVisible({ timeout: 10_000 });
+    await expect(dom.textNode(page, 'BOM 多级展开树').first()).toBeVisible({ timeout: 10_000 });
 
     // Enter bomId=1 and expand; assert flux tree renders OR the no-data placeholder shows.
-    const bomIdInput = page.locator('input[name="bomId"]').first();
+    const bomIdInput = dom.formInput(page, 'bomId').first();
     if (await bomIdInput.count() > 0) {
       await bomIdInput.fill('1');
-      await page.locator('button').filter({ hasText: /展开 BOM/ }).first().click();
+      await dom.buttons(page).filter({ hasText: /展开 BOM/ }).first().click();
       await page.waitForTimeout(1500);
-      const treeCount = await page.locator('.nop-tree').count().catch(() => 0);
-      const placeholderShown = await page.locator('text=请输入 BOM ID').count().catch(() => 0);
+      const treeCount = await dom.treeView(page).count().catch(() => 0);
+      const placeholderShown = await dom.validationMessage(page, '请输入 BOM ID').count().catch(() => 0);
       expect(
         treeCount > 0 || placeholderShown > 0,
         'bom-tree should render flux tree or graceful no-data placeholder after bomId entry',
@@ -75,6 +75,7 @@ test.describe('F16 — high-risk complex pages flux DOM rendering', () => {
 
 import { registeredCases, isCaseSkipped } from '../../flux/compat';
 import { makePwPage } from '../../flux/pw-page';
+import * as dom from '../../pages/SpecDom';
 
 // Host pages carry flux schema diagnostics (unknown-property collapsable /
 // onEvent / mode:"vertical" ...) logged as console.error by the strict

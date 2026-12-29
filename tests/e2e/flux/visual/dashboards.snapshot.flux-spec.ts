@@ -61,7 +61,7 @@ async function driveAndSnapshot(page: Page, cfg: DashboardSnapshot): Promise<voi
   const hasDates = cfg.filterDates && Object.keys(cfg.filterDates).length > 0;
   if (hasValues || hasDates) {
     for (const [name, value] of Object.entries(cfg.filterValues ?? {})) {
-      await page.locator(`input[name="${name}"]`).first().fill(value);
+      await dom.formInput(page, name).first().fill(value);
     }
     for (const [label, value] of Object.entries(cfg.filterDates ?? {})) {
       await pickFluxDate(page, label, value);
@@ -74,16 +74,16 @@ async function driveAndSnapshot(page: Page, cfg: DashboardSnapshot): Promise<voi
         },
         { timeout: 30_000 },
       );
-      await page.locator('main').getByRole('button', { name: /刷新|Refresh/ }).first().click();
+      await dom.mainRegion(page).getByRole('button', { name: /刷新|Refresh/ }).first().click();
       await reloadResponsePromise;
     } else {
-      await page.locator('main').getByRole('button', { name: /刷新|Refresh/ }).first().click().catch(() => {});
+      await dom.mainRegion(page).getByRole('button', { name: /刷新|Refresh/ }).first().click().catch(() => {});
       await page.waitForTimeout(1000);
     }
   }
 
   if (!cfg.skipKpiWait) {
-    await page.locator('.border.rounded.p-3').first().waitFor({ state: 'visible', timeout: 15_000 });
+    await dom.infoCard(page).first().waitFor({ state: 'visible', timeout: 15_000 });
   } else {
     // For non-KPI dashboards, wait for any content to render
     await page.waitForLoadState('networkidle', { timeout: 15_000 }).catch(() => {});
@@ -139,7 +139,7 @@ test.describe('Dashboard pixel-snapshot baseline (10 domains)', () => {
       // each month boundary and it renders as recharts SVG (not covered by the
       // canvas canonical mask). Mask it; the warehouse pie + alert tables
       // (config-gated off, static 暂无数据) stay unmasked.
-      maskLocators: (page) => [page.locator('svg.recharts-surface').first()],
+      maskLocators: (page) => [dom.chartSurface(page).first()],
     });
   });
 
@@ -277,6 +277,7 @@ test.describe('Dashboard pixel-snapshot baseline (10 domains)', () => {
 
 import { registeredCases, isCaseSkipped } from '../../flux/compat';
 import { makePwPage } from '../../flux/pw-page';
+import * as dom from '../../pages/SpecDom';
 
 // Host pages carry flux schema diagnostics (unknown-property collapsable /
 // onEvent / mode:"vertical" ...) logged as console.error by the strict

@@ -1,5 +1,6 @@
 import { test, expect, loginAndNavigate } from './_helper';
 import { GraphQLClient, CrudListPage, getEngine, getEngineType } from '../pages';
+import * as dom from '../pages/SpecDom';
 
 /**
  * F4 Phase 2 P0 — 子表行内编辑写路径 E2E（plan 2026-07-19-2200-1 Phase 5）。
@@ -240,7 +241,7 @@ test.describe('sales domain child-table write', () => {
  */
 test.describe('AMIS input-table DOM verification', () => {
   test('ErpPurOrder edit form renders input-table for lines', async ({ page }) => {
-    test.skip(getEngineType() === 'flux', 'AMIS-specific DOM assertion (.cxd-InputTable) not applicable under flux engine');
+    test.skip(getEngineType() === 'flux', 'AMIS-specific DOM assertion (input-table control) not applicable under flux engine');
     const engine = getEngine();
     const crud = new CrudListPage(page, engine, { entityRoute: 'ErpPurOrder' });
 
@@ -252,24 +253,24 @@ test.describe('AMIS input-table DOM verification', () => {
 
     // F12 tabs: form 现在用 layoutControl="tabs"，input-table 在「明细行」tab 内。
     // 默认活动 tab 是「基本信息」，需切到「明细行」tab 后 input-table 才可见。
-    const modalOrDialog = page.locator('.cxd-Modal, .cxd-Drawer').last();
+    const modalOrDialog = dom.amisOverlay(page).last();
     // 等待 Tabs 容器渲染
-    await modalOrDialog.locator('.cxd-Tabs').first().waitFor({ state: 'visible', timeout: 15_000 }).catch(() => {});
-    const linesTab = modalOrDialog.locator('.cxd-Tabs a').filter({ hasText: '明细行' }).first();
+    await dom.amisTabs(modalOrDialog).first().waitFor({ state: 'visible', timeout: 15_000 }).catch(() => {});
+    const linesTab = dom.amisTabLinks(modalOrDialog).filter({ hasText: '明细行' }).first();
     if (await linesTab.count() > 0) {
       await linesTab.click({ force: true }).catch(() => {});
       await page.waitForTimeout(1000);
     }
 
     // 等待表单内 input-table 控件出现（AMIS cxd-InputTable 类）
-    const inputTable = page.locator('.cxd-InputTable').first();
+    const inputTable = dom.amisInputTable(page).first();
     await inputTable.waitFor({ state: 'visible', timeout: 20_000 });
     expect(await inputTable.isVisible(), 'input-table should render in ErpPurOrder edit form').toBe(true);
 
     // 断言 input-table 至少含 1 个 picker 控件（物料列）+ 3 个 input-number 控件（quantity/unitPrice/taxRate）
-    const pickerCount = await page.locator('.cxd-Picker').count();
+    const pickerCount = await dom.amisPicker(page).count();
     expect(pickerCount, 'at least one picker (materialId) should render inside input-table').toBeGreaterThan(0);
-    const inputNumberCount = await page.locator('.cxd-Number').count();
+    const inputNumberCount = await dom.amisNumberInputs(page).count();
     expect(inputNumberCount, 'at least 3 input-number (qty/price/tax) should render').toBeGreaterThanOrEqual(3);
   });
 });

@@ -24,14 +24,14 @@ test.describe('USC-05 PDA stock-take scan page (mobile + desktop)', () => {
   test('mobile 375px: PDA scan page reachable, form rendered', async ({ page }) => {
     await page.setViewportSize(MOBILE);
     await loginAndNavigate(page, '/pda-stock-take');
-    await expect(page.locator('input').first()).toBeVisible({ timeout: 15000 });
-    const bodyText = await page.locator('body').innerText();
+    await expect(dom.textInputs(page).first()).toBeVisible({ timeout: 15000 });
+    const bodyText = await dom.pageBody(page).innerText();
     expect(bodyText, 'mobile: 页面应渲染 PDA 扫码表单').toContain('PDA');
   });
 
   test('desktop 1280px: PDA scan page reachable, form rendered', async ({ page }) => {
     await loginAndNavigate(page, '/pda-stock-take');
-    await expect(page.locator('input').first()).toBeVisible({ timeout: 15000 });
+    await expect(dom.textInputs(page).first()).toBeVisible({ timeout: 15000 });
   });
 
   test('mobile 375px: real click save chain — select take → scan fields → save → line persisted', async ({ page }) => {
@@ -106,6 +106,7 @@ test.describe('USC-05 PDA stock-take scan page (mobile + desktop)', () => {
 
 import { registeredCases, isCaseSkipped } from '../../flux/compat';
 import { makePwPage } from '../../flux/pw-page';
+import * as dom from '../../pages/SpecDom';
 
 // Host pages carry flux schema diagnostics (unknown-property collapsable /
 // onEvent / mode:"vertical" ...) logged as console.error by the strict

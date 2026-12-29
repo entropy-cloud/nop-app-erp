@@ -1,5 +1,6 @@
 import { test, expect, loginAndNavigate } from './_helper';
 import { GraphQLClient, CrudListPage, getEngine, getEngineType } from '../pages';
+import * as dom from '../pages/SpecDom';
 
 /**
  * F4 Phase 2 P2 — projects ErpPrjCostCollection 子表行内编辑写路径 E2E
@@ -98,7 +99,7 @@ test.describe('projects domain child-table write', () => {
  */
 test.describe('AMIS input-table DOM verification (projects)', () => {
   test('ErpPrjCostCollection edit form renders input-table for lines', async ({ page }) => {
-    test.skip(getEngineType() === 'flux', 'AMIS-specific DOM assertion (.cxd-InputTable) not applicable under flux engine');
+    test.skip(getEngineType() === 'flux', 'AMIS-specific DOM assertion (input-table control) not applicable under flux engine');
     await loginAndNavigate(page, '/ErpPrjCostCollection-main');
 
     const engine = getEngine();
@@ -109,7 +110,7 @@ test.describe('AMIS input-table DOM verification (projects)', () => {
 
     await crud.clickAdd();
 
-    const inputTable = page.locator('.cxd-InputTable').first();
+    const inputTable = dom.amisInputTable(page).first();
     await inputTable.waitFor({ state: 'visible', timeout: 20_000 });
     expect(
       await inputTable.isVisible(),

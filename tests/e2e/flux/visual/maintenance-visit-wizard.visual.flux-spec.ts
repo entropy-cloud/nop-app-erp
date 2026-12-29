@@ -7,7 +7,7 @@
 //   3. Step 1 "开始执行" button 在 SCHEDULED 态可见
 //   4. start mutation 后 IN_PROGRESS 区域（备件消耗/执行结果/确认完成）可见
 //
-// Flux selector strategy: .nop-wizard + data-slot (combobox/alert-dialog) + 文本契约.
+// Flux 定位策略：向导控件契约由 SpecDom 语义方法承载（组合框/确认弹窗）+ 文本契约。
 // 自包含：建测试专用维护访问，cleanup 逻辑删除 visit，不污染 maintenance 看板基线。
 
 import { test, expect, loginAndNavigate, remountRoute } from '../../flux/runtime';
@@ -31,30 +31,23 @@ function uniq(tag: string): string {
 
 /** 经 flux combobox 选择维护访问（trigger → 输入过滤 → 点 combobox-item）。 */
 async function selectVisit(page: Page, code: string): Promise<void> {
-  const trigger = page.locator('[data-slot="combobox-trigger"], [role="combobox"]').first();
+  const trigger = dom.comboboxTrigger(page).first();
   await trigger.click();
   await page.waitForTimeout(400);
-  await page.evaluate((c: string) => {
-    const items = Array.from(document.querySelectorAll('[data-slot="combobox-item"]'));
-    for (const it of items) {
-      const r = it.getBoundingClientRect();
-      if (r.width <= 0 || r.height <= 0) continue;
-      if ((it.textContent || '').includes(c)) { (it as HTMLElement).click(); return; }
-    }
-  }, code);
+  await dom.clickVisibleComboboxItem(page, code);
   await page.waitForTimeout(300);
 }
 
 /** 点击 flux confirm dialog 的确认按钮（alert-dialog-action 或 surface-confirm-submit）。 */
 async function confirmFluxDialog(page: Page): Promise<void> {
-  const alertDialog = page.locator('[data-slot="alert-dialog-content"]').first();
-  const dialogSurface = page.locator('[data-slot="dialog-surface"]').first();
+  const alertDialog = dom.alertDialogContent(page).first();
+  const dialogSurface = dom.dialogSurface(page).first();
   await expect.poll(
     async () => (await alertDialog.count()) + (await dialogSurface.count()),
     { timeout: 10_000, message: 'confirm dialog should open' },
   ).toBeGreaterThan(0);
-  const confirmBtn = page
-    .locator('[data-slot="alert-dialog-action"], [data-slot="surface-confirm-submit"]')
+  const confirmBtn = dom
+    .alertActionButtons(page)
     .first();
   await confirmBtn.click().catch(() => {});
   await page.waitForTimeout(500);
@@ -64,7 +57,7 @@ test.describe('F16 — maintenance visit-wizard flux wizard DOM structure', () =
   test('renders flux wizard steps + Step 1 start + IN_PROGRESS areas', async ({ page }) => {
     test.setTimeout(150_000);
     await loginAndNavigate(page, WIZARD_ROUTE);
-    await expect(page.locator('text=维护访问执行向导').first()).toBeVisible({ timeout: 20_000 });
+    await expect(dom.textNode(page, '维护访问执行向导').first()).toBeVisible({ timeout: 20_000 });
 
     const code = uniq('E2E-MNT-WIZVIS');
     const visit = await createViaSave(
@@ -89,7 +82,7 @@ test.describe('F16 — maintenance visit-wizard flux wizard DOM structure', () =
 
       // ── 选维护访问 + 进入向导 ──
       await remountRoute(page, WIZARD_ROUTE);
-      await expect(page.locator('text=维护访问执行向导').first()).toBeVisible({ timeout: 20_000 });
+      await expect(dom.textNode(page, '维护访问执行向导').first()).toBeVisible({ timeout: 20_000 });
       await selectVisit(page, code);
       await page.getByRole('button', { name: /进入向导/ }).first().click().catch(() => {});
       await page.waitForTimeout(1500);
@@ -131,6 +124,7 @@ test.describe('F16 — maintenance visit-wizard flux wizard DOM structure', () =
 
 import { registeredCases, isCaseSkipped } from '../../flux/compat';
 import { makePwPage } from '../../flux/pw-page';
+import * as dom from '../../pages/SpecDom';
 
 // Host pages carry flux schema diagnostics (unknown-property collapsable /
 // onEvent / mode:"vertical" ...) logged as console.error by the strict

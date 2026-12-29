@@ -123,11 +123,11 @@ async function countCrudButtonsMatching(
   page: Page,
   textRegex: RegExp,
 ): Promise<number> {
-  const crud = page.locator('main table.nop-table').first();
+  const crud = dom.mainTable(page).first();
   if (!(await crud.isVisible().catch(() => false))) {
     return 0;
   }
-  const buttons = crud.locator('button, a').filter({ hasText: textRegex });
+  const buttons = dom.actionLinks(crud).filter({ hasText: textRegex });
   return buttons.count();
 }
 
@@ -182,8 +182,8 @@ test.describe('Ext-domain readonly entity F2 pattern (plan 2026-07-21-0330-2)', 
   test('ext readonly entity row-view-button opens dialog (not drawer)', async ({ page }) => {
     await navigateAndWaitForPage(page, '/ErpLogShipmentLog-main');
 
-    const crud = page.locator('main table.nop-table').first();
-    const viewBtn = crud.locator('button, a').filter({ hasText: /^(查看|View)$/ }).first();
+    const crud = dom.mainTable(page).first();
+    const viewBtn = dom.actionLinks(crud).filter({ hasText: /^(查看|View)$/ }).first();
     const visible = await viewBtn.isVisible().catch(() => false);
     if (!visible) {
       console.log('[soft-probe] /ErpLogShipmentLog-main: no row to click for dialog assertion');
@@ -193,8 +193,8 @@ test.describe('Ext-domain readonly entity F2 pattern (plan 2026-07-21-0330-2)', 
 
     await page.waitForTimeout(2000);
 
-    const dialogVisible = await page.locator('[role="dialog"], [role="dialog"]').first().isVisible().catch(() => false);
-    const drawerVisible = await page.locator('[data-slot="drawer-surface"]').first().isVisible().catch(() => false);
+    const dialogVisible = await dom.dialog(page).first().isVisible().catch(() => false);
+    const drawerVisible = await dom.drawerSurface(page).first().isVisible().catch(() => false);
 
     if (!dialogVisible && !drawerVisible) {
       console.log('[soft-probe] /ErpLogShipmentLog-main: dialog/drawer not visible after click');
@@ -208,6 +208,7 @@ test.describe('Ext-domain readonly entity F2 pattern (plan 2026-07-21-0330-2)', 
 
 import { registeredCases, isCaseSkipped } from '../../flux/compat';
 import { makePwPage } from '../../flux/pw-page';
+import * as dom from '../../pages/SpecDom';
 
 // Host pages carry flux schema diagnostics (unknown-property collapsable /
 // onEvent / mode:"vertical" ...) logged as console.error by the strict

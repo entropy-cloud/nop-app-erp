@@ -79,7 +79,7 @@ async function cleanupLog(page: Page): Promise<void> {
 }
 
 async function scrollTableRight(page: Page): Promise<void> {
-  const sc = page.locator('main table.nop-table').first();
+  const sc = dom.mainTable(page).first();
   if (await sc.isVisible().catch(() => false)) {
     await sc
       .evaluate((el) => {
@@ -97,9 +97,9 @@ async function scrollTableRight(page: Page): Promise<void> {
  * click within the located row.
  */
 async function openViewForRow(page: Page, rowText: string): Promise<void> {
-  const row = page.locator('table tbody tr').filter({ hasText: rowText }).first();
+  const row = dom.tableRows(page).filter({ hasText: rowText }).first();
   await expect(row, `row containing "${rowText}" should render`).toBeVisible({ timeout: 20_000 });
-  const viewBtn = row.locator('button, a').filter({ hasText: /^(查看|View)$/ }).first();
+  const viewBtn = dom.actionLinks(row).filter({ hasText: /^(查看|View)$/ }).first();
   await viewBtn.click({ force: true }).catch(() => {});
   await page.waitForTimeout(2500);
 }
@@ -142,9 +142,9 @@ test.describe('Sensitive field masking (hr + logistics)', () => {
 
     try {
       await navigateTo(page, '/ErpHrEmployee-main');
-      await expect(page.locator('table tbody tr').first()).toBeVisible({ timeout: 30_000 });
+      await expect(dom.tableRows(page).first()).toBeVisible({ timeout: 30_000 });
 
-      // --- list grid: bankAccountId col renders the FULL `********` mask ---
+      //  list grid: bankAccountId col renders the FULL `********` mask 
       // Backend now returns `******` for bankAccountId, so the client tpl yields
       // `********` — masked string present, no plaintext digits in the mask.
       // bankAccountId is col ~9 (beyond virtualization viewport), so scroll right.
@@ -161,7 +161,7 @@ test.describe('Sensitive field masking (hr + logistics)', () => {
         'hr list bankAccountId mask must not include plaintext digits',
       ).not.toMatch(/\*{4}\d/);
 
-      // --- view drawer: idCardNo / mobilePhone / socialSecurityNo masked ---
+      //  view drawer: idCardNo / mobilePhone / socialSecurityNo masked 
       await openViewForRow(page, HR_MASK_CODE);
       await expect
         .poll(
@@ -231,7 +231,7 @@ test.describe('Sensitive field masking (hr + logistics)', () => {
 
     try {
       await navigateTo(page, '/ErpLogCarrierConfig-main');
-      await expect(page.locator('table tbody tr').first()).toBeVisible({ timeout: 30_000 });
+      await expect(dom.tableRows(page).first()).toBeVisible({ timeout: 30_000 });
 
       // apiKey/apiSecret are NOT in the list grid; they render in the view form drawer.
       // They are xmeta published="false" (write-only), so the view shows a static `******`
@@ -262,6 +262,7 @@ test.describe('Sensitive field masking (hr + logistics)', () => {
 
 import { registeredCases, isCaseSkipped } from '../../flux/compat';
 import { makePwPage } from '../../flux/pw-page';
+import * as dom from '../../pages/SpecDom';
 
 // Host pages carry flux schema diagnostics (unknown-property collapsable /
 // onEvent / mode:"vertical" ...) logged as console.error by the strict

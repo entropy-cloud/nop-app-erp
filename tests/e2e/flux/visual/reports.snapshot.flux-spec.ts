@@ -52,7 +52,7 @@ async function driveReportToState(page: Page, cfg: ReportSnapshot): Promise<void
     const pendingFills: Array<() => Promise<void>> = [];
     if (hasValueFills) {
       for (const [name, value] of Object.entries(cfg.fill!)) {
-        const input = page.locator(`input[name="${name}"]`).first();
+        const input = dom.formInput(page, name).first();
         const current = await input.inputValue();
         if (current !== value) {
           pendingFills.push(() => input.fill(value));
@@ -373,6 +373,7 @@ test.describe('Report pixel-snapshot default-param states (M2.3 expansion)', () 
 
 import { registeredCases, isCaseSkipped } from '../../flux/compat';
 import { makePwPage } from '../../flux/pw-page';
+import * as dom from '../../pages/SpecDom';
 
 // Host pages carry flux schema diagnostics (unknown-property collapsable /
 // onEvent / mode:"vertical" ...) logged as console.error by the strict

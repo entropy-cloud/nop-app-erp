@@ -136,8 +136,8 @@ test.describe('F12 — page structure tabs DOM rendering', () => {
       await navigateAndWaitForCrud(page, assertion.route);
 
       // Skip gracefully if no seed row available (ext domain sparseness)
-      const crud = page.locator('main table.nop-table');
-      const firstRow = crud.locator('tbody tr').first();
+      const crud = dom.mainTable(page);
+      const firstRow = dom.bodyRows(crud).first();
       const hasRow = await firstRow.count().then(c => c > 0).catch(() => false);
       if (!hasRow) {
         test.skip(true, `${assertion.label}: no seed row available — codegen-level coverage via ErpAllWebPagesTest`);
@@ -148,7 +148,7 @@ test.describe('F12 — page structure tabs DOM rendering', () => {
       await firstRow.hover();
 
       // Click the row action button (try each openActionText candidate)
-      const actionBtn = crud.locator('button, a').filter({ hasText: new RegExp(assertion.openActionText.join('|')) }).first();
+      const actionBtn = dom.actionLinks(crud).filter({ hasText: new RegExp(assertion.openActionText.join('|')) }).first();
       await expect.poll(
         async () => actionBtn.count(),
         { timeout: 10_000, message: `${assertion.label}: row action button should appear` },
@@ -157,14 +157,14 @@ test.describe('F12 — page structure tabs DOM rendering', () => {
 
       // Wait for drawer/dialog to render and AMIS Tabs component to mount
       // AMIS Tabs renders as `[role="tablist"]` container with `[role="tab"]` per tab
-      const modalOrDrawer = page.locator('[role="dialog"], [data-slot="drawer-surface"]').last();
+      const modalOrDrawer = dom.dialogOrDrawer(page).last();
       await expect.poll(
-        async () => modalOrDrawer.locator('[role="tablist"]').count(),
+        async () => dom.tabList(modalOrDrawer).count(),
         { timeout: 30_000, message: `${assertion.label}: [role="tablist"] should render in drawer/modal` },
       ).toBeGreaterThan(0);
 
       // Assert at least one expected tab title is rendered as a tab link
-      const tabLinks = modalOrDrawer.locator('[role="tablist"] [role="tab"]');
+      const tabLinks = dom.tabItems(modalOrDrawer);
       const tabLinkCount = await tabLinks.count();
       expect(tabLinkCount, `${assertion.label}: should have multiple tab links`).toBeGreaterThanOrEqual(2);
 
@@ -187,7 +187,7 @@ test.describe('F12 — page structure tabs DOM rendering', () => {
       // (Tier A only) Assert sub-grid-edit (input-table) is rendered in some tab
       if (assertion.expectInputTable) {
         await expect.poll(
-          async () => modalOrDrawer.locator('[data-renderer="array-editor"]').count(),
+          async () => dom.arrayEditorRenderers(modalOrDrawer).count(),
           { timeout: 20_000, message: `${assertion.label}: [data-renderer="array-editor"] should render inside a tab` },
         ).toBeGreaterThan(0);
       }
@@ -219,8 +219,8 @@ test.describe('F12 — Tier B dashboard drawer DOM rendering', () => {
     test(`${assertion.label} triggers drawer via row-action and renders tabs`, async ({ page }) => {
       await navigateAndWaitForCrud(page, assertion.route);
 
-      const crud = page.locator('main table.nop-table');
-      const firstRow = crud.locator('tbody tr').first();
+      const crud = dom.mainTable(page);
+      const firstRow = dom.bodyRows(crud).first();
       const hasRow = await firstRow.count().then(c => c > 0).catch(() => false);
       if (!hasRow) {
         test.skip(true, `${assertion.label}: no seed row available — codegen-level coverage via ErpAllWebPagesTest`);
@@ -230,7 +230,7 @@ test.describe('F12 — Tier B dashboard drawer DOM rendering', () => {
       await firstRow.hover();
 
       // Click the drawer-trigger row-action (e.g. '完整档案' / '完整仪表板')
-      const drawerBtn = crud.locator('button, a').filter({ hasText: new RegExp(assertion.drawerActionText.join('|')) }).first();
+      const drawerBtn = dom.actionLinks(crud).filter({ hasText: new RegExp(assertion.drawerActionText.join('|')) }).first();
       await expect.poll(
         async () => drawerBtn.count(),
         { timeout: 10_000, message: `${assertion.label}: drawer trigger button should appear` },
@@ -238,14 +238,14 @@ test.describe('F12 — Tier B dashboard drawer DOM rendering', () => {
       await drawerBtn.click();
 
       // Wait for drawer to render with tabs
-      const drawer = page.locator('[data-slot="drawer-surface"]').last();
+      const drawer = dom.drawerSurface(page).last();
       await expect.poll(
-        async () => drawer.locator('[role="tablist"]').count(),
+        async () => dom.tabList(drawer).count(),
         { timeout: 30_000, message: `${assertion.label}: [role="tablist"] should render in drawer` },
       ).toBeGreaterThan(0);
 
       // Collect rendered drawer tab titles
-      const tabLinks = drawer.locator('[role="tablist"] [role="tab"]');
+      const tabLinks = dom.tabItems(drawer);
       const tabLinkCount = await tabLinks.count();
       expect(tabLinkCount, `${assertion.label}: drawer should have multiple tabs`).toBeGreaterThanOrEqual(2);
 
@@ -269,9 +269,9 @@ test.describe('F12 — Tier B dashboard drawer DOM rendering', () => {
         await tabLinks.nth(1).click().catch(() => {});
         await page.waitForTimeout(800);
         // Either a Crud table or a Form should be present in the tab body
-        const tabBody = drawer.locator('[role="tabpanel"], [role="tabpanel"]').last();
+        const tabBody = dom.tabPanel(drawer).last();
         await expect.poll(
-          async () => tabBody.locator('main table.nop-table, .nop-form, .nop-page').count(),
+          async () => dom.mainContentRegion(tabBody).count(),
           { timeout: 20_000, message: `${assertion.label}: tab body should render crud/form/service after switch` },
         ).toBeGreaterThan(0);
       }
@@ -281,6 +281,7 @@ test.describe('F12 — Tier B dashboard drawer DOM rendering', () => {
 
 import { registeredCases, isCaseSkipped } from '../../flux/compat';
 import { makePwPage } from '../../flux/pw-page';
+import * as dom from '../../pages/SpecDom';
 
 // Host pages carry flux schema diagnostics (unknown-property collapsable /
 // onEvent / mode:"vertical" ...) logged as console.error by the strict

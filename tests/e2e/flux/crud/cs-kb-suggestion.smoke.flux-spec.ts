@@ -43,7 +43,7 @@ test.describe('CS ticket KB suggestion smoke', () => {
       await addBtn.waitFor({ state: 'visible', timeout: 15_000 });
       await addBtn.click({ force: true });
 
-      const subjectInput = page.locator('input[name="subject"]').first();
+      const subjectInput = dom.formInput(page, 'subject').first();
       await subjectInput.waitFor({ state: 'visible', timeout: 15_000 });
       await subjectInput.fill('打印机故障');
 
@@ -92,6 +92,7 @@ test.describe('CS ticket KB suggestion smoke', () => {
 
 import { registeredCases, isCaseSkipped } from '../../flux/compat';
 import { makePwPage } from '../../flux/pw-page';
+import * as dom from '../../pages/SpecDom';
 
 // Host pages carry flux schema diagnostics (unknown-property collapsable /
 // onEvent / mode:"vertical" ...) logged as console.error by the strict

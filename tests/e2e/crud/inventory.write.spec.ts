@@ -1,5 +1,6 @@
 import { test, expect, loginAndNavigate } from './_helper';
 import { GraphQLClient, CrudListPage, getEngine, getEngineType } from '../pages';
+import * as dom from '../pages/SpecDom';
 
 /**
  * F4 Phase 2 P1 — inventory 子表行内编辑写路径 E2E（plan 2026-07-20-0629-1 Phase 5）。
@@ -185,7 +186,7 @@ test.describe('inventory domain child-table write', () => {
  */
 test.describe('AMIS input-table DOM verification (inventory)', () => {
   test('ErpInvStockMove edit form renders input-table for lines', async ({ page }) => {
-    test.skip(getEngineType() === 'flux', 'AMIS-specific DOM assertion (.cxd-InputTable) not applicable under flux engine');
+    test.skip(getEngineType() === 'flux', 'AMIS-specific DOM assertion (input-table control) not applicable under flux engine');
     const engine = getEngine();
     const crud = new CrudListPage(page, engine, { entityRoute: 'ErpInvStockMove' });
 
@@ -194,12 +195,12 @@ test.describe('AMIS input-table DOM verification (inventory)', () => {
 
     await crud.clickAdd();
 
-    const modal = page.locator('.cxd-Modal, .cxd-Drawer').last();
-    const linesTab = modal.locator('.cxd-Tabs .cxd-Tabs-link').filter({ hasText: /明细行|Lines/ }).first();
+    const modal = dom.amisOverlay(page).last();
+    const linesTab = dom.amisTabLinksLegacy(modal).filter({ hasText: /明细行|Lines/ }).first();
     await linesTab.click();
     await page.waitForTimeout(300);
 
-    const inputTable = modal.locator('.cxd-InputTable').first();
+    const inputTable = dom.amisInputTable(modal).first();
     await inputTable.waitFor({ state: 'visible', timeout: 20_000 });
     expect(
       await inputTable.isVisible(),

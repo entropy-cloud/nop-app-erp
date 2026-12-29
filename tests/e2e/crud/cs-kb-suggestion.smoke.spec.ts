@@ -1,9 +1,10 @@
 import { test, expect, loginAndNavigate } from '../fixtures';
 import { getEngine } from '../pages';
+import * as dom from '../pages/SpecDom';
 
 test.describe('CS ticket KB suggestion smoke', () => {
   test('add form triggers suggestForTicket REST RPC and renders suggestion area', async ({ page }) => {
-    // Flux data-source fires REST RPC (/r/<operation>), not /graphql.
+    // Flux data-source fires REST RPC（/r/<operation> 唯一数据通道）.
     const suggestRequests: string[] = [];
     const suggestResponses: { status: number; body: string }[] = [];
     page.on('request', (req) => {
@@ -35,7 +36,7 @@ test.describe('CS ticket KB suggestion smoke', () => {
     await addBtn.waitFor({ state: 'visible', timeout: 15_000 });
     await addBtn.click({ force: true });
 
-    const subjectInput = page.locator('input[name="subject"]').first();
+    const subjectInput = dom.formInput(page, 'subject').first();
     await subjectInput.waitFor({ state: 'visible', timeout: 15_000 });
 
     await subjectInput.fill('打印机故障');

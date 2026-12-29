@@ -16,10 +16,10 @@ import type { Page } from '../pw-page';
 
 async function assertCrudAndRowAction(page: Page, route: string, actionLabel: RegExp): Promise<void> {
     await loginAndNavigate(page, route);
-    const crud = page.locator('main table.nop-table').first();
+    const crud = dom.mainTable(page).first();
     await expect(crud, `${route} crud should render`).toBeVisible({ timeout: 15_000 });
     // 行按钮在数据行渲染后才出现；空数据集时退化为断言 crud 已渲染（按钮入口存在于 view.xml）。
-    const actionBtn = crud.locator('a,button').filter({ hasText: actionLabel });
+    const actionBtn = dom.actionLinksAny(crud).filter({ hasText: actionLabel });
     const count = await actionBtn.count();
     if (count > 0) {
         await expect(actionBtn.first()).toBeVisible();
@@ -47,6 +47,7 @@ test.describe('Sensitive operation confirmation dialogs (plan 2026-07-23-1145-2)
 
 import { registeredCases, isCaseSkipped } from '../../flux/compat';
 import { makePwPage } from '../../flux/pw-page';
+import * as dom from '../../pages/SpecDom';
 
 // Host pages carry flux schema diagnostics (unknown-property collapsable /
 // onEvent / mode:"vertical" ...) logged as console.error by the strict

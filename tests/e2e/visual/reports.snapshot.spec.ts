@@ -1,6 +1,7 @@
 import { test, loginAndNavigate } from '../fixtures';
 import { assertReportPixelSnapshot, assertSnapshot, pickFluxDate } from './_helper';
 import type { Page } from '@playwright/test';
+import * as dom from '../pages/SpecDom';
 
 // Pixel-snapshot layer (plan 2026-07-17-2010-2 Phase 2; /r/ predicate realigned
 // by plan 2026-09-01-0527-2).
@@ -52,7 +53,7 @@ async function driveReportToState(page: Page, cfg: ReportSnapshot): Promise<void
     const pendingFills: Array<() => Promise<void>> = [];
     if (hasValueFills) {
       for (const [name, value] of Object.entries(cfg.fill!)) {
-        const input = page.locator(`input[name="${name}"]`).first();
+        const input = dom.formInput(page, name).first();
         const current = await input.inputValue();
         if (current !== value) {
           pendingFills.push(() => input.fill(value));

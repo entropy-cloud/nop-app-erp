@@ -11,7 +11,7 @@ import type { Page } from '../pw-page';
 //   3. preCheck 结果区（step 1 内联 data-source 文本）
 //   4. 反结账步骤（CLOSED 期间下反结账 step + confirm dialog 二次确认）
 //
-// Flux selector strategy: .nop-wizard + data-slot (combobox/dialog-surface/alert-dialog) + 文本契约.
+// Flux 定位策略：向导控件契约由 SpecDom 语义方法承载（组合框/对话框表面/确认弹窗）+ 文本契约。
 // 自包含：建测试专用期间，cleanup 不污染 finance 看板基线。
 // 与 fin-period-close-wizard.action.spec.ts 互补：action spec 断言状态机翻转数值，本 spec 断言 DOM 结构可达。
 
@@ -64,18 +64,11 @@ async function cleanupPeriod(page: Page, period: { id: string; code: string }): 
 
 /** 经 flux combobox 选择期间（trigger → 输入过滤 → 点 combobox-item）。 */
 async function selectPeriod(page: Page, code: string): Promise<void> {
-  const trigger = page.locator('[data-slot="combobox-trigger"], [role="combobox"]').first();
+  const trigger = dom.comboboxTrigger(page).first();
   await trigger.click();
   await page.waitForTimeout(400);
   // 按 code 子串原生点击可见 combobox-item
-  await page.evaluate((c: string) => {
-    const items = Array.from(document.querySelectorAll('[data-slot="combobox-item"]'));
-    for (const it of items) {
-      const r = it.getBoundingClientRect();
-      if (r.width <= 0 || r.height <= 0) continue;
-      if ((it.textContent || '').includes(c)) { (it as HTMLElement).click(); return; }
-    }
-  }, code);
+  await dom.clickVisibleComboboxItem(page, code);
   await page.waitForTimeout(300);
 }
 
@@ -83,7 +76,7 @@ test.describe('F16 — period-close-wizard flux wizard DOM structure', () => {
   test('renders flux wizard steps + preCheck inline + reverse-close confirm', async ({ page }) => {
     test.setTimeout(150_000);
     await loginAndNavigate(page, WIZARD_ROUTE);
-    await expect(page.locator('text=期末结账向导').first()).toBeVisible({ timeout: 20_000 });
+    await expect(dom.textNode(page, '期末结账向导').first()).toBeVisible({ timeout: 20_000 });
 
     const period = await createTestPeriod(page);
 
@@ -93,7 +86,7 @@ test.describe('F16 — period-close-wizard flux wizard DOM structure', () => {
 
       // ── 2. 选期间 + 进入向导 → flux wizard 结构 ──
       await remountRoute(page, WIZARD_ROUTE);
-      await expect(page.locator('text=期末结账向导').first()).toBeVisible({ timeout: 20_000 });
+      await expect(dom.textNode(page, '期末结账向导').first()).toBeVisible({ timeout: 20_000 });
       await selectPeriod(page, period.code);
       // 进入向导（触发 periodData data-source）
       await page.getByRole('button', { name: /进入向导/ }).first().click().catch(() => {});
@@ -131,15 +124,15 @@ test.describe('F16 — period-close-wizard flux wizard DOM structure', () => {
         async () => (await page.textContent('body')) || '',
         { timeout: 20_000, message: 'reverse-close reason input label should render after navigating to step' },
       ).toContain('反结账原因');
-      const reasonInputCount = await page.locator('input[type="text"], input:not([type])').count().catch(() => 0);
+      const reasonInputCount = await dom.freeTextInputs(page).count().catch(() => 0);
       expect(reasonInputCount, 'reason input control should exist on the wizard page').toBeGreaterThan(0);
 
       // ── 4. 反结账 confirm dialog 二次确认（best-effort：依赖 closePeriod 成功使 reverseClose button 可见）──
       const reverseBtn = await page.getByRole('button', { name: /执行反结账/ }).count().catch(() => 0);
       if (reverseBtn > 0) {
         await page.getByRole('button', { name: /执行反结账/ }).first().click().catch(() => {});
-        const confirmDialog = page.locator('[data-slot="alert-dialog-content"]').first();
-        const dialogSurface = page.locator('[data-slot="dialog-surface"]').first();
+        const confirmDialog = dom.alertDialogContent(page).first();
+        const dialogSurface = dom.dialogSurface(page).first();
         await expect.poll(
           async () => (await confirmDialog.count()) + (await dialogSurface.count()),
           { timeout: 20_000, message: 'reverse-close confirm dialog should open' },
@@ -157,6 +150,7 @@ test.describe('F16 — period-close-wizard flux wizard DOM structure', () => {
 
 import { registeredCases, isCaseSkipped } from '../../flux/compat';
 import { makePwPage } from '../../flux/pw-page';
+import * as dom from '../../pages/SpecDom';
 
 // Host pages carry flux schema diagnostics (unknown-property collapsable /
 // onEvent / mode:"vertical" ...) logged as console.error by the strict
