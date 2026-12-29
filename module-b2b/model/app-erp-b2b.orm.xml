@@ -155,7 +155,7 @@
                 <to-one name="org" refEntityName="app.erp.md.dao.entity.ErpMdOrganization" tagSet="pub" i18n-en:displayName='Org'><join><on leftProp="orgId" rightProp="id"/></join></to-one>
             </relations>
             <unique-keys>
-                <unique-key name="UK_B2B_EDI_FORMAT_CODE_ORG" columns="code,orgId"/>
+                <unique-key name="UK_B2B_EDI_FORMAT_CODE_ORG" constraint="UK_B2B_EDI_FORMAT_CODE_ORG" columns="code,orgId"/>
             </unique-keys>
         </entity>
 
@@ -192,8 +192,8 @@
 
             </relations>
             <unique-keys>
-                <unique-key name="UK_EDI_DOC_FORMAT_BILL" columns="formatId,relatedBillType,relatedBillCode"/>
-                <unique-key name="UK_B2B_EDI_DOC_CODE_ORG" columns="code,orgId"/>
+                <unique-key name="UK_EDI_DOC_FORMAT_BILL" constraint="UK_EDI_DOC_FORMAT_BILL" columns="formatId,relatedBillType,relatedBillCode"/>
+                <unique-key name="UK_B2B_EDI_DOC_CODE_ORG" constraint="UK_B2B_EDI_DOC_CODE_ORG" columns="code,orgId"/>
             </unique-keys>
             <indexes>
                 <index name="IDX_B2B_EDI_DOC_FORMAT_ID" unique="false">
@@ -395,7 +395,7 @@
                 <to-one name="org" refEntityName="app.erp.md.dao.entity.ErpMdOrganization" tagSet="pub" i18n-en:displayName='Org'><join><on leftProp="orgId" rightProp="id"/></join></to-one>
             </relations>
             <unique-keys>
-                <unique-key name="UK_B2B_PARTNER_PROFILE_CODE_ORG" columns="code,orgId"/>
+                <unique-key name="UK_B2B_PARTNER_PROFILE_CODE_ORG" constraint="UK_B2B_PARTNER_PROFILE_CODE_ORG" columns="code,orgId"/>
             </unique-keys>
             <indexes>
                 <index name="IDX_B2B_PARTNER_PROFILE_ORG_STATUS" unique="false">
@@ -597,7 +597,7 @@
                 <to-one name="org" refEntityName="app.erp.md.dao.entity.ErpMdOrganization" tagSet="pub" i18n-en:displayName='Org'><join><on leftProp="orgId" rightProp="id"/></join></to-one>
             </relations>
             <unique-keys>
-                <unique-key name="UK_B2B_MFT_CERTIFICATE_SERIAL_NO" columns="serialNo"/>
+                <unique-key name="UK_B2B_MFT_CERTIFICATE_SERIAL_NO" constraint="UK_B2B_MFT_CERTIFICATE_SERIAL_NO" columns="serialNo"/>
             </unique-keys>
             <indexes>
                 <index name="IDX_B2B_MFT_CERTIFICATE_PARTNER_ID" unique="false">
