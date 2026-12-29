@@ -7,4 +7,6 @@
 
     <!-- 业务模块元数据诊断 BizModel：@BizQuery 暴露 listModules/getModule/checkDependencyIntegrity/listOptionalFeatures -->
     <bean id="app.erp.all.meta.ErpModuleMetaBizModel" ioc:type="@bean:id"/>
+    <!-- R2.3（plan 2717）：宿主侧回放 driver——recorder Bundle 的 RecordingBundlePlayer 装配（依赖运行时 BeanContainer beans） -->
+    <bean id="app.erp.all.replay.ReplayDriverBizModel" ioc:type="@bean:id"/>
 </beans>
