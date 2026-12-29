@@ -79,3 +79,7 @@ verify: [coverage-rerun, coverage-check, annotations-rerun, annotations-selftest
 | `node tools/check-feature-registry.mjs` | 0 | `OK (20 registry file(s))` |
 | `node tools/check-feat-annotations.mjs` | 0 | `OK (19 模块，75 个 featId 标注)` |
 | 确定性：coverage 重跑两次 diff | — | `diff` 为空（生成物逐字节一致） |
+
+## Closure
+
+- accepted #audit-wi14-1 findings=none: 独立闭审人 audit-wi14（非起草评审/非执行人）对 erp commit e66854b73c0348227fcd0d7169e0857fb4b814aa 逐项实测：写集 6 文件整文件归属、无并行脏面混入（worktree 并行脏文件均在提交外）；两文件 docs/testing→docs/generated 先存编辑核实为纯路径改名且提交体已登记来源，docs/testing 两 tracked-deleted 旧路径文件未进提交。MODULE_DIRS 实读 19 键、15 新路径逐一 ls 实存、common 未加。独立复跑全绿（闭审人环境实测 2026-12-30）：coverage exit 0、--check exit 0（逐字节一致）、两 --self-test exit 0（9/7 fault classes）、feature-registry exit 0（20 registry files）、feat-annotations exit 0（19 模块 75 标注）；summary {modules:19, features:128, full:20, impl-only:0, test-only:103, none:5}，gaps 5 条与预期一致；128 公式核实（20 表 135 登记行实数 − common 5 − sal 2 行 deprecated 实读 yaml:48/54）；重跑两次 diff 为空（确定性）。owner doc 前后版本 diff 核实仅改扫描面/矩阵/边界表述（§1-§5 规范语义未动）；计划 verify 六键与实际命令一一对应、验收标准 1-5 逐条满足；gaps 抽验 2 条（CT-TEMPLATE-004、INV-NEGATIVE_STOCK-009）登记行实存、xbiz 无 feat 标注、test-index 0 归属。ownership=whole-files。
