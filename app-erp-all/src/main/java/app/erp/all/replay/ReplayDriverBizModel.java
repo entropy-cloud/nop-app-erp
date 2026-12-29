@@ -96,6 +96,26 @@ public class ReplayDriverBizModel {
         return io.nop.core.lang.json.JsonTool.serialize(out, true);
     }
 
+    /**
+     * R2.3（plan 2717）：fresh-but-seeded 清空——业务表行清空 + 序列游标回拨到 1
+     * （仅匹配该表名的 nop_sys_sequence 行；种子行本身保留），并清序列缓存。
+     */
+    @BizQuery
+    public String clearEntity(@Name("entity") String entity) {
+        IEntityModel model = ormSessionFactory.getOrmModel().getEntityModel(entity);
+        if (model == null)
+            throw new IllegalStateException("unknown entity: " + entity);
+        try (Connection conn = dataSource.getConnection(); Statement st = conn.createStatement()) {
+            int deleted = st.executeUpdate("DELETE FROM " + model.getTableName());
+            String table = model.getTableName().toLowerCase();
+            int reset = st.executeUpdate("UPDATE nop_sys_sequence SET NEXT_VALUE=1 WHERE LOWER(SEQ_NAME) LIKE '%" + table + "%'");
+            clearSequenceCache();
+            return "deleted=" + deleted + ",seqReset=" + reset;
+        } catch (SQLException e) {
+            throw new IllegalStateException("clearEntity failed: " + entity, e);
+        }
+    }
+
     private void clearSequenceCache() {
         if (sequenceGenerator instanceof io.nop.sys.dao.seq.SysSequenceGenerator gen)
             gen.clearCache();
