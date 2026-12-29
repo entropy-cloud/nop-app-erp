@@ -129,7 +129,7 @@
                 <to-many name="lines" refEntityName="app.erp.pur.dao.entity.ErpPurRequisitionLine" tagSet="pub,cascade-delete,insertable,updatable" i18n-en:displayName='Lines' ext:estRows="30"><join><on leftProp="id" rightProp="requisitionId"/></join></to-many>
             </relations>
             <unique-keys>
-                <unique-key name="UK_PUR_REQUISITION_CODE_ORG" columns="code,orgId"/>
+                <unique-key name="UK_PUR_REQUISITION_CODE_ORG" constraint="UK_PUR_REQUISITION_CODE_ORG" columns="code,orgId"/>
             </unique-keys>
             <indexes>
                 <index name="IDX_PUR_REQUISITION_ORG_DOC_STATUS" unique="false">
@@ -227,7 +227,7 @@
                 <to-many name="quotations" refEntityName="app.erp.pur.dao.entity.ErpPurQuotation" tagSet="pub,cascade-delete,insertable,updatable" i18n-en:displayName='Quotations' ext:estRows="10"><join><on leftProp="id" rightProp="rfqId"/></join></to-many>
             </relations>
             <unique-keys>
-                <unique-key name="UK_PUR_RFQ_CODE_ORG" columns="code,orgId"/>
+                <unique-key name="UK_PUR_RFQ_CODE_ORG" constraint="UK_PUR_RFQ_CODE_ORG" columns="code,orgId"/>
             </unique-keys>
             <indexes>
                 <index name="IDX_PUR_RFQ_ORG_DOC_STATUS" unique="false">
@@ -317,7 +317,7 @@
                 <to-many name="lines" refEntityName="app.erp.pur.dao.entity.ErpPurQuotationLine" tagSet="pub,cascade-delete,insertable,updatable" i18n-en:displayName='Lines' ext:estRows="30"><join><on leftProp="id" rightProp="quotationId"/></join></to-many>
             </relations>
             <unique-keys>
-                <unique-key name="UK_PUR_QUOTATION_CODE_ORG" columns="code,orgId"/>
+                <unique-key name="UK_PUR_QUOTATION_CODE_ORG" constraint="UK_PUR_QUOTATION_CODE_ORG" columns="code,orgId"/>
             </unique-keys>
             <indexes>
                 <index name="IDX_PUR_QUOTATION_ORG_DOC_STATUS" unique="false">
@@ -728,7 +728,7 @@
                 <to-many name="lines" refEntityName="app.erp.pur.dao.entity.ErpPurReceiveLine" tagSet="pub,cascade-delete,insertable,updatable" i18n-en:displayName='Lines' ext:estRows="30"><join><on leftProp="id" rightProp="receiveId"/></join></to-many>
             </relations>
             <unique-keys>
-                <unique-key name="UK_PUR_RECEIVE_CODE_ORG" columns="code,orgId"/>
+                <unique-key name="UK_PUR_RECEIVE_CODE_ORG" constraint="UK_PUR_RECEIVE_CODE_ORG" columns="code,orgId"/>
             </unique-keys>
             <indexes>
                 <index name="IDX_PUR_RECEIVE_ORG_DOC_STATUS" unique="false">
@@ -855,7 +855,7 @@
                 <to-many name="lines" refEntityName="app.erp.pur.dao.entity.ErpPurInvoiceLine" tagSet="pub,cascade-delete,insertable,updatable" i18n-en:displayName='Lines' ext:estRows="30"><join><on leftProp="id" rightProp="invoiceId"/></join></to-many>
             </relations>
             <unique-keys>
-                <unique-key name="UK_PUR_INVOICE_CODE_ORG" columns="code,orgId"/>
+                <unique-key name="UK_PUR_INVOICE_CODE_ORG" constraint="UK_PUR_INVOICE_CODE_ORG" columns="code,orgId"/>
             </unique-keys>
             <indexes>
                 <index name="IDX_PUR_INVOICE_ORG_DOC_STATUS" unique="false">
@@ -967,7 +967,7 @@
                 <to-many name="lines" refEntityName="app.erp.pur.dao.entity.ErpPurPaymentLine" tagSet="pub,cascade-delete,insertable,updatable" i18n-en:displayName='Lines' ext:estRows="10"><join><on leftProp="id" rightProp="paymentId"/></join></to-many>
             </relations>
             <unique-keys>
-                <unique-key name="UK_PUR_PAYMENT_CODE_ORG" columns="code,orgId"/>
+                <unique-key name="UK_PUR_PAYMENT_CODE_ORG" constraint="UK_PUR_PAYMENT_CODE_ORG" columns="code,orgId"/>
             </unique-keys>
             <indexes>
                 <index name="IDX_PUR_PAYMENT_ORG_DOC_STATUS" unique="false">
@@ -1070,7 +1070,7 @@
                 <to-many name="lines" refEntityName="app.erp.pur.dao.entity.ErpPurReturnLine" tagSet="pub,cascade-delete,insertable,updatable" i18n-en:displayName='Lines' ext:estRows="30"><join><on leftProp="id" rightProp="returnId"/></join></to-many>
             </relations>
             <unique-keys>
-                <unique-key name="UK_PUR_RETURN_CODE_ORG" columns="code,orgId"/>
+                <unique-key name="UK_PUR_RETURN_CODE_ORG" constraint="UK_PUR_RETURN_CODE_ORG" columns="code,orgId"/>
             </unique-keys>
             <indexes>
                 <index name="IDX_PUR_RETURN_ORG_DOC_STATUS" unique="false">

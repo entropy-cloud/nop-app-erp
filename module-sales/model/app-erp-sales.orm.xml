@@ -146,7 +146,7 @@
                 </to-many>
             </relations>
             <unique-keys>
-                <unique-key name="UK_SAL_QUOTATION_CODE_ORG" columns="code,orgId"/>
+                <unique-key name="UK_SAL_QUOTATION_CODE_ORG" constraint="UK_SAL_QUOTATION_CODE_ORG" columns="code,orgId"/>
             </unique-keys>
             <indexes>
                 <index name="IDX_SAL_QUOTATION_ORG_DOC_STATUS" unique="false">
@@ -264,7 +264,7 @@
                 <to-one name="org" refEntityName="app.erp.md.dao.entity.ErpMdOrganization" tagSet="pub" i18n-en:displayName='Org'><join><on leftProp="orgId" rightProp="id"/></join></to-one>
             </relations>
             <unique-keys>
-                <unique-key name="UK_SAL_CONTRACT_CODE_ORG" columns="code,orgId"/>
+                <unique-key name="UK_SAL_CONTRACT_CODE_ORG" constraint="UK_SAL_CONTRACT_CODE_ORG" columns="code,orgId"/>
             </unique-keys>
             <indexes>
                 <index name="IDX_SAL_CONTRACT_ORG_DOC_STATUS" unique="false">
@@ -350,7 +350,7 @@
                 <to-one name="contract" refEntityName="app.erp.sal.dao.entity.ErpSalContract" tagSet="pub" i18n-en:displayName='Contract'><join><on leftProp="contractId" rightProp="id"/></join></to-one>
             </relations>
             <unique-keys>
-                <unique-key name="UK_SAL_ORDER_CODE_ORG" columns="code,orgId"/>
+                <unique-key name="UK_SAL_ORDER_CODE_ORG" constraint="UK_SAL_ORDER_CODE_ORG" columns="code,orgId"/>
             </unique-keys>
             <indexes>
                 <index name="IDX_SAL_ORDER_ORG_DOC_STATUS" unique="false">
@@ -522,7 +522,7 @@
                 </to-many>
             </relations>
             <unique-keys>
-                <unique-key name="UK_SAL_DELIVERY_CODE_ORG" columns="code,orgId"/>
+                <unique-key name="UK_SAL_DELIVERY_CODE_ORG" constraint="UK_SAL_DELIVERY_CODE_ORG" columns="code,orgId"/>
             </unique-keys>
             <indexes>
                 <index name="IDX_SAL_DELIVERY_ORG_DOC_STATUS" unique="false">
@@ -668,7 +668,7 @@
                 </to-many>
             </relations>
             <unique-keys>
-                <unique-key name="UK_SAL_INVOICE_CODE_ORG" columns="code,orgId"/>
+                <unique-key name="UK_SAL_INVOICE_CODE_ORG" constraint="UK_SAL_INVOICE_CODE_ORG" columns="code,orgId"/>
             </unique-keys>
             <indexes>
                 <index name="IDX_SAL_INVOICE_ORG_DOC_STATUS" unique="false">
@@ -798,7 +798,7 @@
                 </to-many>
             </relations>
             <unique-keys>
-                <unique-key name="UK_SAL_RECEIPT_CODE_ORG" columns="code,orgId"/>
+                <unique-key name="UK_SAL_RECEIPT_CODE_ORG" constraint="UK_SAL_RECEIPT_CODE_ORG" columns="code,orgId"/>
             </unique-keys>
             <indexes>
                 <index name="IDX_SAL_RECEIPT_ORG_DOC_STATUS" unique="false">
@@ -924,7 +924,7 @@
                 </to-many>
             </relations>
             <unique-keys>
-                <unique-key name="UK_SAL_RETURN_CODE_ORG" columns="code,orgId"/>
+                <unique-key name="UK_SAL_RETURN_CODE_ORG" constraint="UK_SAL_RETURN_CODE_ORG" columns="code,orgId"/>
             </unique-keys>
             <indexes>
                 <index name="IDX_SAL_RETURN_ORG_DOC_STATUS" unique="false">
@@ -1051,7 +1051,7 @@
                 </to-many>
             </relations>
             <unique-keys>
-                <unique-key name="UK_SAL_PRICE_LIST_CODE" columns="code"/>
+                <unique-key name="UK_SAL_PRICE_LIST_CODE" constraint="UK_SAL_PRICE_LIST_CODE" columns="code"/>
             </unique-keys>
             <indexes>
                 <index name="IDX_SAL_PRICE_LIST_PARTNER_ID" unique="false">
@@ -1175,7 +1175,7 @@
                 </to-one>
             </relations>
             <unique-keys>
-                <unique-key name="UK_SAL_PRICING_RULE_CODE" columns="ruleCode"/>
+                <unique-key name="UK_SAL_PRICING_RULE_CODE" constraint="UK_SAL_PRICING_RULE_CODE" columns="ruleCode"/>
             </unique-keys>
             <indexes>
                 <index name="IDX_SAL_PRICING_RULE_RULE_TYPE" unique="false">
