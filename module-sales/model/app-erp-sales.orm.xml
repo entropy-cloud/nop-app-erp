@@ -132,6 +132,7 @@
                 <column name="updatedBy" code="UPDATED_BY" displayName="修改人" propId="20" domain="updatedBy" stdSqlType="VARCHAR" precision="50" mandatory="true" i18n-en:displayName='Updated By' />
                 <column name="updateTime" code="UPDATE_TIME" displayName="修改时间" propId="21" domain="updateTime" stdSqlType="TIMESTAMP" stdDataType="timestamp" mandatory="true" i18n-en:displayName='Update Time' />
                 <column name="remark" code="REMARK" displayName="备注" propId="22" domain="remark" stdSqlType="VARCHAR" precision="1000" i18n-en:displayName='Remark' />
+                <column name="posted" displayName="已过账" stdSqlType="BOOLEAN" defaultValue="false" code="POSTED" propId="202" stdDataType="boolean" i18n-en:displayName='Posted' />
             </columns>
             <relations>
                 <to-one name="customer" refEntityName="app.erp.md.dao.entity.ErpMdPartner" tagSet="pub" i18n-en:displayName='Customer'>
@@ -253,6 +254,7 @@
                 <column name="updatedBy" code="UPDATED_BY" displayName="修改人" propId="21" domain="updatedBy" stdSqlType="VARCHAR" precision="50" mandatory="true" i18n-en:displayName='Updated By' />
                 <column name="updateTime" code="UPDATE_TIME" displayName="修改时间" propId="22" domain="updateTime" stdSqlType="TIMESTAMP" stdDataType="timestamp" mandatory="true" i18n-en:displayName='Update Time' />
                 <column name="remark" code="REMARK" displayName="备注" propId="23" domain="remark" stdSqlType="VARCHAR" precision="1000" i18n-en:displayName='Remark' />
+                <column name="posted" displayName="已过账" stdSqlType="BOOLEAN" defaultValue="false" code="POSTED" propId="202" stdDataType="boolean" i18n-en:displayName='Posted' />
             </columns>
             <relations>
                 <to-one name="customer" refEntityName="app.erp.md.dao.entity.ErpMdPartner" tagSet="pub" i18n-en:displayName='Customer'>
@@ -1327,8 +1329,8 @@
                 <column name="contractId" code="CONTRACT_ID" stdSqlType="BIGINT" stdDataType="string" i18n-en:displayName='Contract' />
                 <column name="lineNo" code="LINE_NO" stdSqlType="INTEGER" stdDataType="int" i18n-en:displayName='Line No' />
                 <column name="materialId" code="MATERIAL_ID" stdSqlType="BIGINT" stdDataType="string" i18n-en:displayName='Material' />
-                <column name="quantity" code="QUANTITY" stdSqlType="DECIMAL" precision="20" scale="4" stdDataType="decimal" i18n-en:displayName='Quantity' />
-                <column name="unitPrice" code="UNIT_PRICE" stdSqlType="DECIMAL" precision="20" scale="4" stdDataType="decimal" i18n-en:displayName='Unit Price' />
+                <column name="quantity" domain="quantity" code="QUANTITY" stdSqlType="DECIMAL" precision="20" scale="4" stdDataType="decimal" i18n-en:displayName='Quantity' />
+                <column name="unitPrice" domain="unitPrice" code="UNIT_PRICE" stdSqlType="DECIMAL" precision="20" scale="4" stdDataType="decimal" i18n-en:displayName='Unit Price' />
             </columns>
         </entity>
     </entities>

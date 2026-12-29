@@ -121,12 +121,15 @@
                 <column name="createTime" code="CREATE_TIME" displayName="创建时间" propId="16" domain="createTime" stdSqlType="TIMESTAMP" stdDataType="timestamp" mandatory="true" i18n-en:displayName='Create Time' />
                 <column name="updatedBy" code="UPDATED_BY" displayName="修改人" propId="17" domain="updatedBy" stdSqlType="VARCHAR" precision="50" mandatory="true" stdDataType="string" i18n-en:displayName='Updated By' />
                 <column name="updateTime" code="UPDATE_TIME" displayName="修改时间" propId="18" domain="updateTime" stdSqlType="TIMESTAMP" stdDataType="timestamp" mandatory="true" i18n-en:displayName='Update Time' />
+                <column name="posted" displayName="已过账" stdSqlType="BOOLEAN" defaultValue="false" code="POSTED" propId="19" stdDataType="boolean" i18n-en:displayName='Posted' />
+                <column name="currencyId" displayName="币种" stdSqlType="BIGINT" code="CURRENCY_ID" propId="20" stdDataType="string" i18n-en:displayName='Currency' />
             </columns>
             <relations>
                 <to-one name="org" refEntityName="app.erp.md.dao.entity.ErpMdOrganization" tagSet="pub" i18n-en:displayName='Org'><join><on leftProp="orgId" rightProp="id"/></join></to-one>
                 <to-one name="requester" refEntityName="app.erp.md.dao.entity.ErpMdEmployee" tagSet="pub" i18n-en:displayName='Requester'><join><on leftProp="requesterId" rightProp="id"/></join></to-one>
                 <to-one name="department" refEntityName="app.erp.md.dao.entity.ErpMdOrganization" tagSet="pub" i18n-en:displayName='Department'><join><on leftProp="departmentId" rightProp="id"/></join></to-one>
                 <to-many name="lines" refEntityName="app.erp.pur.dao.entity.ErpPurRequisitionLine" tagSet="pub,cascade-delete,insertable,updatable" i18n-en:displayName='Lines' ext:estRows="30"><join><on leftProp="id" rightProp="requisitionId"/></join></to-many>
+                <to-one name="currency" refEntityName="app.erp.md.dao.entity.ErpMdCurrency" tagSet="pub" i18n-en:displayName='Currency'><join><on leftProp="currencyId" rightProp="id"/></join></to-one>
             </relations>
             <unique-keys>
                 <unique-key name="UK_PUR_REQUISITION_CODE_ORG" constraint="UK_PUR_REQUISITION_CODE_ORG" columns="code,orgId"/>
@@ -219,12 +222,15 @@
                 <column name="createTime" code="CREATE_TIME" displayName="创建时间" propId="13" domain="createTime" stdSqlType="TIMESTAMP" stdDataType="timestamp" mandatory="true" i18n-en:displayName='Create Time' />
                 <column name="updatedBy" code="UPDATED_BY" displayName="修改人" propId="14" domain="updatedBy" stdSqlType="VARCHAR" precision="50" mandatory="true" stdDataType="string" i18n-en:displayName='Updated By' />
                 <column name="updateTime" code="UPDATE_TIME" displayName="修改时间" propId="15" domain="updateTime" stdSqlType="TIMESTAMP" stdDataType="timestamp" mandatory="true" i18n-en:displayName='Update Time' />
+                <column name="posted" displayName="已过账" stdSqlType="BOOLEAN" defaultValue="false" code="POSTED" propId="202" stdDataType="boolean" i18n-en:displayName='Posted' />
+                <column name="currencyId" displayName="币种" stdSqlType="BIGINT" code="CURRENCY_ID" propId="203" stdDataType="string" i18n-en:displayName='Currency' />
             </columns>
             <relations>
                 <to-one name="requisition" refEntityName="app.erp.pur.dao.entity.ErpPurRequisition" tagSet="pub" i18n-en:displayName='Requisition'><join><on leftProp="requisitionId" rightProp="id"/></join></to-one>
                 <to-one name="org" refEntityName="app.erp.md.dao.entity.ErpMdOrganization" tagSet="pub" i18n-en:displayName='Org'><join><on leftProp="orgId" rightProp="id"/></join></to-one>
                 <to-many name="lines" refEntityName="app.erp.pur.dao.entity.ErpPurRfqLine" tagSet="pub,cascade-delete,insertable,updatable" i18n-en:displayName='Lines' ext:estRows="30"><join><on leftProp="id" rightProp="rfqId"/></join></to-many>
                 <to-many name="quotations" refEntityName="app.erp.pur.dao.entity.ErpPurQuotation" tagSet="pub,cascade-delete,insertable,updatable" i18n-en:displayName='Quotations' ext:estRows="10"><join><on leftProp="id" rightProp="rfqId"/></join></to-many>
+                <to-one name="currency" refEntityName="app.erp.md.dao.entity.ErpMdCurrency" tagSet="pub" i18n-en:displayName='Currency'><join><on leftProp="currencyId" rightProp="id"/></join></to-one>
             </relations>
             <unique-keys>
                 <unique-key name="UK_PUR_RFQ_CODE_ORG" constraint="UK_PUR_RFQ_CODE_ORG" columns="code,orgId"/>
@@ -308,6 +314,7 @@
                 <column name="createTime" code="CREATE_TIME" displayName="创建时间" propId="18" domain="createTime" stdSqlType="TIMESTAMP" stdDataType="timestamp" mandatory="true" i18n-en:displayName='Create Time' />
                 <column name="updatedBy" code="UPDATED_BY" displayName="修改人" propId="19" domain="updatedBy" stdSqlType="VARCHAR" precision="50" mandatory="true" stdDataType="string" i18n-en:displayName='Updated By' />
                 <column name="updateTime" code="UPDATE_TIME" displayName="修改时间" propId="20" domain="updateTime" stdSqlType="TIMESTAMP" stdDataType="timestamp" mandatory="true" i18n-en:displayName='Update Time' />
+                <column name="posted" displayName="已过账" stdSqlType="BOOLEAN" defaultValue="false" code="POSTED" propId="202" stdDataType="boolean" i18n-en:displayName='Posted' />
             </columns>
             <relations>
                 <to-one name="rfq" refEntityName="app.erp.pur.dao.entity.ErpPurRfq" tagSet="pub" i18n-en:displayName='Rfq'><join><on leftProp="rfqId" rightProp="id"/></join></to-one>
@@ -1292,8 +1299,8 @@
                 <column name="contractId" code="CONTRACT_ID" stdSqlType="BIGINT" stdDataType="string" i18n-en:displayName='Contract' />
                 <column name="lineNo" code="LINE_NO" stdSqlType="INTEGER" stdDataType="int" i18n-en:displayName='Line No' />
                 <column name="materialId" code="MATERIAL_ID" stdSqlType="BIGINT" stdDataType="string" i18n-en:displayName='Material' />
-                <column name="quantity" code="QUANTITY" stdSqlType="DECIMAL" precision="20" scale="4" stdDataType="decimal" i18n-en:displayName='Quantity' />
-                <column name="unitPrice" code="UNIT_PRICE" stdSqlType="DECIMAL" precision="20" scale="4" stdDataType="decimal" i18n-en:displayName='Unit Price' />
+                <column name="quantity" domain="quantity" code="QUANTITY" stdSqlType="DECIMAL" precision="20" scale="4" stdDataType="decimal" i18n-en:displayName='Quantity' />
+                <column name="unitPrice" domain="unitPrice" code="UNIT_PRICE" stdSqlType="DECIMAL" precision="20" scale="4" stdDataType="decimal" i18n-en:displayName='Unit Price' />
             </columns>
         </entity>
     </entities>

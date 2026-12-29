@@ -174,6 +174,7 @@
                 <column name="updateTime" code="UPDATE_TIME" displayName="修改时间" propId="23" domain="updateTime" stdSqlType="TIMESTAMP" stdDataType="timestamp" mandatory="true" i18n-en:displayName='Update Time' />
                 <column name="originMoveId" displayName="上游移动单" stdSqlType="BIGINT" code="ORIGIN_MOVE_ID" propId="24" stdDataType="string" i18n-en:displayName='Origin Move' />
                 <column name="originReturnedMoveId" displayName="原退货移动单" stdSqlType="BIGINT" code="ORIGIN_RETURNED_MOVE_ID" propId="25" stdDataType="string" i18n-en:displayName='Origin Returned Move' />
+                <column name="currencyId" displayName="币种" stdSqlType="BIGINT" code="CURRENCY_ID" propId="26" stdDataType="string" i18n-en:displayName='Currency' />
             </columns>
             <relations>
                 <to-one name="sourceWarehouse" refEntityName="app.erp.md.dao.entity.ErpMdWarehouse" tagSet="pub" i18n-en:displayName='Source Warehouse'><join><on leftProp="sourceWarehouseId" rightProp="id"/></join></to-one>
@@ -184,6 +185,7 @@
                 <to-one name="originMove" refEntityName="app.erp.inv.dao.entity.ErpInvStockMove" tagSet="pub" i18n-en:displayName='Origin Move'><join><on leftProp="originMoveId" rightProp="id"/></join></to-one>
                 <to-one name="originReturnedMove" refEntityName="app.erp.inv.dao.entity.ErpInvStockMove" tagSet="pub" i18n-en:displayName='Origin Returned Move'><join><on leftProp="originReturnedMoveId" rightProp="id"/></join></to-one>
                 <to-many name="lines" refEntityName="app.erp.inv.dao.entity.ErpInvStockMoveLine" tagSet="pub,cascade-delete,insertable,updatable" i18n-en:displayName='Lines' ext:estRows="30"><join><on leftProp="id" rightProp="moveId"/></join></to-many>
+                <to-one name="currency" refEntityName="app.erp.md.dao.entity.ErpMdCurrency" tagSet="pub" i18n-en:displayName='Currency'><join><on leftProp="currencyId" rightProp="id"/></join></to-one>
             </relations>
             <unique-keys>
                 <unique-key name="UK_INV_STOCK_MOVE_CODE_ORG" constraint="UK_INV_STOCK_MOVE_CODE_ORG" columns="code,orgId"/>
@@ -619,6 +621,7 @@
                 <column name="createTime" code="CREATE_TIME" displayName="创建时间" propId="19" domain="createTime" stdSqlType="TIMESTAMP" stdDataType="timestamp" mandatory="true" i18n-en:displayName='Create Time' />
                 <column name="updatedBy" code="UPDATED_BY" displayName="修改人" propId="20" domain="updatedBy" stdSqlType="VARCHAR" precision="50" mandatory="true" stdDataType="string" i18n-en:displayName='Updated By' />
                 <column name="updateTime" code="UPDATE_TIME" displayName="修改时间" propId="21" domain="updateTime" stdSqlType="TIMESTAMP" stdDataType="timestamp" mandatory="true" i18n-en:displayName='Update Time' />
+                <column name="currencyId" displayName="币种" stdSqlType="BIGINT" code="CURRENCY_ID" propId="22" stdDataType="string" i18n-en:displayName='Currency' />
             </columns>
             <relations>
                 <to-one name="fromWarehouse" refEntityName="app.erp.md.dao.entity.ErpMdWarehouse" tagSet="pub" i18n-en:displayName='From Warehouse'><join><on leftProp="fromWarehouseId" rightProp="id"/></join></to-one>
@@ -626,6 +629,7 @@
                 <to-one name="inTransitWarehouse" refEntityName="app.erp.md.dao.entity.ErpMdWarehouse" tagSet="pub" i18n-en:displayName='In Transit Warehouse'><join><on leftProp="inTransitWarehouseId" rightProp="id"/></join></to-one>
                 <to-one name="org" refEntityName="app.erp.md.dao.entity.ErpMdOrganization" tagSet="pub" i18n-en:displayName='Org'><join><on leftProp="orgId" rightProp="id"/></join></to-one>
                 <to-many name="lines" refEntityName="app.erp.inv.dao.entity.ErpInvTransferOrderLine" tagSet="pub,cascade-delete,insertable,updatable" i18n-en:displayName='Lines' ext:estRows="30"><join><on leftProp="id" rightProp="transferId"/></join></to-many>
+                <to-one name="currency" refEntityName="app.erp.md.dao.entity.ErpMdCurrency" tagSet="pub" i18n-en:displayName='Currency'><join><on leftProp="currencyId" rightProp="id"/></join></to-one>
             </relations>
             <unique-keys>
                 <unique-key name="UK_INV_TRANSFER_ORDER_CODE_ORG" constraint="UK_INV_TRANSFER_ORDER_CODE_ORG" columns="code,orgId"/>
@@ -717,11 +721,13 @@
                 <column name="createTime" code="CREATE_TIME" displayName="创建时间" propId="16" domain="createTime" stdSqlType="TIMESTAMP" stdDataType="timestamp" mandatory="true" i18n-en:displayName='Create Time' />
                 <column name="updatedBy" code="UPDATED_BY" displayName="修改人" propId="17" domain="updatedBy" stdSqlType="VARCHAR" precision="50" mandatory="true" stdDataType="string" i18n-en:displayName='Updated By' />
                 <column name="updateTime" code="UPDATE_TIME" displayName="修改时间" propId="18" domain="updateTime" stdSqlType="TIMESTAMP" stdDataType="timestamp" mandatory="true" i18n-en:displayName='Update Time' />
+                <column name="currencyId" displayName="币种" stdSqlType="BIGINT" code="CURRENCY_ID" propId="19" stdDataType="string" i18n-en:displayName='Currency' />
             </columns>
             <relations>
                 <to-one name="warehouse" refEntityName="app.erp.md.dao.entity.ErpMdWarehouse" tagSet="pub" i18n-en:displayName='Warehouse'><join><on leftProp="warehouseId" rightProp="id"/></join></to-one>
                 <to-one name="org" refEntityName="app.erp.md.dao.entity.ErpMdOrganization" tagSet="pub" i18n-en:displayName='Org'><join><on leftProp="orgId" rightProp="id"/></join></to-one>
                 <to-many name="lines" refEntityName="app.erp.inv.dao.entity.ErpInvStockTakeLine" tagSet="pub,cascade-delete,insertable,updatable" i18n-en:displayName='Lines' ext:estRows="30"><join><on leftProp="id" rightProp="takeId"/></join></to-many>
+                <to-one name="currency" refEntityName="app.erp.md.dao.entity.ErpMdCurrency" tagSet="pub" i18n-en:displayName='Currency'><join><on leftProp="currencyId" rightProp="id"/></join></to-one>
             </relations>
             <unique-keys>
                 <unique-key name="UK_INV_STOCK_TAKE_CODE_ORG" constraint="UK_INV_STOCK_TAKE_CODE_ORG" columns="code,orgId"/>
@@ -814,12 +820,15 @@
                 <column name="createTime" code="CREATE_TIME" displayName="创建时间" propId="14" domain="createTime" stdSqlType="TIMESTAMP" stdDataType="timestamp" mandatory="true" i18n-en:displayName='Create Time' />
                 <column name="updatedBy" code="UPDATED_BY" displayName="修改人" propId="15" domain="updatedBy" stdSqlType="VARCHAR" precision="50" mandatory="true" stdDataType="string" i18n-en:displayName='Updated By' />
                 <column name="updateTime" code="UPDATE_TIME" displayName="修改时间" propId="16" domain="updateTime" stdSqlType="TIMESTAMP" stdDataType="timestamp" mandatory="true" i18n-en:displayName='Update Time' />
+                <column name="posted" displayName="已过账" stdSqlType="BOOLEAN" defaultValue="false" code="POSTED" propId="17" stdDataType="boolean" i18n-en:displayName='Posted' />
+                <column name="currencyId" displayName="币种" stdSqlType="BIGINT" code="CURRENCY_ID" propId="18" stdDataType="string" i18n-en:displayName='Currency' />
             </columns>
             <relations>
                 <to-one name="warehouse" refEntityName="app.erp.md.dao.entity.ErpMdWarehouse" tagSet="pub" i18n-en:displayName='Warehouse'><join><on leftProp="warehouseId" rightProp="id"/></join></to-one>
                 <to-one name="org" refEntityName="app.erp.md.dao.entity.ErpMdOrganization" tagSet="pub" i18n-en:displayName='Org'><join><on leftProp="orgId" rightProp="id"/></join></to-one>
                 <to-one name="picker" refEntityName="app.erp.md.dao.entity.ErpMdEmployee" tagSet="pub" i18n-en:displayName='Picker'><join><on leftProp="pickerId" rightProp="id"/></join></to-one>
                 <to-many name="lines" refEntityName="app.erp.inv.dao.entity.ErpInvPickingOrderLine" tagSet="pub,cascade-delete,insertable,updatable" i18n-en:displayName='Lines' ext:estRows="30"><join><on leftProp="id" rightProp="pickingId"/></join></to-many>
+                <to-one name="currency" refEntityName="app.erp.md.dao.entity.ErpMdCurrency" tagSet="pub" i18n-en:displayName='Currency'><join><on leftProp="currencyId" rightProp="id"/></join></to-one>
             </relations>
             <unique-keys>
                 <unique-key name="UK_INV_PICKING_ORDER_CODE_ORG" constraint="UK_INV_PICKING_ORDER_CODE_ORG" columns="code,orgId"/>

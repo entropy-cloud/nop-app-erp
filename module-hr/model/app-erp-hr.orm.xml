@@ -452,12 +452,15 @@
                 <column name="updatedBy" code="UPDATED_BY" displayName="修改人" propId="24" domain="updatedBy" stdSqlType="VARCHAR" precision="50" mandatory="true" stdDataType="string" i18n-en:displayName='Updated By' />
                 <column name="updateTime" code="UPDATE_TIME" displayName="修改时间" propId="25" domain="updateTime" stdSqlType="TIMESTAMP" stdDataType="timestamp" mandatory="true" i18n-en:displayName='Update Time' />
                 <column name="businessDate" displayName="业务日期" stdSqlType="DATE" mandatory="true" code="BUSINESS_DATE" propId="26" tagSet="clock" i18n-en:displayName='Business Date' />
+                <column name="posted" displayName="已过账" stdSqlType="BOOLEAN" defaultValue="false" code="POSTED" propId="27" stdDataType="boolean" i18n-en:displayName='Posted' />
+                <column name="currencyId" displayName="币种" stdSqlType="BIGINT" code="CURRENCY_ID" propId="28" stdDataType="string" i18n-en:displayName='Currency' />
             </columns>
             <relations>
                 <to-one name="employee" refEntityName="app.erp.hr.dao.entity.ErpHrEmployee" tagSet="pub" i18n-en:displayName='Employee'><join><on leftProp="employeeId" rightProp="id"/></join></to-one>
                 <to-one name="salaryCurrency" refEntityName="app.erp.md.dao.entity.ErpMdCurrency" tagSet="pub" i18n-en:displayName='Salary Currency'><join><on leftProp="salaryCurrencyId" rightProp="id"/></join></to-one>
 
                 <to-one name="org" refEntityName="app.erp.md.dao.entity.ErpMdOrganization" tagSet="pub" i18n-en:displayName='Org'><join><on leftProp="orgId" rightProp="id"/></join></to-one>
+                <to-one name="currency" refEntityName="app.erp.md.dao.entity.ErpMdCurrency" tagSet="pub" i18n-en:displayName='Currency'><join><on leftProp="currencyId" rightProp="id"/></join></to-one>
             </relations>
             <unique-keys>
                 <unique-key name="UK_HR_EMPLOYMENT_CONTRACT_CODE_ORG" constraint="UK_HR_EMPLOYMENT_CONTRACT_CODE_ORG" columns="code,orgId"/>
@@ -763,11 +766,13 @@
                 <column name="businessDate" displayName="业务日期" stdSqlType="DATE" mandatory="true" code="BUSINESS_DATE" propId="92" tagSet="clock" i18n-en:displayName='Business Date' />
                 <column name="posted" displayName="已过账" stdSqlType="BOOLEAN" defaultValue="false" code="POSTED" propId="93" stdDataType="boolean" i18n-en:displayName='Posted'  ui:show="R"/>
                 <column name="nopFlowId" displayName="工作流实例" stdSqlType="VARCHAR" precision="32" code="NOP_FLOW_ID" propId="94" stdDataType="string" ui:show="R" i18n-en:displayName='Workflow Flow Id' tagSet="var" />
+                <column name="currencyId" displayName="币种" stdSqlType="BIGINT" code="CURRENCY_ID" propId="95" stdDataType="string" i18n-en:displayName='Currency' />
             </columns>
             <relations>
                 <to-one name="employee" refEntityName="app.erp.hr.dao.entity.ErpHrEmployee" tagSet="pub" i18n-en:displayName='Employee'><join><on leftProp="employeeId" rightProp="id"/></join></to-one>
                 <to-one name="org" refEntityName="app.erp.md.dao.entity.ErpMdOrganization" tagSet="pub" i18n-en:displayName='Org'><join><on leftProp="orgId" rightProp="id"/></join></to-one>
                 <to-one name="bankFile" refEntityName="app.erp.hr.dao.entity.ErpHrPayrollBankFile" tagSet="pub" i18n-en:displayName='Bank File'><join><on leftProp="bankFileId" rightProp="id"/></join></to-one>
+                <to-one name="currency" refEntityName="app.erp.md.dao.entity.ErpMdCurrency" tagSet="pub" i18n-en:displayName='Currency'><join><on leftProp="currencyId" rightProp="id"/></join></to-one>
             </relations>
             <indexes>
                 <index name="IDX_HR_SALARY_ORG_APPROVE_STATUS" unique="false">

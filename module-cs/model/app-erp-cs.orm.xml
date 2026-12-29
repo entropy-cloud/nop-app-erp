@@ -200,6 +200,8 @@
                 <column name="lastEscalationLevel" displayName="最近升级级别" stdSqlType="INTEGER" code="LAST_ESCALATION_LEVEL" propId="203" stdDataType="int" i18n-en:displayName='Last Escalation Level' />
                 <column name="escalationCount" displayName="升级通知次数" stdSqlType="INTEGER" code="ESCALATION_COUNT" propId="204" stdDataType="int" i18n-en:displayName='Escalation Count' />
                 <column name="lastEscalationAt" displayName="最近升级时间" tagSet="clock" stdSqlType="TIMESTAMP" code="LAST_ESCALATION_AT" propId="205" i18n-en:displayName='Last Escalation At' />
+                <column name="posted" displayName="已过账" stdSqlType="BOOLEAN" defaultValue="false" code="POSTED" propId="206" stdDataType="boolean" i18n-en:displayName='Posted' />
+                <column name="currencyId" displayName="币种" stdSqlType="BIGINT" code="CURRENCY_ID" propId="207" stdDataType="string" i18n-en:displayName='Currency' />
             </columns>
             <relations>
                 <to-one name="customer" refEntityName="app.erp.md.dao.entity.ErpMdPartner" tagSet="pub" i18n-en:displayName='Customer'><join><on leftProp="customerId" rightProp="id"/></join></to-one>
@@ -209,6 +211,7 @@
                 <to-one name="org" refEntityName="app.erp.md.dao.entity.ErpMdOrganization" tagSet="pub" i18n-en:displayName='Org'><join><on leftProp="orgId" rightProp="id"/></join></to-one>
                 <to-one name="catalogItem" refEntityName="app.erp.cs.dao.entity.ErpCsServiceCatalogItem" tagSet="pub" i18n-en:displayName='Catalog Item'><join><on leftProp="catalogItemId" rightProp="id"/></join></to-one>
                 <to-many name="actions" refEntityName="app.erp.cs.dao.entity.ErpCsTicketAction" tagSet="pub,cascade-delete,insertable,updatable" i18n-en:displayName='Actions' ext:estRows="20"><join><on leftProp="id" rightProp="ticketId"/></join></to-many>
+                <to-one name="currency" refEntityName="app.erp.md.dao.entity.ErpMdCurrency" tagSet="pub" i18n-en:displayName='Currency'><join><on leftProp="currencyId" rightProp="id"/></join></to-one>
             </relations>
             <unique-keys>
                 <unique-key name="UK_CS_TICKET_CODE_ORG" constraint="UK_CS_TICKET_CODE_ORG" columns="code,orgId"/>
@@ -591,6 +594,8 @@
                 <column name="updatedBy" code="UPDATED_BY" displayName="修改人" propId="17" domain="updatedBy" stdSqlType="VARCHAR" precision="50" mandatory="true" stdDataType="string" i18n-en:displayName='Updated By' />
                 <column name="updateTime" code="UPDATE_TIME" displayName="修改时间" propId="18" domain="updateTime" stdSqlType="TIMESTAMP" stdDataType="timestamp" mandatory="true" i18n-en:displayName='Update Time' />
                 <column name="businessDate" displayName="业务日期" stdSqlType="DATE" mandatory="true" code="BUSINESS_DATE" propId="19" tagSet="clock" i18n-en:displayName='Business Date' />
+                <column name="posted" displayName="已过账" stdSqlType="BOOLEAN" defaultValue="false" code="POSTED" propId="20" stdDataType="boolean" i18n-en:displayName='Posted' />
+                <column name="currencyId" displayName="币种" stdSqlType="BIGINT" code="CURRENCY_ID" propId="21" stdDataType="string" i18n-en:displayName='Currency' />
             </columns>
             <relations>
                 <to-one name="partner" refEntityName="app.erp.md.dao.entity.ErpMdPartner" tagSet="pub" i18n-en:displayName='Partner'><join><on leftProp="partnerId" rightProp="id"/></join></to-one>
@@ -598,6 +603,7 @@
                     <join><on leftProp="orgId" rightProp="id"/></join>
                 </to-one>
 
+                <to-one name="currency" refEntityName="app.erp.md.dao.entity.ErpMdCurrency" tagSet="pub" i18n-en:displayName='Currency'><join><on leftProp="currencyId" rightProp="id"/></join></to-one>
             </relations>
             <unique-keys>
                 <unique-key name="UK_CS_CONTRACT_CODE_ORG" constraint="UK_CS_CONTRACT_CODE_ORG" columns="code,orgId"/>

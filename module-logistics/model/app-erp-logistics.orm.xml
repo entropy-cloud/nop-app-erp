@@ -215,6 +215,7 @@
                 <column name="updateTime" code="UPDATE_TIME" displayName="修改时间" propId="39" domain="updateTime" stdSqlType="TIMESTAMP" stdDataType="timestamp" mandatory="true" i18n-en:displayName='Update Time' />
                 <column name="businessDate" displayName="业务日期" stdSqlType="DATE" mandatory="true" code="BUSINESS_DATE" propId="40" tagSet="clock" i18n-en:displayName='Business Date' />
                 <column name="posted" displayName="已过账" stdSqlType="BOOLEAN" defaultValue="false" code="POSTED" propId="41" stdDataType="boolean" i18n-en:displayName='Posted'  ui:show="R"/>
+                <column name="currencyId" displayName="币种" stdSqlType="BIGINT" code="CURRENCY_ID" propId="42" stdDataType="string" i18n-en:displayName='Currency' />
             </columns>
             <relations>
                 <to-one name="carrier" refEntityName="app.erp.log.dao.entity.ErpLogCarrier" tagSet="pub" i18n-en:displayName='Carrier'><join><on leftProp="carrierId" rightProp="id"/></join></to-one>
@@ -227,6 +228,7 @@
                 <to-one name="freightCurrency" refEntityName="app.erp.md.dao.entity.ErpMdCurrency" tagSet="pub">
                     <join><on leftProp="freightCurrencyId" rightProp="id"/></join>
                 </to-one>
+                <to-one name="currency" refEntityName="app.erp.md.dao.entity.ErpMdCurrency" tagSet="pub" i18n-en:displayName='Currency'><join><on leftProp="currencyId" rightProp="id"/></join></to-one>
             </relations>
             <unique-keys>
                 <unique-key name="UK_LOG_SHIPMENT_CODE_ORG" constraint="UK_LOG_SHIPMENT_CODE_ORG" columns="code,orgId"/>
