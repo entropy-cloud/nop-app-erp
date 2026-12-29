@@ -48,6 +48,7 @@ public class ReplayDriverBizModel {
     IOrmSessionFactory ormSessionFactory;
 
     @Inject
+    @jakarta.inject.Named("nopDataSource")
     DataSource dataSource;
 
     @Inject
