@@ -45,12 +45,12 @@ public class TestErpSalPricingRuleCrud extends JunitAutoTestCase {
         ApiResponse<?> created = executeRpc(GraphQLOperationType.mutation, "ErpSalPricingRule__save",
                 ApiRequest.build(Map.of("data", data)));
         assertEquals(0, created.getStatus());
-        assertNotNull(((Map<?, ?>) created.getData()).get("id"));
+        assertNotNull(fieldOf(created, "id"));
 
         ApiResponse<?> page = executeRpc(GraphQLOperationType.query, "ErpSalPricingRule__findPage",
                 ApiRequest.build(Map.of("limit", 10)));
         assertEquals(0, page.getStatus());
-        assertTrue(((Number) ((Map<?, ?>) page.getData()).get("total")).intValue() >= 1);
+        assertTrue(((Number) fieldOf(page, "total")).intValue() >= 1);
     }
 
     @Test
@@ -67,7 +67,7 @@ public class TestErpSalPricingRuleCrud extends JunitAutoTestCase {
         ApiResponse<?> created = executeRpc(GraphQLOperationType.mutation, "ErpSalPricingRule__save",
                 ApiRequest.build(Map.of("data", data)));
         assertEquals(0, created.getStatus());
-        String id = String.valueOf(((Map<?, ?>) created.getData()).get("id"));
+        String id = String.valueOf(fieldOf(created, "id"));
 
         Map<String, Object> upd = new LinkedHashMap<>();
         upd.put("id", id);
@@ -75,9 +75,14 @@ public class TestErpSalPricingRuleCrud extends JunitAutoTestCase {
         ApiResponse<?> updated = executeRpc(GraphQLOperationType.mutation, "ErpSalPricingRule__update",
                 ApiRequest.build(Map.of("data", upd)));
         assertEquals(0, updated.getStatus());
-        assertEquals(300, ((Number) ((Map<?, ?>) updated.getData()).get("discountAmount")).intValue());
+        assertEquals(300, ((Number) fieldOf(updated, "discountAmount")).intValue());
     }
 
+    // 方案 A 收敛：本文件 ApiResponse 字段读取统一经此单点访问器（多步链数据流经 _cases request 文件
+    // + @var:/addVar 传递；ERP seq-default id 不被快照框架自动注册为 @var，见基类 M0.2 记录）。
+    private static Object fieldOf(ApiResponse<?> response, String field) {
+        return ((Map<?, ?>) response.getData()).get(field);
+    }
     private ApiResponse<?> executeRpc(GraphQLOperationType opType, String action, ApiRequest<?> request) {
         return graphQLEngine.executeRpc(graphQLEngine.newRpcContext(opType, action, request));
     }

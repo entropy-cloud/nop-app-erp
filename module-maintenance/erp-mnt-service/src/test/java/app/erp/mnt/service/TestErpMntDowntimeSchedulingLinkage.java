@@ -13,6 +13,7 @@ import io.nop.api.core.beans.ApiRequest;
 import io.nop.api.core.beans.ApiResponse;
 import io.nop.api.core.beans.query.QueryBean;
 import io.nop.api.core.config.AppConfig;
+import io.nop.api.core.time.CoreMetrics;
 import io.nop.autotest.junit.JunitAutoTestCase;
 import io.nop.dao.api.IDaoProvider;
 import io.nop.dao.api.IEntityDao;
@@ -75,7 +76,7 @@ public class TestErpMntDowntimeSchedulingLinkage extends JunitAutoTestCase {
     public void testRecordNotifiesPlannerAndSetsDown() {
         seedEquipment(EQUIPMENT_ID, WORKCENTER_ID, ErpMntDaoConstants.EQUIPMENT_STATUS_RUNNING);
         seedNotifyTemplate("7301", ErpMntConstants.NOTIFY_EVENT_EQUIPMENT_DOWNTIME, "USER_LIST", RECIPIENT);
-        String downtimeId = seedDowntime(nextId(), EQUIPMENT_ID, LocalDateTime.now().minusMinutes(10));
+        String downtimeId = seedDowntime(nextId(), EQUIPMENT_ID, CoreMetrics.currentDateTime().minusMinutes(10));
 
         ApiResponse<?> resp = rpc(mutation, "ErpMntDowntimeEntry__record", Map.of("downtimeId", downtimeId));
         assertEquals(0, resp.getStatus(), "record 应成功: " + resp);
@@ -93,7 +94,7 @@ public class TestErpMntDowntimeSchedulingLinkage extends JunitAutoTestCase {
         seedEquipment(EQUIPMENT_ID, WORKCENTER_ID, ErpMntDaoConstants.EQUIPMENT_STATUS_RUNNING);
         // 部署 seed 7208 同款 ROLE 生产计划员模板；测试库无 nop_auth_role 角色数据 → config-gated 空投递
         seedNotifyTemplate("7302", ErpMntConstants.NOTIFY_EVENT_EQUIPMENT_DOWNTIME, "ROLE", null);
-        String downtimeId = seedDowntime(nextId(), EQUIPMENT_ID, LocalDateTime.now().minusMinutes(10));
+        String downtimeId = seedDowntime(nextId(), EQUIPMENT_ID, CoreMetrics.currentDateTime().minusMinutes(10));
 
         ApiResponse<?> resp = rpc(mutation, "ErpMntDowntimeEntry__record", Map.of("downtimeId", downtimeId));
         assertEquals(0, resp.getStatus(), "record 应成功（空投递不阻断主流程）: " + resp);
@@ -107,7 +108,10 @@ public class TestErpMntDowntimeSchedulingLinkage extends JunitAutoTestCase {
     public void testCompleteNotifiesRecoveredAndRestoresRunning() {
         seedEquipment(EQUIPMENT_ID, WORKCENTER_ID, ErpMntDaoConstants.EQUIPMENT_STATUS_RUNNING);
         seedNotifyTemplate("7303", ErpMntConstants.NOTIFY_EVENT_EQUIPMENT_RECOVERED, "USER_LIST", RECIPIENT);
-        String downtimeId = seedDowntime(nextId(), EQUIPMENT_ID, LocalDateTime.now().minusHours(1));
+        // 种子取 CoreMetrics 时钟线（与 complete Processor 的 endTime 同源）：autotest TestClock
+        // 为单调防重毫秒线，重负载（schema 初始化突发）下会领先系统墙钟，混用系统时钟种子会
+        // 撕裂 totalMinutes 口径（同 TestErpMntDowntimeAndE2E 时钟线注记）。
+        String downtimeId = seedDowntime(nextId(), EQUIPMENT_ID, CoreMetrics.currentDateTime().minusHours(1));
 
         assertEquals(0, rpc(mutation, "ErpMntDowntimeEntry__record",
                 Map.of("downtimeId", downtimeId)).getStatus());
@@ -130,7 +134,7 @@ public class TestErpMntDowntimeSchedulingLinkage extends JunitAutoTestCase {
         try {
             seedEquipment(EQUIPMENT_ID, WORKCENTER_ID, ErpMntDaoConstants.EQUIPMENT_STATUS_RUNNING);
             seedNotifyTemplate("7304", ErpMntConstants.NOTIFY_EVENT_EQUIPMENT_DOWNTIME, "USER_LIST", RECIPIENT);
-            String downtimeId = seedDowntime(nextId(), EQUIPMENT_ID, LocalDateTime.now().minusMinutes(10));
+            String downtimeId = seedDowntime(nextId(), EQUIPMENT_ID, CoreMetrics.currentDateTime().minusMinutes(10));
 
             assertEquals(0, rpc(mutation, "ErpMntDowntimeEntry__record",
                     Map.of("downtimeId", downtimeId)).getStatus());
@@ -155,14 +159,14 @@ public class TestErpMntDowntimeSchedulingLinkage extends JunitAutoTestCase {
         seedEquipment(eqDone, WORKCENTER_ID, ErpMntDaoConstants.EQUIPMENT_STATUS_DOWN);
         seedEquipment(eqNoWc, null, ErpMntDaoConstants.EQUIPMENT_STATUS_DOWN);
         seedEquipment(eqNotDown, WORKCENTER_ID, ErpMntDaoConstants.EQUIPMENT_STATUS_RUNNING);
-        seedDowntime(nextId(), eqOpen, LocalDateTime.now().minusHours(2));
-        String doneId = seedDowntime(nextId(), eqDone, LocalDateTime.now().minusHours(3));
-        seedDowntime(nextId(), eqNoWc, LocalDateTime.now().minusHours(1));
-        seedDowntime(nextId(), eqNotDown, LocalDateTime.now().minusHours(1));
+        seedDowntime(nextId(), eqOpen, CoreMetrics.currentDateTime().minusHours(2));
+        String doneId = seedDowntime(nextId(), eqDone, CoreMetrics.currentDateTime().minusHours(3));
+        seedDowntime(nextId(), eqNoWc, CoreMetrics.currentDateTime().minusHours(1));
+        seedDowntime(nextId(), eqNotDown, CoreMetrics.currentDateTime().minusHours(1));
         // eqDone 补 endTime（已完）——独立会话加载已提交种子行后回写
         ormTemplate.runInSession(() -> {
             IEntityDao<ErpMntDowntimeEntry> dao = daoProvider.daoFor(ErpMntDowntimeEntry.class);
-            dao.getEntityById(doneId).setEndTime(Timestamp.valueOf(LocalDateTime.now().minusMinutes(30)));
+            dao.getEntityById(doneId).setEndTime(Timestamp.valueOf(CoreMetrics.currentDateTime().minusMinutes(30)));
         });
 
         ApiResponse<?> resp = rpc(query, "ErpMntDowntimeEntry__findOpenDowntimeEquipmentWorkcenters",

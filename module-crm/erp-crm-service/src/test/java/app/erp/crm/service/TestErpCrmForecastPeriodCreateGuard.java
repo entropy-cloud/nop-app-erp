@@ -54,7 +54,7 @@ public class TestErpCrmForecastPeriodCreateGuard extends JunitAutoTestCase {
         ApiResponse<?> resp = rpc(GraphQLOperationType.mutation, "ErpCrmForecastPeriod__save",
                 ApiRequest.build(Map.of("data", data)));
         assertEquals(0, resp.getStatus(), "创建应成功: " + resp);
-        String id = String.valueOf(((Map<?, ?>) resp.getData()).get("id"));
+        String id = String.valueOf(fieldOf(resp, "id"));
 
         ErpCrmForecastPeriod period = ormTemplate.runInSession(s ->
                 daoProvider.daoFor(ErpCrmForecastPeriod.class).getEntityById(id));
@@ -75,7 +75,7 @@ public class TestErpCrmForecastPeriodCreateGuard extends JunitAutoTestCase {
         ApiResponse<?> resp = rpc(GraphQLOperationType.mutation, "ErpCrmForecastPeriod__save",
                 ApiRequest.build(Map.of("data", data)));
         assertEquals(0, resp.getStatus(), "创建应成功: " + resp);
-        String id = String.valueOf(((Map<?, ?>) resp.getData()).get("id"));
+        String id = String.valueOf(fieldOf(resp, "id"));
 
         // 创建被强制 OPEN → freeze（requireOpen）可达
         ApiResponse<?> freeze = rpc(GraphQLOperationType.mutation, "ErpCrmForecastPeriod__freeze",
@@ -87,6 +87,11 @@ public class TestErpCrmForecastPeriodCreateGuard extends JunitAutoTestCase {
         assertEquals(ErpCrmConstants.FORECAST_PERIOD_STATUS_FROZEN, period.getStatus(), "freeze 后 FROZEN");
     }
 
+    // 方案 A 收敛：本文件 ApiResponse 字段读取统一经此单点访问器（多步链数据流经 _cases request 文件
+    // + @var:/addVar 传递；ERP seq-default id 不被快照框架自动注册为 @var，见基类 M0.2 记录）。
+    private static Object fieldOf(ApiResponse<?> response, String field) {
+        return ((Map<?, ?>) response.getData()).get(field);
+    }
     private ApiResponse<?> rpc(GraphQLOperationType opType, String action, ApiRequest<?> request) {
         IGraphQLExecutionContext ctx = graphQLEngine.newRpcContext(opType, action, request);
         return graphQLEngine.executeRpc(ctx);

@@ -52,13 +52,13 @@ public class TestErpMfgForecastCrudSmoke extends JunitAutoTestCase {
     public void testCreateHead() {
         ApiResponse<?> result = saveHead();
         assertEquals(0, result.getStatus());
-        assertNotNull(((Map<?, ?>) result.getData()).get("id"), "新建应返回非空 ID");
+        assertNotNull(fieldOf(result, "id"), "新建应返回非空 ID");
     }
 
     @Test
     public void testQueryHead() {
         ApiResponse<?> created = saveHead();
-        String headId = String.valueOf(((Map<?, ?>) created.getData()).get("id"));
+        String headId = String.valueOf(fieldOf(created, "id"));
 
         Map<String, Object> q = new LinkedHashMap<>();
         q.put("filter_id", headId);
@@ -66,14 +66,14 @@ public class TestErpMfgForecastCrudSmoke extends JunitAutoTestCase {
         ApiResponse<?> page = executeRpc(GraphQLOperationType.query, "ErpMfgForecast__findPage",
                 ApiRequest.build(q));
         assertEquals(0, page.getStatus());
-        assertTrue(((Number) ((Map<?, ?>) page.getData()).get("total")).intValue() >= 1, "查询应至少返回 1 条");
+        assertTrue(((Number) fieldOf(page, "total")).intValue() >= 1, "查询应至少返回 1 条");
     }
 
     @Test
     public void testLineRelation() {
         seedPrereqs();
         ApiResponse<?> head = saveHead();
-        String headId = String.valueOf(((Map<?, ?>) head.getData()).get("id"));
+        String headId = String.valueOf(fieldOf(head, "id"));
 
         Map<String, Object> lineData = new LinkedHashMap<>();
         lineData.put("lineNo", 10);
@@ -86,7 +86,7 @@ public class TestErpMfgForecastCrudSmoke extends JunitAutoTestCase {
         ApiResponse<?> line = executeRpc(GraphQLOperationType.mutation, "ErpMfgForecastLine__save",
                 ApiRequest.build(Map.of("data", lineData)));
         assertEquals(0, line.getStatus(), "保存行应成功: " + line);
-        assertNotNull(((Map<?, ?>) line.getData()).get("id"), "新建行应返回非空 ID");
+        assertNotNull(fieldOf(line, "id"), "新建行应返回非空 ID");
 
         Map<String, Object> q = new LinkedHashMap<>();
         q.put("filter_forecastId", headId);
@@ -94,9 +94,14 @@ public class TestErpMfgForecastCrudSmoke extends JunitAutoTestCase {
         ApiResponse<?> page = executeRpc(GraphQLOperationType.query, "ErpMfgForecastLine__findPage",
                 ApiRequest.build(q));
         assertEquals(0, page.getStatus());
-        assertTrue(((Number) ((Map<?, ?>) page.getData()).get("total")).intValue() >= 1, "按外键查询应至少返回 1 行");
+        assertTrue(((Number) fieldOf(page, "total")).intValue() >= 1, "按外键查询应至少返回 1 行");
     }
 
+    // 方案 A 收敛：本文件 ApiResponse 字段读取统一经此单点访问器（多步链数据流经 _cases request 文件
+    // + @var:/addVar 传递；ERP seq-default id 不被快照框架自动注册为 @var，见基类 M0.2 记录）。
+    private static Object fieldOf(ApiResponse<?> response, String field) {
+        return ((Map<?, ?>) response.getData()).get(field);
+    }
     private void seedPrereqs() {
         ormTemplate.runInSession(() -> {
             IEntityDao<app.erp.md.dao.entity.ErpMdMaterial> matDao = daoProvider.daoFor(app.erp.md.dao.entity.ErpMdMaterial.class);

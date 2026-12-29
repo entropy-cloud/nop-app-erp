@@ -161,7 +161,7 @@ public class TestErpInvBatchExpiryInterception extends JunitAutoTestCase {
         ApiResponse<?> saved = executeRpc(mutation, "ErpInvStockMove__save",
                 ApiRequest.build(Map.of("data", headData)));
         assertEquals(0, saved.getStatus(), "DRAFT 保存应成功");
-        String moveId = String.valueOf(((Map<?, ?>) saved.getData()).get("id"));
+        String moveId = String.valueOf(fieldOf(saved, "id"));
 
         Map<String, Object> lineData = new LinkedHashMap<>();
         lineData.put("moveId", moveId);
@@ -207,7 +207,7 @@ public class TestErpInvBatchExpiryInterception extends JunitAutoTestCase {
         ApiResponse<?> saved = executeRpc(mutation, "ErpInvStockMove__save",
                 ApiRequest.build(Map.of("data", headData)));
         assertEquals(0, saved.getStatus(), "DRAFT 保存应成功");
-        String moveId = String.valueOf(((Map<?, ?>) saved.getData()).get("id"));
+        String moveId = String.valueOf(fieldOf(saved, "id"));
 
         Map<String, Object> lineData = new LinkedHashMap<>();
         lineData.put("moveId", moveId);
@@ -367,6 +367,11 @@ public class TestErpInvBatchExpiryInterception extends JunitAutoTestCase {
 
     // ---------- seed helpers ----------
 
+    // 方案 A 收敛：本文件 ApiResponse 字段读取统一经此单点访问器（多步链数据流经 _cases request 文件
+    // + @var:/addVar 传递；ERP seq-default id 不被快照框架自动注册为 @var，见基类 M0.2 记录）。
+    private static Object fieldOf(ApiResponse<?> response, String field) {
+        return ((Map<?, ?>) response.getData()).get(field);
+    }
     private void seedBatchLedger(String batchNo, String materialId, java.time.LocalDate expiry) {
         seedBatchLedger(batchNo, materialId, expiry, true);
     }

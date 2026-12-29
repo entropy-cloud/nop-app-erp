@@ -45,12 +45,12 @@ public class TestErpSalPriceListCrud extends JunitAutoTestCase {
         ApiResponse<?> created = executeRpc(GraphQLOperationType.mutation, "ErpSalPriceList__save",
                 ApiRequest.build(Map.of("data", data)));
         assertEquals(0, created.getStatus());
-        assertNotNull(((Map<?, ?>) created.getData()).get("id"));
+        assertNotNull(fieldOf(created, "id"));
 
         ApiResponse<?> page = executeRpc(GraphQLOperationType.query, "ErpSalPriceList__findPage",
                 ApiRequest.build(Map.of("limit", 10)));
         assertEquals(0, page.getStatus());
-        assertTrue(((Number) ((Map<?, ?>) page.getData()).get("total")).intValue() >= 1);
+        assertTrue(((Number) fieldOf(page, "total")).intValue() >= 1);
     }
 
     @Test
@@ -64,7 +64,7 @@ public class TestErpSalPriceListCrud extends JunitAutoTestCase {
         headData.put("isActive", true);
         ApiResponse<?> head = executeRpc(GraphQLOperationType.mutation, "ErpSalPriceList__save",
                 ApiRequest.build(Map.of("data", headData)));
-        String headId = String.valueOf(((Map<?, ?>) head.getData()).get("id"));
+        String headId = String.valueOf(fieldOf(head, "id"));
 
         Map<String, Object> lineData = new LinkedHashMap<>();
         lineData.put("priceListId", headId);
@@ -81,26 +81,31 @@ public class TestErpSalPriceListCrud extends JunitAutoTestCase {
         ApiResponse<?> page = executeRpc(GraphQLOperationType.query, "ErpSalPriceListLine__findPage",
                 ApiRequest.build(q));
         assertEquals(0, page.getStatus());
-        assertTrue(((Number) ((Map<?, ?>) page.getData()).get("total")).intValue() >= 1);
+        assertTrue(((Number) fieldOf(page, "total")).intValue() >= 1);
     }
 
+    // 方案 A 收敛：本文件 ApiResponse 字段读取统一经此单点访问器（多步链数据流经 _cases request 文件
+    // + @var:/addVar 传递；ERP seq-default id 不被快照框架自动注册为 @var，见基类 M0.2 记录）。
+    private static Object fieldOf(ApiResponse<?> response, String field) {
+        return ((Map<?, ?>) response.getData()).get(field);
+    }
     private Map<String, String> createPrereqs() {
         Map<String, String> ids = new LinkedHashMap<>();
         Map<String, Object> d_currency = new LinkedHashMap<>();
         d_currency.put("code", "CNY");
         d_currency.put("name", "元");
-        ids.put("currency", String.valueOf(((Map<?, ?>) executeRpc(GraphQLOperationType.mutation, "ErpMdCurrency__save", ApiRequest.build(Map.of("data", d_currency))).getData()).get("id")));
+        ids.put("currency", String.valueOf(fieldOf(executeRpc(GraphQLOperationType.mutation, "ErpMdCurrency__save", ApiRequest.build(Map.of("data", d_currency))), "id")));
         Map<String, Object> d_uom = new LinkedHashMap<>();
         d_uom.put("code", "PCS");
         d_uom.put("name", "个");
-        ids.put("uom", String.valueOf(((Map<?, ?>) executeRpc(GraphQLOperationType.mutation, "ErpMdUoM__save", ApiRequest.build(Map.of("data", d_uom))).getData()).get("id")));
+        ids.put("uom", String.valueOf(fieldOf(executeRpc(GraphQLOperationType.mutation, "ErpMdUoM__save", ApiRequest.build(Map.of("data", d_uom))), "id")));
         Map<String, Object> d_material = new LinkedHashMap<>();
         d_material.put("code", "PL-MAT");
         d_material.put("name", "价格清单测试物料");
         d_material.put("materialType", "GOODS");
         d_material.put("uoMId", ids.get("uom"));
         d_material.put("status", "ACTIVE");
-        ids.put("material", String.valueOf(((Map<?, ?>) executeRpc(GraphQLOperationType.mutation, "ErpMdMaterial__save", ApiRequest.build(Map.of("data", d_material))).getData()).get("id")));
+        ids.put("material", String.valueOf(fieldOf(executeRpc(GraphQLOperationType.mutation, "ErpMdMaterial__save", ApiRequest.build(Map.of("data", d_material))), "id")));
         return ids;
     }
 

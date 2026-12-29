@@ -168,6 +168,11 @@ public class TestErpSalDateRange extends JunitAutoTestCase {
 
     // ---------- helpers ----------
 
+    // 方案 A 收敛：本文件 ApiResponse 字段读取统一经此单点访问器（多步链数据流经 _cases request 文件
+    // + @var:/addVar 传递；ERP seq-default id 不被快照框架自动注册为 @var，见基类 M0.2 记录）。
+    private static Object fieldOf(ApiResponse<?> response, String field) {
+        return ((Map<?, ?>) response.getData()).get(field);
+    }
     private ApiResponse<?> rpc(GraphQLOperationType opType, String action, ApiRequest<?> request) {
         return graphQLEngine.executeRpc(graphQLEngine.newRpcContext(opType, action, request));
     }
@@ -193,7 +198,7 @@ public class TestErpSalDateRange extends JunitAutoTestCase {
         uom.put("code", "PC" + code);
         uom.put("name", "个");
         ApiResponse<?> uomResp = rpc(mutation, "ErpMdUoM__save", ApiRequest.build(Map.of("data", uom)));
-        String uomId = String.valueOf(((Map<?, ?>) uomResp.getData()).get("id"));
+        String uomId = String.valueOf(fieldOf(uomResp, "id"));
 
         Map<String, Object> mat = new LinkedHashMap<>();
         mat.put("code", code);
@@ -202,7 +207,7 @@ public class TestErpSalDateRange extends JunitAutoTestCase {
         mat.put("uoMId", uomId);
         mat.put("status", "ACTIVE");
         ApiResponse<?> matResp = rpc(mutation, "ErpMdMaterial__save", ApiRequest.build(Map.of("data", mat)));
-        return String.valueOf(((Map<?, ?>) matResp.getData()).get("id"));
+        return String.valueOf(fieldOf(matResp, "id"));
     }
 
     private Map<String, Object> priceListPayload(Map<String, String> pre, String code,
@@ -238,7 +243,7 @@ public class TestErpSalDateRange extends JunitAutoTestCase {
         assertEquals(0, resp.getStatus(),
                 "priceList save 应成功，实际 status=" + resp.getStatus() + " code=" + resp.getCode()
                         + " body=" + resp.toString());
-        return String.valueOf(((Map<?, ?>) resp.getData()).get("id"));
+        return String.valueOf(fieldOf(resp, "id"));
     }
 
     private ApiResponse<?> savePriceListLine(String headId, String materialId,

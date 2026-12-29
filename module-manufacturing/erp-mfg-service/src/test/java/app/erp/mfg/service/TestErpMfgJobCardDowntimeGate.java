@@ -9,6 +9,7 @@ import app.erp.mfg.service.processor.ErpMfgScheduleToJobCardProcessor;
 import app.erp.md.dao.entity.ErpMdMaterial;
 import app.erp.mnt.dao.ErpMntDaoConstants;
 import app.erp.mnt.dao.entity.ErpMntDowntimeEntry;
+import io.nop.api.core.time.CoreMetrics;
 import app.erp.mnt.dao.entity.ErpMntEquipment;
 import io.nop.api.core.annotations.autotest.NopTestConfig;
 import io.nop.api.core.annotations.core.OptionalBoolean;
@@ -156,7 +157,9 @@ public class TestErpMfgJobCardDowntimeGate extends JunitAutoTestCase {
             ErpMntDowntimeEntry downtime = new ErpMntDowntimeEntry();
             downtime.setId(downtimeId);
             downtime.setEquipmentId(MNT_EQUIPMENT_ID);
-            downtime.setStartTime(java.sql.Timestamp.valueOf(LocalDateTime.now().minusHours(1)));
+            // 种子取 CoreMetrics 时钟线（与 complete Processor 的 endTime 同源），避免 TestClock
+            // 单调防重毫秒线领先系统墙钟时撕裂 totalMinutes 口径（同 mnt 域时钟线注记）。
+            downtime.setStartTime(java.sql.Timestamp.valueOf(CoreMetrics.currentDateTime().minusHours(1)));
             downtime.setReason("mfg-gate-test");
             dao.saveEntity(downtime);
         });

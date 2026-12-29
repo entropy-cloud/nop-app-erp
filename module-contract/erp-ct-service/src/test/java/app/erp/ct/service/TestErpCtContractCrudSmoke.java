@@ -57,7 +57,7 @@ public class TestErpCtContractCrudSmoke extends JunitAutoTestCase {
                 ApiRequest.build(Map.of("data", headData)));
 
         assertEquals(0, result.getStatus());
-        assertNotNull(((Map<?, ?>) result.getData()).get("id"), "新建应返回非空 ID");
+        assertNotNull(fieldOf(result, "id"), "新建应返回非空 ID");
         output("response.json5", result);
     }
 
@@ -80,7 +80,7 @@ public class TestErpCtContractCrudSmoke extends JunitAutoTestCase {
         ApiResponse<?> page = executeRpc(GraphQLOperationType.query, "ErpCtContract__findPage",
                 ApiRequest.build(Map.of("limit", 10)));
         assertEquals(0, page.getStatus());
-        assertTrue(((Number) ((Map<?, ?>) page.getData()).get("total")).intValue() >= 1, "查询应至少返回 1 条");
+        assertTrue(((Number) fieldOf(page, "total")).intValue() >= 1, "查询应至少返回 1 条");
         output("response.json5", page);
     }
 
@@ -99,7 +99,7 @@ public class TestErpCtContractCrudSmoke extends JunitAutoTestCase {
         ApiResponse<?> created = executeRpc(GraphQLOperationType.mutation, "ErpCtContract__save",
                 ApiRequest.build(Map.of("data", headData)));
         output("1_save_response.json5", created);
-        String id = String.valueOf(((Map<?, ?>) created.getData()).get("id"));
+        String id = String.valueOf(fieldOf(created, "id"));
 
         Map<String, Object> upd = new LinkedHashMap<>();
         upd.put("id", id);
@@ -107,7 +107,7 @@ public class TestErpCtContractCrudSmoke extends JunitAutoTestCase {
         ApiResponse<?> updated = executeRpc(GraphQLOperationType.mutation, "ErpCtContract__update",
                 ApiRequest.build(Map.of("data", upd)));
         assertEquals(0, updated.getStatus());
-        assertEquals("冒烟-已修改", ((Map<?, ?>) updated.getData()).get("remark"), "编辑保存后字段应与输入一致");
+        assertEquals("冒烟-已修改", fieldOf(updated, "remark"), "编辑保存后字段应与输入一致");
         output("2_update_response.json5", updated);
     }
 
@@ -126,7 +126,7 @@ public class TestErpCtContractCrudSmoke extends JunitAutoTestCase {
         ApiResponse<?> created = executeRpc(GraphQLOperationType.mutation, "ErpCtContract__save",
                 ApiRequest.build(Map.of("data", headData)));
         output("1_save_response.json5", created);
-        String id = String.valueOf(((Map<?, ?>) created.getData()).get("id"));
+        String id = String.valueOf(fieldOf(created, "id"));
 
         ApiResponse<?> deleted = executeRpc(GraphQLOperationType.mutation, "ErpCtContract__delete",
                 ApiRequest.build(Map.of("id", id)));
@@ -135,7 +135,7 @@ public class TestErpCtContractCrudSmoke extends JunitAutoTestCase {
         ApiResponse<?> page = executeRpc(GraphQLOperationType.query, "ErpCtContract__findPage",
                 ApiRequest.build(Map.of("limit", 10)));
         assertEquals(0, page.getStatus());
-        assertEquals(0, ((Number) ((Map<?, ?>) page.getData()).get("total")).intValue(), "逻辑删除后查询应返回 0 条");
+        assertEquals(0, ((Number) fieldOf(page, "total")).intValue(), "逻辑删除后查询应返回 0 条");
         output("response.json5", page);
     }
 
@@ -154,7 +154,7 @@ public class TestErpCtContractCrudSmoke extends JunitAutoTestCase {
         ApiResponse<?> head = executeRpc(GraphQLOperationType.mutation, "ErpCtContract__save",
                 ApiRequest.build(Map.of("data", headData)));
         output("1_saveHead_response.json5", head);
-        String headId = String.valueOf(((Map<?, ?>) head.getData()).get("id"));
+        String headId = String.valueOf(fieldOf(head, "id"));
 
         Map<String, Object> lineData = new LinkedHashMap<>();
         lineData.put("lineNo", 1);
@@ -170,10 +170,15 @@ public class TestErpCtContractCrudSmoke extends JunitAutoTestCase {
         ApiResponse<?> page = executeRpc(GraphQLOperationType.query, "ErpCtContractLine__findPage",
                 ApiRequest.build(q));
         assertEquals(0, page.getStatus());
-        assertTrue(((Number) ((Map<?, ?>) page.getData()).get("total")).intValue() >= 1, "按外键查询应至少返回 1 行");
+        assertTrue(((Number) fieldOf(page, "total")).intValue() >= 1, "按外键查询应至少返回 1 行");
         output("response.json5", page);
     }
 
+    // 方案 A 收敛：本文件 ApiResponse 字段读取统一经此单点访问器（多步链数据流经 _cases request 文件
+    // + @var:/addVar 传递；ERP seq-default id 不被快照框架自动注册为 @var，见基类 M0.2 记录）。
+    private static Object fieldOf(ApiResponse<?> response, String field) {
+        return ((Map<?, ?>) response.getData()).get(field);
+    }
     private Map<String, String> createPrereqs() {
         Map<String, String> ids = new LinkedHashMap<>();
 Map<String, Object> d_partner = new LinkedHashMap<>();
@@ -181,7 +186,7 @@ Map<String, Object> d_partner = new LinkedHashMap<>();
         d_partner.put("name", "冒烟客户");
         d_partner.put("partnerType", "CUSTOMER");
         d_partner.put("status", "ACTIVE");
-        ids.put("partner", String.valueOf(((Map<?, ?>) executeRpc(GraphQLOperationType.mutation, "ErpMdPartner__save", ApiRequest.build(Map.of("data", d_partner))).getData()).get("id")));
+        ids.put("partner", String.valueOf(fieldOf(executeRpc(GraphQLOperationType.mutation, "ErpMdPartner__save", ApiRequest.build(Map.of("data", d_partner))), "id")));
         return ids;
     }
 

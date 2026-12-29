@@ -198,12 +198,12 @@ public class TestErpPrjCostRateTier extends JunitAutoTestCase {
         ApiResponse<?> saved = executeRpc(GraphQLOperationType.mutation, "ErpPrjRole__save",
                 ApiRequest.build(Map.of("data", data)));
         assertEquals(0, saved.getStatus());
-        assertNotNull(((Map<?, ?>) saved.getData()).get("id"), "新建应返回非空 ID");
+        assertNotNull(fieldOf(saved, "id"), "新建应返回非空 ID");
 
         ApiResponse<?> page = executeRpc(GraphQLOperationType.query, "ErpPrjRole__findPage",
                 ApiRequest.build(Map.of("limit", 10)));
         assertEquals(0, page.getStatus());
-        assertTrue(((Number) ((Map<?, ?>) page.getData()).get("total")).intValue() >= 1,
+        assertTrue(((Number) fieldOf(page, "total")).intValue() >= 1,
                 "查询应至少返回 1 条");
     }
 
@@ -228,6 +228,11 @@ public class TestErpPrjCostRateTier extends JunitAutoTestCase {
 
     // ---------- seed helpers ----------
 
+    // 方案 A 收敛：本文件 ApiResponse 字段读取统一经此单点访问器（多步链数据流经 _cases request 文件
+    // + @var:/addVar 传递；ERP seq-default id 不被快照框架自动注册为 @var，见基类 M0.2 记录）。
+    private static Object fieldOf(ApiResponse<?> response, String field) {
+        return ((Map<?, ?>) response.getData()).get(field);
+    }
     private void clearGlobalRate() {
         System.clearProperty(ErpPrjConstants.CONFIG_DEFAULT_LABOR_COST_RATE);
     }

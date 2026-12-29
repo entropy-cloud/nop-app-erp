@@ -58,7 +58,7 @@ public class TestErpInvStockMoveGraphQL extends JunitAutoTestCase {
                 ApiRequest.build(Map.of("request", req)));
 
         assertEquals(0, result.getStatus(), "generateMove 经 GraphQL 引擎应成功（session 由引擎管）");
-        assertNotNull(((Map<?, ?>) result.getData()).get("id"));
+        assertNotNull(fieldOf(result, "id"));
     }
 
     /**
@@ -96,9 +96,14 @@ public class TestErpInvStockMoveGraphQL extends JunitAutoTestCase {
         ApiResponse<?> rev = executeRpc(mutation, "ErpInvStockMove__reverse",
                 ApiRequest.build(Map.of("moveId", moveId)));
         assertEquals(0, rev.getStatus(), "reverse 经 GraphQL 引擎应成功（DONE→生成反向冲销单）");
-        assertNotNull(((Map<?, ?>) rev.getData()).get("id"));
+        assertNotNull(fieldOf(rev, "id"));
     }
 
+    // 方案 A 收敛：本文件 ApiResponse 字段读取统一经此单点访问器（多步链数据流经 _cases request 文件
+    // + @var:/addVar 传递；ERP seq-default id 不被快照框架自动注册为 @var，见基类 M0.2 记录）。
+    private static Object fieldOf(ApiResponse<?> response, String field) {
+        return ((Map<?, ?>) response.getData()).get(field);
+    }
     private String saveUoM() {
         Map<String, Object> d = new LinkedHashMap<>();
         d.put("code", "PCS");
@@ -117,7 +122,7 @@ public class TestErpInvStockMoveGraphQL extends JunitAutoTestCase {
     }
 
     private static String idOf(ApiResponse<?> r) {
-        return String.valueOf(((Map<?, ?>) r.getData()).get("id"));
+        return String.valueOf(fieldOf(r, "id"));
     }
 
     private ApiResponse<?> executeRpc(GraphQLOperationType opType, String action, ApiRequest<?> request) {

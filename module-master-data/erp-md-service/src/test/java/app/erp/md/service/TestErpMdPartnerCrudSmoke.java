@@ -58,7 +58,7 @@ public class TestErpMdPartnerCrudSmoke extends JunitAutoTestCase {
                 request("request.json5", Map.class));
 
         assertEquals(0, result.getStatus());
-        assertNotNull(((Map<?, ?>) result.getData()).get("id"), "新建应返回非空 ID");
+        assertNotNull(fieldOf(result, "id"), "新建应返回非空 ID");
 
         output("response.json5", result);
     }
@@ -84,7 +84,7 @@ public class TestErpMdPartnerCrudSmoke extends JunitAutoTestCase {
         ApiResponse<?> created = executeRpc(GraphQLOperationType.mutation, "ErpMdPartner__save",
                 request("1_save.json5", Map.class));
         output("1_save_response.json5", created);
-        String id = String.valueOf(((Map<?, ?>) created.getData()).get("id"));
+        String id = String.valueOf(fieldOf(created, "id"));
 
         Map<String, Object> updateData = new LinkedHashMap<>();
         updateData.put("id", id);
@@ -93,7 +93,7 @@ public class TestErpMdPartnerCrudSmoke extends JunitAutoTestCase {
                 ApiRequest.build(Map.of("data", updateData)));
 
         assertEquals(0, updated.getStatus());
-        assertEquals("冒烟-已修改", ((Map<?, ?>) updated.getData()).get("name"), "编辑保存后名称应与输入一致");
+        assertEquals("冒烟-已修改", fieldOf(updated, "name"), "编辑保存后名称应与输入一致");
 
         output("2_update_response.json5", updated);
     }
@@ -103,7 +103,7 @@ public class TestErpMdPartnerCrudSmoke extends JunitAutoTestCase {
         ApiResponse<?> created = executeRpc(GraphQLOperationType.mutation, "ErpMdPartner__save",
                 request("1_save.json5", Map.class));
         output("1_save_response.json5", created);
-        String id = String.valueOf(((Map<?, ?>) created.getData()).get("id"));
+        String id = String.valueOf(fieldOf(created, "id"));
 
         ApiResponse<?> deleted = executeRpc(GraphQLOperationType.mutation, "ErpMdPartner__delete",
                 ApiRequest.build(Map.of("id", id)));
@@ -124,7 +124,7 @@ public class TestErpMdPartnerCrudSmoke extends JunitAutoTestCase {
         ApiResponse<?> partner = executeRpc(GraphQLOperationType.mutation, "ErpMdPartner__save",
                 request("1_savePartner.json5", Map.class));
         output("1_savePartner_response.json5", partner);
-        String partnerId = String.valueOf(((Map<?, ?>) partner.getData()).get("id"));
+        String partnerId = String.valueOf(fieldOf(partner, "id"));
 
         Map<String, Object> addressData = new LinkedHashMap<>();
         addressData.put("partnerId", partnerId);
@@ -148,6 +148,11 @@ public class TestErpMdPartnerCrudSmoke extends JunitAutoTestCase {
         output("response.json5", page);
     }
 
+    // 方案 A 收敛：本文件 ApiResponse 字段读取统一经此单点访问器（多步链数据流经 _cases request 文件
+    // + @var:/addVar 传递；ERP seq-default id 不被快照框架自动注册为 @var，见基类 M0.2 记录）。
+    private static Object fieldOf(ApiResponse<?> response, String field) {
+        return ((Map<?, ?>) response.getData()).get(field);
+    }
     private ApiResponse<?> executeRpc(GraphQLOperationType opType, String action, ApiRequest<?> request) {
         IGraphQLExecutionContext ctx = graphQLEngine.newRpcContext(opType, action, request);
         return graphQLEngine.executeRpc(ctx);

@@ -251,6 +251,11 @@ public class TestErpCtTerminateGate extends JunitAutoTestCase {
 
     // ---------- helpers ----------
 
+    // 方案 A 收敛：本文件 ApiResponse 字段读取统一经此单点访问器（多步链数据流经 _cases request 文件
+    // + @var:/addVar 传递；ERP seq-default id 不被快照框架自动注册为 @var，见基类 M0.2 记录）。
+    private static Object fieldOf(ApiResponse<?> response, String field) {
+        return ((Map<?, ?>) response.getData()).get(field);
+    }
     private void seedLegalRole() {
         ormTemplate.runInSession(() -> {
             NopAuthRole role = new NopAuthRole();
@@ -361,7 +366,7 @@ public class TestErpCtTerminateGate extends JunitAutoTestCase {
         ApiResponse<?> resp = executeRpc(mutation, "ErpCtContract__save",
                 ApiRequest.build(Map.of("data", data)));
         assertEquals(0, resp.getStatus(), "ErpCtContract__save 应成功: " + resp);
-        return toLong(((Map<?, ?>) resp.getData()).get("id"));
+        return toLong(fieldOf(resp, "id"));
     }
 
     private String saveLine(String contractId) {
@@ -391,7 +396,7 @@ public class TestErpCtTerminateGate extends JunitAutoTestCase {
         ApiResponse<?> resp = executeRpc(mutation, "ErpCtContractLine__save",
                 ApiRequest.build(Map.of("data", data)));
         assertEquals(0, resp.getStatus(), "ErpCtContractLine__save 应成功: " + resp);
-        return toLong(((Map<?, ?>) resp.getData()).get("id"));
+        return toLong(fieldOf(resp, "id"));
     }
 
     private String saveInvoicePlan(String contractLineId, BigDecimal amount) {
@@ -404,7 +409,7 @@ public class TestErpCtTerminateGate extends JunitAutoTestCase {
         ApiResponse<?> resp = executeRpc(mutation, "ErpCtInvoicePlan__save",
                 ApiRequest.build(Map.of("data", data)));
         assertEquals(0, resp.getStatus(), "ErpCtInvoicePlan__save 应成功: " + resp);
-        return toLong(((Map<?, ?>) resp.getData()).get("id"));
+        return toLong(fieldOf(resp, "id"));
     }
 
     private void createVersion(String contractId, int versionNo, boolean isCurrent, String status) {

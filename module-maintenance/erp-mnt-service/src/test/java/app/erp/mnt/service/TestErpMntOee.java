@@ -242,8 +242,8 @@ public class TestErpMntOee extends JunitAutoTestCase {
                 "ErpMntDashboard__computeOee", request);
         assertEquals(0, resp.getStatus(), "computeOee RPC 成功");
         assertNotNull(resp.getData(), "computeOee 返回数据面");
-        assertEquals(EQ_A, ((Map<?, ?>) resp.getData()).get("equipmentId"));
-        assertNotNull(((Map<?, ?>) resp.getData()).get("oee"), "GraphQL 可返回 OEE");
+        assertEquals(EQ_A, fieldOf(resp, "equipmentId"));
+        assertNotNull(fieldOf(resp, "oee"), "GraphQL 可返回 OEE");
     }
 
     @Test
@@ -290,6 +290,11 @@ public class TestErpMntOee extends JunitAutoTestCase {
     // ===================== seed helpers =====================
 
     /** EQ-A 完整数据链：3 日班次内 RUNNING 21h + 停机 2h + 产能 10/h + 报工 150 + 质检合格 120。 */
+    // 方案 A 收敛：本文件 ApiResponse 字段读取统一经此单点访问器（多步链数据流经 _cases request 文件
+    // + @var:/addVar 传递；ERP seq-default id 不被快照框架自动注册为 @var，见基类 M0.2 记录）。
+    private static Object fieldOf(ApiResponse<?> response, String field) {
+        return ((Map<?, ?>) response.getData()).get(field);
+    }
     private void seedFullScenarioA() {
         ormTemplate.runInSession(s -> {
             seedEquipment(EQ_A, "EQ-OEE-A", ErpMntDaoConstants.EQUIPMENT_STATUS_RUNNING, WC_A);

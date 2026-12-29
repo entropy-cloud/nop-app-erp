@@ -65,6 +65,11 @@ public class TestErpMntEquipmentReferenceGuard extends JunitAutoTestCase {
 
     private final AtomicLong idSeq = new AtomicLong(500000L);
 
+    // 方案 A 收敛：本文件 ApiResponse 字段读取统一经此单点访问器（多步链数据流经 _cases request 文件
+    // + @var:/addVar 传递；ERP seq-default id 不被快照框架自动注册为 @var，见基类 M0.2 记录）。
+    private static Object fieldOf(ApiResponse<?> response, String field) {
+        return ((Map<?, ?>) response.getData()).get(field);
+    }
     private String nextId() {
         return String.valueOf(idSeq.incrementAndGet());
     }
@@ -117,7 +122,7 @@ public class TestErpMntEquipmentReferenceGuard extends JunitAutoTestCase {
         ApiResponse<?> visit = rpc(mutation, "ErpMntVisit__save",
                 ApiRequest.build(Map.of("data", visitData("VST-GUARD-OK", EQUIPMENT_OK))));
         assertEquals(0, visit.getStatus(), "RUNNING 设备新建 visit 应成功: " + visit);
-        String id = String.valueOf(((Map<?, ?>) visit.getData()).get("id"));
+        String id = String.valueOf(fieldOf(visit, "id"));
 
         // 既有行 update 非设备维度变更（remark）不触发守卫
         Map<String, Object> upd = new LinkedHashMap<>();
@@ -125,7 +130,7 @@ public class TestErpMntEquipmentReferenceGuard extends JunitAutoTestCase {
         upd.put("remark", "guard-not-hurt");
         ApiResponse<?> updated = rpc(mutation, "ErpMntVisit__update", ApiRequest.build(Map.of("data", upd)));
         assertEquals(0, updated.getStatus(), "非设备维度 update 不误伤: " + updated);
-        assertEquals("guard-not-hurt", ((Map<?, ?>) updated.getData()).get("remark"));
+        assertEquals("guard-not-hurt", fieldOf(updated, "remark"));
 
         ApiResponse<?> schedule = rpc(mutation, "ErpMntSchedule__save",
                 ApiRequest.build(Map.of("data", scheduleData("SCH-GUARD-OK", EQUIPMENT_OK))));

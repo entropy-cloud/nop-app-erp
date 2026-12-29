@@ -392,13 +392,13 @@ public class TestErpMfgBomSnapshot extends JunitAutoTestCase {
             ApiResponse<?> snapPage = rpc(query, "ErpMfgWorkOrderBomSnapshot__findPage",
                     ApiRequest.build(Map.of("limit", 10)));
             assertEquals(0, snapPage.getStatus(), "快照头经 GraphQL findPage 可达: " + snapPage);
-            assertTrue(((Number) ((Map<?, ?>) snapPage.getData()).get("total")).intValue() >= 1,
+            assertTrue(((Number) fieldOf(snapPage, "total")).intValue() >= 1,
                     "快照头查询应返回 ≥1 条");
 
             ApiResponse<?> linePage = rpc(query, "ErpMfgWorkOrderBomLineSnapshot__findPage",
                     ApiRequest.build(Map.of("limit", 10)));
             assertEquals(0, linePage.getStatus(), "快照行经 GraphQL findPage 可达: " + linePage);
-            assertTrue(((Number) ((Map<?, ?>) linePage.getData()).get("total")).intValue() >= 1,
+            assertTrue(((Number) fieldOf(linePage, "total")).intValue() >= 1,
                     "快照行查询应返回 ≥1 条");
         } finally {
             setReservationEnabled(true);
@@ -407,6 +407,11 @@ public class TestErpMfgBomSnapshot extends JunitAutoTestCase {
 
     // ---------- helpers ----------
 
+    // 方案 A 收敛：本文件 ApiResponse 字段读取统一经此单点访问器（多步链数据流经 _cases request 文件
+    // + @var:/addVar 传递；ERP seq-default id 不被快照框架自动注册为 @var，见基类 M0.2 记录）。
+    private static Object fieldOf(ApiResponse<?> response, String field) {
+        return ((Map<?, ?>) response.getData()).get(field);
+    }
     private List<app.erp.mfg.biz.BomExplosionNode> bomExpanderExplode(String bomId, BigDecimal qty) {
         return bomExpander.explode(bomId, qty, true);
     }

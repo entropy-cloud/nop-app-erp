@@ -184,7 +184,7 @@ public class TestErpCsServiceCatalog extends JunitAutoTestCase {
                 Map.of("catalogItemId", catalogItemId, "formData", formData));
         assertEquals(0, resp.getStatus(), "createFromCatalog 应成功: " + resp);
 
-        String ticketId = idStr(((Map<?, ?>) resp.getData()).get("id"));
+        String ticketId = idStr(fieldOf(resp, "id"));
         ErpCsTicket ticket = daoProvider.daoFor(ErpCsTicket.class).getEntityById(ticketId);
         assertEquals("网络咨询", ticket.getSubject(), "subject 缺省应回退为目录项 name");
     }
@@ -243,7 +243,7 @@ public class TestErpCsServiceCatalog extends JunitAutoTestCase {
                 Map.of("catalogItemId", catalogItemId, "formData", formData));
         assertEquals(0, resp.getStatus(), "必填全满足应放行: " + resp);
 
-        String ticketId = idStr(((Map<?, ?>) resp.getData()).get("id"));
+        String ticketId = idStr(fieldOf(resp, "id"));
         ErpCsTicket ticket = daoProvider.daoFor(ErpCsTicket.class).getEntityById(ticketId);
         assertEquals("打印机故障", ticket.getSubject(), "subject 应从 formData 映射");
         assertEquals(ErpCsConstants.TICKET_PRIORITY_HIGH, ticket.getPriority(),
@@ -335,7 +335,7 @@ public class TestErpCsServiceCatalog extends JunitAutoTestCase {
                 Map.of("catalogItemId", catalogItemId, "formData", formData));
         assertEquals(0, resp.getStatus(), "createFromCatalog 应成功: " + resp);
 
-        String ticketId = idStr(((Map<?, ?>) resp.getData()).get("id"));
+        String ticketId = idStr(fieldOf(resp, "id"));
         List<ErpCsTicketFulfillmentStep> steps = listFulfillmentSteps(ticketId);
         assertEquals(4, steps.size(), "物化步骤执行行数 = 模板数（4）");
 
@@ -372,6 +372,11 @@ public class TestErpCsServiceCatalog extends JunitAutoTestCase {
 
     // ---------- helpers ----------
 
+    // 方案 A 收敛：本文件 ApiResponse 字段读取统一经此单点访问器（多步链数据流经 _cases request 文件
+    // + @var:/addVar 传递；ERP seq-default id 不被快照框架自动注册为 @var，见基类 M0.2 记录）。
+    private static Object fieldOf(ApiResponse<?> response, String field) {
+        return ((Map<?, ?>) response.getData()).get(field);
+    }
     private List<ErpCsTicketAction> listTicketActions(String ticketId) {
         io.nop.api.core.beans.query.QueryBean q = new io.nop.api.core.beans.query.QueryBean();
         q.addFilter(eq("ticketId", ticketId));
