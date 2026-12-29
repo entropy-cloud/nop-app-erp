@@ -4,12 +4,13 @@
 // Plan: docs/plans/2026-12-20-2-wi-f2-implementation-markers.md Phase 1
 // Spec: docs/architecture/feature-annotation.md
 // Usage:
-//   node tools/check-feat-annotations.mjs                    # 扫描全部试点模块（sal/inv/fin/crm）
+//   node tools/check-feat-annotations.mjs                    # 扫描全部模块（19 域）
 //   node tools/check-feat-annotations.mjs --module=sal       # 单模块过滤
 //   node tools/check-feat-annotations.mjs --self-test        # 7 类故障注入自检（内嵌 fixture，不落盘）
 //
 // 模块→目录映射（内置 SSOT）：module-<phys>/erp-<mod>-service/src/main/resources/_vfs/erp/<mod>/model/*/*.xbiz
-//   sal → module-sales, inv → module-inventory, fin → module-finance, crm → module-crm
+//   19 域全量（common 为跨域子系统、无 service 特性承载模型面，显式豁免不登记；
+//   见 docs/architecture/feature-coverage.md 边界声明）
 // feat:featId 属性提取规则（成文于 docs/architecture/feature-annotation.md §2/§4）：
 //   仅认可名字空间形式 feat:featId="csv"；裸属性 featId="..."（无 feat: 前缀）违规；
 //   值为逗号分隔多值，逐个校验 <MOD>-<FEATURE>-<NNN> 格式、前缀=所在模块、登记表存在性；
@@ -25,12 +26,27 @@ const __dirname = fileURLToPath(new URL('.', import.meta.url));
 const rootDir = path.join(__dirname, '..');
 const FEATURES_DIR = 'docs/requirements/features';
 
-// 试点模块 → 物理目录映射（见脚本头注释）
+// 模块 → 物理目录映射（见脚本头注释）
 export const MODULE_DIRS = {
   sal: 'module-sales/erp-sal-service/src/main/resources/_vfs/erp/sal/model',
   inv: 'module-inventory/erp-inv-service/src/main/resources/_vfs/erp/inv/model',
   fin: 'module-finance/erp-fin-service/src/main/resources/_vfs/erp/fin/model',
   crm: 'module-crm/erp-crm-service/src/main/resources/_vfs/erp/crm/model',
+  md: 'module-master-data/erp-md-service/src/main/resources/_vfs/erp/md/model',
+  pur: 'module-purchase/erp-pur-service/src/main/resources/_vfs/erp/pur/model',
+  mfg: 'module-manufacturing/erp-mfg-service/src/main/resources/_vfs/erp/mfg/model',
+  qa: 'module-quality/erp-qa-service/src/main/resources/_vfs/erp/qa/model',
+  ast: 'module-assets/erp-ast-service/src/main/resources/_vfs/erp/ast/model',
+  prj: 'module-projects/erp-prj-service/src/main/resources/_vfs/erp/prj/model',
+  mnt: 'module-maintenance/erp-mnt-service/src/main/resources/_vfs/erp/mnt/model',
+  hr: 'module-hr/erp-hr-service/src/main/resources/_vfs/erp/hr/model',
+  aps: 'module-aps/erp-aps-service/src/main/resources/_vfs/erp/aps/model',
+  ct: 'module-contract/erp-ct-service/src/main/resources/_vfs/erp/ct/model',
+  drp: 'module-drp/erp-drp-service/src/main/resources/_vfs/erp/drp/model',
+  log: 'module-logistics/erp-log-service/src/main/resources/_vfs/erp/log/model',
+  b2b: 'module-b2b/erp-b2b-service/src/main/resources/_vfs/erp/b2b/model',
+  cs: 'module-cs/erp-cs-service/src/main/resources/_vfs/erp/cs/model',
+  notify: 'module-notify/erp-notify-service/src/main/resources/_vfs/erp/notify/model',
 };
 const ID_RE = /^([A-Z0-9]+)-([A-Z][A-Z0-9_]*(?:_[A-Z][A-Z0-9_]*)?)-(\d{3})$/;
 

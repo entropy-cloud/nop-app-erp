@@ -4,15 +4,15 @@
 // Plan: docs/plans/2026-12-20-4-wi-f4-feature-coverage.md Phase 2
 // Spec: docs/architecture/feature-coverage.md
 // Usage:
-//   node tools/check-feature-coverage.mjs                    # 校验 + 生成/覆写 docs/testing/feature-coverage.json + 人读报告
+//   node tools/check-feature-coverage.mjs                    # 校验 + 生成/覆写 docs/generated/feature-coverage.json + 人读报告
 //   node tools/check-feature-coverage.mjs --check            # 重算 + 与磁盘 diff（手编辑检测）
 //   node tools/check-feature-coverage.mjs --self-test        # 9 类故障注入自检（内嵌 fixture，不落盘）
 //
 // 三侧输入面（成文于 docs/architecture/feature-coverage.md §1）：
-//   登记表侧：docs/requirements/features/*.features.yaml（19 表全解析，id/status；schema 越界 = 不可解析输入）
+//   登记表侧：docs/requirements/features/*.features.yaml（20 表全解析，id/status；schema 越界 = 不可解析输入）
 //   实现侧：手维护 xbiz feat:featId csv 自扫（扫描面与 check-feat-annotations.mjs 一致，仅 src/main/resources，
 //           排除 _ 前缀生成文件；target/ 镜像天然不在 src/main 扫描面）
-//   测试侧：消费生成物 docs/testing/test-index.json（unitTests[].tc + fluxSpecs[].tc/feat），不重扫测试源——
+//   测试侧：消费生成物 docs/generated/test-index.json（unitTests[].tc + fluxSpecs[].tc/feat），不重扫测试源——
 //           新鲜度由既有 npm run check:test-index 门禁保证；缺失/不可解析 → 报错非零退出。
 // 集合运算：per 模块 per 特性四级分类 full/impl-only/test-only/none + 孤儿集合（impl/test 各一面，含 id 格式兜底）
 //           + 模块 × 特性 × 测试数矩阵（specCount = 归属本模块的 TC 数）。
@@ -27,8 +27,8 @@ import { extractAnnotations, MODULE_DIRS } from './check-feat-annotations.mjs';
 const __dirname = fileURLToPath(new URL('.', import.meta.url));
 const rootDir = path.join(__dirname, '..');
 const FEATURES_DIR = 'docs/requirements/features';
-const TEST_INDEX_REL = 'docs/testing/test-index.json';
-const OUT_REL = 'docs/testing/feature-coverage.json';
+const TEST_INDEX_REL = 'docs/generated/test-index.json';
+const OUT_REL = 'docs/generated/feature-coverage.json';
 const ID_RE = /^([A-Z0-9]+)-([A-Z][A-Z0-9_]*(?:_[A-Z][A-Z0-9_]*)?)-(\d{3})$/;
 const TC_RE = /^TC-([A-Z0-9]+)-\d{4}$/;
 const GENERATED_HEADER = 'DO NOT EDIT — 生成物，手编辑将被 --check 拒绝。再生成：node tools/check-feature-coverage.mjs（spec 见 docs/architecture/feature-coverage.md）';

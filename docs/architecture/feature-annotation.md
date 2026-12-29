@@ -63,7 +63,7 @@
 ## 7. 校验器用法
 
 ```bash
-node tools/check-feat-annotations.mjs                      # 全部试点模块（sal/inv/fin/crm）
+node tools/check-feat-annotations.mjs                      # 全部模块（19 域）
 node tools/check-feat-annotations.mjs --module=sal         # 单模块过滤
 node tools/check-feat-annotations.mjs --self-test          # 7 类故障注入自检
 npm run check:feat-annotations                             # 同上双入口
