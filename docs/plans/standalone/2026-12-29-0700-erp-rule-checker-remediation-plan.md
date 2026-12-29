@@ -99,7 +99,8 @@ Targets: TestErpDrpForecastSource、TestErpMfgForecastSource、docs/logs/2026/ �
 
 ## Execution
 
-- Executor: exec-rule-remediation（独立执行会话；开工前实读计划全文 + 规则权威 4 文档 + kms 首跑台账，并重跑 4 checker 取现场目标清单）
+- Executor: exec-rule-remediation
+- executor 注记：独立执行会话；开工前实读计划全文 + 规则权威 4 文档 + kms 首跑台账，并重跑 4 checker 取现场目标清单（audit-2 P2 簿记修订：身份行独立以满足 consumer-ledger 严格正则）
 - 开工基线复跑（kms，2026-12-29 07:05）：style totalHits=150 / biz fail=964 / process fail=137 / orm fail=287（与首跑一致）；STRUCT-03×10/STRUCT-07×1/STRUCT-09×2/STRUCT-13×6/STRUCT-14×5/STYLE-TIME×2/STYLE-ERRORCODE×2/STYLE-EXCEPTION mfg×8 全部与计划清单吻合（文件:行以本次复跑输出为准）。
 - **Phase 1 执行**：
   - STYLE-TIME×2：B2b job `countEdiDocs` 上界由 `LocalDateTime.now()` 改为 `LocalDateTime.ofInstant(Instant.ofEpochMilli(CoreMetrics.currentTimeMillis()), ZoneId.systemDefault())`——**非 `CoreMetrics.currentDateTime()`**：首改 currentDateTime 后 `TestErpB2bPartnerOnboarding` 2 例红（expected 1 but 0），根因 = `ThreadLocalFrozenClock` 仅冻结 `currentDate/currentDateTime`（冻结值=参考日 00:00），监控窗口上界被压到当日 00:00 误杀 9-11 时种子事务；`currentTimeMillis()` 面未被冻结且仍走 CoreMetrics 唯一入口，语义等价原真实墙钟上界（D1 预警的行为等价性风险实测命中，修正方式记录在案）。Md 审批 `LocalDate.now()` → `CoreMetrics.currentDate()`（该测试域 validFrom/validTo=2026-01-01~2027-01-01 覆盖冻结日与真实日，无回归）。
@@ -161,6 +162,9 @@ Targets: TestErpDrpForecastSource、TestErpMfgForecastSource、docs/logs/2026/ �
 
 ## Closure
 
+- dispatch audit #audit-20261229-erp-rule-remediation-1-e57f03c2 to audit-2
+- accepted #audit-20261229-erp-rule-remediation-1-e57f03c2: 5 commit 逐 Phase 与 Targets 对齐无超范围/遗漏，checker 独立复跑本计划簇归零（style 138 / biz 942，含 hr×2 预期豁免 FAIL），hr 模块测试独立复跑全绿，日志合并/延期与文档对齐实测成立——收口通过。
+- audit detail（audit-2，独立复测 2026-12-29）：① `git show --stat` 五提交对照 D1-D7 与各 Phase Targets：无并行会话文件混入（无 docs/generated、12-26.md、2026-12-26 计划、_gen 面）；抽查 diff——STYLE-TIME B2b 上界确走 `CoreMetrics.currentTimeMillis()`（冻结时钟偏离理由与 Execution 记录一致）、ERRORCODE 两码字符串原样迁入 ErpFinErrors/ErpHrErrors、mfg 8 处裸抛改 ErpMfgErrors NopException 且 snapshot×3 super 首行在位、STRUCT-03 newEntity 通道（I*Biz @Inject 均非 private + pur/mfg daoFor(X).newEntity() D4 偏离带注释）、STRUCT-13 末参 IServiceContext、STRUCT-09 save @Name("data")、STRUCT-14 mfg super 首行。② kms 独立复跑：style totalHits=138（STYLE-TIME/ERRORCODE PASS，EXCEPTION 残留仅 module-common-test harness + ErpFinPostingException 豁免簇）；biz fail=942（STRUCT-03/07/09/13 零命中，STRUCT-14 仅 hr Department:54/Position:41 两条裁定豁免预期 FAIL）——与 Verification 记录 138/942 完全吻合。③ `mvn -pl module-hr/erp-hr-service test` 独立复跑 BUILD SUCCESS 全绿。④ D5 分档核验：hr×2 P1-CK-hr-001 注释实读确为故意跳过 super（tree children 路径无效），豁免裁定成立；pur/mfg daoFor 偏离理由（mfg-service→inventory-service DAG 反向不可加依赖）成立且已记录；B2b currentTimeMillis() 冻结时钟理由成立；@NopTestConfig 短形态为语义零变更表面改写。⑤ 文档对齐：12-29.md 收口条目含 record-note 评估；git show 抽查 07-31/12-25 合并为纯追加（原条目一字未动）；2026-12-22.md 确为并行会话脏文件（docs/issues→registries 改写未提交），延期理由成立。⑥ plan-status --check 复跑见 Closure 后更新行。⑦ plan-status 残余 FAIL 属格式/工具语义而非执行缺陷：`- Executor: exec-rule-remediation（独立执行会话；…）` 带尾注不满足 consumer-ledger 严格正则 `^- Executor: <id>$`（executor identity FAIL 之源）；style/biz/orm/process 四 pass 行 exit=1 为 checker 对豁免簇 FAIL 的工具语义（计划已如实裁定），ib-check exit=75 已诚实记录待并行 pom 收口复跑——均不构成本计划审计阻塞（P2 簿记项，carrier=本计划簿记修订/后续豁免登记工作项）。
 （append-only）
 
 ## Closure Findings
