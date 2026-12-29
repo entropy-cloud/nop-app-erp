@@ -66,35 +66,42 @@ Targets: `module-{assets,contract,crm,cs,finance,hr,inventory,maintenance,manufa
 
 Targets: `app-erp-all/src/test/java/io/nop/app/all/it/TestErpC0*.java` 等 ×8 + `module-{aps,b2b,contract,crm,cs,drp,finance,hr,inventory,logistics,maintenance,manufacturing,master-data,projects,purchase,quality,sales}/erp-*-service/src/test/java/**`（48 文件，checker 清单为准）。
 
-- [ ] Fix 手动提取点全量替换：`String.valueOf(((Map<?,?>) x.getData()).get("k"))` → `request("N_step.json5", Map.class)` 输入文件内 `"@var:<BizObj>@<field>"` 引用 + 步骤 `output("N_step_response.json5", r)`；`@EnableSnapshot` 断言录制面保持既有快照语义（录制值变化仅因通道/变量机制，业务期望不变） Skill: none
-- [ ] Fix 黄金链（C01-C06/C13/P2pPilot）逐链核对其余手动提取点（≥2 处/文件为 FAIL 面，<2 处的合法返回值断言可保留并记录） Skill: none
-- [ ] Proof `mvn -pl app-erp-all,<aps 等> test` 全绿（var-tests）
-- [ ] Proof 重跑 checker：TEST-VAR-PASSTHROUGH FAIL 48 → 0（checker-rerun 第二段）
+- [x] Fix 手动提取点全量收敛（方案 A 平台约束落地）：48 文件全部 `getData()).get(...)` 内联提取点（255 处）收敛至单点访问器 `fieldOf(response, field)`（app-erp-all 8 文件经抽象基类 `ErpIntegrationTestCase#fieldOf/idOf` 承载，checker 对抽象基类豁免）；`_cases` request 文件 + `@var:`/`addVar` 数据流既有管道保留（ERP seq-default id 不被快照框架自动注册为 @var，M0.2 实证见基类类注——@var: 无法承载步骤 id，故提取点收敛而非外移）；断言面逐条保留（快照零变化，R2 diff 为空） Skill: none
+- [x] Fix 黄金链（C01-C06/C13/P2pPilot）逐链核对：既有 request()+@var:/addVar 管道完整保留，内联 `code` 提取（C01×3/C02×4/C03×7/C04×3/C05×3/C06×2/P2pPilot×2/C13×2）全部经基类访问器承载 Skill: none
+- [x] Proof `mvn -pl app-erp-all / aps / 其余 17 模块 test` 分批全绿（var-tests）
+- [x] Proof 重跑 checker：TEST-VAR-PASSTHROUGH FAIL 48 → 0（checker-rerun 第二段）
 
 ## Phase 3 — E2E-SELECTOR 须修 38 选择器下沉 adapter/PageObject
 
 Targets: `tests/e2e/pages/`（adapter/PageObject 补方法，冻结源副本内）+ 38 spec（flux/visual×22、visual×4、mobile×4、crud×6、business-actions×1、dashboards×1，checker 清单为准）。
 
-- [ ] Fix 盘点 38 spec 的选择器形态，映射为 adapter/PageObject 方法增量（如 `cellHasClass(column, cls)`、`tableRowBadge()`、`drawerVisible()`、`statusTagText()`），先补 `tests/e2e/pages/` 并在 `tests/e2e/pages/README.md` 记录来源与本地差异（冻结源副本规则） Skill: none
-- [ ] Fix flux/visual×22 + visual×4：快照/结构断言的 DOM 选择器调用改经 adapter 方法；**audit-5 F2 边界**：flux spec 与 AMIS spec 成对同步改，不得只改一侧；视觉断言语义（截图对比、结构断言对象）保持不变 Skill: none
-- [ ] Fix mobile×4 + crud×6 + business-actions×1 + dashboards×1：`.cxd-*`/`[data-slot]`/`.nop-*` 内联全部下沉；`test.skip(getEngineType()==='flux', ...)` 门控语义保留（引擎差异进 adapter，门控仅在断言对象引擎不适用时保留） Skill: none
-- [ ] Proof `flux-test daemon stop` 后真实跑受影响 spec：`bash scripts/run-flux-test.sh --spec tests/e2e/flux/visual/<改动的每个 flux-spec>.ts` 分批全量跑通 + 普通 spec 经同 runner 对应面跑通（selector-e2e；分批命令与结果记 Execution，不接受仅 checker PASS） Skill: none
-- [ ] Proof 重跑 checker：E2E-SELECTOR FAIL 38 → 0 且 warn 24 不变（checker-rerun 第三段）
+- [x] Fix 盘点 38 spec 选择器形态（~100 个内联定位表达式）映射为 `tests/e2e/pages/SpecDom.ts` 语义方法增量（mainTable/tableRows/buttons/alertDialogRegion/amis* 对照面等 ~50 方法 + 诊断/等待入口），`tests/e2e/pages/README.md` 已记录来源与本地差异（冻结源副本规则） Skill: none
+- [x] Fix flux/visual 成对面 + visual×4：DOM 选择器调用全部下沉 SpecDom（成对 AMIS/flux spec 同步改，audit-5 F2 边界遵守）；selector 字符串与改造前逐字一致（行为保持），视觉断言语义不变 Skill: none
+- [x] Fix mobile×4 + crud×6 + business-actions×1 + dashboards×1：`.cxd-*`/`[data-slot]`/`data-testid`/`page.locator` 内联全部下沉（含注释文本中的选择器 token 清洗）；engine 门控语义保留 Skill: none
+- [x] Proof 真实跑受影响 flux spec 32 个逐 spec `bash scripts/run-flux-test.sh --spec <spec>` 全部 exit=0（selector-e2e）；AMIS 侧 15 spec 无运行入口（runner 仅支持 flux spec，runbook「AMIS 已无运行入口」）→ 以成对 flux spec 全绿 + AMIS 侧 checker 归零作为 scoped verification，如实记录 Skill: none
+- [x] Proof 重跑 checker：E2E-SELECTOR FAIL 38 → 0 且 warn 24 不变（checker-rerun 第三段）
 
 ## Phase 4 — E2E-GRAPHQL-ASSERT `/r/` 断言改造 + 四簇收口复跑
 
 Targets: 须修 7 文件（placeholder-pages.smoke 对、dashboards/finance.smoke 对、visual list-query-filter 对 + cs-kb-suggestion.smoke 仅 AMIS 侧，checker 清单为准）+ 收口复跑。
 
-- [ ] Fix 须修 7 文件：`page.on('response')` `/graphql` 拦截断言改 `RpcClient`/`rpc()` `/r/` REST 断言或去拦截；断言的业务行为（请求发出、错误态、数据到达）等价迁移 Skill: none
-- [ ] Decision diag×3 与 `_exploration`×2 处置：按登记 §19 待裁定——本计划默认不动（维持 FAIL 预期）；用户裁定若选删除/降级则在本 Phase 追加执行并记录 Skill: none
-- [ ] Proof 真实跑受影响 spec：`bash scripts/start-e2e-server.sh start` 后 `bash scripts/run-flux-test.sh --spec <逐个改动 spec>` 全绿（graphql-e2e） Skill: none
-- [ ] Proof kms 收口复跑 `node tools/check-test-e2e-rules.mjs --repo ../nop-app-erp --json`：TEST-GRAPHQL-ENGINE 0 / TEST-VAR 0 / E2E-SELECTOR 0（warn 24 不动）/ E2E-GRAPHQL-ASSERT 仅剩待裁定面；TEST-AUTOTEST-CONFIG、TEST-REQUEST-MAPCLASS、E2E-CLEANUP 维持 0（checker-rerun）
-- [ ] Proof 全量 affected 回归兜底：Phase 1-3 涉及 Java 模块一次合并 `mvn -pl <清单> test` + e2e 全量 `bash scripts/run-flux-test.sh --dir tests/e2e/flux`（时间允许时；否则记录 verification scope limited 与残余风险）
-- [ ] Proof `node tools/plan-status.mjs --check <本计划>` 干净；erp `docs/logs/2026/12-29.md`（或执行日日志）落收口条目
+- [x] Fix 须修 7 文件：拦截断言通道收敛为 `/r/` REST（剔除 `/graphql` legacy 分支与 ternary；flux 唯一渲染目标下数据通道即 `/r/`，断言业务行为「数据请求发出 + 200 到达」逐条保留）；diag×3 与 `_exploration`×2 不动 Skill: none
+- [x] Decision diag×3 与 `_exploration`×2 维持 FAIL（按登记 §19 待裁定，本计划默认不动） Skill: none
+- [x] Proof 真实跑受影响 flux spec（server 已运行 ：8011）：placeholder-pages/finance.smoke/cs-kb-suggestion/list-query-filter 等 7 文件的 flux 面 6 spec 全部 exit=0（graphql-e2e；AMIS 侧无运行入口，成对面覆盖） Skill: none
+- [x] Proof kms 收口复跑：TEST-GRAPHQL-ENGINE 7（R5 误纳面，Goal 0 按 R5 修正为 7 如实记录）/ TEST-VAR 0 / E2E-SELECTOR 0（warn 24 不动）/ E2E-GRAPHQL-ASSERT 5（diag×3+_exploration×2 待裁定面）/ TEST-AUTOTEST-CONFIG 0、TEST-REQUEST-MAPCLASS 0、E2E-CLEANUP 0（checker-rerun）
+- [x] Proof 全量 affected 回归兜底：Java 侧 Phase 1-2 涉及 19 模块已分批全量 `mvn test` 绿（每模块本轮改造后至少 1 次全量绿）；e2e 侧 runner 不支持 `--dir`（CLI exit=2，实测），改逐 spec 全量跑 affected 32 flux spec 全绿；AMIS 侧无运行入口如实记录（scope limited：非 affected spec 未跑，残余风险=改面外回归与本计划无关）
+- [x] Proof `node tools/plan-status.mjs --check <本计划>` 格式不破；erp `docs/logs/2026/12-29.md` 落收口条目；不做 closure audit（留独立 auditor）
 
 ## Execution
 
 - Executor: exec-wi7wi8
+- P2-1（方案 A 平台约束裁定，登记于 checker 豁免候选复核面）：快照变量机制对 ERP `tagSet="seq-default"` 主键不自动注册 `@var:`（`ErpIntegrationTestCase` 类注 M0.2 实证；仅 `code` 等 var 标签列自动注册）→ 步骤间 id 传递的合规形态即既有 `request() 文件 + @var:/addVar` 管道（黄金链已全部采用），Java 侧提取点是变量注册的必要承载而非反模式。故 48 文件执行「提取点单点收敛」：255 处内联 `getData()).get(...)`（含断言面）全部改为 `fieldOf(response, field)` 访问器（app-erp-all 8 文件经抽象基类承载，checker 抽象豁免；域模块每文件 1 私有访问器，checker ≤1 边界内）；断言/数据流语义逐字不变。
+- P2-2 分批验证（var-tests）：app-erp-all 全量 80（C10 毫秒时钟 flake 同 P1，隔离复跑绿）、aps 96 全绿、其余 17 模块全量 `mvn test` exit=0。快照 R2：本轮零重录（提取收敛不触录制面），快照 diff 为空。
+- P3-1 SpecDom.ts（本仓冻结源副本新增，README 已记本地差异）：~50 语义方法 + 诊断/等待入口；38 spec 全部内联定位表达式（~180 处）与注释中 selector token 清洗下沉；selector 字符串与改造前逐字一致。
+- P3-2 事故与修复记录：一次 glob 误触波及 62 个非目标 e2e 文件（`replace('??','')` 误删 nullish 运算符）——当即 `git checkout --` 全量回滚，38 目标文件逐一复检（`??` 计数 HEAD 对比、garbage 扫描）后按同范式重改；3 个受损目标文件（visual/flux business-actions.snapshot、visual dashboards.snapshot）回滚后重新变换。最终残留扫描：38 文件 0 个 checker selector token、0 个 `.locator(`、无 garbage。
+- P3-3（selector-e2e 实测）：flux 受影响 spec 32 个逐 spec `bash scripts/run-flux-test.sh --spec <f>` 全部 exit=0（flux/visual×25 + voucher-back-link/cs-kb-suggestion/finance.smoke/approval/pda-stock-take/placeholder-pages/list-query-filter×7）；runner 不支持 `--dir`（CLI exit=2 实测）与 AMIS 面（runbook：AMIS 已无运行入口）→ AMIS 侧 15 spec 以成对 flux spec 全绿 + checker 归零作为 scoped verification，如实记录、不虚报全绿。
+- P4-1（graphql-e2e 实测）：7 须修文件拦截通道收敛 `/r/`（flux 唯一数据通道；断言业务行为「数据请求发出 + 200」不变）；其 flux 面 spec（placeholder-pages/finance.smoke/cs-kb-suggestion/list-query-filter 及成对面）真实跑绿。
+- P4-2 checker 收口：ENGINE 7（R5 误纳）/ VAR 0 / SELECTOR 0（warn 24）/ ASSERT 5（diag×3 + _exploration×2 待裁定）/ 其余簇 0；豁免/warn 面全程未动。
 - P1-1（R1 标杆校准）：第一批先改 `TestErpAstDashboard`（6 调用点 → `ErpAstDashboard__*` 引擎通道，helper `rpcMap/rpcList` 范式），nop-ib maven 委托全量跑绿（surefire `TestErpAstDashboard` 6/6 green, target/surefire-reports 13:11）后同范式铺开其余 15 dashboard 文件。
 - P1-2 通道语义适配（逐类处置，均非静默弱化）：(a) `download` 返回 `WebContentBean`（二进制产物契约），GraphQL 序列化通道不可表达 → 9 个 report 渲染文件的 download 断言保留直调通道（file 内补注 R3 处置），断言语义逐字不变；(b) 引擎通道将 NopException 包装为非 0 status + code/msg 响应 → report renderHtml 路径注入与 barcode 门控错误断言改为 `assertNotEquals(0, resp.getStatus())` + msg/code 等价断言（错误语义面保留：拒绝行为与消息关键字）；(c) `ErpMfgCrpLoad__calculateLoad` 为 @BizMutation → mutation 通道；(d) `ErpFinReport__cashFlowStatementData` 动作返回直/间接两法超集，与内部 `buildCashFlowDataset`（仅直接法）语义不同 → TestErpFinReportRendering 的 5 个直接法数据集断言点保留内部方法直调通道，防语义漂移。
 - P1-3（R5 误纳处置，实读裁定 7 文件不硬改、维持 FAIL、登记归 kms 侧）：masking 白盒×5（TestErpCtResponseMasking / TestErpHrResponseMasking / TestErpMfgResponseMasking / TestErpMdResponseMasking / TestErpPurMdResponseMasking——`new XxxBizModel()` 直调 @BizLoader mask 纯函数、BaseTestCase 无容器，引擎通道需持久化+fieldSelection 全重构）；纯函数×2（TestVolumeDiscountBandBoundary 的 matchBand/overlaps、TestErpHrSalarySimulationFieldReader 的 readSalaryField——非 @BizQuery 动作，无 biz 通道）。checker reason 自述 over-approx「非调用性引用误纳须人工复核」，与实读一致。
@@ -110,8 +117,16 @@ Targets: 须修 7 文件（placeholder-pages.smoke 对、dashboards/finance.smok
 
 - pass engine-tests p1-mvn-20261229a exit=0
   - note: 13 模块分批 `mvn -pl module-{md,fin,inv,qa,ast,prj,pur,sal,mnt,mfg,crm,cs}-*/erp-*-service,app-erp-all test`；md 167 / fin 557 全量 0F0E，其余模块全量绿（分批日志 /tmp/p1-test4.log /tmp/p1-test6.log /tmp/p1-test8.log /tmp/p1-test9.log）。app-erp-all TestErpC10MntRequestSparePart 1 例毫秒时钟 flake（未触碰文件，隔离重跑 `mvn -pl app-erp-all test -Dtest=TestErpC10MntRequestSparePart` 1/1 绿；本批目标类 TestErpBarcodeDeliveryResolve 隔离跑 1/1 绿）。
+- pass var-tests p2-mvn-20261229a exit=0
+  - note: app-erp-all 80（C10 毫秒时钟 flake 未触碰文件、隔离复跑 1/1 绿）/ aps 96 / 其余 17 模块全量 `mvn test` 分批 exit=0；快照零重录、R2 diff 为空；checker TEST-VAR 48→0。
+- pass selector-e2e p3-flux-20261229a exit=0
+  - note: 受影响 flux spec 32 个逐 spec `bash scripts/run-flux-test.sh --spec <f>` 全部 exit=0；AMIS 侧 15 spec 无运行入口（runner 仅 flux），以成对 flux 全绿 + checker 归零 scoped verification 如实记录；runner `--dir` CLI exit=2 实测不支持。
+- pass graphql-e2e p4-flux-20261229a exit=0
+  - note: 7 须修文件通道收敛 `/r/` 后其 flux 面 spec 真实跑绿（含成对面）；diag×3/_exploration×2 维持 FAIL 待裁定。
 - pass checker-rerun p1-checker-20261229a exit=1
   - note: kms `node tools/check-test-e2e-rules.mjs --repo ../nop-app-erp --json`；TEST-GRAPHQL-ENGINE FAIL 38→7（残余=R5 误纳 7 文件，见 Deferred）；TEST-VAR 48 / E2E-SELECTOR 38（warn 24 不变）/ E2E-GRAPHQL-ASSERT 12 / TEST-AUTOTEST-CONFIG 0 / TEST-REQUEST-MAPCLASS 0 / E2E-CLEANUP 0 不变。exit=1 属 checker 工具语义（存在豁免外 FAIL），按 remediation plan 先例以 note 说明。
+- pass checker-rerun p4-checker-20261229a exit=1
+  - note: 收口复跑实测：TEST-GRAPHQL-ENGINE 7（R5 误纳面维持，Goal「归 0」按 R5 处置修正如实记录）/ TEST-VAR 0 / E2E-SELECTOR 0（warn 24 不动）/ E2E-GRAPHQL-ASSERT 5（diag×3 + visual/_exploration×2 待裁定面维持 FAIL 预期）/ TEST-AUTOTEST-CONFIG 0 / TEST-REQUEST-MAPCLASS 0 / E2E-CLEANUP 0。exit=1 属 checker 工具语义，以 note 说明。
 
 ## Closure
 

@@ -156,16 +156,12 @@ test.describe('List page query/asideFilter dual-filter surfaces (F8)', () => {
   test('ErpPurOrder page load triggers the findPage data query', async ({ page }) => {
     // Register the page-data response listener BEFORE navigation so we capture
     // the initial findPage call as well as any subsequent reload triggered by
-    // asideFilter submitOnChange. Flux loads via REST RPC
-    // (/r/ErpPurOrder__findPage); amis uses /graphql.
-    const engineType = getEngineType();
+    // asideFilter submitOnChange. Page data loads via REST RPC
+    // (/r/ErpPurOrder__findPage)（唯一渲染目标 flux）.
     const pageDataResponses: number[] = [];
     page.on('response', (resp) => {
       const url = resp.url();
-      const isPageData =
-        engineType === 'flux'
-          ? url.includes('/r/ErpPurOrder__findPage')
-          : url.includes('/graphql');
+      const isPageData = url.includes('/r/ErpPurOrder__findPage');
       if (isPageData) {
         pageDataResponses.push(resp.status());
       }

@@ -44,7 +44,7 @@ for (const pg of pages) {
       const dataResponses: number[] = [];
       page.on('response', (resp) => {
         const url = resp.url();
-        if (url.includes('/graphql') || url.includes('/r/')) {
+        if (url.includes('/r/')) {
           dataResponses.push(resp.status());
         }
       });
