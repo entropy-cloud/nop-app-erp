@@ -110,7 +110,7 @@ VFS 根目录 `/nop/task/` 在 `task.register-model.xml` 中定义（`resolveInD
 **注意**：
 - 使用前需确保 xbiz 文件已通过 `<x:post-extends>` 引入了 `biz-gen:TaskFlowSupport` 标签库（`xpl:lib="/nop/core/xlib/biz-gen.xlib"`），否则 `task:name`/`task:path` 属性会被忽略。
 - `task:path` 与 `task:name` 在同一 action 上互斥——同时定义会抛异常 `nop.err.biz.task-conflict-path-and-name`。
-- 本项目已有 `_vfs/erp/pur/_task/ErpPurReceive/approve.task.xml` 是早期手写、未被 xbiz 引用的孤立文件，不符合上述 VFS 约定。接入 `use-approval` 时删除，新 task 文件应放在 `_vfs/nop/task/` 下。
+- 早期曾有孤立手写文件 `_vfs/erp/pur/_task/ErpPurReceive/approve.task.xml`（未被 xbiz 引用，路径不符合上述 VFS 约定），已在 use-approval 审批标准化迁移中删除；仓库中现已无任何 `.task.xml`。新 task 文件应放在 `_vfs/nop/task/` 下。
 
 ## 与 nop-rule 集成
 
@@ -176,9 +176,9 @@ task.xml 中通过 `customType="rule:Execute"` 调用规则引擎，`rule:*` 前
 
 ## 完整示例
 
-参考 `module-purchase/erp-pur-service/src/main/resources/_vfs/erp/pur/_task/ErpPurReceive/approve.task.xml`（采购入库单审核：校验状态和数量 → 调规则判断超收 → 调库存域生成移动单 → 回写订单数量和状态）。
+参考 `module-purchase/erp-pur-service/src/main/java/app/erp/pur/service/processor/ErpPurReceiveApproveProcessor.java`（采购入库单审核：标准审批动作经 use-approval 接入，校验状态和数量 → 调规则判断超收 → 调库存域生成移动单 → 回写订单数量和状态）。
 
-> 该文件是早期手写、未被 xbiz `task:name` 引用的孤立 task.xml，路径 `_task/` 不符合 Nop VFS 约定。新 task 文件应放在 `_vfs/nop/task/` 下。该文件保留作步骤结构参考。
+> 该审批流早期由手写的 `_vfs/erp/pur/_task/ErpPurReceive/approve.task.xml`（孤立、未被 xbiz 引用）承载，已在 use-approval 迁移中删除；仓库中现已无 task.xml 示例，完整示例以上述 Processor 为准。
 
 ## Delta 定制
 
