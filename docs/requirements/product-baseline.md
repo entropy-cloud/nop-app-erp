@@ -20,6 +20,7 @@ nop-app-erp 是基于 Nop Platform 构建的产品化通用 ERP，覆盖 **18 �
 
 - 凭证过账时借贷必须平衡（Σ借方发生额 == Σ贷方发生额），失衡过账被拒绝。
 - 订单/出库/发票审核时按客户信用额度做信用检查（可用额 = 信用额度 − 跨单据未核销占用，订单金额折算本位币），超额按 `erp-sal.credit-check-level` 三级策略处理（SOFT_WARNING 告警放行 / SPECIAL_APPROVAL 专项审批后放行 / HARD_BLOCK 拒绝审核）。
+- 工单领料确认时按 BOM 消耗控制分级校验领料量，扣减预留并生成出库移动单（`erp-mfg.reservation-enabled` 开关预留消耗，超预留按 `erp-mfg.over-pick-warning` 告警放行），出库成本汇总回写工单材料成本；已出库领料单重复确认为空操作。
 
 ## First Complete Loop
 
