@@ -1,0 +1,11 @@
+{
+  "tcResults": [
+    {
+      "tc": "TC-CRM-0041",
+      "className": "io.nop.app.all.it.TestErpC15CrmLeadForecast",
+      "test": "testCrmLeadForecastClosedLoop",
+      "status": "failed"
+    }
+  ],
+  "unmapped": []
+}

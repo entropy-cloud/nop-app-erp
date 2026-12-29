@@ -1,0 +1,332 @@
+{
+  "tcResults": [
+    {
+      "tc": "TC-SAL-0074",
+      "className": "io.nop.app.all.it.TestErpBarcodeDeliveryResolve",
+      "test": "testDeliveryDocCodeResolved",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0084",
+      "className": "io.nop.app.all.it.TestErpC01P2pGoldenPath",
+      "test": "testP2pGoldenPath",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0085",
+      "className": "io.nop.app.all.it.TestErpC02PurReturnRefund",
+      "test": "testPurReturnRefund",
+      "status": "failed"
+    },
+    {
+      "tc": "TC-SAL-0075",
+      "className": "io.nop.app.all.it.TestErpC03O2cGoldenPath",
+      "test": "testO2cGoldenPath",
+      "status": "failed"
+    },
+    {
+      "tc": "TC-SAL-0076",
+      "className": "io.nop.app.all.it.TestErpC04SalReturnWithCs",
+      "test": "testSalReturnWithCs",
+      "status": "failed"
+    },
+    {
+      "tc": "TC-INV-0067",
+      "className": "io.nop.app.all.it.TestErpC05InvLandedCost",
+      "test": "testInvLandedCost",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0068",
+      "className": "io.nop.app.all.it.TestErpC06InvCostFlowCogs",
+      "test": "testInvCostFlowCogs",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0075",
+      "className": "io.nop.app.all.it.TestErpC07MfgWorkOrderLifecycle",
+      "test": "testMfgWorkOrderLifecycle",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-APS-0027",
+      "className": "io.nop.app.all.it.TestErpC08MrpApsRelease",
+      "test": "testMrpApsRelease",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0056",
+      "className": "io.nop.app.all.it.TestErpC09QaNcrCapaScrap",
+      "test": "testQaNcrCapaScrapClosedLoop",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0021",
+      "className": "io.nop.app.all.it.TestErpC10MntRequestSparePart",
+      "test": "testMntRequestSparePartClosedLoop",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0018",
+      "className": "io.nop.app.all.it.TestErpC11PrjCipCapitalizeMnt",
+      "test": "testPrjCipCapitalizeMntClosedLoop",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0019",
+      "className": "io.nop.app.all.it.TestErpC12PrjTimesheetSettlement",
+      "test": "testPrjTimesheetSettlementClosedLoop",
+      "status": "failed"
+    },
+    {
+      "tc": "TC-FIN-0173",
+      "className": "io.nop.app.all.it.TestErpC13FinPeriodCloseReverse",
+      "test": "testPeriodCloseReverseClosedLoop",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0174",
+      "className": "io.nop.app.all.it.TestErpC14FinBankReconBadDebt",
+      "test": "testBankReconBadDebtClosedLoop",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0041",
+      "className": "io.nop.app.all.it.TestErpC15CrmLeadForecast",
+      "test": "testCrmLeadForecastClosedLoop",
+      "status": "failed"
+    },
+    {
+      "tc": "TC-CS-0009",
+      "className": "io.nop.app.all.it.TestErpC16CsSlaNotification",
+      "test": "testCsSlaNotificationClosedLoop",
+      "status": "failed"
+    },
+    {
+      "tc": "TC-HR-0058",
+      "className": "io.nop.app.all.it.TestErpC17HrSalaryPayment",
+      "test": "testHrSalaryPaymentClosedLoop",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CT-0008",
+      "className": "io.nop.app.all.it.TestErpC18CtLifecycleRebate",
+      "test": "testCtLifecycleRebateClosedLoop",
+      "status": "failed"
+    },
+    {
+      "tc": "TC-B2B-0010",
+      "className": "io.nop.app.all.it.TestErpC19B2bAsnAutoReceiveLandedCost",
+      "test": "testB2bAsnAutoReceiveLandedCostClosedLoop",
+      "status": "failed"
+    },
+    {
+      "tc": "TC-DRP-0007",
+      "className": "io.nop.app.all.it.TestErpC20aDrpNetRequirementRelease",
+      "test": "testDrpNetRequirementRelease",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-DRP-0008",
+      "className": "io.nop.app.all.it.TestErpC20bDrpSimulationPromote",
+      "test": "testDrpSimulationPromote",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-APS-0028",
+      "className": "io.nop.app.all.it.TestErpC21ApsCapacityLoad",
+      "test": "testApsCapacityLoad",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0175",
+      "className": "io.nop.app.all.it.TestErpFinApDocBatchWiring",
+      "test": "testBatchTaskProcessesReceivedDocument",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0175",
+      "className": "io.nop.app.all.it.TestErpFinApDocBatchWiring",
+      "test": "testJobYamlWiringPointsToBatchTask",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0176",
+      "className": "io.nop.app.all.it.TestErpFinApDocumentPipeline",
+      "test": "testUploadContractNegativePaths",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0176",
+      "className": "io.nop.app.all.it.TestErpFinApDocumentPipeline",
+      "test": "testFailedStatusPersistedAfterSyncProcessFailure",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0176",
+      "className": "io.nop.app.all.it.TestErpFinApDocumentPipeline",
+      "test": "testDuplicateUploadRejectedPointingToExisting",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0176",
+      "className": "io.nop.app.all.it.TestErpFinApDocumentPipeline",
+      "test": "testRetryCountingAndDraftedIdempotentGuard",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0176",
+      "className": "io.nop.app.all.it.TestErpFinApDocumentPipeline",
+      "test": "testProcessPendingPerItemFailureIsolation",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0176",
+      "className": "io.nop.app.all.it.TestErpFinApDocumentPipeline",
+      "test": "testScannedImageNoTextGoesManualReview",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0176",
+      "className": "io.nop.app.all.it.TestErpFinApDocumentPipeline",
+      "test": "testUploadParseClassifyDraftHappyPath",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0176",
+      "className": "io.nop.app.all.it.TestErpFinApDocumentPipeline",
+      "test": "testLowConfidenceManualGateThenConfirmAndDraft",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0176",
+      "className": "io.nop.app.all.it.TestErpFinApDocumentPipeline",
+      "test": "testUploadRateLimitedGuard",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0176",
+      "className": "io.nop.app.all.it.TestErpFinApDocumentPipeline",
+      "test": "testPipelineDisabledByDefault",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0086",
+      "className": "io.nop.app.all.it.TestErpP2pPilot",
+      "test": "testP2pChain",
+      "status": "passed"
+    }
+  ],
+  "unmapped": [
+    {
+      "className": "app.erp.all.meta.TestModuleMetaReader",
+      "how": "no-match",
+      "tests": 7
+    },
+    {
+      "className": "io.nop.app.all.auth.TestAppActionAuthMerge",
+      "how": "no-match",
+      "tests": 1
+    },
+    {
+      "className": "io.nop.app.all.auth.TestAuthSeedEncodingProof",
+      "how": "no-match",
+      "tests": 2
+    },
+    {
+      "className": "io.nop.app.all.auth.TestAuthSeedLoadingProof",
+      "how": "no-match",
+      "tests": 3
+    },
+    {
+      "className": "io.nop.app.all.auth.TestErpDataAuthStructure",
+      "how": "no-match",
+      "tests": 6
+    },
+    {
+      "className": "io.nop.app.all.auth.TestExtensionDomainAuthInheritance",
+      "how": "no-match",
+      "tests": 3
+    },
+    {
+      "className": "io.nop.app.all.it.TestErpAiIntrospectionDisabledByDefault",
+      "how": "no-match",
+      "tests": 1
+    },
+    {
+      "className": "io.nop.app.all.it.TestErpAiIntrospectionEnabled",
+      "how": "no-match",
+      "tests": 1
+    },
+    {
+      "className": "io.nop.app.all.it.TestErpAuditProductionPath",
+      "how": "no-match",
+      "tests": 2
+    },
+    {
+      "className": "io.nop.app.all.it.TestErpFixtureBundleBatchEntry",
+      "how": "no-match",
+      "tests": 1
+    },
+    {
+      "className": "io.nop.app.all.it.TestErpFixtureBundleConsumerA",
+      "how": "no-match",
+      "tests": 1
+    },
+    {
+      "className": "io.nop.app.all.it.TestErpFixtureBundleConsumerB",
+      "how": "no-match",
+      "tests": 1
+    },
+    {
+      "className": "io.nop.app.all.it.TestErpFixtureBundleDirtyImport",
+      "how": "no-match",
+      "tests": 1
+    },
+    {
+      "className": "io.nop.app.all.seed.TestErpSeedDataIntegrity",
+      "how": "no-match",
+      "tests": 4
+    },
+    {
+      "className": "io.nop.app.all.web.ErpAllFluxPagesTest",
+      "how": "no-match",
+      "tests": 1
+    },
+    {
+      "className": "io.nop.app.all.web.ErpAllWebPagesCollectTest",
+      "how": "no-match",
+      "tests": 1
+    },
+    {
+      "className": "io.nop.app.all.web.ErpAllWebPagesTest",
+      "how": "no-match",
+      "tests": 1
+    },
+    {
+      "className": "io.nop.app.all.web.ErpFluxDebugInvPickerTest",
+      "how": "no-match",
+      "tests": 1
+    },
+    {
+      "className": "io.nop.app.all.web.ErpFluxDiffDemoTest",
+      "how": "no-match",
+      "tests": 2
+    },
+    {
+      "className": "io.nop.app.all.web.ErpFluxDualFileAndComplexTest",
+      "how": "no-match",
+      "tests": 2
+    },
+    {
+      "className": "io.nop.app.all.web.ErpPickerSchemaContractTest",
+      "how": "no-match",
+      "tests": 1
+    },
+    {
+      "className": "io.nop.job.local.config.TestErpAllJobYamlLoading",
+      "how": "no-match",
+      "tests": 1
+    }
+  ]
+}

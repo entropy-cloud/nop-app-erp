@@ -30,5 +30,27 @@ runs:
       passed: 264
       failed: 0
       skipped: 0
+  - id: RUN-20261229T232441Z-unit
+    commit: acc30ea5cfce6e253ffb93b26eb750daa0c97b4e
+    startedAt: '2026-12-29T23:25:16.324Z'
+    status: recorded
+    reportPath: docs/testing/e2e-runs/RUN-20261229T232441Z-unit/results.json
+    summary:
+      total: 1
+      passed: 0
+      failed: 1
+      skipped: 0
+      mode: unit-run
+  - id: RUN-20261229T232526Z-unit
+    commit: acc30ea5cfce6e253ffb93b26eb750daa0c97b4e
+    startedAt: '2026-12-29T23:31:19.659Z'
+    status: recorded
+    reportPath: docs/testing/e2e-runs/RUN-20261229T232526Z-unit/results.json
+    summary:
+      total: 80
+      passed: 28
+      failed: 8
+      skipped: 0
+      mode: unit-run
 tombstones: []
 aliases: []

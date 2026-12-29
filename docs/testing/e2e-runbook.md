@@ -1207,6 +1207,37 @@ mvn test -pl app-erp-all                                # 全量（含既有 12 
   seed 表（CREATE_TIME/UPDATE_TIME 字面时间戳刷新 + 表头列追赶，语义惰性）；响应快照（response.json5）
   中手工维护的 `*` 通配（不稳定时间戳族）会被覆写为原始 `@var` 引用，重录后须按 B4-B10 先例恢复。
 
+## unit-run 证据流水线（`tools/unit-run.mjs`，WI6）
+
+### 运行方式
+
+```bash
+node tools/unit-run.mjs --tests io.nop.app.all.it.TestErpC15CrmLeadForecast   # 单/多类（逗号分隔）
+node tools/unit-run.mjs --all                                                 # 全量（mvn test -pl app-erp-all）
+node tools/unit-run.mjs --tests <Class> --dry-run                             # 组装预览，不执行不落盘
+```
+
+- 底层即上节 JUnit 集成测试命令（`mvn test -pl app-erp-all [-Dtest=…]`），surefire 串行、H2 文件库
+  `app-erp-all/db/erp.mv.db` 等纪律全部适用。
+- **互斥守卫**：运行前工具自动执行 `lsof -i :8011` / `:8080`，任一端口占用即中止（exit 2）——与
+  live E2E 运行时互斥（同上节纪律，由工具强制）。
+- **className→tc 映射**：唯一来源 `docs/generated/test-index.json` `unitTests`（1:1 className→tc）。
+  映射不到的测试类进入 `unmapped` 清单，不虚构 tc。
+
+### 产物与登记
+
+- RUN 目录 `docs/testing/e2e-runs/RUN-<yyyyMMddTHHmmssZ>-unit/`：`results.json`（`tcResults[]`：
+  tc/className/test/status；status 如实记录 passed/failed/skipped，失败也是证据）、`junit.xml`
+  （surefire XML 转存，system-out/system-err 剥离）、`manifest.json`（e2e-evidence 契约 12 键；
+  unit 面无值键 null 填充，baseUrl=null、specMap/unregistered=[]、runId===目录名）、`artifacts/`
+  （surefire TEST-*.xml 原样）。产物通过 `node tools/e2e-run.mjs --check` 契约校验。
+- 登记自动追加 `docs/testing/e2e-runs/registry.yaml`（确定性 id 字典序插入，同 id 幂等不重复追加；
+  `reportPath` 指向 RUN 目录内 `results.json`）。exporter（`tools/export-knowledge.mjs`）由
+  registry 行 reportPath 的 `tcResults` 派生 TC evidenced-by，unit RUN 即证据面。
+- 工具退出码：0 = RUN 证据落盘（mvn 测试失败也落盘并如实记录）；2 = 环境错误（端口占用、mvn 不可
+  用、无本次运行的 surefire 报告）。
+- fixture 测试：`node --test tools/tests/unit-run.test.mjs`（映射/不虚构/登记幂等/manifest 封闭键）。
+
 ## 文件结构
 
 ```
