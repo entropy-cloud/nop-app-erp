@@ -1,5 +1,6 @@
 {
   "data": {
+  "posted": false,
     "id": "101",
     "code": "@var:ErpCtContract@code",
     "contractName": "冒烟合同",

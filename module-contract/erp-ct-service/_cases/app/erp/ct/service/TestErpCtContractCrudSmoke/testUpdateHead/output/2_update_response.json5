@@ -1,5 +1,6 @@
 {
   "data": {
+  "posted": false,
     "id": "101",
     "code": "@var:ErpCtContract@code",
     "orgId": null,

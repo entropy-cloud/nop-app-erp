@@ -6,6 +6,7 @@
     "items": [
       {
         "id": "101",
+        "posted": false,
         "code": "@var:ErpCtContract@code",
         "orgId": null,
         "contractName": "冒烟合同",

@@ -6,6 +6,7 @@
     "items": [
       {
         "id": "1",
+        "posted": false,
         "code": "@var:ErpPurRequisition@code",
         "orgId": null,
         "requesterId": "1",

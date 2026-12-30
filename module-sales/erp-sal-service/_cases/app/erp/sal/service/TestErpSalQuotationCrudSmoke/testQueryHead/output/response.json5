@@ -6,6 +6,7 @@
     "items": [
       {
         "id": "401",
+        "posted": false,
         "code": "@var:ErpSalQuotation@code",
         "orgId": null,
         "customerId": "101",

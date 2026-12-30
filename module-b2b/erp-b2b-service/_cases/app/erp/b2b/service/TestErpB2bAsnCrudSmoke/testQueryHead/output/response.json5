@@ -24,7 +24,8 @@
         "createTime": "*",
         "updatedBy": "autotest-ref",
         "updateTime": "*",
-        "businessDate": "@var:ErpB2bAsn@businessDate"
+        "businessDate": "@var:ErpB2bAsn@businessDate",
+    "posted": false
       }
     ],
     "limit": 10,

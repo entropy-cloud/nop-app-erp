@@ -23,7 +23,8 @@
         "updatedBy": "autotest-ref",
         "updateTime": "*",
         "approvedBy": null,
-        "approvedAt": null
+        "approvedAt": null,
+        "posted": false
       }
     ],
     "limit": 10,
