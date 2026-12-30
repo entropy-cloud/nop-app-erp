@@ -3,6 +3,7 @@ package app.erp.all.replay;
 import io.nop.api.core.annotations.biz.BizModel;
 import io.nop.api.core.annotations.biz.BizQuery;
 import io.nop.api.core.annotations.core.Name;
+import io.nop.api.core.context.ContextProvider;
 import io.nop.dao.seq.ISequenceGenerator;
 import io.nop.devtools.recorder.lineage.OrmLineageEntityMetaProvider;
 import io.nop.devtools.recorder.replay.H2ReplaySequenceManager;
@@ -75,12 +76,20 @@ public class ReplayDriverBizModel {
 
     @BizQuery
     public String replay(@Name("bundleDir") String bundleDir) {
+        // 捕获调用方用户态（auth filter 已在本线程解析 Bearer token）——
+        // 回放引擎执行 biz 操作需要已认证用户（否则 data=null + 权限 errors）
+        final io.nop.api.core.auth.IUserContext caller = ContextProvider.currentContext() instanceof io.nop.core.context.IServiceContext sc
+                ? sc.getUserContext() : null;
         RecordingBundlePlayer player = new RecordingBundlePlayer(
                 new PreservePkFixtureLoader(new OrmLineageEntityMetaProvider(ormSessionFactory)),
                 this::jdbcInsertRow,
                 new H2ReplaySequenceManager(dataSource, this::clearSequenceCache),
                 this::readEntityRows,
-                new ReplayEngineAdapter(graphQLEngine, null))
+                new ReplayEngineAdapter(graphQLEngine, null)
+                        .withContextCustomizer(ctx -> {
+                            if (caller != null)
+                                ctx.getServiceContext().setUserContext(caller);
+                        }))
                 .sequenceNameResolver((entity, pkColumn) -> null);
         ReplayResult result = player.replay(new java.io.File(bundleDir));
 
