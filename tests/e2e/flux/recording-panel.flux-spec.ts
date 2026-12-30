@@ -13,7 +13,7 @@ const COLLECT_DBG =
 test.describe('R3.1 recording panel entry (plan 2719)', () => {
   test('real-page debugger controls start/stop recording', async ({ page }: { page: any }) => {
     await page.evaluate(
-      "(function(){ localStorage.setItem('__FLUX_DEVTOOLS__','true'); window.__NOP_DEBUGGER__ = { gateway: { url: 'ws://127.0.0.1:18119/ws/devtools-gateway' } }; })()",
+      "(function(){ localStorage.setItem('__FLUX_DEVTOOLS__','true'); window.__NOP_DEBUGGER__ = { gateway: { url: 'ws://127.0.0.1:9/closed' } }; })()",
     );
     await page.waitForTimeout(1500);
     console.log('[r31] flag set');
