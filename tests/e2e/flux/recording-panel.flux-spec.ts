@@ -10,22 +10,27 @@ test.describe('R3.1 recording panel entry (plan 2719)', () => {
   test('real-page debugger controls start/stop recording', async ({ page }: { page: any }) => {
     // spec 层置位 flag + 网关（mount 的 1s 有界轮询在 30s 内拾取并挂载面板）
     await page.evaluate(
-      "(function(){ window.__FLUX_DEVTOOLS__ = true; window.__NOP_DEBUGGER__ = { gateway: { url: '" +
-        GATEWAY_WS +
-        "' } }; })()",
+      "(function(){ localStorage.setItem('__FLUX_DEVTOOLS__','true'); })()",
     );
     await page.waitForTimeout(1500);
 
     // 诊断：flag/mount/chunk 状态
     const diag = await page.evaluate(
-      "(function(){ return { flag: window.__FLUX_DEVTOOLS__, mount: !!document.querySelector('[data-testid=flux-debugger-panel-mount]'), mountHtml: (document.querySelector('[data-testid=flux-debugger-panel-mount]')||{innerHTML:''}).innerHTML.slice(0,150), rootLen: (document.getElementById('root')||{innerHTML:''}).innerHTML.length }; })()",
+      "(function(){ const dbg={}; for (let i=1;i<=3;i++){ const v=localStorage.getItem('r31dbg'+i); if(v) dbg['d'+i]=v; } return { dbg, flag: window.__FLUX_DEVTOOLS__, mount: !!document.querySelector('[data-testid=flux-debugger-panel-mount]'), mountHtml: (document.querySelector('[data-testid=flux-debugger-panel-mount]')||{innerHTML:''}).innerHTML.slice(0,150), rootLen: (document.getElementById('root')||{innerHTML:''}).innerHTML.length }; })()",
     );
     console.log('[r31-diag(pre-auth)] ' + JSON.stringify(diag));
 
     // 打开调试器浮窗（挂载后默认收起：title=打开调试器）
     const opener = page.locator('[data-testid=flux-debugger-panel-mount] button[title="打开调试器"]').first();
     console.log('[r31] waiting opener');
-    await expect(opener).toBeVisible({ timeout: 15_000 });
+    try {
+      await expect(opener).toBeVisible({ timeout: 15_000 });
+    } catch {
+      const dbg2 = await page.evaluate(
+        "(function(){ const o={}; for (let i=1;i<=3;i++){ const v=localStorage.getItem('r31dbg'+i); if(v) o['d'+i]=v; } o.mount=!!document.querySelector('[data-testid=flux-debugger-panel-mount]'); o.token=!!sessionStorage.getItem('auth:v2'); return o; })()",
+      );
+      throw new Error('OPENER-NOT-VISIBLE ' + JSON.stringify(dbg2));
+    }
     console.log('[r31] opener visible, clicking');
     await opener.click();
     console.log('[r31] opener clicked');
