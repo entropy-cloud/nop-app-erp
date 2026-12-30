@@ -25,7 +25,7 @@
 // 零新增依赖：node 内置 + tools/lib/registry.mjs（js-yaml vendor）。
 
 import { spawn, execFileSync } from 'child_process';
-import { existsSync, readdirSync, writeFileSync, readFileSync, statSync } from 'fs';
+import { existsSync, mkdirSync, readdirSync, writeFileSync, readFileSync, statSync } from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { createHash } from 'crypto';
@@ -398,6 +398,7 @@ async function main() {
   const git = gitInfo();
   const now = new Date().toISOString();
 
+  mkdirSync(runDirAbs, { recursive: true });
   // results.json
   writeFileSync(path.join(runDirAbs, 'results.json'), JSON.stringify({ tcResults, unmapped }, null, 2) + '\n');
   // junit.xml 转存（system-out/system-err 已剥离）；原始 surefire XML 不进 RUN 目录：

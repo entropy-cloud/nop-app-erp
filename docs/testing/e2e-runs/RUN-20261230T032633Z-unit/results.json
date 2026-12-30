@@ -1,0 +1,11 @@
+{
+  "tcResults": [
+    {
+      "tc": "TC-INV-0053",
+      "className": "app.erp.inv.service.perf.TestErpInvCostingReclosePerf",
+      "test": "testReclosePeriodCostsPerformanceBaseline",
+      "status": "passed"
+    }
+  ],
+  "unmapped": []
+}

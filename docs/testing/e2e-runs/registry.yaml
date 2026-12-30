@@ -195,5 +195,16 @@ runs:
       failed: 1
       skipped: 0
       mode: unit-run
+  - id: RUN-20261230T032633Z-unit
+    commit: cf9f36200b79f346b0ada2b02a77556eb30bf2c8
+    startedAt: '2026-12-30T03:26:54.552Z'
+    status: recorded
+    reportPath: docs/testing/e2e-runs/RUN-20261230T032633Z-unit/results.json
+    summary:
+      total: 1
+      passed: 1
+      failed: 0
+      skipped: 0
+      mode: unit-run
 tombstones: []
 aliases: []
