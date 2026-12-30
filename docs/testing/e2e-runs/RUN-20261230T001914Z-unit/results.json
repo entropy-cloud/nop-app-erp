@@ -1,0 +1,3605 @@
+{
+  "tcResults": [
+    {
+      "tc": "TC-INV-0017",
+      "className": "app.erp.inv.service.TestErpInvAcctDocProviderAccountKey",
+      "test": "testInvManufacturingReceiptKeys",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0017",
+      "className": "app.erp.inv.service.TestErpInvAcctDocProviderAccountKey",
+      "test": "testPurchasePriceVarianceKeys",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0017",
+      "className": "app.erp.inv.service.TestErpInvAcctDocProviderAccountKey",
+      "test": "testLandedCostKeys",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0017",
+      "className": "app.erp.inv.service.TestErpInvAcctDocProviderAccountKey",
+      "test": "testCostAdjustmentKeys",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0017",
+      "className": "app.erp.inv.service.TestErpInvAcctDocProviderAccountKey",
+      "test": "testInvPurchaseInputKeys",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0017",
+      "className": "app.erp.inv.service.TestErpInvAcctDocProviderAccountKey",
+      "test": "testInvSalesOutputKeys",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0018",
+      "className": "app.erp.inv.service.TestErpInvBatchCosting",
+      "test": "testOutgoingIsolatesByBatchNo",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0018",
+      "className": "app.erp.inv.service.TestErpInvBatchCosting",
+      "test": "testOutgoingMatchesBatchAndConsumes",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0018",
+      "className": "app.erp.inv.service.TestErpInvBatchCosting",
+      "test": "testIncomingAppendsCostLayerByBatch",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0018",
+      "className": "app.erp.inv.service.TestErpInvBatchCosting",
+      "test": "testOutgoingWithoutBatchNoRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0019",
+      "className": "app.erp.inv.service.TestErpInvBatchExpiryInterception",
+      "test": "testNonBatchManagedMaterialAllowed",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0019",
+      "className": "app.erp.inv.service.TestErpInvBatchExpiryInterception",
+      "test": "testFutureExpiryAllowed",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0019",
+      "className": "app.erp.inv.service.TestErpInvBatchExpiryInterception",
+      "test": "testBatchManagedMaterialRequiresBatchNoOnOutgoing",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0019",
+      "className": "app.erp.inv.service.TestErpInvBatchExpiryInterception",
+      "test": "testNullExpiryDateAllowed",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0019",
+      "className": "app.erp.inv.service.TestErpInvBatchExpiryInterception",
+      "test": "testTwoStepConfirmRejectedKeepsDraft",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0019",
+      "className": "app.erp.inv.service.TestErpInvBatchExpiryInterception",
+      "test": "testConfigDisabledAllowsExpired",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0019",
+      "className": "app.erp.inv.service.TestErpInvBatchExpiryInterception",
+      "test": "testIncomingMoveWithExpiredBatchAllowed",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0019",
+      "className": "app.erp.inv.service.TestErpInvBatchExpiryInterception",
+      "test": "testExpiryRejectedLeavesExistingReservationIntact",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0019",
+      "className": "app.erp.inv.service.TestErpInvBatchExpiryInterception",
+      "test": "testBatchNotInWarehouseRejectedOnOutgoing",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0019",
+      "className": "app.erp.inv.service.TestErpInvBatchExpiryInterception",
+      "test": "testExpiredRejectedDespiteNegativeStock",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0019",
+      "className": "app.erp.inv.service.TestErpInvBatchExpiryInterception",
+      "test": "testExpiredBatchRejectedOnConfirm",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0020",
+      "className": "app.erp.inv.service.TestErpInvConcurrentDeduct",
+      "test": "testConcurrentDeductRetryExhaustedThrows",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0020",
+      "className": "app.erp.inv.service.TestErpInvConcurrentDeduct",
+      "test": "testConcurrentFirstMoveMultiThreadNoDuplicateRows",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0020",
+      "className": "app.erp.inv.service.TestErpInvConcurrentDeduct",
+      "test": "testConcurrentDeductNoOversell",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0020",
+      "className": "app.erp.inv.service.TestErpInvConcurrentDeduct",
+      "test": "testConcurrentDeductWithNegativeStockAllowed",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0020",
+      "className": "app.erp.inv.service.TestErpInvConcurrentDeduct",
+      "test": "testConcurrentDeductRetrySucceeds",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0020",
+      "className": "app.erp.inv.service.TestErpInvConcurrentDeduct",
+      "test": "testConcurrentFirstMoveSameDimensionThrowsAndRetries",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0021",
+      "className": "app.erp.inv.service.TestErpInvCostAdjust",
+      "test": "testDuplicateApplyRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0021",
+      "className": "app.erp.inv.service.TestErpInvCostAdjust",
+      "test": "testStandardRevaluationPublishesFirmedRollupAndPostsVariance",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0021",
+      "className": "app.erp.inv.service.TestErpInvCostAdjust",
+      "test": "testMovingAverageCostIncrease",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0021",
+      "className": "app.erp.inv.service.TestErpInvCostAdjust",
+      "test": "testFifoAppendsAdjustLayerAndOutgoingConsumes",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0021",
+      "className": "app.erp.inv.service.TestErpInvCostAdjust",
+      "test": "testMovingAverageCostDecrease",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0021",
+      "className": "app.erp.inv.service.TestErpInvCostAdjust",
+      "test": "testApprovalGateRejectsUnapprovedWhenRequired",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0021",
+      "className": "app.erp.inv.service.TestErpInvCostAdjust",
+      "test": "testReverseRollsBackBalanceAndVoucher",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0021",
+      "className": "app.erp.inv.service.TestErpInvCostAdjust",
+      "test": "testNoBalanceAndNegativeCostRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0022",
+      "className": "app.erp.inv.service.TestErpInvCostingDispatch",
+      "test": "testDictionaryCodeMappingMovingAverage",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0022",
+      "className": "app.erp.inv.service.TestErpInvCostingDispatch",
+      "test": "testUnrecognizedCostMethodFallsBackToDefault",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0022",
+      "className": "app.erp.inv.service.TestErpInvCostingDispatch",
+      "test": "testCostingDisabledFallbackToMovingAverage",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0022",
+      "className": "app.erp.inv.service.TestErpInvCostingDispatch",
+      "test": "testInternalTransferCarriesCostAcrossWarehouses",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0022",
+      "className": "app.erp.inv.service.TestErpInvCostingDispatch",
+      "test": "testMaterialConfiguredMovingAverageUnchangedBehavior",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0022",
+      "className": "app.erp.inv.service.TestErpInvCostingDispatch",
+      "test": "testMaterialCostMethodNullFallsBackToAcctSchema",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0023",
+      "className": "app.erp.inv.service.TestErpInvFifoCosting",
+      "test": "testIncomingAppendsCostLayer",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0023",
+      "className": "app.erp.inv.service.TestErpInvFifoCosting",
+      "test": "testFirstOutgoingWithoutCostLayerRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0023",
+      "className": "app.erp.inv.service.TestErpInvFifoCosting",
+      "test": "testReverseRestoresCostInvariant",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0023",
+      "className": "app.erp.inv.service.TestErpInvFifoCosting",
+      "test": "testOutgoingLedgerTotalCostFlowsToDispatcher",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0023",
+      "className": "app.erp.inv.service.TestErpInvFifoCosting",
+      "test": "testOutgoingConsumesSingleLayer",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0023",
+      "className": "app.erp.inv.service.TestErpInvFifoCosting",
+      "test": "testOutgoingSpansMultipleLayersWeightedCost",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0024",
+      "className": "app.erp.inv.service.TestErpInvFifoCostingEndToEnd",
+      "test": "testReclosePeriodCostsNormalDataIsNoOp",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0024",
+      "className": "app.erp.inv.service.TestErpInvFifoCostingEndToEnd",
+      "test": "testFifoEndToEndCostLayerCogsAndPosting",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0024",
+      "className": "app.erp.inv.service.TestErpInvFifoCostingEndToEnd",
+      "test": "testReclosePeriodCostsRebuildsMissingLayer",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0025",
+      "className": "app.erp.inv.service.TestErpInvFinanceReversalWriteback",
+      "test": "testFinanceReverseRollsBackOwnershipTransferPosted",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0026",
+      "className": "app.erp.inv.service.TestErpInvImmutableSaveChannel",
+      "test": "testSaveChannelRejectsImmutableEntity",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0027",
+      "className": "app.erp.inv.service.TestErpInvLandedCostAllocationEngine",
+      "test": "testEmptyReceiveLinesRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0027",
+      "className": "app.erp.inv.service.TestErpInvLandedCostAllocationEngine",
+      "test": "testAllocateByAmount",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0027",
+      "className": "app.erp.inv.service.TestErpInvLandedCostAllocationEngine",
+      "test": "testAllocateByWeight",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0027",
+      "className": "app.erp.inv.service.TestErpInvLandedCostAllocationEngine",
+      "test": "testAllocateByQuantity",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0027",
+      "className": "app.erp.inv.service.TestErpInvLandedCostAllocationEngine",
+      "test": "testRoundingRemainderAbsorbedByLastLine",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0028",
+      "className": "app.erp.inv.service.TestErpInvLandedCostEndToEnd",
+      "test": "testAllocateByAmount",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0028",
+      "className": "app.erp.inv.service.TestErpInvLandedCostEndToEnd",
+      "test": "testDuplicateAllocationRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0028",
+      "className": "app.erp.inv.service.TestErpInvLandedCostEndToEnd",
+      "test": "testMultipleAPPARTNERS",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0028",
+      "className": "app.erp.inv.service.TestErpInvLandedCostEndToEnd",
+      "test": "testAllocateByQuantity",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0029",
+      "className": "app.erp.inv.service.TestErpInvLandedCostReversal",
+      "test": "testReverseApproveRejectsNotPosted",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0029",
+      "className": "app.erp.inv.service.TestErpInvLandedCostReversal",
+      "test": "testReverseApproveRedReversesVoucherAndCostLayer",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0030",
+      "className": "app.erp.inv.service.TestErpInvLedgerImmutable",
+      "test": "testLedgerGenericUpdateAndDeleteRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0031",
+      "className": "app.erp.inv.service.TestErpInvLifoCosting",
+      "test": "testOutgoingConsumesNewestLayerFirst",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0031",
+      "className": "app.erp.inv.service.TestErpInvLifoCosting",
+      "test": "testIncomingAppendsCostLayer",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0031",
+      "className": "app.erp.inv.service.TestErpInvLifoCosting",
+      "test": "testFirstOutgoingWithoutCostLayerRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0031",
+      "className": "app.erp.inv.service.TestErpInvLifoCosting",
+      "test": "testOutgoingConsumesSingleLayer",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0032",
+      "className": "app.erp.inv.service.TestErpInvOwnershipTransfer",
+      "test": "testNonVmiConsumeNoPayable",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0032",
+      "className": "app.erp.inv.service.TestErpInvOwnershipTransfer",
+      "test": "testVmiConsumeReclassifyAndPostPayable",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0032",
+      "className": "app.erp.inv.service.TestErpInvOwnershipTransfer",
+      "test": "testLocationMismatchThrows",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0032",
+      "className": "app.erp.inv.service.TestErpInvOwnershipTransfer",
+      "test": "testTrackingDisabledDoneThrows",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0033",
+      "className": "app.erp.inv.service.TestErpInvPosting",
+      "test": "testMoveDoneGeneratesVoucherAndPosted",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0033",
+      "className": "app.erp.inv.service.TestErpInvPosting",
+      "test": "testInternalTransferNoPosting",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0033",
+      "className": "app.erp.inv.service.TestErpInvPosting",
+      "test": "testPostingFailureLeavesMoveDonePostedFalse",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0034",
+      "className": "app.erp.inv.service.TestErpInvReservationWriteApi",
+      "test": "testReleaseCompletedAfterPartialConsume",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0034",
+      "className": "app.erp.inv.service.TestErpInvReservationWriteApi",
+      "test": "testConsumeCapsAtRemaining",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0034",
+      "className": "app.erp.inv.service.TestErpInvReservationWriteApi",
+      "test": "testReleaseCompletedFullyConsumed",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0034",
+      "className": "app.erp.inv.service.TestErpInvReservationWriteApi",
+      "test": "testConcurrentCreateReservationNoLostUpdate",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0034",
+      "className": "app.erp.inv.service.TestErpInvReservationWriteApi",
+      "test": "testCreateReservationMinSemantics",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0034",
+      "className": "app.erp.inv.service.TestErpInvReservationWriteApi",
+      "test": "testNoOpWhenNoReservation",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0034",
+      "className": "app.erp.inv.service.TestErpInvReservationWriteApi",
+      "test": "testConsumeTracksAndDecrements",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0034",
+      "className": "app.erp.inv.service.TestErpInvReservationWriteApi",
+      "test": "testReleaseCancelledReleasesAll",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0034",
+      "className": "app.erp.inv.service.TestErpInvReservationWriteApi",
+      "test": "testCreateReservationReservesBalance",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0034",
+      "className": "app.erp.inv.service.TestErpInvReservationWriteApi",
+      "test": "testCreateReservationIdempotent",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0035",
+      "className": "app.erp.inv.service.TestErpInvResolverRawValueAfterReadPathMasking",
+      "test": "resolverReturnsRawFirmedCostUnderUnauthorizedContext",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0035",
+      "className": "app.erp.inv.service.TestErpInvResolverRawValueAfterReadPathMasking",
+      "test": "resolverReturnsRawFirmedCostUnderNoContext",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0036",
+      "className": "app.erp.inv.service.TestErpInvSerialNumberOutboundGuard",
+      "test": "testInStockSerialOutboundFlipsToOut",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0036",
+      "className": "app.erp.inv.service.TestErpInvSerialNumberOutboundGuard",
+      "test": "testReservedSerialRejectedOnOutgoing",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0036",
+      "className": "app.erp.inv.service.TestErpInvSerialNumberOutboundGuard",
+      "test": "testSoldSerialRejectedOnOutgoing",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0036",
+      "className": "app.erp.inv.service.TestErpInvSerialNumberOutboundGuard",
+      "test": "testNonSerialManagedMaterialUnaffected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0037",
+      "className": "app.erp.inv.service.TestErpInvSkuReferenceChecker",
+      "test": "testStockBalanceOnHandReferencesSku",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0037",
+      "className": "app.erp.inv.service.TestErpInvSkuReferenceChecker",
+      "test": "testOpenStockMoveLineReferencesSku",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0037",
+      "className": "app.erp.inv.service.TestErpInvSkuReferenceChecker",
+      "test": "testUnreferencedSkuFalse",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0037",
+      "className": "app.erp.inv.service.TestErpInvSkuReferenceChecker",
+      "test": "testSerialNumberStatusContrast",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0038",
+      "className": "app.erp.inv.service.TestErpInvSnapshotAndStockCheck",
+      "test": "testSnapshotWarehouseAndMaterialFilters",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0038",
+      "className": "app.erp.inv.service.TestErpInvSnapshotAndStockCheck",
+      "test": "testStockCheckDetectsAllMismatchTypes",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0038",
+      "className": "app.erp.inv.service.TestErpInvSnapshotAndStockCheck",
+      "test": "testSnapshotDeterministicVsLedgerSum",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0038",
+      "className": "app.erp.inv.service.TestErpInvSnapshotAndStockCheck",
+      "test": "testSnapshotAsOfBoundaryTrimsLaterFlows",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0038",
+      "className": "app.erp.inv.service.TestErpInvSnapshotAndStockCheck",
+      "test": "testStockCheckMultiOwnerRealDifferenceDetectedWithOwnerDim",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0038",
+      "className": "app.erp.inv.service.TestErpInvSnapshotAndStockCheck",
+      "test": "testStockCheckMultiOrgNoFalseMismatch",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0038",
+      "className": "app.erp.inv.service.TestErpInvSnapshotAndStockCheck",
+      "test": "testStockCheckMultiOwnerNoFalseMismatch",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0038",
+      "className": "app.erp.inv.service.TestErpInvSnapshotAndStockCheck",
+      "test": "testStockCheckMultiOrgRealDifferenceDetectedWithOrgDim",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0038",
+      "className": "app.erp.inv.service.TestErpInvSnapshotAndStockCheck",
+      "test": "testStockCheckConsistentBaseline",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0039",
+      "className": "app.erp.inv.service.TestErpInvSpecificCosting",
+      "test": "testOutgoingWithoutBatchOrSerialRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0039",
+      "className": "app.erp.inv.service.TestErpInvSpecificCosting",
+      "test": "testIncomingAppendsCostLayerByBatch",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0039",
+      "className": "app.erp.inv.service.TestErpInvSpecificCosting",
+      "test": "testOutgoingMatchesSpecificBatch",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0039",
+      "className": "app.erp.inv.service.TestErpInvSpecificCosting",
+      "test": "testOutgoingIsolatesByBatch",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0039",
+      "className": "app.erp.inv.service.TestErpInvSpecificCosting",
+      "test": "testOutgoingIgnoresFutureDatedSameBatchLayer",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0040",
+      "className": "app.erp.inv.service.TestErpInvStandardCostResolverValueExemptionInvariant",
+      "test": "noUserContextInjection",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0040",
+      "className": "app.erp.inv.service.TestErpInvStandardCostResolverValueExemptionInvariant",
+      "test": "documentedExpectedSetHolds",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0041",
+      "className": "app.erp.inv.service.TestErpInvStandardCosting",
+      "test": "testPpvFavorableActualLessThanStandard",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0041",
+      "className": "app.erp.inv.service.TestErpInvStandardCosting",
+      "test": "testNoStandardCostThrowsError",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0041",
+      "className": "app.erp.inv.service.TestErpInvStandardCosting",
+      "test": "testPpvUnfavorableActualGreaterThanStandard",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0041",
+      "className": "app.erp.inv.service.TestErpInvStandardCosting",
+      "test": "testStandardOutgoingUsesStandardCostForCogs",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0041",
+      "className": "app.erp.inv.service.TestErpInvStandardCosting",
+      "test": "testPpvDisabledSkipsVoucherButStandardCostStillRecorded",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0041",
+      "className": "app.erp.inv.service.TestErpInvStandardCosting",
+      "test": "testReverseRestoresCostInvariantAcrossRevaluation",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0042",
+      "className": "app.erp.inv.service.TestErpInvStockMoveBizModel",
+      "test": "testManualMoveStopsAtConfirmed",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0042",
+      "className": "app.erp.inv.service.TestErpInvStockMoveBizModel",
+      "test": "testCancelReleasesReservation",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0042",
+      "className": "app.erp.inv.service.TestErpInvStockMoveBizModel",
+      "test": "testGenerateMoveIdempotent",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0042",
+      "className": "app.erp.inv.service.TestErpInvStockMoveBizModel",
+      "test": "testIllegalTransitionRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0042",
+      "className": "app.erp.inv.service.TestErpInvStockMoveBizModel",
+      "test": "testGenerateMoveBusinessLinkedAutoCompletes",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0042",
+      "className": "app.erp.inv.service.TestErpInvStockMoveBizModel",
+      "test": "testReverseCreatesReverseMove",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0043",
+      "className": "app.erp.inv.service.TestErpInvStockMoveBookkeeping",
+      "test": "testCompleteWritesImmutableLedger",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0043",
+      "className": "app.erp.inv.service.TestErpInvStockMoveBookkeeping",
+      "test": "testReservedNotBypassedByNegativeStock",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0043",
+      "className": "app.erp.inv.service.TestErpInvStockMoveBookkeeping",
+      "test": "testConfirmInsufficientAvailableRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0043",
+      "className": "app.erp.inv.service.TestErpInvStockMoveBookkeeping",
+      "test": "testNegativeStockOffRejectsByDefault",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0043",
+      "className": "app.erp.inv.service.TestErpInvStockMoveBookkeeping",
+      "test": "testNegativeStockAvailableGoesNegative",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0043",
+      "className": "app.erp.inv.service.TestErpInvStockMoveBookkeeping",
+      "test": "testOutgoingDeductsBalance",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0043",
+      "className": "app.erp.inv.service.TestErpInvStockMoveBookkeeping",
+      "test": "testIncomingUpdatesBalanceAvgCost",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0043",
+      "className": "app.erp.inv.service.TestErpInvStockMoveBookkeeping",
+      "test": "testSubsequentIncomingReplenishes",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0043",
+      "className": "app.erp.inv.service.TestErpInvStockMoveBookkeeping",
+      "test": "testNegativeStockConfigAllowsShortage",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0044",
+      "className": "app.erp.inv.service.TestErpInvStockMoveCrudSmoke",
+      "test": "testQueryHead",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0044",
+      "className": "app.erp.inv.service.TestErpInvStockMoveCrudSmoke",
+      "test": "testUpdateHead",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0044",
+      "className": "app.erp.inv.service.TestErpInvStockMoveCrudSmoke",
+      "test": "testLineRelation",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0044",
+      "className": "app.erp.inv.service.TestErpInvStockMoveCrudSmoke",
+      "test": "testCreateHead",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0044",
+      "className": "app.erp.inv.service.TestErpInvStockMoveCrudSmoke",
+      "test": "testDeleteHead",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0045",
+      "className": "app.erp.inv.service.TestErpInvStockMoveGraphQL",
+      "test": "testGenerateMoveViaGraphQL",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0045",
+      "className": "app.erp.inv.service.TestErpInvStockMoveGraphQL",
+      "test": "testReverseViaGraphQL",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0046",
+      "className": "app.erp.inv.service.TestErpInvStockTakeCompleteDiffMove",
+      "test": "testZeroDifferenceGeneratesNoMove",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0046",
+      "className": "app.erp.inv.service.TestErpInvStockTakeCompleteDiffMove",
+      "test": "testBalanceChangesOnlyAfterMoveDone",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0046",
+      "className": "app.erp.inv.service.TestErpInvStockTakeCompleteDiffMove",
+      "test": "testPartialLineFailureIsolatedAndAlertDispatched",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0046",
+      "className": "app.erp.inv.service.TestErpInvStockTakeCompleteDiffMove",
+      "test": "testLossGeneratesOutgoingMove",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0046",
+      "className": "app.erp.inv.service.TestErpInvStockTakeCompleteDiffMove",
+      "test": "testRepeatedCompleteTakeRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0046",
+      "className": "app.erp.inv.service.TestErpInvStockTakeCompleteDiffMove",
+      "test": "testBackfillPersistedAndNoVoucherPosted",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0046",
+      "className": "app.erp.inv.service.TestErpInvStockTakeCompleteDiffMove",
+      "test": "testTakeItselfDoesNotChangeBalance",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0046",
+      "className": "app.erp.inv.service.TestErpInvStockTakeCompleteDiffMove",
+      "test": "testPartialLineFailureConfigOffSkipsNotify",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0046",
+      "className": "app.erp.inv.service.TestErpInvStockTakeCompleteDiffMove",
+      "test": "testCompleteTakeFromDraftRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0046",
+      "className": "app.erp.inv.service.TestErpInvStockTakeCompleteDiffMove",
+      "test": "testGainGeneratesIncomingMove",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0047",
+      "className": "app.erp.inv.service.TestErpInvTraceChain",
+      "test": "testReturnTraceBidirectional",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0047",
+      "className": "app.erp.inv.service.TestErpInvTraceChain",
+      "test": "testForwardAndBackwardTraceChain",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0047",
+      "className": "app.erp.inv.service.TestErpInvTraceChain",
+      "test": "testDelVersionFilterExcludesDeleted",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0047",
+      "className": "app.erp.inv.service.TestErpInvTraceChain",
+      "test": "testBatchTraceByBatchNo",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0047",
+      "className": "app.erp.inv.service.TestErpInvTraceChain",
+      "test": "testMaxDepthTruncation",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0047",
+      "className": "app.erp.inv.service.TestErpInvTraceChain",
+      "test": "testRingDetectionTruncated",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0047",
+      "className": "app.erp.inv.service.TestErpInvTraceChain",
+      "test": "testReverseSetsOriginReturnedMoveId",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0047",
+      "className": "app.erp.inv.service.TestErpInvTraceChain",
+      "test": "testGenerateMovePersistsOriginLink",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0047",
+      "className": "app.erp.inv.service.TestErpInvTraceChain",
+      "test": "testDisabledReturnsSingleNode",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0048",
+      "className": "app.erp.inv.service.TestErpInvWeightedAverageCosting",
+      "test": "testOutgoingUsesFrozenAvgCostZeroWhenNoOpeningBalance",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0048",
+      "className": "app.erp.inv.service.TestErpInvWeightedAverageCosting",
+      "test": "testIncomingAccumulatesButDoesNotRecomputeAvgCost",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0048",
+      "className": "app.erp.inv.service.TestErpInvWeightedAverageCosting",
+      "test": "testWamCreatesNoCostLayers",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0048",
+      "className": "app.erp.inv.service.TestErpInvWeightedAverageCosting",
+      "test": "testReversePreservesFrozenAvgCost",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0049",
+      "className": "app.erp.inv.service.barcode.TestErpInvBarcodeResolve",
+      "test": "testUnresolvedBarcodeThrows",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0049",
+      "className": "app.erp.inv.service.barcode.TestErpInvBarcodeResolve",
+      "test": "testReceiveDocCodeResolved",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0049",
+      "className": "app.erp.inv.service.barcode.TestErpInvBarcodeResolve",
+      "test": "testStockTakeDocCodeResolved",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0049",
+      "className": "app.erp.inv.service.barcode.TestErpInvBarcodeResolve",
+      "test": "testLocationCodeResolved",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0049",
+      "className": "app.erp.inv.service.barcode.TestErpInvBarcodeResolve",
+      "test": "testSkuBarcodeDelegatedResolution",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0049",
+      "className": "app.erp.inv.service.barcode.TestErpInvBarcodeResolve",
+      "test": "testMaterialIssueDocCodeResolved",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0049",
+      "className": "app.erp.inv.service.barcode.TestErpInvBarcodeResolve",
+      "test": "testStockTakeRequiresLocationWhenGateOn",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0050",
+      "className": "app.erp.inv.service.dashboard.TestErpInvDashboard",
+      "test": "testBatchExpiryAlertTriggers",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0050",
+      "className": "app.erp.inv.service.dashboard.TestErpInvDashboard",
+      "test": "testBatchExpiryAlertDisabledByDefault",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0050",
+      "className": "app.erp.inv.service.dashboard.TestErpInvDashboard",
+      "test": "testShortageAlert",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0050",
+      "className": "app.erp.inv.service.dashboard.TestErpInvDashboard",
+      "test": "testWarehouseDistribution",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0050",
+      "className": "app.erp.inv.service.dashboard.TestErpInvDashboard",
+      "test": "testKpiOutgoingQtyMixedSign",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0050",
+      "className": "app.erp.inv.service.dashboard.TestErpInvDashboard",
+      "test": "testSlowMovingAlertDisabledByDefault",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0050",
+      "className": "app.erp.inv.service.dashboard.TestErpInvDashboard",
+      "test": "testKpiEmptyDatasetReturnsZeros",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0050",
+      "className": "app.erp.inv.service.dashboard.TestErpInvDashboard",
+      "test": "testKpiTotalValueAndTurnover",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0050",
+      "className": "app.erp.inv.service.dashboard.TestErpInvDashboard",
+      "test": "testSlowMovingAlertTriggersWhenNoOutgoing",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0051",
+      "className": "app.erp.inv.service.entity.TestErpInvStockTakeLineScanSave",
+      "test": "testScanSaveHappyPathDerivedFields",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0051",
+      "className": "app.erp.inv.service.entity.TestErpInvStockTakeLineScanSave",
+      "test": "testScanSaveBookQuantityFromBalanceSnapshot",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0051",
+      "className": "app.erp.inv.service.entity.TestErpInvStockTakeLineScanSave",
+      "test": "testScanSaveSecondScanNewLineIncrement",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0051",
+      "className": "app.erp.inv.service.entity.TestErpInvStockTakeLineScanSave",
+      "test": "testScanSaveLocationWarehouseMismatch",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0051",
+      "className": "app.erp.inv.service.entity.TestErpInvStockTakeLineScanSave",
+      "test": "testScanSaveUnknownSkuBarcode",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0051",
+      "className": "app.erp.inv.service.entity.TestErpInvStockTakeLineScanSave",
+      "test": "testScanSaveByTakeCodeResolvesTake",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0051",
+      "className": "app.erp.inv.service.entity.TestErpInvStockTakeLineScanSave",
+      "test": "testScanSaveRequiresLocationWhenGateOn",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0051",
+      "className": "app.erp.inv.service.entity.TestErpInvStockTakeLineScanSave",
+      "test": "testScanSaveRejectsNonCountingTake",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0052",
+      "className": "app.erp.inv.service.metrics.TestErpInvConcurrencyMetricsUnit",
+      "test": "globalMeterRegistryPathRegistersInventoryBusinessMetrics",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0052",
+      "className": "app.erp.inv.service.metrics.TestErpInvConcurrencyMetricsUnit",
+      "test": "costingReclosePathThroughputCounterRegistered",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0052",
+      "className": "app.erp.inv.service.metrics.TestErpInvConcurrencyMetricsUnit",
+      "test": "optimisticLockFailureCounterRegisteredPerOperation",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0054",
+      "className": "app.erp.inv.service.posting.TestErpInvPostingDispatcherFailureHangs",
+      "test": "testCostAdjustmentTryPostFailureReturnsNull",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0054",
+      "className": "app.erp.inv.service.posting.TestErpInvPostingDispatcherFailureHangs",
+      "test": "testLandedCostTryPostFailureReturnsNull",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0054",
+      "className": "app.erp.inv.service.posting.TestErpInvPostingDispatcherFailureHangs",
+      "test": "testOwnershipTransferFailureLeavesPostedFalse",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0055",
+      "className": "app.erp.inv.service.posting.TestInvPostedListenerWriteback",
+      "test": "testStockMovePostedFlipsTrue",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0055",
+      "className": "app.erp.inv.service.posting.TestInvPostedListenerWriteback",
+      "test": "testPpvSuffixStrippedToLocateMove",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0055",
+      "className": "app.erp.inv.service.posting.TestInvPostedListenerWriteback",
+      "test": "testFindByCodeMissIsNoOp",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0055",
+      "className": "app.erp.inv.service.posting.TestInvPostedListenerWriteback",
+      "test": "testAlreadyPostedSkipsUpdate",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0056",
+      "className": "app.erp.inv.service.processor.TestErpInvLandedCostAllocatedGuard",
+      "test": "testGuardLockReadDefeatsStaleSessionState",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0056",
+      "className": "app.erp.inv.service.processor.TestErpInvLandedCostAllocatedGuard",
+      "test": "testGuardPassesWithoutApprovedSibling",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0056",
+      "className": "app.erp.inv.service.processor.TestErpInvLandedCostAllocatedGuard",
+      "test": "testGuardSeesCommittedApprovedSibling",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0057",
+      "className": "app.erp.inv.service.processor.TestErpInvLandedCostReceiveMutex",
+      "test": "testLockSerializesConcurrentAccess",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0057",
+      "className": "app.erp.inv.service.processor.TestErpInvLandedCostReceiveMutex",
+      "test": "testLockFreshReceiveAcquiresWithoutError",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0058",
+      "className": "app.erp.inv.service.processor.TestErpInvLandedCostReverseFailureAlert",
+      "test": "testReverseFailureSetsPostedFalseAndDispatchesAlert",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0058",
+      "className": "app.erp.inv.service.processor.TestErpInvLandedCostReverseFailureAlert",
+      "test": "testNullNotificationBizSkipsGracefully",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0059",
+      "className": "app.erp.inv.service.property.PropertyErpInvCostLayerAccumulation",
+      "test": "goldenCrossCheckMatchesProductionVerifiedNumbers",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0059",
+      "className": "app.erp.inv.service.property.PropertyErpInvCostLayerAccumulation",
+      "test": "tautologySelfCheck_orderMutationIsDetected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0059",
+      "className": "app.erp.inv.service.property.PropertyErpInvCostLayerAccumulation",
+      "test": "tautologySelfCheck_consistencyMutationIsDetected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0059",
+      "className": "app.erp.inv.service.property.PropertyErpInvCostLayerAccumulation",
+      "test": "costLayerSumEqualsBalanceAfterEveryStep",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0059",
+      "className": "app.erp.inv.service.property.PropertyErpInvCostLayerAccumulation",
+      "test": "outgoingConsumesLayersInIncomingDateOrder",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0060",
+      "className": "app.erp.inv.service.property.PropertyErpInvStandardRevaluation",
+      "test": "goldenCrossCheckMatchesProductionVerifiedNumbers",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0060",
+      "className": "app.erp.inv.service.property.PropertyErpInvStandardRevaluation",
+      "test": "tautologySelfCheck_reverseUsingCurrentStandardIsDetected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0060",
+      "className": "app.erp.inv.service.property.PropertyErpInvStandardRevaluation",
+      "test": "outgoingThenReverseRestoresCostRegardlessOfInterveningRevaluation",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0060",
+      "className": "app.erp.inv.service.property.PropertyErpInvStandardRevaluation",
+      "test": "reverseRestoresBalanceAcrossRevaluation",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0061",
+      "className": "app.erp.inv.service.report.TestErpInvReportRendering",
+      "test": "testInventoryTraceEmptyDatasetNoError",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0061",
+      "className": "app.erp.inv.service.report.TestErpInvReportRendering",
+      "test": "testInventoryTraceDatasetReturnMarked",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0061",
+      "className": "app.erp.inv.service.report.TestErpInvReportRendering",
+      "test": "testPathInjectionRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0061",
+      "className": "app.erp.inv.service.report.TestErpInvReportRendering",
+      "test": "testInventoryTraceDatasetByMoveIdForwardChain",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0061",
+      "className": "app.erp.inv.service.report.TestErpInvReportRendering",
+      "test": "testInventoryTraceReportRenderHtmlByMoveId",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0061",
+      "className": "app.erp.inv.service.report.TestErpInvReportRendering",
+      "test": "testInventoryTraceReportRenderHtmlByBatchNo",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0061",
+      "className": "app.erp.inv.service.report.TestErpInvReportRendering",
+      "test": "testInventoryTraceReportDownloadXlsxAndPdf",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0061",
+      "className": "app.erp.inv.service.report.TestErpInvReportRendering",
+      "test": "testInventoryTraceDatasetByBatchNo",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0062",
+      "className": "app.erp.inv.service.statemachine.TestErpInvStockMoveAndStockTakeStateMachines",
+      "test": "moveTargetStatusMethods",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0062",
+      "className": "app.erp.inv.service.statemachine.TestErpInvStockMoveAndStockTakeStateMachines",
+      "test": "moveTerminalsAreTrueTerminals",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0062",
+      "className": "app.erp.inv.service.statemachine.TestErpInvStockMoveAndStockTakeStateMachines",
+      "test": "takeTerminalAndInitialSets",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0062",
+      "className": "app.erp.inv.service.statemachine.TestErpInvStockMoveAndStockTakeStateMachines",
+      "test": "moveTerminalAndInitialSets",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0062",
+      "className": "app.erp.inv.service.statemachine.TestErpInvStockMoveAndStockTakeStateMachines",
+      "test": "takeTargetStatusMethods",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0062",
+      "className": "app.erp.inv.service.statemachine.TestErpInvStockMoveAndStockTakeStateMachines",
+      "test": "takeCompleteTakeAllowsOnlyConfirmed",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0062",
+      "className": "app.erp.inv.service.statemachine.TestErpInvStockMoveAndStockTakeStateMachines",
+      "test": "takeCancelAllowsOnlyDraftOrConfirmed",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0062",
+      "className": "app.erp.inv.service.statemachine.TestErpInvStockMoveAndStockTakeStateMachines",
+      "test": "moveCompleteAllowsOnlyConfirmed",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0062",
+      "className": "app.erp.inv.service.statemachine.TestErpInvStockMoveAndStockTakeStateMachines",
+      "test": "moveNoDuplicateOrConflictingEdges",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0062",
+      "className": "app.erp.inv.service.statemachine.TestErpInvStockMoveAndStockTakeStateMachines",
+      "test": "moveCancelAllowsOnlyDraftOrConfirmed",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0062",
+      "className": "app.erp.inv.service.statemachine.TestErpInvStockMoveAndStockTakeStateMachines",
+      "test": "moveConfirmAllowsOnlyDraft",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0062",
+      "className": "app.erp.inv.service.statemachine.TestErpInvStockMoveAndStockTakeStateMachines",
+      "test": "takeCountingLabelDriftResolvedToConfirmed",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0062",
+      "className": "app.erp.inv.service.statemachine.TestErpInvStockMoveAndStockTakeStateMachines",
+      "test": "takeStartTakeAllowsOnlyDraft",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0062",
+      "className": "app.erp.inv.service.statemachine.TestErpInvStockMoveAndStockTakeStateMachines",
+      "test": "takeNoDuplicateOrConflictingEdges",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0062",
+      "className": "app.erp.inv.service.statemachine.TestErpInvStockMoveAndStockTakeStateMachines",
+      "test": "moveAllDictValuesReachable",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0062",
+      "className": "app.erp.inv.service.statemachine.TestErpInvStockMoveAndStockTakeStateMachines",
+      "test": "takeTerminalsAreTrueTerminals",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0062",
+      "className": "app.erp.inv.service.statemachine.TestErpInvStockMoveAndStockTakeStateMachines",
+      "test": "takeReachabilityFromInitial",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0062",
+      "className": "app.erp.inv.service.statemachine.TestErpInvStockMoveAndStockTakeStateMachines",
+      "test": "moveTransitionsMetadataConsistentWithExplicitMethods",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0062",
+      "className": "app.erp.inv.service.statemachine.TestErpInvStockMoveAndStockTakeStateMachines",
+      "test": "moveReachabilityFromInitial",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0062",
+      "className": "app.erp.inv.service.statemachine.TestErpInvStockMoveAndStockTakeStateMachines",
+      "test": "takeTransitionsMetadataConsistentWithExplicitMethods",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0063",
+      "className": "app.erp.inv.service.statemachine.TestErpInvTransferOwnershipCostAdjustLandedCostStateMachines",
+      "test": "landedCostTerminalsAreTrueTerminals",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0063",
+      "className": "app.erp.inv.service.statemachine.TestErpInvTransferOwnershipCostAdjustLandedCostStateMachines",
+      "test": "ownershipTransferTerminalAndInitialSets",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0063",
+      "className": "app.erp.inv.service.statemachine.TestErpInvTransferOwnershipCostAdjustLandedCostStateMachines",
+      "test": "landedCostTransitionsMetadataConsistentWithExplicitMethods",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0063",
+      "className": "app.erp.inv.service.statemachine.TestErpInvTransferOwnershipCostAdjustLandedCostStateMachines",
+      "test": "landedCostDictValuesReachability",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0063",
+      "className": "app.erp.inv.service.statemachine.TestErpInvTransferOwnershipCostAdjustLandedCostStateMachines",
+      "test": "transferOrderDictValuesReachability",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0063",
+      "className": "app.erp.inv.service.statemachine.TestErpInvTransferOwnershipCostAdjustLandedCostStateMachines",
+      "test": "ownershipTransferReachabilityFromInitial",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0063",
+      "className": "app.erp.inv.service.statemachine.TestErpInvTransferOwnershipCostAdjustLandedCostStateMachines",
+      "test": "costAdjustNoDuplicateOrConflictingEdges",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0063",
+      "className": "app.erp.inv.service.statemachine.TestErpInvTransferOwnershipCostAdjustLandedCostStateMachines",
+      "test": "ownershipTransferConfirmAllowsOnlyDraft",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0063",
+      "className": "app.erp.inv.service.statemachine.TestErpInvTransferOwnershipCostAdjustLandedCostStateMachines",
+      "test": "landedCostTerminalAndInitialSets",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0063",
+      "className": "app.erp.inv.service.statemachine.TestErpInvTransferOwnershipCostAdjustLandedCostStateMachines",
+      "test": "transferOrderTerminalAndInitialSets",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0063",
+      "className": "app.erp.inv.service.statemachine.TestErpInvTransferOwnershipCostAdjustLandedCostStateMachines",
+      "test": "costAdjustReachabilityFromInitial",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0063",
+      "className": "app.erp.inv.service.statemachine.TestErpInvTransferOwnershipCostAdjustLandedCostStateMachines",
+      "test": "landedCostNoDuplicateOrConflictingEdges",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0063",
+      "className": "app.erp.inv.service.statemachine.TestErpInvTransferOwnershipCostAdjustLandedCostStateMachines",
+      "test": "landedCostReverseApproveAllowsOnlyDone",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0063",
+      "className": "app.erp.inv.service.statemachine.TestErpInvTransferOwnershipCostAdjustLandedCostStateMachines",
+      "test": "costAdjustApplyAllowsOnlyDraftOrConfirmed",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0063",
+      "className": "app.erp.inv.service.statemachine.TestErpInvTransferOwnershipCostAdjustLandedCostStateMachines",
+      "test": "ownershipTransferAllDictValuesReachable",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0063",
+      "className": "app.erp.inv.service.statemachine.TestErpInvTransferOwnershipCostAdjustLandedCostStateMachines",
+      "test": "costAdjustDictValuesReachability",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0063",
+      "className": "app.erp.inv.service.statemachine.TestErpInvTransferOwnershipCostAdjustLandedCostStateMachines",
+      "test": "ownershipTransferCancelAllowsOnlyDraftOrConfirmed",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0063",
+      "className": "app.erp.inv.service.statemachine.TestErpInvTransferOwnershipCostAdjustLandedCostStateMachines",
+      "test": "ownershipTransferTerminalsAreTrueTerminals",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0063",
+      "className": "app.erp.inv.service.statemachine.TestErpInvTransferOwnershipCostAdjustLandedCostStateMachines",
+      "test": "transferOrderConfirmAllowsOnlyDraft",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0063",
+      "className": "app.erp.inv.service.statemachine.TestErpInvTransferOwnershipCostAdjustLandedCostStateMachines",
+      "test": "costAdjustTransitionsMetadataConsistentWithExplicitMethods",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0063",
+      "className": "app.erp.inv.service.statemachine.TestErpInvTransferOwnershipCostAdjustLandedCostStateMachines",
+      "test": "ownershipTransferTargetStatusMethods",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0063",
+      "className": "app.erp.inv.service.statemachine.TestErpInvTransferOwnershipCostAdjustLandedCostStateMachines",
+      "test": "costAdjustTerminalsAreTrueTerminals",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0063",
+      "className": "app.erp.inv.service.statemachine.TestErpInvTransferOwnershipCostAdjustLandedCostStateMachines",
+      "test": "transferOrderTerminalsAreTrueTerminals",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0063",
+      "className": "app.erp.inv.service.statemachine.TestErpInvTransferOwnershipCostAdjustLandedCostStateMachines",
+      "test": "costAdjustTargetStatusMethods",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0063",
+      "className": "app.erp.inv.service.statemachine.TestErpInvTransferOwnershipCostAdjustLandedCostStateMachines",
+      "test": "costAdjustTerminalAndInitialSets",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0063",
+      "className": "app.erp.inv.service.statemachine.TestErpInvTransferOwnershipCostAdjustLandedCostStateMachines",
+      "test": "landedCostApproveAllowsOnlyDraft",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0063",
+      "className": "app.erp.inv.service.statemachine.TestErpInvTransferOwnershipCostAdjustLandedCostStateMachines",
+      "test": "landedCostTargetStatusMethods",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0063",
+      "className": "app.erp.inv.service.statemachine.TestErpInvTransferOwnershipCostAdjustLandedCostStateMachines",
+      "test": "ownershipTransferNoDuplicateOrConflictingEdges",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0063",
+      "className": "app.erp.inv.service.statemachine.TestErpInvTransferOwnershipCostAdjustLandedCostStateMachines",
+      "test": "landedCostReachabilityFromInitial",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0063",
+      "className": "app.erp.inv.service.statemachine.TestErpInvTransferOwnershipCostAdjustLandedCostStateMachines",
+      "test": "ownershipTransferIndependentDictSemantics",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0063",
+      "className": "app.erp.inv.service.statemachine.TestErpInvTransferOwnershipCostAdjustLandedCostStateMachines",
+      "test": "transferOrderNoDuplicateOrConflictingEdges",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0063",
+      "className": "app.erp.inv.service.statemachine.TestErpInvTransferOwnershipCostAdjustLandedCostStateMachines",
+      "test": "ownershipTransferDoneAllowsOnlyConfirmed",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0063",
+      "className": "app.erp.inv.service.statemachine.TestErpInvTransferOwnershipCostAdjustLandedCostStateMachines",
+      "test": "costAdjustReverseAllowsOnlyDone",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0063",
+      "className": "app.erp.inv.service.statemachine.TestErpInvTransferOwnershipCostAdjustLandedCostStateMachines",
+      "test": "ownershipTransferTransitionsMetadataConsistentWithExplicitMethods",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-INV-0064",
+      "className": "app.erp.inv.service.statemachine.TestErpStateMachineGuardTable",
+      "test": "generateGuardTable",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0022",
+      "className": "app.erp.mfg.service.TestErpMfgAcctDocProviderAccountKey",
+      "test": "testSubcontractReceiptKeys",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0022",
+      "className": "app.erp.mfg.service.TestErpMfgAcctDocProviderAccountKey",
+      "test": "testManufacturingIssueKeys",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0022",
+      "className": "app.erp.mfg.service.TestErpMfgAcctDocProviderAccountKey",
+      "test": "testSubcontractIssueKeys",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0022",
+      "className": "app.erp.mfg.service.TestErpMfgAcctDocProviderAccountKey",
+      "test": "testProductionVarianceKeys",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0022",
+      "className": "app.erp.mfg.service.TestErpMfgAcctDocProviderAccountKey",
+      "test": "testSubcontractFeeKeys",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0023",
+      "className": "app.erp.mfg.service.TestErpMfgBatchGenealogy",
+      "test": "testWriteOnCompletionFailureInjectedDispatchesAlert",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0023",
+      "className": "app.erp.mfg.service.TestErpMfgBatchGenealogy",
+      "test": "testTraceChainCycleProtectionAndMaxDepth",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0023",
+      "className": "app.erp.mfg.service.TestErpMfgBatchGenealogy",
+      "test": "testRecallReport",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0023",
+      "className": "app.erp.mfg.service.TestErpMfgBatchGenealogy",
+      "test": "testForwardAndBackwardTrace",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0023",
+      "className": "app.erp.mfg.service.TestErpMfgBatchGenealogy",
+      "test": "testWriteOnCompletionDisabledConfigSkipsWriteAndAlert",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0023",
+      "className": "app.erp.mfg.service.TestErpMfgBatchGenealogy",
+      "test": "testMultiWarehouseInputLotResolved",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0023",
+      "className": "app.erp.mfg.service.TestErpMfgBatchGenealogy",
+      "test": "testWriteOnCompletionFailureSilentlySkipsWithoutTemplate",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0023",
+      "className": "app.erp.mfg.service.TestErpMfgBatchGenealogy",
+      "test": "testWriteOnCompletionWithBatchMaterial",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0023",
+      "className": "app.erp.mfg.service.TestErpMfgBatchGenealogy",
+      "test": "testWriteSkippedWhenNoBatchMaterial",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0024",
+      "className": "app.erp.mfg.service.TestErpMfgBomExplosion",
+      "test": "testFindDefaultBomNotFound",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0024",
+      "className": "app.erp.mfg.service.TestErpMfgBomExplosion",
+      "test": "testExplodeViaGraphQLWiring",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0024",
+      "className": "app.erp.mfg.service.TestErpMfgBomExplosion",
+      "test": "testPhantomExpandsIntoParentLevel",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0024",
+      "className": "app.erp.mfg.service.TestErpMfgBomExplosion",
+      "test": "testSingleLevelExplosionQuantities",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0024",
+      "className": "app.erp.mfg.service.TestErpMfgBomExplosion",
+      "test": "testCycleDetection",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0024",
+      "className": "app.erp.mfg.service.TestErpMfgBomExplosion",
+      "test": "testDepthLimitTruncation",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0024",
+      "className": "app.erp.mfg.service.TestErpMfgBomExplosion",
+      "test": "testFindDefaultBomPicksDefaultActive",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0024",
+      "className": "app.erp.mfg.service.TestErpMfgBomExplosion",
+      "test": "testMultiLevelExplosionQtyProduct",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0025",
+      "className": "app.erp.mfg.service.TestErpMfgBomSnapshot",
+      "test": "testIdempotentSubmitNoDuplicateSnapshot",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0025",
+      "className": "app.erp.mfg.service.TestErpMfgBomSnapshot",
+      "test": "testBomLineEditAfterSubmitKitUnchanged",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0025",
+      "className": "app.erp.mfg.service.TestErpMfgBomSnapshot",
+      "test": "testApproveReservationFromSnapshot",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0025",
+      "className": "app.erp.mfg.service.TestErpMfgBomSnapshot",
+      "test": "testNoBomSubmitSkipsSnapshot",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0025",
+      "className": "app.erp.mfg.service.TestErpMfgBomSnapshot",
+      "test": "testNewWorkOrderUsesCurrentBomOnSubmit",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0025",
+      "className": "app.erp.mfg.service.TestErpMfgBomSnapshot",
+      "test": "testBomOperationEditAfterSubmitVarianceUnchanged",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0025",
+      "className": "app.erp.mfg.service.TestErpMfgBomSnapshot",
+      "test": "testSnapshotEntitiesReachableViaGraphQL",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0025",
+      "className": "app.erp.mfg.service.TestErpMfgBomSnapshot",
+      "test": "testSnapshotCapturedOnSubmit",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0025",
+      "className": "app.erp.mfg.service.TestErpMfgBomSnapshot",
+      "test": "testAutoUpgradeReResolvesLatestBom",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0026",
+      "className": "app.erp.mfg.service.TestErpMfgCompletionPosting",
+      "test": "testFifoCompletionPosting",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0026",
+      "className": "app.erp.mfg.service.TestErpMfgCompletionPosting",
+      "test": "testStandardCostCompletionPosting",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0026",
+      "className": "app.erp.mfg.service.TestErpMfgCompletionPosting",
+      "test": "testMovingAverageCompletionPosting",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0026",
+      "className": "app.erp.mfg.service.TestErpMfgCompletionPosting",
+      "test": "testMultiCurrencyCompletionReceiptVoucherLineBaseline",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0027",
+      "className": "app.erp.mfg.service.TestErpMfgCostFlowEndToEnd",
+      "test": "testFullCostFlowIssueToCompletion",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0028",
+      "className": "app.erp.mfg.service.TestErpMfgCostRollup",
+      "test": "testFourElementIntegration",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0028",
+      "className": "app.erp.mfg.service.TestErpMfgCostRollup",
+      "test": "testOverheadMachineHourMode",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0028",
+      "className": "app.erp.mfg.service.TestErpMfgCostRollup",
+      "test": "testOverheadLaborRatioMode",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0028",
+      "className": "app.erp.mfg.service.TestErpMfgCostRollup",
+      "test": "testRollupCycleDetectionThrows",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0028",
+      "className": "app.erp.mfg.service.TestErpMfgCostRollup",
+      "test": "testRollupBaseCostMissingThrows",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0028",
+      "className": "app.erp.mfg.service.TestErpMfgCostRollup",
+      "test": "testSubcontractAggregationEnabled",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0028",
+      "className": "app.erp.mfg.service.TestErpMfgCostRollup",
+      "test": "testRollupPurchaseAndManufacturedBottomUp",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0028",
+      "className": "app.erp.mfg.service.TestErpMfgCostRollup",
+      "test": "testRollupCostViaGraphQLWiring",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0028",
+      "className": "app.erp.mfg.service.TestErpMfgCostRollup",
+      "test": "testSubcontractAggregationDisabledIsZero",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0029",
+      "className": "app.erp.mfg.service.TestErpMfgCostRollupReadPathMasking",
+      "test": "authorizedRolesSeePlaintextAndAuditWritten",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0029",
+      "className": "app.erp.mfg.service.TestErpMfgCostRollupReadPathMasking",
+      "test": "unauthorizedRoleSeesNullNoAudit",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0029",
+      "className": "app.erp.mfg.service.TestErpMfgCostRollupReadPathMasking",
+      "test": "noContextFailClosedNullNoAudit",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0030",
+      "className": "app.erp.mfg.service.TestErpMfgCostRollupValueExemptionInvariant",
+      "test": "noUserContextInjection",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0030",
+      "className": "app.erp.mfg.service.TestErpMfgCostRollupValueExemptionInvariant",
+      "test": "documentedExpectedSetHolds",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0031",
+      "className": "app.erp.mfg.service.TestErpMfgCrpLoad",
+      "test": "testRecalcClearsOldSnapshot",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0031",
+      "className": "app.erp.mfg.service.TestErpMfgCrpLoad",
+      "test": "testMultipleWorkOrdersAccumulateSameDay",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0031",
+      "className": "app.erp.mfg.service.TestErpMfgCrpLoad",
+      "test": "testMultiDayDistributionEvenly",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0031",
+      "className": "app.erp.mfg.service.TestErpMfgCrpLoad",
+      "test": "testOverloadThresholdGating",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0031",
+      "className": "app.erp.mfg.service.TestErpMfgCrpLoad",
+      "test": "testSingleWorkOrderLoadCapacityAndOverload",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0031",
+      "className": "app.erp.mfg.service.TestErpMfgCrpLoad",
+      "test": "testCancelledWorkOrderExcluded",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0031",
+      "className": "app.erp.mfg.service.TestErpMfgCrpLoad",
+      "test": "testEmptyWorkOrderCapacityNonZeroLoadZero",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0032",
+      "className": "app.erp.mfg.service.TestErpMfgCrpLoadSource",
+      "test": "testApsSourceFallsBackWhenNoScheduledSlot",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0032",
+      "className": "app.erp.mfg.service.TestErpMfgCrpLoadSource",
+      "test": "testWorkOrderSourceDefaultDistributesByWorkOrderDates",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0032",
+      "className": "app.erp.mfg.service.TestErpMfgCrpLoadSource",
+      "test": "testApsSourceDistributesByOperationOrderSchedule",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0033",
+      "className": "app.erp.mfg.service.TestErpMfgF310Proofs",
+      "test": "testBomNonPositiveQtyExplodeRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0033",
+      "className": "app.erp.mfg.service.TestErpMfgF310Proofs",
+      "test": "testSubcontractReceiveRejectsMissingWarehouseAndNonPositiveQty",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0033",
+      "className": "app.erp.mfg.service.TestErpMfgF310Proofs",
+      "test": "testWarningConsumptionWarnsAndAllows",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0033",
+      "className": "app.erp.mfg.service.TestErpMfgF310Proofs",
+      "test": "testFlexibleConsumptionAllowsOverIssue",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0033",
+      "className": "app.erp.mfg.service.TestErpMfgF310Proofs",
+      "test": "testSnapshotUpdateRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0033",
+      "className": "app.erp.mfg.service.TestErpMfgF310Proofs",
+      "test": "testSubcontractReverseApproveOnlyBeforeIssue",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0033",
+      "className": "app.erp.mfg.service.TestErpMfgF310Proofs",
+      "test": "testKitCheckIsolatesBalanceByOrgId",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0033",
+      "className": "app.erp.mfg.service.TestErpMfgF310Proofs",
+      "test": "testStrictConsumptionRejectsOverIssue",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0034",
+      "className": "app.erp.mfg.service.TestErpMfgForecastCrudSmoke",
+      "test": "testQueryHead",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0034",
+      "className": "app.erp.mfg.service.TestErpMfgForecastCrudSmoke",
+      "test": "testLineRelation",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0034",
+      "className": "app.erp.mfg.service.TestErpMfgForecastCrudSmoke",
+      "test": "testCreateHead",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0035",
+      "className": "app.erp.mfg.service.TestErpMfgForecastSource",
+      "test": "testForecastConsumedByMrp",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0035",
+      "className": "app.erp.mfg.service.TestErpMfgForecastSource",
+      "test": "testForecastDemandAggregation",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0035",
+      "className": "app.erp.mfg.service.TestErpMfgForecastSource",
+      "test": "testForecastDisabledNoRegression",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0035",
+      "className": "app.erp.mfg.service.TestErpMfgForecastSource",
+      "test": "testStateMachineApproveCancel",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0036",
+      "className": "app.erp.mfg.service.TestErpMfgIssuePosting",
+      "test": "testMultiMaterialIssuePosting",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0036",
+      "className": "app.erp.mfg.service.TestErpMfgIssuePosting",
+      "test": "testPostingFailureLeavesIssueDonePostedFalse",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0036",
+      "className": "app.erp.mfg.service.TestErpMfgIssuePosting",
+      "test": "testMovingAverageIssuePosting",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0037",
+      "className": "app.erp.mfg.service.TestErpMfgJobCardDowntimeGate",
+      "test": "testMntBeanAbsentTolerance",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0037",
+      "className": "app.erp.mfg.service.TestErpMfgJobCardDowntimeGate",
+      "test": "testDowntimeCompleteRecoversGeneration",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0037",
+      "className": "app.erp.mfg.service.TestErpMfgJobCardDowntimeGate",
+      "test": "testOpenDowntimePausesWorkOrderOnWorkcenter",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0038",
+      "className": "app.erp.mfg.service.TestErpMfgMaterialIssue",
+      "test": "testConfirmIdempotent",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0038",
+      "className": "app.erp.mfg.service.TestErpMfgMaterialIssue",
+      "test": "testConfirmIssuesOutAndAggregatesMaterialCost",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0039",
+      "className": "app.erp.mfg.service.TestErpMfgMaterialIssueReversal",
+      "test": "testReverseConfirmRejectsNotPosted",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0039",
+      "className": "app.erp.mfg.service.TestErpMfgMaterialIssueReversal",
+      "test": "testReverseConfirmRedReversesVoucherAndMove",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0040",
+      "className": "app.erp.mfg.service.TestErpMfgMrpEndToEnd",
+      "test": "testMrpRunAndReleaseEndToEnd",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0040",
+      "className": "app.erp.mfg.service.TestErpMfgMrpEndToEnd",
+      "test": "testConcurrentReleaseSameLineThrowsAlreadyReleased",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0040",
+      "className": "app.erp.mfg.service.TestErpMfgMrpEndToEnd",
+      "test": "testReleasePurchaseRejectsWithoutSupplier",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0041",
+      "className": "app.erp.mfg.service.TestErpMfgMrpEngine",
+      "test": "testMultiLevelPeggingChain",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0041",
+      "className": "app.erp.mfg.service.TestErpMfgMrpEngine",
+      "test": "testLotSizingAndLeadTimeOffset",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0041",
+      "className": "app.erp.mfg.service.TestErpMfgMrpEngine",
+      "test": "testNegativeNetClampedToZero",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0041",
+      "className": "app.erp.mfg.service.TestErpMfgMrpEngine",
+      "test": "testScheduledReceiptAlwaysZeroBaseline",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0041",
+      "className": "app.erp.mfg.service.TestErpMfgMrpEngine",
+      "test": "testSharedComponentAvailableConsumedOnce",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0041",
+      "className": "app.erp.mfg.service.TestErpMfgMrpEngine",
+      "test": "testSafetyStockNetNotDoubleDeducted",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0041",
+      "className": "app.erp.mfg.service.TestErpMfgMrpEngine",
+      "test": "testDemandAggregationExpansionOrderTypePegging",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0041",
+      "className": "app.erp.mfg.service.TestErpMfgMrpEngine",
+      "test": "testRunMrpRejectsNonDraftPlan",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0042",
+      "className": "app.erp.mfg.service.TestErpMfgMrpSimulation",
+      "test": "testThirdVersionRunSucceeds",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0042",
+      "className": "app.erp.mfg.service.TestErpMfgMrpSimulation",
+      "test": "testPromoteToFormalPlanCreatesDraftAndArchivesVersion",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0042",
+      "className": "app.erp.mfg.service.TestErpMfgMrpSimulation",
+      "test": "testLotSizeOverrideAffectsPlannedQuantity",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0042",
+      "className": "app.erp.mfg.service.TestErpMfgMrpSimulation",
+      "test": "testConfigGateDisabledRejectsRunSimulation",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0042",
+      "className": "app.erp.mfg.service.TestErpMfgMrpSimulation",
+      "test": "testSafetyStockOverrideAffectsDemand",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0042",
+      "className": "app.erp.mfg.service.TestErpMfgMrpSimulation",
+      "test": "testLeadTimeOverrideAffectsPlannedDate",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0042",
+      "className": "app.erp.mfg.service.TestErpMfgMrpSimulation",
+      "test": "testCompareVersionsProducesStructuredDiff",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0042",
+      "className": "app.erp.mfg.service.TestErpMfgMrpSimulation",
+      "test": "testRunSimulationRejectsNonDraftScenario",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0042",
+      "className": "app.erp.mfg.service.TestErpMfgMrpSimulation",
+      "test": "testParamResolverFallbackOrder",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0043",
+      "className": "app.erp.mfg.service.TestErpMfgProductionVariance",
+      "test": "testManualCalculateRejectsNonCompleted",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0043",
+      "className": "app.erp.mfg.service.TestErpMfgProductionVariance",
+      "test": "testManualCalculateVariancesIdempotent",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0043",
+      "className": "app.erp.mfg.service.TestErpMfgProductionVariance",
+      "test": "testPostingVoucherGeneratedAndPostedFlagSet",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0043",
+      "className": "app.erp.mfg.service.TestErpMfgProductionVariance",
+      "test": "testCompletionTriggerAutoCalcConfigGated",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0043",
+      "className": "app.erp.mfg.service.TestErpMfgProductionVariance",
+      "test": "testVolumeVarianceWhenCompletedDiffersFromPlanned",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0043",
+      "className": "app.erp.mfg.service.TestErpMfgProductionVariance",
+      "test": "testPostingFailureLeavesVariancePostedFalse",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0043",
+      "className": "app.erp.mfg.service.TestErpMfgProductionVariance",
+      "test": "testMaterialLaborOverheadVarianceHappyPath",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0043",
+      "className": "app.erp.mfg.service.TestErpMfgProductionVariance",
+      "test": "testSubcontractLineOmittedWhenBothSidesZero",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0043",
+      "className": "app.erp.mfg.service.TestErpMfgProductionVariance",
+      "test": "testSubcontractVariancePosting",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0043",
+      "className": "app.erp.mfg.service.TestErpMfgProductionVariance",
+      "test": "testNoStandardCostThrows",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0043",
+      "className": "app.erp.mfg.service.TestErpMfgProductionVariance",
+      "test": "testSubcontractCostAggregatedOnCompletion",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0043",
+      "className": "app.erp.mfg.service.TestErpMfgProductionVariance",
+      "test": "testMultiCurrencyVarianceVoucherLineBaseline",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0043",
+      "className": "app.erp.mfg.service.TestErpMfgProductionVariance",
+      "test": "testSubcontractVarianceGeneratedWhenNonZero",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0044",
+      "className": "app.erp.mfg.service.TestErpMfgReservationLifecycle",
+      "test": "testCancelReleasesReservation",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0044",
+      "className": "app.erp.mfg.service.TestErpMfgReservationLifecycle",
+      "test": "testReverseApproveNotStartedControlGroupUnchanged",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0044",
+      "className": "app.erp.mfg.service.TestErpMfgReservationLifecycle",
+      "test": "testNoBomApproveNotBlocked",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0044",
+      "className": "app.erp.mfg.service.TestErpMfgReservationLifecycle",
+      "test": "testIssueFullConsumptionStatusConsumed",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0044",
+      "className": "app.erp.mfg.service.TestErpMfgReservationLifecycle",
+      "test": "testApproveReservesMinOfAvailable",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0044",
+      "className": "app.erp.mfg.service.TestErpMfgReservationLifecycle",
+      "test": "testReverseConfirmRestoresReservationConsumed",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0044",
+      "className": "app.erp.mfg.service.TestErpMfgReservationLifecycle",
+      "test": "testConcurrentCrossWorkOrderApproveNoLostUpdate",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0044",
+      "className": "app.erp.mfg.service.TestErpMfgReservationLifecycle",
+      "test": "testReverseApproveThenResubmit",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0044",
+      "className": "app.erp.mfg.service.TestErpMfgReservationLifecycle",
+      "test": "testLegacyWorkOrderNoReservationNoOp",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0044",
+      "className": "app.erp.mfg.service.TestErpMfgReservationLifecycle",
+      "test": "testConfigOffSkipsReservationChain",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0044",
+      "className": "app.erp.mfg.service.TestErpMfgReservationLifecycle",
+      "test": "testIssueConfirmAndCompleteRelease",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0044",
+      "className": "app.erp.mfg.service.TestErpMfgReservationLifecycle",
+      "test": "testOverPickWarnsAndPasses",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0044",
+      "className": "app.erp.mfg.service.TestErpMfgReservationLifecycle",
+      "test": "testApproveCreatesReservation",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0044",
+      "className": "app.erp.mfg.service.TestErpMfgReservationLifecycle",
+      "test": "testReverseApproveRejectedForInProcessAndTerminalDocStatus",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0044",
+      "className": "app.erp.mfg.service.TestErpMfgReservationLifecycle",
+      "test": "testRejectThenResubmit",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0045",
+      "className": "app.erp.mfg.service.TestErpMfgResponseMasking",
+      "test": "bandVisibleToAllRoles",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0045",
+      "className": "app.erp.mfg.service.TestErpMfgResponseMasking",
+      "test": "costAuthorizedRolesSeePlaintext",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0045",
+      "className": "app.erp.mfg.service.TestErpMfgResponseMasking",
+      "test": "costUnauthorizedSeesNull",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0045",
+      "className": "app.erp.mfg.service.TestErpMfgResponseMasking",
+      "test": "noContextFailClosed",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0045",
+      "className": "app.erp.mfg.service.TestErpMfgResponseMasking",
+      "test": "bandMappingNullReturnsNull",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0045",
+      "className": "app.erp.mfg.service.TestErpMfgResponseMasking",
+      "test": "bandMappingLowMidHigh",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0045",
+      "className": "app.erp.mfg.service.TestErpMfgResponseMasking",
+      "test": "bandBoundaryInclusive",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0046",
+      "className": "app.erp.mfg.service.TestErpMfgRoutingCrudSmoke",
+      "test": "testQueryHead",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0046",
+      "className": "app.erp.mfg.service.TestErpMfgRoutingCrudSmoke",
+      "test": "testUpdateHead",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0046",
+      "className": "app.erp.mfg.service.TestErpMfgRoutingCrudSmoke",
+      "test": "testLineRelation",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0046",
+      "className": "app.erp.mfg.service.TestErpMfgRoutingCrudSmoke",
+      "test": "testCreateHead",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0046",
+      "className": "app.erp.mfg.service.TestErpMfgRoutingCrudSmoke",
+      "test": "testDeleteHead",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0047",
+      "className": "app.erp.mfg.service.TestErpMfgScheduleToJobCard",
+      "test": "testHappyPath_GeneratesOneJobCardPerOperation",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0047",
+      "className": "app.erp.mfg.service.TestErpMfgScheduleToJobCard",
+      "test": "testFindPendingAndBatchGenerate_ConfigGated",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0047",
+      "className": "app.erp.mfg.service.TestErpMfgScheduleToJobCard",
+      "test": "testNoSchedule_Rejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0047",
+      "className": "app.erp.mfg.service.TestErpMfgScheduleToJobCard",
+      "test": "testStateGate_TerminalRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0047",
+      "className": "app.erp.mfg.service.TestErpMfgScheduleToJobCard",
+      "test": "testIdempotent_DefaultRejectsRepeatCall",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0047",
+      "className": "app.erp.mfg.service.TestErpMfgScheduleToJobCard",
+      "test": "testStateGate_DraftRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0047",
+      "className": "app.erp.mfg.service.TestErpMfgScheduleToJobCard",
+      "test": "testIncrementalRebuild_OnlyBuildsMissing",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0048",
+      "className": "app.erp.mfg.service.TestErpMfgSkuReferenceChecker",
+      "test": "testUnreferencedSkuFalse",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0048",
+      "className": "app.erp.mfg.service.TestErpMfgSkuReferenceChecker",
+      "test": "testWorkOrderLineTerminalContrast",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0048",
+      "className": "app.erp.mfg.service.TestErpMfgSkuReferenceChecker",
+      "test": "testActiveBomLineReferencesSku",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0048",
+      "className": "app.erp.mfg.service.TestErpMfgSkuReferenceChecker",
+      "test": "testMaterialIssueLineContrast",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0049",
+      "className": "app.erp.mfg.service.TestErpMfgSubcontractReverse",
+      "test": "testReverseCompletionIdempotentGuard",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0049",
+      "className": "app.erp.mfg.service.TestErpMfgSubcontractReverse",
+      "test": "testReverseCompletionRejectsNonCompleted",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0049",
+      "className": "app.erp.mfg.service.TestErpMfgSubcontractReverse",
+      "test": "testGlSegmentReversalReentryIdempotentAndRealFailureRethrows",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0049",
+      "className": "app.erp.mfg.service.TestErpMfgSubcontractReverse",
+      "test": "testReverseCompletionRollsBackPostedAndStatus",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0049",
+      "className": "app.erp.mfg.service.TestErpMfgSubcontractReverse",
+      "test": "testFinanceReverseVoucherRollsBackSubcontractOrder",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0050",
+      "className": "app.erp.mfg.service.TestErpMfgSubcontracting",
+      "test": "testCancelledOrderCannotRevive",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0050",
+      "className": "app.erp.mfg.service.TestErpMfgSubcontracting",
+      "test": "testFullLifecycleWithPosting",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0050",
+      "className": "app.erp.mfg.service.TestErpMfgSubcontracting",
+      "test": "testWithdrawApprovalGuardAndExtraction",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0050",
+      "className": "app.erp.mfg.service.TestErpMfgSubcontracting",
+      "test": "testMultiCurrencyFeeVoucherLineBaseline",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0050",
+      "className": "app.erp.mfg.service.TestErpMfgSubcontracting",
+      "test": "testIllegalTransitionsRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0050",
+      "className": "app.erp.mfg.service.TestErpMfgSubcontracting",
+      "test": "testMrpSubcontractRelease",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0050",
+      "className": "app.erp.mfg.service.TestErpMfgSubcontracting",
+      "test": "testPostingFailureLeavesSubcontractPostedFalseAndAlerts",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0051",
+      "className": "app.erp.mfg.service.TestErpMfgVarianceAlert",
+      "test": "testVarianceOverThresholdTriggersNotify",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0051",
+      "className": "app.erp.mfg.service.TestErpMfgVarianceAlert",
+      "test": "testAlertDisabledSkipsNotify",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0051",
+      "className": "app.erp.mfg.service.TestErpMfgVarianceAlert",
+      "test": "testVarianceUnderThresholdSkipsNotify",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0052",
+      "className": "app.erp.mfg.service.TestErpMfgVarianceRecomputeReversal",
+      "test": "testReversalFailureAbortsDispatchKeepsLinesUnposted",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0052",
+      "className": "app.erp.mfg.service.TestErpMfgVarianceRecomputeReversal",
+      "test": "testReversalRetriedWhenLinesUnpostedAfterFailure",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0052",
+      "className": "app.erp.mfg.service.TestErpMfgVarianceRecomputeReversal",
+      "test": "testCompletionAutoRecomputeReversesViaCallSiteB",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0052",
+      "className": "app.erp.mfg.service.TestErpMfgVarianceRecomputeReversal",
+      "test": "testRecomputeReversesOriginalVoucherAndRepostsNew",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0052",
+      "className": "app.erp.mfg.service.TestErpMfgVarianceRecomputeReversal",
+      "test": "testReverseFailureDoesNotBlockRecompute",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0052",
+      "className": "app.erp.mfg.service.TestErpMfgVarianceRecomputeReversal",
+      "test": "testFirstCalculateVariancesToleratesNoSourceVoucher",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0053",
+      "className": "app.erp.mfg.service.TestErpMfgWorkOrderCancelInspectionLinkage",
+      "test": "testCancelWithConfigDisabledKeepsPending",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0053",
+      "className": "app.erp.mfg.service.TestErpMfgWorkOrderCancelInspectionLinkage",
+      "test": "testCancelWithNoLinkedInspection",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0053",
+      "className": "app.erp.mfg.service.TestErpMfgWorkOrderCancelInspectionLinkage",
+      "test": "testCancelWorkOrderCancelsPendingKeepsAccepted",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0054",
+      "className": "app.erp.mfg.service.TestErpMfgWorkOrderEndToEnd",
+      "test": "testEndToEndIssueReportCompletion",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0054",
+      "className": "app.erp.mfg.service.TestErpMfgWorkOrderEndToEnd",
+      "test": "testJobCardStateMachine",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0054",
+      "className": "app.erp.mfg.service.TestErpMfgWorkOrderEndToEnd",
+      "test": "testInspectionGateBlocksCompletionWhenEnabled",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0054",
+      "className": "app.erp.mfg.service.TestErpMfgWorkOrderEndToEnd",
+      "test": "testIncrementalReportCompletionGeneratesSeparateMoves",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0055",
+      "className": "app.erp.mfg.service.TestErpMfgWorkOrderStateMachine",
+      "test": "testKitCheckFullAvailableGoesStockReserved",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0055",
+      "className": "app.erp.mfg.service.TestErpMfgWorkOrderStateMachine",
+      "test": "testKitCheckPartialGoesStockPartial",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0055",
+      "className": "app.erp.mfg.service.TestErpMfgWorkOrderStateMachine",
+      "test": "testHappyPathFullLifecycle",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0055",
+      "className": "app.erp.mfg.service.TestErpMfgWorkOrderStateMachine",
+      "test": "testStopResumeAndClose",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0055",
+      "className": "app.erp.mfg.service.TestErpMfgWorkOrderStateMachine",
+      "test": "testWithdrawApprovalGuardAndExtraction",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0055",
+      "className": "app.erp.mfg.service.TestErpMfgWorkOrderStateMachine",
+      "test": "testIllegalTransitionsRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0055",
+      "className": "app.erp.mfg.service.TestErpMfgWorkOrderStateMachine",
+      "test": "testCancelFromSubmitted",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0055",
+      "className": "app.erp.mfg.service.TestErpMfgWorkOrderStateMachine",
+      "test": "testPartialKitStartAllowedWhenConfigEnabled",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0055",
+      "className": "app.erp.mfg.service.TestErpMfgWorkOrderStateMachine",
+      "test": "testOverReportRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0055",
+      "className": "app.erp.mfg.service.TestErpMfgWorkOrderStateMachine",
+      "test": "testSoDCreatorCannotSelfApprove",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0056",
+      "className": "app.erp.mfg.service.bom.TestErpMfgBomTreeNavigation",
+      "test": "testFindBomTreeRebuildsTwoLevelNesting",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0057",
+      "className": "app.erp.mfg.service.dashboard.TestErpMfgDashboard",
+      "test": "testTrendMonthlySeries",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0057",
+      "className": "app.erp.mfg.service.dashboard.TestErpMfgDashboard",
+      "test": "testKpiEmptyDatasetReturnsZeros",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0057",
+      "className": "app.erp.mfg.service.dashboard.TestErpMfgDashboard",
+      "test": "testWorkOrderStatusDistribution",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0057",
+      "className": "app.erp.mfg.service.dashboard.TestErpMfgDashboard",
+      "test": "testKpiAggregationAndOnTimeRate",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0057",
+      "className": "app.erp.mfg.service.dashboard.TestErpMfgDashboard",
+      "test": "testKpiOrgIdIsolation",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0057",
+      "className": "app.erp.mfg.service.dashboard.TestErpMfgDashboard",
+      "test": "testDelayedWorkOrderAlertTriggersAndNot",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0058",
+      "className": "app.erp.mfg.service.dashboard.TestErpMfgDashboardCrpChart",
+      "test": "testLoadRateDerivedAndAccumulated",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0058",
+      "className": "app.erp.mfg.service.dashboard.TestErpMfgDashboardCrpChart",
+      "test": "testDateRangeFilter",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0058",
+      "className": "app.erp.mfg.service.dashboard.TestErpMfgDashboardCrpChart",
+      "test": "testNearNDaysDefaultWindow",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0058",
+      "className": "app.erp.mfg.service.dashboard.TestErpMfgDashboardCrpChart",
+      "test": "testEmptyDatasetReturnsZeroValueStructure",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0058",
+      "className": "app.erp.mfg.service.dashboard.TestErpMfgDashboardCrpChart",
+      "test": "testWorkcenterIdFilter",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0059",
+      "className": "app.erp.mfg.service.job.TestErpMfgCrpRunJob",
+      "test": "testExecuteIsNoArgPublicMethod",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0059",
+      "className": "app.erp.mfg.service.job.TestErpMfgCrpRunJob",
+      "test": "testCronEmptySkipsExecution",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0059",
+      "className": "app.erp.mfg.service.job.TestErpMfgCrpRunJob",
+      "test": "testCronConfiguredTriggersDelegation",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0060",
+      "className": "app.erp.mfg.service.posting.TestMfgPostedListenerWriteback",
+      "test": "testAlreadyPostedSubcontractSkipsUpdate",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0060",
+      "className": "app.erp.mfg.service.posting.TestMfgPostedListenerWriteback",
+      "test": "testManufacturingIssueSuffixStrippedAndPosted",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0060",
+      "className": "app.erp.mfg.service.posting.TestMfgPostedListenerWriteback",
+      "test": "testProductionVarianceMarksCostVarianceLines",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0060",
+      "className": "app.erp.mfg.service.posting.TestMfgPostedListenerWriteback",
+      "test": "testSubcontractFeeSuffixStrippedAndPosted",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0061",
+      "className": "app.erp.mfg.service.processor.TestCompletionMoveBillCodeGuard",
+      "test": "testTooLongSuffixThrowsExplicitError",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0061",
+      "className": "app.erp.mfg.service.processor.TestCompletionMoveBillCodeGuard",
+      "test": "testShortSuffixKeepsSuffixedCode",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0062",
+      "className": "app.erp.mfg.service.report.TestErpMfgReportRendering",
+      "test": "testCrpLoadEmptyDatasetNoError",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0062",
+      "className": "app.erp.mfg.service.report.TestErpMfgReportRendering",
+      "test": "testForecastVarianceReportRenderHtml",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0062",
+      "className": "app.erp.mfg.service.report.TestErpMfgReportRendering",
+      "test": "testCrpLoadReportRenderHtml",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0062",
+      "className": "app.erp.mfg.service.report.TestErpMfgReportRendering",
+      "test": "testPathInjectionRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0062",
+      "className": "app.erp.mfg.service.report.TestErpMfgReportRendering",
+      "test": "testForecastVarianceDataset",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0062",
+      "className": "app.erp.mfg.service.report.TestErpMfgReportRendering",
+      "test": "testProductionVarianceReportRenderHtml",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0062",
+      "className": "app.erp.mfg.service.report.TestErpMfgReportRendering",
+      "test": "testCrpLoadReportDownloadXlsxAndPdf",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0062",
+      "className": "app.erp.mfg.service.report.TestErpMfgReportRendering",
+      "test": "testProductionVarianceEmptyDatasetNoError",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0062",
+      "className": "app.erp.mfg.service.report.TestErpMfgReportRendering",
+      "test": "testProductionVarianceDataset",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0062",
+      "className": "app.erp.mfg.service.report.TestErpMfgReportRendering",
+      "test": "testCrpLoadDataset",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0062",
+      "className": "app.erp.mfg.service.report.TestErpMfgReportRendering",
+      "test": "testForecastVarianceEmptyDatasetNoError",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0062",
+      "className": "app.erp.mfg.service.report.TestErpMfgReportRendering",
+      "test": "testProductionVarianceReportDownloadXlsxAndPdf",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0062",
+      "className": "app.erp.mfg.service.report.TestErpMfgReportRendering",
+      "test": "testForecastVarianceReportDownloadXlsxAndPdf",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0063",
+      "className": "app.erp.mfg.service.statemachine.TestErpMfgForecastStateMachineBaselineIoC",
+      "test": "testBaselineBeanResolvedFromRealContainer",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0063",
+      "className": "app.erp.mfg.service.statemachine.TestErpMfgForecastStateMachineBaselineIoC",
+      "test": "testBaselineApproveAndTerminalInheritMatrix",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0063",
+      "className": "app.erp.mfg.service.statemachine.TestErpMfgForecastStateMachineBaselineIoC",
+      "test": "testBaselineCancelAllowsDraftAndApproved",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0064",
+      "className": "app.erp.mfg.service.statemachine.TestErpMfgForecastStateMachineDeltaOverride",
+      "test": "testDeltaOverriddenEdgeDiffersFromBaseline",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0064",
+      "className": "app.erp.mfg.service.statemachine.TestErpMfgForecastStateMachineDeltaOverride",
+      "test": "testNonOverriddenActionsInheritBaseline",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0064",
+      "className": "app.erp.mfg.service.statemachine.TestErpMfgForecastStateMachineDeltaOverride",
+      "test": "testDeltaBeanResolvedFromRealContainer",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0065",
+      "className": "app.erp.mfg.service.statemachine.TestErpMfgForecastStateMachineMatrix",
+      "test": "testNoDuplicateOrConflictingEdges",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0065",
+      "className": "app.erp.mfg.service.statemachine.TestErpMfgForecastStateMachineMatrix",
+      "test": "testTerminalAndInitialSets",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0065",
+      "className": "app.erp.mfg.service.statemachine.TestErpMfgForecastStateMachineMatrix",
+      "test": "testTransitionsMetadataConsistentWithExplicitMethods",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0065",
+      "className": "app.erp.mfg.service.statemachine.TestErpMfgForecastStateMachineMatrix",
+      "test": "testReachabilityFromInitial",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0065",
+      "className": "app.erp.mfg.service.statemachine.TestErpMfgForecastStateMachineMatrix",
+      "test": "testCancelLegalForDraftAndApprovedIllegalForTerminalAndDead",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0065",
+      "className": "app.erp.mfg.service.statemachine.TestErpMfgForecastStateMachineMatrix",
+      "test": "testApproveAllowsOnlyDraft",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0065",
+      "className": "app.erp.mfg.service.statemachine.TestErpMfgForecastStateMachineMatrix",
+      "test": "testTerminalStatusHasNoOutgoingEdges",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0065",
+      "className": "app.erp.mfg.service.statemachine.TestErpMfgForecastStateMachineMatrix",
+      "test": "testConsumedIsDeadStateNoEdgesNotTerminal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0066",
+      "className": "app.erp.mfg.service.statemachine.TestErpMfgJobCardStateMachineMatrix",
+      "test": "testStartJobAllowsOnlyOpen",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0066",
+      "className": "app.erp.mfg.service.statemachine.TestErpMfgJobCardStateMachineMatrix",
+      "test": "testNoDuplicateOrConflictingEdges",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0066",
+      "className": "app.erp.mfg.service.statemachine.TestErpMfgJobCardStateMachineMatrix",
+      "test": "testTransferredDeadStatesNoEdgesNotTerminal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0066",
+      "className": "app.erp.mfg.service.statemachine.TestErpMfgJobCardStateMachineMatrix",
+      "test": "testTerminalAndInitialSets",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0066",
+      "className": "app.erp.mfg.service.statemachine.TestErpMfgJobCardStateMachineMatrix",
+      "test": "testTransitionsMetadataConsistentWithExplicitMethods",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0066",
+      "className": "app.erp.mfg.service.statemachine.TestErpMfgJobCardStateMachineMatrix",
+      "test": "testReachabilityFromInitial",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0066",
+      "className": "app.erp.mfg.service.statemachine.TestErpMfgJobCardStateMachineMatrix",
+      "test": "testResumeJobAllowsOnlyOnHold",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0066",
+      "className": "app.erp.mfg.service.statemachine.TestErpMfgJobCardStateMachineMatrix",
+      "test": "testTerminalStatusesHaveNoOutgoingEdges",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0066",
+      "className": "app.erp.mfg.service.statemachine.TestErpMfgJobCardStateMachineMatrix",
+      "test": "testCompleteJobAllowsOnlySubmitted",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0066",
+      "className": "app.erp.mfg.service.statemachine.TestErpMfgJobCardStateMachineMatrix",
+      "test": "testSubmitJobLegalForWipAndOnHold",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0066",
+      "className": "app.erp.mfg.service.statemachine.TestErpMfgJobCardStateMachineMatrix",
+      "test": "testHoldJobAllowsOnlyWip",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0066",
+      "className": "app.erp.mfg.service.statemachine.TestErpMfgJobCardStateMachineMatrix",
+      "test": "testRecordWorkAllowList",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0066",
+      "className": "app.erp.mfg.service.statemachine.TestErpMfgJobCardStateMachineMatrix",
+      "test": "testCancelJobLegalForOpenWipOnHold",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0067",
+      "className": "app.erp.mfg.service.statemachine.TestErpMfgMaterialIssueStateMachineMatrix",
+      "test": "testAssertCanReverseConfirmLegalAndIllegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0067",
+      "className": "app.erp.mfg.service.statemachine.TestErpMfgMaterialIssueStateMachineMatrix",
+      "test": "testNoDuplicateOrConflictingEdges",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0067",
+      "className": "app.erp.mfg.service.statemachine.TestErpMfgMaterialIssueStateMachineMatrix",
+      "test": "testAssertCanConfirmLegalAndIllegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0067",
+      "className": "app.erp.mfg.service.statemachine.TestErpMfgMaterialIssueStateMachineMatrix",
+      "test": "testTerminalAndInitialSets",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0067",
+      "className": "app.erp.mfg.service.statemachine.TestErpMfgMaterialIssueStateMachineMatrix",
+      "test": "testTransitionsMetadataConsistentWithExplicitMethods",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0067",
+      "className": "app.erp.mfg.service.statemachine.TestErpMfgMaterialIssueStateMachineMatrix",
+      "test": "testReachabilityFromInitial",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0067",
+      "className": "app.erp.mfg.service.statemachine.TestErpMfgMaterialIssueStateMachineMatrix",
+      "test": "testTerminalStatusesHaveNoOutgoingEdges",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0067",
+      "className": "app.erp.mfg.service.statemachine.TestErpMfgMaterialIssueStateMachineMatrix",
+      "test": "testConfirmedIsTransientIntermediateNotDeadState",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0067",
+      "className": "app.erp.mfg.service.statemachine.TestErpMfgMaterialIssueStateMachineMatrix",
+      "test": "testDoneIsReversibleTerminal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0068",
+      "className": "app.erp.mfg.service.statemachine.TestErpMfgMrpPlanStateMachineMatrix",
+      "test": "testNoDuplicateOrConflictingEdges",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0068",
+      "className": "app.erp.mfg.service.statemachine.TestErpMfgMrpPlanStateMachineMatrix",
+      "test": "testNoCompletedToDraftRevertAndCancelledDeadState",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0068",
+      "className": "app.erp.mfg.service.statemachine.TestErpMfgMrpPlanStateMachineMatrix",
+      "test": "testTerminalAndInitialSets",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0068",
+      "className": "app.erp.mfg.service.statemachine.TestErpMfgMrpPlanStateMachineMatrix",
+      "test": "testTransitionsMetadataConsistentWithExplicitMethods",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0068",
+      "className": "app.erp.mfg.service.statemachine.TestErpMfgMrpPlanStateMachineMatrix",
+      "test": "testReachabilityFromInitial",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0068",
+      "className": "app.erp.mfg.service.statemachine.TestErpMfgMrpPlanStateMachineMatrix",
+      "test": "testCompleteLegalForRunning",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0068",
+      "className": "app.erp.mfg.service.statemachine.TestErpMfgMrpPlanStateMachineMatrix",
+      "test": "testRunLegalForNullAndDraft",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0068",
+      "className": "app.erp.mfg.service.statemachine.TestErpMfgMrpPlanStateMachineMatrix",
+      "test": "testFirmLegalForCompleted",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0068",
+      "className": "app.erp.mfg.service.statemachine.TestErpMfgMrpPlanStateMachineMatrix",
+      "test": "testTerminalStatusHasNoOutgoingEdges",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0069",
+      "className": "app.erp.mfg.service.statemachine.TestErpMfgSubcontractOrderApprovalStateMachineMatrix",
+      "test": "testNoDuplicateOrConflictingEdges",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0069",
+      "className": "app.erp.mfg.service.statemachine.TestErpMfgSubcontractOrderApprovalStateMachineMatrix",
+      "test": "testTerminalAndInitialSets",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0069",
+      "className": "app.erp.mfg.service.statemachine.TestErpMfgSubcontractOrderApprovalStateMachineMatrix",
+      "test": "testAssertCanReverseApproveLegalAndIllegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0069",
+      "className": "app.erp.mfg.service.statemachine.TestErpMfgSubcontractOrderApprovalStateMachineMatrix",
+      "test": "testTransitionsMetadataConsistentWithExplicitMethods",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0069",
+      "className": "app.erp.mfg.service.statemachine.TestErpMfgSubcontractOrderApprovalStateMachineMatrix",
+      "test": "testReachabilityFromInitial",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0069",
+      "className": "app.erp.mfg.service.statemachine.TestErpMfgSubcontractOrderApprovalStateMachineMatrix",
+      "test": "testAssertCanApproveLegalAndIllegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0069",
+      "className": "app.erp.mfg.service.statemachine.TestErpMfgSubcontractOrderApprovalStateMachineMatrix",
+      "test": "testApprovedIsReversibleTerminal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0069",
+      "className": "app.erp.mfg.service.statemachine.TestErpMfgSubcontractOrderApprovalStateMachineMatrix",
+      "test": "testAssertCanRejectLegalAndIllegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0069",
+      "className": "app.erp.mfg.service.statemachine.TestErpMfgSubcontractOrderApprovalStateMachineMatrix",
+      "test": "testRejectedCanResubmitToSubmitted",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0069",
+      "className": "app.erp.mfg.service.statemachine.TestErpMfgSubcontractOrderApprovalStateMachineMatrix",
+      "test": "testAssertCanSubmitLegalAndIllegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0069",
+      "className": "app.erp.mfg.service.statemachine.TestErpMfgSubcontractOrderApprovalStateMachineMatrix",
+      "test": "testAssertCanWithdrawLegalAndIllegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0070",
+      "className": "app.erp.mfg.service.statemachine.TestErpMfgSubcontractOrderDocumentStateMachineMatrix",
+      "test": "testCompletedIsReversibleTerminal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0070",
+      "className": "app.erp.mfg.service.statemachine.TestErpMfgSubcontractOrderDocumentStateMachineMatrix",
+      "test": "testAssertCanPostProcessingFeeLegalAndIllegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0070",
+      "className": "app.erp.mfg.service.statemachine.TestErpMfgSubcontractOrderDocumentStateMachineMatrix",
+      "test": "testNoDuplicateOrConflictingEdges",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0070",
+      "className": "app.erp.mfg.service.statemachine.TestErpMfgSubcontractOrderDocumentStateMachineMatrix",
+      "test": "testTerminalAndInitialSets",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0070",
+      "className": "app.erp.mfg.service.statemachine.TestErpMfgSubcontractOrderDocumentStateMachineMatrix",
+      "test": "testTransitionsMetadataConsistentWithExplicitMethods",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0070",
+      "className": "app.erp.mfg.service.statemachine.TestErpMfgSubcontractOrderDocumentStateMachineMatrix",
+      "test": "testAssertCanReverseCompletionLegalAndIllegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0070",
+      "className": "app.erp.mfg.service.statemachine.TestErpMfgSubcontractOrderDocumentStateMachineMatrix",
+      "test": "testAssertCanReceiveFinishedLegalAndIllegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0070",
+      "className": "app.erp.mfg.service.statemachine.TestErpMfgSubcontractOrderDocumentStateMachineMatrix",
+      "test": "testAssertCanIssueMaterialsLegalAndIllegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0070",
+      "className": "app.erp.mfg.service.statemachine.TestErpMfgSubcontractOrderDocumentStateMachineMatrix",
+      "test": "testReachabilityFromInitial",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0070",
+      "className": "app.erp.mfg.service.statemachine.TestErpMfgSubcontractOrderDocumentStateMachineMatrix",
+      "test": "testTerminalStatusesHaveNoOutgoingEdges",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0070",
+      "className": "app.erp.mfg.service.statemachine.TestErpMfgSubcontractOrderDocumentStateMachineMatrix",
+      "test": "testAssertCanApproveLegalAndIllegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0070",
+      "className": "app.erp.mfg.service.statemachine.TestErpMfgSubcontractOrderDocumentStateMachineMatrix",
+      "test": "testAssertCanCancelLegalAndIllegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0070",
+      "className": "app.erp.mfg.service.statemachine.TestErpMfgSubcontractOrderDocumentStateMachineMatrix",
+      "test": "testAssertCanRejectLegalAndIllegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0070",
+      "className": "app.erp.mfg.service.statemachine.TestErpMfgSubcontractOrderDocumentStateMachineMatrix",
+      "test": "testAssertCanSubmitLegalAndIllegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0071",
+      "className": "app.erp.mfg.service.statemachine.TestErpMfgWorkOrderApprovalStateMachineMatrix",
+      "test": "testNoDuplicateOrConflictingEdges",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0071",
+      "className": "app.erp.mfg.service.statemachine.TestErpMfgWorkOrderApprovalStateMachineMatrix",
+      "test": "testTerminalAndInitialSets",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0071",
+      "className": "app.erp.mfg.service.statemachine.TestErpMfgWorkOrderApprovalStateMachineMatrix",
+      "test": "testAssertCanReverseApproveLegalAndIllegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0071",
+      "className": "app.erp.mfg.service.statemachine.TestErpMfgWorkOrderApprovalStateMachineMatrix",
+      "test": "testTransitionsMetadataConsistentWithExplicitMethods",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0071",
+      "className": "app.erp.mfg.service.statemachine.TestErpMfgWorkOrderApprovalStateMachineMatrix",
+      "test": "testReachabilityFromInitial",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0071",
+      "className": "app.erp.mfg.service.statemachine.TestErpMfgWorkOrderApprovalStateMachineMatrix",
+      "test": "testAssertCanApproveLegalAndIllegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0071",
+      "className": "app.erp.mfg.service.statemachine.TestErpMfgWorkOrderApprovalStateMachineMatrix",
+      "test": "testApprovedIsReversibleTerminal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0071",
+      "className": "app.erp.mfg.service.statemachine.TestErpMfgWorkOrderApprovalStateMachineMatrix",
+      "test": "testAssertCanRejectLegalAndIllegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0071",
+      "className": "app.erp.mfg.service.statemachine.TestErpMfgWorkOrderApprovalStateMachineMatrix",
+      "test": "testRejectedCanResubmitToSubmitted",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0071",
+      "className": "app.erp.mfg.service.statemachine.TestErpMfgWorkOrderApprovalStateMachineMatrix",
+      "test": "testAssertCanSubmitLegalAndIllegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0071",
+      "className": "app.erp.mfg.service.statemachine.TestErpMfgWorkOrderApprovalStateMachineMatrix",
+      "test": "testAssertCanWithdrawLegalAndIllegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0072",
+      "className": "app.erp.mfg.service.statemachine.TestErpMfgWorkOrderDocumentStateMachineMatrix",
+      "test": "testAssertCanCheckAvailabilityLegalAndIllegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0072",
+      "className": "app.erp.mfg.service.statemachine.TestErpMfgWorkOrderDocumentStateMachineMatrix",
+      "test": "testNoDuplicateOrConflictingEdges",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0072",
+      "className": "app.erp.mfg.service.statemachine.TestErpMfgWorkOrderDocumentStateMachineMatrix",
+      "test": "testAssertCanResumeLegalAndIllegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0072",
+      "className": "app.erp.mfg.service.statemachine.TestErpMfgWorkOrderDocumentStateMachineMatrix",
+      "test": "testTerminalAndInitialSets",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0072",
+      "className": "app.erp.mfg.service.statemachine.TestErpMfgWorkOrderDocumentStateMachineMatrix",
+      "test": "testTransitionsMetadataConsistentWithExplicitMethods",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0072",
+      "className": "app.erp.mfg.service.statemachine.TestErpMfgWorkOrderDocumentStateMachineMatrix",
+      "test": "testAssertCanCloseLegalAndIllegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0072",
+      "className": "app.erp.mfg.service.statemachine.TestErpMfgWorkOrderDocumentStateMachineMatrix",
+      "test": "testAssertCanStartLegalAndIllegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0072",
+      "className": "app.erp.mfg.service.statemachine.TestErpMfgWorkOrderDocumentStateMachineMatrix",
+      "test": "testReachabilityFromInitial",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0072",
+      "className": "app.erp.mfg.service.statemachine.TestErpMfgWorkOrderDocumentStateMachineMatrix",
+      "test": "testTerminalStatusesHaveNoOutgoingEdges",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0072",
+      "className": "app.erp.mfg.service.statemachine.TestErpMfgWorkOrderDocumentStateMachineMatrix",
+      "test": "testAssertCanApproveLegalAndIllegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0072",
+      "className": "app.erp.mfg.service.statemachine.TestErpMfgWorkOrderDocumentStateMachineMatrix",
+      "test": "testAssertCanCancelLegalAndIllegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0072",
+      "className": "app.erp.mfg.service.statemachine.TestErpMfgWorkOrderDocumentStateMachineMatrix",
+      "test": "testAssertCanStopLegalAndIllegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0072",
+      "className": "app.erp.mfg.service.statemachine.TestErpMfgWorkOrderDocumentStateMachineMatrix",
+      "test": "testAssertCanSubmitLegalAndIllegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0072",
+      "className": "app.erp.mfg.service.statemachine.TestErpMfgWorkOrderDocumentStateMachineMatrix",
+      "test": "testAssertCanReportCompletionLegalAndIllegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MFG-0073",
+      "className": "app.erp.mfg.service.statemachine.TestErpStateMachineGuardTable",
+      "test": "generateGuardTable",
+      "status": "passed"
+    }
+  ],
+  "unmapped": [
+    {
+      "className": "app.erp.inv.service.TestErpInvReservationUnconsumeApi",
+      "how": "no-match",
+      "tests": 7
+    }
+  ]
+}

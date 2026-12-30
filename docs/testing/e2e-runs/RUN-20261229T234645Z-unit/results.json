@@ -1,0 +1,191 @@
+{
+  "tcResults": [
+    {
+      "tc": "TC-NOTIFY-0003",
+      "className": "app.erp.notify.service.TestErpSysNotificationCrossDomain",
+      "test": "testPostingAlertNotification",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-NOTIFY-0003",
+      "className": "app.erp.notify.service.TestErpSysNotificationCrossDomain",
+      "test": "testMultipleEventTypesIndependent",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-NOTIFY-0003",
+      "className": "app.erp.notify.service.TestErpSysNotificationCrossDomain",
+      "test": "testSlaOverdueNotification",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-NOTIFY-0004",
+      "className": "app.erp.notify.service.TestErpSysNotificationDispatch",
+      "test": "testMergeOutsideWindowCreatesNew",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-NOTIFY-0004",
+      "className": "app.erp.notify.service.TestErpSysNotificationDispatch",
+      "test": "testMergeSkipsReadNotifications",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-NOTIFY-0004",
+      "className": "app.erp.notify.service.TestErpSysNotificationDispatch",
+      "test": "testNotifyPersistsInAppAndRendered",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-NOTIFY-0004",
+      "className": "app.erp.notify.service.TestErpSysNotificationDispatch",
+      "test": "testMergeWithinWindowMerges",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-NOTIFY-0004",
+      "className": "app.erp.notify.service.TestErpSysNotificationDispatch",
+      "test": "testNoActiveTemplateSilentSkip",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-NOTIFY-0004",
+      "className": "app.erp.notify.service.TestErpSysNotificationDispatch",
+      "test": "testEmailChannelConfigGatedSkipsAndMarkRead",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-NOTIFY-0004",
+      "className": "app.erp.notify.service.TestErpSysNotificationDispatch",
+      "test": "testPrepareDoesNotDispatchExternal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-NOTIFY-0005",
+      "className": "app.erp.notify.service.TestErpSysNotificationFindRead",
+      "test": "testFindReadIsolatedByUser",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-NOTIFY-0005",
+      "className": "app.erp.notify.service.TestErpSysNotificationFindRead",
+      "test": "testMarkReadMovesNotificationIntoFindRead",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-NOTIFY-0006",
+      "className": "app.erp.notify.service.TestErpSysNotificationReadIdentity",
+      "test": "testMarkAllReadRejectsOtherUserIdentity",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-NOTIFY-0006",
+      "className": "app.erp.notify.service.TestErpSysNotificationReadIdentity",
+      "test": "testMarkReadUnknownNotificationThrowsInstanceNotFound",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-NOTIFY-0006",
+      "className": "app.erp.notify.service.TestErpSysNotificationReadIdentity",
+      "test": "testMarkAllReadCtxUserFallbackAllowed",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-NOTIFY-0006",
+      "className": "app.erp.notify.service.TestErpSysNotificationReadIdentity",
+      "test": "testMarkReadOtherUsersNotificationRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-NOTIFY-0007",
+      "className": "app.erp.notify.service.TestErpSysNotificationRecipientResolverRuntime",
+      "test": "testOrgResolverDeptIdExactMatch",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-NOTIFY-0007",
+      "className": "app.erp.notify.service.TestErpSysNotificationRecipientResolverRuntime",
+      "test": "testUserListVarInterpolation",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-NOTIFY-0007",
+      "className": "app.erp.notify.service.TestErpSysNotificationRecipientResolverRuntime",
+      "test": "testNotifyEnabledFalseStillDispatches",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-NOTIFY-0007",
+      "className": "app.erp.notify.service.TestErpSysNotificationRecipientResolverRuntime",
+      "test": "testRoleResolverUnknownRoleNameConfigGatedEmpty",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-NOTIFY-0007",
+      "className": "app.erp.notify.service.TestErpSysNotificationRecipientResolverRuntime",
+      "test": "testRoleResolverMatchesRoleName",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-NOTIFY-0008",
+      "className": "app.erp.notify.service.TestErpSysNotificationSeedTemplates",
+      "test": "testAlertPostingExceptionMergesWithCount",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-NOTIFY-0008",
+      "className": "app.erp.notify.service.TestErpSysNotificationSeedTemplates",
+      "test": "testSystemNoticeCreditOverNoMerge",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-NOTIFY-0008",
+      "className": "app.erp.notify.service.TestErpSysNotificationSeedTemplates",
+      "test": "testBusinessRemindSlaOverdueMergesToSingle",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-NOTIFY-0008",
+      "className": "app.erp.notify.service.TestErpSysNotificationSeedTemplates",
+      "test": "testEndToEndMarkReadAndFindUnreadAcrossTypes",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-NOTIFY-0009",
+      "className": "app.erp.notify.service.TestErpSysNotificationSubscription",
+      "test": "testMarkAllReadClearsUnread",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-NOTIFY-0009",
+      "className": "app.erp.notify.service.TestErpSysNotificationSubscription",
+      "test": "testFindUnreadReturnsOnlyUnread",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-NOTIFY-0009",
+      "className": "app.erp.notify.service.TestErpSysNotificationSubscription",
+      "test": "testCountUnreadReturnsCorrectCount",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-NOTIFY-0010",
+      "className": "app.erp.notify.service.TestErpSysNotificationTemplateLifecycle",
+      "test": "testDraftTemplateSkipsDispatch",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-NOTIFY-0010",
+      "className": "app.erp.notify.service.TestErpSysNotificationTemplateLifecycle",
+      "test": "testActiveTemplateDispatches",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-NOTIFY-0010",
+      "className": "app.erp.notify.service.TestErpSysNotificationTemplateLifecycle",
+      "test": "testTemplateSubjectRendering",
+      "status": "passed"
+    }
+  ],
+  "unmapped": []
+}

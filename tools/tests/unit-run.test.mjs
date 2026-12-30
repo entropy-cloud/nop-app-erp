@@ -3,13 +3,14 @@
 // ③registry 行追加确定性/幂等（临时副本）；④RUN grammar 兼容 `-unit` 后缀（parseSpecDoc 复用）。
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, mkdtempSync, writeFileSync, rmSync } from 'fs';
+import { readFileSync, mkdtempSync, writeFileSync, rmSync, mkdirSync } from 'fs';
 import os from 'os';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import {
   buildUnitMap, mapClassToUnit, buildTcResults, parseSurefireXml,
   buildManifest, registerRunRow, makeRunId, loadRunGrammar,
+  moduleOf, collectModuleReports,
 } from '../unit-run.mjs';
 import { parseSpecDoc } from '../check-id-lifecycle.mjs';
 
@@ -32,6 +33,49 @@ const SUREFIRE_UNMAPPED = String.raw`<?xml version="1.0" encoding="UTF-8"?>
     <failure message="boom">stack</failure>
   </testcase>
 </testsuite>`;
+
+function writeModuleFixture(tmp, modulePath, className, fileName) {
+  const dir = path.join(tmp, modulePath, 'target', 'surefire-reports');
+  mkdirSync(dir, { recursive: true });
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<testsuite name="${className}" time="0.1" tests="1" failures="0"><testcase name="t1" classname="${className}" time="0.1"/></testsuite>`;
+  writeFileSync(path.join(dir, fileName), xml);
+}
+
+test('--modules：moduleOf 模块路径推导（含连字符案例 + app-erp-all 负例）', () => {
+  assert.equal(moduleOf('module-notify/erp-notify-service/target/surefire-reports/TEST-A.xml'), 'module-notify/erp-notify-service');
+  assert.equal(moduleOf('module-master-data/erp-md-service/target/surefire-reports/TEST-A.B.xml'), 'module-master-data/erp-md-service');
+  assert.equal(moduleOf('module-b2b/erp-b2b-service/x/y.xml'), 'module-b2b/erp-b2b-service');
+  assert.equal(moduleOf('app-erp-all/target/surefire-reports/TEST-A.xml'), null, 'app-erp-all 不命中模块 regex');
+  assert.equal(moduleOf('docs/testing/foo.xml'), null);
+  assert.equal(moduleOf(null), null);
+});
+
+test('--modules：参数解析（清单直通 -pl）与三形态互斥', async () => {
+  // parseArgs/mvnArgs 经 moduleOf/collectModuleReports 同文件的导出面间接验证：
+  // 直接跑工具进程做负例断言（exit 2），正例解析经 dry-run 输出形态由 collectModuleReports 单测覆盖。
+  const { spawnSync } = await import('node:child_process');
+  const run = (args) => spawnSync(process.execPath, [path.join(rootDir, 'tools', 'unit-run.mjs'), ...args], { encoding: 'utf8' });
+  assert.equal(run(['--modules']).status, 2, '--modules 缺值拒绝');
+  assert.equal(run(['--modules', 'bogus']).status, 2, '非法模块路径拒绝');
+  assert.equal(run(['--tests', 'A', '--modules', 'module-notify/erp-notify-service']).status, 2, '与 --tests 互斥');
+  assert.equal(run(['--all', '--modules', 'module-notify/erp-notify-service']).status, 2, '与 --all 互斥');
+  assert.equal(run(['--modules', 'module-notify/erp-notify-service,module-master-data/erp-md-service', '--dry-run']).status, 0, '合法清单 dry-run 通过');
+});
+
+test('--modules：聚合收集（多模块单清单、mtime 过滤、module 分类标记）', async () => {
+  const tmp = mkdtempSync(path.join(os.tmpdir(), 'unit-run-mods-'));
+  writeModuleFixture(tmp, 'module-notify/erp-notify-service', 'io.nop.erp.notify.TestA', 'TEST-io.nop.erp.notify.TestA.xml');
+  writeModuleFixture(tmp, 'module-master-data/erp-md-service', 'io.nop.erp.md.TestB', 'TEST-io.nop.erp.md.TestB.xml');
+  const now = Date.now();
+  const all = collectModuleReports(tmp, ['module-notify/erp-notify-service', 'module-master-data/erp-md-service'], { notBeforeMs: 0 });
+  assert.equal(all.length, 2);
+  assert.deepEqual(all.map((r) => r.module).sort(), ['module-master-data/erp-md-service', 'module-notify/erp-notify-service']);
+  assert.equal(all.every((r) => r.tests.length === 1), true);
+  // mtime 过滤：晚于报告 mtime 的 notBefore 过滤掉全部
+  const none = collectModuleReports(tmp, ['module-notify/erp-notify-service'], { notBeforeMs: now + 60000 });
+  assert.equal(none.length, 0, 'mtime >= notBefore 过滤生效');
+  rmSync(tmp, { recursive: true, force: true });
+});
 
 test('映射：className 精确命中 + simple name 退化 + 未映射不虚构 tc', () => {
   const um = buildUnitMap(TEST_INDEX);

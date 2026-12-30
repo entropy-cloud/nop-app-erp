@@ -1,0 +1,374 @@
+{
+  "runId": "RUN-20261230T003656Z-unit",
+  "startedAt": "2026-12-30T00:39:18.334Z",
+  "commit": "1a62c49d1ba5e41f60a66e039ea49a45e7239cb7",
+  "dirty": 559,
+  "baseUrl": null,
+  "toolVersions": {
+    "mvn": "Apache Maven 3.9.12 (848fbb4bf2d427b72bdb2471c22fced7ebd9a7a1)",
+    "java": "",
+    "node": "v25.3.0"
+  },
+  "specMap": [],
+  "unregistered": [],
+  "artifacts": {
+    "results.json": {
+      "sha256": "32fde473b3077925fc073bbb327c442ecd3efa01f8144d40b81d92be5b355f67"
+    },
+    "junit.xml": {
+      "sha256": "a9d078f1739da739c08034448fc3fa1b0b9066f271a844464e05c7d58c476b5e"
+    },
+    "artifacts/TEST-app.erp.sal.service.TestErpRoleRowFilterIsolation.xml": {
+      "sha256": "fc8fb88344757c70b1e7eeb3984c25709e58a70080213781269f23c68b0dffda"
+    },
+    "artifacts/TEST-app.erp.sal.service.TestErpSalAcctDocProviderAccountKey.xml": {
+      "sha256": "f5bab3d62f83fe06f676f54e04f3fef6aa0e56483908be9680db5fe84cbfcbd8"
+    },
+    "artifacts/TEST-app.erp.sal.service.TestErpSalContractReverseApprove.xml": {
+      "sha256": "e091bf8ee2c4c9170e793282271d6d16d689596fcea6d0c47f94c3392dbef04b"
+    },
+    "artifacts/TEST-app.erp.sal.service.TestErpSalCreditHoldOnDelivery.xml": {
+      "sha256": "7de650a24b288505b9efbc5c840346fd5fb5526f755903f3285b466a09ee1cc6"
+    },
+    "artifacts/TEST-app.erp.sal.service.TestErpSalCreditHoldOnInvoice.xml": {
+      "sha256": "419921951b3330e134f8440624ecebb18246d8272a575d48a5b53e601fd5f949"
+    },
+    "artifacts/TEST-app.erp.sal.service.TestErpSalCreditNotify.xml": {
+      "sha256": "6817699ca76769d5e0c14ac9d6d038f3292c9a9d5638744b066f1b978850d60e"
+    },
+    "artifacts/TEST-app.erp.sal.service.TestErpSalDateRange.xml": {
+      "sha256": "f8ba49ef913d8d1019a23a33fd2916abbaf7299154d39d630d0a6b7760d76f3e"
+    },
+    "artifacts/TEST-app.erp.sal.service.TestErpSalDeliveryApproval.xml": {
+      "sha256": "ce2f0a83a3769065be906250d00a6872b32d15313509fda945ef4a509b7887ec"
+    },
+    "artifacts/TEST-app.erp.sal.service.TestErpSalDeliveryCancelInspectionLinkage.xml": {
+      "sha256": "9f3fa7d0d5b0c74baebe098bd42d62668f32a3f7a289ba1a162d09bed9495bbc"
+    },
+    "artifacts/TEST-app.erp.sal.service.TestErpSalDeliveryStockMove.xml": {
+      "sha256": "b25754238ebc92c5742a002bf16161dfc7852e78fa5db132d1226cfca8a9add0"
+    },
+    "artifacts/TEST-app.erp.sal.service.TestErpSalFinanceReversalWriteback.xml": {
+      "sha256": "bd95d580e1628f1902c7923e015522cb901403f88ea69230927b24dc8419cec4"
+    },
+    "artifacts/TEST-app.erp.sal.service.TestErpSalInvoiceApproval.xml": {
+      "sha256": "216f453550b940fa411c158a4c10c403b7a5fb98d9e3550828d26fdcafdf6c0e"
+    },
+    "artifacts/TEST-app.erp.sal.service.TestErpSalInvoicePosting.xml": {
+      "sha256": "b17e71e924c1dcac40a41a08cc056c9d654243cf6437f8d5bf646d2babeda362"
+    },
+    "artifacts/TEST-app.erp.sal.service.TestErpSalMultiCurrencyReconFx.xml": {
+      "sha256": "3d44273b9eaf4150e156f9ba9f61dc68e31757cd84d46de2d86a74cadf37a66b"
+    },
+    "artifacts/TEST-app.erp.sal.service.TestErpSalOrderApproval.xml": {
+      "sha256": "2e6a20590ae04e1efc9e640ad769464812484f01228422ab7770ee04b7732b59"
+    },
+    "artifacts/TEST-app.erp.sal.service.TestErpSalOrderAvailabilityCheck.xml": {
+      "sha256": "7cbba0ec69490e062ee6476b80783398b588397df57fa5917347a403eff6ed94"
+    },
+    "artifacts/TEST-app.erp.sal.service.TestErpSalOrderCommitment.xml": {
+      "sha256": "1d555ce5c276c9a0f80f3f55e1992ce62f337e38f399ca4480914b2918d46ebd"
+    },
+    "artifacts/TEST-app.erp.sal.service.TestErpSalOrderCtDiscount.xml": {
+      "sha256": "c1eed4181bda9c660a2b60ddd2b166fad5e50648f1ed302d20737388d4e12cbd"
+    },
+    "artifacts/TEST-app.erp.sal.service.TestErpSalOrderToCashEnd.xml": {
+      "sha256": "f5779b690a1a8cdd1b04e0b9a762f20e88f3c9bbdea5d02ad9552fa4e81df59a"
+    },
+    "artifacts/TEST-app.erp.sal.service.TestErpSalOrderToDeliveryEnd.xml": {
+      "sha256": "23e7ecca9ea21c5b2b9d17f2447cf38e530e13c01802c42c29c446ddc8bc26cf"
+    },
+    "artifacts/TEST-app.erp.sal.service.TestErpSalPriceListCrud.xml": {
+      "sha256": "43473b34f69395280ae0c47b97241f013e6104732852b12fc90fd07660f98ca4"
+    },
+    "artifacts/TEST-app.erp.sal.service.TestErpSalPricingCompliance.xml": {
+      "sha256": "4050088d63c881c8f801afc717a3c046578d5e8f2a02fd641fd7c1313e457be8"
+    },
+    "artifacts/TEST-app.erp.sal.service.TestErpSalPricingEndToEnd.xml": {
+      "sha256": "14359e1dd1b19903e13bb1409aba383c97b3a0ada3dddfd40acad8cb53723c5d"
+    },
+    "artifacts/TEST-app.erp.sal.service.TestErpSalPricingRuleCrud.xml": {
+      "sha256": "1e0e6c73476f1d4891e9f89b5c4d6f1bb7aef29dd561e2e48832caec3bb1ef91"
+    },
+    "artifacts/TEST-app.erp.sal.service.TestErpSalPricingRuleEngine.xml": {
+      "sha256": "a1317b84ec89c1846c321bb1e3528d682d4208d6a56e2d91b9037d8cd5e1db03"
+    },
+    "artifacts/TEST-app.erp.sal.service.TestErpSalQuotationCrudSmoke.xml": {
+      "sha256": "92a6f2d900144e122ea55b33c1d623e7c380e03032cc1b09779a1fd5efd3ef7e"
+    },
+    "artifacts/TEST-app.erp.sal.service.TestErpSalQuotationToOrder.xml": {
+      "sha256": "25cda2615ba090f3f04dfd96f313eb464741b75ae9b05be51f177120adf728a6"
+    },
+    "artifacts/TEST-app.erp.sal.service.TestErpSalReceiptApproval.xml": {
+      "sha256": "b178afbd309c69003ae57740bb70425d331d59d507fff6ee51d75886c1a5068b"
+    },
+    "artifacts/TEST-app.erp.sal.service.TestErpSalReceiptSettlement.xml": {
+      "sha256": "4a5da624a0304536635eaf1c5a23bf4964f050b488e4f5e9a7488333413a3f88"
+    },
+    "artifacts/TEST-app.erp.sal.service.TestErpSalReceiptWorkflowApproval.xml": {
+      "sha256": "3379d1257cc5c217b704a31c9d6ae64cc3f0358b3e1a651ebfd995c59e19db03"
+    },
+    "artifacts/TEST-app.erp.sal.service.TestErpSalReturnApproval.xml": {
+      "sha256": "2902b6812dc7a442bc511d7362edfdeb6931c306d3e04abe8475e8863023f0d1"
+    },
+    "artifacts/TEST-app.erp.sal.service.TestErpSalReturnCompliance.xml": {
+      "sha256": "dce5013c2c44007fce0bfc668f7145f1b41c89a8c6d0aaf2c67e40f8a5a85ab0"
+    },
+    "artifacts/TEST-app.erp.sal.service.TestErpSalReturnCostAndGuards.xml": {
+      "sha256": "a51d7e9f566ed938446eefcf6c98e061e833c98ab7d9eb3114178e4c2ce21e27"
+    },
+    "artifacts/TEST-app.erp.sal.service.TestErpSalReturnExchange.xml": {
+      "sha256": "88769d8b9892aef4ff94a37fec381c93b39a53d6ea09b77581811273f5f38776"
+    },
+    "artifacts/TEST-app.erp.sal.service.TestErpSalReturnInventory.xml": {
+      "sha256": "e16559c0bc7afdbe2417a69e4c899de4597ecd0947d9973e3cba06e734eaa7fd"
+    },
+    "artifacts/TEST-app.erp.sal.service.TestErpSalReturnPosting.xml": {
+      "sha256": "3b0be98c673aca90a4ff8cc284be04074b5f4596d7d98ca4430cb9ecbadfa113"
+    },
+    "artifacts/TEST-app.erp.sal.service.TestErpSalReturnQty.xml": {
+      "sha256": "5b7637ed6348242d6dc109b43e126180f429e25fd97e31fb59cd62c952982456"
+    },
+    "artifacts/TEST-app.erp.sal.service.TestErpSalReturnRefund.xml": {
+      "sha256": "7c649d32847e0441abe86ff228537e4878b175cb243f33e1aab2d40f08121839"
+    },
+    "artifacts/TEST-app.erp.sal.service.TestErpSalReturnRefundEndToEnd.xml": {
+      "sha256": "c56fb5b8487e4a728b65c676be1662c0fac37429e904ae324ae921181e5ef275"
+    },
+    "artifacts/TEST-app.erp.sal.service.TestErpSalReturnTrace.xml": {
+      "sha256": "3a7f6ba879128c522ca8118a6578dbce00d20011359d903fd9166158885a6cda"
+    },
+    "artifacts/TEST-app.erp.sal.service.TestErpSalSkuReferenceChecker.xml": {
+      "sha256": "281bb5d879c3c9a2fbc02227cc0301fb49b16257b474e725eae1b0bf404c9654"
+    },
+    "artifacts/TEST-app.erp.sal.service.dashboard.TestErpSalDashboard.xml": {
+      "sha256": "cd1f87d0c4394ff09b3d306d4ad06471b2a11581a6d4bbb969ad5cd07f0ee6e3"
+    },
+    "artifacts/TEST-app.erp.sal.service.dashboard.TestErpSalDashboardRowFilterCoverage.xml": {
+      "sha256": "eb6aa8d094638e6c840385be3360eaea2795aad97ff9b32f04cdfaabb1615bed"
+    },
+    "artifacts/TEST-app.erp.sal.service.posting.TestErpSalPostingDispatcherFailureHangs.xml": {
+      "sha256": "a12b59d0a63ec365ee5799a9fa38a214bfaccff9229e3d8a86f83670329f20d2"
+    },
+    "artifacts/TEST-app.erp.sal.service.posting.TestSalPostedListenerWriteback.xml": {
+      "sha256": "6e9e9da6be49eccda3a34915127c0551d3afd66d3f485fc5acdb0ac5136c6bd2"
+    },
+    "artifacts/TEST-app.erp.sal.service.posting.TestSalReversalListenerRollback.xml": {
+      "sha256": "a6c103c5b1e962cf260420290802852029573377a3b75f259418733dbddead19"
+    },
+    "artifacts/TEST-app.erp.sal.service.statemachine.TestErpSalDeliveryApprovalStateMachineMatrix.xml": {
+      "sha256": "bee506c7663f54d2830987812cc25ab41778ea4a7b5fd802fd7edc04a8c5d771"
+    },
+    "artifacts/TEST-app.erp.sal.service.statemachine.TestErpSalDeliveryInvoiceReceiptReturnDocumentStateMachines.xml": {
+      "sha256": "2b8a72db74636f23106f9e87265d6db04d8a9b78e00e6f5d905d0228efe86e6a"
+    },
+    "artifacts/TEST-app.erp.sal.service.statemachine.TestErpSalInvoiceApprovalStateMachineMatrix.xml": {
+      "sha256": "207a6bac58cb0d57efa82e36f7325d457997b26f0b9a3eaca58f8e1165313356"
+    },
+    "artifacts/TEST-app.erp.sal.service.statemachine.TestErpSalOrderApprovalStateMachineMatrix.xml": {
+      "sha256": "327bf2b47206b116bc2244eb5636663702b997b4d8a71fc251b9845712d04d75"
+    },
+    "artifacts/TEST-app.erp.sal.service.statemachine.TestErpSalOrderDocumentStateMachineMatrix.xml": {
+      "sha256": "d70ae12851fa8ab45ffa896312cfb67178726416e4ec2193335f4201b9e5d808"
+    },
+    "artifacts/TEST-app.erp.sal.service.statemachine.TestErpSalQuotationApprovalStateMachineMatrix.xml": {
+      "sha256": "7964d6ec4c5718f387eb6f4d08a7d92eccce0a3a842b0f235588f156d883ba36"
+    },
+    "artifacts/TEST-app.erp.sal.service.statemachine.TestErpSalQuotationDocumentStateMachineMatrix.xml": {
+      "sha256": "7f7b140cc61510b1d37348d363afe46d62b5353a7171752955967d0342739f8d"
+    },
+    "artifacts/TEST-app.erp.sal.service.statemachine.TestErpSalReceiptApprovalStateMachineMatrix.xml": {
+      "sha256": "0448c3e7dbaf4fbf81d367817b672d04f96b2df75a7049888a0b0ce5fd71044f"
+    },
+    "artifacts/TEST-app.erp.sal.service.statemachine.TestErpSalReturnApprovalStateMachineMatrix.xml": {
+      "sha256": "0a709692a3002c9c898ff65386588607bd4a662b7b0f4036d6957ec8eb31f094"
+    },
+    "artifacts/TEST-app.erp.sal.service.statemachine.TestErpStateMachineGuardTable.xml": {
+      "sha256": "ed1675d286d6d70abffcc13a43a28366cdc57b0cb7d08d8f2a522ee2e4ef256d"
+    },
+    "artifacts/TEST-app.erp.sal.service.support.TestErpSalPriceLineDeterminism.xml": {
+      "sha256": "4c67714a0fc33f5086ad440a3244a49007cd5e4384fc0c4a3d39a548e408d74e"
+    }
+  },
+  "shard": "module-sales/erp-sal-service",
+  "retry": null,
+  "artifactHashes": {
+    "results.json": {
+      "sha256": "32fde473b3077925fc073bbb327c442ecd3efa01f8144d40b81d92be5b355f67"
+    },
+    "junit.xml": {
+      "sha256": "a9d078f1739da739c08034448fc3fa1b0b9066f271a844464e05c7d58c476b5e"
+    },
+    "artifacts/TEST-app.erp.sal.service.TestErpRoleRowFilterIsolation.xml": {
+      "sha256": "fc8fb88344757c70b1e7eeb3984c25709e58a70080213781269f23c68b0dffda"
+    },
+    "artifacts/TEST-app.erp.sal.service.TestErpSalAcctDocProviderAccountKey.xml": {
+      "sha256": "f5bab3d62f83fe06f676f54e04f3fef6aa0e56483908be9680db5fe84cbfcbd8"
+    },
+    "artifacts/TEST-app.erp.sal.service.TestErpSalContractReverseApprove.xml": {
+      "sha256": "e091bf8ee2c4c9170e793282271d6d16d689596fcea6d0c47f94c3392dbef04b"
+    },
+    "artifacts/TEST-app.erp.sal.service.TestErpSalCreditHoldOnDelivery.xml": {
+      "sha256": "7de650a24b288505b9efbc5c840346fd5fb5526f755903f3285b466a09ee1cc6"
+    },
+    "artifacts/TEST-app.erp.sal.service.TestErpSalCreditHoldOnInvoice.xml": {
+      "sha256": "419921951b3330e134f8440624ecebb18246d8272a575d48a5b53e601fd5f949"
+    },
+    "artifacts/TEST-app.erp.sal.service.TestErpSalCreditNotify.xml": {
+      "sha256": "6817699ca76769d5e0c14ac9d6d038f3292c9a9d5638744b066f1b978850d60e"
+    },
+    "artifacts/TEST-app.erp.sal.service.TestErpSalDateRange.xml": {
+      "sha256": "f8ba49ef913d8d1019a23a33fd2916abbaf7299154d39d630d0a6b7760d76f3e"
+    },
+    "artifacts/TEST-app.erp.sal.service.TestErpSalDeliveryApproval.xml": {
+      "sha256": "ce2f0a83a3769065be906250d00a6872b32d15313509fda945ef4a509b7887ec"
+    },
+    "artifacts/TEST-app.erp.sal.service.TestErpSalDeliveryCancelInspectionLinkage.xml": {
+      "sha256": "9f3fa7d0d5b0c74baebe098bd42d62668f32a3f7a289ba1a162d09bed9495bbc"
+    },
+    "artifacts/TEST-app.erp.sal.service.TestErpSalDeliveryStockMove.xml": {
+      "sha256": "b25754238ebc92c5742a002bf16161dfc7852e78fa5db132d1226cfca8a9add0"
+    },
+    "artifacts/TEST-app.erp.sal.service.TestErpSalFinanceReversalWriteback.xml": {
+      "sha256": "bd95d580e1628f1902c7923e015522cb901403f88ea69230927b24dc8419cec4"
+    },
+    "artifacts/TEST-app.erp.sal.service.TestErpSalInvoiceApproval.xml": {
+      "sha256": "216f453550b940fa411c158a4c10c403b7a5fb98d9e3550828d26fdcafdf6c0e"
+    },
+    "artifacts/TEST-app.erp.sal.service.TestErpSalInvoicePosting.xml": {
+      "sha256": "b17e71e924c1dcac40a41a08cc056c9d654243cf6437f8d5bf646d2babeda362"
+    },
+    "artifacts/TEST-app.erp.sal.service.TestErpSalMultiCurrencyReconFx.xml": {
+      "sha256": "3d44273b9eaf4150e156f9ba9f61dc68e31757cd84d46de2d86a74cadf37a66b"
+    },
+    "artifacts/TEST-app.erp.sal.service.TestErpSalOrderApproval.xml": {
+      "sha256": "2e6a20590ae04e1efc9e640ad769464812484f01228422ab7770ee04b7732b59"
+    },
+    "artifacts/TEST-app.erp.sal.service.TestErpSalOrderAvailabilityCheck.xml": {
+      "sha256": "7cbba0ec69490e062ee6476b80783398b588397df57fa5917347a403eff6ed94"
+    },
+    "artifacts/TEST-app.erp.sal.service.TestErpSalOrderCommitment.xml": {
+      "sha256": "1d555ce5c276c9a0f80f3f55e1992ce62f337e38f399ca4480914b2918d46ebd"
+    },
+    "artifacts/TEST-app.erp.sal.service.TestErpSalOrderCtDiscount.xml": {
+      "sha256": "c1eed4181bda9c660a2b60ddd2b166fad5e50648f1ed302d20737388d4e12cbd"
+    },
+    "artifacts/TEST-app.erp.sal.service.TestErpSalOrderToCashEnd.xml": {
+      "sha256": "f5779b690a1a8cdd1b04e0b9a762f20e88f3c9bbdea5d02ad9552fa4e81df59a"
+    },
+    "artifacts/TEST-app.erp.sal.service.TestErpSalOrderToDeliveryEnd.xml": {
+      "sha256": "23e7ecca9ea21c5b2b9d17f2447cf38e530e13c01802c42c29c446ddc8bc26cf"
+    },
+    "artifacts/TEST-app.erp.sal.service.TestErpSalPriceListCrud.xml": {
+      "sha256": "43473b34f69395280ae0c47b97241f013e6104732852b12fc90fd07660f98ca4"
+    },
+    "artifacts/TEST-app.erp.sal.service.TestErpSalPricingCompliance.xml": {
+      "sha256": "4050088d63c881c8f801afc717a3c046578d5e8f2a02fd641fd7c1313e457be8"
+    },
+    "artifacts/TEST-app.erp.sal.service.TestErpSalPricingEndToEnd.xml": {
+      "sha256": "14359e1dd1b19903e13bb1409aba383c97b3a0ada3dddfd40acad8cb53723c5d"
+    },
+    "artifacts/TEST-app.erp.sal.service.TestErpSalPricingRuleCrud.xml": {
+      "sha256": "1e0e6c73476f1d4891e9f89b5c4d6f1bb7aef29dd561e2e48832caec3bb1ef91"
+    },
+    "artifacts/TEST-app.erp.sal.service.TestErpSalPricingRuleEngine.xml": {
+      "sha256": "a1317b84ec89c1846c321bb1e3528d682d4208d6a56e2d91b9037d8cd5e1db03"
+    },
+    "artifacts/TEST-app.erp.sal.service.TestErpSalQuotationCrudSmoke.xml": {
+      "sha256": "92a6f2d900144e122ea55b33c1d623e7c380e03032cc1b09779a1fd5efd3ef7e"
+    },
+    "artifacts/TEST-app.erp.sal.service.TestErpSalQuotationToOrder.xml": {
+      "sha256": "25cda2615ba090f3f04dfd96f313eb464741b75ae9b05be51f177120adf728a6"
+    },
+    "artifacts/TEST-app.erp.sal.service.TestErpSalReceiptApproval.xml": {
+      "sha256": "b178afbd309c69003ae57740bb70425d331d59d507fff6ee51d75886c1a5068b"
+    },
+    "artifacts/TEST-app.erp.sal.service.TestErpSalReceiptSettlement.xml": {
+      "sha256": "4a5da624a0304536635eaf1c5a23bf4964f050b488e4f5e9a7488333413a3f88"
+    },
+    "artifacts/TEST-app.erp.sal.service.TestErpSalReceiptWorkflowApproval.xml": {
+      "sha256": "3379d1257cc5c217b704a31c9d6ae64cc3f0358b3e1a651ebfd995c59e19db03"
+    },
+    "artifacts/TEST-app.erp.sal.service.TestErpSalReturnApproval.xml": {
+      "sha256": "2902b6812dc7a442bc511d7362edfdeb6931c306d3e04abe8475e8863023f0d1"
+    },
+    "artifacts/TEST-app.erp.sal.service.TestErpSalReturnCompliance.xml": {
+      "sha256": "dce5013c2c44007fce0bfc668f7145f1b41c89a8c6d0aaf2c67e40f8a5a85ab0"
+    },
+    "artifacts/TEST-app.erp.sal.service.TestErpSalReturnCostAndGuards.xml": {
+      "sha256": "a51d7e9f566ed938446eefcf6c98e061e833c98ab7d9eb3114178e4c2ce21e27"
+    },
+    "artifacts/TEST-app.erp.sal.service.TestErpSalReturnExchange.xml": {
+      "sha256": "88769d8b9892aef4ff94a37fec381c93b39a53d6ea09b77581811273f5f38776"
+    },
+    "artifacts/TEST-app.erp.sal.service.TestErpSalReturnInventory.xml": {
+      "sha256": "e16559c0bc7afdbe2417a69e4c899de4597ecd0947d9973e3cba06e734eaa7fd"
+    },
+    "artifacts/TEST-app.erp.sal.service.TestErpSalReturnPosting.xml": {
+      "sha256": "3b0be98c673aca90a4ff8cc284be04074b5f4596d7d98ca4430cb9ecbadfa113"
+    },
+    "artifacts/TEST-app.erp.sal.service.TestErpSalReturnQty.xml": {
+      "sha256": "5b7637ed6348242d6dc109b43e126180f429e25fd97e31fb59cd62c952982456"
+    },
+    "artifacts/TEST-app.erp.sal.service.TestErpSalReturnRefund.xml": {
+      "sha256": "7c649d32847e0441abe86ff228537e4878b175cb243f33e1aab2d40f08121839"
+    },
+    "artifacts/TEST-app.erp.sal.service.TestErpSalReturnRefundEndToEnd.xml": {
+      "sha256": "c56fb5b8487e4a728b65c676be1662c0fac37429e904ae324ae921181e5ef275"
+    },
+    "artifacts/TEST-app.erp.sal.service.TestErpSalReturnTrace.xml": {
+      "sha256": "3a7f6ba879128c522ca8118a6578dbce00d20011359d903fd9166158885a6cda"
+    },
+    "artifacts/TEST-app.erp.sal.service.TestErpSalSkuReferenceChecker.xml": {
+      "sha256": "281bb5d879c3c9a2fbc02227cc0301fb49b16257b474e725eae1b0bf404c9654"
+    },
+    "artifacts/TEST-app.erp.sal.service.dashboard.TestErpSalDashboard.xml": {
+      "sha256": "cd1f87d0c4394ff09b3d306d4ad06471b2a11581a6d4bbb969ad5cd07f0ee6e3"
+    },
+    "artifacts/TEST-app.erp.sal.service.dashboard.TestErpSalDashboardRowFilterCoverage.xml": {
+      "sha256": "eb6aa8d094638e6c840385be3360eaea2795aad97ff9b32f04cdfaabb1615bed"
+    },
+    "artifacts/TEST-app.erp.sal.service.posting.TestErpSalPostingDispatcherFailureHangs.xml": {
+      "sha256": "a12b59d0a63ec365ee5799a9fa38a214bfaccff9229e3d8a86f83670329f20d2"
+    },
+    "artifacts/TEST-app.erp.sal.service.posting.TestSalPostedListenerWriteback.xml": {
+      "sha256": "6e9e9da6be49eccda3a34915127c0551d3afd66d3f485fc5acdb0ac5136c6bd2"
+    },
+    "artifacts/TEST-app.erp.sal.service.posting.TestSalReversalListenerRollback.xml": {
+      "sha256": "a6c103c5b1e962cf260420290802852029573377a3b75f259418733dbddead19"
+    },
+    "artifacts/TEST-app.erp.sal.service.statemachine.TestErpSalDeliveryApprovalStateMachineMatrix.xml": {
+      "sha256": "bee506c7663f54d2830987812cc25ab41778ea4a7b5fd802fd7edc04a8c5d771"
+    },
+    "artifacts/TEST-app.erp.sal.service.statemachine.TestErpSalDeliveryInvoiceReceiptReturnDocumentStateMachines.xml": {
+      "sha256": "2b8a72db74636f23106f9e87265d6db04d8a9b78e00e6f5d905d0228efe86e6a"
+    },
+    "artifacts/TEST-app.erp.sal.service.statemachine.TestErpSalInvoiceApprovalStateMachineMatrix.xml": {
+      "sha256": "207a6bac58cb0d57efa82e36f7325d457997b26f0b9a3eaca58f8e1165313356"
+    },
+    "artifacts/TEST-app.erp.sal.service.statemachine.TestErpSalOrderApprovalStateMachineMatrix.xml": {
+      "sha256": "327bf2b47206b116bc2244eb5636663702b997b4d8a71fc251b9845712d04d75"
+    },
+    "artifacts/TEST-app.erp.sal.service.statemachine.TestErpSalOrderDocumentStateMachineMatrix.xml": {
+      "sha256": "d70ae12851fa8ab45ffa896312cfb67178726416e4ec2193335f4201b9e5d808"
+    },
+    "artifacts/TEST-app.erp.sal.service.statemachine.TestErpSalQuotationApprovalStateMachineMatrix.xml": {
+      "sha256": "7964d6ec4c5718f387eb6f4d08a7d92eccce0a3a842b0f235588f156d883ba36"
+    },
+    "artifacts/TEST-app.erp.sal.service.statemachine.TestErpSalQuotationDocumentStateMachineMatrix.xml": {
+      "sha256": "7f7b140cc61510b1d37348d363afe46d62b5353a7171752955967d0342739f8d"
+    },
+    "artifacts/TEST-app.erp.sal.service.statemachine.TestErpSalReceiptApprovalStateMachineMatrix.xml": {
+      "sha256": "0448c3e7dbaf4fbf81d367817b672d04f96b2df75a7049888a0b0ce5fd71044f"
+    },
+    "artifacts/TEST-app.erp.sal.service.statemachine.TestErpSalReturnApprovalStateMachineMatrix.xml": {
+      "sha256": "0a709692a3002c9c898ff65386588607bd4a662b7b0f4036d6957ec8eb31f094"
+    },
+    "artifacts/TEST-app.erp.sal.service.statemachine.TestErpStateMachineGuardTable.xml": {
+      "sha256": "ed1675d286d6d70abffcc13a43a28366cdc57b0cb7d08d8f2a522ee2e4ef256d"
+    },
+    "artifacts/TEST-app.erp.sal.service.support.TestErpSalPriceLineDeterminism.xml": {
+      "sha256": "4c67714a0fc33f5086ad440a3244a49007cd5e4384fc0c4a3d39a548e408d74e"
+    }
+  }
+}

@@ -1,0 +1,4991 @@
+{
+  "tcResults": [
+    {
+      "tc": "TC-CRM-0009",
+      "className": "app.erp.crm.service.TestBundlePricingCalculator",
+      "test": "testEmptyLines",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0009",
+      "className": "app.erp.crm.service.TestBundlePricingCalculator",
+      "test": "testFixedDiscount",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0009",
+      "className": "app.erp.crm.service.TestBundlePricingCalculator",
+      "test": "testFixedDiscountNotNegative",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0009",
+      "className": "app.erp.crm.service.TestBundlePricingCalculator",
+      "test": "testPercentageDiscount",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0009",
+      "className": "app.erp.crm.service.TestBundlePricingCalculator",
+      "test": "testNullFieldsSkipped",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0009",
+      "className": "app.erp.crm.service.TestBundlePricingCalculator",
+      "test": "testNoDiscount",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0009",
+      "className": "app.erp.crm.service.TestBundlePricingCalculator",
+      "test": "testNullLines",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0009",
+      "className": "app.erp.crm.service.TestBundlePricingCalculator",
+      "test": "testBundleAmountOverride",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0010",
+      "className": "app.erp.crm.service.TestErpCrmBundlePricingCrudSmoke",
+      "test": "testQueryHead",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0010",
+      "className": "app.erp.crm.service.TestErpCrmBundlePricingCrudSmoke",
+      "test": "testUpdateHead",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0010",
+      "className": "app.erp.crm.service.TestErpCrmBundlePricingCrudSmoke",
+      "test": "testLineRelation",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0010",
+      "className": "app.erp.crm.service.TestErpCrmBundlePricingCrudSmoke",
+      "test": "testCreateHead",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0010",
+      "className": "app.erp.crm.service.TestErpCrmBundlePricingCrudSmoke",
+      "test": "testDeleteHead",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0011",
+      "className": "app.erp.crm.service.TestErpCrmConversionGuards",
+      "test": "testConvertToQuotationNotWonStageRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0011",
+      "className": "app.erp.crm.service.TestErpCrmConversionGuards",
+      "test": "testConvertToCustomerNewRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0011",
+      "className": "app.erp.crm.service.TestErpCrmConversionGuards",
+      "test": "testConvertToQuotationNonQualifiedRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0011",
+      "className": "app.erp.crm.service.TestErpCrmConversionGuards",
+      "test": "testDirectPromoteAfterPromotedRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0011",
+      "className": "app.erp.crm.service.TestErpCrmConversionGuards",
+      "test": "testDirectPromoteSuccess",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0011",
+      "className": "app.erp.crm.service.TestErpCrmConversionGuards",
+      "test": "testDirectPromoteNewRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0012",
+      "className": "app.erp.crm.service.TestErpCrmCpqGenerateQuote",
+      "test": "testMaintenanceHookDiscountInconsistent",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0012",
+      "className": "app.erp.crm.service.TestErpCrmCpqGenerateQuote",
+      "test": "testGenerateQuoteViaPriceRule",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0012",
+      "className": "app.erp.crm.service.TestErpCrmCpqGenerateQuote",
+      "test": "testGenerateQuoteViaBundlePricing",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0012",
+      "className": "app.erp.crm.service.TestErpCrmCpqGenerateQuote",
+      "test": "testNoPriceContextRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0012",
+      "className": "app.erp.crm.service.TestErpCrmCpqGenerateQuote",
+      "test": "testMaintenanceHookQtyRangeInvalid",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0012",
+      "className": "app.erp.crm.service.TestErpCrmCpqGenerateQuote",
+      "test": "testMaintenanceHookEffectiveDateInvalid",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0012",
+      "className": "app.erp.crm.service.TestErpCrmCpqGenerateQuote",
+      "test": "testNoPriceMatchedRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0012",
+      "className": "app.erp.crm.service.TestErpCrmCpqGenerateQuote",
+      "test": "testInactiveConfiguratorRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0013",
+      "className": "app.erp.crm.service.TestErpCrmEventPerEventReminder",
+      "test": "testPerEventReminderLargerThanGlobalWindowHits",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0013",
+      "className": "app.erp.crm.service.TestErpCrmEventPerEventReminder",
+      "test": "testPerEventReminderNarrowerExcludesFarEvent",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0013",
+      "className": "app.erp.crm.service.TestErpCrmEventPerEventReminder",
+      "test": "testNullReminderFallsBackToGlobalWindow",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0013",
+      "className": "app.erp.crm.service.TestErpCrmEventPerEventReminder",
+      "test": "testPlannedGuardExcludesCompleted",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0014",
+      "className": "app.erp.crm.service.TestErpCrmEventReminderDisabled",
+      "test": "testDisabledReturnsEmptyEvenWithDueEvents",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0015",
+      "className": "app.erp.crm.service.TestErpCrmEventReminderTimeline",
+      "test": "testFindDueReminders",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0015",
+      "className": "app.erp.crm.service.TestErpCrmEventReminderTimeline",
+      "test": "testEventWithoutLeadSkipsDerivation",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0015",
+      "className": "app.erp.crm.service.TestErpCrmEventReminderTimeline",
+      "test": "testIllegalTransitionRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0015",
+      "className": "app.erp.crm.service.TestErpCrmEventReminderTimeline",
+      "test": "testCompleteAndCancelAndDerivation",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0015",
+      "className": "app.erp.crm.service.TestErpCrmEventReminderTimeline",
+      "test": "testGetLeadTimeline",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0016",
+      "className": "app.erp.crm.service.TestErpCrmForecastAndScoring",
+      "test": "testRefreshForecastAndRollup",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0016",
+      "className": "app.erp.crm.service.TestErpCrmForecastAndScoring",
+      "test": "testClosePeriodTriggersAccuracy",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0016",
+      "className": "app.erp.crm.service.TestErpCrmForecastAndScoring",
+      "test": "testFrozenRejectsRefresh",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0016",
+      "className": "app.erp.crm.service.TestErpCrmForecastAndScoring",
+      "test": "testScoringAndAutoQualify",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0016",
+      "className": "app.erp.crm.service.TestErpCrmForecastAndScoring",
+      "test": "testNoActiveConfigReturnsNull",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0017",
+      "className": "app.erp.crm.service.TestErpCrmForecastPeriodCreateGuard",
+      "test": "testCreateForcesOpenStatus",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0017",
+      "className": "app.erp.crm.service.TestErpCrmForecastPeriodCreateGuard",
+      "test": "testFreezeStillReachableFromForcedOpen",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0018",
+      "className": "app.erp.crm.service.TestErpCrmForecastTerritoryRollup",
+      "test": "testRefreshForecastTerritoryRollup",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0018",
+      "className": "app.erp.crm.service.TestErpCrmForecastTerritoryRollup",
+      "test": "testCompanyPipelineAllRowsOpportunityOnlyPeriodScoped",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0018",
+      "className": "app.erp.crm.service.TestErpCrmForecastTerritoryRollup",
+      "test": "testTerritoryPipelineClosureNoDoubleCount",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0019",
+      "className": "app.erp.crm.service.TestErpCrmLeadConversion",
+      "test": "testDuplicateDetection",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0019",
+      "className": "app.erp.crm.service.TestErpCrmLeadConversion",
+      "test": "testZeroPollutionAssertion",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0019",
+      "className": "app.erp.crm.service.TestErpCrmLeadConversion",
+      "test": "testOpportunityWithoutPartnerRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0019",
+      "className": "app.erp.crm.service.TestErpCrmLeadConversion",
+      "test": "testLoseWithoutReasonRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0019",
+      "className": "app.erp.crm.service.TestErpCrmLeadConversion",
+      "test": "testQualifyRequiresContactInfoAndLeadType",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0019",
+      "className": "app.erp.crm.service.TestErpCrmLeadConversion",
+      "test": "testIllegalTransitionRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0019",
+      "className": "app.erp.crm.service.TestErpCrmLeadConversion",
+      "test": "testLeadTypeMismatchRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0019",
+      "className": "app.erp.crm.service.TestErpCrmLeadConversion",
+      "test": "testCancel",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0019",
+      "className": "app.erp.crm.service.TestErpCrmLeadConversion",
+      "test": "testAlreadyConvertedRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0019",
+      "className": "app.erp.crm.service.TestErpCrmLeadConversion",
+      "test": "testFullConversionChain",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0020",
+      "className": "app.erp.crm.service.TestErpCrmSequenceAndFunnel",
+      "test": "testSequenceAssignAdvanceComplete",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0020",
+      "className": "app.erp.crm.service.TestErpCrmSequenceAndFunnel",
+      "test": "testSwitchSequenceOldSkipped",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0020",
+      "className": "app.erp.crm.service.TestErpCrmSequenceAndFunnel",
+      "test": "testAssignTwiceRejects",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0020",
+      "className": "app.erp.crm.service.TestErpCrmSequenceAndFunnel",
+      "test": "testScanOverdueSteps",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0020",
+      "className": "app.erp.crm.service.TestErpCrmSequenceAndFunnel",
+      "test": "testNoMatchRejects",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0020",
+      "className": "app.erp.crm.service.TestErpCrmSequenceAndFunnel",
+      "test": "testGetSequencePerformance",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0020",
+      "className": "app.erp.crm.service.TestErpCrmSequenceAndFunnel",
+      "test": "testOnTimeAdvanceDoesNotMisreportOverdue",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0020",
+      "className": "app.erp.crm.service.TestErpCrmSequenceAndFunnel",
+      "test": "testInvalidPeriodRejects",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0020",
+      "className": "app.erp.crm.service.TestErpCrmSequenceAndFunnel",
+      "test": "testFunnelCapturesTerminalEventsAndWonSingleCount",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0020",
+      "className": "app.erp.crm.service.TestErpCrmSequenceAndFunnel",
+      "test": "testDefaultFallbackAssigns",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0020",
+      "className": "app.erp.crm.service.TestErpCrmSequenceAndFunnel",
+      "test": "testRefreshFunnelClearRebuildAndView",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0021",
+      "className": "app.erp.crm.service.TestErpCrmStageDirectionGuard",
+      "test": "testEqualSequenceForwardSucceeds",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0021",
+      "className": "app.erp.crm.service.TestErpCrmStageDirectionGuard",
+      "test": "testForwardMoveSucceedsWithConvLog",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0021",
+      "className": "app.erp.crm.service.TestErpCrmStageDirectionGuard",
+      "test": "testFirstFunnelEntrySkipsDirectionCheck",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0021",
+      "className": "app.erp.crm.service.TestErpCrmStageDirectionGuard",
+      "test": "testBackwardMoveRejectedByDefault",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0022",
+      "className": "app.erp.crm.service.TestErpCrmStageDirectionGuardAllowBackward",
+      "test": "testBackwardMoveAllowedWithConvLog",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0023",
+      "className": "app.erp.crm.service.TestErpCrmTerritoryAssignment",
+      "test": "testRoundRobinCyclesToNextMember",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0023",
+      "className": "app.erp.crm.service.TestErpCrmTerritoryAssignment",
+      "test": "testLoadBalancedTiePicksFirstById",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0023",
+      "className": "app.erp.crm.service.TestErpCrmTerritoryAssignment",
+      "test": "testNoMembersOrNoResolverDegradesManual",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0023",
+      "className": "app.erp.crm.service.TestErpCrmTerritoryAssignment",
+      "test": "testDefaultPrepareSaveAutoAssignsOwner",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0023",
+      "className": "app.erp.crm.service.TestErpCrmTerritoryAssignment",
+      "test": "testRoundRobinNoHistoryPicksFirst",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0023",
+      "className": "app.erp.crm.service.TestErpCrmTerritoryAssignment",
+      "test": "testLoadBalancedPicksLeastLoaded",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0023",
+      "className": "app.erp.crm.service.TestErpCrmTerritoryAssignment",
+      "test": "testAssignLeadWritesOwnerId",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0023",
+      "className": "app.erp.crm.service.TestErpCrmTerritoryAssignment",
+      "test": "testConfigDisabledDegradesToManual",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0024",
+      "className": "app.erp.crm.service.TestErpCrmTerritoryQuota",
+      "test": "testMoveTerritoryRejectsCycle",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0024",
+      "className": "app.erp.crm.service.TestErpCrmTerritoryQuota",
+      "test": "testFinalizeAndUnfinalizeQuota",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0024",
+      "className": "app.erp.crm.service.TestErpCrmTerritoryQuota",
+      "test": "testAssignmentEngineAllConditionTypes",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0024",
+      "className": "app.erp.crm.service.TestErpCrmTerritoryQuota",
+      "test": "testMaxDepthExceededRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0024",
+      "className": "app.erp.crm.service.TestErpCrmTerritoryQuota",
+      "test": "testGetTerritoryPipelineReturnsThreeSections",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0024",
+      "className": "app.erp.crm.service.TestErpCrmTerritoryQuota",
+      "test": "testMoveTerritoryReroutesSubtree",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0024",
+      "className": "app.erp.crm.service.TestErpCrmTerritoryQuota",
+      "test": "testCreateChildBackfillsLevelFullPathIsLeaf",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0024",
+      "className": "app.erp.crm.service.TestErpCrmTerritoryQuota",
+      "test": "testQuotaRollupExplicitValuePriorityAndAggregate",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0024",
+      "className": "app.erp.crm.service.TestErpCrmTerritoryQuota",
+      "test": "testAssignmentDefaultFallbackAndNoMatch",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0024",
+      "className": "app.erp.crm.service.TestErpCrmTerritoryQuota",
+      "test": "testDeleteRejectsWhenHasChildren",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0024",
+      "className": "app.erp.crm.service.TestErpCrmTerritoryQuota",
+      "test": "testReassignLeadOverridesEngine",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0024",
+      "className": "app.erp.crm.service.TestErpCrmTerritoryQuota",
+      "test": "testDistributeAnnualQuota",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0024",
+      "className": "app.erp.crm.service.TestErpCrmTerritoryQuota",
+      "test": "testDistributeAnnualRejectsFinalized",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0025",
+      "className": "app.erp.crm.service.TestErpCrmUtmAttribution",
+      "test": "testUtmCopyOnCreate",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0025",
+      "className": "app.erp.crm.service.TestErpCrmUtmAttribution",
+      "test": "testUtmCopyNotTriggeredOnUpdate",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0025",
+      "className": "app.erp.crm.service.TestErpCrmUtmAttribution",
+      "test": "testCampaignAttributionDataset",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0025",
+      "className": "app.erp.crm.service.TestErpCrmUtmAttribution",
+      "test": "testUtmExplicitValueNotOverridden",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0025",
+      "className": "app.erp.crm.service.TestErpCrmUtmAttribution",
+      "test": "testCampaignAttributionRenderHtml",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0025",
+      "className": "app.erp.crm.service.TestErpCrmUtmAttribution",
+      "test": "testUtmCopySkippedWhenCampaignMissingOrNullFields",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0026",
+      "className": "app.erp.crm.service.TestFunnelAggregationEngine",
+      "test": "testStageMetricsConversionAndDropOff",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0026",
+      "className": "app.erp.crm.service.TestFunnelAggregationEngine",
+      "test": "testEmptyDataReturnsZeroStructure",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0026",
+      "className": "app.erp.crm.service.TestFunnelAggregationEngine",
+      "test": "testAvgDaysInStage",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0026",
+      "className": "app.erp.crm.service.TestFunnelAggregationEngine",
+      "test": "testInvalidPeriodRejects",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0026",
+      "className": "app.erp.crm.service.TestFunnelAggregationEngine",
+      "test": "testLostReasonTopNLimited",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0026",
+      "className": "app.erp.crm.service.TestFunnelAggregationEngine",
+      "test": "testStageNameSnapshotPreserved",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0026",
+      "className": "app.erp.crm.service.TestFunnelAggregationEngine",
+      "test": "testNoLostReasonsReturnsNullTop",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0026",
+      "className": "app.erp.crm.service.TestFunnelAggregationEngine",
+      "test": "testHeaderMetricsWonLostRevenue",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0027",
+      "className": "app.erp.crm.service.TestPriceRuleEngine",
+      "test": "testNoMatchFallbackBasePrice",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0027",
+      "className": "app.erp.crm.service.TestPriceRuleEngine",
+      "test": "testPriorityTieBreakerLowerWins",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0027",
+      "className": "app.erp.crm.service.TestPriceRuleEngine",
+      "test": "testCategoryScopedRuleMatchesOnlySameCategory",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0027",
+      "className": "app.erp.crm.service.TestPriceRuleEngine",
+      "test": "testCategoryScopedRuleNotMatchWithoutCategoryContext",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0027",
+      "className": "app.erp.crm.service.TestPriceRuleEngine",
+      "test": "testQuantityRangeBoundary",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0027",
+      "className": "app.erp.crm.service.TestPriceRuleEngine",
+      "test": "testDiscountPercentApplied",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0027",
+      "className": "app.erp.crm.service.TestPriceRuleEngine",
+      "test": "testPeriodActive",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0027",
+      "className": "app.erp.crm.service.TestPriceRuleEngine",
+      "test": "testGlobalRuleUnaffectedByCategoryDimension",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0027",
+      "className": "app.erp.crm.service.TestPriceRuleEngine",
+      "test": "testCurrencyMismatch",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0027",
+      "className": "app.erp.crm.service.TestPriceRuleEngine",
+      "test": "testProductAndCategoryBothScopedRequireBothMatch",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0027",
+      "className": "app.erp.crm.service.TestPriceRuleEngine",
+      "test": "testPeriodExpired",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0027",
+      "className": "app.erp.crm.service.TestPriceRuleEngine",
+      "test": "testRuleTypePriorityCustomerSpecificWins",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0027",
+      "className": "app.erp.crm.service.TestPriceRuleEngine",
+      "test": "testDiscountAmountApplied",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0028",
+      "className": "app.erp.crm.service.TestProductConfigRuleEngine",
+      "test": "testSequenceOrdering",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0028",
+      "className": "app.erp.crm.service.TestProductConfigRuleEngine",
+      "test": "testExcludedNotOverriddenByLaterRecommended",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0028",
+      "className": "app.erp.crm.service.TestProductConfigRuleEngine",
+      "test": "testRequiredRule",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0028",
+      "className": "app.erp.crm.service.TestProductConfigRuleEngine",
+      "test": "testExcludedOverridesRecommended",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0028",
+      "className": "app.erp.crm.service.TestProductConfigRuleEngine",
+      "test": "testNullFeaturesSafe",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0028",
+      "className": "app.erp.crm.service.TestProductConfigRuleEngine",
+      "test": "testConditionExpressionFalse",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0028",
+      "className": "app.erp.crm.service.TestProductConfigRuleEngine",
+      "test": "testEmptyRulesNoMatch",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0028",
+      "className": "app.erp.crm.service.TestProductConfigRuleEngine",
+      "test": "testSourceMismatchNoMatch",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0028",
+      "className": "app.erp.crm.service.TestProductConfigRuleEngine",
+      "test": "testConditionExpressionPriority",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0029",
+      "className": "app.erp.crm.service.TestSequenceAssignmentEngine",
+      "test": "testSpecificRulePreferredOverDefault",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0029",
+      "className": "app.erp.crm.service.TestSequenceAssignmentEngine",
+      "test": "testDefaultFallback",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0029",
+      "className": "app.erp.crm.service.TestSequenceAssignmentEngine",
+      "test": "testPriorityLowerWins",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0029",
+      "className": "app.erp.crm.service.TestSequenceAssignmentEngine",
+      "test": "testTerritoryMatch",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0029",
+      "className": "app.erp.crm.service.TestSequenceAssignmentEngine",
+      "test": "testLeadSourceMatch",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0029",
+      "className": "app.erp.crm.service.TestSequenceAssignmentEngine",
+      "test": "testNoMatchNoDefaultReturnsNull",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0029",
+      "className": "app.erp.crm.service.TestSequenceAssignmentEngine",
+      "test": "testEmptyConditionValueSkipped",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0029",
+      "className": "app.erp.crm.service.TestSequenceAssignmentEngine",
+      "test": "testInactiveRuleSkipped",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0029",
+      "className": "app.erp.crm.service.TestSequenceAssignmentEngine",
+      "test": "testLeadSourceSingleValue",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0029",
+      "className": "app.erp.crm.service.TestSequenceAssignmentEngine",
+      "test": "testCustomFieldMatchRequiresOrm",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0029",
+      "className": "app.erp.crm.service.TestSequenceAssignmentEngine",
+      "test": "testProductLineMatch",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0030",
+      "className": "app.erp.crm.service.TestSequenceStepAdvancer",
+      "test": "testCallCompletedAdvances",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0030",
+      "className": "app.erp.crm.service.TestSequenceStepAdvancer",
+      "test": "testEventTypeMismatchRejects",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0030",
+      "className": "app.erp.crm.service.TestSequenceStepAdvancer",
+      "test": "testEmailRepliedDegradesToEventTypeMatch",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0030",
+      "className": "app.erp.crm.service.TestSequenceStepAdvancer",
+      "test": "testLastStepMarksCompleted",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0030",
+      "className": "app.erp.crm.service.TestSequenceStepAdvancer",
+      "test": "testStepOrderRespected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0030",
+      "className": "app.erp.crm.service.TestSequenceStepAdvancer",
+      "test": "testTaskDoneMapsToEventType",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0030",
+      "className": "app.erp.crm.service.TestSequenceStepAdvancer",
+      "test": "testIllegalStatusRejects",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0030",
+      "className": "app.erp.crm.service.TestSequenceStepAdvancer",
+      "test": "testEmailOpenedDegradesToEventTypeMatch",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0030",
+      "className": "app.erp.crm.service.TestSequenceStepAdvancer",
+      "test": "testAutoCreateEventForNextStep",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0030",
+      "className": "app.erp.crm.service.TestSequenceStepAdvancer",
+      "test": "testMeetingHeldAdvances",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0030",
+      "className": "app.erp.crm.service.TestSequenceStepAdvancer",
+      "test": "testEventNotCompletedRejects",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0031",
+      "className": "app.erp.crm.service.job.TestErpCrmEventReminderJob",
+      "test": "testExecuteIsNoArgPublicMethod",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0031",
+      "className": "app.erp.crm.service.job.TestErpCrmEventReminderJob",
+      "test": "testCronConfiguredWithNoEventsSkipsNotify",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0031",
+      "className": "app.erp.crm.service.job.TestErpCrmEventReminderJob",
+      "test": "testCronEmptySkipsExecution",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0031",
+      "className": "app.erp.crm.service.job.TestErpCrmEventReminderJob",
+      "test": "testCronConfiguredTriggersNotifyPerEvent",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0032",
+      "className": "app.erp.crm.service.job.TestErpCrmForecastRecalcJob",
+      "test": "testExecuteIsNoArgPublicMethod",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0032",
+      "className": "app.erp.crm.service.job.TestErpCrmForecastRecalcJob",
+      "test": "testCronEmptySkipsExecution",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0032",
+      "className": "app.erp.crm.service.job.TestErpCrmForecastRecalcJob",
+      "test": "testCronConfiguredWithoutOpenPeriodSkipsDelegation",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0032",
+      "className": "app.erp.crm.service.job.TestErpCrmForecastRecalcJob",
+      "test": "testCronConfiguredWithOpenPeriodTriggersDelegation",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0033",
+      "className": "app.erp.crm.service.job.TestErpCrmLeadScoringRecalcJob",
+      "test": "testCronEmptySkipsHelperRecalc",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0033",
+      "className": "app.erp.crm.service.job.TestErpCrmLeadScoringRecalcJob",
+      "test": "testScheduledBatchScoresActiveLeads",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0033",
+      "className": "app.erp.crm.service.job.TestErpCrmLeadScoringRecalcJob",
+      "test": "testTerminalLeadsExcludedByLoader",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0033",
+      "className": "app.erp.crm.service.job.TestErpCrmLeadScoringRecalcJob",
+      "test": "testPerItemFailureIsolation",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0034",
+      "className": "app.erp.crm.service.report.TestErpCrmReportRendering",
+      "test": "testForecastAccuracyRenderHtml",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0034",
+      "className": "app.erp.crm.service.report.TestErpCrmReportRendering",
+      "test": "testLeadConversionFunnelDownloadXlsxAndPdf",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0034",
+      "className": "app.erp.crm.service.report.TestErpCrmReportRendering",
+      "test": "testLeadConversionFunnelDataset",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0034",
+      "className": "app.erp.crm.service.report.TestErpCrmReportRendering",
+      "test": "testForecastAccuracyEmptyDatasetNoError",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0034",
+      "className": "app.erp.crm.service.report.TestErpCrmReportRendering",
+      "test": "testPathInjectionRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0034",
+      "className": "app.erp.crm.service.report.TestErpCrmReportRendering",
+      "test": "testForecastAccuracyDownloadXlsxAndPdf",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0034",
+      "className": "app.erp.crm.service.report.TestErpCrmReportRendering",
+      "test": "testLeadConversionFunnelRenderHtml",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0034",
+      "className": "app.erp.crm.service.report.TestErpCrmReportRendering",
+      "test": "testForecastAccuracyDataset",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0034",
+      "className": "app.erp.crm.service.report.TestErpCrmReportRendering",
+      "test": "testLeadConversionFunnelEmptyDatasetNoError",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0035",
+      "className": "app.erp.crm.service.statemachine.TestErpCrmEventStateMachineBaselineIoC",
+      "test": "testBaselineBeanResolvedFromRealContainer",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0035",
+      "className": "app.erp.crm.service.statemachine.TestErpCrmEventStateMachineBaselineIoC",
+      "test": "testBaselineOtherActionsMatchMatrix",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0035",
+      "className": "app.erp.crm.service.statemachine.TestErpCrmEventStateMachineBaselineIoC",
+      "test": "testBaselineCancelAllowsOnlyPlanned",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0036",
+      "className": "app.erp.crm.service.statemachine.TestErpCrmEventStateMachineDeltaOverride",
+      "test": "testDeltaOverriddenEdgeDiffersFromBaseline",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0036",
+      "className": "app.erp.crm.service.statemachine.TestErpCrmEventStateMachineDeltaOverride",
+      "test": "testNonOverriddenActionsInheritBaseline",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0036",
+      "className": "app.erp.crm.service.statemachine.TestErpCrmEventStateMachineDeltaOverride",
+      "test": "testDeltaBeanResolvedFromRealContainer",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0037",
+      "className": "app.erp.crm.service.statemachine.TestErpCrmEventStateMachineMatrix",
+      "test": "testNoDuplicateOrConflictingEdges",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0037",
+      "className": "app.erp.crm.service.statemachine.TestErpCrmEventStateMachineMatrix",
+      "test": "testTargetStatusMethods",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0037",
+      "className": "app.erp.crm.service.statemachine.TestErpCrmEventStateMachineMatrix",
+      "test": "testTerminalStatusesRejectAllActions",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0037",
+      "className": "app.erp.crm.service.statemachine.TestErpCrmEventStateMachineMatrix",
+      "test": "testExplicitActionGuards",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0037",
+      "className": "app.erp.crm.service.statemachine.TestErpCrmEventStateMachineMatrix",
+      "test": "testTerminalAndInitialSets",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0037",
+      "className": "app.erp.crm.service.statemachine.TestErpCrmEventStateMachineMatrix",
+      "test": "testReachabilityFromPlannedCoversAllDeclaredStatuses",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0037",
+      "className": "app.erp.crm.service.statemachine.TestErpCrmEventStateMachineMatrix",
+      "test": "testTransitionsMetadataConsistentWithExplicitMethods",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0037",
+      "className": "app.erp.crm.service.statemachine.TestErpCrmEventStateMachineMatrix",
+      "test": "testTerminalStatusesHaveNoOutgoingEdges",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0038",
+      "className": "app.erp.crm.service.statemachine.TestErpCrmLeadStateMachineMatrix",
+      "test": "testNoDuplicateOrConflictingEdges",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0038",
+      "className": "app.erp.crm.service.statemachine.TestErpCrmLeadStateMachineMatrix",
+      "test": "testReachabilityFromNewCoversAllDeclaredStatuses",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0038",
+      "className": "app.erp.crm.service.statemachine.TestErpCrmLeadStateMachineMatrix",
+      "test": "testTargetStatusMethods",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0038",
+      "className": "app.erp.crm.service.statemachine.TestErpCrmLeadStateMachineMatrix",
+      "test": "testTransitionsEncodeIntentMatrixForConvert",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0038",
+      "className": "app.erp.crm.service.statemachine.TestErpCrmLeadStateMachineMatrix",
+      "test": "testExplicitActionGuards",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0038",
+      "className": "app.erp.crm.service.statemachine.TestErpCrmLeadStateMachineMatrix",
+      "test": "testTerminalAndInitialSets",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0038",
+      "className": "app.erp.crm.service.statemachine.TestErpCrmLeadStateMachineMatrix",
+      "test": "testQualifiedCannotReturnToNew",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0038",
+      "className": "app.erp.crm.service.statemachine.TestErpCrmLeadStateMachineMatrix",
+      "test": "testTransitionsMetadataConsistentWithExplicitMethods",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0038",
+      "className": "app.erp.crm.service.statemachine.TestErpCrmLeadStateMachineMatrix",
+      "test": "testTerminalStatusesRejectQualifyLoseCancel",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0038",
+      "className": "app.erp.crm.service.statemachine.TestErpCrmLeadStateMachineMatrix",
+      "test": "testTerminalStatusesHaveNoOutgoingEdges",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0038",
+      "className": "app.erp.crm.service.statemachine.TestErpCrmLeadStateMachineMatrix",
+      "test": "testAssertCanConvertOnlyRejectsConverted",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CRM-0039",
+      "className": "app.erp.crm.service.statemachine.TestErpStateMachineGuardTable",
+      "test": "generateGuardTable",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0020",
+      "className": "app.erp.prj.service.TestErpPrjAcctDocProviderAccountKey",
+      "test": "testFinalSettlement",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0020",
+      "className": "app.erp.prj.service.TestErpPrjAcctDocProviderAccountKey",
+      "test": "testCloseTransferToAsset",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0021",
+      "className": "app.erp.prj.service.TestErpPrjBudgetAndCollection",
+      "test": "testWarningModeAllowsOverBudget",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0021",
+      "className": "app.erp.prj.service.TestErpPrjBudgetAndCollection",
+      "test": "testAggregationIsIdempotent",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0021",
+      "className": "app.erp.prj.service.TestErpPrjBudgetAndCollection",
+      "test": "testCloseProjectRejectsNonOpen",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0021",
+      "className": "app.erp.prj.service.TestErpPrjBudgetAndCollection",
+      "test": "testCloseProjectFreezesAndRejectsNewTimesheet",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0021",
+      "className": "app.erp.prj.service.TestErpPrjBudgetAndCollection",
+      "test": "testRequireReferenceableRejectsNonOpen",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0021",
+      "className": "app.erp.prj.service.TestErpPrjBudgetAndCollection",
+      "test": "testStrictModeRejectsOverBudget",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0021",
+      "className": "app.erp.prj.service.TestErpPrjBudgetAndCollection",
+      "test": "testApproveGeneratesCollectionLineAndUpdatesActualCost",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0022",
+      "className": "app.erp.prj.service.TestErpPrjCostRateTier",
+      "test": "testRoleTierBelowUserTier",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0022",
+      "className": "app.erp.prj.service.TestErpPrjCostRateTier",
+      "test": "testCostRateNotAvailableWhenAllTiersMissing",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0022",
+      "className": "app.erp.prj.service.TestErpPrjCostRateTier",
+      "test": "testGlobalFallbackWhenAllTiersMissing",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0022",
+      "className": "app.erp.prj.service.TestErpPrjCostRateTier",
+      "test": "testTimesheetRateOverridesAllTiers",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0022",
+      "className": "app.erp.prj.service.TestErpPrjCostRateTier",
+      "test": "testUserMissingFallsBackToRoleTier",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0022",
+      "className": "app.erp.prj.service.TestErpPrjCostRateTier",
+      "test": "testUserTierOverridesActivityType",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0022",
+      "className": "app.erp.prj.service.TestErpPrjCostRateTier",
+      "test": "testNullUserAndRoleRatesSkipped",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0022",
+      "className": "app.erp.prj.service.TestErpPrjCostRateTier",
+      "test": "testErpPrjRoleCrudSmoke",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0023",
+      "className": "app.erp.prj.service.TestErpPrjExpenseAggregation",
+      "test": "testCloseProjectRefreshesExpenseBeforeClose",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0023",
+      "className": "app.erp.prj.service.TestErpPrjExpenseAggregation",
+      "test": "testOnHoldProjectRejectsExpenseAggregation",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0023",
+      "className": "app.erp.prj.service.TestErpPrjExpenseAggregation",
+      "test": "testExpenseAggregationDisabledByConfig",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0023",
+      "className": "app.erp.prj.service.TestErpPrjExpenseAggregation",
+      "test": "testCompletedAndCancelledProjectRejectExpenseAggregation",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0023",
+      "className": "app.erp.prj.service.TestErpPrjExpenseAggregation",
+      "test": "testRefreshExpenseCostAggregatesFromApprovedClaim",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0023",
+      "className": "app.erp.prj.service.TestErpPrjExpenseAggregation",
+      "test": "testExpenseBudgetWarningAllowsOverBudget",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0023",
+      "className": "app.erp.prj.service.TestErpPrjExpenseAggregation",
+      "test": "testRefreshExpenseCostIsIdempotent",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0023",
+      "className": "app.erp.prj.service.TestErpPrjExpenseAggregation",
+      "test": "testExpenseBudgetStrictRejectsOverBudget",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0024",
+      "className": "app.erp.prj.service.TestErpPrjMaterialAggregation",
+      "test": "testPnlFourCategoryAggregationWithMaterialViaFacade",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0024",
+      "className": "app.erp.prj.service.TestErpPrjMaterialAggregation",
+      "test": "testMaterialAggregationDisabledByConfig",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0024",
+      "className": "app.erp.prj.service.TestErpPrjMaterialAggregation",
+      "test": "testAggregateMaterialCostWritesCollectionLine",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0024",
+      "className": "app.erp.prj.service.TestErpPrjMaterialAggregation",
+      "test": "testNullProjectIdReturnsZero",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0024",
+      "className": "app.erp.prj.service.TestErpPrjMaterialAggregation",
+      "test": "testRequireReferenceableRejectsNonOpen",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0024",
+      "className": "app.erp.prj.service.TestErpPrjMaterialAggregation",
+      "test": "testBudgetWarningAllowsOverBudget",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0024",
+      "className": "app.erp.prj.service.TestErpPrjMaterialAggregation",
+      "test": "testAggregateMaterialCostIsIdempotent",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0024",
+      "className": "app.erp.prj.service.TestErpPrjMaterialAggregation",
+      "test": "testBudgetStrictRejectsOverBudget",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0025",
+      "className": "app.erp.prj.service.TestErpPrjPnlCalcJob",
+      "test": "testCronEmptySkipsHelperCalc",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0025",
+      "className": "app.erp.prj.service.TestErpPrjPnlCalcJob",
+      "test": "testAutoCalcDisabledSkipsHelperCalc",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0025",
+      "className": "app.erp.prj.service.TestErpPrjPnlCalcJob",
+      "test": "testPerItemFailureIsolation",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0025",
+      "className": "app.erp.prj.service.TestErpPrjPnlCalcJob",
+      "test": "testTerminalProjectsExcludedByLoader",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0025",
+      "className": "app.erp.prj.service.TestErpPrjPnlCalcJob",
+      "test": "testScheduledBatchCalculatesActiveProjects",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0026",
+      "className": "app.erp.prj.service.TestErpPrjProjectCrudSmoke",
+      "test": "testQueryHead",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0026",
+      "className": "app.erp.prj.service.TestErpPrjProjectCrudSmoke",
+      "test": "testUpdateHead",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0026",
+      "className": "app.erp.prj.service.TestErpPrjProjectCrudSmoke",
+      "test": "testLineRelation",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0026",
+      "className": "app.erp.prj.service.TestErpPrjProjectCrudSmoke",
+      "test": "testCreateHead",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0026",
+      "className": "app.erp.prj.service.TestErpPrjProjectCrudSmoke",
+      "test": "testDeleteHead",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0027",
+      "className": "app.erp.prj.service.TestErpPrjProjectPnl",
+      "test": "testRecalcIsIdempotent",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0027",
+      "className": "app.erp.prj.service.TestErpPrjProjectPnl",
+      "test": "testBillingSaveSyncsAmountFunctional",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0027",
+      "className": "app.erp.prj.service.TestErpPrjProjectPnl",
+      "test": "testInvalidPeriodThrows",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0027",
+      "className": "app.erp.prj.service.TestErpPrjProjectPnl",
+      "test": "testEmptyProjectProducesZeroPnl",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0027",
+      "className": "app.erp.prj.service.TestErpPrjProjectPnl",
+      "test": "testRefreshPnlWithRevenueAndFourCategoryCost",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0028",
+      "className": "app.erp.prj.service.TestErpPrjProjectPrecheck",
+      "test": "testCloseProject_strict_unfinishedTasks_throws",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0028",
+      "className": "app.erp.prj.service.TestErpPrjProjectPrecheck",
+      "test": "testCloseProject_warnMode_allowsUnfinished",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0028",
+      "className": "app.erp.prj.service.TestErpPrjProjectPrecheck",
+      "test": "testStartProject_warnMode_missingFields_allows",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0028",
+      "className": "app.erp.prj.service.TestErpPrjProjectPrecheck",
+      "test": "testStartProject_strict_missingFields_throws",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0028",
+      "className": "app.erp.prj.service.TestErpPrjProjectPrecheck",
+      "test": "testStartProject_completeFields_success",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0028",
+      "className": "app.erp.prj.service.TestErpPrjProjectPrecheck",
+      "test": "testCloseProject_allTasksDone_success",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0029",
+      "className": "app.erp.prj.service.TestErpPrjProjectSettlement",
+      "test": "testCloseSettlementCapitalization",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0029",
+      "className": "app.erp.prj.service.TestErpPrjProjectSettlement",
+      "test": "testIllegalTransitionThrows",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0029",
+      "className": "app.erp.prj.service.TestErpPrjProjectSettlement",
+      "test": "testDuplicateCloseSettlementRejectedAndCrossTypeAllowed",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0029",
+      "className": "app.erp.prj.service.TestErpPrjProjectSettlement",
+      "test": "testCancelCloseSettlementRollsBackAssetCard",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0029",
+      "className": "app.erp.prj.service.TestErpPrjProjectSettlement",
+      "test": "testFinalSettlementApproveAndPost",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0029",
+      "className": "app.erp.prj.service.TestErpPrjProjectSettlement",
+      "test": "testReverseSettlementReversesVoucherAndAsset",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0029",
+      "className": "app.erp.prj.service.TestErpPrjProjectSettlement",
+      "test": "testDuplicateFinalSettlementRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0030",
+      "className": "app.erp.prj.service.TestErpPrjProjectSettlementRetention",
+      "test": "testReturnRetentionGuardNotPosted",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0030",
+      "className": "app.erp.prj.service.TestErpPrjProjectSettlementRetention",
+      "test": "testReturnRetentionGuardNotDue",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0030",
+      "className": "app.erp.prj.service.TestErpPrjProjectSettlementRetention",
+      "test": "testMainVoucherContainsRetentionLegs",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0030",
+      "className": "app.erp.prj.service.TestErpPrjProjectSettlementRetention",
+      "test": "testReturnRetentionGuardZeroRetention",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0030",
+      "className": "app.erp.prj.service.TestErpPrjProjectSettlementRetention",
+      "test": "testReturnRetentionSuccess",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0030",
+      "className": "app.erp.prj.service.TestErpPrjProjectSettlementRetention",
+      "test": "testCreateSettlementDoesNotFillForInterimAndClose",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0030",
+      "className": "app.erp.prj.service.TestErpPrjProjectSettlementRetention",
+      "test": "testCreateSettlementFillsRetentionForFinal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0030",
+      "className": "app.erp.prj.service.TestErpPrjProjectSettlementRetention",
+      "test": "testReverseSettlementRejectedAfterReturn",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0030",
+      "className": "app.erp.prj.service.TestErpPrjProjectSettlementRetention",
+      "test": "testReturnRetentionIdempotent",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0030",
+      "className": "app.erp.prj.service.TestErpPrjProjectSettlementRetention",
+      "test": "testReturnRetentionGuardNotApproved",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0031",
+      "className": "app.erp.prj.service.TestErpPrjTaskDependency",
+      "test": "scenario6_stateMachineRoundTrip",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0031",
+      "className": "app.erp.prj.service.TestErpPrjTaskDependency",
+      "test": "scenario2_saveCycleDependency",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0031",
+      "className": "app.erp.prj.service.TestErpPrjTaskDependency",
+      "test": "scenario6_illegalTransition",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0031",
+      "className": "app.erp.prj.service.TestErpPrjTaskDependency",
+      "test": "scenario8b_longChainDepthExceeded",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0031",
+      "className": "app.erp.prj.service.TestErpPrjTaskDependency",
+      "test": "scenario8a_headSelfLoopFirst",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0031",
+      "className": "app.erp.prj.service.TestErpPrjTaskDependency",
+      "test": "scenario4_startTask_predecessorNotDone_warn",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0031",
+      "className": "app.erp.prj.service.TestErpPrjTaskDependency",
+      "test": "scenario4_startTask_predecessorNotDone_strict",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0031",
+      "className": "app.erp.prj.service.TestErpPrjTaskDependency",
+      "test": "scenario3_saveCrossProjectDependency",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0031",
+      "className": "app.erp.prj.service.TestErpPrjTaskDependency",
+      "test": "scenario7_findPredecessorsAndSuccessors",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0031",
+      "className": "app.erp.prj.service.TestErpPrjTaskDependency",
+      "test": "scenario6_blockReasonRequired",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0031",
+      "className": "app.erp.prj.service.TestErpPrjTaskDependency",
+      "test": "scenario5_startTask_happyPath",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0031",
+      "className": "app.erp.prj.service.TestErpPrjTaskDependency",
+      "test": "scenario1_saveSelfDependency",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0032",
+      "className": "app.erp.prj.service.TestErpPrjTimesheetCost",
+      "test": "testApprovePostsProjectCostCollectionVoucher",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0032",
+      "className": "app.erp.prj.service.TestErpPrjTimesheetCost",
+      "test": "testCostRateThrowsWhenNoRateAvailable",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0032",
+      "className": "app.erp.prj.service.TestErpPrjTimesheetCost",
+      "test": "testSubmitRejectsNonOpenProject",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0032",
+      "className": "app.erp.prj.service.TestErpPrjTimesheetCost",
+      "test": "testCancelApprovedTimesheetRollsBackCostCollection",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0032",
+      "className": "app.erp.prj.service.TestErpPrjTimesheetCost",
+      "test": "testCostRateFromTimesheetOverridesActivityType",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0032",
+      "className": "app.erp.prj.service.TestErpPrjTimesheetCost",
+      "test": "testApproveFromNonSubmittedThrows",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0032",
+      "className": "app.erp.prj.service.TestErpPrjTimesheetCost",
+      "test": "testSubmitRejectsBlockedTask",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0032",
+      "className": "app.erp.prj.service.TestErpPrjTimesheetCost",
+      "test": "testCostRateFallsBackToActivityType",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0033",
+      "className": "app.erp.prj.service.TestErpPrjTimesheetMulticurrencyPosting",
+      "test": "testIdempotentRepostKeepsPostedTrue",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0033",
+      "className": "app.erp.prj.service.TestErpPrjTimesheetMulticurrencyPosting",
+      "test": "testFunctionalCurrencyKeepsRateOneBehavior",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0033",
+      "className": "app.erp.prj.service.TestErpPrjTimesheetMulticurrencyPosting",
+      "test": "testApproveRejectsForeignCurrencyWhenRateMissing",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0033",
+      "className": "app.erp.prj.service.TestErpPrjTimesheetMulticurrencyPosting",
+      "test": "testApprovePostsForeignCurrencyVoucherWithResolvedRate",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0034",
+      "className": "app.erp.prj.service.dashboard.TestErpPrjDashboard",
+      "test": "testKpiEmptyDatasetReturnsZeros",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0034",
+      "className": "app.erp.prj.service.dashboard.TestErpPrjDashboard",
+      "test": "testCostOverrunAlertTriggers",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0034",
+      "className": "app.erp.prj.service.dashboard.TestErpPrjDashboard",
+      "test": "testDelayedProjectAlertTriggersAndNot",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0034",
+      "className": "app.erp.prj.service.dashboard.TestErpPrjDashboard",
+      "test": "testProjectStatusDistribution",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0034",
+      "className": "app.erp.prj.service.dashboard.TestErpPrjDashboard",
+      "test": "testKpiBudgetExecutionArithmetic",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0035",
+      "className": "app.erp.prj.service.dashboard.TestErpPrjDashboardGrossMargin",
+      "test": "testProjectIdFilter",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0035",
+      "className": "app.erp.prj.service.dashboard.TestErpPrjDashboardGrossMargin",
+      "test": "testMultiProjectWeightedMargin",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0035",
+      "className": "app.erp.prj.service.dashboard.TestErpPrjDashboardGrossMargin",
+      "test": "testLatestCalculatedSnapshotPerProjectWins",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0035",
+      "className": "app.erp.prj.service.dashboard.TestErpPrjDashboardGrossMargin",
+      "test": "testSingleProjectSum",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0035",
+      "className": "app.erp.prj.service.dashboard.TestErpPrjDashboardGrossMargin",
+      "test": "testEmptyDatasetReturnsZeros",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0036",
+      "className": "app.erp.prj.service.posting.TestPrjPostingFaultInjection",
+      "test": "testTimesheetPostingFailureDispatchesAlert",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0037",
+      "className": "app.erp.prj.service.posting.TestTimesheetFxRateResolution",
+      "test": "testNullCurrencyShortCircuitsToRateOne",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0038",
+      "className": "app.erp.prj.service.posting.TestTimesheetPostingFailureAlert",
+      "test": "testFailureDispatchesAlert",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0039",
+      "className": "app.erp.prj.service.report.TestErpPrjReportRendering",
+      "test": "testTimesheetDetailRenderHtml",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0039",
+      "className": "app.erp.prj.service.report.TestErpPrjReportRendering",
+      "test": "testTimesheetDetailDataset",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0039",
+      "className": "app.erp.prj.service.report.TestErpPrjReportRendering",
+      "test": "testTimesheetDetailEmptyDatasetNoError",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0039",
+      "className": "app.erp.prj.service.report.TestErpPrjReportRendering",
+      "test": "testProjectCostSummaryEmptyDatasetNoError",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0039",
+      "className": "app.erp.prj.service.report.TestErpPrjReportRendering",
+      "test": "testPathInjectionRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0039",
+      "className": "app.erp.prj.service.report.TestErpPrjReportRendering",
+      "test": "testProjectCostSummaryDownloadXlsxAndPdf",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0039",
+      "className": "app.erp.prj.service.report.TestErpPrjReportRendering",
+      "test": "testProjectCostSummaryRenderHtml",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0039",
+      "className": "app.erp.prj.service.report.TestErpPrjReportRendering",
+      "test": "testTimesheetDetailDownloadXlsxAndPdf",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0039",
+      "className": "app.erp.prj.service.report.TestErpPrjReportRendering",
+      "test": "testProjectCostSummaryDataset",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0040",
+      "className": "app.erp.prj.service.statemachine.TestErpPrjProjectStateMachineBaselineIoC",
+      "test": "testBaselineBeanResolvedFromRealContainer",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0040",
+      "className": "app.erp.prj.service.statemachine.TestErpPrjProjectStateMachineBaselineIoC",
+      "test": "testBaselineCancelRejectsTerminal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0040",
+      "className": "app.erp.prj.service.statemachine.TestErpPrjProjectStateMachineBaselineIoC",
+      "test": "testBaselineOtherActionsMatchMatrix",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0040",
+      "className": "app.erp.prj.service.statemachine.TestErpPrjProjectStateMachineBaselineIoC",
+      "test": "testBaselineCancelAllowsAllNonTerminal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0041",
+      "className": "app.erp.prj.service.statemachine.TestErpPrjProjectStateMachineDeltaOverride",
+      "test": "testDeltaOverriddenEdgeDiffersFromBaseline",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0041",
+      "className": "app.erp.prj.service.statemachine.TestErpPrjProjectStateMachineDeltaOverride",
+      "test": "testNonOverriddenActionsInheritBaseline",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0041",
+      "className": "app.erp.prj.service.statemachine.TestErpPrjProjectStateMachineDeltaOverride",
+      "test": "testDeltaBeanResolvedFromRealContainer",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0042",
+      "className": "app.erp.prj.service.statemachine.TestErpPrjProjectStateMachineMatrix",
+      "test": "testCancelLegalForNonTerminalAndIllegalForTerminal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0042",
+      "className": "app.erp.prj.service.statemachine.TestErpPrjProjectStateMachineMatrix",
+      "test": "testNoDuplicateOrConflictingEdges",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0042",
+      "className": "app.erp.prj.service.statemachine.TestErpPrjProjectStateMachineMatrix",
+      "test": "testTargetStatusMethods",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0042",
+      "className": "app.erp.prj.service.statemachine.TestErpPrjProjectStateMachineMatrix",
+      "test": "testExplicitActionGuards",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0042",
+      "className": "app.erp.prj.service.statemachine.TestErpPrjProjectStateMachineMatrix",
+      "test": "testTerminalAndInitialSets",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0042",
+      "className": "app.erp.prj.service.statemachine.TestErpPrjProjectStateMachineMatrix",
+      "test": "testTransitionsMetadataConsistentWithExplicitMethods",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0042",
+      "className": "app.erp.prj.service.statemachine.TestErpPrjProjectStateMachineMatrix",
+      "test": "testReachabilityFromInitial",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0042",
+      "className": "app.erp.prj.service.statemachine.TestErpPrjProjectStateMachineMatrix",
+      "test": "testTerminalStatusesHaveNoOutgoingEdges",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0042",
+      "className": "app.erp.prj.service.statemachine.TestErpPrjProjectStateMachineMatrix",
+      "test": "testOpenOnHoldRoundTrip",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0043",
+      "className": "app.erp.prj.service.statemachine.TestErpPrjTaskStateMachineMatrix",
+      "test": "testNoDuplicateOrConflictingEdges",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0043",
+      "className": "app.erp.prj.service.statemachine.TestErpPrjTaskStateMachineMatrix",
+      "test": "testTargetStatusMethods",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0043",
+      "className": "app.erp.prj.service.statemachine.TestErpPrjTaskStateMachineMatrix",
+      "test": "testExplicitActionGuards",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0043",
+      "className": "app.erp.prj.service.statemachine.TestErpPrjTaskStateMachineMatrix",
+      "test": "testTerminalAndInitialSets",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0043",
+      "className": "app.erp.prj.service.statemachine.TestErpPrjTaskStateMachineMatrix",
+      "test": "testTransitionsMetadataConsistentWithExplicitMethods",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0043",
+      "className": "app.erp.prj.service.statemachine.TestErpPrjTaskStateMachineMatrix",
+      "test": "testReachabilityFromInitial",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0043",
+      "className": "app.erp.prj.service.statemachine.TestErpPrjTaskStateMachineMatrix",
+      "test": "testTerminalStatusesHaveNoOutgoingEdges",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0043",
+      "className": "app.erp.prj.service.statemachine.TestErpPrjTaskStateMachineMatrix",
+      "test": "testInProgressBlockedRoundTrip",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0043",
+      "className": "app.erp.prj.service.statemachine.TestErpPrjTaskStateMachineMatrix",
+      "test": "testDoneTerminalHasNoOutgoingAction",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0044",
+      "className": "app.erp.prj.service.statemachine.TestErpPrjTimesheetAndSettlementStateMachines",
+      "test": "documentSharedDictDeadStatusesHaveNoWriter",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0044",
+      "className": "app.erp.prj.service.statemachine.TestErpPrjTimesheetAndSettlementStateMachines",
+      "test": "documentNoDuplicateOrConflictingEdges",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0044",
+      "className": "app.erp.prj.service.statemachine.TestErpPrjTimesheetAndSettlementStateMachines",
+      "test": "approvalTargetStatusMethods",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0044",
+      "className": "app.erp.prj.service.statemachine.TestErpPrjTimesheetAndSettlementStateMachines",
+      "test": "approvalTerminalAndInitialSets",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0044",
+      "className": "app.erp.prj.service.statemachine.TestErpPrjTimesheetAndSettlementStateMachines",
+      "test": "documentApprovedDictValueDriftModeledAsWritten",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0044",
+      "className": "app.erp.prj.service.statemachine.TestErpPrjTimesheetAndSettlementStateMachines",
+      "test": "timesheetApprovedIsReversibleTerminal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0044",
+      "className": "app.erp.prj.service.statemachine.TestErpPrjTimesheetAndSettlementStateMachines",
+      "test": "timesheetSubmitAllowsOnlyUnsubmitted",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0044",
+      "className": "app.erp.prj.service.statemachine.TestErpPrjTimesheetAndSettlementStateMachines",
+      "test": "documentApproveAllowsOnlyDraft",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0044",
+      "className": "app.erp.prj.service.statemachine.TestErpPrjTimesheetAndSettlementStateMachines",
+      "test": "documentTargetStatusMethods",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0044",
+      "className": "app.erp.prj.service.statemachine.TestErpPrjTimesheetAndSettlementStateMachines",
+      "test": "approvalApproveAllowsOnlySubmitted",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0044",
+      "className": "app.erp.prj.service.statemachine.TestErpPrjTimesheetAndSettlementStateMachines",
+      "test": "documentTransitionsMetadataConsistentWithExplicitMethods",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0044",
+      "className": "app.erp.prj.service.statemachine.TestErpPrjTimesheetAndSettlementStateMachines",
+      "test": "timesheetApproveAllowsOnlySubmitted",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0044",
+      "className": "app.erp.prj.service.statemachine.TestErpPrjTimesheetAndSettlementStateMachines",
+      "test": "approvalSubmitAllowsOnlyUnsubmitted",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0044",
+      "className": "app.erp.prj.service.statemachine.TestErpPrjTimesheetAndSettlementStateMachines",
+      "test": "timesheetTerminalAndInitialSets",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0044",
+      "className": "app.erp.prj.service.statemachine.TestErpPrjTimesheetAndSettlementStateMachines",
+      "test": "approvalApprovedIsTrueTerminal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0044",
+      "className": "app.erp.prj.service.statemachine.TestErpPrjTimesheetAndSettlementStateMachines",
+      "test": "timesheetReachabilityFromInitial",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0044",
+      "className": "app.erp.prj.service.statemachine.TestErpPrjTimesheetAndSettlementStateMachines",
+      "test": "timesheetRejectedIsDeadState",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0044",
+      "className": "app.erp.prj.service.statemachine.TestErpPrjTimesheetAndSettlementStateMachines",
+      "test": "approvalNoDuplicateOrConflictingEdges",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0044",
+      "className": "app.erp.prj.service.statemachine.TestErpPrjTimesheetAndSettlementStateMachines",
+      "test": "timesheetNoDuplicateOrConflictingEdges",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0044",
+      "className": "app.erp.prj.service.statemachine.TestErpPrjTimesheetAndSettlementStateMachines",
+      "test": "timesheetTargetStatusMethods",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0044",
+      "className": "app.erp.prj.service.statemachine.TestErpPrjTimesheetAndSettlementStateMachines",
+      "test": "timesheetSubmitNullTreatedAsUnsubmitted",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0044",
+      "className": "app.erp.prj.service.statemachine.TestErpPrjTimesheetAndSettlementStateMachines",
+      "test": "approvalTransitionsMetadataConsistentWithExplicitMethods",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0044",
+      "className": "app.erp.prj.service.statemachine.TestErpPrjTimesheetAndSettlementStateMachines",
+      "test": "documentTerminalAndInitialSets",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0044",
+      "className": "app.erp.prj.service.statemachine.TestErpPrjTimesheetAndSettlementStateMachines",
+      "test": "documentReachabilityFromInitial",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0044",
+      "className": "app.erp.prj.service.statemachine.TestErpPrjTimesheetAndSettlementStateMachines",
+      "test": "approvalReachabilityFromInitial",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0044",
+      "className": "app.erp.prj.service.statemachine.TestErpPrjTimesheetAndSettlementStateMachines",
+      "test": "timesheetTransitionsMetadataConsistentWithExplicitMethods",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0044",
+      "className": "app.erp.prj.service.statemachine.TestErpPrjTimesheetAndSettlementStateMachines",
+      "test": "documentCancelIllegalOnlyForCancelled",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0044",
+      "className": "app.erp.prj.service.statemachine.TestErpPrjTimesheetAndSettlementStateMachines",
+      "test": "timesheetCancelAllowsAllStatuses",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0044",
+      "className": "app.erp.prj.service.statemachine.TestErpPrjTimesheetAndSettlementStateMachines",
+      "test": "timesheetRejectAllowsOnlySubmitted",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0044",
+      "className": "app.erp.prj.service.statemachine.TestErpPrjTimesheetAndSettlementStateMachines",
+      "test": "documentCancelledIsTrueTerminal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0044",
+      "className": "app.erp.prj.service.statemachine.TestErpPrjTimesheetAndSettlementStateMachines",
+      "test": "approvalRejectAllowsOnlySubmitted",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0045",
+      "className": "app.erp.prj.service.statemachine.TestErpStateMachineGuardTable",
+      "test": "generateGuardTable",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0046",
+      "className": "app.erp.prj.service.validator.TestTaskDependencyValidator",
+      "test": "testCollectPredecessors",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0046",
+      "className": "app.erp.prj.service.validator.TestTaskDependencyValidator",
+      "test": "testThreeNodeCycle",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0046",
+      "className": "app.erp.prj.service.validator.TestTaskDependencyValidator",
+      "test": "testDepthExceeded",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0046",
+      "className": "app.erp.prj.service.validator.TestTaskDependencyValidator",
+      "test": "testLongChainNoCycle",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0046",
+      "className": "app.erp.prj.service.validator.TestTaskDependencyValidator",
+      "test": "testSelfDependency",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PRJ-0046",
+      "className": "app.erp.prj.service.validator.TestTaskDependencyValidator",
+      "test": "testTwoNodeCycle",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0021",
+      "className": "app.erp.qa.service.TestErpQaAcctDocProviderAccountKey",
+      "test": "testNcrScrapKeys",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0022",
+      "className": "app.erp.qa.service.TestErpQaBusinessCancelLinkage",
+      "test": "testAcceptedAndRejectedUntouched",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0022",
+      "className": "app.erp.qa.service.TestErpQaBusinessCancelLinkage",
+      "test": "testConfigDisabledSkips",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0022",
+      "className": "app.erp.qa.service.TestErpQaBusinessCancelLinkage",
+      "test": "testPendingCancelledAndNoLongerVisibleByRelatedBill",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0022",
+      "className": "app.erp.qa.service.TestErpQaBusinessCancelLinkage",
+      "test": "testIdempotentRepeatCancel",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0022",
+      "className": "app.erp.qa.service.TestErpQaBusinessCancelLinkage",
+      "test": "testNoMatchZeroSideEffects",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0023",
+      "className": "app.erp.qa.service.TestErpQaCriticalItemVeto",
+      "test": "testTemplateCriticalLineCopiedToInspectionLine",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0023",
+      "className": "app.erp.qa.service.TestErpQaCriticalItemVeto",
+      "test": "testCriticalRejectedWithoutConcessionGoesRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0023",
+      "className": "app.erp.qa.service.TestErpQaCriticalItemVeto",
+      "test": "testCriticalRejectedWithConcessionGoesRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0023",
+      "className": "app.erp.qa.service.TestErpQaCriticalItemVeto",
+      "test": "testCriticalAcceptedNonCriticalRejectedWithConcessionGoesConditional",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0023",
+      "className": "app.erp.qa.service.TestErpQaCriticalItemVeto",
+      "test": "testManualLineIsCriticalDirectSetVetoApplied",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0024",
+      "className": "app.erp.qa.service.TestErpQaEmployeeIdRowFilterIsolation",
+      "test": "testAdminSeesAllAndUserFallbackNoShadow",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0024",
+      "className": "app.erp.qa.service.TestErpQaEmployeeIdRowFilterIsolation",
+      "test": "testEmployeeIdRowFilterIsolatesByInspector",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0025",
+      "className": "app.erp.qa.service.TestErpQaInspectionStateMachine",
+      "test": "testIsInspectionClearedFalseWhenPending",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0025",
+      "className": "app.erp.qa.service.TestErpQaInspectionStateMachine",
+      "test": "testIsInspectionClearedUsesLatestInspectionResult",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0025",
+      "className": "app.erp.qa.service.TestErpQaInspectionStateMachine",
+      "test": "testPartialRejectedWithConcessionGoesConditional",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0025",
+      "className": "app.erp.qa.service.TestErpQaInspectionStateMachine",
+      "test": "testReInspectActionRemoved",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0025",
+      "className": "app.erp.qa.service.TestErpQaInspectionStateMachine",
+      "test": "testLineSpecEvaluationParseFailureTreatedAsRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0025",
+      "className": "app.erp.qa.service.TestErpQaInspectionStateMachine",
+      "test": "testFailInspectionRejectsTerminalState",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0025",
+      "className": "app.erp.qa.service.TestErpQaInspectionStateMachine",
+      "test": "testFailInspectionFromPendingSetsPostedAndTriggersNcr",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0025",
+      "className": "app.erp.qa.service.TestErpQaInspectionStateMachine",
+      "test": "testReinspectionViaNewIndependentInspection",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0025",
+      "className": "app.erp.qa.service.TestErpQaInspectionStateMachine",
+      "test": "testTerminalResultCannotReRecord",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0025",
+      "className": "app.erp.qa.service.TestErpQaInspectionStateMachine",
+      "test": "testAllAcceptedGoesAccepted",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0025",
+      "className": "app.erp.qa.service.TestErpQaInspectionStateMachine",
+      "test": "testPassInspectionRejectsTerminalState",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0025",
+      "className": "app.erp.qa.service.TestErpQaInspectionStateMachine",
+      "test": "testRejectedNoConcessionGoesRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0025",
+      "className": "app.erp.qa.service.TestErpQaInspectionStateMachine",
+      "test": "testPassInspectionFromPendingSetsPosted",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0025",
+      "className": "app.erp.qa.service.TestErpQaInspectionStateMachine",
+      "test": "testFindByRelatedBillReturnsResult",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0026",
+      "className": "app.erp.qa.service.TestErpQaInspectionTemplateCrudSmoke",
+      "test": "testQueryHead",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0026",
+      "className": "app.erp.qa.service.TestErpQaInspectionTemplateCrudSmoke",
+      "test": "testUpdateHead",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0026",
+      "className": "app.erp.qa.service.TestErpQaInspectionTemplateCrudSmoke",
+      "test": "testLineRelation",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0026",
+      "className": "app.erp.qa.service.TestErpQaInspectionTemplateCrudSmoke",
+      "test": "testCreateHead",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0026",
+      "className": "app.erp.qa.service.TestErpQaInspectionTemplateCrudSmoke",
+      "test": "testDeleteHead",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0027",
+      "className": "app.erp.qa.service.TestErpQaInspectionTrigger",
+      "test": "testNoTemplateFallsToGlobalDefault",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0027",
+      "className": "app.erp.qa.service.TestErpQaInspectionTrigger",
+      "test": "testMandatoryInspectionBlockedWhenPendingClearedWhenAccepted",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0027",
+      "className": "app.erp.qa.service.TestErpQaInspectionTrigger",
+      "test": "testNoTemplateNoLinesManualEntry",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0027",
+      "className": "app.erp.qa.service.TestErpQaInspectionTrigger",
+      "test": "testWorkOrderFinalTrigger",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0027",
+      "className": "app.erp.qa.service.TestErpQaInspectionTrigger",
+      "test": "testSalesOutgoingTrigger",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0027",
+      "className": "app.erp.qa.service.TestErpQaInspectionTrigger",
+      "test": "testPurchaseReceiptTriggerGeneratesIncomingWithTemplateLines",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0028",
+      "className": "app.erp.qa.service.TestErpQaNcrCapaEndToEnd",
+      "test": "testCancelFromOpenAndReview",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0028",
+      "className": "app.erp.qa.service.TestErpQaNcrCapaEndToEnd",
+      "test": "testRejectedAutoCreatesNcrAndFullCapaClosure",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0028",
+      "className": "app.erp.qa.service.TestErpQaNcrCapaEndToEnd",
+      "test": "testEscalateToRecallTerminal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0028",
+      "className": "app.erp.qa.service.TestErpQaNcrCapaEndToEnd",
+      "test": "testResolveNoCapaGate",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0028",
+      "className": "app.erp.qa.service.TestErpQaNcrCapaEndToEnd",
+      "test": "testIllegalNcrTransitionsRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0029",
+      "className": "app.erp.qa.service.TestErpQaNcrPosting",
+      "test": "testManualPostingModeDefersUntilPostNcr",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0029",
+      "className": "app.erp.qa.service.TestErpQaNcrPosting",
+      "test": "testReturnDispositionOrchestratesPurchaseReturn",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0029",
+      "className": "app.erp.qa.service.TestErpQaNcrPosting",
+      "test": "testPostingBeforeResolvedRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0029",
+      "className": "app.erp.qa.service.TestErpQaNcrPosting",
+      "test": "testScrapAutoPostedOnResolve",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0029",
+      "className": "app.erp.qa.service.TestErpQaNcrPosting",
+      "test": "testDuplicatePostingRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0029",
+      "className": "app.erp.qa.service.TestErpQaNcrPosting",
+      "test": "testReverseNcrClearsPostedAndRedOffset",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0029",
+      "className": "app.erp.qa.service.TestErpQaNcrPosting",
+      "test": "testConcessionNotPostable",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0030",
+      "className": "app.erp.qa.service.TestErpQaNcrUpgradeToRecallSeverity",
+      "test": "normalSeverityMappedToMediumNotPoisoned",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0030",
+      "className": "app.erp.qa.service.TestErpQaNcrUpgradeToRecallSeverity",
+      "test": "legalSeveritiesPassThrough",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0031",
+      "className": "app.erp.qa.service.TestErpQaRecallE2E",
+      "test": "testCriticalSeverityFullChain",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0031",
+      "className": "app.erp.qa.service.TestErpQaRecallE2E",
+      "test": "testNcrUpgradeToRecallFullChain",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0031",
+      "className": "app.erp.qa.service.TestErpQaRecallE2E",
+      "test": "testManualTriggerFullChain",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0032",
+      "className": "app.erp.qa.service.TestErpQaRecallLocateNotifyReturn",
+      "test": "testLocateTargetsBlockedWhenTraceChainDisabled",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0032",
+      "className": "app.erp.qa.service.TestErpQaRecallLocateNotifyReturn",
+      "test": "testLocateNotifyReturnCloseFullFlow",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0033",
+      "className": "app.erp.qa.service.TestErpQaRecallStateMachine",
+      "test": "testWithdrawApprovalGuardAndExtraction",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0033",
+      "className": "app.erp.qa.service.TestErpQaRecallStateMachine",
+      "test": "testCriticalSeverityRecall",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0033",
+      "className": "app.erp.qa.service.TestErpQaRecallStateMachine",
+      "test": "testCancelFromOpen",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0033",
+      "className": "app.erp.qa.service.TestErpQaRecallStateMachine",
+      "test": "testRejectFromSubmitted",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0033",
+      "className": "app.erp.qa.service.TestErpQaRecallStateMachine",
+      "test": "testIllegalTransitionsRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0033",
+      "className": "app.erp.qa.service.TestErpQaRecallStateMachine",
+      "test": "testReverseApproveResetsStatusToOpen",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0033",
+      "className": "app.erp.qa.service.TestErpQaRecallStateMachine",
+      "test": "testApproveWithoutSubmitBlockedByForcedApproval",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0033",
+      "className": "app.erp.qa.service.TestErpQaRecallStateMachine",
+      "test": "testRegisterSubmitApproveFullFlow",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0034",
+      "className": "app.erp.qa.service.dashboard.TestErpQaDashboard",
+      "test": "testDefectTopN",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0034",
+      "className": "app.erp.qa.service.dashboard.TestErpQaDashboard",
+      "test": "testKpiEmptyDatasetReturnsZeros",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0034",
+      "className": "app.erp.qa.service.dashboard.TestErpQaDashboard",
+      "test": "testKpiPassRateArithmetic",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0034",
+      "className": "app.erp.qa.service.dashboard.TestErpQaDashboard",
+      "test": "testCapaOverdueAlertTriggersAndNot",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0034",
+      "className": "app.erp.qa.service.dashboard.TestErpQaDashboard",
+      "test": "testTrendMonthlyPassRate",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0035",
+      "className": "app.erp.qa.service.dashboard.TestErpQaDashboardSpc",
+      "test": "testInadequateCapabilityCount",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0035",
+      "className": "app.erp.qa.service.dashboard.TestErpQaDashboardSpc",
+      "test": "testOutOfControlChartCount",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0035",
+      "className": "app.erp.qa.service.dashboard.TestErpQaDashboardSpc",
+      "test": "testEmptyDatasetReturnsZeros",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0035",
+      "className": "app.erp.qa.service.dashboard.TestErpQaDashboardSpc",
+      "test": "testSpcNcrStatusInclusion",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0035",
+      "className": "app.erp.qa.service.dashboard.TestErpQaDashboardSpc",
+      "test": "testConfigGatedClosesInclusionSegments",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0036",
+      "className": "app.erp.qa.service.dashboard.TestErpQaDashboardSpcChart",
+      "test": "testIsOutOfControlAndViolatedRulesPassedThrough",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0036",
+      "className": "app.erp.qa.service.dashboard.TestErpQaDashboardSpcChart",
+      "test": "testControlLimitsPassedFromChartEntity",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0036",
+      "className": "app.erp.qa.service.dashboard.TestErpQaDashboardSpcChart",
+      "test": "testSamplesOrderedBySubgroupNoAscending",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0036",
+      "className": "app.erp.qa.service.dashboard.TestErpQaDashboardSpcChart",
+      "test": "testDefaultPicksLatestChartWhenNoChartIdAndNoConfig",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0036",
+      "className": "app.erp.qa.service.dashboard.TestErpQaDashboardSpcChart",
+      "test": "testConfigDefaultChartIdOverridesLatestPick",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0036",
+      "className": "app.erp.qa.service.dashboard.TestErpQaDashboardSpcChart",
+      "test": "testEmptyDatasetReturnsZeroValueStructure",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0036",
+      "className": "app.erp.qa.service.dashboard.TestErpQaDashboardSpcChart",
+      "test": "testChartIdInputFilters",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0037",
+      "className": "app.erp.qa.service.posting.TestQaPostingFaultInjection",
+      "test": "testScrapPostingFailurePropagatesAndLeavesPostedFalse",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0038",
+      "className": "app.erp.qa.service.report.TestErpQaReportRendering",
+      "test": "testNcrCapaSummaryDataset",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0038",
+      "className": "app.erp.qa.service.report.TestErpQaReportRendering",
+      "test": "testInspectionSummaryEmptyDatasetNoError",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0038",
+      "className": "app.erp.qa.service.report.TestErpQaReportRendering",
+      "test": "testPathInjectionRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0038",
+      "className": "app.erp.qa.service.report.TestErpQaReportRendering",
+      "test": "testInspectionSummaryDataset",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0038",
+      "className": "app.erp.qa.service.report.TestErpQaReportRendering",
+      "test": "testNcrCapaSummaryRenderHtml",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0038",
+      "className": "app.erp.qa.service.report.TestErpQaReportRendering",
+      "test": "testInspectionSummaryDownloadXlsxAndPdf",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0038",
+      "className": "app.erp.qa.service.report.TestErpQaReportRendering",
+      "test": "testNcrCapaSummaryDownloadXlsxAndPdf",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0038",
+      "className": "app.erp.qa.service.report.TestErpQaReportRendering",
+      "test": "testNcrCapaSummaryEmptyDatasetNoError",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0038",
+      "className": "app.erp.qa.service.report.TestErpQaReportRendering",
+      "test": "testInspectionSummaryRenderHtml",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0039",
+      "className": "app.erp.qa.service.spc.TestErpQaSpcAttributesControlLimit",
+      "test": "emptyListReturnsNulls",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0039",
+      "className": "app.erp.qa.service.spc.TestErpQaSpcAttributesControlLimit",
+      "test": "cChartFormulaComputesControlLimits",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0039",
+      "className": "app.erp.qa.service.spc.TestErpQaSpcAttributesControlLimit",
+      "test": "pChartFormulaComputesControlLimits",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0039",
+      "className": "app.erp.qa.service.spc.TestErpQaSpcAttributesControlLimit",
+      "test": "sizeMismatchThrows",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0039",
+      "className": "app.erp.qa.service.spc.TestErpQaSpcAttributesControlLimit",
+      "test": "npChartFormulaComputesControlLimits",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0039",
+      "className": "app.erp.qa.service.spc.TestErpQaSpcAttributesControlLimit",
+      "test": "uChartFormulaComputesControlLimits",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0039",
+      "className": "app.erp.qa.service.spc.TestErpQaSpcAttributesControlLimit",
+      "test": "nonNegativeLclWhenHighDefectRate",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0040",
+      "className": "app.erp.qa.service.spc.TestErpQaSpcAttributesSampling",
+      "test": "cChartSamplingAggregatesNcrQuantities",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0040",
+      "className": "app.erp.qa.service.spc.TestErpQaSpcAttributesSampling",
+      "test": "pChartSamplingAggregatesRejectedInspectionLines",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0040",
+      "className": "app.erp.qa.service.spc.TestErpQaSpcAttributesSampling",
+      "test": "measurementChartUnaffectedByAttributesBranch",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0040",
+      "className": "app.erp.qa.service.spc.TestErpQaSpcAttributesSampling",
+      "test": "attributesRecalculateRoutesToAttributesFormulas",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0040",
+      "className": "app.erp.qa.service.spc.TestErpQaSpcAttributesSampling",
+      "test": "attributesSamplingIsIdempotent",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0041",
+      "className": "app.erp.qa.service.spc.TestErpQaSpcCapability",
+      "test": "calculateCapabilityInadequateWritesBackGoalAndRegistersRisk",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0041",
+      "className": "app.erp.qa.service.spc.TestErpQaSpcCapability",
+      "test": "noSamplesReturnsNull",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0041",
+      "className": "app.erp.qa.service.spc.TestErpQaSpcCapability",
+      "test": "calculateCapabilityExcellentLevel",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0042",
+      "className": "app.erp.qa.service.spc.TestErpQaSpcOutOfControl",
+      "test": "controlledSampleHasNoViolations",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0042",
+      "className": "app.erp.qa.service.spc.TestErpQaSpcOutOfControl",
+      "test": "severityMapping",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0042",
+      "className": "app.erp.qa.service.spc.TestErpQaSpcOutOfControl",
+      "test": "outOfControlAutoNcrDisabledDoesNotCreateNcr",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0042",
+      "className": "app.erp.qa.service.spc.TestErpQaSpcOutOfControl",
+      "test": "outOfControlMarksSampleAndHandlerCreatesNcr",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0043",
+      "className": "app.erp.qa.service.spc.TestErpQaSpcSampling",
+      "test": "collectSamplesWithNoDataReturnsZero",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0043",
+      "className": "app.erp.qa.service.spc.TestErpQaSpcSampling",
+      "test": "nonNumericMeasuredValueIsSkipped",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0043",
+      "className": "app.erp.qa.service.spc.TestErpQaSpcSampling",
+      "test": "collectSamplesIsIdempotent",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0043",
+      "className": "app.erp.qa.service.spc.TestErpQaSpcSampling",
+      "test": "recalculateKeepsPendingWhenLessThan20",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0043",
+      "className": "app.erp.qa.service.spc.TestErpQaSpcSampling",
+      "test": "recalculateComputesControlLimitsWhen20Subgroups",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0043",
+      "className": "app.erp.qa.service.spc.TestErpQaSpcSampling",
+      "test": "collectSamplesAggregatesApprovedInspectionLines",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0044",
+      "className": "app.erp.qa.service.spc.TestErpQaSpcSamplingBatchFaultIsolation",
+      "test": "badChartDoesNotPoisonChunkSampling",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0044",
+      "className": "app.erp.qa.service.spc.TestErpQaSpcSamplingBatchFaultIsolation",
+      "test": "allLegalChartsStillSampled",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0045",
+      "className": "app.erp.qa.service.spc.TestErpQaSpcSamplingEvaluateBatch",
+      "test": "batchEvaluateIdempotentNoDuplicateNcr",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0045",
+      "className": "app.erp.qa.service.spc.TestErpQaSpcSamplingEvaluateBatch",
+      "test": "batchEvaluateAutoNcrDisabledMarksOnly",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0045",
+      "className": "app.erp.qa.service.spc.TestErpQaSpcSamplingEvaluateBatch",
+      "test": "batchEvaluateMarksOutOfControlAndCreatesNcrCapa",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0045",
+      "className": "app.erp.qa.service.spc.TestErpQaSpcSamplingEvaluateBatch",
+      "test": "batchEvaluateControlledSamplesNoNcr",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0046",
+      "className": "app.erp.qa.service.spc.TestSpcCapabilityFormulas",
+      "test": "cpkFormulaMinUpperLower",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0046",
+      "className": "app.erp.qa.service.spc.TestSpcCapabilityFormulas",
+      "test": "cpmIncludesMeanDrift",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0046",
+      "className": "app.erp.qa.service.spc.TestSpcCapabilityFormulas",
+      "test": "cpkFormulaShiftedMeanTakesMin",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0046",
+      "className": "app.erp.qa.service.spc.TestSpcCapabilityFormulas",
+      "test": "classifyByCpkThresholds",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0046",
+      "className": "app.erp.qa.service.spc.TestSpcCapabilityFormulas",
+      "test": "nullGuards",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0046",
+      "className": "app.erp.qa.service.spc.TestSpcCapabilityFormulas",
+      "test": "cpFormulaUslMinusLslDiv6Sigma",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0047",
+      "className": "app.erp.qa.service.spc.TestSpcRuleEnginePure",
+      "test": "rule3_sixMonotonicIncreasing",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0047",
+      "className": "app.erp.qa.service.spc.TestSpcRuleEnginePure",
+      "test": "rule2_nineConsecutiveSameSide",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0047",
+      "className": "app.erp.qa.service.spc.TestSpcRuleEnginePure",
+      "test": "rule1_singlePointBeyond3Sigma",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0047",
+      "className": "app.erp.qa.service.spc.TestSpcRuleEnginePure",
+      "test": "rule4_fourteenAlternating",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0047",
+      "className": "app.erp.qa.service.spc.TestSpcRuleEnginePure",
+      "test": "controlledSeriesHasNoViolations",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0047",
+      "className": "app.erp.qa.service.spc.TestSpcRuleEnginePure",
+      "test": "ruleSetSubsetFiltersRules",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0047",
+      "className": "app.erp.qa.service.spc.TestSpcRuleEnginePure",
+      "test": "emptyOrNullMeansReturnsEmpty",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0047",
+      "className": "app.erp.qa.service.spc.TestSpcRuleEnginePure",
+      "test": "parseRuleSetHandlesCsv",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0048",
+      "className": "app.erp.qa.service.spc.TestSpcStatistics",
+      "test": "stdDevSampleDenominatorNMinusOne",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0048",
+      "className": "app.erp.qa.service.spc.TestSpcStatistics",
+      "test": "emptyOrNullReturnsNull",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0048",
+      "className": "app.erp.qa.service.spc.TestSpcStatistics",
+      "test": "populationStdDevDenominatorN",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0048",
+      "className": "app.erp.qa.service.spc.TestSpcStatistics",
+      "test": "rangeComputesMaxMinusMin",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0048",
+      "className": "app.erp.qa.service.spc.TestSpcStatistics",
+      "test": "meanOfFiveValues",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0049",
+      "className": "app.erp.qa.service.statemachine.TestErpQaInspectionApprovalStateMachineMatrix",
+      "test": "testTerminalAndInitialSets",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0049",
+      "className": "app.erp.qa.service.statemachine.TestErpQaInspectionApprovalStateMachineMatrix",
+      "test": "testTransitionsMetadataConsistentWithExplicitMethods",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0049",
+      "className": "app.erp.qa.service.statemachine.TestErpQaInspectionApprovalStateMachineMatrix",
+      "test": "testAssertCanConcessionApproveLegalAndIllegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0049",
+      "className": "app.erp.qa.service.statemachine.TestErpQaInspectionApprovalStateMachineMatrix",
+      "test": "testReachabilityFromInitial",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0049",
+      "className": "app.erp.qa.service.statemachine.TestErpQaInspectionApprovalStateMachineMatrix",
+      "test": "testApprovedTerminalHasNoOutgoing",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0049",
+      "className": "app.erp.qa.service.statemachine.TestErpQaInspectionApprovalStateMachineMatrix",
+      "test": "testNoDuplicateEdges",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0050",
+      "className": "app.erp.qa.service.statemachine.TestErpQaInspectionResultStateMachineMatrix",
+      "test": "testTerminalAndInitialSets",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0050",
+      "className": "app.erp.qa.service.statemachine.TestErpQaInspectionResultStateMachineMatrix",
+      "test": "testTransitionsMetadataConsistentWithExplicitMethods",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0050",
+      "className": "app.erp.qa.service.statemachine.TestErpQaInspectionResultStateMachineMatrix",
+      "test": "testReachabilityFromInitial",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0050",
+      "className": "app.erp.qa.service.statemachine.TestErpQaInspectionResultStateMachineMatrix",
+      "test": "testAssertCanRecordResultLegalAndIllegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0050",
+      "className": "app.erp.qa.service.statemachine.TestErpQaInspectionResultStateMachineMatrix",
+      "test": "testAssertCanPassInspectionLegalAndIllegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0050",
+      "className": "app.erp.qa.service.statemachine.TestErpQaInspectionResultStateMachineMatrix",
+      "test": "testTerminalsHaveNoOutgoingEdges",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0050",
+      "className": "app.erp.qa.service.statemachine.TestErpQaInspectionResultStateMachineMatrix",
+      "test": "testAssertCanFailInspectionLegalAndIllegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0050",
+      "className": "app.erp.qa.service.statemachine.TestErpQaInspectionResultStateMachineMatrix",
+      "test": "testNoDuplicateEdges",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0051",
+      "className": "app.erp.qa.service.statemachine.TestErpQaNonConformanceStateMachineMatrix",
+      "test": "testAssertCanSubmitReviewLegalAndIllegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0051",
+      "className": "app.erp.qa.service.statemachine.TestErpQaNonConformanceStateMachineMatrix",
+      "test": "testAssertCanReverseNcrLegalAndIllegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0051",
+      "className": "app.erp.qa.service.statemachine.TestErpQaNonConformanceStateMachineMatrix",
+      "test": "testTerminalAndInitialSets",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0051",
+      "className": "app.erp.qa.service.statemachine.TestErpQaNonConformanceStateMachineMatrix",
+      "test": "testEscalatedAndCancelledHaveNoOutgoing",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0051",
+      "className": "app.erp.qa.service.statemachine.TestErpQaNonConformanceStateMachineMatrix",
+      "test": "testTransitionsMetadataConsistentWithExplicitMethods",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0051",
+      "className": "app.erp.qa.service.statemachine.TestErpQaNonConformanceStateMachineMatrix",
+      "test": "testReachabilityFromInitial",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0051",
+      "className": "app.erp.qa.service.statemachine.TestErpQaNonConformanceStateMachineMatrix",
+      "test": "testAssertCanCancelLegalAndIllegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0051",
+      "className": "app.erp.qa.service.statemachine.TestErpQaNonConformanceStateMachineMatrix",
+      "test": "testResolvedIsPostingOperationTerminal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0051",
+      "className": "app.erp.qa.service.statemachine.TestErpQaNonConformanceStateMachineMatrix",
+      "test": "testAssertCanUpgradeToRecallLegalAndIllegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0051",
+      "className": "app.erp.qa.service.statemachine.TestErpQaNonConformanceStateMachineMatrix",
+      "test": "testAssertCanPostNcrLegalAndIllegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0051",
+      "className": "app.erp.qa.service.statemachine.TestErpQaNonConformanceStateMachineMatrix",
+      "test": "testNoDuplicateEdges",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0051",
+      "className": "app.erp.qa.service.statemachine.TestErpQaNonConformanceStateMachineMatrix",
+      "test": "testAssertCanResolveLegalAndIllegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0052",
+      "className": "app.erp.qa.service.statemachine.TestErpQaRecallApprovalStateMachineMatrix",
+      "test": "testNoDuplicateOrConflictingEdges",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0052",
+      "className": "app.erp.qa.service.statemachine.TestErpQaRecallApprovalStateMachineMatrix",
+      "test": "testTerminalAndInitialSets",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0052",
+      "className": "app.erp.qa.service.statemachine.TestErpQaRecallApprovalStateMachineMatrix",
+      "test": "testAssertCanReverseApproveLegalAndIllegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0052",
+      "className": "app.erp.qa.service.statemachine.TestErpQaRecallApprovalStateMachineMatrix",
+      "test": "testTransitionsMetadataConsistentWithExplicitMethods",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0052",
+      "className": "app.erp.qa.service.statemachine.TestErpQaRecallApprovalStateMachineMatrix",
+      "test": "testReachabilityFromInitial",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0052",
+      "className": "app.erp.qa.service.statemachine.TestErpQaRecallApprovalStateMachineMatrix",
+      "test": "testAssertCanApproveLegalAndIllegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0052",
+      "className": "app.erp.qa.service.statemachine.TestErpQaRecallApprovalStateMachineMatrix",
+      "test": "testApprovedIsReversibleTerminal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0052",
+      "className": "app.erp.qa.service.statemachine.TestErpQaRecallApprovalStateMachineMatrix",
+      "test": "testAssertCanRejectLegalAndIllegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0052",
+      "className": "app.erp.qa.service.statemachine.TestErpQaRecallApprovalStateMachineMatrix",
+      "test": "testAssertCanSubmitLegalAndIllegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0052",
+      "className": "app.erp.qa.service.statemachine.TestErpQaRecallApprovalStateMachineMatrix",
+      "test": "testAssertCanWithdrawLegalAndIllegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0053",
+      "className": "app.erp.qa.service.statemachine.TestErpQaRecallStateMachineMatrix",
+      "test": "testAssertCanLocateTargetsLegalAndIllegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0053",
+      "className": "app.erp.qa.service.statemachine.TestErpQaRecallStateMachineMatrix",
+      "test": "testTerminalAndInitialSets",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0053",
+      "className": "app.erp.qa.service.statemachine.TestErpQaRecallStateMachineMatrix",
+      "test": "testRegisterInitialTargetStatus",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0053",
+      "className": "app.erp.qa.service.statemachine.TestErpQaRecallStateMachineMatrix",
+      "test": "testTransitionsMetadataConsistentWithExplicitMethods",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0053",
+      "className": "app.erp.qa.service.statemachine.TestErpQaRecallStateMachineMatrix",
+      "test": "testAssertCanCloseLegalAndIllegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0053",
+      "className": "app.erp.qa.service.statemachine.TestErpQaRecallStateMachineMatrix",
+      "test": "testReachabilityFromInitial",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0053",
+      "className": "app.erp.qa.service.statemachine.TestErpQaRecallStateMachineMatrix",
+      "test": "testAssertCanApproveLegalAndIllegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0053",
+      "className": "app.erp.qa.service.statemachine.TestErpQaRecallStateMachineMatrix",
+      "test": "testAssertCanCancelLegalAndIllegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0053",
+      "className": "app.erp.qa.service.statemachine.TestErpQaRecallStateMachineMatrix",
+      "test": "testTerminalsHaveNoOutgoingEdges",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0053",
+      "className": "app.erp.qa.service.statemachine.TestErpQaRecallStateMachineMatrix",
+      "test": "testNoDuplicateEdges",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-QA-0054",
+      "className": "app.erp.qa.service.statemachine.TestErpStateMachineGuardTable",
+      "test": "generateGuardTable",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0019",
+      "className": "app.erp.hr.service.TestErpHrAttendanceCrossDayClockOut",
+      "test": "testCrossDayClockOutRejectedWhenYesterdayClockInNull",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0019",
+      "className": "app.erp.hr.service.TestErpHrAttendanceCrossDayClockOut",
+      "test": "testCrossDayClockOutHitsYesterdayNightShift",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0019",
+      "className": "app.erp.hr.service.TestErpHrAttendanceCrossDayClockOut",
+      "test": "testNormalClockOutUnchangedWithoutCrossDayData",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0019",
+      "className": "app.erp.hr.service.TestErpHrAttendanceCrossDayClockOut",
+      "test": "testCrossDayClockOutRejectedWithoutYesterdayShiftAssignment",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0019",
+      "className": "app.erp.hr.service.TestErpHrAttendanceCrossDayClockOut",
+      "test": "testTodayRecordTakesPriorityOverYesterdayFallback",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0020",
+      "className": "app.erp.hr.service.TestErpHrAttendanceEngine",
+      "test": "testDuplicateClockInLastWins",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0020",
+      "className": "app.erp.hr.service.TestErpHrAttendanceEngine",
+      "test": "testDuplicateClockInRecomputesWorkHours",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0020",
+      "className": "app.erp.hr.service.TestErpHrAttendanceEngine",
+      "test": "testClockInClockOutComputesWorkHours",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0020",
+      "className": "app.erp.hr.service.TestErpHrAttendanceEngine",
+      "test": "testGetTodayAttendanceReturnsNullWhenAbsent",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0020",
+      "className": "app.erp.hr.service.TestErpHrAttendanceEngine",
+      "test": "testClockOutWithoutClockInBlocked",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0021",
+      "className": "app.erp.hr.service.TestErpHrAttendanceMakeUp",
+      "test": "testMakeUpClockInViaGraphQL",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0021",
+      "className": "app.erp.hr.service.TestErpHrAttendanceMakeUp",
+      "test": "testMakeUpReasonRequiredBlankRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0021",
+      "className": "app.erp.hr.service.TestErpHrAttendanceMakeUp",
+      "test": "testMakeUpClockOutRecomputesWorkHours",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0021",
+      "className": "app.erp.hr.service.TestErpHrAttendanceMakeUp",
+      "test": "testMakeUpClockInCreatesNewRowOnHistoricalDate",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0021",
+      "className": "app.erp.hr.service.TestErpHrAttendanceMakeUp",
+      "test": "testMakeUpRoleGuardDualSide",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0021",
+      "className": "app.erp.hr.service.TestErpHrAttendanceMakeUp",
+      "test": "testMakeUpClockInOverwritesExistingRow",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0022",
+      "className": "app.erp.hr.service.TestErpHrCompetencyManagement",
+      "test": "testPlanItemStatusMachineValidTransitions",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0022",
+      "className": "app.erp.hr.service.TestErpHrCompetencyManagement",
+      "test": "testGapRefreshNoRoleRequirementRejects",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0022",
+      "className": "app.erp.hr.service.TestErpHrCompetencyManagement",
+      "test": "testCompletePlanTransitions",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0022",
+      "className": "app.erp.hr.service.TestErpHrCompetencyManagement",
+      "test": "testRoleCompetencyValidLevelAccepted",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0022",
+      "className": "app.erp.hr.service.TestErpHrCompetencyManagement",
+      "test": "testGeneratePlanNoActionableGapReturnsNull",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0022",
+      "className": "app.erp.hr.service.TestErpHrCompetencyManagement",
+      "test": "testCompleteAssessmentTriggersGapRefresh",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0022",
+      "className": "app.erp.hr.service.TestErpHrCompetencyManagement",
+      "test": "testGapRefreshClearsOldSnapshot",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0022",
+      "className": "app.erp.hr.service.TestErpHrCompetencyManagement",
+      "test": "testCompetencyAncestorChainCycleRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0022",
+      "className": "app.erp.hr.service.TestErpHrCompetencyManagement",
+      "test": "testGenerateDevelopmentPlanForActionableGaps",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0022",
+      "className": "app.erp.hr.service.TestErpHrCompetencyManagement",
+      "test": "testCompetencySelfCycleRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0022",
+      "className": "app.erp.hr.service.TestErpHrCompetencyManagement",
+      "test": "testCompetencyValidHierarchyAccepted",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0022",
+      "className": "app.erp.hr.service.TestErpHrCompetencyManagement",
+      "test": "test360AggregationEndToEnd",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0022",
+      "className": "app.erp.hr.service.TestErpHrCompetencyManagement",
+      "test": "testRoleCompetencyInvalidLevelRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0022",
+      "className": "app.erp.hr.service.TestErpHrCompetencyManagement",
+      "test": "testSubmitWithoutDetailsRejects",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0022",
+      "className": "app.erp.hr.service.TestErpHrCompetencyManagement",
+      "test": "testPlanItemStatusMachineIllegalTransition",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0022",
+      "className": "app.erp.hr.service.TestErpHrCompetencyManagement",
+      "test": "testRoleCompetencyZeroLevelRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0023",
+      "className": "app.erp.hr.service.TestErpHrDepartmentPositionDeleteGuard",
+      "test": "testDeletePositionWithActiveEmployeesRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0023",
+      "className": "app.erp.hr.service.TestErpHrDepartmentPositionDeleteGuard",
+      "test": "testDeleteDepartmentWithActiveEmployeesRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0023",
+      "className": "app.erp.hr.service.TestErpHrDepartmentPositionDeleteGuard",
+      "test": "testDeleteEmptyDepartmentAllowed",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0023",
+      "className": "app.erp.hr.service.TestErpHrDepartmentPositionDeleteGuard",
+      "test": "testDeleteDepartmentWithClosedRecruitmentsAllowed",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0023",
+      "className": "app.erp.hr.service.TestErpHrDepartmentPositionDeleteGuard",
+      "test": "testDeletePositionWithOpenRecruitmentsRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0023",
+      "className": "app.erp.hr.service.TestErpHrDepartmentPositionDeleteGuard",
+      "test": "testDeleteDepartmentWithSubDepartmentsRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0023",
+      "className": "app.erp.hr.service.TestErpHrDepartmentPositionDeleteGuard",
+      "test": "testDeleteEmptyPositionAllowed",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0023",
+      "className": "app.erp.hr.service.TestErpHrDepartmentPositionDeleteGuard",
+      "test": "testDeleteDepartmentWithOpenRecruitmentsRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0024",
+      "className": "app.erp.hr.service.TestErpHrEmployeeReferences",
+      "test": "testCountReferencesReturnsRealData",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0025",
+      "className": "app.erp.hr.service.TestErpHrEmployeeTransfer",
+      "test": "testTransferLeaveConflictWarnDoesNotBlock",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0025",
+      "className": "app.erp.hr.service.TestErpHrEmployeeTransfer",
+      "test": "testTransferContractNoDoesNotTouchContracts",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0025",
+      "className": "app.erp.hr.service.TestErpHrEmployeeTransfer",
+      "test": "testTransferRejectsPositionNotInTargetDepartment",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0025",
+      "className": "app.erp.hr.service.TestErpHrEmployeeTransfer",
+      "test": "testTransferContractAutoTerminatesOldAndCreatesNew",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0025",
+      "className": "app.erp.hr.service.TestErpHrEmployeeTransfer",
+      "test": "testLongActiveCodeDoesNotOverflowCodePrecision",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0025",
+      "className": "app.erp.hr.service.TestErpHrEmployeeTransfer",
+      "test": "testTransferUpdatesDepartmentPositionSuperior",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0025",
+      "className": "app.erp.hr.service.TestErpHrEmployeeTransfer",
+      "test": "testTransferProbationEmployeeAllowed",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0025",
+      "className": "app.erp.hr.service.TestErpHrEmployeeTransfer",
+      "test": "testTransferRejectsUnknownTargetDepartment",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0025",
+      "className": "app.erp.hr.service.TestErpHrEmployeeTransfer",
+      "test": "testTransferContractYesCreatesEvenWithoutActive",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0025",
+      "className": "app.erp.hr.service.TestErpHrEmployeeTransfer",
+      "test": "testTransferRejectsNonTransferableStatus",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0026",
+      "className": "app.erp.hr.service.TestErpHrLeaveEngine",
+      "test": "testDurationDaysAutoCalc",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0026",
+      "className": "app.erp.hr.service.TestErpHrLeaveEngine",
+      "test": "testFullApprovalFlowActivatesShiftLinkage",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0026",
+      "className": "app.erp.hr.service.TestErpHrLeaveEngine",
+      "test": "testInsufficientBalanceBlocksSubmit",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0026",
+      "className": "app.erp.hr.service.TestErpHrLeaveEngine",
+      "test": "testCancelRevertsShiftLinkage",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0026",
+      "className": "app.erp.hr.service.TestErpHrLeaveEngine",
+      "test": "testRejectFromSubmitted",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0026",
+      "className": "app.erp.hr.service.TestErpHrLeaveEngine",
+      "test": "testDateOverlapBlocksSubmit",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0026",
+      "className": "app.erp.hr.service.TestErpHrLeaveEngine",
+      "test": "testIllegalTransitionApprovedToSubmit",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0027",
+      "className": "app.erp.hr.service.TestErpHrPayrollEngine",
+      "test": "testPaidLeaveExemptFromAttendanceRatio",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0027",
+      "className": "app.erp.hr.service.TestErpHrPayrollEngine",
+      "test": "testCumulativeTaxAcrossMonths",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0027",
+      "className": "app.erp.hr.service.TestErpHrPayrollEngine",
+      "test": "testSocialInsuranceBaseClampingAndGrossNet",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0027",
+      "className": "app.erp.hr.service.TestErpHrPayrollEngine",
+      "test": "testHighTaxBracketIntegrationE2e",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0027",
+      "className": "app.erp.hr.service.TestErpHrPayrollEngine",
+      "test": "testCompanyBornePostingAccrualChainPositive",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0027",
+      "className": "app.erp.hr.service.TestErpHrPayrollEngine",
+      "test": "testPostingSuspensionWindowPostedFalse",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0027",
+      "className": "app.erp.hr.service.TestErpHrPayrollEngine",
+      "test": "testIllegalTransitionRejects",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0027",
+      "className": "app.erp.hr.service.TestErpHrPayrollEngine",
+      "test": "testRunPayrollSkipsMisconfiguredEmployeeWithAlert",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0027",
+      "className": "app.erp.hr.service.TestErpHrPayrollEngine",
+      "test": "testSickLeaveSingleDeductionWhenConfigOn",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0027",
+      "className": "app.erp.hr.service.TestErpHrPayrollEngine",
+      "test": "testExpiredSocialInsuranceBaseRowExcluded",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0027",
+      "className": "app.erp.hr.service.TestErpHrPayrollEngine",
+      "test": "testCorruptCumulativeDataThrowsNotSilentReset",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0027",
+      "className": "app.erp.hr.service.TestErpHrPayrollEngine",
+      "test": "testShortMonthFullAttendancePaidInFull",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0027",
+      "className": "app.erp.hr.service.TestErpHrPayrollEngine",
+      "test": "testRequiredWorkDaysConfigOverride",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0027",
+      "className": "app.erp.hr.service.TestErpHrPayrollEngine",
+      "test": "testSocialInsuranceBaseLatestEffectiveFromWins",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0027",
+      "className": "app.erp.hr.service.TestErpHrPayrollEngine",
+      "test": "testRunPayrollIdempotent",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0027",
+      "className": "app.erp.hr.service.TestErpHrPayrollEngine",
+      "test": "testApprovalStateMachineAndPaidLock",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0027",
+      "className": "app.erp.hr.service.TestErpHrPayrollEngine",
+      "test": "testGenerateBankFileTransfersSalariesToPaid",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0027",
+      "className": "app.erp.hr.service.TestErpHrPayrollEngine",
+      "test": "testSocialInsuranceConfigRowsFilteredAndDeduped",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0028",
+      "className": "app.erp.hr.service.TestErpHrPayrollSimulation",
+      "test": "testApprovalStateMachineHappyPathAndReject",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0028",
+      "className": "app.erp.hr.service.TestErpHrPayrollSimulation",
+      "test": "testRejectFromInReview",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0028",
+      "className": "app.erp.hr.service.TestErpHrPayrollSimulation",
+      "test": "testCreateSimulationFreezesSourceAndAdjustItemRecalculates",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0028",
+      "className": "app.erp.hr.service.TestErpHrPayrollSimulation",
+      "test": "testBatchAdjustmentFixed",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0028",
+      "className": "app.erp.hr.service.TestErpHrPayrollSimulation",
+      "test": "testComparisonThreeColumns",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0028",
+      "className": "app.erp.hr.service.TestErpHrPayrollSimulation",
+      "test": "testConvertToFormalPaidConflict",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0028",
+      "className": "app.erp.hr.service.TestErpHrPayrollSimulation",
+      "test": "testApprovalStateMachineNoAdjustmentRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0028",
+      "className": "app.erp.hr.service.TestErpHrPayrollSimulation",
+      "test": "testConvertToFormalSuccess",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0028",
+      "className": "app.erp.hr.service.TestErpHrPayrollSimulation",
+      "test": "testFindAnomaliesThresholdHit",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0028",
+      "className": "app.erp.hr.service.TestErpHrPayrollSimulation",
+      "test": "testConvertToFormalDuplicateConflict",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0028",
+      "className": "app.erp.hr.service.TestErpHrPayrollSimulation",
+      "test": "testGetSimulatedSalaryReadOnly",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0028",
+      "className": "app.erp.hr.service.TestErpHrPayrollSimulation",
+      "test": "testSourceNotFoundThrows",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0029",
+      "className": "app.erp.hr.service.TestErpHrRecruitmentEngine",
+      "test": "testFullRecruitmentFlowCreatesEmployeeAndContract",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0029",
+      "className": "app.erp.hr.service.TestErpHrRecruitmentEngine",
+      "test": "testCloseFromHired",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0029",
+      "className": "app.erp.hr.service.TestErpHrRecruitmentEngine",
+      "test": "testIllegalTransitionOpenToHire",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0029",
+      "className": "app.erp.hr.service.TestErpHrRecruitmentEngine",
+      "test": "testRejectFromInterview",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0030",
+      "className": "app.erp.hr.service.TestErpHrResponseMasking",
+      "test": "piiAuthorizedRolesSeePlaintext",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0030",
+      "className": "app.erp.hr.service.TestErpHrResponseMasking",
+      "test": "piiUnauthorizedSeesMasked",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0030",
+      "className": "app.erp.hr.service.TestErpHrResponseMasking",
+      "test": "socialInsuranceBaseBothFieldsMasked",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0030",
+      "className": "app.erp.hr.service.TestErpHrResponseMasking",
+      "test": "salaryAmountsAuthorizedRoleSeesPlaintext",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0030",
+      "className": "app.erp.hr.service.TestErpHrResponseMasking",
+      "test": "taxFileNoHrSpecialistSeesPlaintextOthersMasked",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0030",
+      "className": "app.erp.hr.service.TestErpHrResponseMasking",
+      "test": "salarySimulationAdjustmentBothFieldsMasked",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0030",
+      "className": "app.erp.hr.service.TestErpHrResponseMasking",
+      "test": "salaryAmountsUnauthorizedSeesNull",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0030",
+      "className": "app.erp.hr.service.TestErpHrResponseMasking",
+      "test": "employmentContractSocialInsuranceBaseMasked",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0030",
+      "className": "app.erp.hr.service.TestErpHrResponseMasking",
+      "test": "salaryAmountsNoContextFailClosed",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0031",
+      "className": "app.erp.hr.service.TestErpHrSalaryPostingChain",
+      "test": "testMarkPaidPaymentDedupGuardSkipsExistingVoucher",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0031",
+      "className": "app.erp.hr.service.TestErpHrSalaryPostingChain",
+      "test": "testIdempotentSecondApproveDoesNotDuplicate",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0031",
+      "className": "app.erp.hr.service.TestErpHrSalaryPostingChain",
+      "test": "testPartialFailureKeepsPostedFalseAlertsAndPaymentUnblocked",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0031",
+      "className": "app.erp.hr.service.TestErpHrSalaryPostingChain",
+      "test": "testApprovePostsAccrualChainBalancedAndPaymentZeroRegression",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0031",
+      "className": "app.erp.hr.service.TestErpHrSalaryPostingChain",
+      "test": "testUnsubmittedAndRejectedDoNotPost",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0031",
+      "className": "app.erp.hr.service.TestErpHrSalaryPostingChain",
+      "test": "testReverseApproveReApproveDedupAndCatchUp",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0032",
+      "className": "app.erp.hr.service.TestErpHrSalaryWorkflowApproval",
+      "test": "testSubmitAgreeAllThenApproved",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0032",
+      "className": "app.erp.hr.service.TestErpHrSalaryWorkflowApproval",
+      "test": "testResubmitAfterRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0032",
+      "className": "app.erp.hr.service.TestErpHrSalaryWorkflowApproval",
+      "test": "testRejectAtFinanceReviewThenRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0033",
+      "className": "app.erp.hr.service.TestErpHrShiftScheduling",
+      "test": "testLeaveApprovedMarksAbsentAndCancelReverts",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0033",
+      "className": "app.erp.hr.service.TestErpHrShiftScheduling",
+      "test": "testSwapApproveSwapsShiftsBetweenAssignments",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0033",
+      "className": "app.erp.hr.service.TestErpHrShiftScheduling",
+      "test": "testCalcAttendanceAbsentByNoClockIn",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0033",
+      "className": "app.erp.hr.service.TestErpHrShiftScheduling",
+      "test": "testSwapIllegalTransitionRejects",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0033",
+      "className": "app.erp.hr.service.TestErpHrShiftScheduling",
+      "test": "testRotationGenerateStaggerAndRegenerate",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0033",
+      "className": "app.erp.hr.service.TestErpHrShiftScheduling",
+      "test": "testRotationInvalidPatternThrows",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0033",
+      "className": "app.erp.hr.service.TestErpHrShiftScheduling",
+      "test": "testCalcAttendanceOnTimeNoLateNoEarlyLeave",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0033",
+      "className": "app.erp.hr.service.TestErpHrShiftScheduling",
+      "test": "testAssignBatchCreatesForEveryEmployeeEveryDay",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0033",
+      "className": "app.erp.hr.service.TestErpHrShiftScheduling",
+      "test": "testAssignSingleEnforcesOneEmployeeOneDayOneShift",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0033",
+      "className": "app.erp.hr.service.TestErpHrShiftScheduling",
+      "test": "testCalcAttendanceCrossDayNightShiftEarlyLeave",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0033",
+      "className": "app.erp.hr.service.TestErpHrShiftScheduling",
+      "test": "testConcurrentAssignSameEmployeeDayNoDuplicate",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0033",
+      "className": "app.erp.hr.service.TestErpHrShiftScheduling",
+      "test": "testCalcAttendanceCrossDayNightShift",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0033",
+      "className": "app.erp.hr.service.TestErpHrShiftScheduling",
+      "test": "testCopyFromPeriodAlignsByDayOffset",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0033",
+      "className": "app.erp.hr.service.TestErpHrShiftScheduling",
+      "test": "testCalcAttendanceLateAndEarlyLeave",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0034",
+      "className": "app.erp.hr.service.TestErpHrSurveyCrudSmoke",
+      "test": "testQueryHead",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0034",
+      "className": "app.erp.hr.service.TestErpHrSurveyCrudSmoke",
+      "test": "testUpdateHead",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0034",
+      "className": "app.erp.hr.service.TestErpHrSurveyCrudSmoke",
+      "test": "testLineRelation",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0034",
+      "className": "app.erp.hr.service.TestErpHrSurveyCrudSmoke",
+      "test": "testCreateHead",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0034",
+      "className": "app.erp.hr.service.TestErpHrSurveyCrudSmoke",
+      "test": "testDeleteHead",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0035",
+      "className": "app.erp.hr.service.TestErpHrSurveyLifecycle",
+      "test": "testSubmitToNonOpenSurveyRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0035",
+      "className": "app.erp.hr.service.TestErpHrSurveyLifecycle",
+      "test": "testAnonymousSubmitAndDuplicateRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0035",
+      "className": "app.erp.hr.service.TestErpHrSurveyLifecycle",
+      "test": "testNamedSubmitAndDuplicateRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0035",
+      "className": "app.erp.hr.service.TestErpHrSurveyLifecycle",
+      "test": "testGraphQLSmokePublishSubmitCloseDashboardArchive",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0035",
+      "className": "app.erp.hr.service.TestErpHrSurveyLifecycle",
+      "test": "testArchiveStateMachine",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0035",
+      "className": "app.erp.hr.service.TestErpHrSurveyLifecycle",
+      "test": "testCloseAggregatesMultiDepartmentWithEnpsBoundaries",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0035",
+      "className": "app.erp.hr.service.TestErpHrSurveyLifecycle",
+      "test": "testSurveyDashboardStructureAndTrend",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0035",
+      "className": "app.erp.hr.service.TestErpHrSurveyLifecycle",
+      "test": "testPublishValidationsAndTransition",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0035",
+      "className": "app.erp.hr.service.TestErpHrSurveyLifecycle",
+      "test": "testPublishedSurveyEditGuard",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0036",
+      "className": "app.erp.hr.service.TestErpHrTimesheetFamily",
+      "test": "testLineSaveDailyHoursExceededAndBoundary",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0036",
+      "className": "app.erp.hr.service.TestErpHrTimesheetFamily",
+      "test": "testApproveFromSubmittedSetsAuditFields",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0036",
+      "className": "app.erp.hr.service.TestErpHrTimesheetFamily",
+      "test": "testRejectReasonRequiredAndResubmitChain",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0036",
+      "className": "app.erp.hr.service.TestErpHrTimesheetFamily",
+      "test": "testTotalHoursRecomputedAfterLineChanges",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0036",
+      "className": "app.erp.hr.service.TestErpHrTimesheetFamily",
+      "test": "testIllegalTransitionsRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0036",
+      "className": "app.erp.hr.service.TestErpHrTimesheetFamily",
+      "test": "testGraphQLSmokeSubmitRejectApprove",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0036",
+      "className": "app.erp.hr.service.TestErpHrTimesheetFamily",
+      "test": "testDailyHoursExceededCrossTimesheetScope",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0036",
+      "className": "app.erp.hr.service.TestErpHrTimesheetFamily",
+      "test": "testLineUpdateDailyHoursExceededRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0037",
+      "className": "app.erp.hr.service.competency.TestAssessmentAggregator",
+      "test": "testResultClampedToLevelRange",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0037",
+      "className": "app.erp.hr.service.competency.TestAssessmentAggregator",
+      "test": "testOnlyManagerWeightedToSelf",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0037",
+      "className": "app.erp.hr.service.competency.TestAssessmentAggregator",
+      "test": "testAggregateWithLoaderInjectable",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0037",
+      "className": "app.erp.hr.service.competency.TestAssessmentAggregator",
+      "test": "testAllMissingThrows",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0037",
+      "className": "app.erp.hr.service.competency.TestAssessmentAggregator",
+      "test": "testMissingTypeReNormalization",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0037",
+      "className": "app.erp.hr.service.competency.TestAssessmentAggregator",
+      "test": "testNon360SingleSourceAverages",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0037",
+      "className": "app.erp.hr.service.competency.TestAssessmentAggregator",
+      "test": "testFull360WeightedAverage",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0038",
+      "className": "app.erp.hr.service.competency.TestGapAnalysisCalculator",
+      "test": "testCalculateMissingActualTreatedAsZero",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0038",
+      "className": "app.erp.hr.service.competency.TestGapAnalysisCalculator",
+      "test": "testCalculateMultipleCompetencies",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0038",
+      "className": "app.erp.hr.service.competency.TestGapAnalysisCalculator",
+      "test": "testSeverityMappingAllLevels",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0038",
+      "className": "app.erp.hr.service.competency.TestGapAnalysisCalculator",
+      "test": "testCalculateProducesAllGapFields",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0038",
+      "className": "app.erp.hr.service.competency.TestGapAnalysisCalculator",
+      "test": "testCalculateEmptyRoleCompetencies",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0039",
+      "className": "app.erp.hr.service.entity.TestErpHrSalarySimulationFieldReader",
+      "test": "testReadSalaryFieldCoversAllItemCodes",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0039",
+      "className": "app.erp.hr.service.entity.TestErpHrSalarySimulationFieldReader",
+      "test": "testReadSalaryFieldNullSafe",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0040",
+      "className": "app.erp.hr.service.job.TestErpHrContractExpiry",
+      "test": "testExpireOverdueContractsAdvancesStatus",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0040",
+      "className": "app.erp.hr.service.job.TestErpHrContractExpiry",
+      "test": "testJobCronEmptySkipsExecution",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0040",
+      "className": "app.erp.hr.service.job.TestErpHrContractExpiry",
+      "test": "testExecuteIsNoArgPublicMethod",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0040",
+      "className": "app.erp.hr.service.job.TestErpHrContractExpiry",
+      "test": "testRenewRejectsTerminatedContract",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0040",
+      "className": "app.erp.hr.service.job.TestErpHrContractExpiry",
+      "test": "testScanExpiringContractsHitsWithinWindow",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0040",
+      "className": "app.erp.hr.service.job.TestErpHrContractExpiry",
+      "test": "testJobCronConfiguredTriggersBothSteps",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0040",
+      "className": "app.erp.hr.service.job.TestErpHrContractExpiry",
+      "test": "testRenewFromExpiredToActive",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0041",
+      "className": "app.erp.hr.service.job.TestErpHrLeaveApproverTimeoutJob",
+      "test": "testCronEmptySkipsScan",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0041",
+      "className": "app.erp.hr.service.job.TestErpHrLeaveApproverTimeoutJob",
+      "test": "testFallbackToDepartmentManagerWhenNoSuperior",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0041",
+      "className": "app.erp.hr.service.job.TestErpHrLeaveApproverTimeoutJob",
+      "test": "testJobEnabledConfigBinding",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0041",
+      "className": "app.erp.hr.service.job.TestErpHrLeaveApproverTimeoutJob",
+      "test": "testSkipWhenNoSuperiorAndNoManager",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0041",
+      "className": "app.erp.hr.service.job.TestErpHrLeaveApproverTimeoutJob",
+      "test": "testNotTimeoutLeaveUntouched",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0041",
+      "className": "app.erp.hr.service.job.TestErpHrLeaveApproverTimeoutJob",
+      "test": "testIdempotentSkipWhenApproverAlreadyTarget",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0041",
+      "className": "app.erp.hr.service.job.TestErpHrLeaveApproverTimeoutJob",
+      "test": "testTimeoutLeaveEscalatesToSuperiorAndNotifies",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0042",
+      "className": "app.erp.hr.service.payroll.TestErpHrPayrollSummaryAndTaxData",
+      "test": "testFindPayrollSummaryAggregatesYearMonth",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0042",
+      "className": "app.erp.hr.service.payroll.TestErpHrPayrollSummaryAndTaxData",
+      "test": "testQueryCumulativeTaxDataSkipsVoidAndPicksLatestMonth",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0043",
+      "className": "app.erp.hr.service.payroll.TestIncomeTaxCalculator",
+      "test": "parseCumulativeData_corruptJson_throwsErrorCodeNotSilentReset",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0043",
+      "className": "app.erp.hr.service.payroll.TestIncomeTaxCalculator",
+      "test": "resolveBracket_boundaryAtMaxLimit_hitsSixthBracketUpperBound",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0043",
+      "className": "app.erp.hr.service.payroll.TestIncomeTaxCalculator",
+      "test": "resolveBracket_justAboveMaxLimit_hitsLastBracket",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0043",
+      "className": "app.erp.hr.service.payroll.TestIncomeTaxCalculator",
+      "test": "resolveBracket_highIncomeAboveMaxLimit_hitsLastBracketNotNpe",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0043",
+      "className": "app.erp.hr.service.payroll.TestIncomeTaxCalculator",
+      "test": "resolveBracket_withinMaxLimit_hitsSixthBracket",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0043",
+      "className": "app.erp.hr.service.payroll.TestIncomeTaxCalculator",
+      "test": "parseCumulativeData_validJson_parsesNormally",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0043",
+      "className": "app.erp.hr.service.payroll.TestIncomeTaxCalculator",
+      "test": "parseCumulativeData_nullOrEmpty_returnsEmptyMap",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0044",
+      "className": "app.erp.hr.service.posting.TestHrPostingFaultInjection",
+      "test": "testSalaryPostingFailureReturnsFalseAndAlerts",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0044",
+      "className": "app.erp.hr.service.posting.TestHrPostingFaultInjection",
+      "test": "testPostingFailureDispatchesAlert",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0045",
+      "className": "app.erp.hr.service.processor.TestErpHrSalarySimulationProcessorFieldReader",
+      "test": "testProcessorReadSalaryFieldCoversDerivedItems",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0046",
+      "className": "app.erp.hr.service.report.TestErpHrPayrollReportReadPathMasking",
+      "test": "unauthorizedRoleSeesNullNoAudit",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0046",
+      "className": "app.erp.hr.service.report.TestErpHrPayrollReportReadPathMasking",
+      "test": "authorizedSalaryApproverSeesPlaintextAndAuditWritten",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0046",
+      "className": "app.erp.hr.service.report.TestErpHrPayrollReportReadPathMasking",
+      "test": "noContextFailClosedNullNoAudit",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0047",
+      "className": "app.erp.hr.service.report.TestErpHrReportRendering",
+      "test": "testEmployeeNetBalanceReportDownloadXlsxAndPdf",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0047",
+      "className": "app.erp.hr.service.report.TestErpHrReportRendering",
+      "test": "testPayrollSimulationComparisonNullSimulationIdNoError",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0047",
+      "className": "app.erp.hr.service.report.TestErpHrReportRendering",
+      "test": "testEmployeeNetBalanceDataset",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0047",
+      "className": "app.erp.hr.service.report.TestErpHrReportRendering",
+      "test": "testEmployeeNetBalanceEmptyDatasetNoError",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0047",
+      "className": "app.erp.hr.service.report.TestErpHrReportRendering",
+      "test": "testEmployeeNetBalanceDatasetEmployeeAdvanceOnly",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0047",
+      "className": "app.erp.hr.service.report.TestErpHrReportRendering",
+      "test": "testPathInjectionRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0047",
+      "className": "app.erp.hr.service.report.TestErpHrReportRendering",
+      "test": "testPayrollSimulationComparisonEmptyDatasetNoError",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0047",
+      "className": "app.erp.hr.service.report.TestErpHrReportRendering",
+      "test": "testPayrollSimulationComparisonDataset",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0047",
+      "className": "app.erp.hr.service.report.TestErpHrReportRendering",
+      "test": "testPayrollSimulationComparisonReportDownloadXlsxAndPdf",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0047",
+      "className": "app.erp.hr.service.report.TestErpHrReportRendering",
+      "test": "testPayrollSimulationComparisonDeptSubtotal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0047",
+      "className": "app.erp.hr.service.report.TestErpHrReportRendering",
+      "test": "testEmployeeNetBalanceReportRenderHtml",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0047",
+      "className": "app.erp.hr.service.report.TestErpHrReportRendering",
+      "test": "testEmployeeNetBalanceExcludesNonEmployeeItems",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0047",
+      "className": "app.erp.hr.service.report.TestErpHrReportRendering",
+      "test": "testPayrollSimulationComparisonReportRenderHtml",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0048",
+      "className": "app.erp.hr.service.statemachine.TestErpHrEmployeeStateMachineMatrix",
+      "test": "testTransitionsEmptyDegenerateAxis",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0048",
+      "className": "app.erp.hr.service.statemachine.TestErpHrEmployeeStateMachineMatrix",
+      "test": "testNonTransferableStatuses",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0048",
+      "className": "app.erp.hr.service.statemachine.TestErpHrEmployeeStateMachineMatrix",
+      "test": "testIsTransferableActiveOrProbationOnly",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0048",
+      "className": "app.erp.hr.service.statemachine.TestErpHrEmployeeStateMachineMatrix",
+      "test": "testInitialStatusesAlignedWithOwnerDocSection1",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0048",
+      "className": "app.erp.hr.service.statemachine.TestErpHrEmployeeStateMachineMatrix",
+      "test": "testNonTerminalStatusesNotInTerminalSet",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0048",
+      "className": "app.erp.hr.service.statemachine.TestErpHrEmployeeStateMachineMatrix",
+      "test": "testTerminalStatusesAreDeadButBusinessTerminal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0048",
+      "className": "app.erp.hr.service.statemachine.TestErpHrEmployeeStateMachineMatrix",
+      "test": "testTerminalStatusesAlignedWithOwnerDocSection3",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0049",
+      "className": "app.erp.hr.service.statemachine.TestErpHrEmploymentContractStateMachineMatrix",
+      "test": "testTerminalOutgoingEdgeSemantics",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0049",
+      "className": "app.erp.hr.service.statemachine.TestErpHrEmploymentContractStateMachineMatrix",
+      "test": "testNoDuplicateOrConflictingEdges",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0049",
+      "className": "app.erp.hr.service.statemachine.TestErpHrEmploymentContractStateMachineMatrix",
+      "test": "testTerminateAllowsOnlyActive",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0049",
+      "className": "app.erp.hr.service.statemachine.TestErpHrEmploymentContractStateMachineMatrix",
+      "test": "testTargetStatusMethods",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0049",
+      "className": "app.erp.hr.service.statemachine.TestErpHrEmploymentContractStateMachineMatrix",
+      "test": "testExpireAllowsOnlyActive",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0049",
+      "className": "app.erp.hr.service.statemachine.TestErpHrEmploymentContractStateMachineMatrix",
+      "test": "testTerminalAndInitialSets",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0049",
+      "className": "app.erp.hr.service.statemachine.TestErpHrEmploymentContractStateMachineMatrix",
+      "test": "testTransitionsMetadataConsistentWithExplicitMethods",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0049",
+      "className": "app.erp.hr.service.statemachine.TestErpHrEmploymentContractStateMachineMatrix",
+      "test": "testReachabilityFromInitial",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0049",
+      "className": "app.erp.hr.service.statemachine.TestErpHrEmploymentContractStateMachineMatrix",
+      "test": "testRenewLegalForActiveOrExpired",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0049",
+      "className": "app.erp.hr.service.statemachine.TestErpHrEmploymentContractStateMachineMatrix",
+      "test": "testSuspendedIsDeadStatusNotInMatrix",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0050",
+      "className": "app.erp.hr.service.statemachine.TestErpHrLeaveRequestStateMachineBaselineIoC",
+      "test": "testBaselineBeanResolvedFromRealContainer",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0050",
+      "className": "app.erp.hr.service.statemachine.TestErpHrLeaveRequestStateMachineBaselineIoC",
+      "test": "testBaselineOtherActionsMatchMatrix",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0050",
+      "className": "app.erp.hr.service.statemachine.TestErpHrLeaveRequestStateMachineBaselineIoC",
+      "test": "testBaselineCancelIsSingleSourceApproved",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0051",
+      "className": "app.erp.hr.service.statemachine.TestErpHrLeaveRequestStateMachineDeltaOverride",
+      "test": "testDeltaOverriddenEdgeDiffersFromBaseline",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0051",
+      "className": "app.erp.hr.service.statemachine.TestErpHrLeaveRequestStateMachineDeltaOverride",
+      "test": "testNonOverriddenActionsInheritBaseline",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0051",
+      "className": "app.erp.hr.service.statemachine.TestErpHrLeaveRequestStateMachineDeltaOverride",
+      "test": "testDeltaBeanResolvedFromRealContainer",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0052",
+      "className": "app.erp.hr.service.statemachine.TestErpHrLeaveRequestStateMachineMatrix",
+      "test": "testNoDuplicateOrConflictingEdges",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0052",
+      "className": "app.erp.hr.service.statemachine.TestErpHrLeaveRequestStateMachineMatrix",
+      "test": "testTargetStatusMethods",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0052",
+      "className": "app.erp.hr.service.statemachine.TestErpHrLeaveRequestStateMachineMatrix",
+      "test": "testExplicitActionGuards",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0052",
+      "className": "app.erp.hr.service.statemachine.TestErpHrLeaveRequestStateMachineMatrix",
+      "test": "testTerminalAndInitialSets",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0052",
+      "className": "app.erp.hr.service.statemachine.TestErpHrLeaveRequestStateMachineMatrix",
+      "test": "testTransitionsMetadataConsistentWithExplicitMethods",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0052",
+      "className": "app.erp.hr.service.statemachine.TestErpHrLeaveRequestStateMachineMatrix",
+      "test": "testReachabilityFromInitial",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0052",
+      "className": "app.erp.hr.service.statemachine.TestErpHrLeaveRequestStateMachineMatrix",
+      "test": "testCancelSingleSourceApproved",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0052",
+      "className": "app.erp.hr.service.statemachine.TestErpHrLeaveRequestStateMachineMatrix",
+      "test": "testPureTerminalStatusesHaveNoOutgoingEdges",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0053",
+      "className": "app.erp.hr.service.statemachine.TestErpHrSalaryApprovalStateMachineMatrix",
+      "test": "testNoDuplicateOrConflictingEdges",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0053",
+      "className": "app.erp.hr.service.statemachine.TestErpHrSalaryApprovalStateMachineMatrix",
+      "test": "testTargetStatusMethods",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0053",
+      "className": "app.erp.hr.service.statemachine.TestErpHrSalaryApprovalStateMachineMatrix",
+      "test": "testExplicitActionGuards",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0053",
+      "className": "app.erp.hr.service.statemachine.TestErpHrSalaryApprovalStateMachineMatrix",
+      "test": "testTerminalAndInitialSets",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0053",
+      "className": "app.erp.hr.service.statemachine.TestErpHrSalaryApprovalStateMachineMatrix",
+      "test": "testTransitionsMetadataConsistentWithExplicitMethods",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0053",
+      "className": "app.erp.hr.service.statemachine.TestErpHrSalaryApprovalStateMachineMatrix",
+      "test": "testSubmitAllowsNull",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0053",
+      "className": "app.erp.hr.service.statemachine.TestErpHrSalaryApprovalStateMachineMatrix",
+      "test": "testRejectedResubmittableSingleEdge",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0053",
+      "className": "app.erp.hr.service.statemachine.TestErpHrSalaryApprovalStateMachineMatrix",
+      "test": "testReachabilityFromInitial",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0053",
+      "className": "app.erp.hr.service.statemachine.TestErpHrSalaryApprovalStateMachineMatrix",
+      "test": "testMarkPaidCrossGuardOnlyApproved",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0053",
+      "className": "app.erp.hr.service.statemachine.TestErpHrSalaryApprovalStateMachineMatrix",
+      "test": "testTerminalReversibleOnlyViaReverseApprove",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0053",
+      "className": "app.erp.hr.service.statemachine.TestErpHrSalaryApprovalStateMachineMatrix",
+      "test": "testNullIllegalForOtherActions",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0054",
+      "className": "app.erp.hr.service.statemachine.TestErpHrSalaryPaymentStateMachineMatrix",
+      "test": "testNoDuplicateOrConflictingEdges",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0054",
+      "className": "app.erp.hr.service.statemachine.TestErpHrSalaryPaymentStateMachineMatrix",
+      "test": "testTerminalAndInitialSets",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0054",
+      "className": "app.erp.hr.service.statemachine.TestErpHrSalaryPaymentStateMachineMatrix",
+      "test": "testTransitionsMetadataConsistentWithExplicitMethods",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0054",
+      "className": "app.erp.hr.service.statemachine.TestErpHrSalaryPaymentStateMachineMatrix",
+      "test": "testVoidSingleSourcePending",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0054",
+      "className": "app.erp.hr.service.statemachine.TestErpHrSalaryPaymentStateMachineMatrix",
+      "test": "testReachabilityFromInitial",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0054",
+      "className": "app.erp.hr.service.statemachine.TestErpHrSalaryPaymentStateMachineMatrix",
+      "test": "testTerminalStatusesHaveNoOutgoingEdges",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0054",
+      "className": "app.erp.hr.service.statemachine.TestErpHrSalaryPaymentStateMachineMatrix",
+      "test": "testMarkPaidSingleSourcePending",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0055",
+      "className": "app.erp.hr.service.statemachine.TestErpHrTimesheetStateMachineMatrix",
+      "test": "testSubmitLegalForDraftOrRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0055",
+      "className": "app.erp.hr.service.statemachine.TestErpHrTimesheetStateMachineMatrix",
+      "test": "testRejectAllowsOnlySubmitted",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0055",
+      "className": "app.erp.hr.service.statemachine.TestErpHrTimesheetStateMachineMatrix",
+      "test": "testNoDuplicateOrConflictingEdges",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0055",
+      "className": "app.erp.hr.service.statemachine.TestErpHrTimesheetStateMachineMatrix",
+      "test": "testTargetStatusMethods",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0055",
+      "className": "app.erp.hr.service.statemachine.TestErpHrTimesheetStateMachineMatrix",
+      "test": "testTerminalAndInitialSets",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0055",
+      "className": "app.erp.hr.service.statemachine.TestErpHrTimesheetStateMachineMatrix",
+      "test": "testApproveAllowsOnlySubmitted",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0055",
+      "className": "app.erp.hr.service.statemachine.TestErpHrTimesheetStateMachineMatrix",
+      "test": "testTransitionsMetadataConsistentWithExplicitMethods",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0055",
+      "className": "app.erp.hr.service.statemachine.TestErpHrTimesheetStateMachineMatrix",
+      "test": "testNoCancelEdgeDictHasNoCancelledValue",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0055",
+      "className": "app.erp.hr.service.statemachine.TestErpHrTimesheetStateMachineMatrix",
+      "test": "testReachabilityFromInitial",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0055",
+      "className": "app.erp.hr.service.statemachine.TestErpHrTimesheetStateMachineMatrix",
+      "test": "testApprovedStrictTerminalNoOutgoingEdges",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0055",
+      "className": "app.erp.hr.service.statemachine.TestErpHrTimesheetStateMachineMatrix",
+      "test": "testRejectedIsRecoverableTerminalWithResubmitEdge",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-HR-0056",
+      "className": "app.erp.hr.service.statemachine.TestErpStateMachineGuardTable",
+      "test": "generateGuardTable",
+      "status": "passed"
+    }
+  ],
+  "unmapped": []
+}

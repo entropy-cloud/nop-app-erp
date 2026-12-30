@@ -1,0 +1,5567 @@
+{
+  "tcResults": [
+    {
+      "tc": "TC-FIN-0056",
+      "className": "app.erp.common.org.TestErpOrgIsolation",
+      "test": "testReadIsolationFiltersOtherOrg",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0056",
+      "className": "app.erp.common.org.TestErpOrgIsolation",
+      "test": "testWriteStampOverridesClientOrgId",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0057",
+      "className": "app.erp.common.org.TestErpOrgIsolationFailClosed",
+      "test": "testFailClosedThrowsOnResolveFailure",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0057",
+      "className": "app.erp.common.org.TestErpOrgIsolationFailClosed",
+      "test": "testDefaultFailOpenReturnsFalseOnResolveFailure",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0058",
+      "className": "app.erp.fin.service.TestClockRolloverFinance",
+      "test": "testPostingResolvesPeriodAtMonthEndAndNextMonthStart",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0059",
+      "className": "app.erp.fin.service.TestErpFinAging",
+      "test": "testAgingBucketsByInvoiceDate",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0059",
+      "className": "app.erp.fin.service.TestErpFinAging",
+      "test": "testAgingBaseSwitchToDueDate",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0059",
+      "className": "app.erp.fin.service.TestErpFinAging",
+      "test": "testDueDateNullFallsBackToInvoiceDate",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0060",
+      "className": "app.erp.fin.service.TestErpFinVoucherTemplateCrudSmoke",
+      "test": "testQueryHead",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0060",
+      "className": "app.erp.fin.service.TestErpFinVoucherTemplateCrudSmoke",
+      "test": "testUpdateHead",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0060",
+      "className": "app.erp.fin.service.TestErpFinVoucherTemplateCrudSmoke",
+      "test": "testLineRelation",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0060",
+      "className": "app.erp.fin.service.TestErpFinVoucherTemplateCrudSmoke",
+      "test": "testCreateHead",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0060",
+      "className": "app.erp.fin.service.TestErpFinVoucherTemplateCrudSmoke",
+      "test": "testDeleteHead",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0061",
+      "className": "app.erp.fin.service.TestThreadLocalFrozenClockParallel",
+      "test": "clearRestoresSystemDateForCurrentThread",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0061",
+      "className": "app.erp.fin.service.TestThreadLocalFrozenClockParallel",
+      "test": "twoThreadsFrozenToDifferentDatesDoNotContaminate",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0062",
+      "className": "app.erp.fin.service.bankrecon.TestErpFinBankReconAutoReverseJob",
+      "test": "testNonPostedReconsExcludedFromScan",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0062",
+      "className": "app.erp.fin.service.bankrecon.TestErpFinBankReconAutoReverseJob",
+      "test": "testConfigDisabledSkips",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0062",
+      "className": "app.erp.fin.service.bankrecon.TestErpFinBankReconAutoReverseJob",
+      "test": "testCurrentMonthReconNotReversed",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0062",
+      "className": "app.erp.fin.service.bankrecon.TestErpFinBankReconAutoReverseJob",
+      "test": "testClosedPeriodCandidateFailureIsolation",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0062",
+      "className": "app.erp.fin.service.bankrecon.TestErpFinBankReconAutoReverseJob",
+      "test": "testCrossPeriodPostedReconAutoReversed",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0063",
+      "className": "app.erp.fin.service.bankrecon.TestErpFinBankReconciliation",
+      "test": "testPostNoAdjustmentVoucherWhenNoUnrecorded",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0063",
+      "className": "app.erp.fin.service.bankrecon.TestErpFinBankReconciliation",
+      "test": "testGenerateUnbalancedRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0063",
+      "className": "app.erp.fin.service.bankrecon.TestErpFinBankReconciliation",
+      "test": "testPostGeneratesAdjustmentVoucherAndReverse",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0063",
+      "className": "app.erp.fin.service.bankrecon.TestErpFinBankReconciliation",
+      "test": "testGenerateBalancedNoUnrecorded",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0063",
+      "className": "app.erp.fin.service.bankrecon.TestErpFinBankReconciliation",
+      "test": "testPeriodClosedRejectsGenerate",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0064",
+      "className": "app.erp.fin.service.bankrecon.TestErpFinBankReconciliationEndToEnd",
+      "test": "testEndToEnd",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0065",
+      "className": "app.erp.fin.service.bankrecon.TestErpFinBankStatementCounterpartyMatch",
+      "test": "testCounterpartyNameMismatchExcludesSingleCandidate",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0065",
+      "className": "app.erp.fin.service.bankrecon.TestErpFinBankStatementCounterpartyMatch",
+      "test": "testCounterpartyNullNoFilterPassthrough",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0065",
+      "className": "app.erp.fin.service.bankrecon.TestErpFinBankStatementCounterpartyMatch",
+      "test": "testCounterpartyNameNarrowsMultipleCandidatesToUnique",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0065",
+      "className": "app.erp.fin.service.bankrecon.TestErpFinBankStatementCounterpartyMatch",
+      "test": "testCounterpartyFilterAcrossStatements",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0066",
+      "className": "app.erp.fin.service.bankrecon.TestErpFinBankStatementImport",
+      "test": "testStrictRefNoMissingRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0066",
+      "className": "app.erp.fin.service.bankrecon.TestErpFinBankStatementImport",
+      "test": "testImportCounterpartyNullsPassthrough",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0066",
+      "className": "app.erp.fin.service.bankrecon.TestErpFinBankStatementImport",
+      "test": "testImportPersistsCounterpartyFields",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0066",
+      "className": "app.erp.fin.service.bankrecon.TestErpFinBankStatementImport",
+      "test": "testImportHappyPath",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0066",
+      "className": "app.erp.fin.service.bankrecon.TestErpFinBankStatementImport",
+      "test": "testImportDistinctStatementsNoCrossAccountDuplicate",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0066",
+      "className": "app.erp.fin.service.bankrecon.TestErpFinBankStatementImport",
+      "test": "testNonBankAccountRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0066",
+      "className": "app.erp.fin.service.bankrecon.TestErpFinBankStatementImport",
+      "test": "testCompositeKeyDedupWhenNoRefNo",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0066",
+      "className": "app.erp.fin.service.bankrecon.TestErpFinBankStatementImport",
+      "test": "testDuplicateByRefNoRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0067",
+      "className": "app.erp.fin.service.bankrecon.TestErpFinBankStatementMatch",
+      "test": "testManualMatchRejectsAlreadyMatched",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0067",
+      "className": "app.erp.fin.service.bankrecon.TestErpFinBankStatementMatch",
+      "test": "testMatchedLineIdOccupiedExcludedFromLaterCandidates",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0067",
+      "className": "app.erp.fin.service.bankrecon.TestErpFinBankStatementMatch",
+      "test": "testDirectionOppositeRequired",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0067",
+      "className": "app.erp.fin.service.bankrecon.TestErpFinBankStatementMatch",
+      "test": "testNoCandidateUnmatched",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0067",
+      "className": "app.erp.fin.service.bankrecon.TestErpFinBankStatementMatch",
+      "test": "testManualMatchMarksManualMatched",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0067",
+      "className": "app.erp.fin.service.bankrecon.TestErpFinBankStatementMatch",
+      "test": "testUniqueCandidateMatched",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0067",
+      "className": "app.erp.fin.service.bankrecon.TestErpFinBankStatementMatch",
+      "test": "testMultipleCandidatesStayUnmatched",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0068",
+      "className": "app.erp.fin.service.budget.TestErpFinBudgetResolutionAndCheckChain",
+      "test": "testCommitVoucherResolvesOrgSchemaCurrencyTriple",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0068",
+      "className": "app.erp.fin.service.budget.TestErpFinBudgetResolutionAndCheckChain",
+      "test": "testHardCheckThenActChainSecondBillBlocked",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0069",
+      "className": "app.erp.fin.service.budget.TestErpFinP39BudgetProofs",
+      "test": "testMatchAnyHitsCcBudgetLineWhenCallerHasNoCc",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0069",
+      "className": "app.erp.fin.service.budget.TestErpFinP39BudgetProofs",
+      "test": "testPeriodNullWarnModeSkipsWithLog",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0069",
+      "className": "app.erp.fin.service.budget.TestErpFinP39BudgetProofs",
+      "test": "testPeriodNullHardModeRejects",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0070",
+      "className": "app.erp.fin.service.budget.property.PropertyErpFinBudgetCommitmentRelease",
+      "test": "goldenCrossCheckMatchesBudgetMdSemantics",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0070",
+      "className": "app.erp.fin.service.budget.property.PropertyErpFinBudgetCommitmentRelease",
+      "test": "tautologySelfCheck_availableSignMutationIsDetected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0070",
+      "className": "app.erp.fin.service.budget.property.PropertyErpFinBudgetCommitmentRelease",
+      "test": "tautologySelfCheck_commitMutationIsDetected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0070",
+      "className": "app.erp.fin.service.budget.property.PropertyErpFinBudgetCommitmentRelease",
+      "test": "availableStaysNonNegativeUnderValidSequences",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0070",
+      "className": "app.erp.fin.service.budget.property.PropertyErpFinBudgetCommitmentRelease",
+      "test": "commitmentChannelAlwaysMatchesUnreversedCommitments",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0071",
+      "className": "app.erp.fin.service.classify.TestErpFinApDocRuleClassifierDeterminism",
+      "test": "testSameInputClassifiedDeterministically",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0071",
+      "className": "app.erp.fin.service.classify.TestErpFinApDocRuleClassifierDeterminism",
+      "test": "testSupplierPriorityPreservedUnderOrdering",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0071",
+      "className": "app.erp.fin.service.classify.TestErpFinApDocRuleClassifierDeterminism",
+      "test": "testPartnerCandidatesTruncationWarns",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0071",
+      "className": "app.erp.fin.service.classify.TestErpFinApDocRuleClassifierDeterminism",
+      "test": "testNullParseElementsProduceNoPhantomValues",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0072",
+      "className": "app.erp.fin.service.dashboard.TestErpFinDashboard",
+      "test": "testCashFlowAlertDisabledByDefault",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0072",
+      "className": "app.erp.fin.service.dashboard.TestErpFinDashboard",
+      "test": "testTrendMonthlySeries",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0072",
+      "className": "app.erp.fin.service.dashboard.TestErpFinDashboard",
+      "test": "testKpiEmptyDatasetReturnsZeros",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0072",
+      "className": "app.erp.fin.service.dashboard.TestErpFinDashboard",
+      "test": "testKpiAggregationArithmetic",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0072",
+      "className": "app.erp.fin.service.dashboard.TestErpFinDashboard",
+      "test": "testCashFlowAlertTriggersWhenBelowThreshold",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0073",
+      "className": "app.erp.fin.service.entity.TestErpFinAnnualClose",
+      "test": "testReverseCloseReversesAnnualVoucherWhenNoNextYear",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0073",
+      "className": "app.erp.fin.service.entity.TestErpFinAnnualClose",
+      "test": "testBankFxRevaluationCrossPeriodCumulative",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0073",
+      "className": "app.erp.fin.service.entity.TestErpFinAnnualClose",
+      "test": "testBankFxRevaluationFunctionalAccountSkipped",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0073",
+      "className": "app.erp.fin.service.entity.TestErpFinAnnualClose",
+      "test": "testReverseCloseBlockedWhenNextYearExists",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0073",
+      "className": "app.erp.fin.service.entity.TestErpFinAnnualClose",
+      "test": "testAnnualCloseTransferProfitToRetainedEarnings",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0073",
+      "className": "app.erp.fin.service.entity.TestErpFinAnnualClose",
+      "test": "testBankFxRevaluationForeignAccount",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0073",
+      "className": "app.erp.fin.service.entity.TestErpFinAnnualClose",
+      "test": "testGenerateNextYearPeriodsIdempotentThrows",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0074",
+      "className": "app.erp.fin.service.entity.TestErpFinAuxiliaryReconGate",
+      "test": "testAuxiliaryReconMismatchBlocksAnnualClose",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0075",
+      "className": "app.erp.fin.service.entity.TestErpFinBadDebt",
+      "test": "testDanglingRecoveryApproveRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0075",
+      "className": "app.erp.fin.service.entity.TestErpFinBadDebt",
+      "test": "testNoActionWhenAllowanceSufficient",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0075",
+      "className": "app.erp.fin.service.entity.TestErpFinBadDebt",
+      "test": "testReverseWriteOffAfterRecoveryRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0075",
+      "className": "app.erp.fin.service.entity.TestErpFinBadDebt",
+      "test": "testWriteOffSetsStatusAndVoucherNoPL",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0075",
+      "className": "app.erp.fin.service.entity.TestErpFinBadDebt",
+      "test": "testRecoveryRestoresArApItem",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0075",
+      "className": "app.erp.fin.service.entity.TestErpFinBadDebt",
+      "test": "testReleaseWhenAllowanceExceedsRequired",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0075",
+      "className": "app.erp.fin.service.entity.TestErpFinBadDebt",
+      "test": "testProvisionExcludesNegativeAndWrittenOff",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0075",
+      "className": "app.erp.fin.service.entity.TestErpFinBadDebt",
+      "test": "testSettledItemSourceReverseRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0075",
+      "className": "app.erp.fin.service.entity.TestErpFinBadDebt",
+      "test": "testAgingBucketProvisionAndReserve",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0075",
+      "className": "app.erp.fin.service.entity.TestErpFinBadDebt",
+      "test": "testWriteOffWithEnlargedOpenRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0075",
+      "className": "app.erp.fin.service.entity.TestErpFinBadDebt",
+      "test": "testPeriodCloseAllowanceGateBlocksWhenShortfall",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0076",
+      "className": "app.erp.fin.service.entity.TestErpFinBadDebtProvisionReversal",
+      "test": "testGuardNoProvisionVoucherRejects",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0076",
+      "className": "app.erp.fin.service.entity.TestErpFinBadDebtProvisionReversal",
+      "test": "testReverseAllWhenMultipleVouchersAccumulated",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0076",
+      "className": "app.erp.fin.service.entity.TestErpFinBadDebtProvisionReversal",
+      "test": "testGuardPeriodFinalClosedRejects",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0076",
+      "className": "app.erp.fin.service.entity.TestErpFinBadDebtProvisionReversal",
+      "test": "testReverseMixedReserveAndRelease",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0076",
+      "className": "app.erp.fin.service.entity.TestErpFinBadDebtProvisionReversal",
+      "test": "testReverseSingleReserveVoucherReversesAndRollsBackAllowance",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0077",
+      "className": "app.erp.fin.service.entity.TestErpFinBadDebtReversal",
+      "test": "testRecoveryReverseApproveRedReversesVoucherAndArApItem",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0077",
+      "className": "app.erp.fin.service.entity.TestErpFinBadDebtReversal",
+      "test": "testWriteOffReverseApproveRedReversesVoucherAndArApItem",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0077",
+      "className": "app.erp.fin.service.entity.TestErpFinBadDebtReversal",
+      "test": "testGuardNotPostedRejects",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0078",
+      "className": "app.erp.fin.service.entity.TestErpFinBudgetCarryForward",
+      "test": "testRejectsWhenSourceFiscalYearNotFullyClosed",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0078",
+      "className": "app.erp.fin.service.entity.TestErpFinBudgetCarryForward",
+      "test": "testRemainingRatioRule",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0078",
+      "className": "app.erp.fin.service.entity.TestErpFinBudgetCarryForward",
+      "test": "testUsedFullRule",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0078",
+      "className": "app.erp.fin.service.entity.TestErpFinBudgetCarryForward",
+      "test": "testRemainingFullRule",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0078",
+      "className": "app.erp.fin.service.entity.TestErpFinBudgetCarryForward",
+      "test": "testNoneRule",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0079",
+      "className": "app.erp.fin.service.entity.TestErpFinBudgetCommitment",
+      "test": "testReleaseOnInvoiceApproveReversesCommitment",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0079",
+      "className": "app.erp.fin.service.entity.TestErpFinBudgetCommitment",
+      "test": "testMultiInvoiceFullReleaseProducesSingleReversal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0079",
+      "className": "app.erp.fin.service.entity.TestErpFinBudgetCommitment",
+      "test": "testReleaseOnCancelReversesCommitment",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0079",
+      "className": "app.erp.fin.service.entity.TestErpFinBudgetCommitment",
+      "test": "testCommitGeneratesCommitmentVoucher",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0079",
+      "className": "app.erp.fin.service.entity.TestErpFinBudgetCommitment",
+      "test": "testSalesCommitmentDispatchesSalesBillType",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0079",
+      "className": "app.erp.fin.service.entity.TestErpFinBudgetCommitment",
+      "test": "testDoubleReleaseThrowsGuard",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0080",
+      "className": "app.erp.fin.service.entity.TestErpFinBudgetEndToEnd",
+      "test": "testApproveGeneratesBudgetVoucher",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0080",
+      "className": "app.erp.fin.service.entity.TestErpFinBudgetEndToEnd",
+      "test": "testCancelReversesBudgetVoucher",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0080",
+      "className": "app.erp.fin.service.entity.TestErpFinBudgetEndToEnd",
+      "test": "testNoneControlPasses",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0080",
+      "className": "app.erp.fin.service.entity.TestErpFinBudgetEndToEnd",
+      "test": "testHardControlBlocked",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0080",
+      "className": "app.erp.fin.service.entity.TestErpFinBudgetEndToEnd",
+      "test": "testGetBudgetVsActualNoCommitmentDegeneratesToTwoTerm",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0080",
+      "className": "app.erp.fin.service.entity.TestErpFinBudgetEndToEnd",
+      "test": "testAvailableDeductsCommitmentSeparately",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0080",
+      "className": "app.erp.fin.service.entity.TestErpFinBudgetEndToEnd",
+      "test": "testWarnControlLogsAndPasses",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0080",
+      "className": "app.erp.fin.service.entity.TestErpFinBudgetEndToEnd",
+      "test": "testCommitmentZeroEquivalentAndReservationCountsAsActual",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0080",
+      "className": "app.erp.fin.service.entity.TestErpFinBudgetEndToEnd",
+      "test": "testGetBudgetVsActual",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0081",
+      "className": "app.erp.fin.service.entity.TestErpFinBudgetIsolation",
+      "test": "testBudgetVoucherExcludedFromProfitLossClosing",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0082",
+      "className": "app.erp.fin.service.entity.TestErpFinBudgetRollForward",
+      "test": "testFixedPercentageStrategy",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0082",
+      "className": "app.erp.fin.service.entity.TestErpFinBudgetRollForward",
+      "test": "testZeroBasedStrategy",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0082",
+      "className": "app.erp.fin.service.entity.TestErpFinBudgetRollForward",
+      "test": "testIncrementalStrategy",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0083",
+      "className": "app.erp.fin.service.entity.TestErpFinCashForecastRefresh",
+      "test": "testRefreshForecastAggregatesArApAndNotes",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0084",
+      "className": "app.erp.fin.service.entity.TestErpFinClosingMultiSchema",
+      "test": "testProfitLossClosePerSchemaIsolation",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0084",
+      "className": "app.erp.fin.service.entity.TestErpFinClosingMultiSchema",
+      "test": "testAnnualClosePopulatePerSchemaIndependent",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0085",
+      "className": "app.erp.fin.service.entity.TestErpFinDepreciationIntegration",
+      "test": "testDepreciationGateNonBlocking",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0086",
+      "className": "app.erp.fin.service.entity.TestErpFinEmployeeAdvanceApproval",
+      "test": "testRejectEmployeeInactive",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0086",
+      "className": "app.erp.fin.service.entity.TestErpFinEmployeeAdvanceApproval",
+      "test": "testRejectAmountNotPositive",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0086",
+      "className": "app.erp.fin.service.entity.TestErpFinEmployeeAdvanceApproval",
+      "test": "testSubmitApproveReverse",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0086",
+      "className": "app.erp.fin.service.entity.TestErpFinEmployeeAdvanceApproval",
+      "test": "testIllegalApproveFromUnsubmitted",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0086",
+      "className": "app.erp.fin.service.entity.TestErpFinEmployeeAdvanceApproval",
+      "test": "testRejectAndResubmit",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0086",
+      "className": "app.erp.fin.service.entity.TestErpFinEmployeeAdvanceApproval",
+      "test": "testCancel",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0086",
+      "className": "app.erp.fin.service.entity.TestErpFinEmployeeAdvanceApproval",
+      "test": "testRejectEmployeePartnerMissing",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0087",
+      "className": "app.erp.fin.service.entity.TestErpFinExchangeRevaluation",
+      "test": "testForeignReceivableGain",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0087",
+      "className": "app.erp.fin.service.entity.TestErpFinExchangeRevaluation",
+      "test": "testCrossPeriodRevaluationCumulativeBehavior",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0087",
+      "className": "app.erp.fin.service.entity.TestErpFinExchangeRevaluation",
+      "test": "testFunctionalItemNotRevalued",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0088",
+      "className": "app.erp.fin.service.entity.TestErpFinExpenseClaimApproval",
+      "test": "testRejectClaimantInactive",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0088",
+      "className": "app.erp.fin.service.entity.TestErpFinExpenseClaimApproval",
+      "test": "testSubmitWithdrawApproveReverse",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0088",
+      "className": "app.erp.fin.service.entity.TestErpFinExpenseClaimApproval",
+      "test": "testIllegalApproveFromUnsubmitted",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0088",
+      "className": "app.erp.fin.service.entity.TestErpFinExpenseClaimApproval",
+      "test": "testRejectAndResubmit",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0088",
+      "className": "app.erp.fin.service.entity.TestErpFinExpenseClaimApproval",
+      "test": "testRejectAmountMismatch",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0088",
+      "className": "app.erp.fin.service.entity.TestErpFinExpenseClaimApproval",
+      "test": "testCancel",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0088",
+      "className": "app.erp.fin.service.entity.TestErpFinExpenseClaimApproval",
+      "test": "testRejectLinesEmpty",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0088",
+      "className": "app.erp.fin.service.entity.TestErpFinExpenseClaimApproval",
+      "test": "testSoDCreatorCannotSelfApprove",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0088",
+      "className": "app.erp.fin.service.entity.TestErpFinExpenseClaimApproval",
+      "test": "testRejectClaimantPartnerMissing",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0089",
+      "className": "app.erp.fin.service.entity.TestErpFinIntercompanyMatchingAndElimination",
+      "test": "testEliminationOrgPerPair",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0089",
+      "className": "app.erp.fin.service.entity.TestErpFinIntercompanyMatchingAndElimination",
+      "test": "testRunMatchingIdentifiesDiffPairs",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0089",
+      "className": "app.erp.fin.service.entity.TestErpFinIntercompanyMatchingAndElimination",
+      "test": "testGenerateEliminationCandidatesProducesCandidates",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0089",
+      "className": "app.erp.fin.service.entity.TestErpFinIntercompanyMatchingAndElimination",
+      "test": "testRunMatchingIdentifiesMatchedPairs",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0089",
+      "className": "app.erp.fin.service.entity.TestErpFinIntercompanyMatchingAndElimination",
+      "test": "testRunMatchingIsIdempotent",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0089",
+      "className": "app.erp.fin.service.entity.TestErpFinIntercompanyMatchingAndElimination",
+      "test": "testPostEliminationGeneratesDraftVoucher",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0089",
+      "className": "app.erp.fin.service.entity.TestErpFinIntercompanyMatchingAndElimination",
+      "test": "testCheckDualSideConsistencyReturnsReport",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0089",
+      "className": "app.erp.fin.service.entity.TestErpFinIntercompanyMatchingAndElimination",
+      "test": "testRunMatchingFillsAuditColumns",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0090",
+      "className": "app.erp.fin.service.entity.TestErpFinModuleCloseOrder",
+      "test": "testModuleOutOfOrderRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0090",
+      "className": "app.erp.fin.service.entity.TestErpFinModuleCloseOrder",
+      "test": "testModuleCloseOrder",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0090",
+      "className": "app.erp.fin.service.entity.TestErpFinModuleCloseOrder",
+      "test": "testReverseCloseApprovalBlocked",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0091",
+      "className": "app.erp.fin.service.entity.TestErpFinNotesPayableStateMachine",
+      "test": "testIllegalTransitionHonorFromWriteOff",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0091",
+      "className": "app.erp.fin.service.entity.TestErpFinNotesPayableStateMachine",
+      "test": "testHonorReleasesCredit",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0091",
+      "className": "app.erp.fin.service.entity.TestErpFinNotesPayableStateMachine",
+      "test": "testIssueCommercialAcceptanceNoCreditCheck",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0091",
+      "className": "app.erp.fin.service.entity.TestErpFinNotesPayableStateMachine",
+      "test": "testWriteOffReleasesCredit",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0091",
+      "className": "app.erp.fin.service.entity.TestErpFinNotesPayableStateMachine",
+      "test": "testIssueBankAcceptanceInsufficientCreditRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0091",
+      "className": "app.erp.fin.service.entity.TestErpFinNotesPayableStateMachine",
+      "test": "testIssueBankAcceptanceOccupiesCredit",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0092",
+      "className": "app.erp.fin.service.entity.TestErpFinNotesReceivableStateMachine",
+      "test": "testEndorse",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0092",
+      "className": "app.erp.fin.service.entity.TestErpFinNotesReceivableStateMachine",
+      "test": "testCollectFromReceived",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0092",
+      "className": "app.erp.fin.service.entity.TestErpFinNotesReceivableStateMachine",
+      "test": "testDiscountFxWithSpotRateDerivesExchangeGainLossCashAtSpot",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0092",
+      "className": "app.erp.fin.service.entity.TestErpFinNotesReceivableStateMachine",
+      "test": "testDiscountFxSuppressedByConfigGate",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0092",
+      "className": "app.erp.fin.service.entity.TestErpFinNotesReceivableStateMachine",
+      "test": "testIllegalTransitionHonorFromReceived",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0092",
+      "className": "app.erp.fin.service.entity.TestErpFinNotesReceivableStateMachine",
+      "test": "testDiscountFxFallbackWhenSpotRateNull",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0092",
+      "className": "app.erp.fin.service.entity.TestErpFinNotesReceivableStateMachine",
+      "test": "testDiscountComputesInterestAndNetAmount",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0092",
+      "className": "app.erp.fin.service.entity.TestErpFinNotesReceivableStateMachine",
+      "test": "testHonorAndDishonor",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0092",
+      "className": "app.erp.fin.service.entity.TestErpFinNotesReceivableStateMachine",
+      "test": "testIllegalTransitionWriteOffFromTerminal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0092",
+      "className": "app.erp.fin.service.entity.TestErpFinNotesReceivableStateMachine",
+      "test": "testCollectFromDiscounted",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0092",
+      "className": "app.erp.fin.service.entity.TestErpFinNotesReceivableStateMachine",
+      "test": "testWriteOffFromReceived",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0092",
+      "className": "app.erp.fin.service.entity.TestErpFinNotesReceivableStateMachine",
+      "test": "testReceive",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0093",
+      "className": "app.erp.fin.service.entity.TestErpFinP38Batch",
+      "test": "testReverseVoucherReversalVoucherRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0093",
+      "className": "app.erp.fin.service.entity.TestErpFinP38Batch",
+      "test": "testReverseVoucherBusinessVoucherRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0093",
+      "className": "app.erp.fin.service.entity.TestErpFinP38Batch",
+      "test": "testReverseVoucherManualVoucherStillWorks",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0094",
+      "className": "app.erp.fin.service.entity.TestErpFinPeriodCloseEndToEnd",
+      "test": "testFullChain",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0095",
+      "className": "app.erp.fin.service.entity.TestErpFinPeriodPreCheck",
+      "test": "testBlockingCloseRejectsWithIssues",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0095",
+      "className": "app.erp.fin.service.entity.TestErpFinPeriodPreCheck",
+      "test": "testPreCheckCleanPeriod",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0095",
+      "className": "app.erp.fin.service.entity.TestErpFinPeriodPreCheck",
+      "test": "testPreCheckListsIssues",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0096",
+      "className": "app.erp.fin.service.entity.TestErpFinPeriodStateMachine",
+      "test": "testOpenPeriodRejectsNonNeverOpened",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0096",
+      "className": "app.erp.fin.service.entity.TestErpFinPeriodStateMachine",
+      "test": "testIllegalTransitionsRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0096",
+      "className": "app.erp.fin.service.entity.TestErpFinPeriodStateMachine",
+      "test": "testOpenPeriodFromNeverOpened",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0096",
+      "className": "app.erp.fin.service.entity.TestErpFinPeriodStateMachine",
+      "test": "testNonBlockingCloseWithIssues",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0096",
+      "className": "app.erp.fin.service.entity.TestErpFinPeriodStateMachine",
+      "test": "testForwardAndReverse",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0097",
+      "className": "app.erp.fin.service.entity.TestErpFinPostingExceptionWorkbench",
+      "test": "testFailedPostRecordsPendingExceptionAndPreCheckBlocks",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0097",
+      "className": "app.erp.fin.service.entity.TestErpFinPostingExceptionWorkbench",
+      "test": "testMaxRetryEscalatesToManual",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0097",
+      "className": "app.erp.fin.service.entity.TestErpFinPostingExceptionWorkbench",
+      "test": "testIgnoreRequiresReasonAndStateMachineGuards",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0097",
+      "className": "app.erp.fin.service.entity.TestErpFinPostingExceptionWorkbench",
+      "test": "testRetrySucceedsAfterFixAndPreCheckPasses",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0097",
+      "className": "app.erp.fin.service.entity.TestErpFinPostingExceptionWorkbench",
+      "test": "testManualEntryRequiresVoucherId",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0098",
+      "className": "app.erp.fin.service.entity.TestErpFinPostingMetrics",
+      "test": "testFourMetricsWithSuccessAndFailureSamples",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0098",
+      "className": "app.erp.fin.service.entity.TestErpFinPostingMetrics",
+      "test": "testExceptionRateAndAutoPostingRateDegradeOnFailure",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0099",
+      "className": "app.erp.fin.service.entity.TestErpFinProfitLossClosing",
+      "test": "testProfitLossClosingIncludesFxGainLoss",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0099",
+      "className": "app.erp.fin.service.entity.TestErpFinProfitLossClosing",
+      "test": "testProfitLossClosing",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0100",
+      "className": "app.erp.fin.service.entity.TestErpFinReverseClose",
+      "test": "testReverseCloseRestoresBalance",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0101",
+      "className": "app.erp.fin.service.entity.TestErpFinReverseCloseAuditTrail",
+      "test": "testMissingReasonRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0101",
+      "className": "app.erp.fin.service.entity.TestErpFinReverseCloseAuditTrail",
+      "test": "testBlankReasonRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0101",
+      "className": "app.erp.fin.service.entity.TestErpFinReverseCloseAuditTrail",
+      "test": "testReasonAuditTrailPersisted",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0102",
+      "className": "app.erp.fin.service.entity.TestErpFinTrialBalanceCommitmentExclusion",
+      "test": "testCommitmentDisabledBehaviorUnchanged",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0102",
+      "className": "app.erp.fin.service.entity.TestErpFinTrialBalanceCommitmentExclusion",
+      "test": "testTrialBalanceIdentityWithCommitmentExcluded",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0102",
+      "className": "app.erp.fin.service.entity.TestErpFinTrialBalanceCommitmentExclusion",
+      "test": "testBadDebtAllowanceExcludesCommitment",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0102",
+      "className": "app.erp.fin.service.entity.TestErpFinTrialBalanceCommitmentExclusion",
+      "test": "testExchangeRevaluationExcludesCommitment",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0102",
+      "className": "app.erp.fin.service.entity.TestErpFinTrialBalanceCommitmentExclusion",
+      "test": "testAnnualCloseExcludesCommitment",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0103",
+      "className": "app.erp.fin.service.entity.TestErpFinVoucherBalanceAndSchemaFilter",
+      "test": "testBalancedVoucherPostsAndHeaderRecalculated",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0103",
+      "className": "app.erp.fin.service.entity.TestErpFinVoucherBalanceAndSchemaFilter",
+      "test": "testUnbalancedVoucherRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0103",
+      "className": "app.erp.fin.service.entity.TestErpFinVoucherBalanceAndSchemaFilter",
+      "test": "testNegativeRedStyleBalancedPasses",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0103",
+      "className": "app.erp.fin.service.entity.TestErpFinVoucherBalanceAndSchemaFilter",
+      "test": "testResolverOnlyReturnsActiveSchema",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0104",
+      "className": "app.erp.fin.service.entity.TestErpFinVoucherPeriodLock",
+      "test": "testPostVoucherBlockedWhenPeriodClosed",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0104",
+      "className": "app.erp.fin.service.entity.TestErpFinVoucherPeriodLock",
+      "test": "testReverseVoucherBlockedWhenPeriodClosedFinal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0104",
+      "className": "app.erp.fin.service.entity.TestErpFinVoucherPeriodLock",
+      "test": "testPostVoucherAllowedWhenPeriodOpen",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0104",
+      "className": "app.erp.fin.service.entity.TestErpFinVoucherPeriodLock",
+      "test": "testPostVoucherBlockedWhenPeriodClosedFinal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0105",
+      "className": "app.erp.fin.service.entity.TestErpFinVoucherReversePreview",
+      "test": "testPreviewReverseVoucherRejectsDraft",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0105",
+      "className": "app.erp.fin.service.entity.TestErpFinVoucherReversePreview",
+      "test": "testPreviewReverseVoucherStructure",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0106",
+      "className": "app.erp.fin.service.entity.TestErpFinVoucherTemplateAuditLog",
+      "test": "testTemplateSaveUpdateDeleteAudited",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0106",
+      "className": "app.erp.fin.service.entity.TestErpFinVoucherTemplateAuditLog",
+      "test": "testTemplateLineSaveAudited",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0107",
+      "className": "app.erp.fin.service.entity.TestErpFinVoucherTemplateExpr",
+      "test": "variableRef",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0107",
+      "className": "app.erp.fin.service.entity.TestErpFinVoucherTemplateExpr",
+      "test": "complexExpression",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0107",
+      "className": "app.erp.fin.service.entity.TestErpFinVoucherTemplateExpr",
+      "test": "errorDivByZeroExpression",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0107",
+      "className": "app.erp.fin.service.entity.TestErpFinVoucherTemplateExpr",
+      "test": "multiplyVariable",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0107",
+      "className": "app.erp.fin.service.entity.TestErpFinVoucherTemplateExpr",
+      "test": "errorUndefinedVar",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0107",
+      "className": "app.erp.fin.service.entity.TestErpFinVoucherTemplateExpr",
+      "test": "decimalLiteral",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0107",
+      "className": "app.erp.fin.service.entity.TestErpFinVoucherTemplateExpr",
+      "test": "nestedParensAndUnaryNeg",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0107",
+      "className": "app.erp.fin.service.entity.TestErpFinVoucherTemplateExpr",
+      "test": "precedence",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0107",
+      "className": "app.erp.fin.service.entity.TestErpFinVoucherTemplateExpr",
+      "test": "literal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0107",
+      "className": "app.erp.fin.service.entity.TestErpFinVoucherTemplateExpr",
+      "test": "divisionRounding",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0107",
+      "className": "app.erp.fin.service.entity.TestErpFinVoucherTemplateExpr",
+      "test": "whitespaceTolerant",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0107",
+      "className": "app.erp.fin.service.entity.TestErpFinVoucherTemplateExpr",
+      "test": "parentheses",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0107",
+      "className": "app.erp.fin.service.entity.TestErpFinVoucherTemplateExpr",
+      "test": "addSubtract",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0107",
+      "className": "app.erp.fin.service.entity.TestErpFinVoucherTemplateExpr",
+      "test": "errorUnbalancedParens",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0107",
+      "className": "app.erp.fin.service.entity.TestErpFinVoucherTemplateExpr",
+      "test": "errorTrailingGarbage",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0107",
+      "className": "app.erp.fin.service.entity.TestErpFinVoucherTemplateExpr",
+      "test": "errorIllegalChar",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0107",
+      "className": "app.erp.fin.service.entity.TestErpFinVoucherTemplateExpr",
+      "test": "errorDivZero",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0108",
+      "className": "app.erp.fin.service.entity.TestErpFinVoucherTemplateRender",
+      "test": "testRenderAmountKeyAndArithmetic",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0109",
+      "className": "app.erp.fin.service.intercompany.TestErpFinIntercompanyEliminationDimension",
+      "test": "testTradeDocumentChannelResolvesDimensionsInNonIdentityDeployment",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0109",
+      "className": "app.erp.fin.service.intercompany.TestErpFinIntercompanyEliminationDimension",
+      "test": "testTransferChannelResolvesDimensionsInNonIdentityDeployment",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0109",
+      "className": "app.erp.fin.service.intercompany.TestErpFinIntercompanyEliminationDimension",
+      "test": "testEliminationChannelResolvesDimensionsInNonIdentityDeployment",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0109",
+      "className": "app.erp.fin.service.intercompany.TestErpFinIntercompanyEliminationDimension",
+      "test": "testIdentityDeploymentKeepsLegacyDimensions",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0110",
+      "className": "app.erp.fin.service.intercompany.TestErpFinIntercompanyTransfer",
+      "test": "testCrossLegalEntityPurchaseOrderGeneratesPairedVouchers",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0110",
+      "className": "app.erp.fin.service.intercompany.TestErpFinIntercompanyTransfer",
+      "test": "testTradeDocumentReverseApproveRedLetters",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0110",
+      "className": "app.erp.fin.service.intercompany.TestErpFinIntercompanyTransfer",
+      "test": "testCrossLegalEntityGeneratesPairedVouchers",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0110",
+      "className": "app.erp.fin.service.intercompany.TestErpFinIntercompanyTransfer",
+      "test": "testOnTransferConfirmedQuantityAmount",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0110",
+      "className": "app.erp.fin.service.intercompany.TestErpFinIntercompanyTransfer",
+      "test": "testCrossLegalEntitySalesOrderGeneratesPairedVouchers",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0110",
+      "className": "app.erp.fin.service.intercompany.TestErpFinIntercompanyTransfer",
+      "test": "testSameLegalEntityNoVoucher",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0110",
+      "className": "app.erp.fin.service.intercompany.TestErpFinIntercompanyTransfer",
+      "test": "testSameLegalEntityTradeDocumentNoVoucher",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0111",
+      "className": "app.erp.fin.service.metrics.TestErpFinBusinessMetricsUnit",
+      "test": "postingExceptionBacklogGaugeReflectsAtomicLongValue",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0111",
+      "className": "app.erp.fin.service.metrics.TestErpFinBusinessMetricsUnit",
+      "test": "globalMeterRegistryPathRegistersFinanceBusinessMetrics",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0111",
+      "className": "app.erp.fin.service.metrics.TestErpFinBusinessMetricsUnit",
+      "test": "businessPathThroughputCounterRegisteredPerPath",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0111",
+      "className": "app.erp.fin.service.metrics.TestErpFinBusinessMetricsUnit",
+      "test": "periodCloseDurationIgnoresNullOrNegativeInputs",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0111",
+      "className": "app.erp.fin.service.metrics.TestErpFinBusinessMetricsUnit",
+      "test": "periodCloseDurationTimerRegisteredWithTagValuesFromPeriod",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0112",
+      "className": "app.erp.fin.service.ocr.TestErpFinTextExtractOcrEngineObservability",
+      "test": "testCorruptedPdfReturnsNullWithWarnLog",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0112",
+      "className": "app.erp.fin.service.ocr.TestErpFinTextExtractOcrEngineObservability",
+      "test": "testPdfPageLimitConfigGate",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0112",
+      "className": "app.erp.fin.service.ocr.TestErpFinTextExtractOcrEngineObservability",
+      "test": "testDigitalPdfAndPlainTextExtractionUnchanged",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0116",
+      "className": "app.erp.fin.service.posting.PropertyErpFinDebitCreditBalance",
+      "test": "tautologySelfCheck_routingMutationIsDetected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0116",
+      "className": "app.erp.fin.service.posting.PropertyErpFinDebitCreditBalance",
+      "test": "balanceTotalsRoutesAmountsByDcDirection",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0116",
+      "className": "app.erp.fin.service.posting.PropertyErpFinDebitCreditBalance",
+      "test": "assertBalancedAcceptsBalancedRejectsUnbalanced",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0116",
+      "className": "app.erp.fin.service.posting.PropertyErpFinDebitCreditBalance",
+      "test": "balanceTotalsTreatsNullAmountAsZero",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0117",
+      "className": "app.erp.fin.service.posting.PropertyErpFinMultiCurrencyBalance",
+      "test": "goldenCrossCheckMatchesPostingMdMultiCurrencySemantics",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0117",
+      "className": "app.erp.fin.service.posting.PropertyErpFinMultiCurrencyBalance",
+      "test": "tautologySelfCheck_translationMutationIsDetected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0117",
+      "className": "app.erp.fin.service.posting.PropertyErpFinMultiCurrencyBalance",
+      "test": "assertBalancedAcceptsFunctionalBalancedRejectsUnbalanced",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0117",
+      "className": "app.erp.fin.service.posting.PropertyErpFinMultiCurrencyBalance",
+      "test": "balanceTotalsRoutesFunctionalAmountsByDcDirection",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0117",
+      "className": "app.erp.fin.service.posting.PropertyErpFinMultiCurrencyBalance",
+      "test": "sourceCurrencyBalanceDoesNotImplyFunctionalBalance",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0118",
+      "className": "app.erp.fin.service.posting.TestErpFinAcctDocProviderAccountKey",
+      "test": "testNotesPayableIssued",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0118",
+      "className": "app.erp.fin.service.posting.TestErpFinAcctDocProviderAccountKey",
+      "test": "testCreditFacilityInterest",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0118",
+      "className": "app.erp.fin.service.posting.TestErpFinAcctDocProviderAccountKey",
+      "test": "testEmployeeAdvance",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0118",
+      "className": "app.erp.fin.service.posting.TestErpFinAcctDocProviderAccountKey",
+      "test": "testNotesPayableHonored",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0118",
+      "className": "app.erp.fin.service.posting.TestErpFinAcctDocProviderAccountKey",
+      "test": "testExpenseClaimOwnAccount",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0118",
+      "className": "app.erp.fin.service.posting.TestErpFinAcctDocProviderAccountKey",
+      "test": "testEmployeeAdvanceSettleOffset",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0118",
+      "className": "app.erp.fin.service.posting.TestErpFinAcctDocProviderAccountKey",
+      "test": "testNotesReceivableReceived",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0118",
+      "className": "app.erp.fin.service.posting.TestErpFinAcctDocProviderAccountKey",
+      "test": "testNotesReceivableCollection",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0118",
+      "className": "app.erp.fin.service.posting.TestErpFinAcctDocProviderAccountKey",
+      "test": "testEmployeeAdvanceSettleCash",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0119",
+      "className": "app.erp.fin.service.posting.TestErpFinAcctDocRegistry",
+      "test": "testRegistryDomainProviderWinsOverDefault",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0119",
+      "className": "app.erp.fin.service.posting.TestErpFinAcctDocRegistry",
+      "test": "testRegistryDuplicateNonDefaultFailsFast",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0120",
+      "className": "app.erp.fin.service.posting.TestErpFinArApItemGeneration",
+      "test": "testReceiptGeneratesReceivableItem",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0120",
+      "className": "app.erp.fin.service.posting.TestErpFinArApItemGeneration",
+      "test": "testApInvoiceGeneratesPayableItem",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0120",
+      "className": "app.erp.fin.service.posting.TestErpFinArApItemGeneration",
+      "test": "testLongSourceBillCodeDoesNotOverflowVoucherCodePrecision",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0120",
+      "className": "app.erp.fin.service.posting.TestErpFinArApItemGeneration",
+      "test": "testNonArApTypeNoOp",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0120",
+      "className": "app.erp.fin.service.posting.TestErpFinArApItemGeneration",
+      "test": "testReverseCancelsItem",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0120",
+      "className": "app.erp.fin.service.posting.TestErpFinArApItemGeneration",
+      "test": "testIdempotent",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0121",
+      "className": "app.erp.fin.service.posting.TestErpFinEmployeeAdvanceCashRepay",
+      "test": "testGuardExceedsOutstandingRejects",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0121",
+      "className": "app.erp.fin.service.posting.TestErpFinEmployeeAdvanceCashRepay",
+      "test": "testCashRepayFullAmountSettlesAndGeneratesVoucher",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0121",
+      "className": "app.erp.fin.service.posting.TestErpFinEmployeeAdvanceCashRepay",
+      "test": "testProviderSettleTypeDispatch",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0121",
+      "className": "app.erp.fin.service.posting.TestErpFinEmployeeAdvanceCashRepay",
+      "test": "testCashRepayPartialAmountUpdatesFields",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0121",
+      "className": "app.erp.fin.service.posting.TestErpFinEmployeeAdvanceCashRepay",
+      "test": "testGuardNotPostedRejects",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0121",
+      "className": "app.erp.fin.service.posting.TestErpFinEmployeeAdvanceCashRepay",
+      "test": "testGuardAmountInvalidRejects",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0122",
+      "className": "app.erp.fin.service.posting.TestErpFinEmployeeAdvanceCashRepayReversal",
+      "test": "testReverseCashRepayOnlyReversesLatestWhenMultiple",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0122",
+      "className": "app.erp.fin.service.posting.TestErpFinEmployeeAdvanceCashRepayReversal",
+      "test": "testGuardNoCashRepayVoucherRejects",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0122",
+      "className": "app.erp.fin.service.posting.TestErpFinEmployeeAdvanceCashRepayReversal",
+      "test": "testReverseCashRepayRedReversesVoucherAndRollsBackFields",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0123",
+      "className": "app.erp.fin.service.posting.TestErpFinEmployeeAdvancePosting",
+      "test": "testReverseApproveCancelsSubledger",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0123",
+      "className": "app.erp.fin.service.posting.TestErpFinEmployeeAdvancePosting",
+      "test": "testApprovePostsAndGeneratesReceivableSubledger",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0124",
+      "className": "app.erp.fin.service.posting.TestErpFinExpenseClaimPosting",
+      "test": "testApprovePostsAndGeneratesPayableSubledger",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0124",
+      "className": "app.erp.fin.service.posting.TestErpFinExpenseClaimPosting",
+      "test": "testCompanyAccountPaymentModeCreditBank",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0124",
+      "className": "app.erp.fin.service.posting.TestErpFinExpenseClaimPosting",
+      "test": "testReverseApproveCancelsSubledger",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0125",
+      "className": "app.erp.fin.service.posting.TestErpFinExpenseOffsetAdvance",
+      "test": "testOffsetPartialExpenseLargerThanAdvance",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0125",
+      "className": "app.erp.fin.service.posting.TestErpFinExpenseOffsetAdvance",
+      "test": "testOffsetThenReverse",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0126",
+      "className": "app.erp.fin.service.posting.TestErpFinFxRateGuard",
+      "test": "testUnknownCurrencyMissingRateConservativelyPasses",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0126",
+      "className": "app.erp.fin.service.posting.TestErpFinFxRateGuard",
+      "test": "testFunctionalCurrencyMissingRateDefaultsToOne",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0126",
+      "className": "app.erp.fin.service.posting.TestErpFinFxRateGuard",
+      "test": "testForeignCurrencyExplicitRatePasses",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0126",
+      "className": "app.erp.fin.service.posting.TestErpFinFxRateGuard",
+      "test": "testForeignCurrencyMissingRateRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0127",
+      "className": "app.erp.fin.service.posting.TestErpFinGlDistribution",
+      "test": "testRuleCarrierLoadedFromBeans",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0127",
+      "className": "app.erp.fin.service.posting.TestErpFinGlDistribution",
+      "test": "testSplitRuleSplitsFactByPercent",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0127",
+      "className": "app.erp.fin.service.posting.TestErpFinGlDistribution",
+      "test": "testPercentSumNot100RejectsPosting",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0127",
+      "className": "app.erp.fin.service.posting.TestErpFinGlDistribution",
+      "test": "testNoRuleMatchPassThrough",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0128",
+      "className": "app.erp.fin.service.posting.TestErpFinGlMappingResolver",
+      "test": "testOrgDimensionEnabledMismatchReturnsNull",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0128",
+      "className": "app.erp.fin.service.posting.TestErpFinGlMappingResolver",
+      "test": "testDefaultFallback",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0128",
+      "className": "app.erp.fin.service.posting.TestErpFinGlMappingResolver",
+      "test": "testPriorityBreaksSpecificityTie",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0128",
+      "className": "app.erp.fin.service.posting.TestErpFinGlMappingResolver",
+      "test": "testDimensionExpansionMaterialIdToCategoryId",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0128",
+      "className": "app.erp.fin.service.posting.TestErpFinGlMappingResolver",
+      "test": "testSpecificAcctSchemaWinsOnEqualPriority",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0128",
+      "className": "app.erp.fin.service.posting.TestErpFinGlMappingResolver",
+      "test": "testOrgDimensionEnabledExactMatch",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0128",
+      "className": "app.erp.fin.service.posting.TestErpFinGlMappingResolver",
+      "test": "testCacheInvalidationReload",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0128",
+      "className": "app.erp.fin.service.posting.TestErpFinGlMappingResolver",
+      "test": "testOrgDimensionDisabledIgnoresOrgId",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0128",
+      "className": "app.erp.fin.service.posting.TestErpFinGlMappingResolver",
+      "test": "testNewDomainKeyManufacturingWipHit",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0128",
+      "className": "app.erp.fin.service.posting.TestErpFinGlMappingResolver",
+      "test": "testOrgDimensionEnabledSpecificityIncludesOrgId",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0128",
+      "className": "app.erp.fin.service.posting.TestErpFinGlMappingResolver",
+      "test": "testOrgDimensionEnabledDifferentOrgsDifferentSubjects",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0128",
+      "className": "app.erp.fin.service.posting.TestErpFinGlMappingResolver",
+      "test": "testPartialWildcardMatch",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0128",
+      "className": "app.erp.fin.service.posting.TestErpFinGlMappingResolver",
+      "test": "testNewDomainKeyNotesReceivableMissReturnsNull",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0128",
+      "className": "app.erp.fin.service.posting.TestErpFinGlMappingResolver",
+      "test": "testExactMatchWins",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0128",
+      "className": "app.erp.fin.service.posting.TestErpFinGlMappingResolver",
+      "test": "testEmptyMatchReturnsNull",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0129",
+      "className": "app.erp.fin.service.posting.TestErpFinMultiSchemaPosting",
+      "test": "testMultiSchemaPropagatesTwoVouchersWithDistinctSchema",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0129",
+      "className": "app.erp.fin.service.posting.TestErpFinMultiSchemaPosting",
+      "test": "testInactiveSchemaExcludedFromPropagation",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0129",
+      "className": "app.erp.fin.service.posting.TestErpFinMultiSchemaPosting",
+      "test": "testSecondaryVoucherFallsBackToSourceSubjectWhenNoMapping",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0129",
+      "className": "app.erp.fin.service.posting.TestErpFinMultiSchemaPosting",
+      "test": "testMultiSchemaDisabledProducesSingleVoucher",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0129",
+      "className": "app.erp.fin.service.posting.TestErpFinMultiSchemaPosting",
+      "test": "testNonPropagatePrimaryProducesSingleVoucher",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0130",
+      "className": "app.erp.fin.service.posting.TestErpFinNotesPayablePosting",
+      "test": "testHonorPostsAndReleasesCredit",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0130",
+      "className": "app.erp.fin.service.posting.TestErpFinNotesPayablePosting",
+      "test": "testIssuePostsAndOccupiesCredit",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0131",
+      "className": "app.erp.fin.service.posting.TestErpFinNotesReceivablePosting",
+      "test": "testReceiveReconcilesAgainstArInvoice",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0131",
+      "className": "app.erp.fin.service.posting.TestErpFinNotesReceivablePosting",
+      "test": "testWriteOffReversesPosting",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0131",
+      "className": "app.erp.fin.service.posting.TestErpFinNotesReceivablePosting",
+      "test": "testDiscountPostsFiveLineDecomposition",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0131",
+      "className": "app.erp.fin.service.posting.TestErpFinNotesReceivablePosting",
+      "test": "testDiscountFxPosts6051VoucherLineAndBalance",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0131",
+      "className": "app.erp.fin.service.posting.TestErpFinNotesReceivablePosting",
+      "test": "testReceivePostsAndGeneratesReceivableSubledger",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0131",
+      "className": "app.erp.fin.service.posting.TestErpFinNotesReceivablePosting",
+      "test": "testEndorsePostsAndGeneratesPayableSubledger",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0132",
+      "className": "app.erp.fin.service.posting.TestErpFinP38Integration",
+      "test": "testRecorderListenerChannelIsolated",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0132",
+      "className": "app.erp.fin.service.posting.TestErpFinP38Integration",
+      "test": "testGlMappingExactSchemaRuleHits",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0132",
+      "className": "app.erp.fin.service.posting.TestErpFinP38Integration",
+      "test": "testRecorderMergesSameChannelPending",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0132",
+      "className": "app.erp.fin.service.posting.TestErpFinP38Integration",
+      "test": "testArApItemGeneratedPerSchema",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0133",
+      "className": "app.erp.fin.service.posting.TestErpFinP38ReversalProofs",
+      "test": "testBuildReversalDraftNullAmountsKeepFallback",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0133",
+      "className": "app.erp.fin.service.posting.TestErpFinP38ReversalProofs",
+      "test": "testBuildReversalDraftCopiesDualAmountsNegated",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0134",
+      "className": "app.erp.fin.service.posting.TestErpFinPartnerIdResolution",
+      "test": "testSubledgerPartnerIdIsEmployeePartnerIdNotEmployeeId",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0134",
+      "className": "app.erp.fin.service.posting.TestErpFinPartnerIdResolution",
+      "test": "testApproveRejectedWhenEmployeePartnerIdNull",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0134",
+      "className": "app.erp.fin.service.posting.TestErpFinPartnerIdResolution",
+      "test": "testApproveRejectedWhenClaimantPartnerIdNull",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0135",
+      "className": "app.erp.fin.service.posting.TestErpFinPostedListenerRegistry",
+      "test": "testEmptyListenersDispatchIsNoOp",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0135",
+      "className": "app.erp.fin.service.posting.TestErpFinPostedListenerRegistry",
+      "test": "testEventFieldsPassedThrough",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0135",
+      "className": "app.erp.fin.service.posting.TestErpFinPostedListenerRegistry",
+      "test": "testAddListenerAppends",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0135",
+      "className": "app.erp.fin.service.posting.TestErpFinPostedListenerRegistry",
+      "test": "testFailureIsolationDoesNotBreakOtherListeners",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0136",
+      "className": "app.erp.fin.service.posting.TestErpFinPostingExceptionNotify",
+      "test": "testFailedPostTriggersNotify",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0136",
+      "className": "app.erp.fin.service.posting.TestErpFinPostingExceptionNotify",
+      "test": "testNotifyDisabledSkipsDispatch",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0137",
+      "className": "app.erp.fin.service.posting.TestErpFinPostingMetricsUnit",
+      "test": "countersRegisteredAndIncrementedByResultTag",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0137",
+      "className": "app.erp.fin.service.posting.TestErpFinPostingMetricsUnit",
+      "test": "nullBizTypeNormalizedToUnknownTag",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0137",
+      "className": "app.erp.fin.service.posting.TestErpFinPostingMetricsUnit",
+      "test": "timerRecordsLatencyAndExposesAggregateCountAndP99",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0137",
+      "className": "app.erp.fin.service.posting.TestErpFinPostingMetricsUnit",
+      "test": "emptyRegistryReturnsZeroSnapshot",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0137",
+      "className": "app.erp.fin.service.posting.TestErpFinPostingMetricsUnit",
+      "test": "noArgConstructorBindsToGlobalMeterRegistry",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0138",
+      "className": "app.erp.fin.service.posting.TestErpFinPostingObservability",
+      "test": "testTemplateMissingLogsTraceIdAndErrorCode",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0138",
+      "className": "app.erp.fin.service.posting.TestErpFinPostingObservability",
+      "test": "testSuccessPathLogsTraceIdAndVoucherId",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0138",
+      "className": "app.erp.fin.service.posting.TestErpFinPostingObservability",
+      "test": "testUnbalancedLogsTraceIdAndErrorCode",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0138",
+      "className": "app.erp.fin.service.posting.TestErpFinPostingObservability",
+      "test": "testPeriodClosedLogsTraceIdAndErrorCode",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0139",
+      "className": "app.erp.fin.service.posting.TestErpFinPostingService",
+      "test": "testPostUnbalancedRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0139",
+      "className": "app.erp.fin.service.posting.TestErpFinPostingService",
+      "test": "testMultiCurrencyPostingLineLevelAssertions",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0139",
+      "className": "app.erp.fin.service.posting.TestErpFinPostingService",
+      "test": "testNullSchemaFailsClosed",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0139",
+      "className": "app.erp.fin.service.posting.TestErpFinPostingService",
+      "test": "testPostHappyPath",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0139",
+      "className": "app.erp.fin.service.posting.TestErpFinPostingService",
+      "test": "testPostPeriodClosedRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0139",
+      "className": "app.erp.fin.service.posting.TestErpFinPostingService",
+      "test": "testPostIdempotent",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0139",
+      "className": "app.erp.fin.service.posting.TestErpFinPostingService",
+      "test": "testReverseNotFound",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0139",
+      "className": "app.erp.fin.service.posting.TestErpFinPostingService",
+      "test": "testReverse",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0140",
+      "className": "app.erp.fin.service.posting.TestErpFinReversalDispatch",
+      "test": "testReverseWithoutListenersDoesNotError",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0140",
+      "className": "app.erp.fin.service.posting.TestErpFinReversalDispatch",
+      "test": "testReverseDispatchesEventWithCorrectFields",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0140",
+      "className": "app.erp.fin.service.posting.TestErpFinReversalDispatch",
+      "test": "testFailingListenerIsolatedAndRedVoucherPreserved",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0141",
+      "className": "app.erp.fin.service.posting.TestErpFinReversalListenerRegistry",
+      "test": "testEmptyListenersDispatchIsNoOp",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0141",
+      "className": "app.erp.fin.service.posting.TestErpFinReversalListenerRegistry",
+      "test": "testEventFieldsPassedThrough",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0141",
+      "className": "app.erp.fin.service.posting.TestErpFinReversalListenerRegistry",
+      "test": "testAddListenerAppends",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0141",
+      "className": "app.erp.fin.service.posting.TestErpFinReversalListenerRegistry",
+      "test": "testFailureIsolationDoesNotBreakOtherListeners",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0142",
+      "className": "app.erp.fin.service.posting.TestErpFinTransferPriceResolver",
+      "test": "testWildcardFallbackToDefault",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0142",
+      "className": "app.erp.fin.service.posting.TestErpFinTransferPriceResolver",
+      "test": "testNoMatchReturnsNull",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0142",
+      "className": "app.erp.fin.service.posting.TestErpFinTransferPriceResolver",
+      "test": "testNegotiatedStrategy",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0142",
+      "className": "app.erp.fin.service.posting.TestErpFinTransferPriceResolver",
+      "test": "testMarketStrategyFallbackToFixedPrice",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0142",
+      "className": "app.erp.fin.service.posting.TestErpFinTransferPriceResolver",
+      "test": "testCostPlusStrategy",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0142",
+      "className": "app.erp.fin.service.posting.TestErpFinTransferPriceResolver",
+      "test": "testValidityPeriodFiltering",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0142",
+      "className": "app.erp.fin.service.posting.TestErpFinTransferPriceResolver",
+      "test": "testCacheInvalidate",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0143",
+      "className": "app.erp.fin.service.posting.TestFinPostedListenerWriteback",
+      "test": "testExpenseClaimPostedFlipsTrue",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0143",
+      "className": "app.erp.fin.service.posting.TestFinPostedListenerWriteback",
+      "test": "testSettleSyntheticCodeMissIsNoOp",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0143",
+      "className": "app.erp.fin.service.posting.TestFinPostedListenerWriteback",
+      "test": "testEmployeeAdvancePostedFlipsTrue",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0143",
+      "className": "app.erp.fin.service.posting.TestFinPostedListenerWriteback",
+      "test": "testAlreadyPostedSkipsUpdate",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0144",
+      "className": "app.erp.fin.service.posting.TestFinPostingFaultInjection",
+      "test": "testNotesReceivablePostingFailureReturnsFalse",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0145",
+      "className": "app.erp.fin.service.posting.TestPostedListenerSuspensionRecovery",
+      "test": "testSweepRetryWritesBackPosted",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0145",
+      "className": "app.erp.fin.service.posting.TestPostedListenerSuspensionRecovery",
+      "test": "testReversalRetryDoesNotDispatchPostedEvent",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0145",
+      "className": "app.erp.fin.service.posting.TestPostedListenerSuspensionRecovery",
+      "test": "testListenerFailureIsolatedToWorkbench",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0146",
+      "className": "app.erp.fin.service.posting.property.JqwikSmokeTest",
+      "test": "additionIsCommutative",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0146",
+      "className": "app.erp.fin.service.posting.property.JqwikSmokeTest",
+      "test": "positiveAmountsAreNonNegative",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0147",
+      "className": "app.erp.fin.service.processor.TestErpFinP38Proofs",
+      "test": "testManualRetryRebuildEventKeepsExistingRate",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0147",
+      "className": "app.erp.fin.service.processor.TestErpFinP38Proofs",
+      "test": "testManualRetryRebuildEventPassesThroughNullRate",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0148",
+      "className": "app.erp.fin.service.processor.TestErpFinVoucherTemplateActiveByDate",
+      "test": "testActiveTemplateSelectedAtBoundary",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0148",
+      "className": "app.erp.fin.service.processor.TestErpFinVoucherTemplateActiveByDate",
+      "test": "testFutureTemplateExcludedAtBoundary",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0148",
+      "className": "app.erp.fin.service.processor.TestErpFinVoucherTemplateActiveByDate",
+      "test": "testNoFreezeDelegatesToWallClock",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0148",
+      "className": "app.erp.fin.service.processor.TestErpFinVoucherTemplateActiveByDate",
+      "test": "testPastTemplateExcludedAtBoundary",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0149",
+      "className": "app.erp.fin.service.property.PropertyErpFinConsolidationElimination",
+      "test": "goldenCrossCheckMatchesTestIntercompanyMatchingAndEliminationNumbers",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0149",
+      "className": "app.erp.fin.service.property.PropertyErpFinConsolidationElimination",
+      "test": "tautologySelfCheck_unbalancedVoucherMutationIsDetected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0149",
+      "className": "app.erp.fin.service.property.PropertyErpFinConsolidationElimination",
+      "test": "arApAndRevenueCostEliminationsAreSymmetric",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0149",
+      "className": "app.erp.fin.service.property.PropertyErpFinConsolidationElimination",
+      "test": "eliminationVouchersAreAlwaysBalanced",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0149",
+      "className": "app.erp.fin.service.property.PropertyErpFinConsolidationElimination",
+      "test": "consolidatedNetEqualsExternalNetAfterElimination",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0150",
+      "className": "app.erp.fin.service.reconciliation.TestErpFinAutoReconciliation",
+      "test": "testConfigGatedDisabled",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0150",
+      "className": "app.erp.fin.service.reconciliation.TestErpFinAutoReconciliation",
+      "test": "testByRatioProportionalAllocation",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0150",
+      "className": "app.erp.fin.service.reconciliation.TestErpFinAutoReconciliation",
+      "test": "testIdempotentSecondRunNoNewRecon",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0150",
+      "className": "app.erp.fin.service.reconciliation.TestErpFinAutoReconciliation",
+      "test": "testByRatioThirdPaymentUnmatchedReported",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0150",
+      "className": "app.erp.fin.service.reconciliation.TestErpFinAutoReconciliation",
+      "test": "testFifoMultipleInvoicesPaidBySingleReceipt",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0150",
+      "className": "app.erp.fin.service.reconciliation.TestErpFinAutoReconciliation",
+      "test": "testByAmountExactMatch",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0150",
+      "className": "app.erp.fin.service.reconciliation.TestErpFinAutoReconciliation",
+      "test": "testByRatioMultiPaymentNoOverAllocation",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0150",
+      "className": "app.erp.fin.service.reconciliation.TestErpFinAutoReconciliation",
+      "test": "testUnmatchedReportCorrect",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0150",
+      "className": "app.erp.fin.service.reconciliation.TestErpFinAutoReconciliation",
+      "test": "testByAmountNonUniqueUnmatched",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0151",
+      "className": "app.erp.fin.service.reconciliation.TestErpFinDualSideConsistency",
+      "test": "testPartnerLevelReportCorrect",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0151",
+      "className": "app.erp.fin.service.reconciliation.TestErpFinDualSideConsistency",
+      "test": "testInconsistentWhenFinanceSettledMore",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0151",
+      "className": "app.erp.fin.service.reconciliation.TestErpFinDualSideConsistency",
+      "test": "testInconsistentWhenDomainSettledMore",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0151",
+      "className": "app.erp.fin.service.reconciliation.TestErpFinDualSideConsistency",
+      "test": "testConsistentWhenBothSidesEqual",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0152",
+      "className": "app.erp.fin.service.reconciliation.TestErpFinPartnerBalance",
+      "test": "testPayableBalanceDrivenByOpenAmount",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0152",
+      "className": "app.erp.fin.service.reconciliation.TestErpFinPartnerBalance",
+      "test": "testReceivableBalanceViaReconciliation",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0153",
+      "className": "app.erp.fin.service.reconciliation.TestErpFinReconciliation",
+      "test": "testReverseRestoresItems",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0153",
+      "className": "app.erp.fin.service.reconciliation.TestErpFinReconciliation",
+      "test": "testPartialSettlement",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0153",
+      "className": "app.erp.fin.service.reconciliation.TestErpFinReconciliation",
+      "test": "testPostPostedAgainRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0153",
+      "className": "app.erp.fin.service.reconciliation.TestErpFinReconciliation",
+      "test": "testMultiLineSharedItemAggregatedRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0153",
+      "className": "app.erp.fin.service.reconciliation.TestErpFinReconciliation",
+      "test": "testReverseSettleOnCancelledItemRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0153",
+      "className": "app.erp.fin.service.reconciliation.TestErpFinReconciliation",
+      "test": "testDateBeforeInvoiceRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0153",
+      "className": "app.erp.fin.service.reconciliation.TestErpFinReconciliation",
+      "test": "testCrossPartnerRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0153",
+      "className": "app.erp.fin.service.reconciliation.TestErpFinReconciliation",
+      "test": "testFullSettlement",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0153",
+      "className": "app.erp.fin.service.reconciliation.TestErpFinReconciliation",
+      "test": "testOverAmountRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0154",
+      "className": "app.erp.fin.service.reconciliation.TestErpFinReconciliationFxPath",
+      "test": "testSettleWithFxComputesRealizedGainLossAndReverseRollsBack",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0155",
+      "className": "app.erp.fin.service.reconciliation.TestErpFinReconciliationReversePreview",
+      "test": "testPreviewReverseMatchesActual",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0156",
+      "className": "app.erp.fin.service.report.TestErpFinMultiSchemaReportIsolation",
+      "test": "testBalanceSheetScopedToPrimarySchema",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0157",
+      "className": "app.erp.fin.service.report.TestErpFinReportRendering",
+      "test": "testCashFlowDataset",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0157",
+      "className": "app.erp.fin.service.report.TestErpFinReportRendering",
+      "test": "testIncomeStatementDataset",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0157",
+      "className": "app.erp.fin.service.report.TestErpFinReportRendering",
+      "test": "testFiveReportsRenderHtml",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0157",
+      "className": "app.erp.fin.service.report.TestErpFinReportRendering",
+      "test": "testPeriodCloseDataset",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0157",
+      "className": "app.erp.fin.service.report.TestErpFinReportRendering",
+      "test": "testPathInjectionRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0157",
+      "className": "app.erp.fin.service.report.TestErpFinReportRendering",
+      "test": "testIndirectExcludesShadowVoucherLines",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0157",
+      "className": "app.erp.fin.service.report.TestErpFinReportRendering",
+      "test": "testArApAgingBuckets",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0157",
+      "className": "app.erp.fin.service.report.TestErpFinReportRendering",
+      "test": "testCashFlowThreeSectionClassification",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0157",
+      "className": "app.erp.fin.service.report.TestErpFinReportRendering",
+      "test": "testBalanceSheetDataset",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0157",
+      "className": "app.erp.fin.service.report.TestErpFinReportRendering",
+      "test": "testFiveReportsDownloadXlsxAndPdf",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0157",
+      "className": "app.erp.fin.service.report.TestErpFinReportRendering",
+      "test": "testCashFlowNullFallbackToOperating",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0157",
+      "className": "app.erp.fin.service.report.TestErpFinReportRendering",
+      "test": "testIndirectCashFlowDataset",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0158",
+      "className": "app.erp.fin.service.statemachine.TestErpFinAccountingPeriodStateMachineMatrix",
+      "test": "testFinalizeLegalForClosedAndIllegalForOthers",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0158",
+      "className": "app.erp.fin.service.statemachine.TestErpFinAccountingPeriodStateMachineMatrix",
+      "test": "testNoDuplicateOrConflictingEdges",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0158",
+      "className": "app.erp.fin.service.statemachine.TestErpFinAccountingPeriodStateMachineMatrix",
+      "test": "testTargetStatusMethods",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0158",
+      "className": "app.erp.fin.service.statemachine.TestErpFinAccountingPeriodStateMachineMatrix",
+      "test": "testOpenPeriodLegalForNeverOpenedAndIllegalForOthers",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0158",
+      "className": "app.erp.fin.service.statemachine.TestErpFinAccountingPeriodStateMachineMatrix",
+      "test": "testTerminalAndInitialSets",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0158",
+      "className": "app.erp.fin.service.statemachine.TestErpFinAccountingPeriodStateMachineMatrix",
+      "test": "testCloseLegalForOpenAndIllegalForOthers",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0158",
+      "className": "app.erp.fin.service.statemachine.TestErpFinAccountingPeriodStateMachineMatrix",
+      "test": "testTransitionsMetadataConsistentWithExplicitMethods",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0158",
+      "className": "app.erp.fin.service.statemachine.TestErpFinAccountingPeriodStateMachineMatrix",
+      "test": "testReachabilityFromInitial",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0158",
+      "className": "app.erp.fin.service.statemachine.TestErpFinAccountingPeriodStateMachineMatrix",
+      "test": "testTerminalStatusHasOnlyRecoveryOutgoingEdge",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0158",
+      "className": "app.erp.fin.service.statemachine.TestErpFinAccountingPeriodStateMachineMatrix",
+      "test": "testReverseCloseLegalForClosedFinalAndIllegalForOthers",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0159",
+      "className": "app.erp.fin.service.statemachine.TestErpFinBadDebtStateMachineMatrix",
+      "test": "testNoDuplicateOrConflictingEdges",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0159",
+      "className": "app.erp.fin.service.statemachine.TestErpFinBadDebtStateMachineMatrix",
+      "test": "testTerminalAndInitialSets",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0159",
+      "className": "app.erp.fin.service.statemachine.TestErpFinBadDebtStateMachineMatrix",
+      "test": "testAssertCanReverseApproveLegalAndIllegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0159",
+      "className": "app.erp.fin.service.statemachine.TestErpFinBadDebtStateMachineMatrix",
+      "test": "testTransitionsMetadataConsistentWithExplicitMethods",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0159",
+      "className": "app.erp.fin.service.statemachine.TestErpFinBadDebtStateMachineMatrix",
+      "test": "testReachabilityFromInitial",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0159",
+      "className": "app.erp.fin.service.statemachine.TestErpFinBadDebtStateMachineMatrix",
+      "test": "testAssertCanApproveLegalAndIllegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0159",
+      "className": "app.erp.fin.service.statemachine.TestErpFinBadDebtStateMachineMatrix",
+      "test": "testTerminalStatuses",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0159",
+      "className": "app.erp.fin.service.statemachine.TestErpFinBadDebtStateMachineMatrix",
+      "test": "testAssertCanRejectLegalAndIllegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0159",
+      "className": "app.erp.fin.service.statemachine.TestErpFinBadDebtStateMachineMatrix",
+      "test": "testAssertCanSubmitLegalAndIllegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0159",
+      "className": "app.erp.fin.service.statemachine.TestErpFinBadDebtStateMachineMatrix",
+      "test": "testNullNormalizesToUnsubmitted",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0160",
+      "className": "app.erp.fin.service.statemachine.TestErpFinBudgetScenarioStateMachines",
+      "test": "appReachabilityFromInitial",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0160",
+      "className": "app.erp.fin.service.statemachine.TestErpFinBudgetScenarioStateMachines",
+      "test": "docTerminalStatusesHaveNoOutgoingEdges",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0160",
+      "className": "app.erp.fin.service.statemachine.TestErpFinBudgetScenarioStateMachines",
+      "test": "docTerminalAndInitialSets",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0160",
+      "className": "app.erp.fin.service.statemachine.TestErpFinBudgetScenarioStateMachines",
+      "test": "docCancelLegalAndIllegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0160",
+      "className": "app.erp.fin.service.statemachine.TestErpFinBudgetScenarioStateMachines",
+      "test": "docNoDuplicateOrConflictingEdges",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0160",
+      "className": "app.erp.fin.service.statemachine.TestErpFinBudgetScenarioStateMachines",
+      "test": "docTargetStatuses",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0160",
+      "className": "app.erp.fin.service.statemachine.TestErpFinBudgetScenarioStateMachines",
+      "test": "docRejectLegalAndIllegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0160",
+      "className": "app.erp.fin.service.statemachine.TestErpFinBudgetScenarioStateMachines",
+      "test": "appTerminalAndInitialSets",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0160",
+      "className": "app.erp.fin.service.statemachine.TestErpFinBudgetScenarioStateMachines",
+      "test": "docTransitionsMetadataConsistent",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0160",
+      "className": "app.erp.fin.service.statemachine.TestErpFinBudgetScenarioStateMachines",
+      "test": "docSubmitLegalAndIllegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0160",
+      "className": "app.erp.fin.service.statemachine.TestErpFinBudgetScenarioStateMachines",
+      "test": "appRejectLegalAndIllegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0160",
+      "className": "app.erp.fin.service.statemachine.TestErpFinBudgetScenarioStateMachines",
+      "test": "appSubmitLegalAndIllegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0160",
+      "className": "app.erp.fin.service.statemachine.TestErpFinBudgetScenarioStateMachines",
+      "test": "docApproveLegalAndIllegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0160",
+      "className": "app.erp.fin.service.statemachine.TestErpFinBudgetScenarioStateMachines",
+      "test": "docReachabilityFromInitial",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0160",
+      "className": "app.erp.fin.service.statemachine.TestErpFinBudgetScenarioStateMachines",
+      "test": "appNoDuplicateOrConflictingEdges",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0160",
+      "className": "app.erp.fin.service.statemachine.TestErpFinBudgetScenarioStateMachines",
+      "test": "appTargetStatuses",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0160",
+      "className": "app.erp.fin.service.statemachine.TestErpFinBudgetScenarioStateMachines",
+      "test": "docCarryForwardLegalAndIllegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0160",
+      "className": "app.erp.fin.service.statemachine.TestErpFinBudgetScenarioStateMachines",
+      "test": "appTransitionsMetadataConsistent",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0160",
+      "className": "app.erp.fin.service.statemachine.TestErpFinBudgetScenarioStateMachines",
+      "test": "appTerminalStatusesHaveNoOutgoingEdges",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0160",
+      "className": "app.erp.fin.service.statemachine.TestErpFinBudgetScenarioStateMachines",
+      "test": "appApproveLegalAndIllegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0160",
+      "className": "app.erp.fin.service.statemachine.TestErpFinBudgetScenarioStateMachines",
+      "test": "docRollForwardIsSpawnMetadataOnly",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0161",
+      "className": "app.erp.fin.service.statemachine.TestErpFinEmployeeAdvanceApprovalStateMachineMatrix",
+      "test": "testNoDuplicateOrConflictingEdges",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0161",
+      "className": "app.erp.fin.service.statemachine.TestErpFinEmployeeAdvanceApprovalStateMachineMatrix",
+      "test": "testTerminalAndInitialSets",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0161",
+      "className": "app.erp.fin.service.statemachine.TestErpFinEmployeeAdvanceApprovalStateMachineMatrix",
+      "test": "testAssertCanReverseApproveLegalAndIllegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0161",
+      "className": "app.erp.fin.service.statemachine.TestErpFinEmployeeAdvanceApprovalStateMachineMatrix",
+      "test": "testTerminalStatusesAreReversible",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0161",
+      "className": "app.erp.fin.service.statemachine.TestErpFinEmployeeAdvanceApprovalStateMachineMatrix",
+      "test": "testTransitionsMetadataConsistentWithExplicitMethods",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0161",
+      "className": "app.erp.fin.service.statemachine.TestErpFinEmployeeAdvanceApprovalStateMachineMatrix",
+      "test": "testReachabilityFromInitial",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0161",
+      "className": "app.erp.fin.service.statemachine.TestErpFinEmployeeAdvanceApprovalStateMachineMatrix",
+      "test": "testAssertCanApproveLegalAndIllegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0161",
+      "className": "app.erp.fin.service.statemachine.TestErpFinEmployeeAdvanceApprovalStateMachineMatrix",
+      "test": "testAssertCanRejectLegalAndIllegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0161",
+      "className": "app.erp.fin.service.statemachine.TestErpFinEmployeeAdvanceApprovalStateMachineMatrix",
+      "test": "testRejectedCanResubmitToSubmitted",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0161",
+      "className": "app.erp.fin.service.statemachine.TestErpFinEmployeeAdvanceApprovalStateMachineMatrix",
+      "test": "testAssertCanSubmitLegalAndIllegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0161",
+      "className": "app.erp.fin.service.statemachine.TestErpFinEmployeeAdvanceApprovalStateMachineMatrix",
+      "test": "testNullNormalizesToUnsubmitted",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0161",
+      "className": "app.erp.fin.service.statemachine.TestErpFinEmployeeAdvanceApprovalStateMachineMatrix",
+      "test": "testAssertCanWithdrawLegalAndIllegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0162",
+      "className": "app.erp.fin.service.statemachine.TestErpFinEmployeeAdvanceDocumentStateMachineMatrix",
+      "test": "testNoDuplicateOrConflictingEdges",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0162",
+      "className": "app.erp.fin.service.statemachine.TestErpFinEmployeeAdvanceDocumentStateMachineMatrix",
+      "test": "testTerminalAndInitialSets",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0162",
+      "className": "app.erp.fin.service.statemachine.TestErpFinEmployeeAdvanceDocumentStateMachineMatrix",
+      "test": "testTransitionsMetadataConsistentWithExplicitMethods",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0162",
+      "className": "app.erp.fin.service.statemachine.TestErpFinEmployeeAdvanceDocumentStateMachineMatrix",
+      "test": "testReachabilityFromInitial",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0162",
+      "className": "app.erp.fin.service.statemachine.TestErpFinEmployeeAdvanceDocumentStateMachineMatrix",
+      "test": "testTerminalStatusesHaveNoOutgoingEdges",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0162",
+      "className": "app.erp.fin.service.statemachine.TestErpFinEmployeeAdvanceDocumentStateMachineMatrix",
+      "test": "testResidualStatusesNotInAnySet",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0162",
+      "className": "app.erp.fin.service.statemachine.TestErpFinEmployeeAdvanceDocumentStateMachineMatrix",
+      "test": "testAssertCanCancelLegalAndIllegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0163",
+      "className": "app.erp.fin.service.statemachine.TestErpFinExpenseClaimApprovalStateMachineMatrix",
+      "test": "testNoDuplicateOrConflictingEdges",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0163",
+      "className": "app.erp.fin.service.statemachine.TestErpFinExpenseClaimApprovalStateMachineMatrix",
+      "test": "testTerminalAndInitialSets",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0163",
+      "className": "app.erp.fin.service.statemachine.TestErpFinExpenseClaimApprovalStateMachineMatrix",
+      "test": "testAssertCanReverseApproveLegalAndIllegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0163",
+      "className": "app.erp.fin.service.statemachine.TestErpFinExpenseClaimApprovalStateMachineMatrix",
+      "test": "testTerminalStatusesAreReversible",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0163",
+      "className": "app.erp.fin.service.statemachine.TestErpFinExpenseClaimApprovalStateMachineMatrix",
+      "test": "testTransitionsMetadataConsistentWithExplicitMethods",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0163",
+      "className": "app.erp.fin.service.statemachine.TestErpFinExpenseClaimApprovalStateMachineMatrix",
+      "test": "testReachabilityFromInitial",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0163",
+      "className": "app.erp.fin.service.statemachine.TestErpFinExpenseClaimApprovalStateMachineMatrix",
+      "test": "testAssertCanApproveLegalAndIllegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0163",
+      "className": "app.erp.fin.service.statemachine.TestErpFinExpenseClaimApprovalStateMachineMatrix",
+      "test": "testAssertCanRejectLegalAndIllegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0163",
+      "className": "app.erp.fin.service.statemachine.TestErpFinExpenseClaimApprovalStateMachineMatrix",
+      "test": "testRejectedCanResubmitToSubmitted",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0163",
+      "className": "app.erp.fin.service.statemachine.TestErpFinExpenseClaimApprovalStateMachineMatrix",
+      "test": "testAssertCanSubmitLegalAndIllegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0163",
+      "className": "app.erp.fin.service.statemachine.TestErpFinExpenseClaimApprovalStateMachineMatrix",
+      "test": "testNullNormalizesToUnsubmitted",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0163",
+      "className": "app.erp.fin.service.statemachine.TestErpFinExpenseClaimApprovalStateMachineMatrix",
+      "test": "testAssertCanWithdrawLegalAndIllegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0164",
+      "className": "app.erp.fin.service.statemachine.TestErpFinExpenseClaimDocumentStateMachineMatrix",
+      "test": "testNoDuplicateOrConflictingEdges",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0164",
+      "className": "app.erp.fin.service.statemachine.TestErpFinExpenseClaimDocumentStateMachineMatrix",
+      "test": "testTerminalAndInitialSets",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0164",
+      "className": "app.erp.fin.service.statemachine.TestErpFinExpenseClaimDocumentStateMachineMatrix",
+      "test": "testTransitionsMetadataConsistentWithExplicitMethods",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0164",
+      "className": "app.erp.fin.service.statemachine.TestErpFinExpenseClaimDocumentStateMachineMatrix",
+      "test": "testReachabilityFromInitial",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0164",
+      "className": "app.erp.fin.service.statemachine.TestErpFinExpenseClaimDocumentStateMachineMatrix",
+      "test": "testTerminalStatusesHaveNoOutgoingEdges",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0164",
+      "className": "app.erp.fin.service.statemachine.TestErpFinExpenseClaimDocumentStateMachineMatrix",
+      "test": "testResidualStatusesNotInAnySet",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0164",
+      "className": "app.erp.fin.service.statemachine.TestErpFinExpenseClaimDocumentStateMachineMatrix",
+      "test": "testAssertCanCancelLegalAndIllegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0165",
+      "className": "app.erp.fin.service.statemachine.TestErpFinNotesPayableStateMachineMatrix",
+      "test": "issueAllowsOnlyInitialOrIdempotent",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0165",
+      "className": "app.erp.fin.service.statemachine.TestErpFinNotesPayableStateMachineMatrix",
+      "test": "terminalAndInitialSets",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0165",
+      "className": "app.erp.fin.service.statemachine.TestErpFinNotesPayableStateMachineMatrix",
+      "test": "honorAllowsOnlyIssued",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0165",
+      "className": "app.erp.fin.service.statemachine.TestErpFinNotesPayableStateMachineMatrix",
+      "test": "terminalsAreTrueTerminals",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0165",
+      "className": "app.erp.fin.service.statemachine.TestErpFinNotesPayableStateMachineMatrix",
+      "test": "reachabilityFromInitial",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0165",
+      "className": "app.erp.fin.service.statemachine.TestErpFinNotesPayableStateMachineMatrix",
+      "test": "targetStatusMethods",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0165",
+      "className": "app.erp.fin.service.statemachine.TestErpFinNotesPayableStateMachineMatrix",
+      "test": "dishonorAllowsOnlyIssued",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0165",
+      "className": "app.erp.fin.service.statemachine.TestErpFinNotesPayableStateMachineMatrix",
+      "test": "allDictValuesReachable",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0165",
+      "className": "app.erp.fin.service.statemachine.TestErpFinNotesPayableStateMachineMatrix",
+      "test": "transitionsMetadataConsistentWithExplicitMethods",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0165",
+      "className": "app.erp.fin.service.statemachine.TestErpFinNotesPayableStateMachineMatrix",
+      "test": "noDuplicateOrConflictingEdges",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0165",
+      "className": "app.erp.fin.service.statemachine.TestErpFinNotesPayableStateMachineMatrix",
+      "test": "writeOffAllowsOnlyNonTerminal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0166",
+      "className": "app.erp.fin.service.statemachine.TestErpFinNotesReceivableStateMachineMatrix",
+      "test": "receiveAllowsOnlyInitialOrIdempotent",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0166",
+      "className": "app.erp.fin.service.statemachine.TestErpFinNotesReceivableStateMachineMatrix",
+      "test": "terminalAndInitialSets",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0166",
+      "className": "app.erp.fin.service.statemachine.TestErpFinNotesReceivableStateMachineMatrix",
+      "test": "terminalsAreTrueTerminals",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0166",
+      "className": "app.erp.fin.service.statemachine.TestErpFinNotesReceivableStateMachineMatrix",
+      "test": "dishonorAllowsOnlyCollectionPending",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0166",
+      "className": "app.erp.fin.service.statemachine.TestErpFinNotesReceivableStateMachineMatrix",
+      "test": "reachabilityFromInitial",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0166",
+      "className": "app.erp.fin.service.statemachine.TestErpFinNotesReceivableStateMachineMatrix",
+      "test": "endorseAllowsOnlyReceived",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0166",
+      "className": "app.erp.fin.service.statemachine.TestErpFinNotesReceivableStateMachineMatrix",
+      "test": "targetStatusMethods",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0166",
+      "className": "app.erp.fin.service.statemachine.TestErpFinNotesReceivableStateMachineMatrix",
+      "test": "discountAllowsOnlyReceived",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0166",
+      "className": "app.erp.fin.service.statemachine.TestErpFinNotesReceivableStateMachineMatrix",
+      "test": "honorAllowsOnlyCollectionPending",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0166",
+      "className": "app.erp.fin.service.statemachine.TestErpFinNotesReceivableStateMachineMatrix",
+      "test": "allDictValuesReachable",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0166",
+      "className": "app.erp.fin.service.statemachine.TestErpFinNotesReceivableStateMachineMatrix",
+      "test": "collectAllowsOnlyReceivedOrDiscounted",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0166",
+      "className": "app.erp.fin.service.statemachine.TestErpFinNotesReceivableStateMachineMatrix",
+      "test": "endorsedIsNonTerminalIntermediateWithOnlyWriteOffExit",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0166",
+      "className": "app.erp.fin.service.statemachine.TestErpFinNotesReceivableStateMachineMatrix",
+      "test": "transitionsMetadataConsistentWithExplicitMethods",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0166",
+      "className": "app.erp.fin.service.statemachine.TestErpFinNotesReceivableStateMachineMatrix",
+      "test": "noDuplicateOrConflictingEdges",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0166",
+      "className": "app.erp.fin.service.statemachine.TestErpFinNotesReceivableStateMachineMatrix",
+      "test": "writeOffAllowsOnlyNonTerminal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0167",
+      "className": "app.erp.fin.service.statemachine.TestErpFinReconciliationStateMachineMatrix",
+      "test": "testNoDuplicateOrConflictingEdges",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0167",
+      "className": "app.erp.fin.service.statemachine.TestErpFinReconciliationStateMachineMatrix",
+      "test": "testAssertCanPostLegalAndIllegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0167",
+      "className": "app.erp.fin.service.statemachine.TestErpFinReconciliationStateMachineMatrix",
+      "test": "testAssertCanReverseLegalAndIllegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0167",
+      "className": "app.erp.fin.service.statemachine.TestErpFinReconciliationStateMachineMatrix",
+      "test": "testTerminalAndInitialSets",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0167",
+      "className": "app.erp.fin.service.statemachine.TestErpFinReconciliationStateMachineMatrix",
+      "test": "testTransitionsMetadataConsistentWithExplicitMethods",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0167",
+      "className": "app.erp.fin.service.statemachine.TestErpFinReconciliationStateMachineMatrix",
+      "test": "testReachabilityFromInitial",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0167",
+      "className": "app.erp.fin.service.statemachine.TestErpFinReconciliationStateMachineMatrix",
+      "test": "testTerminalStatusesHaveNoOutgoingEdges",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0168",
+      "className": "app.erp.fin.service.statemachine.TestErpFinVoucherDocumentStateMachineMatrix",
+      "test": "testCancelledIsDeadStatusNotInAnySet",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0168",
+      "className": "app.erp.fin.service.statemachine.TestErpFinVoucherDocumentStateMachineMatrix",
+      "test": "testNoDuplicateOrConflictingEdges",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0168",
+      "className": "app.erp.fin.service.statemachine.TestErpFinVoucherDocumentStateMachineMatrix",
+      "test": "testTerminalAndInitialSets",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0168",
+      "className": "app.erp.fin.service.statemachine.TestErpFinVoucherDocumentStateMachineMatrix",
+      "test": "testTransitionsMetadataConsistentWithExplicitMethods",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0168",
+      "className": "app.erp.fin.service.statemachine.TestErpFinVoucherDocumentStateMachineMatrix",
+      "test": "testTargetStatusAndIsPostedHelper",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0168",
+      "className": "app.erp.fin.service.statemachine.TestErpFinVoucherDocumentStateMachineMatrix",
+      "test": "testReachabilityFromInitial",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0168",
+      "className": "app.erp.fin.service.statemachine.TestErpFinVoucherDocumentStateMachineMatrix",
+      "test": "testTerminalStatusesHaveNoOutgoingEdges",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0168",
+      "className": "app.erp.fin.service.statemachine.TestErpFinVoucherDocumentStateMachineMatrix",
+      "test": "testPostLegalForDraftAndIllegalForOthers",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0169",
+      "className": "app.erp.fin.service.statemachine.TestErpStateMachineGuardTable",
+      "test": "generateGuardTable",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0170",
+      "className": "app.erp.fin.service.treasury.TestErpFinCreditFacilityInterest",
+      "test": "testProviderCreateFactsDr6603Cr1002",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0170",
+      "className": "app.erp.fin.service.treasury.TestErpFinCreditFacilityInterest",
+      "test": "testInvalidDateRangeThrowsGuard",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0170",
+      "className": "app.erp.fin.service.treasury.TestErpFinCreditFacilityInterest",
+      "test": "testZeroUsedAmountReturnsNullNoVoucher",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0170",
+      "className": "app.erp.fin.service.treasury.TestErpFinCreditFacilityInterest",
+      "test": "testRateZeroThrowsGuard",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0170",
+      "className": "app.erp.fin.service.treasury.TestErpFinCreditFacilityInterest",
+      "test": "testIdempotentSecondCallReturnsNull",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0170",
+      "className": "app.erp.fin.service.treasury.TestErpFinCreditFacilityInterest",
+      "test": "testAccrueInterestHappyPath",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0020",
+      "className": "app.erp.ast.service.TestErpAstAcctDocProviderAccountKey",
+      "test": "testAst2_013NoSparePartKeepsSingleBankLeg",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0020",
+      "className": "app.erp.ast.service.TestErpAstAcctDocProviderAccountKey",
+      "test": "testMaintenanceCapitalizationLinked",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0020",
+      "className": "app.erp.ast.service.TestErpAstAcctDocProviderAccountKey",
+      "test": "testAssetInventoryShortage",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0020",
+      "className": "app.erp.ast.service.TestErpAstAcctDocProviderAccountKey",
+      "test": "testAst2_013SparePartAmountClampedToTotal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0020",
+      "className": "app.erp.ast.service.TestErpAstAcctDocProviderAccountKey",
+      "test": "testCapitalizationCip",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0020",
+      "className": "app.erp.ast.service.TestErpAstAcctDocProviderAccountKey",
+      "test": "testCapitalizationDirectPurchase",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0020",
+      "className": "app.erp.ast.service.TestErpAstAcctDocProviderAccountKey",
+      "test": "testValueAdjustmentRevaluationUp",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0020",
+      "className": "app.erp.ast.service.TestErpAstAcctDocProviderAccountKey",
+      "test": "testAst2_013SparePartAmountSplitsCreditLegs",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0020",
+      "className": "app.erp.ast.service.TestErpAstAcctDocProviderAccountKey",
+      "test": "testDisposalScrapNoDepreciationWithClearingLegs",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0020",
+      "className": "app.erp.ast.service.TestErpAstAcctDocProviderAccountKey",
+      "test": "testDepreciation",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0020",
+      "className": "app.erp.ast.service.TestErpAstAcctDocProviderAccountKey",
+      "test": "testMaintenanceExpenseLinked",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0020",
+      "className": "app.erp.ast.service.TestErpAstAcctDocProviderAccountKey",
+      "test": "testDisposal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0020",
+      "className": "app.erp.ast.service.TestErpAstAcctDocProviderAccountKey",
+      "test": "testAssetInventorySurplus",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0020",
+      "className": "app.erp.ast.service.TestErpAstAcctDocProviderAccountKey",
+      "test": "testAssetMerge",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0020",
+      "className": "app.erp.ast.service.TestErpAstAcctDocProviderAccountKey",
+      "test": "testAssetSplit",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0020",
+      "className": "app.erp.ast.service.TestErpAstAcctDocProviderAccountKey",
+      "test": "testDisposalSaleGainWithClearingLegs",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0020",
+      "className": "app.erp.ast.service.TestErpAstAcctDocProviderAccountKey",
+      "test": "testDisposalScrapLossWithClearingLegs",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0020",
+      "className": "app.erp.ast.service.TestErpAstAcctDocProviderAccountKey",
+      "test": "testValueAdjustmentImpairment",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0021",
+      "className": "app.erp.ast.service.TestErpAstAssetCrudSmoke",
+      "test": "testAst2_014SaveRejectsResidualNotBelowOriginal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0021",
+      "className": "app.erp.ast.service.TestErpAstAssetCrudSmoke",
+      "test": "testAst2_014SaveRejectsUnknownDepreciationMethod",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0021",
+      "className": "app.erp.ast.service.TestErpAstAssetCrudSmoke",
+      "test": "testQueryHead",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0021",
+      "className": "app.erp.ast.service.TestErpAstAssetCrudSmoke",
+      "test": "testUpdateHead",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0021",
+      "className": "app.erp.ast.service.TestErpAstAssetCrudSmoke",
+      "test": "testAst2_014SaveDraftWithMissingFactorsAllowed",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0021",
+      "className": "app.erp.ast.service.TestErpAstAssetCrudSmoke",
+      "test": "testAst2_014SaveRejectsZeroUsefulLife",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0021",
+      "className": "app.erp.ast.service.TestErpAstAssetCrudSmoke",
+      "test": "testLineRelation",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0021",
+      "className": "app.erp.ast.service.TestErpAstAssetCrudSmoke",
+      "test": "testCreateHead",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0021",
+      "className": "app.erp.ast.service.TestErpAstAssetCrudSmoke",
+      "test": "testDeleteHead",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0021",
+      "className": "app.erp.ast.service.TestErpAstAssetCrudSmoke",
+      "test": "testAst2_014UpdateToInServiceRequiresCompleteFactors",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0022",
+      "className": "app.erp.ast.service.TestErpAstCapitalization",
+      "test": "testCipSourceCreditsCipSubject",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0022",
+      "className": "app.erp.ast.service.TestErpAstCapitalization",
+      "test": "testReverseApproveRejectedAfterDepreciationExecuted",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0022",
+      "className": "app.erp.ast.service.TestErpAstCapitalization",
+      "test": "testApproveCreatesAssetScheduleAndPosting",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0022",
+      "className": "app.erp.ast.service.TestErpAstCapitalization",
+      "test": "testRejectFromSubmitted",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0023",
+      "className": "app.erp.ast.service.TestErpAstCatchUpDepreciation",
+      "test": "testIdempotentReCatchUpNoDoubleCount",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0023",
+      "className": "app.erp.ast.service.TestErpAstCatchUpDepreciation",
+      "test": "testSingleMissedPeriodCatchUpAmount",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0023",
+      "className": "app.erp.ast.service.TestErpAstCatchUpDepreciation",
+      "test": "testMultiMissedPeriodsAggregatedSingleVoucher",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0023",
+      "className": "app.erp.ast.service.TestErpAstCatchUpDepreciation",
+      "test": "testAst2007DecliningElapsedIgnoresExecutedRowsAfterTargetPeriod",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0023",
+      "className": "app.erp.ast.service.TestErpAstCatchUpDepreciation",
+      "test": "testClosedCurrentPeriodRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0023",
+      "className": "app.erp.ast.service.TestErpAstCatchUpDepreciation",
+      "test": "testFutureMissedPeriodRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0023",
+      "className": "app.erp.ast.service.TestErpAstCatchUpDepreciation",
+      "test": "testIdleAssetRejectedFromCatchUp",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0023",
+      "className": "app.erp.ast.service.TestErpAstCatchUpDepreciation",
+      "test": "testDisposalSaleCatchUpWiringCorrectsGainLoss",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0024",
+      "className": "app.erp.ast.service.TestErpAstCatchUpReversal",
+      "test": "testPerPeriodVoucherEngineReversalGreenPath",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0024",
+      "className": "app.erp.ast.service.TestErpAstCatchUpReversal",
+      "test": "testCatchUpVoucherEngineReversalRollsBackSchedulesAndAsset",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0025",
+      "className": "app.erp.ast.service.TestErpAstCipTransfer",
+      "test": "testIllegalStateTransitionDirectTransferFromDraft",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0025",
+      "className": "app.erp.ast.service.TestErpAstCipTransfer",
+      "test": "testReverseTransferRollsBackCipStatus",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0025",
+      "className": "app.erp.ast.service.TestErpAstCipTransfer",
+      "test": "testIllegalStateTransferOnAlreadyCompleted",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0025",
+      "className": "app.erp.ast.service.TestErpAstCipTransfer",
+      "test": "testAst011ReverseTransferForeignCapitalizationRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0025",
+      "className": "app.erp.ast.service.TestErpAstCipTransfer",
+      "test": "testReTransferAlreadyTransferredCostItem",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0025",
+      "className": "app.erp.ast.service.TestErpAstCipTransfer",
+      "test": "testInterestCapitalizationDisabledByDefault",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0025",
+      "className": "app.erp.ast.service.TestErpAstCipTransfer",
+      "test": "testPartialTransferKeepsInConstruction",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0025",
+      "className": "app.erp.ast.service.TestErpAstCipTransfer",
+      "test": "testProgressBillingDoesNotAffectTransferCost",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0025",
+      "className": "app.erp.ast.service.TestErpAstCipTransfer",
+      "test": "testFullTransferCreatesAssetVoucherAndTransitionsCip",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0026",
+      "className": "app.erp.ast.service.TestErpAstDepreciation",
+      "test": "testConcurrentFirstDepreciationNoDuplicate",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0026",
+      "className": "app.erp.ast.service.TestErpAstDepreciation",
+      "test": "testBatchDepreciationProcessesAllAssets",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0026",
+      "className": "app.erp.ast.service.TestErpAstDepreciation",
+      "test": "testPeriodControlRejectsClosedAndMissing",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0026",
+      "className": "app.erp.ast.service.TestErpAstDepreciation",
+      "test": "testDoubleDecliningResidualConstraint",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0026",
+      "className": "app.erp.ast.service.TestErpAstDepreciation",
+      "test": "testAst2_012BatchDepreciationAllSchedulesBehaviorallyCorrect",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0026",
+      "className": "app.erp.ast.service.TestErpAstDepreciation",
+      "test": "testBatchDepreciationIsolatesFailingAsset",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0026",
+      "className": "app.erp.ast.service.TestErpAstDepreciation",
+      "test": "testDepreciationTryPostFailureLeavesSuspendedThenSelfHeals",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0026",
+      "className": "app.erp.ast.service.TestErpAstDepreciation",
+      "test": "testIdempotentReExecuteReversesAndRegenerates",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0026",
+      "className": "app.erp.ast.service.TestErpAstDepreciation",
+      "test": "testUnitsMethodRejectedNotSilentZero",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0026",
+      "className": "app.erp.ast.service.TestErpAstDepreciation",
+      "test": "testStraightLinePerPeriodEqualAndLastToResidual",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0026",
+      "className": "app.erp.ast.service.TestErpAstDepreciation",
+      "test": "testPeriodBeforeAcquisitionMonthRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0026",
+      "className": "app.erp.ast.service.TestErpAstDepreciation",
+      "test": "testAst2_008BatchIsolationFailureFirstThenHealthyAssetsComplete",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0026",
+      "className": "app.erp.ast.service.TestErpAstDepreciation",
+      "test": "testNonZeroResidualStraightLineClampsToResidual",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0027",
+      "className": "app.erp.ast.service.TestErpAstDisposal",
+      "test": "testSaleGainAndBankCredit",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0027",
+      "className": "app.erp.ast.service.TestErpAstDisposal",
+      "test": "testScrapLossAndTerminalStatus",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0028",
+      "className": "app.erp.ast.service.TestErpAstDisposalEquipmentLinkage",
+      "test": "testLinkageFailureRollsBackApprove",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0028",
+      "className": "app.erp.ast.service.TestErpAstDisposalEquipmentLinkage",
+      "test": "testApproveCallsDecommissionFacade",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0028",
+      "className": "app.erp.ast.service.TestErpAstDisposalEquipmentLinkage",
+      "test": "testReverseApproveCallsRestoreFacade",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0029",
+      "className": "app.erp.ast.service.TestErpAstDisposalWorkflowApproval",
+      "test": "testSubmitAgreeThenApproved",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0029",
+      "className": "app.erp.ast.service.TestErpAstDisposalWorkflowApproval",
+      "test": "testResubmitAfterRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0029",
+      "className": "app.erp.ast.service.TestErpAstDisposalWorkflowApproval",
+      "test": "testDisagreeThenRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0030",
+      "className": "app.erp.ast.service.TestErpAstExtFieldsAndAuditTrail",
+      "test": "testStockAssetWithDeletedModelExemptedFromValidation",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0030",
+      "className": "app.erp.ast.service.TestErpAstExtFieldsAndAuditTrail",
+      "test": "testExtFieldTypeMismatchRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0030",
+      "className": "app.erp.ast.service.TestErpAstExtFieldsAndAuditTrail",
+      "test": "testExtFieldRequiredMissingRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0030",
+      "className": "app.erp.ast.service.TestErpAstExtFieldsAndAuditTrail",
+      "test": "testNewBindingToDeletedModelRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0030",
+      "className": "app.erp.ast.service.TestErpAstExtFieldsAndAuditTrail",
+      "test": "testAuditTrailCoversLifecycleEvents",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0030",
+      "className": "app.erp.ast.service.TestErpAstExtFieldsAndAuditTrail",
+      "test": "testFinancialFieldChangeAuditedAsUpdateWithFieldNames",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0030",
+      "className": "app.erp.ast.service.TestErpAstExtFieldsAndAuditTrail",
+      "test": "testExtFieldWithoutModelRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0030",
+      "className": "app.erp.ast.service.TestErpAstExtFieldsAndAuditTrail",
+      "test": "testExtFieldValidationHappyPath",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0030",
+      "className": "app.erp.ast.service.TestErpAstExtFieldsAndAuditTrail",
+      "test": "testAuditRowsPersistedWithFromToSnapshots",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0031",
+      "className": "app.erp.ast.service.TestErpAstIdleStateMachine",
+      "test": "testSuspendRecordsIdleSinceInRemark",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0031",
+      "className": "app.erp.ast.service.TestErpAstIdleStateMachine",
+      "test": "testResumeRestoresDepreciation",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0031",
+      "className": "app.erp.ast.service.TestErpAstIdleStateMachine",
+      "test": "testPendingSchedulesKeptDuringSuspendThenCancelledAtDisposal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0031",
+      "className": "app.erp.ast.service.TestErpAstIdleStateMachine",
+      "test": "testIllegalTransitionsRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0031",
+      "className": "app.erp.ast.service.TestErpAstIdleStateMachine",
+      "test": "testSuspendRejectsSingleDepreciation",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0031",
+      "className": "app.erp.ast.service.TestErpAstIdleStateMachine",
+      "test": "testSuspendSkipsBatchDepreciation",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0032",
+      "className": "app.erp.ast.service.TestErpAstInventory",
+      "test": "testReconcileRejectsMissingActualQuantity",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0032",
+      "className": "app.erp.ast.service.TestErpAstInventory",
+      "test": "testAst012cReverseRejectedWhenSurplusNewCardExists",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0032",
+      "className": "app.erp.ast.service.TestErpAstInventory",
+      "test": "testCancelDraftInventory",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0032",
+      "className": "app.erp.ast.service.TestErpAstInventory",
+      "test": "testAst012cReverseRejectedWhenLineHasDisposalId",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0032",
+      "className": "app.erp.ast.service.TestErpAstInventory",
+      "test": "testReverseRollsBackPosted",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0032",
+      "className": "app.erp.ast.service.TestErpAstInventory",
+      "test": "testFullFlowSurplusAndShortage",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0032",
+      "className": "app.erp.ast.service.TestErpAstInventory",
+      "test": "testIllegalTransitionPostBeforeReconcile",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0032",
+      "className": "app.erp.ast.service.TestErpAstInventory",
+      "test": "testRangeEmptyRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0033",
+      "className": "app.erp.ast.service.TestErpAstMaintenance",
+      "test": "testAst2_009CapitalizeGlFailureRollsBackOriginalValueAndRetryable",
+      "status": "failed"
+    },
+    {
+      "tc": "TC-AST-0033",
+      "className": "app.erp.ast.service.TestErpAstMaintenance",
+      "test": "testCapitalizeBelowThresholdRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0033",
+      "className": "app.erp.ast.service.TestErpAstMaintenance",
+      "test": "testExpensePathDoesNotAffectAsset",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0033",
+      "className": "app.erp.ast.service.TestErpAstMaintenance",
+      "test": "testPostWithoutCostRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0033",
+      "className": "app.erp.ast.service.TestErpAstMaintenance",
+      "test": "testExpensePathLinkedVisitCreditsClearing",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0033",
+      "className": "app.erp.ast.service.TestErpAstMaintenance",
+      "test": "testReverseExpenseOnlyReversesVoucher",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0033",
+      "className": "app.erp.ast.service.TestErpAstMaintenance",
+      "test": "testCancelDraftMaintenance",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0033",
+      "className": "app.erp.ast.service.TestErpAstMaintenance",
+      "test": "testReverseCapitalizeRollsBack",
+      "status": "failed"
+    },
+    {
+      "tc": "TC-AST-0033",
+      "className": "app.erp.ast.service.TestErpAstMaintenance",
+      "test": "testCapitalizePathIndependentCreditsBank",
+      "status": "failed"
+    },
+    {
+      "tc": "TC-AST-0033",
+      "className": "app.erp.ast.service.TestErpAstMaintenance",
+      "test": "testReverseTwiceRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0033",
+      "className": "app.erp.ast.service.TestErpAstMaintenance",
+      "test": "testTerminalAssetRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0033",
+      "className": "app.erp.ast.service.TestErpAstMaintenance",
+      "test": "testAst2_009ExpenseGlFailureKeepsCompletedAndRetryable",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0033",
+      "className": "app.erp.ast.service.TestErpAstMaintenance",
+      "test": "testCapitalizePathWithDepreciationRecalc",
+      "status": "failed"
+    },
+    {
+      "tc": "TC-AST-0033",
+      "className": "app.erp.ast.service.TestErpAstMaintenance",
+      "test": "testThreeCostTypesAggregated",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0033",
+      "className": "app.erp.ast.service.TestErpAstMaintenance",
+      "test": "testReverseCapitalizeLinkedVisitCreditsClearingRollsBack",
+      "status": "failed"
+    },
+    {
+      "tc": "TC-AST-0033",
+      "className": "app.erp.ast.service.TestErpAstMaintenance",
+      "test": "testIllegalTransitionStartWorkBeforeSubmit",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0033",
+      "className": "app.erp.ast.service.TestErpAstMaintenance",
+      "test": "testCapitalizePathLinkedVisitCreditsClearing",
+      "status": "failed"
+    },
+    {
+      "tc": "TC-AST-0034",
+      "className": "app.erp.ast.service.TestErpAstMaintenanceDisposalAuditEvents",
+      "test": "testDisposalApproveRecordsAuditEvent",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0034",
+      "className": "app.erp.ast.service.TestErpAstMaintenanceDisposalAuditEvents",
+      "test": "testMaintenanceCompleteWorkRecordsAuditEvent",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0036",
+      "className": "app.erp.ast.service.TestErpAstMovementReverseApprove",
+      "test": "testWithdrawApprovalHappyPath",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0036",
+      "className": "app.erp.ast.service.TestErpAstMovementReverseApprove",
+      "test": "testRejectSetsApprovedByAndApprovedAt",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0036",
+      "className": "app.erp.ast.service.TestErpAstMovementReverseApprove",
+      "test": "testReverseApproveSetsRejectedAndClearsApprover",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0036",
+      "className": "app.erp.ast.service.TestErpAstMovementReverseApprove",
+      "test": "testCancelledDocWithdrawApprovalBlocked",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0036",
+      "className": "app.erp.ast.service.TestErpAstMovementReverseApprove",
+      "test": "testCancelledDocSubmitForApprovalBlocked",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0036",
+      "className": "app.erp.ast.service.TestErpAstMovementReverseApprove",
+      "test": "testWithdrawApprovalIllegalStatusBlocked",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0036",
+      "className": "app.erp.ast.service.TestErpAstMovementReverseApprove",
+      "test": "testCancelledDocRejectBlocked",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0036",
+      "className": "app.erp.ast.service.TestErpAstMovementReverseApprove",
+      "test": "testCancelledDocApproveBlocked",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0036",
+      "className": "app.erp.ast.service.TestErpAstMovementReverseApprove",
+      "test": "testSubmitApproveReverseApproveHappyPath",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0036",
+      "className": "app.erp.ast.service.TestErpAstMovementReverseApprove",
+      "test": "testCancelledDocReverseApproveBlocked",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0037",
+      "className": "app.erp.ast.service.TestErpAstPostingReverse",
+      "test": "testAst008DisposalReverseGuardPrecedesGlReversal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0037",
+      "className": "app.erp.ast.service.TestErpAstPostingReverse",
+      "test": "testAst008CapReverseGuardPrecedesGlReversal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0037",
+      "className": "app.erp.ast.service.TestErpAstPostingReverse",
+      "test": "testCapitalizationReverseApproveRollsBack",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0037",
+      "className": "app.erp.ast.service.TestErpAstPostingReverse",
+      "test": "testDisposalReverseApproveRestoresAsset",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0037",
+      "className": "app.erp.ast.service.TestErpAstPostingReverse",
+      "test": "testDepreciationReverseRollsBackAssetCard",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0037",
+      "className": "app.erp.ast.service.TestErpAstPostingReverse",
+      "test": "testCapitalizationReverseApproveOnSuspendedPostedFalseKeepsAssetInService",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0037",
+      "className": "app.erp.ast.service.TestErpAstPostingReverse",
+      "test": "testEndToEndCapitalizationDepreciationDisposal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0038",
+      "className": "app.erp.ast.service.TestErpAstSplitMerge",
+      "test": "testSourceNotInServiceRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0038",
+      "className": "app.erp.ast.service.TestErpAstSplitMerge",
+      "test": "testFixedAmountSplit",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0038",
+      "className": "app.erp.ast.service.TestErpAstSplitMerge",
+      "test": "testMergeConservesResidualAndRemainingLife",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0038",
+      "className": "app.erp.ast.service.TestErpAstSplitMerge",
+      "test": "testAst013MergeDanglingSourceRejectedWithDomainCode",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0038",
+      "className": "app.erp.ast.service.TestErpAstSplitMerge",
+      "test": "testAst014MergeDuplicateSourceRejectedWithDomainCode",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0038",
+      "className": "app.erp.ast.service.TestErpAstSplitMerge",
+      "test": "testProportionalSplitConservesAccumDepAndResidual",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0038",
+      "className": "app.erp.ast.service.TestErpAstSplitMerge",
+      "test": "testProportionNotBalancedRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0038",
+      "className": "app.erp.ast.service.TestErpAstSplitMerge",
+      "test": "testProportionalSplitHappyPath",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0038",
+      "className": "app.erp.ast.service.TestErpAstSplitMerge",
+      "test": "testApproveThenReverseNotSupported",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0038",
+      "className": "app.erp.ast.service.TestErpAstSplitMerge",
+      "test": "testCrossCategoryConfigGatedRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0038",
+      "className": "app.erp.ast.service.TestErpAstSplitMerge",
+      "test": "testMergeCrossCurrencyRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0038",
+      "className": "app.erp.ast.service.TestErpAstSplitMerge",
+      "test": "testMergeWeightedHappyPath",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0039",
+      "className": "app.erp.ast.service.TestErpAstValueAdjustment",
+      "test": "testReverseRollsBackNetValue",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0039",
+      "className": "app.erp.ast.service.TestErpAstValueAdjustment",
+      "test": "testReverseUnconditionalRollbackWhenPostingFailed",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0039",
+      "className": "app.erp.ast.service.TestErpAstValueAdjustment",
+      "test": "testRevaluationDownDecreasesNetValue",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0039",
+      "className": "app.erp.ast.service.TestErpAstValueAdjustment",
+      "test": "testCancelDraftAdjustment",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0039",
+      "className": "app.erp.ast.service.TestErpAstValueAdjustment",
+      "test": "testImpairmentDecreasesNetValue",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0039",
+      "className": "app.erp.ast.service.TestErpAstValueAdjustment",
+      "test": "testIllegalTransitionApproveBeforeSubmit",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0039",
+      "className": "app.erp.ast.service.TestErpAstValueAdjustment",
+      "test": "testImpairmentAmountExceedsNbvRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0039",
+      "className": "app.erp.ast.service.TestErpAstValueAdjustment",
+      "test": "testRevaluationUpIncreasesNetValue",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0040",
+      "className": "app.erp.ast.service.dashboard.TestErpAstDashboard",
+      "test": "testDepreciationMissingAlertTriggers",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0040",
+      "className": "app.erp.ast.service.dashboard.TestErpAstDashboard",
+      "test": "testTrendMonthlySeries",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0040",
+      "className": "app.erp.ast.service.dashboard.TestErpAstDashboard",
+      "test": "testKpiEmptyDatasetReturnsZeros",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0040",
+      "className": "app.erp.ast.service.dashboard.TestErpAstDashboard",
+      "test": "testAst010CipBalanceExcludesTransferredCost",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0040",
+      "className": "app.erp.ast.service.dashboard.TestErpAstDashboard",
+      "test": "testKpiAggregationArithmetic",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0040",
+      "className": "app.erp.ast.service.dashboard.TestErpAstDashboard",
+      "test": "testAssetCategoryDistribution",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0041",
+      "className": "app.erp.ast.service.posting.TestAstPostingFaultInjection",
+      "test": "testAst2_009MaintenancePostingFailureDispatchesAlert",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0041",
+      "className": "app.erp.ast.service.posting.TestAstPostingFaultInjection",
+      "test": "testDepreciationPostingFailureReturnsNullAndAlerts",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0041",
+      "className": "app.erp.ast.service.posting.TestAstPostingFaultInjection",
+      "test": "testNullNotificationBizSkipsGracefully",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0042",
+      "className": "app.erp.ast.service.posting.TestDepreciationPostingFailureAlert",
+      "test": "testFailureDispatchesAlert",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0042",
+      "className": "app.erp.ast.service.posting.TestDepreciationPostingFailureAlert",
+      "test": "testNullNotificationBizSkipsGracefully",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0035",
+      "className": "app.erp.ast.service.processor.TestErpAstMergeSourceValidation",
+      "test": "testAst014DuplicateSourceRejectedWithMergeCodeAndAssetCode",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0035",
+      "className": "app.erp.ast.service.processor.TestErpAstMergeSourceValidation",
+      "test": "testAst013NullSourceRejectedWithMergeCodeAndLineIndex",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0035",
+      "className": "app.erp.ast.service.processor.TestErpAstMergeSourceValidation",
+      "test": "testDistinctSourcesPassValidation",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0043",
+      "className": "app.erp.ast.service.property.PropertyErpAstDepreciationResidual",
+      "test": "goldenCrossCheckMatchesTestDepreciationCalculatorNumbers",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0043",
+      "className": "app.erp.ast.service.property.PropertyErpAstDepreciationResidual",
+      "test": "tautologySelfCheck_residualClampMutationIsDetected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0043",
+      "className": "app.erp.ast.service.property.PropertyErpAstDepreciationResidual",
+      "test": "straightLineNeverBreachesResidual",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0043",
+      "className": "app.erp.ast.service.property.PropertyErpAstDepreciationResidual",
+      "test": "decliningBalanceNeverBreachesResidual",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0043",
+      "className": "app.erp.ast.service.property.PropertyErpAstDepreciationResidual",
+      "test": "straightLineConvergesToResidualAfterFullLife",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0044",
+      "className": "app.erp.ast.service.report.TestErpAstReportRendering",
+      "test": "testAssetDepreciationDetailRenderHtml",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0044",
+      "className": "app.erp.ast.service.report.TestErpAstReportRendering",
+      "test": "testAssetDepreciationDetailDataset",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0044",
+      "className": "app.erp.ast.service.report.TestErpAstReportRendering",
+      "test": "testAssetDepreciationDetailDownloadXlsxAndPdf",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0044",
+      "className": "app.erp.ast.service.report.TestErpAstReportRendering",
+      "test": "testPathInjectionRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0044",
+      "className": "app.erp.ast.service.report.TestErpAstReportRendering",
+      "test": "testAssetDisposalDetailRenderHtml",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0044",
+      "className": "app.erp.ast.service.report.TestErpAstReportRendering",
+      "test": "testAssetDisposalDetailDataset",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0044",
+      "className": "app.erp.ast.service.report.TestErpAstReportRendering",
+      "test": "testAssetDisposalDetailEmptyDatasetNoError",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0044",
+      "className": "app.erp.ast.service.report.TestErpAstReportRendering",
+      "test": "testAssetDepreciationDetailEmptyDatasetNoError",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0044",
+      "className": "app.erp.ast.service.report.TestErpAstReportRendering",
+      "test": "testAssetDisposalDetailDownloadXlsxAndPdf",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0045",
+      "className": "app.erp.ast.service.service.TestDepreciationCalculator",
+      "test": "testAst016ImpairedAssetDepreciationFollowsNetValueTrajectory",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0045",
+      "className": "app.erp.ast.service.service.TestDepreciationCalculator",
+      "test": "testAst016RoundingFeedbackNominalTrajectoryWithinTolerance",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0045",
+      "className": "app.erp.ast.service.service.TestDepreciationCalculator",
+      "test": "testReturnsZeroWhenNetBookValueAtOrBelowResidual",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0045",
+      "className": "app.erp.ast.service.service.TestDepreciationCalculator",
+      "test": "testNonZeroResidualStraightLineConvergesToResidual",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0045",
+      "className": "app.erp.ast.service.service.TestDepreciationCalculator",
+      "test": "testResidualClampTruncatesToResidualOnOvershoot",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0045",
+      "className": "app.erp.ast.service.service.TestDepreciationCalculator",
+      "test": "testAst016StraightLineNominalTrajectoryExactNoOp",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0046",
+      "className": "app.erp.ast.service.statemachine.TestErpAstAssetCapitalizationApprovalStateMachineMatrix",
+      "test": "reverseApproveAllowsOnlyApproved",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0046",
+      "className": "app.erp.ast.service.statemachine.TestErpAstAssetCapitalizationApprovalStateMachineMatrix",
+      "test": "terminalAndInitialSets",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0046",
+      "className": "app.erp.ast.service.statemachine.TestErpAstAssetCapitalizationApprovalStateMachineMatrix",
+      "test": "rejectAllowsOnlySubmitted",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0046",
+      "className": "app.erp.ast.service.statemachine.TestErpAstAssetCapitalizationApprovalStateMachineMatrix",
+      "test": "reachabilityFromInitial",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0046",
+      "className": "app.erp.ast.service.statemachine.TestErpAstAssetCapitalizationApprovalStateMachineMatrix",
+      "test": "targetStatusMethods",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0046",
+      "className": "app.erp.ast.service.statemachine.TestErpAstAssetCapitalizationApprovalStateMachineMatrix",
+      "test": "approvedIsReversibleTerminal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0046",
+      "className": "app.erp.ast.service.statemachine.TestErpAstAssetCapitalizationApprovalStateMachineMatrix",
+      "test": "approveAllowsOnlySubmitted",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0046",
+      "className": "app.erp.ast.service.statemachine.TestErpAstAssetCapitalizationApprovalStateMachineMatrix",
+      "test": "submitForApprovalDualSourceLegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0046",
+      "className": "app.erp.ast.service.statemachine.TestErpAstAssetCapitalizationApprovalStateMachineMatrix",
+      "test": "withdrawApprovalAllowsOnlySubmitted",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0046",
+      "className": "app.erp.ast.service.statemachine.TestErpAstAssetCapitalizationApprovalStateMachineMatrix",
+      "test": "transitionsMetadataConsistentWithExplicitMethods",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0046",
+      "className": "app.erp.ast.service.statemachine.TestErpAstAssetCapitalizationApprovalStateMachineMatrix",
+      "test": "submitForApprovalNullTreatedAsUnsubmitted",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0046",
+      "className": "app.erp.ast.service.statemachine.TestErpAstAssetCapitalizationApprovalStateMachineMatrix",
+      "test": "noDuplicateOrConflictingEdges",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0047",
+      "className": "app.erp.ast.service.statemachine.TestErpAstAssetCapitalizationDocumentStateMachineMatrix",
+      "test": "allStatusesCovered",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0047",
+      "className": "app.erp.ast.service.statemachine.TestErpAstAssetCapitalizationDocumentStateMachineMatrix",
+      "test": "terminalAndInitialSets",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0047",
+      "className": "app.erp.ast.service.statemachine.TestErpAstAssetCapitalizationDocumentStateMachineMatrix",
+      "test": "reverseApproveGuardAllowsNonCancelled",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0047",
+      "className": "app.erp.ast.service.statemachine.TestErpAstAssetCapitalizationDocumentStateMachineMatrix",
+      "test": "activeIsReversibleIntermediate",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0047",
+      "className": "app.erp.ast.service.statemachine.TestErpAstAssetCapitalizationDocumentStateMachineMatrix",
+      "test": "approveGuardRejectsCancelled",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0047",
+      "className": "app.erp.ast.service.statemachine.TestErpAstAssetCapitalizationDocumentStateMachineMatrix",
+      "test": "targetStatusMethods",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0047",
+      "className": "app.erp.ast.service.statemachine.TestErpAstAssetCapitalizationDocumentStateMachineMatrix",
+      "test": "transitionsMetadataConsistentWithExplicitMethods",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0047",
+      "className": "app.erp.ast.service.statemachine.TestErpAstAssetCapitalizationDocumentStateMachineMatrix",
+      "test": "approveGuardAllowsNonCancelled",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0047",
+      "className": "app.erp.ast.service.statemachine.TestErpAstAssetCapitalizationDocumentStateMachineMatrix",
+      "test": "noDuplicateOrConflictingEdges",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0047",
+      "className": "app.erp.ast.service.statemachine.TestErpAstAssetCapitalizationDocumentStateMachineMatrix",
+      "test": "reachabilityFromDraft",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0047",
+      "className": "app.erp.ast.service.statemachine.TestErpAstAssetCapitalizationDocumentStateMachineMatrix",
+      "test": "reverseApproveGuardRejectsCancelled",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0048",
+      "className": "app.erp.ast.service.statemachine.TestErpAstAssetStateMachineMatrix",
+      "test": "allDictStatusesClassified",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0048",
+      "className": "app.erp.ast.service.statemachine.TestErpAstAssetStateMachineMatrix",
+      "test": "reverseCapitalizeAllowsOnlyInService",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0048",
+      "className": "app.erp.ast.service.statemachine.TestErpAstAssetStateMachineMatrix",
+      "test": "terminalAndInitialSets",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0048",
+      "className": "app.erp.ast.service.statemachine.TestErpAstAssetStateMachineMatrix",
+      "test": "shortageDisposeAllowsOnlyInServiceOrIdle",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0048",
+      "className": "app.erp.ast.service.statemachine.TestErpAstAssetStateMachineMatrix",
+      "test": "reachabilityFromInitial",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0048",
+      "className": "app.erp.ast.service.statemachine.TestErpAstAssetStateMachineMatrix",
+      "test": "suspendAllowsOnlyInService",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0048",
+      "className": "app.erp.ast.service.statemachine.TestErpAstAssetStateMachineMatrix",
+      "test": "capitalizeAllowsOnlyDraft",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0048",
+      "className": "app.erp.ast.service.statemachine.TestErpAstAssetStateMachineMatrix",
+      "test": "reverseDisposeAllowsOnlyScrappedOrSold",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0048",
+      "className": "app.erp.ast.service.statemachine.TestErpAstAssetStateMachineMatrix",
+      "test": "capitalizeNullTreatedAsDraft",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0048",
+      "className": "app.erp.ast.service.statemachine.TestErpAstAssetStateMachineMatrix",
+      "test": "transitionsMetadataConsistentWithExplicitMethods",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0048",
+      "className": "app.erp.ast.service.statemachine.TestErpAstAssetStateMachineMatrix",
+      "test": "noDuplicateOrConflictingEdges",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0048",
+      "className": "app.erp.ast.service.statemachine.TestErpAstAssetStateMachineMatrix",
+      "test": "disposeAllowsOnlyInServiceOrIdle",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0048",
+      "className": "app.erp.ast.service.statemachine.TestErpAstAssetStateMachineMatrix",
+      "test": "resumeAllowsOnlyIdle",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0048",
+      "className": "app.erp.ast.service.statemachine.TestErpAstAssetStateMachineMatrix",
+      "test": "idleReachableViaSuspendNotDirectlyFromDraft",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0048",
+      "className": "app.erp.ast.service.statemachine.TestErpAstAssetStateMachineMatrix",
+      "test": "idleInTransitionsButNotSets",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0049",
+      "className": "app.erp.ast.service.statemachine.TestErpAstDepreciationScheduleStateMachineMatrix",
+      "test": "allDictStatusesClassified",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0049",
+      "className": "app.erp.ast.service.statemachine.TestErpAstDepreciationScheduleStateMachineMatrix",
+      "test": "reverseAllowsOnlyExecuted",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0049",
+      "className": "app.erp.ast.service.statemachine.TestErpAstDepreciationScheduleStateMachineMatrix",
+      "test": "terminalAndInitialSets",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0049",
+      "className": "app.erp.ast.service.statemachine.TestErpAstDepreciationScheduleStateMachineMatrix",
+      "test": "reachabilityFromInitial",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0049",
+      "className": "app.erp.ast.service.statemachine.TestErpAstDepreciationScheduleStateMachineMatrix",
+      "test": "restoreAllowsOnlyCancelled",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0049",
+      "className": "app.erp.ast.service.statemachine.TestErpAstDepreciationScheduleStateMachineMatrix",
+      "test": "executeNullTreatedAsPending",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0049",
+      "className": "app.erp.ast.service.statemachine.TestErpAstDepreciationScheduleStateMachineMatrix",
+      "test": "cancelAllowsOnlyPending",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0049",
+      "className": "app.erp.ast.service.statemachine.TestErpAstDepreciationScheduleStateMachineMatrix",
+      "test": "transitionsMetadataConsistentWithExplicitMethods",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0049",
+      "className": "app.erp.ast.service.statemachine.TestErpAstDepreciationScheduleStateMachineMatrix",
+      "test": "executedIsReversibleTerminal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0049",
+      "className": "app.erp.ast.service.statemachine.TestErpAstDepreciationScheduleStateMachineMatrix",
+      "test": "executeAllowsOnlyPending",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0049",
+      "className": "app.erp.ast.service.statemachine.TestErpAstDepreciationScheduleStateMachineMatrix",
+      "test": "noDuplicateOrConflictingEdges",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0050",
+      "className": "app.erp.ast.service.statemachine.TestErpAstDisposalApprovalStateMachineMatrix",
+      "test": "reverseApproveAllowsOnlyApproved",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0050",
+      "className": "app.erp.ast.service.statemachine.TestErpAstDisposalApprovalStateMachineMatrix",
+      "test": "terminalAndInitialSets",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0050",
+      "className": "app.erp.ast.service.statemachine.TestErpAstDisposalApprovalStateMachineMatrix",
+      "test": "rejectAllowsOnlySubmitted",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0050",
+      "className": "app.erp.ast.service.statemachine.TestErpAstDisposalApprovalStateMachineMatrix",
+      "test": "reachabilityFromInitial",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0050",
+      "className": "app.erp.ast.service.statemachine.TestErpAstDisposalApprovalStateMachineMatrix",
+      "test": "targetStatusMethods",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0050",
+      "className": "app.erp.ast.service.statemachine.TestErpAstDisposalApprovalStateMachineMatrix",
+      "test": "approvedIsReversibleTerminal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0050",
+      "className": "app.erp.ast.service.statemachine.TestErpAstDisposalApprovalStateMachineMatrix",
+      "test": "approveAllowsOnlySubmitted",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0050",
+      "className": "app.erp.ast.service.statemachine.TestErpAstDisposalApprovalStateMachineMatrix",
+      "test": "submitForApprovalDualSourceLegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0050",
+      "className": "app.erp.ast.service.statemachine.TestErpAstDisposalApprovalStateMachineMatrix",
+      "test": "withdrawApprovalAllowsOnlySubmitted",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0050",
+      "className": "app.erp.ast.service.statemachine.TestErpAstDisposalApprovalStateMachineMatrix",
+      "test": "transitionsMetadataConsistentWithExplicitMethods",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0050",
+      "className": "app.erp.ast.service.statemachine.TestErpAstDisposalApprovalStateMachineMatrix",
+      "test": "submitForApprovalNullTreatedAsUnsubmitted",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0050",
+      "className": "app.erp.ast.service.statemachine.TestErpAstDisposalApprovalStateMachineMatrix",
+      "test": "noDuplicateOrConflictingEdges",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0051",
+      "className": "app.erp.ast.service.statemachine.TestErpAstDisposalDocumentStateMachineMatrix",
+      "test": "allStatusesCovered",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0051",
+      "className": "app.erp.ast.service.statemachine.TestErpAstDisposalDocumentStateMachineMatrix",
+      "test": "approveTargetStatus",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0051",
+      "className": "app.erp.ast.service.statemachine.TestErpAstDisposalDocumentStateMachineMatrix",
+      "test": "terminalAndInitialSets",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0051",
+      "className": "app.erp.ast.service.statemachine.TestErpAstDisposalDocumentStateMachineMatrix",
+      "test": "approveGuardRejectsCancelled",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0051",
+      "className": "app.erp.ast.service.statemachine.TestErpAstDisposalDocumentStateMachineMatrix",
+      "test": "activeHasNoOutgoingEdge",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0051",
+      "className": "app.erp.ast.service.statemachine.TestErpAstDisposalDocumentStateMachineMatrix",
+      "test": "transitionsMetadataConsistentWithExplicitMethods",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0051",
+      "className": "app.erp.ast.service.statemachine.TestErpAstDisposalDocumentStateMachineMatrix",
+      "test": "approveGuardAllowsNonCancelled",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0051",
+      "className": "app.erp.ast.service.statemachine.TestErpAstDisposalDocumentStateMachineMatrix",
+      "test": "noDuplicateOrConflictingEdges",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0051",
+      "className": "app.erp.ast.service.statemachine.TestErpAstDisposalDocumentStateMachineMatrix",
+      "test": "reachabilityFromDraft",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0052",
+      "className": "app.erp.ast.service.statemachine.TestErpAstInventoryStateMachineMatrix",
+      "test": "allDictStatusesClassified",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0052",
+      "className": "app.erp.ast.service.statemachine.TestErpAstInventoryStateMachineMatrix",
+      "test": "cancelTargetIsTerminal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0052",
+      "className": "app.erp.ast.service.statemachine.TestErpAstInventoryStateMachineMatrix",
+      "test": "createAllowsOnlyDraft",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0052",
+      "className": "app.erp.ast.service.statemachine.TestErpAstInventoryStateMachineMatrix",
+      "test": "terminalAndInitialSets",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0052",
+      "className": "app.erp.ast.service.statemachine.TestErpAstInventoryStateMachineMatrix",
+      "test": "reverseAllowsOnlyPosted",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0052",
+      "className": "app.erp.ast.service.statemachine.TestErpAstInventoryStateMachineMatrix",
+      "test": "reverseTargetIsNonTerminal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0052",
+      "className": "app.erp.ast.service.statemachine.TestErpAstInventoryStateMachineMatrix",
+      "test": "reachabilityFromInitial",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0052",
+      "className": "app.erp.ast.service.statemachine.TestErpAstInventoryStateMachineMatrix",
+      "test": "createNullTreatedAsDraft",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0052",
+      "className": "app.erp.ast.service.statemachine.TestErpAstInventoryStateMachineMatrix",
+      "test": "submitForCountAllowsOnlyDraft",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0052",
+      "className": "app.erp.ast.service.statemachine.TestErpAstInventoryStateMachineMatrix",
+      "test": "postAllowsOnlyReconciling",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0052",
+      "className": "app.erp.ast.service.statemachine.TestErpAstInventoryStateMachineMatrix",
+      "test": "reconcileAllowsOnlyCounting",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0052",
+      "className": "app.erp.ast.service.statemachine.TestErpAstInventoryStateMachineMatrix",
+      "test": "cancelAllowsOnlyDraftOrCounting",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0052",
+      "className": "app.erp.ast.service.statemachine.TestErpAstInventoryStateMachineMatrix",
+      "test": "transitionsMetadataConsistentWithExplicitMethods",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0052",
+      "className": "app.erp.ast.service.statemachine.TestErpAstInventoryStateMachineMatrix",
+      "test": "noDuplicateOrConflictingEdges",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0053",
+      "className": "app.erp.ast.service.statemachine.TestErpAstMaintenanceStateMachineMatrix",
+      "test": "allDictStatusesClassified",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0053",
+      "className": "app.erp.ast.service.statemachine.TestErpAstMaintenanceStateMachineMatrix",
+      "test": "cancelTargetIsTerminal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0053",
+      "className": "app.erp.ast.service.statemachine.TestErpAstMaintenanceStateMachineMatrix",
+      "test": "createAllowsOnlyDraft",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0053",
+      "className": "app.erp.ast.service.statemachine.TestErpAstMaintenanceStateMachineMatrix",
+      "test": "submitAllowsOnlyDraft",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0053",
+      "className": "app.erp.ast.service.statemachine.TestErpAstMaintenanceStateMachineMatrix",
+      "test": "terminalAndInitialSets",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0053",
+      "className": "app.erp.ast.service.statemachine.TestErpAstMaintenanceStateMachineMatrix",
+      "test": "startWorkAllowsOnlySubmitted",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0053",
+      "className": "app.erp.ast.service.statemachine.TestErpAstMaintenanceStateMachineMatrix",
+      "test": "reverseAllowsOnlyPosted",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0053",
+      "className": "app.erp.ast.service.statemachine.TestErpAstMaintenanceStateMachineMatrix",
+      "test": "completeWorkAllowsOnlyInProgress",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0053",
+      "className": "app.erp.ast.service.statemachine.TestErpAstMaintenanceStateMachineMatrix",
+      "test": "postAllowsOnlyCompleted",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0053",
+      "className": "app.erp.ast.service.statemachine.TestErpAstMaintenanceStateMachineMatrix",
+      "test": "reverseTargetIsNonTerminal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0053",
+      "className": "app.erp.ast.service.statemachine.TestErpAstMaintenanceStateMachineMatrix",
+      "test": "reachabilityFromInitial",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0053",
+      "className": "app.erp.ast.service.statemachine.TestErpAstMaintenanceStateMachineMatrix",
+      "test": "createNullTreatedAsDraft",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0053",
+      "className": "app.erp.ast.service.statemachine.TestErpAstMaintenanceStateMachineMatrix",
+      "test": "cancelAllowsOnlyDraftOrSubmitted",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0053",
+      "className": "app.erp.ast.service.statemachine.TestErpAstMaintenanceStateMachineMatrix",
+      "test": "transitionsMetadataConsistentWithExplicitMethods",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0053",
+      "className": "app.erp.ast.service.statemachine.TestErpAstMaintenanceStateMachineMatrix",
+      "test": "noDuplicateOrConflictingEdges",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0054",
+      "className": "app.erp.ast.service.statemachine.TestErpAstMergeApprovalStateMachineMatrix",
+      "test": "reverseApproveAllowsOnlyApproved",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0054",
+      "className": "app.erp.ast.service.statemachine.TestErpAstMergeApprovalStateMachineMatrix",
+      "test": "terminalAndInitialSets",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0054",
+      "className": "app.erp.ast.service.statemachine.TestErpAstMergeApprovalStateMachineMatrix",
+      "test": "rejectAllowsOnlySubmitted",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0054",
+      "className": "app.erp.ast.service.statemachine.TestErpAstMergeApprovalStateMachineMatrix",
+      "test": "reachabilityFromInitial",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0054",
+      "className": "app.erp.ast.service.statemachine.TestErpAstMergeApprovalStateMachineMatrix",
+      "test": "targetStatusMethods",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0054",
+      "className": "app.erp.ast.service.statemachine.TestErpAstMergeApprovalStateMachineMatrix",
+      "test": "approvedIsReversibleTerminal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0054",
+      "className": "app.erp.ast.service.statemachine.TestErpAstMergeApprovalStateMachineMatrix",
+      "test": "approveAllowsOnlySubmitted",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0054",
+      "className": "app.erp.ast.service.statemachine.TestErpAstMergeApprovalStateMachineMatrix",
+      "test": "submitForApprovalDualSourceLegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0054",
+      "className": "app.erp.ast.service.statemachine.TestErpAstMergeApprovalStateMachineMatrix",
+      "test": "withdrawApprovalAllowsOnlySubmitted",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0054",
+      "className": "app.erp.ast.service.statemachine.TestErpAstMergeApprovalStateMachineMatrix",
+      "test": "transitionsMetadataConsistentWithExplicitMethods",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0054",
+      "className": "app.erp.ast.service.statemachine.TestErpAstMergeApprovalStateMachineMatrix",
+      "test": "submitForApprovalNullTreatedAsUnsubmitted",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0054",
+      "className": "app.erp.ast.service.statemachine.TestErpAstMergeApprovalStateMachineMatrix",
+      "test": "noDuplicateOrConflictingEdges",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0054",
+      "className": "app.erp.ast.service.statemachine.TestErpAstMergeApprovalStateMachineMatrix",
+      "test": "reverseApproveNominalEdgeMetadata",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0055",
+      "className": "app.erp.ast.service.statemachine.TestErpAstMergeDocumentStateMachineMatrix",
+      "test": "allStatusesCovered",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0055",
+      "className": "app.erp.ast.service.statemachine.TestErpAstMergeDocumentStateMachineMatrix",
+      "test": "approveTargetStatus",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0055",
+      "className": "app.erp.ast.service.statemachine.TestErpAstMergeDocumentStateMachineMatrix",
+      "test": "terminalAndInitialSets",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0055",
+      "className": "app.erp.ast.service.statemachine.TestErpAstMergeDocumentStateMachineMatrix",
+      "test": "approveGuardRejectsCancelled",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0055",
+      "className": "app.erp.ast.service.statemachine.TestErpAstMergeDocumentStateMachineMatrix",
+      "test": "activeHasNoOutgoingEdge",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0055",
+      "className": "app.erp.ast.service.statemachine.TestErpAstMergeDocumentStateMachineMatrix",
+      "test": "transitionsMetadataConsistentWithExplicitMethods",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0055",
+      "className": "app.erp.ast.service.statemachine.TestErpAstMergeDocumentStateMachineMatrix",
+      "test": "approveGuardAllowsNonCancelled",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0055",
+      "className": "app.erp.ast.service.statemachine.TestErpAstMergeDocumentStateMachineMatrix",
+      "test": "noDuplicateOrConflictingEdges",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0055",
+      "className": "app.erp.ast.service.statemachine.TestErpAstMergeDocumentStateMachineMatrix",
+      "test": "reachabilityFromDraft",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0056",
+      "className": "app.erp.ast.service.statemachine.TestErpAstMovementStateMachines",
+      "test": "documentIsCancelledGuard",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0056",
+      "className": "app.erp.ast.service.statemachine.TestErpAstMovementStateMachines",
+      "test": "approvalTargetStatusMethods",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0056",
+      "className": "app.erp.ast.service.statemachine.TestErpAstMovementStateMachines",
+      "test": "approvalTerminalAndInitialSets",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0056",
+      "className": "app.erp.ast.service.statemachine.TestErpAstMovementStateMachines",
+      "test": "reverseApproveAllowsOnlyApproved",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0056",
+      "className": "app.erp.ast.service.statemachine.TestErpAstMovementStateMachines",
+      "test": "documentTransitionsEmpty",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0056",
+      "className": "app.erp.ast.service.statemachine.TestErpAstMovementStateMachines",
+      "test": "rejectAllowsOnlySubmitted",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0056",
+      "className": "app.erp.ast.service.statemachine.TestErpAstMovementStateMachines",
+      "test": "documentDeadStateActiveHasNoWriter",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0056",
+      "className": "app.erp.ast.service.statemachine.TestErpAstMovementStateMachines",
+      "test": "approvalNoDuplicateOrConflictingEdges",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0056",
+      "className": "app.erp.ast.service.statemachine.TestErpAstMovementStateMachines",
+      "test": "approvedIsReversibleTerminal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0056",
+      "className": "app.erp.ast.service.statemachine.TestErpAstMovementStateMachines",
+      "test": "approveAllowsOnlySubmitted",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0056",
+      "className": "app.erp.ast.service.statemachine.TestErpAstMovementStateMachines",
+      "test": "submitForApprovalDualSourceLegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0056",
+      "className": "app.erp.ast.service.statemachine.TestErpAstMovementStateMachines",
+      "test": "withdrawApprovalAllowsOnlySubmitted",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0056",
+      "className": "app.erp.ast.service.statemachine.TestErpAstMovementStateMachines",
+      "test": "approvalTransitionsMetadataConsistentWithExplicitMethods",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0056",
+      "className": "app.erp.ast.service.statemachine.TestErpAstMovementStateMachines",
+      "test": "documentTerminalAndInitialSets",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0056",
+      "className": "app.erp.ast.service.statemachine.TestErpAstMovementStateMachines",
+      "test": "submitForApprovalNullTreatedAsUnsubmitted",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0056",
+      "className": "app.erp.ast.service.statemachine.TestErpAstMovementStateMachines",
+      "test": "documentAllStatusesCovered",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0056",
+      "className": "app.erp.ast.service.statemachine.TestErpAstMovementStateMachines",
+      "test": "approvalReachabilityFromInitial",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0057",
+      "className": "app.erp.ast.service.statemachine.TestErpAstSplitApprovalStateMachineMatrix",
+      "test": "reverseApproveAllowsOnlyApproved",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0057",
+      "className": "app.erp.ast.service.statemachine.TestErpAstSplitApprovalStateMachineMatrix",
+      "test": "terminalAndInitialSets",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0057",
+      "className": "app.erp.ast.service.statemachine.TestErpAstSplitApprovalStateMachineMatrix",
+      "test": "rejectAllowsOnlySubmitted",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0057",
+      "className": "app.erp.ast.service.statemachine.TestErpAstSplitApprovalStateMachineMatrix",
+      "test": "reachabilityFromInitial",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0057",
+      "className": "app.erp.ast.service.statemachine.TestErpAstSplitApprovalStateMachineMatrix",
+      "test": "targetStatusMethods",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0057",
+      "className": "app.erp.ast.service.statemachine.TestErpAstSplitApprovalStateMachineMatrix",
+      "test": "approvedIsReversibleTerminal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0057",
+      "className": "app.erp.ast.service.statemachine.TestErpAstSplitApprovalStateMachineMatrix",
+      "test": "approveAllowsOnlySubmitted",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0057",
+      "className": "app.erp.ast.service.statemachine.TestErpAstSplitApprovalStateMachineMatrix",
+      "test": "submitForApprovalDualSourceLegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0057",
+      "className": "app.erp.ast.service.statemachine.TestErpAstSplitApprovalStateMachineMatrix",
+      "test": "withdrawApprovalAllowsOnlySubmitted",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0057",
+      "className": "app.erp.ast.service.statemachine.TestErpAstSplitApprovalStateMachineMatrix",
+      "test": "transitionsMetadataConsistentWithExplicitMethods",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0057",
+      "className": "app.erp.ast.service.statemachine.TestErpAstSplitApprovalStateMachineMatrix",
+      "test": "submitForApprovalNullTreatedAsUnsubmitted",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0057",
+      "className": "app.erp.ast.service.statemachine.TestErpAstSplitApprovalStateMachineMatrix",
+      "test": "noDuplicateOrConflictingEdges",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0057",
+      "className": "app.erp.ast.service.statemachine.TestErpAstSplitApprovalStateMachineMatrix",
+      "test": "reverseApproveNominalEdgeMetadata",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0058",
+      "className": "app.erp.ast.service.statemachine.TestErpAstSplitDocumentStateMachineMatrix",
+      "test": "allStatusesCovered",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0058",
+      "className": "app.erp.ast.service.statemachine.TestErpAstSplitDocumentStateMachineMatrix",
+      "test": "approveTargetStatus",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0058",
+      "className": "app.erp.ast.service.statemachine.TestErpAstSplitDocumentStateMachineMatrix",
+      "test": "terminalAndInitialSets",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0058",
+      "className": "app.erp.ast.service.statemachine.TestErpAstSplitDocumentStateMachineMatrix",
+      "test": "approveGuardRejectsCancelled",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0058",
+      "className": "app.erp.ast.service.statemachine.TestErpAstSplitDocumentStateMachineMatrix",
+      "test": "activeHasNoOutgoingEdge",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0058",
+      "className": "app.erp.ast.service.statemachine.TestErpAstSplitDocumentStateMachineMatrix",
+      "test": "transitionsMetadataConsistentWithExplicitMethods",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0058",
+      "className": "app.erp.ast.service.statemachine.TestErpAstSplitDocumentStateMachineMatrix",
+      "test": "approveGuardAllowsNonCancelled",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0058",
+      "className": "app.erp.ast.service.statemachine.TestErpAstSplitDocumentStateMachineMatrix",
+      "test": "noDuplicateOrConflictingEdges",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0058",
+      "className": "app.erp.ast.service.statemachine.TestErpAstSplitDocumentStateMachineMatrix",
+      "test": "reachabilityFromDraft",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0059",
+      "className": "app.erp.ast.service.statemachine.TestErpAstValueAdjustmentApprovalStateMachineMatrix",
+      "test": "reverseApproveAllowsOnlyApproved",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0059",
+      "className": "app.erp.ast.service.statemachine.TestErpAstValueAdjustmentApprovalStateMachineMatrix",
+      "test": "terminalAndInitialSets",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0059",
+      "className": "app.erp.ast.service.statemachine.TestErpAstValueAdjustmentApprovalStateMachineMatrix",
+      "test": "rejectAllowsOnlySubmitted",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0059",
+      "className": "app.erp.ast.service.statemachine.TestErpAstValueAdjustmentApprovalStateMachineMatrix",
+      "test": "reachabilityFromInitial",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0059",
+      "className": "app.erp.ast.service.statemachine.TestErpAstValueAdjustmentApprovalStateMachineMatrix",
+      "test": "targetStatusMethods",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0059",
+      "className": "app.erp.ast.service.statemachine.TestErpAstValueAdjustmentApprovalStateMachineMatrix",
+      "test": "approvedIsReversibleTerminal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0059",
+      "className": "app.erp.ast.service.statemachine.TestErpAstValueAdjustmentApprovalStateMachineMatrix",
+      "test": "approveAllowsOnlySubmitted",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0059",
+      "className": "app.erp.ast.service.statemachine.TestErpAstValueAdjustmentApprovalStateMachineMatrix",
+      "test": "submitForApprovalDualSourceLegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0059",
+      "className": "app.erp.ast.service.statemachine.TestErpAstValueAdjustmentApprovalStateMachineMatrix",
+      "test": "withdrawApprovalAllowsOnlySubmitted",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0059",
+      "className": "app.erp.ast.service.statemachine.TestErpAstValueAdjustmentApprovalStateMachineMatrix",
+      "test": "transitionsMetadataConsistentWithExplicitMethods",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0059",
+      "className": "app.erp.ast.service.statemachine.TestErpAstValueAdjustmentApprovalStateMachineMatrix",
+      "test": "submitForApprovalNullTreatedAsUnsubmitted",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0059",
+      "className": "app.erp.ast.service.statemachine.TestErpAstValueAdjustmentApprovalStateMachineMatrix",
+      "test": "noDuplicateOrConflictingEdges",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0060",
+      "className": "app.erp.ast.service.statemachine.TestErpAstValueAdjustmentDocumentStateMachineMatrix",
+      "test": "cancelGuardRejectsCancelled",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0060",
+      "className": "app.erp.ast.service.statemachine.TestErpAstValueAdjustmentDocumentStateMachineMatrix",
+      "test": "allStatusesCovered",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0060",
+      "className": "app.erp.ast.service.statemachine.TestErpAstValueAdjustmentDocumentStateMachineMatrix",
+      "test": "cancelGuardRejectsActive",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0060",
+      "className": "app.erp.ast.service.statemachine.TestErpAstValueAdjustmentDocumentStateMachineMatrix",
+      "test": "terminalAndInitialSets",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0060",
+      "className": "app.erp.ast.service.statemachine.TestErpAstValueAdjustmentDocumentStateMachineMatrix",
+      "test": "approveGuardRejectsCancelled",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0060",
+      "className": "app.erp.ast.service.statemachine.TestErpAstValueAdjustmentDocumentStateMachineMatrix",
+      "test": "targetStatusMethods",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0060",
+      "className": "app.erp.ast.service.statemachine.TestErpAstValueAdjustmentDocumentStateMachineMatrix",
+      "test": "activeHasNoOutgoingEdge",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0060",
+      "className": "app.erp.ast.service.statemachine.TestErpAstValueAdjustmentDocumentStateMachineMatrix",
+      "test": "transitionsMetadataConsistentWithExplicitMethods",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0060",
+      "className": "app.erp.ast.service.statemachine.TestErpAstValueAdjustmentDocumentStateMachineMatrix",
+      "test": "approveGuardAllowsNonCancelled",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0060",
+      "className": "app.erp.ast.service.statemachine.TestErpAstValueAdjustmentDocumentStateMachineMatrix",
+      "test": "noDuplicateOrConflictingEdges",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0060",
+      "className": "app.erp.ast.service.statemachine.TestErpAstValueAdjustmentDocumentStateMachineMatrix",
+      "test": "reachabilityFromDraft",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0060",
+      "className": "app.erp.ast.service.statemachine.TestErpAstValueAdjustmentDocumentStateMachineMatrix",
+      "test": "cancelGuardAllowsOnlyDraft",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-AST-0061",
+      "className": "app.erp.ast.service.statemachine.TestErpStateMachineGuardTable",
+      "test": "generateGuardTable",
+      "status": "passed"
+    }
+  ],
+  "unmapped": []
+}

@@ -1,0 +1,2183 @@
+{
+  "tcResults": [
+    {
+      "tc": "TC-PUR-0016",
+      "className": "app.erp.pur.service.TestErpPurBudgetControlIntegration",
+      "test": "testPurchaseOrderHardBlocked",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0016",
+      "className": "app.erp.pur.service.TestErpPurBudgetControlIntegration",
+      "test": "testPurchaseOrderWarnPassedWithLog",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0016",
+      "className": "app.erp.pur.service.TestErpPurBudgetControlIntegration",
+      "test": "testNoBudgetLineMatchedPasses",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0017",
+      "className": "app.erp.pur.service.TestErpPurCrudSaveChannel",
+      "test": "testSaveChannelAllowsApprovedCreate",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0017",
+      "className": "app.erp.pur.service.TestErpPurCrudSaveChannel",
+      "test": "testPostedSaveGuardContract",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0018",
+      "className": "app.erp.pur.service.TestErpPurCrudStatusLock",
+      "test": "testFiveBranchGuard",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0019",
+      "className": "app.erp.pur.service.TestErpPurFinanceReversalWriteback",
+      "test": "testFinanceReverseRollsBackPurchaseInvoicePostedAndApproveStatus",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0019",
+      "className": "app.erp.pur.service.TestErpPurFinanceReversalWriteback",
+      "test": "testFinanceReverseWithoutExistingSourceLeavesRedVoucherPostedAndAlerts",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0020",
+      "className": "app.erp.pur.service.TestErpPurInvoiceApproval",
+      "test": "testInactiveSupplierRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0020",
+      "className": "app.erp.pur.service.TestErpPurInvoiceApproval",
+      "test": "testSubmitApproveReverseRejectResubmit",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0020",
+      "className": "app.erp.pur.service.TestErpPurInvoiceApproval",
+      "test": "testCancelFromDraft",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0020",
+      "className": "app.erp.pur.service.TestErpPurInvoiceApproval",
+      "test": "testSoDRejectionProducesZeroVoucher",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0020",
+      "className": "app.erp.pur.service.TestErpPurInvoiceApproval",
+      "test": "testIllegalTransitionFromApproved",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0020",
+      "className": "app.erp.pur.service.TestErpPurInvoiceApproval",
+      "test": "testWithdrawSubmit",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0021",
+      "className": "app.erp.pur.service.TestErpPurInvoiceCommitmentRestore",
+      "test": "testInvoiceCancelRestoresCommitment",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0021",
+      "className": "app.erp.pur.service.TestErpPurInvoiceCommitmentRestore",
+      "test": "testConfigDisabledNoRestore",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0021",
+      "className": "app.erp.pur.service.TestErpPurInvoiceCommitmentRestore",
+      "test": "testSeqBMultiInvoiceTwoActiveBoundary",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0021",
+      "className": "app.erp.pur.service.TestErpPurInvoiceCommitmentRestore",
+      "test": "testPoRejectedNoRestore",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0021",
+      "className": "app.erp.pur.service.TestErpPurInvoiceCommitmentRestore",
+      "test": "testCancelNeverApprovedNoRestore",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0021",
+      "className": "app.erp.pur.service.TestErpPurInvoiceCommitmentRestore",
+      "test": "testPoCancelledNoRestore",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0021",
+      "className": "app.erp.pur.service.TestErpPurInvoiceCommitmentRestore",
+      "test": "testInvoiceReverseApproveRestoresCommitment",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0021",
+      "className": "app.erp.pur.service.TestErpPurInvoiceCommitmentRestore",
+      "test": "testNoLinkedOrderNoRestore",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0021",
+      "className": "app.erp.pur.service.TestErpPurInvoiceCommitmentRestore",
+      "test": "testDoubleReverseApproveNoSecondRestore",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0022",
+      "className": "app.erp.pur.service.TestErpPurInvoicePosting",
+      "test": "testApproveGeneratesApInvoiceVoucherAndPosted",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0022",
+      "className": "app.erp.pur.service.TestErpPurInvoicePosting",
+      "test": "testReverseApproveGeneratesRedVoucher",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0022",
+      "className": "app.erp.pur.service.TestErpPurInvoicePosting",
+      "test": "testGlMappingRuleOverrideChangesSubjectCode",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0023",
+      "className": "app.erp.pur.service.TestErpPurMdResponseMasking",
+      "test": "unitPriceUnauthorizedSeesNull",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0023",
+      "className": "app.erp.pur.service.TestErpPurMdResponseMasking",
+      "test": "noContextFailClosed",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0023",
+      "className": "app.erp.pur.service.TestErpPurMdResponseMasking",
+      "test": "unitPriceAuthorizedRolesSeePlaintext",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0024",
+      "className": "app.erp.pur.service.TestErpPurMultiCurrencyPosting",
+      "test": "testMultiCurrencyApInvoiceLineAmounts",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0024",
+      "className": "app.erp.pur.service.TestErpPurMultiCurrencyPosting",
+      "test": "testMultiCurrencyPaymentLineAmounts",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0025",
+      "className": "app.erp.pur.service.TestErpPurOrderApproval",
+      "test": "testOrderCancelFromDraft",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0025",
+      "className": "app.erp.pur.service.TestErpPurOrderApproval",
+      "test": "testOrderRejectAndResubmit",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0025",
+      "className": "app.erp.pur.service.TestErpPurOrderApproval",
+      "test": "testOrderInactiveSupplierRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0025",
+      "className": "app.erp.pur.service.TestErpPurOrderApproval",
+      "test": "testSoDNullUserSkipsGuard",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0025",
+      "className": "app.erp.pur.service.TestErpPurOrderApproval",
+      "test": "testOrderIllegalTransitionRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0025",
+      "className": "app.erp.pur.service.TestErpPurOrderApproval",
+      "test": "testOrderSubmitApproveRejectResubmit",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0025",
+      "className": "app.erp.pur.service.TestErpPurOrderApproval",
+      "test": "testSoDCreatorCannotSelfApprove",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0026",
+      "className": "app.erp.pur.service.TestErpPurOrderCommitment",
+      "test": "testCancelReversesCommitmentVoucher",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0026",
+      "className": "app.erp.pur.service.TestErpPurOrderCommitment",
+      "test": "testReverseApproveReversesCommitmentVoucher",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0026",
+      "className": "app.erp.pur.service.TestErpPurOrderCommitment",
+      "test": "testApproveTriggersCommitmentVoucherWhenEnabled",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0027",
+      "className": "app.erp.pur.service.TestErpPurOrderCtDiscount",
+      "test": "testNoBandFallsBackToOriginalPrice",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0027",
+      "className": "app.erp.pur.service.TestErpPurOrderCtDiscount",
+      "test": "testLineSaveViaGraphQLAppliesDiscountImmediately",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0027",
+      "className": "app.erp.pur.service.TestErpPurOrderCtDiscount",
+      "test": "testConfigDisabledZeroApplication",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0027",
+      "className": "app.erp.pur.service.TestErpPurOrderCtDiscount",
+      "test": "testBandHitAppliesDiscountedPriceOnApprove",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0027",
+      "className": "app.erp.pur.service.TestErpPurOrderCtDiscount",
+      "test": "testQtyCrossBandRecalculatedOnApprove",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0027",
+      "className": "app.erp.pur.service.TestErpPurOrderCtDiscount",
+      "test": "testOverridePriceTakesPrecedence",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0028",
+      "className": "app.erp.pur.service.TestErpPurOrderToReceiveEnd",
+      "test": "testOrderToReceiveToEnd",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0029",
+      "className": "app.erp.pur.service.TestErpPurPaymentApproval",
+      "test": "testInactiveSupplierRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0029",
+      "className": "app.erp.pur.service.TestErpPurPaymentApproval",
+      "test": "testSubmitApproveReverse",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0029",
+      "className": "app.erp.pur.service.TestErpPurPaymentApproval",
+      "test": "testCancelFromDraft",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0029",
+      "className": "app.erp.pur.service.TestErpPurPaymentApproval",
+      "test": "testSoDRejectionProducesZeroVoucher",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0029",
+      "className": "app.erp.pur.service.TestErpPurPaymentApproval",
+      "test": "testIllegalTransition",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0030",
+      "className": "app.erp.pur.service.TestErpPurPaymentApprovalNotifications",
+      "test": "testRejectedResultNotifiesSubmitter",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0030",
+      "className": "app.erp.pur.service.TestErpPurPaymentApprovalNotifications",
+      "test": "testCcStepInstanceAndRoleNotifications",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0030",
+      "className": "app.erp.pur.service.TestErpPurPaymentApprovalNotifications",
+      "test": "testApprovalResultNotifiesSubmitter",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0031",
+      "className": "app.erp.pur.service.TestErpPurPaymentSettlement",
+      "test": "testPartialSettlement",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0031",
+      "className": "app.erp.pur.service.TestErpPurPaymentSettlement",
+      "test": "testCrossSupplierRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0031",
+      "className": "app.erp.pur.service.TestErpPurPaymentSettlement",
+      "test": "testReverseSettlementRestoresBalance",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0031",
+      "className": "app.erp.pur.service.TestErpPurPaymentSettlement",
+      "test": "testFullSettlement",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0031",
+      "className": "app.erp.pur.service.TestErpPurPaymentSettlement",
+      "test": "testOverInvoiceBalanceRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0032",
+      "className": "app.erp.pur.service.TestErpPurPaymentSettlementCancelGuard",
+      "test": "testUnsettledPaymentAndInvoiceCancelStillPass",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0032",
+      "className": "app.erp.pur.service.TestErpPurPaymentSettlementCancelGuard",
+      "test": "testSettledInvoiceCancelRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0032",
+      "className": "app.erp.pur.service.TestErpPurPaymentSettlementCancelGuard",
+      "test": "testSettledPaymentCancelRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0032",
+      "className": "app.erp.pur.service.TestErpPurPaymentSettlementCancelGuard",
+      "test": "testSettledPaymentReverseApproveRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0032",
+      "className": "app.erp.pur.service.TestErpPurPaymentSettlementCancelGuard",
+      "test": "testReverseSettlementThenCancelSucceeds",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0033",
+      "className": "app.erp.pur.service.TestErpPurPaymentSettlementDocStatusGuard",
+      "test": "testCancelledInvoiceSettleRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0033",
+      "className": "app.erp.pur.service.TestErpPurPaymentSettlementDocStatusGuard",
+      "test": "testActiveDocsSettleAndReverseStillPass",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0033",
+      "className": "app.erp.pur.service.TestErpPurPaymentSettlementDocStatusGuard",
+      "test": "testCancelledPaymentSettleRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0033",
+      "className": "app.erp.pur.service.TestErpPurPaymentSettlementDocStatusGuard",
+      "test": "testCancelledInvoiceReverseSettlementRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0033",
+      "className": "app.erp.pur.service.TestErpPurPaymentSettlementDocStatusGuard",
+      "test": "testCancelledPaymentReverseSettlementRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0034",
+      "className": "app.erp.pur.service.TestErpPurPaymentWorkflowApproval",
+      "test": "testSubmitAgreeThenApproved",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0034",
+      "className": "app.erp.pur.service.TestErpPurPaymentWorkflowApproval",
+      "test": "testResubmitAfterRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0034",
+      "className": "app.erp.pur.service.TestErpPurPaymentWorkflowApproval",
+      "test": "testDisagreeThenRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0035",
+      "className": "app.erp.pur.service.TestErpPurPriceVariancePosting",
+      "test": "testPostDifferencePriceUpSplitsPpv",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0035",
+      "className": "app.erp.pur.service.TestErpPurPriceVariancePosting",
+      "test": "testOrderPriceZeroSkipped",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0035",
+      "className": "app.erp.pur.service.TestErpPurPriceVariancePosting",
+      "test": "testNoReceiveLineIdSkipped",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0035",
+      "className": "app.erp.pur.service.TestErpPurPriceVariancePosting",
+      "test": "testPostDifferencePriceDownCreditsPpv",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0035",
+      "className": "app.erp.pur.service.TestErpPurPriceVariancePosting",
+      "test": "testStrictRejectsUnchanged",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0035",
+      "className": "app.erp.pur.service.TestErpPurPriceVariancePosting",
+      "test": "testDefaultRejectFamilyNoPpv",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0035",
+      "className": "app.erp.pur.service.TestErpPurPriceVariancePosting",
+      "test": "testVarianceZeroNoPpv",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0035",
+      "className": "app.erp.pur.service.TestErpPurPriceVariancePosting",
+      "test": "testWithinToleranceNoPpv",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0035",
+      "className": "app.erp.pur.service.TestErpPurPriceVariancePosting",
+      "test": "testPostDifferenceOverridesStrict",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0036",
+      "className": "app.erp.pur.service.TestErpPurProcureToPayEnd",
+      "test": "testProcureToPayPartialSettlement",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0036",
+      "className": "app.erp.pur.service.TestErpPurProcureToPayEnd",
+      "test": "testFinanceReconciliationLayerExceptions",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0036",
+      "className": "app.erp.pur.service.TestErpPurProcureToPayEnd",
+      "test": "testFinanceReconciliationLayerPayable",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0036",
+      "className": "app.erp.pur.service.TestErpPurProcureToPayEnd",
+      "test": "testReverseScenarios",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0037",
+      "className": "app.erp.pur.service.TestErpPurQuotationRfqReverseApprove",
+      "test": "testQuotationCancelledDocWithdrawApprovalBlocked",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0037",
+      "className": "app.erp.pur.service.TestErpPurQuotationRfqReverseApprove",
+      "test": "testQuotationSubmitApproveReverseApproveHappyPath",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0037",
+      "className": "app.erp.pur.service.TestErpPurQuotationRfqReverseApprove",
+      "test": "testQuotationReverseApproveSetsRejectedAndClearsApprover",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0037",
+      "className": "app.erp.pur.service.TestErpPurQuotationRfqReverseApprove",
+      "test": "testRfqReverseApproveSetsRejectedAndClearsApprover",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0037",
+      "className": "app.erp.pur.service.TestErpPurQuotationRfqReverseApprove",
+      "test": "testRfqSubmitApproveReverseApproveHappyPath",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0037",
+      "className": "app.erp.pur.service.TestErpPurQuotationRfqReverseApprove",
+      "test": "testRfqCancelledDocReverseApproveBlocked",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0037",
+      "className": "app.erp.pur.service.TestErpPurQuotationRfqReverseApprove",
+      "test": "testQuotationCancelledDocRejectBlocked",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0038",
+      "className": "app.erp.pur.service.TestErpPurReceiveApproval",
+      "test": "testInactiveSupplierRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0038",
+      "className": "app.erp.pur.service.TestErpPurReceiveApproval",
+      "test": "testCancelFromDraft",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0038",
+      "className": "app.erp.pur.service.TestErpPurReceiveApproval",
+      "test": "testIllegalTransitionRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0038",
+      "className": "app.erp.pur.service.TestErpPurReceiveApproval",
+      "test": "testSubmitRejectResubmit",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0039",
+      "className": "app.erp.pur.service.TestErpPurReceiveCancelInspectionLinkage",
+      "test": "testCancelReceiveCancelsPendingKeepsAccepted",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0039",
+      "className": "app.erp.pur.service.TestErpPurReceiveCancelInspectionLinkage",
+      "test": "testCancelWithConfigDisabledKeepsPending",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0039",
+      "className": "app.erp.pur.service.TestErpPurReceiveCancelInspectionLinkage",
+      "test": "testCancelWithNoLinkedInspection",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0040",
+      "className": "app.erp.pur.service.TestErpPurReceiveCancelRollup",
+      "test": "testCancelledReceiveRollsOrderBackToUnreceived",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0040",
+      "className": "app.erp.pur.service.TestErpPurReceiveCancelRollup",
+      "test": "testCancelledReceiveReleasesToleranceBudget",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0040",
+      "className": "app.erp.pur.service.TestErpPurReceiveCancelRollup",
+      "test": "testCancelledReturnReleasesReturnableQty",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0041",
+      "className": "app.erp.pur.service.TestErpPurReceiveMaterialCostAggregation",
+      "test": "testMaterialAggregationDisabledByConfig",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0041",
+      "className": "app.erp.pur.service.TestErpPurReceiveMaterialCostAggregation",
+      "test": "testApproveTriggersMaterialAggregation",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0041",
+      "className": "app.erp.pur.service.TestErpPurReceiveMaterialCostAggregation",
+      "test": "testStrictBudgetRejectsApproval",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0041",
+      "className": "app.erp.pur.service.TestErpPurReceiveMaterialCostAggregation",
+      "test": "testNullProjectIdSkipsAggregation",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0042",
+      "className": "app.erp.pur.service.TestErpPurReceiveOverReceiptTolerance",
+      "test": "testAggregatedOverReceiptRejectsSecond",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0042",
+      "className": "app.erp.pur.service.TestErpPurReceiveOverReceiptTolerance",
+      "test": "testBoundaryExactlyToleranceApproves",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0042",
+      "className": "app.erp.pur.service.TestErpPurReceiveOverReceiptTolerance",
+      "test": "testWithinToleranceApproves",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0042",
+      "className": "app.erp.pur.service.TestErpPurReceiveOverReceiptTolerance",
+      "test": "testStrictRejectsOverReceipt",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0042",
+      "className": "app.erp.pur.service.TestErpPurReceiveOverReceiptTolerance",
+      "test": "testNonStrictWarnsAndApproves",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0042",
+      "className": "app.erp.pur.service.TestErpPurReceiveOverReceiptTolerance",
+      "test": "testNoOrderLineSkipped",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0043",
+      "className": "app.erp.pur.service.TestErpPurReceiveStockMove",
+      "test": "testReceiveStatusRollupToOrder",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0043",
+      "className": "app.erp.pur.service.TestErpPurReceiveStockMove",
+      "test": "testApproveGeneratesIncomingMoveAndPosting",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0043",
+      "className": "app.erp.pur.service.TestErpPurReceiveStockMove",
+      "test": "testApproveIdempotent",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0043",
+      "className": "app.erp.pur.service.TestErpPurReceiveStockMove",
+      "test": "testReverseApproveInternallyReversesMove",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0044",
+      "className": "app.erp.pur.service.TestErpPurRequisitionApproval",
+      "test": "testReqSubmitApproveRejectResubmit",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0044",
+      "className": "app.erp.pur.service.TestErpPurRequisitionApproval",
+      "test": "testReqRejectAndResubmit",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0044",
+      "className": "app.erp.pur.service.TestErpPurRequisitionApproval",
+      "test": "testReqCancelFromDraft",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0044",
+      "className": "app.erp.pur.service.TestErpPurRequisitionApproval",
+      "test": "testReqIllegalTransitionRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0045",
+      "className": "app.erp.pur.service.TestErpPurRequisitionConvertToOrder",
+      "test": "testConvertSplitThenIdempotent",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0045",
+      "className": "app.erp.pur.service.TestErpPurRequisitionConvertToOrder",
+      "test": "testConvertInvalidTaxRateRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0045",
+      "className": "app.erp.pur.service.TestErpPurRequisitionConvertToOrder",
+      "test": "testConvertMixedSupplierSplitsOrders",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0045",
+      "className": "app.erp.pur.service.TestErpPurRequisitionConvertToOrder",
+      "test": "testConvertAbsentTaxRateKeepsZeroTax",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0045",
+      "className": "app.erp.pur.service.TestErpPurRequisitionConvertToOrder",
+      "test": "testConvertIdempotentRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0045",
+      "className": "app.erp.pur.service.TestErpPurRequisitionConvertToOrder",
+      "test": "testConvertPerSupplierHeaderFields",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0045",
+      "className": "app.erp.pur.service.TestErpPurRequisitionConvertToOrder",
+      "test": "testConvertNotApprovedRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0045",
+      "className": "app.erp.pur.service.TestErpPurRequisitionConvertToOrder",
+      "test": "testConvertApprovedReqToOrder",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0045",
+      "className": "app.erp.pur.service.TestErpPurRequisitionConvertToOrder",
+      "test": "testConvertMultiSupplierSplitsOrders",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0045",
+      "className": "app.erp.pur.service.TestErpPurRequisitionConvertToOrder",
+      "test": "testConvertMissingSupplierRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0045",
+      "className": "app.erp.pur.service.TestErpPurRequisitionConvertToOrder",
+      "test": "testConvertSingleSupplierFallback",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0045",
+      "className": "app.erp.pur.service.TestErpPurRequisitionConvertToOrder",
+      "test": "testConvertedOrderThenApprove",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0046",
+      "className": "app.erp.pur.service.TestErpPurRequisitionCrudSmoke",
+      "test": "testQueryHead",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0046",
+      "className": "app.erp.pur.service.TestErpPurRequisitionCrudSmoke",
+      "test": "testUpdateHead",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0046",
+      "className": "app.erp.pur.service.TestErpPurRequisitionCrudSmoke",
+      "test": "testLineRelation",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0046",
+      "className": "app.erp.pur.service.TestErpPurRequisitionCrudSmoke",
+      "test": "testCreateHead",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0046",
+      "className": "app.erp.pur.service.TestErpPurRequisitionCrudSmoke",
+      "test": "testDeleteHead",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0047",
+      "className": "app.erp.pur.service.TestErpPurRequisitionToOrderEnd",
+      "test": "testRequisitionToOrderToEnd",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0048",
+      "className": "app.erp.pur.service.TestErpPurReturnApproval",
+      "test": "testApproveIllegalFromUnsubmitted",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0048",
+      "className": "app.erp.pur.service.TestErpPurReturnApproval",
+      "test": "testCancelApprovedReversesMove",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0048",
+      "className": "app.erp.pur.service.TestErpPurReturnApproval",
+      "test": "testRejectAndResubmit",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0048",
+      "className": "app.erp.pur.service.TestErpPurReturnApproval",
+      "test": "testStateMachineHappyPath",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0048",
+      "className": "app.erp.pur.service.TestErpPurReturnApproval",
+      "test": "testSupplierInactiveRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0048",
+      "className": "app.erp.pur.service.TestErpPurReturnApproval",
+      "test": "testSourceReceiveNotApprovedRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0049",
+      "className": "app.erp.pur.service.TestErpPurReturnCommitmentRelease",
+      "test": "testPartialReturnFullReleaseSemantics",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0049",
+      "className": "app.erp.pur.service.TestErpPurReturnCommitmentRelease",
+      "test": "testReturnApproveReleasesCommitmentWhenEnabled",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0050",
+      "className": "app.erp.pur.service.TestErpPurReturnCommitmentRestore",
+      "test": "testTotalSwitchOffNoRestore",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0050",
+      "className": "app.erp.pur.service.TestErpPurReturnCommitmentRestore",
+      "test": "testCancelNeverApprovedNoRestore",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0050",
+      "className": "app.erp.pur.service.TestErpPurReturnCommitmentRestore",
+      "test": "testSubSwitchOffNoRestore",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0050",
+      "className": "app.erp.pur.service.TestErpPurReturnCommitmentRestore",
+      "test": "testReturnCancelRestoresCommitment",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0050",
+      "className": "app.erp.pur.service.TestErpPurReturnCommitmentRestore",
+      "test": "testInvoiceReverseAfterReturnReleaseSingleActive",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0050",
+      "className": "app.erp.pur.service.TestErpPurReturnCommitmentRestore",
+      "test": "testNoLinkedPoNoRestore",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0050",
+      "className": "app.erp.pur.service.TestErpPurReturnCommitmentRestore",
+      "test": "testReturnReverseApproveRestoresCommitment",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0051",
+      "className": "app.erp.pur.service.TestErpPurReturnInventory",
+      "test": "testReverseApproveRestoresStock",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0051",
+      "className": "app.erp.pur.service.TestErpPurReturnInventory",
+      "test": "testApproveIdempotent",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0051",
+      "className": "app.erp.pur.service.TestErpPurReturnInventory",
+      "test": "testApproveGeneratesOutgoingMoveAndStockDecrease",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0051",
+      "className": "app.erp.pur.service.TestErpPurReturnInventory",
+      "test": "testIndependentReturnExceedingStockRejectedByInventoryGuard",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0052",
+      "className": "app.erp.pur.service.TestErpPurReturnPosting",
+      "test": "testReverseApproveCancelsApItemAndRestoresBalance",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0052",
+      "className": "app.erp.pur.service.TestErpPurReturnPosting",
+      "test": "testApproveGeneratesPurchaseReturnVoucherAndNegativeApItem",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0053",
+      "className": "app.erp.pur.service.TestErpPurReturnQty",
+      "test": "testAccumulatedReturnLimit",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0053",
+      "className": "app.erp.pur.service.TestErpPurReturnQty",
+      "test": "testReasonRequiredRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0053",
+      "className": "app.erp.pur.service.TestErpPurReturnQty",
+      "test": "testPartialReturnAllowed",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0053",
+      "className": "app.erp.pur.service.TestErpPurReturnQty",
+      "test": "testQtyExceedRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0054",
+      "className": "app.erp.pur.service.TestErpPurReturnRefundEndToEnd",
+      "test": "testPurchaseReturnRefundExceptions",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0054",
+      "className": "app.erp.pur.service.TestErpPurReturnRefundEndToEnd",
+      "test": "testPurchaseReturnRefundEndToEnd",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0055",
+      "className": "app.erp.pur.service.TestErpPurReturnTrace",
+      "test": "testReturnMoveLinkedToSourceReceiveMove",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0055",
+      "className": "app.erp.pur.service.TestErpPurReturnTrace",
+      "test": "testReturnTraceFromReturnMoveReachesOriginal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0056",
+      "className": "app.erp.pur.service.TestErpPurScorecardCalc",
+      "test": "testRedStanding",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0056",
+      "className": "app.erp.pur.service.TestErpPurScorecardCalc",
+      "test": "testYellowStanding",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0056",
+      "className": "app.erp.pur.service.TestErpPurScorecardCalc",
+      "test": "testGreenStanding",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0056",
+      "className": "app.erp.pur.service.TestErpPurScorecardCalc",
+      "test": "testFinalizedCannotRecalculate",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0056",
+      "className": "app.erp.pur.service.TestErpPurScorecardCalc",
+      "test": "testFormulaUsesVariablesViaExpressionEngine",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0056",
+      "className": "app.erp.pur.service.TestErpPurScorecardCalc",
+      "test": "testNoCriteriaRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0056",
+      "className": "app.erp.pur.service.TestErpPurScorecardCalc",
+      "test": "testWeightSumMustBe100",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0057",
+      "className": "app.erp.pur.service.TestErpPurScorecardLinkage",
+      "test": "testNoApprovalPreventsQuote",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0057",
+      "className": "app.erp.pur.service.TestErpPurScorecardLinkage",
+      "test": "testYellowStandingWarnsButAllowsQuote",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0057",
+      "className": "app.erp.pur.service.TestErpPurScorecardLinkage",
+      "test": "testRejectedSupplierCannotQuote",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0057",
+      "className": "app.erp.pur.service.TestErpPurScorecardLinkage",
+      "test": "testScorecardRedSuspendsAvl",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0057",
+      "className": "app.erp.pur.service.TestErpPurScorecardLinkage",
+      "test": "testRedStandingPreventOnRedConfig",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0057",
+      "className": "app.erp.pur.service.TestErpPurScorecardLinkage",
+      "test": "testGreenStandingAllowsQuote",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0057",
+      "className": "app.erp.pur.service.TestErpPurScorecardLinkage",
+      "test": "testRedStandingHoldWhenPreventOnRedFalse",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0057",
+      "className": "app.erp.pur.service.TestErpPurScorecardLinkage",
+      "test": "testSuspendedSupplierCannotQuote",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0058",
+      "className": "app.erp.pur.service.TestErpPurSettleThreeWayMatchRecheck",
+      "test": "testSettleRejectsQtyMismatchWhenRecheckEnabled",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0058",
+      "className": "app.erp.pur.service.TestErpPurSettleThreeWayMatchRecheck",
+      "test": "testSettlePassesWhenMatchWithinTolerance",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0058",
+      "className": "app.erp.pur.service.TestErpPurSettleThreeWayMatchRecheck",
+      "test": "testSettleRejectsPriceMismatchWhenRecheckEnabled",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0059",
+      "className": "app.erp.pur.service.TestErpPurSkuReferenceChecker",
+      "test": "testCancelledOrderLineNotReference",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0059",
+      "className": "app.erp.pur.service.TestErpPurSkuReferenceChecker",
+      "test": "testUnreferencedSkuFalse",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0059",
+      "className": "app.erp.pur.service.TestErpPurSkuReferenceChecker",
+      "test": "testOpenReceiveAndReturnLineReference",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0059",
+      "className": "app.erp.pur.service.TestErpPurSkuReferenceChecker",
+      "test": "testOpenOrderLineReferencesSku",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0060",
+      "className": "app.erp.pur.service.TestErpPurSupplierPriceResolver",
+      "test": "testResolvePriceIntegrationSupplierTierWins",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0060",
+      "className": "app.erp.pur.service.TestErpPurSupplierPriceResolver",
+      "test": "testResolveNoHitSupplierMismatch",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0060",
+      "className": "app.erp.pur.service.TestErpPurSupplierPriceResolver",
+      "test": "testResolveNoHitOutsidePeriod",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0060",
+      "className": "app.erp.pur.service.TestErpPurSupplierPriceResolver",
+      "test": "testResolveUomExactMatch",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0060",
+      "className": "app.erp.pur.service.TestErpPurSupplierPriceResolver",
+      "test": "testResolvePriceIntegrationNoSupplierTierFallsBack",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0060",
+      "className": "app.erp.pur.service.TestErpPurSupplierPriceResolver",
+      "test": "testResolveHitActiveWithinPeriod",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0060",
+      "className": "app.erp.pur.service.TestErpPurSupplierPriceResolver",
+      "test": "testResolveSamePriorityLowerUnitPriceWins",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0060",
+      "className": "app.erp.pur.service.TestErpPurSupplierPriceResolver",
+      "test": "testResolveNoHitInactive",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0060",
+      "className": "app.erp.pur.service.TestErpPurSupplierPriceResolver",
+      "test": "testResolvePrioritySmallWins",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0060",
+      "className": "app.erp.pur.service.TestErpPurSupplierPriceResolver",
+      "test": "testResolveDefensiveNulls",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0060",
+      "className": "app.erp.pur.service.TestErpPurSupplierPriceResolver",
+      "test": "testResolveNullPeriodOpenHit",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0060",
+      "className": "app.erp.pur.service.TestErpPurSupplierPriceResolver",
+      "test": "testResolveLastDayHit",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0060",
+      "className": "app.erp.pur.service.TestErpPurSupplierPriceResolver",
+      "test": "testResolvePeriodBoundaries",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0060",
+      "className": "app.erp.pur.service.TestErpPurSupplierPriceResolver",
+      "test": "testResolveNoHitMaterialMismatch",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0061",
+      "className": "app.erp.pur.service.TestErpPurThreeWayMatch",
+      "test": "testQtyOverReceiveRejectedInStrictMode",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0061",
+      "className": "app.erp.pur.service.TestErpPurThreeWayMatch",
+      "test": "testNoReceiveLineSkipsMatch",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0061",
+      "className": "app.erp.pur.service.TestErpPurThreeWayMatch",
+      "test": "testApproveNonStrictAllowsQtyOver",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0061",
+      "className": "app.erp.pur.service.TestErpPurThreeWayMatch",
+      "test": "testMatchWithinTolerancePassesStrictMode",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0061",
+      "className": "app.erp.pur.service.TestErpPurThreeWayMatch",
+      "test": "testPriceOverToleranceRejectedInStrictMode",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0061",
+      "className": "app.erp.pur.service.TestErpPurThreeWayMatch",
+      "test": "testNonStrictModeAllowsOverTolerance",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0062",
+      "className": "app.erp.pur.service.TestErpPurToInvToFinPostingEnd",
+      "test": "testPurInvoiceApprovalGeneratesApVoucher",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0062",
+      "className": "app.erp.pur.service.TestErpPurToInvToFinPostingEnd",
+      "test": "testReverseApproveGeneratesRedVoucher",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0062",
+      "className": "app.erp.pur.service.TestErpPurToInvToFinPostingEnd",
+      "test": "testFullPostingChainBothVouchersLinked",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0062",
+      "className": "app.erp.pur.service.TestErpPurToInvToFinPostingEnd",
+      "test": "testInventoryReceiptGeneratesValuationVoucher",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0063",
+      "className": "app.erp.pur.service.dashboard.TestErpPurDashboard",
+      "test": "testZeroPriceToleranceAlertsAnyDiff",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0063",
+      "className": "app.erp.pur.service.dashboard.TestErpPurDashboard",
+      "test": "testTrendMonthlySeries",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0063",
+      "className": "app.erp.pur.service.dashboard.TestErpPurDashboard",
+      "test": "testPriceWithinToleranceNotTriggered",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0063",
+      "className": "app.erp.pur.service.dashboard.TestErpPurDashboard",
+      "test": "testKpiEmptyDatasetReturnsZeros",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0063",
+      "className": "app.erp.pur.service.dashboard.TestErpPurDashboard",
+      "test": "testVendorTopN",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0063",
+      "className": "app.erp.pur.service.dashboard.TestErpPurDashboard",
+      "test": "testThreeWayMatchPriceVariance",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0063",
+      "className": "app.erp.pur.service.dashboard.TestErpPurDashboard",
+      "test": "testApOverdueAlertDisabledByDefault",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0063",
+      "className": "app.erp.pur.service.dashboard.TestErpPurDashboard",
+      "test": "testKpiAggregationAndOnTimeRate",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0063",
+      "className": "app.erp.pur.service.dashboard.TestErpPurDashboard",
+      "test": "testKpiCountsApprovedOrdersWithRealDocStatus",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0063",
+      "className": "app.erp.pur.service.dashboard.TestErpPurDashboard",
+      "test": "testApOverdueAlertTriggers",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0063",
+      "className": "app.erp.pur.service.dashboard.TestErpPurDashboard",
+      "test": "testOnTimeRateLateDelivery",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0064",
+      "className": "app.erp.pur.service.posting.TestErpPurPostingDispatcherFailureHangs",
+      "test": "testPurPaymentTryPostFailureReturnsFalse",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0064",
+      "className": "app.erp.pur.service.posting.TestErpPurPostingDispatcherFailureHangs",
+      "test": "testPurInvoiceTryPostFailureReturnsFalse",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0064",
+      "className": "app.erp.pur.service.posting.TestErpPurPostingDispatcherFailureHangs",
+      "test": "testPurReturnTryPostFailureReturnsFalse",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0065",
+      "className": "app.erp.pur.service.posting.TestPurPostedListenerWriteback",
+      "test": "testPostedFlipsTrueWithThreeFields",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0065",
+      "className": "app.erp.pur.service.posting.TestPurPostedListenerWriteback",
+      "test": "testFindByCodeMissIsNoOp",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0065",
+      "className": "app.erp.pur.service.posting.TestPurPostedListenerWriteback",
+      "test": "testAlreadyPostedSkipsUpdate",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0066",
+      "className": "app.erp.pur.service.posting.TestPurReversalListenerReceiveRollback",
+      "test": "testRollbackReceiveNoOpWhenNotPosted",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0066",
+      "className": "app.erp.pur.service.posting.TestPurReversalListenerReceiveRollback",
+      "test": "testRollbackReceiveAlignsToRejectedLikeOthers",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0067",
+      "className": "app.erp.pur.service.processor.TestErpPurAggregationLock",
+      "test": "testLockOrderForToleranceAggregationInTransaction",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0068",
+      "className": "app.erp.pur.service.statemachine.TestErpPurInvoiceApprovalStateMachineMatrix",
+      "test": "testNoDuplicateOrConflictingEdges",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0068",
+      "className": "app.erp.pur.service.statemachine.TestErpPurInvoiceApprovalStateMachineMatrix",
+      "test": "testTerminalAndInitialSets",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0068",
+      "className": "app.erp.pur.service.statemachine.TestErpPurInvoiceApprovalStateMachineMatrix",
+      "test": "testAssertCanReverseApproveLegalAndIllegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0068",
+      "className": "app.erp.pur.service.statemachine.TestErpPurInvoiceApprovalStateMachineMatrix",
+      "test": "testTransitionsMetadataConsistentWithExplicitMethods",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0068",
+      "className": "app.erp.pur.service.statemachine.TestErpPurInvoiceApprovalStateMachineMatrix",
+      "test": "testReachabilityFromInitial",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0068",
+      "className": "app.erp.pur.service.statemachine.TestErpPurInvoiceApprovalStateMachineMatrix",
+      "test": "testAssertCanApproveLegalAndIllegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0068",
+      "className": "app.erp.pur.service.statemachine.TestErpPurInvoiceApprovalStateMachineMatrix",
+      "test": "testApprovedIsReversibleTerminal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0068",
+      "className": "app.erp.pur.service.statemachine.TestErpPurInvoiceApprovalStateMachineMatrix",
+      "test": "testAssertCanRejectLegalAndIllegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0068",
+      "className": "app.erp.pur.service.statemachine.TestErpPurInvoiceApprovalStateMachineMatrix",
+      "test": "testRejectedCanResubmitToSubmitted",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0068",
+      "className": "app.erp.pur.service.statemachine.TestErpPurInvoiceApprovalStateMachineMatrix",
+      "test": "testAssertCanSubmitLegalAndIllegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0068",
+      "className": "app.erp.pur.service.statemachine.TestErpPurInvoiceApprovalStateMachineMatrix",
+      "test": "testAssertCanWithdrawLegalAndIllegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0069",
+      "className": "app.erp.pur.service.statemachine.TestErpPurOrderApprovalStateMachineMatrix",
+      "test": "testNoDuplicateOrConflictingEdges",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0069",
+      "className": "app.erp.pur.service.statemachine.TestErpPurOrderApprovalStateMachineMatrix",
+      "test": "testTerminalAndInitialSets",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0069",
+      "className": "app.erp.pur.service.statemachine.TestErpPurOrderApprovalStateMachineMatrix",
+      "test": "testAssertCanReverseApproveLegalAndIllegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0069",
+      "className": "app.erp.pur.service.statemachine.TestErpPurOrderApprovalStateMachineMatrix",
+      "test": "testTransitionsMetadataConsistentWithExplicitMethods",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0069",
+      "className": "app.erp.pur.service.statemachine.TestErpPurOrderApprovalStateMachineMatrix",
+      "test": "testReachabilityFromInitial",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0069",
+      "className": "app.erp.pur.service.statemachine.TestErpPurOrderApprovalStateMachineMatrix",
+      "test": "testAssertCanApproveLegalAndIllegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0069",
+      "className": "app.erp.pur.service.statemachine.TestErpPurOrderApprovalStateMachineMatrix",
+      "test": "testApprovedIsReversibleTerminal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0069",
+      "className": "app.erp.pur.service.statemachine.TestErpPurOrderApprovalStateMachineMatrix",
+      "test": "testAssertCanRejectLegalAndIllegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0069",
+      "className": "app.erp.pur.service.statemachine.TestErpPurOrderApprovalStateMachineMatrix",
+      "test": "testRejectedCanResubmitToSubmitted",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0069",
+      "className": "app.erp.pur.service.statemachine.TestErpPurOrderApprovalStateMachineMatrix",
+      "test": "testAssertCanSubmitLegalAndIllegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0069",
+      "className": "app.erp.pur.service.statemachine.TestErpPurOrderApprovalStateMachineMatrix",
+      "test": "testAssertCanWithdrawLegalAndIllegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0070",
+      "className": "app.erp.pur.service.statemachine.TestErpPurOrderDocumentStateMachineMatrix",
+      "test": "testNoDuplicateOrConflictingEdges",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0070",
+      "className": "app.erp.pur.service.statemachine.TestErpPurOrderDocumentStateMachineMatrix",
+      "test": "testTerminalAndInitialSets",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0070",
+      "className": "app.erp.pur.service.statemachine.TestErpPurOrderDocumentStateMachineMatrix",
+      "test": "testTransitionsMetadataConsistentWithExplicitMethods",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0070",
+      "className": "app.erp.pur.service.statemachine.TestErpPurOrderDocumentStateMachineMatrix",
+      "test": "testReachabilityFromInitial",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0070",
+      "className": "app.erp.pur.service.statemachine.TestErpPurOrderDocumentStateMachineMatrix",
+      "test": "testTerminalStatusesHaveNoOutgoingEdges",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0070",
+      "className": "app.erp.pur.service.statemachine.TestErpPurOrderDocumentStateMachineMatrix",
+      "test": "testCancelLegalForDraftAndIllegalForCancelled",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0071",
+      "className": "app.erp.pur.service.statemachine.TestErpPurPaymentApprovalStateMachineMatrix",
+      "test": "testNoDuplicateOrConflictingEdges",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0071",
+      "className": "app.erp.pur.service.statemachine.TestErpPurPaymentApprovalStateMachineMatrix",
+      "test": "testTerminalAndInitialSets",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0071",
+      "className": "app.erp.pur.service.statemachine.TestErpPurPaymentApprovalStateMachineMatrix",
+      "test": "testAssertCanReverseApproveLegalAndIllegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0071",
+      "className": "app.erp.pur.service.statemachine.TestErpPurPaymentApprovalStateMachineMatrix",
+      "test": "testTransitionsMetadataConsistentWithExplicitMethods",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0071",
+      "className": "app.erp.pur.service.statemachine.TestErpPurPaymentApprovalStateMachineMatrix",
+      "test": "testReachabilityFromInitial",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0071",
+      "className": "app.erp.pur.service.statemachine.TestErpPurPaymentApprovalStateMachineMatrix",
+      "test": "testAssertCanApproveLegalAndIllegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0071",
+      "className": "app.erp.pur.service.statemachine.TestErpPurPaymentApprovalStateMachineMatrix",
+      "test": "testApprovedIsReversibleTerminal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0071",
+      "className": "app.erp.pur.service.statemachine.TestErpPurPaymentApprovalStateMachineMatrix",
+      "test": "testAssertCanRejectLegalAndIllegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0071",
+      "className": "app.erp.pur.service.statemachine.TestErpPurPaymentApprovalStateMachineMatrix",
+      "test": "testRejectedCanResubmitToSubmitted",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0071",
+      "className": "app.erp.pur.service.statemachine.TestErpPurPaymentApprovalStateMachineMatrix",
+      "test": "testAssertCanSubmitLegalAndIllegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0071",
+      "className": "app.erp.pur.service.statemachine.TestErpPurPaymentApprovalStateMachineMatrix",
+      "test": "testAssertCanWithdrawLegalAndIllegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0072",
+      "className": "app.erp.pur.service.statemachine.TestErpPurQuotationApprovalStateMachineMatrix",
+      "test": "testNoDuplicateOrConflictingEdges",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0072",
+      "className": "app.erp.pur.service.statemachine.TestErpPurQuotationApprovalStateMachineMatrix",
+      "test": "testTerminalAndInitialSets",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0072",
+      "className": "app.erp.pur.service.statemachine.TestErpPurQuotationApprovalStateMachineMatrix",
+      "test": "testTransitionsMetadataConsistentWithExplicitMethods",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0072",
+      "className": "app.erp.pur.service.statemachine.TestErpPurQuotationApprovalStateMachineMatrix",
+      "test": "testReachabilityFromInitial",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0072",
+      "className": "app.erp.pur.service.statemachine.TestErpPurQuotationApprovalStateMachineMatrix",
+      "test": "testReverseApproveFromApprovedOnly",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0072",
+      "className": "app.erp.pur.service.statemachine.TestErpPurQuotationApprovalStateMachineMatrix",
+      "test": "testSubmitAllowsResubmitFromRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0072",
+      "className": "app.erp.pur.service.statemachine.TestErpPurQuotationApprovalStateMachineMatrix",
+      "test": "testApproveRejectWithdrawFromSubmittedOnly",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0073",
+      "className": "app.erp.pur.service.statemachine.TestErpPurQuotationDocumentStateMachineMatrix",
+      "test": "testNoDuplicateOrConflictingEdges",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0073",
+      "className": "app.erp.pur.service.statemachine.TestErpPurQuotationDocumentStateMachineMatrix",
+      "test": "testTerminalAndInitialSets",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0073",
+      "className": "app.erp.pur.service.statemachine.TestErpPurQuotationDocumentStateMachineMatrix",
+      "test": "testTransitionsMetadataConsistentWithExplicitMethods",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0073",
+      "className": "app.erp.pur.service.statemachine.TestErpPurQuotationDocumentStateMachineMatrix",
+      "test": "testReachabilityFromInitial",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0073",
+      "className": "app.erp.pur.service.statemachine.TestErpPurQuotationDocumentStateMachineMatrix",
+      "test": "testTerminalStatusesHaveNoOutgoingEdges",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0073",
+      "className": "app.erp.pur.service.statemachine.TestErpPurQuotationDocumentStateMachineMatrix",
+      "test": "testCancelLegalForDraftAndIllegalForCancelled",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0074",
+      "className": "app.erp.pur.service.statemachine.TestErpPurReceiveApprovalStateMachineMatrix",
+      "test": "testNoDuplicateOrConflictingEdges",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0074",
+      "className": "app.erp.pur.service.statemachine.TestErpPurReceiveApprovalStateMachineMatrix",
+      "test": "testTerminalAndInitialSets",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0074",
+      "className": "app.erp.pur.service.statemachine.TestErpPurReceiveApprovalStateMachineMatrix",
+      "test": "testAssertCanReverseApproveLegalAndIllegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0074",
+      "className": "app.erp.pur.service.statemachine.TestErpPurReceiveApprovalStateMachineMatrix",
+      "test": "testTransitionsMetadataConsistentWithExplicitMethods",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0074",
+      "className": "app.erp.pur.service.statemachine.TestErpPurReceiveApprovalStateMachineMatrix",
+      "test": "testReachabilityFromInitial",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0074",
+      "className": "app.erp.pur.service.statemachine.TestErpPurReceiveApprovalStateMachineMatrix",
+      "test": "testAssertCanApproveLegalAndIllegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0074",
+      "className": "app.erp.pur.service.statemachine.TestErpPurReceiveApprovalStateMachineMatrix",
+      "test": "testApprovedIsReversibleTerminal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0074",
+      "className": "app.erp.pur.service.statemachine.TestErpPurReceiveApprovalStateMachineMatrix",
+      "test": "testAssertCanRejectLegalAndIllegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0074",
+      "className": "app.erp.pur.service.statemachine.TestErpPurReceiveApprovalStateMachineMatrix",
+      "test": "testRejectedCanResubmitToSubmitted",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0074",
+      "className": "app.erp.pur.service.statemachine.TestErpPurReceiveApprovalStateMachineMatrix",
+      "test": "testAssertCanSubmitLegalAndIllegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0074",
+      "className": "app.erp.pur.service.statemachine.TestErpPurReceiveApprovalStateMachineMatrix",
+      "test": "testAssertCanWithdrawLegalAndIllegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0075",
+      "className": "app.erp.pur.service.statemachine.TestErpPurReceiveInvoicePaymentReturnDocumentStateMachines",
+      "test": "testNoDuplicateOrConflictingEdges(Subject)[1]",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0075",
+      "className": "app.erp.pur.service.statemachine.TestErpPurReceiveInvoicePaymentReturnDocumentStateMachines",
+      "test": "testNoDuplicateOrConflictingEdges(Subject)[2]",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0075",
+      "className": "app.erp.pur.service.statemachine.TestErpPurReceiveInvoicePaymentReturnDocumentStateMachines",
+      "test": "testNoDuplicateOrConflictingEdges(Subject)[3]",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0075",
+      "className": "app.erp.pur.service.statemachine.TestErpPurReceiveInvoicePaymentReturnDocumentStateMachines",
+      "test": "testNoDuplicateOrConflictingEdges(Subject)[4]",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0075",
+      "className": "app.erp.pur.service.statemachine.TestErpPurReceiveInvoicePaymentReturnDocumentStateMachines",
+      "test": "testTerminalAndInitialSets(Subject)[1]",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0075",
+      "className": "app.erp.pur.service.statemachine.TestErpPurReceiveInvoicePaymentReturnDocumentStateMachines",
+      "test": "testTerminalAndInitialSets(Subject)[2]",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0075",
+      "className": "app.erp.pur.service.statemachine.TestErpPurReceiveInvoicePaymentReturnDocumentStateMachines",
+      "test": "testTerminalAndInitialSets(Subject)[3]",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0075",
+      "className": "app.erp.pur.service.statemachine.TestErpPurReceiveInvoicePaymentReturnDocumentStateMachines",
+      "test": "testTerminalAndInitialSets(Subject)[4]",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0075",
+      "className": "app.erp.pur.service.statemachine.TestErpPurReceiveInvoicePaymentReturnDocumentStateMachines",
+      "test": "testTransitionsMetadataConsistentWithExplicitMethods(Subject)[1]",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0075",
+      "className": "app.erp.pur.service.statemachine.TestErpPurReceiveInvoicePaymentReturnDocumentStateMachines",
+      "test": "testTransitionsMetadataConsistentWithExplicitMethods(Subject)[2]",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0075",
+      "className": "app.erp.pur.service.statemachine.TestErpPurReceiveInvoicePaymentReturnDocumentStateMachines",
+      "test": "testTransitionsMetadataConsistentWithExplicitMethods(Subject)[3]",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0075",
+      "className": "app.erp.pur.service.statemachine.TestErpPurReceiveInvoicePaymentReturnDocumentStateMachines",
+      "test": "testTransitionsMetadataConsistentWithExplicitMethods(Subject)[4]",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0075",
+      "className": "app.erp.pur.service.statemachine.TestErpPurReceiveInvoicePaymentReturnDocumentStateMachines",
+      "test": "testReachabilityFromInitial(Subject)[1]",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0075",
+      "className": "app.erp.pur.service.statemachine.TestErpPurReceiveInvoicePaymentReturnDocumentStateMachines",
+      "test": "testReachabilityFromInitial(Subject)[2]",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0075",
+      "className": "app.erp.pur.service.statemachine.TestErpPurReceiveInvoicePaymentReturnDocumentStateMachines",
+      "test": "testReachabilityFromInitial(Subject)[3]",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0075",
+      "className": "app.erp.pur.service.statemachine.TestErpPurReceiveInvoicePaymentReturnDocumentStateMachines",
+      "test": "testReachabilityFromInitial(Subject)[4]",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0075",
+      "className": "app.erp.pur.service.statemachine.TestErpPurReceiveInvoicePaymentReturnDocumentStateMachines",
+      "test": "testTerminalStatusesHaveNoOutgoingEdges(Subject)[1]",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0075",
+      "className": "app.erp.pur.service.statemachine.TestErpPurReceiveInvoicePaymentReturnDocumentStateMachines",
+      "test": "testTerminalStatusesHaveNoOutgoingEdges(Subject)[2]",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0075",
+      "className": "app.erp.pur.service.statemachine.TestErpPurReceiveInvoicePaymentReturnDocumentStateMachines",
+      "test": "testTerminalStatusesHaveNoOutgoingEdges(Subject)[3]",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0075",
+      "className": "app.erp.pur.service.statemachine.TestErpPurReceiveInvoicePaymentReturnDocumentStateMachines",
+      "test": "testTerminalStatusesHaveNoOutgoingEdges(Subject)[4]",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0075",
+      "className": "app.erp.pur.service.statemachine.TestErpPurReceiveInvoicePaymentReturnDocumentStateMachines",
+      "test": "testCancelLegalForDraftAndIllegalForCancelled(Subject)[1]",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0075",
+      "className": "app.erp.pur.service.statemachine.TestErpPurReceiveInvoicePaymentReturnDocumentStateMachines",
+      "test": "testCancelLegalForDraftAndIllegalForCancelled(Subject)[2]",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0075",
+      "className": "app.erp.pur.service.statemachine.TestErpPurReceiveInvoicePaymentReturnDocumentStateMachines",
+      "test": "testCancelLegalForDraftAndIllegalForCancelled(Subject)[3]",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0075",
+      "className": "app.erp.pur.service.statemachine.TestErpPurReceiveInvoicePaymentReturnDocumentStateMachines",
+      "test": "testCancelLegalForDraftAndIllegalForCancelled(Subject)[4]",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0076",
+      "className": "app.erp.pur.service.statemachine.TestErpPurRequisitionApprovalStateMachineMatrix",
+      "test": "testNoDuplicateOrConflictingEdges",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0076",
+      "className": "app.erp.pur.service.statemachine.TestErpPurRequisitionApprovalStateMachineMatrix",
+      "test": "testTerminalAndInitialSets",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0076",
+      "className": "app.erp.pur.service.statemachine.TestErpPurRequisitionApprovalStateMachineMatrix",
+      "test": "testAssertCanReverseApproveLegalAndIllegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0076",
+      "className": "app.erp.pur.service.statemachine.TestErpPurRequisitionApprovalStateMachineMatrix",
+      "test": "testTransitionsMetadataConsistentWithExplicitMethods",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0076",
+      "className": "app.erp.pur.service.statemachine.TestErpPurRequisitionApprovalStateMachineMatrix",
+      "test": "testReachabilityFromInitial",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0076",
+      "className": "app.erp.pur.service.statemachine.TestErpPurRequisitionApprovalStateMachineMatrix",
+      "test": "testAssertCanApproveLegalAndIllegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0076",
+      "className": "app.erp.pur.service.statemachine.TestErpPurRequisitionApprovalStateMachineMatrix",
+      "test": "testAssertCanRejectLegalAndIllegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0076",
+      "className": "app.erp.pur.service.statemachine.TestErpPurRequisitionApprovalStateMachineMatrix",
+      "test": "testRejectedCanResubmitToSubmitted",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0076",
+      "className": "app.erp.pur.service.statemachine.TestErpPurRequisitionApprovalStateMachineMatrix",
+      "test": "testAssertCanSubmitLegalAndIllegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0076",
+      "className": "app.erp.pur.service.statemachine.TestErpPurRequisitionApprovalStateMachineMatrix",
+      "test": "testAssertCanWithdrawLegalAndIllegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0077",
+      "className": "app.erp.pur.service.statemachine.TestErpPurRequisitionDocumentStateMachineMatrix",
+      "test": "testNoDuplicateOrConflictingEdges",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0077",
+      "className": "app.erp.pur.service.statemachine.TestErpPurRequisitionDocumentStateMachineMatrix",
+      "test": "testTerminalAndInitialSets",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0077",
+      "className": "app.erp.pur.service.statemachine.TestErpPurRequisitionDocumentStateMachineMatrix",
+      "test": "testTransitionsMetadataConsistentWithExplicitMethods",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0077",
+      "className": "app.erp.pur.service.statemachine.TestErpPurRequisitionDocumentStateMachineMatrix",
+      "test": "testReachabilityFromInitial",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0077",
+      "className": "app.erp.pur.service.statemachine.TestErpPurRequisitionDocumentStateMachineMatrix",
+      "test": "testTerminalStatusesHaveNoOutgoingEdges",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0077",
+      "className": "app.erp.pur.service.statemachine.TestErpPurRequisitionDocumentStateMachineMatrix",
+      "test": "testCancelLegalForDraftAndIllegalForCancelled",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0078",
+      "className": "app.erp.pur.service.statemachine.TestErpPurReturnApprovalStateMachineMatrix",
+      "test": "testNoDuplicateOrConflictingEdges",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0078",
+      "className": "app.erp.pur.service.statemachine.TestErpPurReturnApprovalStateMachineMatrix",
+      "test": "testTerminalAndInitialSets",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0078",
+      "className": "app.erp.pur.service.statemachine.TestErpPurReturnApprovalStateMachineMatrix",
+      "test": "testAssertCanReverseApproveLegalAndIllegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0078",
+      "className": "app.erp.pur.service.statemachine.TestErpPurReturnApprovalStateMachineMatrix",
+      "test": "testTransitionsMetadataConsistentWithExplicitMethods",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0078",
+      "className": "app.erp.pur.service.statemachine.TestErpPurReturnApprovalStateMachineMatrix",
+      "test": "testReachabilityFromInitial",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0078",
+      "className": "app.erp.pur.service.statemachine.TestErpPurReturnApprovalStateMachineMatrix",
+      "test": "testAssertCanApproveLegalAndIllegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0078",
+      "className": "app.erp.pur.service.statemachine.TestErpPurReturnApprovalStateMachineMatrix",
+      "test": "testApprovedIsReversibleTerminal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0078",
+      "className": "app.erp.pur.service.statemachine.TestErpPurReturnApprovalStateMachineMatrix",
+      "test": "testAssertCanRejectLegalAndIllegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0078",
+      "className": "app.erp.pur.service.statemachine.TestErpPurReturnApprovalStateMachineMatrix",
+      "test": "testRejectedCanResubmitToSubmitted",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0078",
+      "className": "app.erp.pur.service.statemachine.TestErpPurReturnApprovalStateMachineMatrix",
+      "test": "testAssertCanSubmitLegalAndIllegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0078",
+      "className": "app.erp.pur.service.statemachine.TestErpPurReturnApprovalStateMachineMatrix",
+      "test": "testAssertCanWithdrawLegalAndIllegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0079",
+      "className": "app.erp.pur.service.statemachine.TestErpPurRfqApprovalStateMachineMatrix",
+      "test": "testNoDuplicateOrConflictingEdges",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0079",
+      "className": "app.erp.pur.service.statemachine.TestErpPurRfqApprovalStateMachineMatrix",
+      "test": "testTerminalAndInitialSets",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0079",
+      "className": "app.erp.pur.service.statemachine.TestErpPurRfqApprovalStateMachineMatrix",
+      "test": "testTransitionsMetadataConsistentWithExplicitMethods",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0079",
+      "className": "app.erp.pur.service.statemachine.TestErpPurRfqApprovalStateMachineMatrix",
+      "test": "testReachabilityFromInitial",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0079",
+      "className": "app.erp.pur.service.statemachine.TestErpPurRfqApprovalStateMachineMatrix",
+      "test": "testReverseApproveFromApprovedOnly",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0079",
+      "className": "app.erp.pur.service.statemachine.TestErpPurRfqApprovalStateMachineMatrix",
+      "test": "testSubmitAllowsResubmitFromRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0079",
+      "className": "app.erp.pur.service.statemachine.TestErpPurRfqApprovalStateMachineMatrix",
+      "test": "testApproveRejectWithdrawFromSubmittedOnly",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0080",
+      "className": "app.erp.pur.service.statemachine.TestErpPurRfqDocumentStateMachineMatrix",
+      "test": "testNoDuplicateOrConflictingEdges",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0080",
+      "className": "app.erp.pur.service.statemachine.TestErpPurRfqDocumentStateMachineMatrix",
+      "test": "testTerminalAndInitialSets",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0080",
+      "className": "app.erp.pur.service.statemachine.TestErpPurRfqDocumentStateMachineMatrix",
+      "test": "testTransitionsMetadataConsistentWithExplicitMethods",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0080",
+      "className": "app.erp.pur.service.statemachine.TestErpPurRfqDocumentStateMachineMatrix",
+      "test": "testReachabilityFromInitial",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0080",
+      "className": "app.erp.pur.service.statemachine.TestErpPurRfqDocumentStateMachineMatrix",
+      "test": "testTerminalStatusesHaveNoOutgoingEdges",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0080",
+      "className": "app.erp.pur.service.statemachine.TestErpPurRfqDocumentStateMachineMatrix",
+      "test": "testCancelLegalForDraftAndIllegalForCancelled",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-PUR-0081",
+      "className": "app.erp.pur.service.statemachine.TestErpStateMachineGuardTable",
+      "test": "generateGuardTable",
+      "status": "passed"
+    }
+  ],
+  "unmapped": []
+}

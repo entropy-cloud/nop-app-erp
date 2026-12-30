@@ -1214,8 +1214,17 @@ mvn test -pl app-erp-all                                # 全量（含既有 12 
 ```bash
 node tools/unit-run.mjs --tests io.nop.app.all.it.TestErpC15CrmLeadForecast   # 单/多类（逗号分隔）
 node tools/unit-run.mjs --all                                                 # 全量（mvn test -pl app-erp-all）
+node tools/unit-run.mjs --modules module-notify/erp-notify-service            # 单模块
+node tools/unit-run.mjs --modules module-b2b/erp-b2b-service,module-logistics/erp-log-service   # 多模块（逗号分隔）
 node tools/unit-run.mjs --tests <Class> --dry-run                             # 组装预览，不执行不落盘
 ```
+
+- `--modules`（与 `--tests`/`--all` 互斥）：模块路径形如 `module-notify/erp-notify-service`
+  （连字符开放），逗号清单直通 `mvn test -pl <list>`；surefire XML 逐模块取
+  `<module>/target/surefire-reports/`（mtime ≥ 运行开始，同既有过滤），聚合为一次调用一个 RUN；
+  模块清单记录于 manifest `shard` 键（12 键封闭不变）。跨模块同名 TEST-*.xml 按
+  `artifacts/<module>/` 前缀防撞。批次体量建议 ≤2–4 模块：超大聚合批次（如 10 模块一次）实测
+  可致包装器 node 进程崩溃（无 RUN 落盘），拆小重跑即可，mvn 侧不受影响。
 
 - 底层即上节 JUnit 集成测试命令（`mvn test -pl app-erp-all [-Dtest=…]`），surefire 串行、H2 文件库
   `app-erp-all/db/erp.mv.db` 等纪律全部适用。

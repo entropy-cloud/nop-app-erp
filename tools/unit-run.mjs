@@ -8,7 +8,14 @@
 // Usage:
 //   node tools/unit-run.mjs --tests <Class[,Class...]>   # mvn test -pl app-erp-all -Dtest=…
 //   node tools/unit-run.mjs --all                        # mvn test -pl app-erp-all（全量）
+//   node tools/unit-run.mjs --modules <m1[,m2...]>       # mvn test -pl <模块路径清单>（逐模块聚合单 RUN）
 //   node tools/unit-run.mjs --tests … --dry-run          # 组装 + manifest 预览，不落盘不执行
+//
+// --modules 语义：模块路径形如 module-notify/erp-notify-service（连字符开放），逗号清单直通
+// `mvn test -pl <list>`；surefire XML 逐模块取 `<module>/target/surefire-reports/`（mtime ≥
+// 运行开始，同既有过滤），聚合为一次调用一个 RUN。manifest 12 键封闭不变，模块清单记录于
+// shard 键（subset 语义）；分类 helper moduleOf(file) 用 regex
+// `^(module-[a-z0-9-]+/erp-[a-z0-9-]+-service)/`（app-erp-all 不命中）。
 //
 // 互斥纪律：live E2E 运行期间禁跑（共享 H2 文件库 app-erp-all/db/erp.mv.db）；运行前
 // `lsof -i :8011` / `:8080` 必须为空，否则 exit 2。
@@ -30,6 +37,7 @@ const SPEC_DOC = 'docs/context/id-namespaces.md';
 const TEST_INDEX = 'docs/generated/test-index.json';
 const REGISTRY = path.join(rootDir, RUNS_ROOT, 'registry.yaml');
 const SUREFIRE_DIR = 'app-erp-all/target/surefire-reports';
+const MODULE_RE = /^(module-[a-z0-9-]+\/erp-[a-z0-9-]+-service)\//;
 const MVN_MODULE = 'app-erp-all';
 const MANIFEST_REQUIRED = ['runId', 'startedAt', 'commit', 'dirty', 'baseUrl', 'toolVersions', 'specMap', 'unregistered', 'artifacts', 'shard', 'retry', 'artifactHashes'];
 const MUTEX_PORTS = [8011, 8080];
@@ -52,6 +60,24 @@ export function makeRunId(now = new Date()) {
 }
 
 // ---------------- className→tc 映射（唯一来源 test-index unitTests；1:1） ----------------
+
+// 模块路径推导：`module-<域>/erp-<缩写>-service/...` → 模块 id；其余（含 app-erp-all）→ null。
+export function moduleOf(file) {
+  const m = MODULE_RE.exec(String(file ?? '').replace(/\\/g, '/'));
+  return m ? m[1] : null;
+}
+
+// --modules 形态：逐模块收集 surefire 报告（聚合单 RUN）。返回报告附 module 与各自 dirAbs。
+export function collectModuleReports(rootAbs, modules, { notBeforeMs = 0 } = {}) {
+  const out = [];
+  for (const m of modules) {
+    const dirAbs = path.join(rootAbs, m, 'target', 'surefire-reports');
+    for (const rep of readSurefireReports(dirAbs, { notBeforeMs })) {
+      out.push({ ...rep, module: moduleOf(`${m}/${rep.fileName}`) ?? m, dirAbs });
+    }
+  }
+  return out;
+}
 
 // full className 精确命中优先；退化用 simple name（最后段）唯一命中；其余 unmapped，不猜。
 export function buildUnitMap(testIndex) {
@@ -251,26 +277,37 @@ function toolVersions() {
 function usage() {
   console.error(`Usage:
   node tools/unit-run.mjs --tests <Class[,Class...]> [--dry-run]
-  node tools/unit-run.mjs --all [--dry-run]`);
+  node tools/unit-run.mjs --all [--dry-run]
+  node tools/unit-run.mjs --modules <module/path[,module/path...]> [--dry-run]`);
 }
 
 function parseArgs(argv) {
-  const out = { tests: null, all: false, dryRun: false };
+  const out = { tests: null, all: false, modules: null, dryRun: false };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === '--tests') out.tests = argv[++i];
     else if (a === '--all') out.all = true;
+    else if (a === '--modules') out.modules = argv[++i];
     else if (a === '--dry-run') out.dryRun = true;
     else { console.error(`未知参数: ${a}`); usage(); process.exit(2); }
   }
-  if (!out.all && !out.tests) { usage(); process.exit(2); }
-  if (out.all && out.tests) { console.error('--tests 与 --all 互斥'); process.exit(2); }
+  if (out.modules !== null) {
+    const list = out.modules.split(',').map((s) => s.trim()).filter(Boolean);
+    if (!list.length) { console.error('--modules 需要非空模块清单'); process.exit(2); }
+    for (const m of list) {
+      if (!/^module-[a-z0-9-]+\/erp-[a-z0-9-]+-service$/.test(m)) { console.error(`--modules 非法模块路径: ${m}`); process.exit(2); }
+    }
+  }
+  const picked = [out.all, out.tests !== null, out.modules !== null].filter(Boolean).length;
+  if (picked === 0) { usage(); process.exit(2); }
+  if (picked > 1) { console.error('--tests / --all / --modules 互斥'); process.exit(2); }
   return out;
 }
 
 function mvnArgs(opts) {
   const args = ['test', '-pl', MVN_MODULE];
   if (opts.tests) args.push('-Dtest=' + opts.tests.split(',').map((s) => s.trim()).filter(Boolean).join(','));
+  if (opts.modules) args[2] = opts.modules.split(',').map((s) => s.trim()).filter(Boolean).join(',');
   return args;
 }
 
@@ -309,6 +346,7 @@ async function main() {
     console.log(`RUN-ID: ${runId}`);
     console.log(`run dir（将创建）: ${runDirRel}/`);
     console.log(`command: ${mvnCommandLine}`);
+    if (opts.modules) console.log(`modules: ${opts.modules}`);
     console.log(`mapping 来源: ${TEST_INDEX} unitTests（${(testIndex.unitTests || []).length} 条 1:1）`);
     return 0;
   }
@@ -320,10 +358,16 @@ async function main() {
   if (error) { console.error(`[unit-run] mvn 启动失败: ${error}`); return 2; }
 
   const surefireAbs = path.join(rootDir, SUREFIRE_DIR);
+  const moduleList = opts.modules ? opts.modules.split(',').map((s) => s.trim()).filter(Boolean) : null;
   let reports;
-  try { reports = readSurefireReports(surefireAbs, { notBeforeMs: startedAtMs - 5000 }); }
-  catch (e) { console.error(`[unit-run] surefire XML 解析失败: ${e.message}`); return 2; }
-  if (!reports.length) { console.error(`[unit-run] 无 surefire 报告（${SUREFIRE_DIR}/TEST-*.xml 为空）— mvn 退出码 ${code}`); return 2; }
+  if (moduleList) {
+    try { reports = collectModuleReports(rootDir, moduleList, { notBeforeMs: startedAtMs - 5000 }); }
+    catch (e) { console.error(`[unit-run] surefire XML 解析失败: ${e.message}`); return 2; }
+  } else {
+    try { reports = readSurefireReports(surefireAbs, { notBeforeMs: startedAtMs - 5000 }); }
+    catch (e) { console.error(`[unit-run] surefire XML 解析失败: ${e.message}`); return 2; }
+  }
+  if (!reports.length) { console.error(`[unit-run] 无 surefire 报告（${moduleList ? '各模块 target/surefire-reports' : SUREFIRE_DIR}/TEST-*.xml 为空）— mvn 退出码 ${code}`); return 2; }
 
   const { tcResults, unmapped } = buildTcResults(reports, unitMap);
   const git = gitInfo();
@@ -333,16 +377,19 @@ async function main() {
   // results.json
   writeFileSync(path.join(runDirAbs, 'results.json'), JSON.stringify({ tcResults, unmapped }, null, 2) + '\n');
   // junit.xml 转存 + artifacts/ 原样
-  const reportsWithDir = reports.map((r) => ({ ...r, dirAbs: surefireAbs }));
+  const reportsWithDir = reports.map((r) => ({ ...r, dirAbs: r.dirAbs ?? surefireAbs }));
   writeFileSync(path.join(runDirAbs, 'junit.xml'), transposeJunit(reportsWithDir));
   const artifacts = {};
   const put = (name, buf) => { artifacts[name] = { sha256: sha256buf(buf) }; return buf; };
   put('results.json', readFileSync(path.join(runDirAbs, 'results.json')));
   put('junit.xml', readFileSync(path.join(runDirAbs, 'junit.xml')));
   for (const r of reports) {
-    const buf = readFileSync(path.join(surefireAbs, r.fileName));
-    writeFileSync(path.join(runDirAbs, 'artifacts', r.fileName), buf);
-    put(`artifacts/${r.fileName}`, buf);
+    const buf = readFileSync(path.join(r.dirAbs ?? surefireAbs, r.fileName));
+    // 跨模块同名防撞：同名文件按模块路径前缀存放
+    const key = r.module && reports.some((o) => o !== r && o.fileName === r.fileName)
+      ? `artifacts/${r.module}/${r.fileName}` : `artifacts/${r.fileName}`;
+    writeFileSync(path.join(runDirAbs, key), buf);
+    put(key, buf);
   }
   // manifest（12 键封闭）
   const manifest = buildManifest({
@@ -354,6 +401,8 @@ async function main() {
     runDirRel,
     artifacts,
   });
+  // manifest 12 键封闭不变；模块清单记录于 shard 键（subset 语义）
+  if (moduleList) manifest.shard = moduleList.join(',');
   for (const f of MANIFEST_REQUIRED) if (manifest[f] === undefined) { console.error(`[unit-run] manifest 内部错误缺 ${f}`); return 2; }
   if (!runIdRe.test(manifest.runId) || manifest.runId !== runId) { console.error('[unit-run] runId 与 grammar/目录名不一致'); return 2; }
   writeFileSync(path.join(runDirAbs, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n');

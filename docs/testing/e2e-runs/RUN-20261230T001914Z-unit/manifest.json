@@ -1,0 +1,632 @@
+{
+  "runId": "RUN-20261230T001914Z-unit",
+  "startedAt": "2026-12-30T00:28:03.804Z",
+  "commit": "e10a526ba6e5620dd8253904845bddbdd071ff57",
+  "dirty": 531,
+  "baseUrl": null,
+  "toolVersions": {
+    "mvn": "Apache Maven 3.9.12 (848fbb4bf2d427b72bdb2471c22fced7ebd9a7a1)",
+    "java": "",
+    "node": "v25.3.0"
+  },
+  "specMap": [],
+  "unregistered": [],
+  "artifacts": {
+    "results.json": {
+      "sha256": "f98a9d64d14b3161052caaadfd743f01c5ddcc2e0d02c5ec77dee5e90160c173"
+    },
+    "junit.xml": {
+      "sha256": "3f7917068682bc317f788791646e626d3162813d862f1bf30a56f5bec70d9a47"
+    },
+    "artifacts/TEST-app.erp.inv.service.TestErpInvAcctDocProviderAccountKey.xml": {
+      "sha256": "ad30f18facdb1e659e6f072a5d4f1deae29032bf0028375e093eace6279c9011"
+    },
+    "artifacts/TEST-app.erp.inv.service.TestErpInvBatchCosting.xml": {
+      "sha256": "fc48b88c840777f816e6c1e04f6f7d95a3869092f0c3011a5a2b7fd5968a1714"
+    },
+    "artifacts/TEST-app.erp.inv.service.TestErpInvBatchExpiryInterception.xml": {
+      "sha256": "53f848afc9e08a121ddad7bdd1db84e7950d5da0604fe50aa0bfe0cd0402d7f0"
+    },
+    "artifacts/TEST-app.erp.inv.service.TestErpInvConcurrentDeduct.xml": {
+      "sha256": "a04a96c49f9e4cb50ff341316c0da4f7215125912f8699ab7f0ab219ed180474"
+    },
+    "artifacts/TEST-app.erp.inv.service.TestErpInvCostAdjust.xml": {
+      "sha256": "8374ea947838fde42d1c0bb0a52e26cec35d39bf39f39d412ae491eff8b68d74"
+    },
+    "artifacts/TEST-app.erp.inv.service.TestErpInvCostingDispatch.xml": {
+      "sha256": "6b937eb025d1390d9848d9d9ca44dcf8487d9cd164bd29f661cf74f2c2c8b2dc"
+    },
+    "artifacts/TEST-app.erp.inv.service.TestErpInvFifoCosting.xml": {
+      "sha256": "d4b6c676c55211e63777b96b141285f67d19aa6c2f7633feb53976803131097e"
+    },
+    "artifacts/TEST-app.erp.inv.service.TestErpInvFifoCostingEndToEnd.xml": {
+      "sha256": "c77e98304092d9a804163f727da8ca5daae9597e79cb616c48da40e3827bdc34"
+    },
+    "artifacts/TEST-app.erp.inv.service.TestErpInvFinanceReversalWriteback.xml": {
+      "sha256": "e716c399a49d57344c14f1ed435e4eedc5e21c478f5684785d6afc072c132675"
+    },
+    "artifacts/TEST-app.erp.inv.service.TestErpInvImmutableSaveChannel.xml": {
+      "sha256": "3fb4a5c67ae55de8b90510e5cde3fbf36d9a79ca8a63bc7e3c2906e00458ff06"
+    },
+    "artifacts/TEST-app.erp.inv.service.TestErpInvLandedCostAllocationEngine.xml": {
+      "sha256": "ae7e8eccf51bdbdf639ce54eaae6983f7202a8d72d5c2ac4ced123415fb408bc"
+    },
+    "artifacts/TEST-app.erp.inv.service.TestErpInvLandedCostEndToEnd.xml": {
+      "sha256": "271d382a3c938b3a777cd83c908843800fb4c2f93bc78576ffeea080b95c48a4"
+    },
+    "artifacts/TEST-app.erp.inv.service.TestErpInvLandedCostReversal.xml": {
+      "sha256": "a00d4f21e0b8244540bec696c6a32b8e87bb69c11f194552ab6bc7b4810fa526"
+    },
+    "artifacts/TEST-app.erp.inv.service.TestErpInvLedgerImmutable.xml": {
+      "sha256": "e9fd17d3779a0422648835e57c1c52216f425d800f209ba73744dd96a5d334a7"
+    },
+    "artifacts/TEST-app.erp.inv.service.TestErpInvLifoCosting.xml": {
+      "sha256": "4e0b3c5af924c5b40934286748c614c9a8fbe994681304999d24cf8d9d2f554f"
+    },
+    "artifacts/TEST-app.erp.inv.service.TestErpInvOwnershipTransfer.xml": {
+      "sha256": "9ac623988b94f1baf259ac617b6666aadcd159a82fd88d62c6eb413615d7d6a8"
+    },
+    "artifacts/TEST-app.erp.inv.service.TestErpInvPosting.xml": {
+      "sha256": "746978faf60908ae841952d114c06b33a356b90b8c1c6d693985358d3050debe"
+    },
+    "artifacts/TEST-app.erp.inv.service.TestErpInvReservationUnconsumeApi.xml": {
+      "sha256": "0052a8368ec75cdc587b1df61e75642d084b04f275e72943dd449d81064c25ed"
+    },
+    "artifacts/TEST-app.erp.inv.service.TestErpInvReservationWriteApi.xml": {
+      "sha256": "84a0a08afcf33ea39900ea4a74d56588507f19ae408d7f6136c7dd1ee0c4ed14"
+    },
+    "artifacts/TEST-app.erp.inv.service.TestErpInvResolverRawValueAfterReadPathMasking.xml": {
+      "sha256": "7e69347c49d00472d2c684a6b930d7ad637d92d56360c9e61800fb61737ad9fa"
+    },
+    "artifacts/TEST-app.erp.inv.service.TestErpInvSerialNumberOutboundGuard.xml": {
+      "sha256": "2f9b052f2669e71087518e54cb679b560d3190ca11f48f1d02e4be78b6f5ad3a"
+    },
+    "artifacts/TEST-app.erp.inv.service.TestErpInvSkuReferenceChecker.xml": {
+      "sha256": "142509d3f956a058a489edf5ccdd17e1a3bf956285d7a4637bb61ae80a40d696"
+    },
+    "artifacts/TEST-app.erp.inv.service.TestErpInvSnapshotAndStockCheck.xml": {
+      "sha256": "d413e4dbc6da9c33dfd7fa9e1e2092015d19858f3311fa35de21758ed30bdd51"
+    },
+    "artifacts/TEST-app.erp.inv.service.TestErpInvSpecificCosting.xml": {
+      "sha256": "cf1310ffce4b5c10e0e9f555e6cf0207be72930ef4954befcf55d47bcb285836"
+    },
+    "artifacts/TEST-app.erp.inv.service.TestErpInvStandardCostResolverValueExemptionInvariant.xml": {
+      "sha256": "0cae3fb8c591d6b33cc47cb780648999dd81af016ff1d0232218cfaa30c1bf0e"
+    },
+    "artifacts/TEST-app.erp.inv.service.TestErpInvStandardCosting.xml": {
+      "sha256": "805993c4657e071daa0748554136fa0da3ac760f223f43e2bcd95874a95ecd4b"
+    },
+    "artifacts/TEST-app.erp.inv.service.TestErpInvStockMoveBizModel.xml": {
+      "sha256": "81013bfb3c1ad69be4bc4f8ee4e4c2d94122e4ac02a9de114b657352372c7591"
+    },
+    "artifacts/TEST-app.erp.inv.service.TestErpInvStockMoveBookkeeping.xml": {
+      "sha256": "e5564585a09be7b614672252ba1dca2f94cd7354e7ea15a0c5d88ebd35b7018f"
+    },
+    "artifacts/TEST-app.erp.inv.service.TestErpInvStockMoveCrudSmoke.xml": {
+      "sha256": "0d7601e70f3ece70bec78830f645fd9e2ecf015383c9da74dfdb1aa0d8b81591"
+    },
+    "artifacts/TEST-app.erp.inv.service.TestErpInvStockMoveGraphQL.xml": {
+      "sha256": "010665fad814d1e8ecad655dade64c38126f06db24843eea852e529eb61d7436"
+    },
+    "artifacts/TEST-app.erp.inv.service.TestErpInvStockTakeCompleteDiffMove.xml": {
+      "sha256": "e2405104813cb58aaf321526c9b9340f579ca31ed087df532f6a4e9d3b2fe50a"
+    },
+    "artifacts/TEST-app.erp.inv.service.TestErpInvTraceChain.xml": {
+      "sha256": "f10b83286442db09d3773b2bc75d072eb6640ebba61bd75999f04c3464e7ce88"
+    },
+    "artifacts/TEST-app.erp.inv.service.TestErpInvWeightedAverageCosting.xml": {
+      "sha256": "6ec662432a2bf6a3371c4bc144ee290afac042c0ad214b10a555f4f5c6161002"
+    },
+    "artifacts/TEST-app.erp.inv.service.barcode.TestErpInvBarcodeResolve.xml": {
+      "sha256": "3716c05038c3eec33e4523cccb0d5fa6ad03c7b0f3a4bd0e594215705e8457df"
+    },
+    "artifacts/TEST-app.erp.inv.service.dashboard.TestErpInvDashboard.xml": {
+      "sha256": "9be0640d86dbf0c18c3a925ac6fcd19334c0a091abffb670ee2f50fab99a306b"
+    },
+    "artifacts/TEST-app.erp.inv.service.entity.TestErpInvStockTakeLineScanSave.xml": {
+      "sha256": "53fe9db421178af4bf82a4745cab63e7e6d384379a585b77cb9d71d30b12939c"
+    },
+    "artifacts/TEST-app.erp.inv.service.metrics.TestErpInvConcurrencyMetricsUnit.xml": {
+      "sha256": "3e900235ea9573b779ab72dd88a11d4bb55d24cdd3d848490746e6392fe5f495"
+    },
+    "artifacts/TEST-app.erp.inv.service.posting.TestErpInvPostingDispatcherFailureHangs.xml": {
+      "sha256": "446a70cd661253ed8fe19c6bc325780aaacf142390e7293ad5ccb4d190fb5b97"
+    },
+    "artifacts/TEST-app.erp.inv.service.posting.TestInvPostedListenerWriteback.xml": {
+      "sha256": "b3685681db6a6149022c246d1761fd83ae6134213ab12d4c8ef5d716e16bd4b3"
+    },
+    "artifacts/TEST-app.erp.inv.service.processor.TestErpInvLandedCostAllocatedGuard.xml": {
+      "sha256": "95c0f74b9b59b90f24cfb6b90c7609cba18b56a6cc23618b0b43c5bfdb945a10"
+    },
+    "artifacts/TEST-app.erp.inv.service.processor.TestErpInvLandedCostReceiveMutex.xml": {
+      "sha256": "fb606f0295e5049f099d3e03ebca0c80ea0afc5baaa787a68f897a339480b5ec"
+    },
+    "artifacts/TEST-app.erp.inv.service.processor.TestErpInvLandedCostReverseFailureAlert.xml": {
+      "sha256": "1a7b9c58b2a59780da9d6e14ca7d360eae1a82aa0eab76c3c4da98bf367d616d"
+    },
+    "artifacts/TEST-app.erp.inv.service.property.PropertyErpInvCostLayerAccumulation.xml": {
+      "sha256": "c1cdafd97e039af12deff374dff1efa0f3877b0b6687ca40e5397e812097d3d8"
+    },
+    "artifacts/TEST-app.erp.inv.service.property.PropertyErpInvStandardRevaluation.xml": {
+      "sha256": "34a33e0f36cd7011d089a0c0c91f507717332b87e39114ea047c31ace707a701"
+    },
+    "artifacts/TEST-app.erp.inv.service.report.TestErpInvReportRendering.xml": {
+      "sha256": "1af0f8d97102ab2f8ae8b3c165fdaa635f065dc5e92efb2dff028e940d9ccebe"
+    },
+    "artifacts/TEST-app.erp.inv.service.statemachine.TestErpInvStockMoveAndStockTakeStateMachines.xml": {
+      "sha256": "d4b37fd8beb2bde7a8562dfd36951410cf6355ffb7440e2ef310aa079a80af10"
+    },
+    "artifacts/TEST-app.erp.inv.service.statemachine.TestErpInvTransferOwnershipCostAdjustLandedCostStateMachines.xml": {
+      "sha256": "e8ebbf1866f6cd5f2b2d1c2f71dc914b67649ee52dcfede00ad9c8b44647bbb8"
+    },
+    "artifacts/TEST-app.erp.inv.service.statemachine.TestErpStateMachineGuardTable.xml": {
+      "sha256": "3171adb321bfe186676925cc860abb7fe4f4b22d2eb71a0111c73ac315474c12"
+    },
+    "artifacts/TEST-app.erp.mfg.service.TestErpMfgAcctDocProviderAccountKey.xml": {
+      "sha256": "396be4e9ad7db7c2ae97d6eaf8aed8d1f1eb8057fc457cb397df4b7264b48546"
+    },
+    "artifacts/TEST-app.erp.mfg.service.TestErpMfgBatchGenealogy.xml": {
+      "sha256": "1ac272b6843822f4862b155e8f146249e418910981a658eb43771d7713dc980d"
+    },
+    "artifacts/TEST-app.erp.mfg.service.TestErpMfgBomExplosion.xml": {
+      "sha256": "db5dd54f351b121b14f7a62ce3ff283cee9833d6facbfec9acabe841ac81e81e"
+    },
+    "artifacts/TEST-app.erp.mfg.service.TestErpMfgBomSnapshot.xml": {
+      "sha256": "2d8690d3238b4a2e4bed609dd5b35ba7427b9203af534b08430baaaabc9ad7c5"
+    },
+    "artifacts/TEST-app.erp.mfg.service.TestErpMfgCompletionPosting.xml": {
+      "sha256": "e72d76a887495d834106fa0288014b7178d204aa22db52c8a6500ef1b1bc360f"
+    },
+    "artifacts/TEST-app.erp.mfg.service.TestErpMfgCostFlowEndToEnd.xml": {
+      "sha256": "7c696ebcc2920035c8f9e84a08f8765cc9f7c2a4dd6e9c2538a59fb6eeff953c"
+    },
+    "artifacts/TEST-app.erp.mfg.service.TestErpMfgCostRollup.xml": {
+      "sha256": "8d8f1a7d978d4bbb30bf783c64b8ac90480e264aca7b88014dc44c0d2651c85b"
+    },
+    "artifacts/TEST-app.erp.mfg.service.TestErpMfgCostRollupReadPathMasking.xml": {
+      "sha256": "441bceddbe940caf170ca3f404e9b0a8766e79c127af8dc0e3ff15d9624b4dd3"
+    },
+    "artifacts/TEST-app.erp.mfg.service.TestErpMfgCostRollupValueExemptionInvariant.xml": {
+      "sha256": "f541163ea13c0441732b998ace7e9c9a4f0a5c0d24e14a2e2381d34e8da4711c"
+    },
+    "artifacts/TEST-app.erp.mfg.service.TestErpMfgCrpLoad.xml": {
+      "sha256": "faddb7ba7759b14e8679f7da482cf00ebe6b79951b09634be63db76ca51f9a9e"
+    },
+    "artifacts/TEST-app.erp.mfg.service.TestErpMfgCrpLoadSource.xml": {
+      "sha256": "cf9b467706cd47b070fcc4b6539eae74fb8f4d1db14d9bd2afd6dd86f41ead75"
+    },
+    "artifacts/TEST-app.erp.mfg.service.TestErpMfgF310Proofs.xml": {
+      "sha256": "3e53e1ee9e37d5401fd142d34999faea645f679b3d7793cd5793475cb42fe9a8"
+    },
+    "artifacts/TEST-app.erp.mfg.service.TestErpMfgForecastCrudSmoke.xml": {
+      "sha256": "4e307106b8abbbfa1567649b7f8e035ae43958659dec74c22a18963ebd5cdbb0"
+    },
+    "artifacts/TEST-app.erp.mfg.service.TestErpMfgForecastSource.xml": {
+      "sha256": "07329066512b160dbc3226e8d8ed5ffd4e99944e69608387665374f1c52a2a4c"
+    },
+    "artifacts/TEST-app.erp.mfg.service.TestErpMfgIssuePosting.xml": {
+      "sha256": "5e738bd8269b6aec61f6b1cb093c03e620cabc9f45770a3692190e8e5856ffc8"
+    },
+    "artifacts/TEST-app.erp.mfg.service.TestErpMfgJobCardDowntimeGate.xml": {
+      "sha256": "4616d290716c6968989d2b563b8c7665cec233532528d9bb87c2eb65658bca00"
+    },
+    "artifacts/TEST-app.erp.mfg.service.TestErpMfgMaterialIssue.xml": {
+      "sha256": "74fcd6ad216fa027a15e922f1e2df844c5bb960e90d67ff69ce8078f28d1f3de"
+    },
+    "artifacts/TEST-app.erp.mfg.service.TestErpMfgMaterialIssueReversal.xml": {
+      "sha256": "c9f35bed4c9f37683a37a9e8dfd1e6bcc7d63ed784dc75916a5447943cce04cf"
+    },
+    "artifacts/TEST-app.erp.mfg.service.TestErpMfgMrpEndToEnd.xml": {
+      "sha256": "6faac5e9ba7e768626124333b5d230c0a3249129cb21a0fda13fdebf4b0977c5"
+    },
+    "artifacts/TEST-app.erp.mfg.service.TestErpMfgMrpEngine.xml": {
+      "sha256": "2d5ce7371576e03f413bc14b930445723195c41500453d6fcfa166def8c96970"
+    },
+    "artifacts/TEST-app.erp.mfg.service.TestErpMfgMrpSimulation.xml": {
+      "sha256": "5b1588827a6342c222701f1eb45124be4ed7a0982e850df98dbcb430d464d882"
+    },
+    "artifacts/TEST-app.erp.mfg.service.TestErpMfgProductionVariance.xml": {
+      "sha256": "d487de9426b6be120036292404a1c1123bd7fbcb85a863b6ca33b74a2999b290"
+    },
+    "artifacts/TEST-app.erp.mfg.service.TestErpMfgReservationLifecycle.xml": {
+      "sha256": "37c8b0acc54812b4951381079497e88cbce94042eefc24365171415406ceb941"
+    },
+    "artifacts/TEST-app.erp.mfg.service.TestErpMfgResponseMasking.xml": {
+      "sha256": "6cc29578b7707aad8e8cfb17a450fc82aacea56f23fc4c7b5dd4370d6f88b1e4"
+    },
+    "artifacts/TEST-app.erp.mfg.service.TestErpMfgRoutingCrudSmoke.xml": {
+      "sha256": "6a1bfb5d792cb7f92f8ee2e4c3fb37104ae5eaeaacd215342853bdd4664b5dcb"
+    },
+    "artifacts/TEST-app.erp.mfg.service.TestErpMfgScheduleToJobCard.xml": {
+      "sha256": "cb4b53fbcd14d481f986a650b2ad1e5479c78c2f4ca98936bffbbb34c658bc06"
+    },
+    "artifacts/TEST-app.erp.mfg.service.TestErpMfgSkuReferenceChecker.xml": {
+      "sha256": "fda7d00755cb35290ee5982832a021c22a537eaa36a76c66f3cc087e27fd9068"
+    },
+    "artifacts/TEST-app.erp.mfg.service.TestErpMfgSubcontractReverse.xml": {
+      "sha256": "da9f122d05c077d2a656bc3b5b4ad6a9db29ceb25f25c5f89ebf76388f83ae82"
+    },
+    "artifacts/TEST-app.erp.mfg.service.TestErpMfgSubcontracting.xml": {
+      "sha256": "1b6e17232967b10a49f9da50da47c7e0a3e4e3f05b3699dccc4fab7760b5b20a"
+    },
+    "artifacts/TEST-app.erp.mfg.service.TestErpMfgVarianceAlert.xml": {
+      "sha256": "dc141d17fc3724bc4038d4fa690c2aabb5b85779073a86adde693cf8dc810d39"
+    },
+    "artifacts/TEST-app.erp.mfg.service.TestErpMfgVarianceRecomputeReversal.xml": {
+      "sha256": "7c6374e65800b5e627cb735211dfd31a7002a544b0bcd258a2f51b13b9351be3"
+    },
+    "artifacts/TEST-app.erp.mfg.service.TestErpMfgWorkOrderCancelInspectionLinkage.xml": {
+      "sha256": "01ac8888dd4556526281ea31f549c7b6e73609e769013263a8c9df053803a0cd"
+    },
+    "artifacts/TEST-app.erp.mfg.service.TestErpMfgWorkOrderEndToEnd.xml": {
+      "sha256": "aea8a1a720b18a2d11488a5919a0316830af9444d0adf1d042e8d2d637d86b39"
+    },
+    "artifacts/TEST-app.erp.mfg.service.TestErpMfgWorkOrderStateMachine.xml": {
+      "sha256": "40c4406710863c3289a8e6a7c18cb6380c83653a96605d05dac687985ecf69bf"
+    },
+    "artifacts/TEST-app.erp.mfg.service.bom.TestErpMfgBomTreeNavigation.xml": {
+      "sha256": "9631246e347d714a08ab0ad773353924436906f9f6a53fff71c4260cb3353444"
+    },
+    "artifacts/TEST-app.erp.mfg.service.dashboard.TestErpMfgDashboard.xml": {
+      "sha256": "3c74783663a7cde8e59fbccd6d5e3ebd0d92c2a53b498653de96da8cbf22cc11"
+    },
+    "artifacts/TEST-app.erp.mfg.service.dashboard.TestErpMfgDashboardCrpChart.xml": {
+      "sha256": "2163830784bf8390ed40961a34d51e54e07b862ee86f3cfe5855f3e696329838"
+    },
+    "artifacts/TEST-app.erp.mfg.service.job.TestErpMfgCrpRunJob.xml": {
+      "sha256": "6d1e0eb8646658a00dbe0206d7219fbe36f0bc4d17eac75a193a09f93e3932db"
+    },
+    "artifacts/TEST-app.erp.mfg.service.posting.TestMfgPostedListenerWriteback.xml": {
+      "sha256": "b71437c2d28488349fd39b0af16d6efa171f3110be25b8ce77e818aea8a1d9c5"
+    },
+    "artifacts/TEST-app.erp.mfg.service.processor.TestCompletionMoveBillCodeGuard.xml": {
+      "sha256": "ab0ca1294c94bc6abfcbd5c51f5ea672cd885c951b70cbb1a4bfd3b78b07f568"
+    },
+    "artifacts/TEST-app.erp.mfg.service.report.TestErpMfgReportRendering.xml": {
+      "sha256": "035bd6bb6d9cf8d66a9e85ddeb897aedaaf32c7ac1c1e88c21994df7e7794a30"
+    },
+    "artifacts/TEST-app.erp.mfg.service.statemachine.TestErpMfgForecastStateMachineBaselineIoC.xml": {
+      "sha256": "a68f90a31e2044db4df26ab65798e120d7023694cbbfd09b2a874ceeb0f51f88"
+    },
+    "artifacts/TEST-app.erp.mfg.service.statemachine.TestErpMfgForecastStateMachineDeltaOverride.xml": {
+      "sha256": "574d36d7d8f64e5721089c45e275cd6a27e0e164fb205c6f33062f41a0cb0b8f"
+    },
+    "artifacts/TEST-app.erp.mfg.service.statemachine.TestErpMfgForecastStateMachineMatrix.xml": {
+      "sha256": "4d9eddc64e6c9dc75c81a072b56dc3dbc1d1210d6c04276c6e4fe8a6200a0492"
+    },
+    "artifacts/TEST-app.erp.mfg.service.statemachine.TestErpMfgJobCardStateMachineMatrix.xml": {
+      "sha256": "3ae95e64cf55db43c98cd85f0fb23023cc2d6376c19f154d0f09c27381830848"
+    },
+    "artifacts/TEST-app.erp.mfg.service.statemachine.TestErpMfgMaterialIssueStateMachineMatrix.xml": {
+      "sha256": "a216cfe0a7c453bbe36cc2ba768c459988e25a3587f673faf67ce6257a45cbd1"
+    },
+    "artifacts/TEST-app.erp.mfg.service.statemachine.TestErpMfgMrpPlanStateMachineMatrix.xml": {
+      "sha256": "56d5cb7cc644ece8daa215063ba7d0f10f833dbeff98e7f6c9d3e691b3625c45"
+    },
+    "artifacts/TEST-app.erp.mfg.service.statemachine.TestErpMfgSubcontractOrderApprovalStateMachineMatrix.xml": {
+      "sha256": "6c541db36ac62cf55f019e28b3c63df2cfcbf4daedc4034714e3f667f8555700"
+    },
+    "artifacts/TEST-app.erp.mfg.service.statemachine.TestErpMfgSubcontractOrderDocumentStateMachineMatrix.xml": {
+      "sha256": "74ca5a607ff8261a6ebafbefce7bfb28da6a6c2720ee44cd453fd7b0b0192ab2"
+    },
+    "artifacts/TEST-app.erp.mfg.service.statemachine.TestErpMfgWorkOrderApprovalStateMachineMatrix.xml": {
+      "sha256": "2740db44223d2326aff6fbcf6857eb6b8a228dfc585f2971758ad3b7db5e05ad"
+    },
+    "artifacts/TEST-app.erp.mfg.service.statemachine.TestErpMfgWorkOrderDocumentStateMachineMatrix.xml": {
+      "sha256": "62fdd2b90a25ea05861c8b75c5ab8d928ddccafebdb663e69d9d7b1a66751198"
+    },
+    "artifacts/TEST-app.erp.mfg.service.statemachine.TestErpStateMachineGuardTable.xml": {
+      "sha256": "4d2828deb882f40a00676b581675ed9cc0ffd65a27b28c2ea6914d1b6aa61db2"
+    }
+  },
+  "shard": "module-inventory/erp-inv-service,module-manufacturing/erp-mfg-service",
+  "retry": null,
+  "artifactHashes": {
+    "results.json": {
+      "sha256": "f98a9d64d14b3161052caaadfd743f01c5ddcc2e0d02c5ec77dee5e90160c173"
+    },
+    "junit.xml": {
+      "sha256": "3f7917068682bc317f788791646e626d3162813d862f1bf30a56f5bec70d9a47"
+    },
+    "artifacts/TEST-app.erp.inv.service.TestErpInvAcctDocProviderAccountKey.xml": {
+      "sha256": "ad30f18facdb1e659e6f072a5d4f1deae29032bf0028375e093eace6279c9011"
+    },
+    "artifacts/TEST-app.erp.inv.service.TestErpInvBatchCosting.xml": {
+      "sha256": "fc48b88c840777f816e6c1e04f6f7d95a3869092f0c3011a5a2b7fd5968a1714"
+    },
+    "artifacts/TEST-app.erp.inv.service.TestErpInvBatchExpiryInterception.xml": {
+      "sha256": "53f848afc9e08a121ddad7bdd1db84e7950d5da0604fe50aa0bfe0cd0402d7f0"
+    },
+    "artifacts/TEST-app.erp.inv.service.TestErpInvConcurrentDeduct.xml": {
+      "sha256": "a04a96c49f9e4cb50ff341316c0da4f7215125912f8699ab7f0ab219ed180474"
+    },
+    "artifacts/TEST-app.erp.inv.service.TestErpInvCostAdjust.xml": {
+      "sha256": "8374ea947838fde42d1c0bb0a52e26cec35d39bf39f39d412ae491eff8b68d74"
+    },
+    "artifacts/TEST-app.erp.inv.service.TestErpInvCostingDispatch.xml": {
+      "sha256": "6b937eb025d1390d9848d9d9ca44dcf8487d9cd164bd29f661cf74f2c2c8b2dc"
+    },
+    "artifacts/TEST-app.erp.inv.service.TestErpInvFifoCosting.xml": {
+      "sha256": "d4b6c676c55211e63777b96b141285f67d19aa6c2f7633feb53976803131097e"
+    },
+    "artifacts/TEST-app.erp.inv.service.TestErpInvFifoCostingEndToEnd.xml": {
+      "sha256": "c77e98304092d9a804163f727da8ca5daae9597e79cb616c48da40e3827bdc34"
+    },
+    "artifacts/TEST-app.erp.inv.service.TestErpInvFinanceReversalWriteback.xml": {
+      "sha256": "e716c399a49d57344c14f1ed435e4eedc5e21c478f5684785d6afc072c132675"
+    },
+    "artifacts/TEST-app.erp.inv.service.TestErpInvImmutableSaveChannel.xml": {
+      "sha256": "3fb4a5c67ae55de8b90510e5cde3fbf36d9a79ca8a63bc7e3c2906e00458ff06"
+    },
+    "artifacts/TEST-app.erp.inv.service.TestErpInvLandedCostAllocationEngine.xml": {
+      "sha256": "ae7e8eccf51bdbdf639ce54eaae6983f7202a8d72d5c2ac4ced123415fb408bc"
+    },
+    "artifacts/TEST-app.erp.inv.service.TestErpInvLandedCostEndToEnd.xml": {
+      "sha256": "271d382a3c938b3a777cd83c908843800fb4c2f93bc78576ffeea080b95c48a4"
+    },
+    "artifacts/TEST-app.erp.inv.service.TestErpInvLandedCostReversal.xml": {
+      "sha256": "a00d4f21e0b8244540bec696c6a32b8e87bb69c11f194552ab6bc7b4810fa526"
+    },
+    "artifacts/TEST-app.erp.inv.service.TestErpInvLedgerImmutable.xml": {
+      "sha256": "e9fd17d3779a0422648835e57c1c52216f425d800f209ba73744dd96a5d334a7"
+    },
+    "artifacts/TEST-app.erp.inv.service.TestErpInvLifoCosting.xml": {
+      "sha256": "4e0b3c5af924c5b40934286748c614c9a8fbe994681304999d24cf8d9d2f554f"
+    },
+    "artifacts/TEST-app.erp.inv.service.TestErpInvOwnershipTransfer.xml": {
+      "sha256": "9ac623988b94f1baf259ac617b6666aadcd159a82fd88d62c6eb413615d7d6a8"
+    },
+    "artifacts/TEST-app.erp.inv.service.TestErpInvPosting.xml": {
+      "sha256": "746978faf60908ae841952d114c06b33a356b90b8c1c6d693985358d3050debe"
+    },
+    "artifacts/TEST-app.erp.inv.service.TestErpInvReservationUnconsumeApi.xml": {
+      "sha256": "0052a8368ec75cdc587b1df61e75642d084b04f275e72943dd449d81064c25ed"
+    },
+    "artifacts/TEST-app.erp.inv.service.TestErpInvReservationWriteApi.xml": {
+      "sha256": "84a0a08afcf33ea39900ea4a74d56588507f19ae408d7f6136c7dd1ee0c4ed14"
+    },
+    "artifacts/TEST-app.erp.inv.service.TestErpInvResolverRawValueAfterReadPathMasking.xml": {
+      "sha256": "7e69347c49d00472d2c684a6b930d7ad637d92d56360c9e61800fb61737ad9fa"
+    },
+    "artifacts/TEST-app.erp.inv.service.TestErpInvSerialNumberOutboundGuard.xml": {
+      "sha256": "2f9b052f2669e71087518e54cb679b560d3190ca11f48f1d02e4be78b6f5ad3a"
+    },
+    "artifacts/TEST-app.erp.inv.service.TestErpInvSkuReferenceChecker.xml": {
+      "sha256": "142509d3f956a058a489edf5ccdd17e1a3bf956285d7a4637bb61ae80a40d696"
+    },
+    "artifacts/TEST-app.erp.inv.service.TestErpInvSnapshotAndStockCheck.xml": {
+      "sha256": "d413e4dbc6da9c33dfd7fa9e1e2092015d19858f3311fa35de21758ed30bdd51"
+    },
+    "artifacts/TEST-app.erp.inv.service.TestErpInvSpecificCosting.xml": {
+      "sha256": "cf1310ffce4b5c10e0e9f555e6cf0207be72930ef4954befcf55d47bcb285836"
+    },
+    "artifacts/TEST-app.erp.inv.service.TestErpInvStandardCostResolverValueExemptionInvariant.xml": {
+      "sha256": "0cae3fb8c591d6b33cc47cb780648999dd81af016ff1d0232218cfaa30c1bf0e"
+    },
+    "artifacts/TEST-app.erp.inv.service.TestErpInvStandardCosting.xml": {
+      "sha256": "805993c4657e071daa0748554136fa0da3ac760f223f43e2bcd95874a95ecd4b"
+    },
+    "artifacts/TEST-app.erp.inv.service.TestErpInvStockMoveBizModel.xml": {
+      "sha256": "81013bfb3c1ad69be4bc4f8ee4e4c2d94122e4ac02a9de114b657352372c7591"
+    },
+    "artifacts/TEST-app.erp.inv.service.TestErpInvStockMoveBookkeeping.xml": {
+      "sha256": "e5564585a09be7b614672252ba1dca2f94cd7354e7ea15a0c5d88ebd35b7018f"
+    },
+    "artifacts/TEST-app.erp.inv.service.TestErpInvStockMoveCrudSmoke.xml": {
+      "sha256": "0d7601e70f3ece70bec78830f645fd9e2ecf015383c9da74dfdb1aa0d8b81591"
+    },
+    "artifacts/TEST-app.erp.inv.service.TestErpInvStockMoveGraphQL.xml": {
+      "sha256": "010665fad814d1e8ecad655dade64c38126f06db24843eea852e529eb61d7436"
+    },
+    "artifacts/TEST-app.erp.inv.service.TestErpInvStockTakeCompleteDiffMove.xml": {
+      "sha256": "e2405104813cb58aaf321526c9b9340f579ca31ed087df532f6a4e9d3b2fe50a"
+    },
+    "artifacts/TEST-app.erp.inv.service.TestErpInvTraceChain.xml": {
+      "sha256": "f10b83286442db09d3773b2bc75d072eb6640ebba61bd75999f04c3464e7ce88"
+    },
+    "artifacts/TEST-app.erp.inv.service.TestErpInvWeightedAverageCosting.xml": {
+      "sha256": "6ec662432a2bf6a3371c4bc144ee290afac042c0ad214b10a555f4f5c6161002"
+    },
+    "artifacts/TEST-app.erp.inv.service.barcode.TestErpInvBarcodeResolve.xml": {
+      "sha256": "3716c05038c3eec33e4523cccb0d5fa6ad03c7b0f3a4bd0e594215705e8457df"
+    },
+    "artifacts/TEST-app.erp.inv.service.dashboard.TestErpInvDashboard.xml": {
+      "sha256": "9be0640d86dbf0c18c3a925ac6fcd19334c0a091abffb670ee2f50fab99a306b"
+    },
+    "artifacts/TEST-app.erp.inv.service.entity.TestErpInvStockTakeLineScanSave.xml": {
+      "sha256": "53fe9db421178af4bf82a4745cab63e7e6d384379a585b77cb9d71d30b12939c"
+    },
+    "artifacts/TEST-app.erp.inv.service.metrics.TestErpInvConcurrencyMetricsUnit.xml": {
+      "sha256": "3e900235ea9573b779ab72dd88a11d4bb55d24cdd3d848490746e6392fe5f495"
+    },
+    "artifacts/TEST-app.erp.inv.service.posting.TestErpInvPostingDispatcherFailureHangs.xml": {
+      "sha256": "446a70cd661253ed8fe19c6bc325780aaacf142390e7293ad5ccb4d190fb5b97"
+    },
+    "artifacts/TEST-app.erp.inv.service.posting.TestInvPostedListenerWriteback.xml": {
+      "sha256": "b3685681db6a6149022c246d1761fd83ae6134213ab12d4c8ef5d716e16bd4b3"
+    },
+    "artifacts/TEST-app.erp.inv.service.processor.TestErpInvLandedCostAllocatedGuard.xml": {
+      "sha256": "95c0f74b9b59b90f24cfb6b90c7609cba18b56a6cc23618b0b43c5bfdb945a10"
+    },
+    "artifacts/TEST-app.erp.inv.service.processor.TestErpInvLandedCostReceiveMutex.xml": {
+      "sha256": "fb606f0295e5049f099d3e03ebca0c80ea0afc5baaa787a68f897a339480b5ec"
+    },
+    "artifacts/TEST-app.erp.inv.service.processor.TestErpInvLandedCostReverseFailureAlert.xml": {
+      "sha256": "1a7b9c58b2a59780da9d6e14ca7d360eae1a82aa0eab76c3c4da98bf367d616d"
+    },
+    "artifacts/TEST-app.erp.inv.service.property.PropertyErpInvCostLayerAccumulation.xml": {
+      "sha256": "c1cdafd97e039af12deff374dff1efa0f3877b0b6687ca40e5397e812097d3d8"
+    },
+    "artifacts/TEST-app.erp.inv.service.property.PropertyErpInvStandardRevaluation.xml": {
+      "sha256": "34a33e0f36cd7011d089a0c0c91f507717332b87e39114ea047c31ace707a701"
+    },
+    "artifacts/TEST-app.erp.inv.service.report.TestErpInvReportRendering.xml": {
+      "sha256": "1af0f8d97102ab2f8ae8b3c165fdaa635f065dc5e92efb2dff028e940d9ccebe"
+    },
+    "artifacts/TEST-app.erp.inv.service.statemachine.TestErpInvStockMoveAndStockTakeStateMachines.xml": {
+      "sha256": "d4b37fd8beb2bde7a8562dfd36951410cf6355ffb7440e2ef310aa079a80af10"
+    },
+    "artifacts/TEST-app.erp.inv.service.statemachine.TestErpInvTransferOwnershipCostAdjustLandedCostStateMachines.xml": {
+      "sha256": "e8ebbf1866f6cd5f2b2d1c2f71dc914b67649ee52dcfede00ad9c8b44647bbb8"
+    },
+    "artifacts/TEST-app.erp.inv.service.statemachine.TestErpStateMachineGuardTable.xml": {
+      "sha256": "3171adb321bfe186676925cc860abb7fe4f4b22d2eb71a0111c73ac315474c12"
+    },
+    "artifacts/TEST-app.erp.mfg.service.TestErpMfgAcctDocProviderAccountKey.xml": {
+      "sha256": "396be4e9ad7db7c2ae97d6eaf8aed8d1f1eb8057fc457cb397df4b7264b48546"
+    },
+    "artifacts/TEST-app.erp.mfg.service.TestErpMfgBatchGenealogy.xml": {
+      "sha256": "1ac272b6843822f4862b155e8f146249e418910981a658eb43771d7713dc980d"
+    },
+    "artifacts/TEST-app.erp.mfg.service.TestErpMfgBomExplosion.xml": {
+      "sha256": "db5dd54f351b121b14f7a62ce3ff283cee9833d6facbfec9acabe841ac81e81e"
+    },
+    "artifacts/TEST-app.erp.mfg.service.TestErpMfgBomSnapshot.xml": {
+      "sha256": "2d8690d3238b4a2e4bed609dd5b35ba7427b9203af534b08430baaaabc9ad7c5"
+    },
+    "artifacts/TEST-app.erp.mfg.service.TestErpMfgCompletionPosting.xml": {
+      "sha256": "e72d76a887495d834106fa0288014b7178d204aa22db52c8a6500ef1b1bc360f"
+    },
+    "artifacts/TEST-app.erp.mfg.service.TestErpMfgCostFlowEndToEnd.xml": {
+      "sha256": "7c696ebcc2920035c8f9e84a08f8765cc9f7c2a4dd6e9c2538a59fb6eeff953c"
+    },
+    "artifacts/TEST-app.erp.mfg.service.TestErpMfgCostRollup.xml": {
+      "sha256": "8d8f1a7d978d4bbb30bf783c64b8ac90480e264aca7b88014dc44c0d2651c85b"
+    },
+    "artifacts/TEST-app.erp.mfg.service.TestErpMfgCostRollupReadPathMasking.xml": {
+      "sha256": "441bceddbe940caf170ca3f404e9b0a8766e79c127af8dc0e3ff15d9624b4dd3"
+    },
+    "artifacts/TEST-app.erp.mfg.service.TestErpMfgCostRollupValueExemptionInvariant.xml": {
+      "sha256": "f541163ea13c0441732b998ace7e9c9a4f0a5c0d24e14a2e2381d34e8da4711c"
+    },
+    "artifacts/TEST-app.erp.mfg.service.TestErpMfgCrpLoad.xml": {
+      "sha256": "faddb7ba7759b14e8679f7da482cf00ebe6b79951b09634be63db76ca51f9a9e"
+    },
+    "artifacts/TEST-app.erp.mfg.service.TestErpMfgCrpLoadSource.xml": {
+      "sha256": "cf9b467706cd47b070fcc4b6539eae74fb8f4d1db14d9bd2afd6dd86f41ead75"
+    },
+    "artifacts/TEST-app.erp.mfg.service.TestErpMfgF310Proofs.xml": {
+      "sha256": "3e53e1ee9e37d5401fd142d34999faea645f679b3d7793cd5793475cb42fe9a8"
+    },
+    "artifacts/TEST-app.erp.mfg.service.TestErpMfgForecastCrudSmoke.xml": {
+      "sha256": "4e307106b8abbbfa1567649b7f8e035ae43958659dec74c22a18963ebd5cdbb0"
+    },
+    "artifacts/TEST-app.erp.mfg.service.TestErpMfgForecastSource.xml": {
+      "sha256": "07329066512b160dbc3226e8d8ed5ffd4e99944e69608387665374f1c52a2a4c"
+    },
+    "artifacts/TEST-app.erp.mfg.service.TestErpMfgIssuePosting.xml": {
+      "sha256": "5e738bd8269b6aec61f6b1cb093c03e620cabc9f45770a3692190e8e5856ffc8"
+    },
+    "artifacts/TEST-app.erp.mfg.service.TestErpMfgJobCardDowntimeGate.xml": {
+      "sha256": "4616d290716c6968989d2b563b8c7665cec233532528d9bb87c2eb65658bca00"
+    },
+    "artifacts/TEST-app.erp.mfg.service.TestErpMfgMaterialIssue.xml": {
+      "sha256": "74fcd6ad216fa027a15e922f1e2df844c5bb960e90d67ff69ce8078f28d1f3de"
+    },
+    "artifacts/TEST-app.erp.mfg.service.TestErpMfgMaterialIssueReversal.xml": {
+      "sha256": "c9f35bed4c9f37683a37a9e8dfd1e6bcc7d63ed784dc75916a5447943cce04cf"
+    },
+    "artifacts/TEST-app.erp.mfg.service.TestErpMfgMrpEndToEnd.xml": {
+      "sha256": "6faac5e9ba7e768626124333b5d230c0a3249129cb21a0fda13fdebf4b0977c5"
+    },
+    "artifacts/TEST-app.erp.mfg.service.TestErpMfgMrpEngine.xml": {
+      "sha256": "2d5ce7371576e03f413bc14b930445723195c41500453d6fcfa166def8c96970"
+    },
+    "artifacts/TEST-app.erp.mfg.service.TestErpMfgMrpSimulation.xml": {
+      "sha256": "5b1588827a6342c222701f1eb45124be4ed7a0982e850df98dbcb430d464d882"
+    },
+    "artifacts/TEST-app.erp.mfg.service.TestErpMfgProductionVariance.xml": {
+      "sha256": "d487de9426b6be120036292404a1c1123bd7fbcb85a863b6ca33b74a2999b290"
+    },
+    "artifacts/TEST-app.erp.mfg.service.TestErpMfgReservationLifecycle.xml": {
+      "sha256": "37c8b0acc54812b4951381079497e88cbce94042eefc24365171415406ceb941"
+    },
+    "artifacts/TEST-app.erp.mfg.service.TestErpMfgResponseMasking.xml": {
+      "sha256": "6cc29578b7707aad8e8cfb17a450fc82aacea56f23fc4c7b5dd4370d6f88b1e4"
+    },
+    "artifacts/TEST-app.erp.mfg.service.TestErpMfgRoutingCrudSmoke.xml": {
+      "sha256": "6a1bfb5d792cb7f92f8ee2e4c3fb37104ae5eaeaacd215342853bdd4664b5dcb"
+    },
+    "artifacts/TEST-app.erp.mfg.service.TestErpMfgScheduleToJobCard.xml": {
+      "sha256": "cb4b53fbcd14d481f986a650b2ad1e5479c78c2f4ca98936bffbbb34c658bc06"
+    },
+    "artifacts/TEST-app.erp.mfg.service.TestErpMfgSkuReferenceChecker.xml": {
+      "sha256": "fda7d00755cb35290ee5982832a021c22a537eaa36a76c66f3cc087e27fd9068"
+    },
+    "artifacts/TEST-app.erp.mfg.service.TestErpMfgSubcontractReverse.xml": {
+      "sha256": "da9f122d05c077d2a656bc3b5b4ad6a9db29ceb25f25c5f89ebf76388f83ae82"
+    },
+    "artifacts/TEST-app.erp.mfg.service.TestErpMfgSubcontracting.xml": {
+      "sha256": "1b6e17232967b10a49f9da50da47c7e0a3e4e3f05b3699dccc4fab7760b5b20a"
+    },
+    "artifacts/TEST-app.erp.mfg.service.TestErpMfgVarianceAlert.xml": {
+      "sha256": "dc141d17fc3724bc4038d4fa690c2aabb5b85779073a86adde693cf8dc810d39"
+    },
+    "artifacts/TEST-app.erp.mfg.service.TestErpMfgVarianceRecomputeReversal.xml": {
+      "sha256": "7c6374e65800b5e627cb735211dfd31a7002a544b0bcd258a2f51b13b9351be3"
+    },
+    "artifacts/TEST-app.erp.mfg.service.TestErpMfgWorkOrderCancelInspectionLinkage.xml": {
+      "sha256": "01ac8888dd4556526281ea31f549c7b6e73609e769013263a8c9df053803a0cd"
+    },
+    "artifacts/TEST-app.erp.mfg.service.TestErpMfgWorkOrderEndToEnd.xml": {
+      "sha256": "aea8a1a720b18a2d11488a5919a0316830af9444d0adf1d042e8d2d637d86b39"
+    },
+    "artifacts/TEST-app.erp.mfg.service.TestErpMfgWorkOrderStateMachine.xml": {
+      "sha256": "40c4406710863c3289a8e6a7c18cb6380c83653a96605d05dac687985ecf69bf"
+    },
+    "artifacts/TEST-app.erp.mfg.service.bom.TestErpMfgBomTreeNavigation.xml": {
+      "sha256": "9631246e347d714a08ab0ad773353924436906f9f6a53fff71c4260cb3353444"
+    },
+    "artifacts/TEST-app.erp.mfg.service.dashboard.TestErpMfgDashboard.xml": {
+      "sha256": "3c74783663a7cde8e59fbccd6d5e3ebd0d92c2a53b498653de96da8cbf22cc11"
+    },
+    "artifacts/TEST-app.erp.mfg.service.dashboard.TestErpMfgDashboardCrpChart.xml": {
+      "sha256": "2163830784bf8390ed40961a34d51e54e07b862ee86f3cfe5855f3e696329838"
+    },
+    "artifacts/TEST-app.erp.mfg.service.job.TestErpMfgCrpRunJob.xml": {
+      "sha256": "6d1e0eb8646658a00dbe0206d7219fbe36f0bc4d17eac75a193a09f93e3932db"
+    },
+    "artifacts/TEST-app.erp.mfg.service.posting.TestMfgPostedListenerWriteback.xml": {
+      "sha256": "b71437c2d28488349fd39b0af16d6efa171f3110be25b8ce77e818aea8a1d9c5"
+    },
+    "artifacts/TEST-app.erp.mfg.service.processor.TestCompletionMoveBillCodeGuard.xml": {
+      "sha256": "ab0ca1294c94bc6abfcbd5c51f5ea672cd885c951b70cbb1a4bfd3b78b07f568"
+    },
+    "artifacts/TEST-app.erp.mfg.service.report.TestErpMfgReportRendering.xml": {
+      "sha256": "035bd6bb6d9cf8d66a9e85ddeb897aedaaf32c7ac1c1e88c21994df7e7794a30"
+    },
+    "artifacts/TEST-app.erp.mfg.service.statemachine.TestErpMfgForecastStateMachineBaselineIoC.xml": {
+      "sha256": "a68f90a31e2044db4df26ab65798e120d7023694cbbfd09b2a874ceeb0f51f88"
+    },
+    "artifacts/TEST-app.erp.mfg.service.statemachine.TestErpMfgForecastStateMachineDeltaOverride.xml": {
+      "sha256": "574d36d7d8f64e5721089c45e275cd6a27e0e164fb205c6f33062f41a0cb0b8f"
+    },
+    "artifacts/TEST-app.erp.mfg.service.statemachine.TestErpMfgForecastStateMachineMatrix.xml": {
+      "sha256": "4d9eddc64e6c9dc75c81a072b56dc3dbc1d1210d6c04276c6e4fe8a6200a0492"
+    },
+    "artifacts/TEST-app.erp.mfg.service.statemachine.TestErpMfgJobCardStateMachineMatrix.xml": {
+      "sha256": "3ae95e64cf55db43c98cd85f0fb23023cc2d6376c19f154d0f09c27381830848"
+    },
+    "artifacts/TEST-app.erp.mfg.service.statemachine.TestErpMfgMaterialIssueStateMachineMatrix.xml": {
+      "sha256": "a216cfe0a7c453bbe36cc2ba768c459988e25a3587f673faf67ce6257a45cbd1"
+    },
+    "artifacts/TEST-app.erp.mfg.service.statemachine.TestErpMfgMrpPlanStateMachineMatrix.xml": {
+      "sha256": "56d5cb7cc644ece8daa215063ba7d0f10f833dbeff98e7f6c9d3e691b3625c45"
+    },
+    "artifacts/TEST-app.erp.mfg.service.statemachine.TestErpMfgSubcontractOrderApprovalStateMachineMatrix.xml": {
+      "sha256": "6c541db36ac62cf55f019e28b3c63df2cfcbf4daedc4034714e3f667f8555700"
+    },
+    "artifacts/TEST-app.erp.mfg.service.statemachine.TestErpMfgSubcontractOrderDocumentStateMachineMatrix.xml": {
+      "sha256": "74ca5a607ff8261a6ebafbefce7bfb28da6a6c2720ee44cd453fd7b0b0192ab2"
+    },
+    "artifacts/TEST-app.erp.mfg.service.statemachine.TestErpMfgWorkOrderApprovalStateMachineMatrix.xml": {
+      "sha256": "2740db44223d2326aff6fbcf6857eb6b8a228dfc585f2971758ad3b7db5e05ad"
+    },
+    "artifacts/TEST-app.erp.mfg.service.statemachine.TestErpMfgWorkOrderDocumentStateMachineMatrix.xml": {
+      "sha256": "62fdd2b90a25ea05861c8b75c5ab8d928ddccafebdb663e69d9d7b1a66751198"
+    },
+    "artifacts/TEST-app.erp.mfg.service.statemachine.TestErpStateMachineGuardTable.xml": {
+      "sha256": "4d2828deb882f40a00676b581675ed9cc0ffd65a27b28c2ea6914d1b6aa61db2"
+    }
+  }
+}

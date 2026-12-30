@@ -1,0 +1,1997 @@
+{
+  "tcResults": [
+    {
+      "tc": "TC-SAL-0014",
+      "className": "app.erp.sal.service.TestErpRoleRowFilterIsolation",
+      "test": "testRoleRowFilterIsolatesByCreator",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0014",
+      "className": "app.erp.sal.service.TestErpRoleRowFilterIsolation",
+      "test": "testAdminSeesAllAndUserFallbackNoShadow",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0015",
+      "className": "app.erp.sal.service.TestErpSalAcctDocProviderAccountKey",
+      "test": "testReceiptAccountKeys",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0015",
+      "className": "app.erp.sal.service.TestErpSalAcctDocProviderAccountKey",
+      "test": "testArInvoiceAccountKeys",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0015",
+      "className": "app.erp.sal.service.TestErpSalAcctDocProviderAccountKey",
+      "test": "testSalesReturnAccountKeys",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0016",
+      "className": "app.erp.sal.service.TestErpSalContractReverseApprove",
+      "test": "testInlineApproveCreatorSelfApproveBlocked",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0016",
+      "className": "app.erp.sal.service.TestErpSalContractReverseApprove",
+      "test": "testReverseApproveSetsRejectedAndClearsApprover",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0016",
+      "className": "app.erp.sal.service.TestErpSalContractReverseApprove",
+      "test": "testCancelledDocWithdrawApprovalBlocked",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0016",
+      "className": "app.erp.sal.service.TestErpSalContractReverseApprove",
+      "test": "testSubmitApproveReverseApproveHappyPath",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0016",
+      "className": "app.erp.sal.service.TestErpSalContractReverseApprove",
+      "test": "testCancelledDocReverseApproveBlocked",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0017",
+      "className": "app.erp.sal.service.TestErpSalCreditHoldOnDelivery",
+      "test": "testCreditNormalAllowsDelivery",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0017",
+      "className": "app.erp.sal.service.TestErpSalCreditHoldOnDelivery",
+      "test": "testConfigOffBackwardCompat",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0017",
+      "className": "app.erp.sal.service.TestErpSalCreditHoldOnDelivery",
+      "test": "testSpecialApprovalWithPermissionAllowsDelivery",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0017",
+      "className": "app.erp.sal.service.TestErpSalCreditHoldOnDelivery",
+      "test": "testHardBlockHoldsDelivery",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0017",
+      "className": "app.erp.sal.service.TestErpSalCreditHoldOnDelivery",
+      "test": "testMultiCurrencyFunctionalHolds",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0017",
+      "className": "app.erp.sal.service.TestErpSalCreditHoldOnDelivery",
+      "test": "testSoftWarningAllowsDelivery",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0018",
+      "className": "app.erp.sal.service.TestErpSalCreditHoldOnInvoice",
+      "test": "testConfigOffBackwardCompat",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0018",
+      "className": "app.erp.sal.service.TestErpSalCreditHoldOnInvoice",
+      "test": "testHardBlockHoldsInvoice",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0018",
+      "className": "app.erp.sal.service.TestErpSalCreditHoldOnInvoice",
+      "test": "testSoftWarningAllowsInvoice",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0019",
+      "className": "app.erp.sal.service.TestErpSalCreditNotify",
+      "test": "testSoftWarningOverLimitTriggersNotify",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0019",
+      "className": "app.erp.sal.service.TestErpSalCreditNotify",
+      "test": "testHardBlockRejectsNoNotify",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0019",
+      "className": "app.erp.sal.service.TestErpSalCreditNotify",
+      "test": "testNotifyDisabledSkipsDispatch",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0020",
+      "className": "app.erp.sal.service.TestErpSalDateRange",
+      "test": "priceListLine_differentMaterialOverlapPasses",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0020",
+      "className": "app.erp.sal.service.TestErpSalDateRange",
+      "test": "priceList_differentCustomerGroupOverlapPasses",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0020",
+      "className": "app.erp.sal.service.TestErpSalDateRange",
+      "test": "pricingRule_bothStackableAllowsOverlap",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0020",
+      "className": "app.erp.sal.service.TestErpSalDateRange",
+      "test": "pricingRule_differentRuleTypeOverlapPasses",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0020",
+      "className": "app.erp.sal.service.TestErpSalDateRange",
+      "test": "priceList_priorityOverlapAllowed",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0020",
+      "className": "app.erp.sal.service.TestErpSalDateRange",
+      "test": "pricingRule_adjacentRangePasses",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0020",
+      "className": "app.erp.sal.service.TestErpSalDateRange",
+      "test": "pricingRule_bothNonStackableOverlapRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0020",
+      "className": "app.erp.sal.service.TestErpSalDateRange",
+      "test": "priceListLine_adjacentDayPasses",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0020",
+      "className": "app.erp.sal.service.TestErpSalDateRange",
+      "test": "pricingRule_candidateStackableAllowsOverlap",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0020",
+      "className": "app.erp.sal.service.TestErpSalDateRange",
+      "test": "priceListLine_overlapSameDimensionRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0021",
+      "className": "app.erp.sal.service.TestErpSalDeliveryApproval",
+      "test": "testCancelFromDraft",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0021",
+      "className": "app.erp.sal.service.TestErpSalDeliveryApproval",
+      "test": "testIllegalTransitionRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0021",
+      "className": "app.erp.sal.service.TestErpSalDeliveryApproval",
+      "test": "testInactiveCustomerRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0021",
+      "className": "app.erp.sal.service.TestErpSalDeliveryApproval",
+      "test": "testSubmitRejectResubmit",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0022",
+      "className": "app.erp.sal.service.TestErpSalDeliveryCancelInspectionLinkage",
+      "test": "testCancelDeliveryCancelsPendingKeepsRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0022",
+      "className": "app.erp.sal.service.TestErpSalDeliveryCancelInspectionLinkage",
+      "test": "testCancelWithConfigDisabledKeepsPending",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0022",
+      "className": "app.erp.sal.service.TestErpSalDeliveryCancelInspectionLinkage",
+      "test": "testCancelWithNoLinkedInspection",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0023",
+      "className": "app.erp.sal.service.TestErpSalDeliveryStockMove",
+      "test": "testApproveGeneratesOutgoingMoveAndPosting",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0023",
+      "className": "app.erp.sal.service.TestErpSalDeliveryStockMove",
+      "test": "testApproveInsufficientAvailableRollsBack",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0023",
+      "className": "app.erp.sal.service.TestErpSalDeliveryStockMove",
+      "test": "testDeliveryStatusRollupToOrder",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0023",
+      "className": "app.erp.sal.service.TestErpSalDeliveryStockMove",
+      "test": "testApproveIdempotent",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0023",
+      "className": "app.erp.sal.service.TestErpSalDeliveryStockMove",
+      "test": "testReverseApproveInternallyReversesMove",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0023",
+      "className": "app.erp.sal.service.TestErpSalDeliveryStockMove",
+      "test": "testNegativeStockConfigAllowsShortage",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0024",
+      "className": "app.erp.sal.service.TestErpSalFinanceReversalWriteback",
+      "test": "testFinanceReverseRollsBackSalesInvoicePostedAndApproveStatus",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0025",
+      "className": "app.erp.sal.service.TestErpSalInvoiceApproval",
+      "test": "testWithdrawOnlySubmitterAllowed",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0025",
+      "className": "app.erp.sal.service.TestErpSalInvoiceApproval",
+      "test": "testSubmitApproveReverseRejectResubmit",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0025",
+      "className": "app.erp.sal.service.TestErpSalInvoiceApproval",
+      "test": "testCancelFromDraft",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0025",
+      "className": "app.erp.sal.service.TestErpSalInvoiceApproval",
+      "test": "testIllegalTransitionFromApproved",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0025",
+      "className": "app.erp.sal.service.TestErpSalInvoiceApproval",
+      "test": "testSoDCreatorCannotSelfApprove",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0025",
+      "className": "app.erp.sal.service.TestErpSalInvoiceApproval",
+      "test": "testInactiveCustomerRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0025",
+      "className": "app.erp.sal.service.TestErpSalInvoiceApproval",
+      "test": "testWithdrawSubmit",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0026",
+      "className": "app.erp.sal.service.TestErpSalInvoicePosting",
+      "test": "testApproveGeneratesArInvoiceVoucherAndPosted",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0026",
+      "className": "app.erp.sal.service.TestErpSalInvoicePosting",
+      "test": "testReverseApproveGeneratesRedVoucher",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0027",
+      "className": "app.erp.sal.service.TestErpSalMultiCurrencyReconFx",
+      "test": "testMultiCurrencyReconciliationFxGain",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0027",
+      "className": "app.erp.sal.service.TestErpSalMultiCurrencyReconFx",
+      "test": "testFxSettleThenReverseRestoresBothSides",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0028",
+      "className": "app.erp.sal.service.TestErpSalOrderApproval",
+      "test": "testArMultiCurrencyFunctionalInclusion",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0028",
+      "className": "app.erp.sal.service.TestErpSalOrderApproval",
+      "test": "testCreditLimitSoftWarningAllows",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0028",
+      "className": "app.erp.sal.service.TestErpSalOrderApproval",
+      "test": "testCreditLimitMultiCurrencyFunctionalComparison",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0028",
+      "className": "app.erp.sal.service.TestErpSalOrderApproval",
+      "test": "testSpecialApprovalNoCheckerRejects",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0028",
+      "className": "app.erp.sal.service.TestErpSalOrderApproval",
+      "test": "testArInclusionConfigGatedOffFallsBackToOrdersOnly",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0028",
+      "className": "app.erp.sal.service.TestErpSalOrderApproval",
+      "test": "testOrderIllegalTransitionRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0028",
+      "className": "app.erp.sal.service.TestErpSalOrderApproval",
+      "test": "testOrderSubmitApproveRejectResubmit",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0028",
+      "className": "app.erp.sal.service.TestErpSalOrderApproval",
+      "test": "testSpecialApprovalWithoutPermissionRejects",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0028",
+      "className": "app.erp.sal.service.TestErpSalOrderApproval",
+      "test": "testCreditLimitHardBlockRejects",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0028",
+      "className": "app.erp.sal.service.TestErpSalOrderApproval",
+      "test": "testCreditLimitNullNoCheck",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0028",
+      "className": "app.erp.sal.service.TestErpSalOrderApproval",
+      "test": "testSpecialApprovalWithPermissionAllows",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0028",
+      "className": "app.erp.sal.service.TestErpSalOrderApproval",
+      "test": "testOutstandingIncludesArOpenBalanceHardBlock",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0028",
+      "className": "app.erp.sal.service.TestErpSalOrderApproval",
+      "test": "testOrderWithdrawApprovalNegativeStateGuards",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0028",
+      "className": "app.erp.sal.service.TestErpSalOrderApproval",
+      "test": "testOutstandingIncludesApprovedUndeliveredOrders",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0028",
+      "className": "app.erp.sal.service.TestErpSalOrderApproval",
+      "test": "testOrderInactiveCustomerRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0029",
+      "className": "app.erp.sal.service.TestErpSalOrderAvailabilityCheck",
+      "test": "testHardMultiLinePartialInsufficientRejects",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0029",
+      "className": "app.erp.sal.service.TestErpSalOrderAvailabilityCheck",
+      "test": "testHardInsufficientRejects",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0029",
+      "className": "app.erp.sal.service.TestErpSalOrderAvailabilityCheck",
+      "test": "testHardMultiBatchAggregateAllows",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0029",
+      "className": "app.erp.sal.service.TestErpSalOrderAvailabilityCheck",
+      "test": "testDefaultOffSkipsCheck",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0029",
+      "className": "app.erp.sal.service.TestErpSalOrderAvailabilityCheck",
+      "test": "testLineWarehouseFallbackToOrderHead",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0029",
+      "className": "app.erp.sal.service.TestErpSalOrderAvailabilityCheck",
+      "test": "testHardSufficientAllows",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0029",
+      "className": "app.erp.sal.service.TestErpSalOrderAvailabilityCheck",
+      "test": "testWarnInsufficientAllows",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0030",
+      "className": "app.erp.sal.service.TestErpSalOrderCommitment",
+      "test": "testApproveTriggersSalesCommitmentVoucherWhenEnabled",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0030",
+      "className": "app.erp.sal.service.TestErpSalOrderCommitment",
+      "test": "testCancelReversesCommitmentVoucher",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0030",
+      "className": "app.erp.sal.service.TestErpSalOrderCommitment",
+      "test": "testReverseApproveReversesCommitmentVoucher",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0031",
+      "className": "app.erp.sal.service.TestErpSalOrderCtDiscount",
+      "test": "testNoBandFallsBackToOriginalPrice",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0031",
+      "className": "app.erp.sal.service.TestErpSalOrderCtDiscount",
+      "test": "testLineSaveViaGraphQLAppliesDiscountImmediately",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0031",
+      "className": "app.erp.sal.service.TestErpSalOrderCtDiscount",
+      "test": "testConfigDisabledZeroApplication",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0031",
+      "className": "app.erp.sal.service.TestErpSalOrderCtDiscount",
+      "test": "testBandHitAppliesDiscountedPriceOnApprove",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0031",
+      "className": "app.erp.sal.service.TestErpSalOrderCtDiscount",
+      "test": "testQtyCrossBandRecalculatedOnApprove",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0031",
+      "className": "app.erp.sal.service.TestErpSalOrderCtDiscount",
+      "test": "testOverridePriceTakesPrecedence",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0032",
+      "className": "app.erp.sal.service.TestErpSalOrderToCashEnd",
+      "test": "testFinanceReconciliationLayerExceptions",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0032",
+      "className": "app.erp.sal.service.TestErpSalOrderToCashEnd",
+      "test": "testReverseInvoiceAndReceipt",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0032",
+      "className": "app.erp.sal.service.TestErpSalOrderToCashEnd",
+      "test": "testFinanceReconciliationLayerReceivable",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0032",
+      "className": "app.erp.sal.service.TestErpSalOrderToCashEnd",
+      "test": "testOrderToCashEndPartialReceipt",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0033",
+      "className": "app.erp.sal.service.TestErpSalOrderToDeliveryEnd",
+      "test": "testOrderToDeliveryToEnd",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0034",
+      "className": "app.erp.sal.service.TestErpSalPriceListCrud",
+      "test": "testCreateAndQuery",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0034",
+      "className": "app.erp.sal.service.TestErpSalPriceListCrud",
+      "test": "testPriceListLineRelation",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0035",
+      "className": "app.erp.sal.service.TestErpSalPricingCompliance",
+      "test": "testMinPrice_WarnLevelBelowMinAllows",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0035",
+      "className": "app.erp.sal.service.TestErpSalPricingCompliance",
+      "test": "testTaxSeparation_ZeroRate",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0035",
+      "className": "app.erp.sal.service.TestErpSalPricingCompliance",
+      "test": "testMinPrice_NoSkuLineSkips",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0035",
+      "className": "app.erp.sal.service.TestErpSalPricingCompliance",
+      "test": "testMinPrice_HardLevelBelowMinRejects",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0035",
+      "className": "app.erp.sal.service.TestErpSalPricingCompliance",
+      "test": "testMinPrice_GiftLineSkippedUnderHard",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0035",
+      "className": "app.erp.sal.service.TestErpSalPricingCompliance",
+      "test": "testTaxSeparation_MultiRateMixedWithHeaderDiscount",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0035",
+      "className": "app.erp.sal.service.TestErpSalPricingCompliance",
+      "test": "testTaxSeparation_SinglePercentDiscount",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0035",
+      "className": "app.erp.sal.service.TestErpSalPricingCompliance",
+      "test": "testTaxSeparation_NoDiscountNetUnchanged",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0035",
+      "className": "app.erp.sal.service.TestErpSalPricingCompliance",
+      "test": "testTaxSeparation_PromotionReversesTaxAmount",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0035",
+      "className": "app.erp.sal.service.TestErpSalPricingCompliance",
+      "test": "testMinPrice_OffLevelBelowMinAllows",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0036",
+      "className": "app.erp.sal.service.TestErpSalPricingEndToEnd",
+      "test": "testScenario6_Priority",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0036",
+      "className": "app.erp.sal.service.TestErpSalPricingEndToEnd",
+      "test": "testScenario5_Stackable",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0036",
+      "className": "app.erp.sal.service.TestErpSalPricingEndToEnd",
+      "test": "testScenario1_PriceListPricing",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0036",
+      "className": "app.erp.sal.service.TestErpSalPricingEndToEnd",
+      "test": "testScenario4_Gift",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0036",
+      "className": "app.erp.sal.service.TestErpSalPricingEndToEnd",
+      "test": "testScenario2_PercentDiscount",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0036",
+      "className": "app.erp.sal.service.TestErpSalPricingEndToEnd",
+      "test": "testScenario7_PriceOverride",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0036",
+      "className": "app.erp.sal.service.TestErpSalPricingEndToEnd",
+      "test": "testScenario3_AmountOff",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0037",
+      "className": "app.erp.sal.service.TestErpSalPricingRuleCrud",
+      "test": "testCreateAndQuery",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0037",
+      "className": "app.erp.sal.service.TestErpSalPricingRuleCrud",
+      "test": "testUpdateRule",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0038",
+      "className": "app.erp.sal.service.TestErpSalPricingRuleEngine",
+      "test": "testPriceOverrideLine",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0038",
+      "className": "app.erp.sal.service.TestErpSalPricingRuleEngine",
+      "test": "testNonStackableSameTypeExclusiveCrossTypeStacks",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0038",
+      "className": "app.erp.sal.service.TestErpSalPricingRuleEngine",
+      "test": "testPriorityLowerWins",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0038",
+      "className": "app.erp.sal.service.TestErpSalPricingRuleEngine",
+      "test": "testPeriodOutsideNoMatch",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0038",
+      "className": "app.erp.sal.service.TestErpSalPricingRuleEngine",
+      "test": "testAmountOffOrderBelowThreshold",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0038",
+      "className": "app.erp.sal.service.TestErpSalPricingRuleEngine",
+      "test": "testPercentDiscountLine",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0038",
+      "className": "app.erp.sal.service.TestErpSalPricingRuleEngine",
+      "test": "testStackableRulesBothApplied",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0038",
+      "className": "app.erp.sal.service.TestErpSalPricingRuleEngine",
+      "test": "testCustomerGroupMatch",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0038",
+      "className": "app.erp.sal.service.TestErpSalPricingRuleEngine",
+      "test": "testCategoryRuleOnlyHitsSameCategoryLines",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0038",
+      "className": "app.erp.sal.service.TestErpSalPricingRuleEngine",
+      "test": "testGiftSkippedWhenNoLineHits",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0038",
+      "className": "app.erp.sal.service.TestErpSalPricingRuleEngine",
+      "test": "testGiftLine",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0038",
+      "className": "app.erp.sal.service.TestErpSalPricingRuleEngine",
+      "test": "testAmountOffOrderMeetsThreshold",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0039",
+      "className": "app.erp.sal.service.TestErpSalQuotationCrudSmoke",
+      "test": "testQueryHead",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0039",
+      "className": "app.erp.sal.service.TestErpSalQuotationCrudSmoke",
+      "test": "testUpdateHead",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0039",
+      "className": "app.erp.sal.service.TestErpSalQuotationCrudSmoke",
+      "test": "testLineRelation",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0039",
+      "className": "app.erp.sal.service.TestErpSalQuotationCrudSmoke",
+      "test": "testCreateHead",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0039",
+      "className": "app.erp.sal.service.TestErpSalQuotationCrudSmoke",
+      "test": "testDeleteHead",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0040",
+      "className": "app.erp.sal.service.TestErpSalQuotationToOrder",
+      "test": "testConvertExpiredRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0040",
+      "className": "app.erp.sal.service.TestErpSalQuotationToOrder",
+      "test": "testConvertIdempotentRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0040",
+      "className": "app.erp.sal.service.TestErpSalQuotationToOrder",
+      "test": "testConvertNotReadyRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0040",
+      "className": "app.erp.sal.service.TestErpSalQuotationToOrder",
+      "test": "testConvertedOrderThenCreditCheckAndApprove",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0040",
+      "className": "app.erp.sal.service.TestErpSalQuotationToOrder",
+      "test": "testQuotationSubmitApproveConfirmConvert",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0040",
+      "className": "app.erp.sal.service.TestErpSalQuotationToOrder",
+      "test": "testQuotationToOrderToEnd",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0040",
+      "className": "app.erp.sal.service.TestErpSalQuotationToOrder",
+      "test": "testPartialConvertedQuotationAllowsFurtherConvert",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0041",
+      "className": "app.erp.sal.service.TestErpSalReceiptApproval",
+      "test": "testIllegalTransitionAndInactiveCustomer",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0041",
+      "className": "app.erp.sal.service.TestErpSalReceiptApproval",
+      "test": "testSubmitApproveAndReceiptPosting",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0042",
+      "className": "app.erp.sal.service.TestErpSalReceiptSettlement",
+      "test": "testPartialSettlement",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0042",
+      "className": "app.erp.sal.service.TestErpSalReceiptSettlement",
+      "test": "testCancelledInvoiceSettleRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0042",
+      "className": "app.erp.sal.service.TestErpSalReceiptSettlement",
+      "test": "testCancelledReceiptSettleRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0042",
+      "className": "app.erp.sal.service.TestErpSalReceiptSettlement",
+      "test": "testReverseSettlementRestoresBalance",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0042",
+      "className": "app.erp.sal.service.TestErpSalReceiptSettlement",
+      "test": "testFullSettlement",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0042",
+      "className": "app.erp.sal.service.TestErpSalReceiptSettlement",
+      "test": "testCancelReceiptAutoReversesSettlements",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0042",
+      "className": "app.erp.sal.service.TestErpSalReceiptSettlement",
+      "test": "testOverInvoiceBalanceRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0042",
+      "className": "app.erp.sal.service.TestErpSalReceiptSettlement",
+      "test": "testCrossCustomerRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0043",
+      "className": "app.erp.sal.service.TestErpSalReceiptWorkflowApproval",
+      "test": "testSubmitAgreeThenApproved",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0043",
+      "className": "app.erp.sal.service.TestErpSalReceiptWorkflowApproval",
+      "test": "testResubmitAfterRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0043",
+      "className": "app.erp.sal.service.TestErpSalReceiptWorkflowApproval",
+      "test": "testDisagreeThenRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0044",
+      "className": "app.erp.sal.service.TestErpSalReturnApproval",
+      "test": "testApproveIllegalFromUnsubmitted",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0044",
+      "className": "app.erp.sal.service.TestErpSalReturnApproval",
+      "test": "testCancelApprovedReversesMove",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0044",
+      "className": "app.erp.sal.service.TestErpSalReturnApproval",
+      "test": "testReasonRequiredRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0044",
+      "className": "app.erp.sal.service.TestErpSalReturnApproval",
+      "test": "testSourceDeliveryNotApprovedRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0044",
+      "className": "app.erp.sal.service.TestErpSalReturnApproval",
+      "test": "testRejectAndResubmit",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0044",
+      "className": "app.erp.sal.service.TestErpSalReturnApproval",
+      "test": "testStateMachineHappyPath",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0044",
+      "className": "app.erp.sal.service.TestErpSalReturnApproval",
+      "test": "testCustomerInactiveRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0045",
+      "className": "app.erp.sal.service.TestErpSalReturnCompliance",
+      "test": "testIdempotentUndeliveredQuantityOnSecondReturn",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0045",
+      "className": "app.erp.sal.service.TestErpSalReturnCompliance",
+      "test": "testMultipleReturnLinesAggregateCorrectly",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0045",
+      "className": "app.erp.sal.service.TestErpSalReturnCompliance",
+      "test": "testPostedFalseBoundarySkipsPosting",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0045",
+      "className": "app.erp.sal.service.TestErpSalReturnCompliance",
+      "test": "testReturnLineWithoutDeliveryLineIdSkipsSilently",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0045",
+      "className": "app.erp.sal.service.TestErpSalReturnCompliance",
+      "test": "testReverseApproveSymmetricUndeliveredQuantity",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0045",
+      "className": "app.erp.sal.service.TestErpSalReturnCompliance",
+      "test": "testEstimatedReceivableOffsetGeneratesVoucherAndArItem",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0045",
+      "className": "app.erp.sal.service.TestErpSalReturnCompliance",
+      "test": "testInvoicedRedLetterPathEquivalentToOffset",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0045",
+      "className": "app.erp.sal.service.TestErpSalReturnCompliance",
+      "test": "testUnpostedDeliverySkipsPostingEvent",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0045",
+      "className": "app.erp.sal.service.TestErpSalReturnCompliance",
+      "test": "testUndeliveredQuantityFormulaAfterApprove",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0046",
+      "className": "app.erp.sal.service.TestErpSalReturnCostAndGuards",
+      "test": "testCurrentStrategyUsesAvgCost",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0046",
+      "className": "app.erp.sal.service.TestErpSalReturnCostAndGuards",
+      "test": "testNoPeriodRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0046",
+      "className": "app.erp.sal.service.TestErpSalReturnCostAndGuards",
+      "test": "testOpenInvoicePassed",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0046",
+      "className": "app.erp.sal.service.TestErpSalReturnCostAndGuards",
+      "test": "testIllegalConfigFallsBackToOriginal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0046",
+      "className": "app.erp.sal.service.TestErpSalReturnCostAndGuards",
+      "test": "testDefaultOriginalRegression",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0046",
+      "className": "app.erp.sal.service.TestErpSalReturnCostAndGuards",
+      "test": "testAgreementStrategyUsesUnitPrice",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0046",
+      "className": "app.erp.sal.service.TestErpSalReturnCostAndGuards",
+      "test": "testPartialInvoicePassed",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0046",
+      "className": "app.erp.sal.service.TestErpSalReturnCostAndGuards",
+      "test": "testClosingPeriodRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0046",
+      "className": "app.erp.sal.service.TestErpSalReturnCostAndGuards",
+      "test": "testSettledInvoiceRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0046",
+      "className": "app.erp.sal.service.TestErpSalReturnCostAndGuards",
+      "test": "testClosedPeriodRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0046",
+      "className": "app.erp.sal.service.TestErpSalReturnCostAndGuards",
+      "test": "testNoLinkedInvoicePassed",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0046",
+      "className": "app.erp.sal.service.TestErpSalReturnCostAndGuards",
+      "test": "testOpenPeriodPassed",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0047",
+      "className": "app.erp.sal.service.TestErpSalReturnExchange",
+      "test": "testGenerateExchangeDeliveryCreatesDeliveryAndBidirectionalLink",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0047",
+      "className": "app.erp.sal.service.TestErpSalReturnExchange",
+      "test": "testExchangeDeliveryApproveDeductsStock",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0047",
+      "className": "app.erp.sal.service.TestErpSalReturnExchange",
+      "test": "testPriceDifferenceNegativeRefunds",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0047",
+      "className": "app.erp.sal.service.TestErpSalReturnExchange",
+      "test": "testReturnTypeDefaultMaterializesReturnFlowUnchanged",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0047",
+      "className": "app.erp.sal.service.TestErpSalReturnExchange",
+      "test": "testExchangeApproveRestoresStock",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0047",
+      "className": "app.erp.sal.service.TestErpSalReturnExchange",
+      "test": "testGuardsAndIdempotency",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0047",
+      "className": "app.erp.sal.service.TestErpSalReturnExchange",
+      "test": "testPriceDifferencePositiveCreatesInvoice",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0047",
+      "className": "app.erp.sal.service.TestErpSalReturnExchange",
+      "test": "testExchangeDeliveryTaxInclusiveFormula",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0048",
+      "className": "app.erp.sal.service.TestErpSalReturnInventory",
+      "test": "testReverseApproveRestoresStock",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0048",
+      "className": "app.erp.sal.service.TestErpSalReturnInventory",
+      "test": "testApproveGeneratesIncomingMoveAndStockIncrease",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0048",
+      "className": "app.erp.sal.service.TestErpSalReturnInventory",
+      "test": "testApproveIdempotent",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0049",
+      "className": "app.erp.sal.service.TestErpSalReturnPosting",
+      "test": "testApproveGeneratesSalesReturnVoucherAndNegativeArItem",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0049",
+      "className": "app.erp.sal.service.TestErpSalReturnPosting",
+      "test": "testReverseApproveCancelsArItemAndRestoresBalance",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0050",
+      "className": "app.erp.sal.service.TestErpSalReturnQty",
+      "test": "testSecondReturnWithinCumulativeLimit",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0050",
+      "className": "app.erp.sal.service.TestErpSalReturnQty",
+      "test": "testSecondReturnCumulativeLimit",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0050",
+      "className": "app.erp.sal.service.TestErpSalReturnQty",
+      "test": "testReturnQtyOverDeliveredRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0050",
+      "className": "app.erp.sal.service.TestErpSalReturnQty",
+      "test": "testPartialReturnAllowed",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0051",
+      "className": "app.erp.sal.service.TestErpSalReturnRefund",
+      "test": "testUnreceivedReturnNoSettlementReversal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0051",
+      "className": "app.erp.sal.service.TestErpSalReturnRefund",
+      "test": "testReceivedReturnReversesSettlement",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0052",
+      "className": "app.erp.sal.service.TestErpSalReturnRefundEndToEnd",
+      "test": "testSalesReturnRefundExceptions",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0052",
+      "className": "app.erp.sal.service.TestErpSalReturnRefundEndToEnd",
+      "test": "testSalesReturnRefundEndToEnd",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0053",
+      "className": "app.erp.sal.service.TestErpSalReturnTrace",
+      "test": "testReturnTraceFromReturnMoveReachesOriginal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0053",
+      "className": "app.erp.sal.service.TestErpSalReturnTrace",
+      "test": "testReturnMoveLinkedToSourceDeliveryMove",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0054",
+      "className": "app.erp.sal.service.TestErpSalSkuReferenceChecker",
+      "test": "testCancelledOrderLineNotReference",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0054",
+      "className": "app.erp.sal.service.TestErpSalSkuReferenceChecker",
+      "test": "testActivePriceListReferencesAndExpiredNot",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0054",
+      "className": "app.erp.sal.service.TestErpSalSkuReferenceChecker",
+      "test": "testUnreferencedSkuFalse",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0054",
+      "className": "app.erp.sal.service.TestErpSalSkuReferenceChecker",
+      "test": "testOpenOrderLineReferencesSku",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0055",
+      "className": "app.erp.sal.service.dashboard.TestErpSalDashboard",
+      "test": "testArOverdueAlertTriggers",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0055",
+      "className": "app.erp.sal.service.dashboard.TestErpSalDashboard",
+      "test": "testTrendMonthlySeries",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0055",
+      "className": "app.erp.sal.service.dashboard.TestErpSalDashboard",
+      "test": "testKpiEmptyDatasetReturnsZeros",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0055",
+      "className": "app.erp.sal.service.dashboard.TestErpSalDashboard",
+      "test": "testArOverdueAlertDisabledByDefault",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0055",
+      "className": "app.erp.sal.service.dashboard.TestErpSalDashboard",
+      "test": "testArOverdueAlertDaysOnlyTriggers",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0055",
+      "className": "app.erp.sal.service.dashboard.TestErpSalDashboard",
+      "test": "testKpiCountsApprovedOrdersWithRealDocStatus",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0055",
+      "className": "app.erp.sal.service.dashboard.TestErpSalDashboard",
+      "test": "testKpiAggregationAndConversionRate",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0055",
+      "className": "app.erp.sal.service.dashboard.TestErpSalDashboard",
+      "test": "testCustomerTopN",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0056",
+      "className": "app.erp.sal.service.dashboard.TestErpSalDashboardRowFilterCoverage",
+      "test": "testDashboardKpiAggregatesAcrossUsersWhileCrudPathFiltered",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0056",
+      "className": "app.erp.sal.service.dashboard.TestErpSalDashboardRowFilterCoverage",
+      "test": "testDashboardUnfilteredWhenGateOff",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0057",
+      "className": "app.erp.sal.service.posting.TestErpSalPostingDispatcherFailureHangs",
+      "test": "testSalInvoiceTryPostFailureReturnsFalse",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0057",
+      "className": "app.erp.sal.service.posting.TestErpSalPostingDispatcherFailureHangs",
+      "test": "testSalReturnTryPostFailureReturnsFalse",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0057",
+      "className": "app.erp.sal.service.posting.TestErpSalPostingDispatcherFailureHangs",
+      "test": "testSalReceiptTryPostFailureReturnsFalse",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0058",
+      "className": "app.erp.sal.service.posting.TestSalPostedListenerWriteback",
+      "test": "testPostedFlipsTrueWithThreeFields",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0058",
+      "className": "app.erp.sal.service.posting.TestSalPostedListenerWriteback",
+      "test": "testFindByCodeMissIsNoOp",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0058",
+      "className": "app.erp.sal.service.posting.TestSalPostedListenerWriteback",
+      "test": "testAlreadyPostedSkipsUpdate",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0059",
+      "className": "app.erp.sal.service.posting.TestSalReversalListenerRollback",
+      "test": "testRollbackReturnAlignsToRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0059",
+      "className": "app.erp.sal.service.posting.TestSalReversalListenerRollback",
+      "test": "testRollbackDeliverySetsPostedFalseOnly",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0059",
+      "className": "app.erp.sal.service.posting.TestSalReversalListenerRollback",
+      "test": "testRollbackReceiptAlignsToRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0060",
+      "className": "app.erp.sal.service.statemachine.TestErpSalDeliveryApprovalStateMachineMatrix",
+      "test": "testNoDuplicateOrConflictingEdges",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0060",
+      "className": "app.erp.sal.service.statemachine.TestErpSalDeliveryApprovalStateMachineMatrix",
+      "test": "testTerminalAndInitialSets",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0060",
+      "className": "app.erp.sal.service.statemachine.TestErpSalDeliveryApprovalStateMachineMatrix",
+      "test": "testAssertCanReverseApproveLegalAndIllegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0060",
+      "className": "app.erp.sal.service.statemachine.TestErpSalDeliveryApprovalStateMachineMatrix",
+      "test": "testTransitionsMetadataConsistentWithExplicitMethods",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0060",
+      "className": "app.erp.sal.service.statemachine.TestErpSalDeliveryApprovalStateMachineMatrix",
+      "test": "testReachabilityFromInitial",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0060",
+      "className": "app.erp.sal.service.statemachine.TestErpSalDeliveryApprovalStateMachineMatrix",
+      "test": "testAssertCanApproveLegalAndIllegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0060",
+      "className": "app.erp.sal.service.statemachine.TestErpSalDeliveryApprovalStateMachineMatrix",
+      "test": "testApprovedIsReversibleTerminal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0060",
+      "className": "app.erp.sal.service.statemachine.TestErpSalDeliveryApprovalStateMachineMatrix",
+      "test": "testAssertCanRejectLegalAndIllegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0060",
+      "className": "app.erp.sal.service.statemachine.TestErpSalDeliveryApprovalStateMachineMatrix",
+      "test": "testRejectedCanResubmitToSubmitted",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0060",
+      "className": "app.erp.sal.service.statemachine.TestErpSalDeliveryApprovalStateMachineMatrix",
+      "test": "testAssertCanSubmitLegalAndIllegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0060",
+      "className": "app.erp.sal.service.statemachine.TestErpSalDeliveryApprovalStateMachineMatrix",
+      "test": "testAssertCanWithdrawLegalAndIllegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0061",
+      "className": "app.erp.sal.service.statemachine.TestErpSalDeliveryInvoiceReceiptReturnDocumentStateMachines",
+      "test": "testNoDuplicateOrConflictingEdges(Subject)[1]",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0061",
+      "className": "app.erp.sal.service.statemachine.TestErpSalDeliveryInvoiceReceiptReturnDocumentStateMachines",
+      "test": "testNoDuplicateOrConflictingEdges(Subject)[2]",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0061",
+      "className": "app.erp.sal.service.statemachine.TestErpSalDeliveryInvoiceReceiptReturnDocumentStateMachines",
+      "test": "testNoDuplicateOrConflictingEdges(Subject)[3]",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0061",
+      "className": "app.erp.sal.service.statemachine.TestErpSalDeliveryInvoiceReceiptReturnDocumentStateMachines",
+      "test": "testNoDuplicateOrConflictingEdges(Subject)[4]",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0061",
+      "className": "app.erp.sal.service.statemachine.TestErpSalDeliveryInvoiceReceiptReturnDocumentStateMachines",
+      "test": "testTerminalAndInitialSets(Subject)[1]",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0061",
+      "className": "app.erp.sal.service.statemachine.TestErpSalDeliveryInvoiceReceiptReturnDocumentStateMachines",
+      "test": "testTerminalAndInitialSets(Subject)[2]",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0061",
+      "className": "app.erp.sal.service.statemachine.TestErpSalDeliveryInvoiceReceiptReturnDocumentStateMachines",
+      "test": "testTerminalAndInitialSets(Subject)[3]",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0061",
+      "className": "app.erp.sal.service.statemachine.TestErpSalDeliveryInvoiceReceiptReturnDocumentStateMachines",
+      "test": "testTerminalAndInitialSets(Subject)[4]",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0061",
+      "className": "app.erp.sal.service.statemachine.TestErpSalDeliveryInvoiceReceiptReturnDocumentStateMachines",
+      "test": "testTransitionsMetadataConsistentWithExplicitMethods(Subject)[1]",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0061",
+      "className": "app.erp.sal.service.statemachine.TestErpSalDeliveryInvoiceReceiptReturnDocumentStateMachines",
+      "test": "testTransitionsMetadataConsistentWithExplicitMethods(Subject)[2]",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0061",
+      "className": "app.erp.sal.service.statemachine.TestErpSalDeliveryInvoiceReceiptReturnDocumentStateMachines",
+      "test": "testTransitionsMetadataConsistentWithExplicitMethods(Subject)[3]",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0061",
+      "className": "app.erp.sal.service.statemachine.TestErpSalDeliveryInvoiceReceiptReturnDocumentStateMachines",
+      "test": "testTransitionsMetadataConsistentWithExplicitMethods(Subject)[4]",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0061",
+      "className": "app.erp.sal.service.statemachine.TestErpSalDeliveryInvoiceReceiptReturnDocumentStateMachines",
+      "test": "testReachabilityFromInitial(Subject)[1]",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0061",
+      "className": "app.erp.sal.service.statemachine.TestErpSalDeliveryInvoiceReceiptReturnDocumentStateMachines",
+      "test": "testReachabilityFromInitial(Subject)[2]",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0061",
+      "className": "app.erp.sal.service.statemachine.TestErpSalDeliveryInvoiceReceiptReturnDocumentStateMachines",
+      "test": "testReachabilityFromInitial(Subject)[3]",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0061",
+      "className": "app.erp.sal.service.statemachine.TestErpSalDeliveryInvoiceReceiptReturnDocumentStateMachines",
+      "test": "testReachabilityFromInitial(Subject)[4]",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0061",
+      "className": "app.erp.sal.service.statemachine.TestErpSalDeliveryInvoiceReceiptReturnDocumentStateMachines",
+      "test": "testTerminalStatusesHaveNoOutgoingEdges(Subject)[1]",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0061",
+      "className": "app.erp.sal.service.statemachine.TestErpSalDeliveryInvoiceReceiptReturnDocumentStateMachines",
+      "test": "testTerminalStatusesHaveNoOutgoingEdges(Subject)[2]",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0061",
+      "className": "app.erp.sal.service.statemachine.TestErpSalDeliveryInvoiceReceiptReturnDocumentStateMachines",
+      "test": "testTerminalStatusesHaveNoOutgoingEdges(Subject)[3]",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0061",
+      "className": "app.erp.sal.service.statemachine.TestErpSalDeliveryInvoiceReceiptReturnDocumentStateMachines",
+      "test": "testTerminalStatusesHaveNoOutgoingEdges(Subject)[4]",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0061",
+      "className": "app.erp.sal.service.statemachine.TestErpSalDeliveryInvoiceReceiptReturnDocumentStateMachines",
+      "test": "testCancelLegalForDraftAndIllegalForCancelled(Subject)[1]",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0061",
+      "className": "app.erp.sal.service.statemachine.TestErpSalDeliveryInvoiceReceiptReturnDocumentStateMachines",
+      "test": "testCancelLegalForDraftAndIllegalForCancelled(Subject)[2]",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0061",
+      "className": "app.erp.sal.service.statemachine.TestErpSalDeliveryInvoiceReceiptReturnDocumentStateMachines",
+      "test": "testCancelLegalForDraftAndIllegalForCancelled(Subject)[3]",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0061",
+      "className": "app.erp.sal.service.statemachine.TestErpSalDeliveryInvoiceReceiptReturnDocumentStateMachines",
+      "test": "testCancelLegalForDraftAndIllegalForCancelled(Subject)[4]",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0062",
+      "className": "app.erp.sal.service.statemachine.TestErpSalInvoiceApprovalStateMachineMatrix",
+      "test": "testNoDuplicateOrConflictingEdges",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0062",
+      "className": "app.erp.sal.service.statemachine.TestErpSalInvoiceApprovalStateMachineMatrix",
+      "test": "testTerminalAndInitialSets",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0062",
+      "className": "app.erp.sal.service.statemachine.TestErpSalInvoiceApprovalStateMachineMatrix",
+      "test": "testAssertCanReverseApproveLegalAndIllegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0062",
+      "className": "app.erp.sal.service.statemachine.TestErpSalInvoiceApprovalStateMachineMatrix",
+      "test": "testTransitionsMetadataConsistentWithExplicitMethods",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0062",
+      "className": "app.erp.sal.service.statemachine.TestErpSalInvoiceApprovalStateMachineMatrix",
+      "test": "testReachabilityFromInitial",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0062",
+      "className": "app.erp.sal.service.statemachine.TestErpSalInvoiceApprovalStateMachineMatrix",
+      "test": "testAssertCanApproveLegalAndIllegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0062",
+      "className": "app.erp.sal.service.statemachine.TestErpSalInvoiceApprovalStateMachineMatrix",
+      "test": "testApprovedIsReversibleTerminal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0062",
+      "className": "app.erp.sal.service.statemachine.TestErpSalInvoiceApprovalStateMachineMatrix",
+      "test": "testAssertCanRejectLegalAndIllegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0062",
+      "className": "app.erp.sal.service.statemachine.TestErpSalInvoiceApprovalStateMachineMatrix",
+      "test": "testRejectedCanResubmitToSubmitted",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0062",
+      "className": "app.erp.sal.service.statemachine.TestErpSalInvoiceApprovalStateMachineMatrix",
+      "test": "testAssertCanSubmitLegalAndIllegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0062",
+      "className": "app.erp.sal.service.statemachine.TestErpSalInvoiceApprovalStateMachineMatrix",
+      "test": "testAssertCanWithdrawLegalAndIllegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0063",
+      "className": "app.erp.sal.service.statemachine.TestErpSalOrderApprovalStateMachineMatrix",
+      "test": "testNoDuplicateOrConflictingEdges",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0063",
+      "className": "app.erp.sal.service.statemachine.TestErpSalOrderApprovalStateMachineMatrix",
+      "test": "testTerminalAndInitialSets",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0063",
+      "className": "app.erp.sal.service.statemachine.TestErpSalOrderApprovalStateMachineMatrix",
+      "test": "testAssertCanReverseApproveLegalAndIllegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0063",
+      "className": "app.erp.sal.service.statemachine.TestErpSalOrderApprovalStateMachineMatrix",
+      "test": "testTransitionsMetadataConsistentWithExplicitMethods",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0063",
+      "className": "app.erp.sal.service.statemachine.TestErpSalOrderApprovalStateMachineMatrix",
+      "test": "testReachabilityFromInitial",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0063",
+      "className": "app.erp.sal.service.statemachine.TestErpSalOrderApprovalStateMachineMatrix",
+      "test": "testAssertCanApproveLegalAndIllegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0063",
+      "className": "app.erp.sal.service.statemachine.TestErpSalOrderApprovalStateMachineMatrix",
+      "test": "testApprovedIsReversibleTerminal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0063",
+      "className": "app.erp.sal.service.statemachine.TestErpSalOrderApprovalStateMachineMatrix",
+      "test": "testAssertCanRejectLegalAndIllegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0063",
+      "className": "app.erp.sal.service.statemachine.TestErpSalOrderApprovalStateMachineMatrix",
+      "test": "testRejectedCanResubmitToSubmitted",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0063",
+      "className": "app.erp.sal.service.statemachine.TestErpSalOrderApprovalStateMachineMatrix",
+      "test": "testAssertCanSubmitLegalAndIllegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0063",
+      "className": "app.erp.sal.service.statemachine.TestErpSalOrderApprovalStateMachineMatrix",
+      "test": "testAssertCanWithdrawLegalAndIllegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0064",
+      "className": "app.erp.sal.service.statemachine.TestErpSalOrderDocumentStateMachineMatrix",
+      "test": "testNoDuplicateOrConflictingEdges",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0064",
+      "className": "app.erp.sal.service.statemachine.TestErpSalOrderDocumentStateMachineMatrix",
+      "test": "testTerminalAndInitialSets",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0064",
+      "className": "app.erp.sal.service.statemachine.TestErpSalOrderDocumentStateMachineMatrix",
+      "test": "testTransitionsMetadataConsistentWithExplicitMethods",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0064",
+      "className": "app.erp.sal.service.statemachine.TestErpSalOrderDocumentStateMachineMatrix",
+      "test": "testReachabilityFromInitial",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0064",
+      "className": "app.erp.sal.service.statemachine.TestErpSalOrderDocumentStateMachineMatrix",
+      "test": "testTerminalStatusesHaveNoOutgoingEdges",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0064",
+      "className": "app.erp.sal.service.statemachine.TestErpSalOrderDocumentStateMachineMatrix",
+      "test": "testCancelLegalForDraftAndIllegalForCancelled",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0065",
+      "className": "app.erp.sal.service.statemachine.TestErpSalQuotationApprovalStateMachineMatrix",
+      "test": "testNoDuplicateOrConflictingEdges",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0065",
+      "className": "app.erp.sal.service.statemachine.TestErpSalQuotationApprovalStateMachineMatrix",
+      "test": "testTerminalAndInitialSets",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0065",
+      "className": "app.erp.sal.service.statemachine.TestErpSalQuotationApprovalStateMachineMatrix",
+      "test": "testAssertCanReverseApproveLegalAndIllegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0065",
+      "className": "app.erp.sal.service.statemachine.TestErpSalQuotationApprovalStateMachineMatrix",
+      "test": "testTransitionsMetadataConsistentWithExplicitMethods",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0065",
+      "className": "app.erp.sal.service.statemachine.TestErpSalQuotationApprovalStateMachineMatrix",
+      "test": "testReachabilityFromInitial",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0065",
+      "className": "app.erp.sal.service.statemachine.TestErpSalQuotationApprovalStateMachineMatrix",
+      "test": "testAssertCanApproveLegalAndIllegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0065",
+      "className": "app.erp.sal.service.statemachine.TestErpSalQuotationApprovalStateMachineMatrix",
+      "test": "testApprovedIsReversibleTerminal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0065",
+      "className": "app.erp.sal.service.statemachine.TestErpSalQuotationApprovalStateMachineMatrix",
+      "test": "testAssertCanRejectLegalAndIllegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0065",
+      "className": "app.erp.sal.service.statemachine.TestErpSalQuotationApprovalStateMachineMatrix",
+      "test": "testRejectedCanResubmitToSubmitted",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0065",
+      "className": "app.erp.sal.service.statemachine.TestErpSalQuotationApprovalStateMachineMatrix",
+      "test": "testAssertCanSubmitLegalAndIllegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0065",
+      "className": "app.erp.sal.service.statemachine.TestErpSalQuotationApprovalStateMachineMatrix",
+      "test": "testAssertCanWithdrawLegalAndIllegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0066",
+      "className": "app.erp.sal.service.statemachine.TestErpSalQuotationDocumentStateMachineMatrix",
+      "test": "testNoDuplicateOrConflictingEdges",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0066",
+      "className": "app.erp.sal.service.statemachine.TestErpSalQuotationDocumentStateMachineMatrix",
+      "test": "testTerminalAndInitialSets",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0066",
+      "className": "app.erp.sal.service.statemachine.TestErpSalQuotationDocumentStateMachineMatrix",
+      "test": "testTransitionsMetadataConsistentWithExplicitMethods",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0066",
+      "className": "app.erp.sal.service.statemachine.TestErpSalQuotationDocumentStateMachineMatrix",
+      "test": "testReachabilityFromInitial",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0066",
+      "className": "app.erp.sal.service.statemachine.TestErpSalQuotationDocumentStateMachineMatrix",
+      "test": "testTerminalStatusesHaveNoOutgoingEdges",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0066",
+      "className": "app.erp.sal.service.statemachine.TestErpSalQuotationDocumentStateMachineMatrix",
+      "test": "testCancelLegalForDraftAndIllegalForCancelled",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0067",
+      "className": "app.erp.sal.service.statemachine.TestErpSalReceiptApprovalStateMachineMatrix",
+      "test": "testNoDuplicateOrConflictingEdges",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0067",
+      "className": "app.erp.sal.service.statemachine.TestErpSalReceiptApprovalStateMachineMatrix",
+      "test": "testTerminalAndInitialSets",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0067",
+      "className": "app.erp.sal.service.statemachine.TestErpSalReceiptApprovalStateMachineMatrix",
+      "test": "testAssertCanReverseApproveLegalAndIllegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0067",
+      "className": "app.erp.sal.service.statemachine.TestErpSalReceiptApprovalStateMachineMatrix",
+      "test": "testTransitionsMetadataConsistentWithExplicitMethods",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0067",
+      "className": "app.erp.sal.service.statemachine.TestErpSalReceiptApprovalStateMachineMatrix",
+      "test": "testReachabilityFromInitial",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0067",
+      "className": "app.erp.sal.service.statemachine.TestErpSalReceiptApprovalStateMachineMatrix",
+      "test": "testAssertCanApproveLegalAndIllegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0067",
+      "className": "app.erp.sal.service.statemachine.TestErpSalReceiptApprovalStateMachineMatrix",
+      "test": "testApprovedIsReversibleTerminal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0067",
+      "className": "app.erp.sal.service.statemachine.TestErpSalReceiptApprovalStateMachineMatrix",
+      "test": "testAssertCanRejectLegalAndIllegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0067",
+      "className": "app.erp.sal.service.statemachine.TestErpSalReceiptApprovalStateMachineMatrix",
+      "test": "testRejectedCanResubmitToSubmitted",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0067",
+      "className": "app.erp.sal.service.statemachine.TestErpSalReceiptApprovalStateMachineMatrix",
+      "test": "testAssertCanSubmitLegalAndIllegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0067",
+      "className": "app.erp.sal.service.statemachine.TestErpSalReceiptApprovalStateMachineMatrix",
+      "test": "testAssertCanWithdrawLegalAndIllegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0068",
+      "className": "app.erp.sal.service.statemachine.TestErpSalReturnApprovalStateMachineMatrix",
+      "test": "testNoDuplicateOrConflictingEdges",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0068",
+      "className": "app.erp.sal.service.statemachine.TestErpSalReturnApprovalStateMachineMatrix",
+      "test": "testTerminalAndInitialSets",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0068",
+      "className": "app.erp.sal.service.statemachine.TestErpSalReturnApprovalStateMachineMatrix",
+      "test": "testAssertCanReverseApproveLegalAndIllegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0068",
+      "className": "app.erp.sal.service.statemachine.TestErpSalReturnApprovalStateMachineMatrix",
+      "test": "testTransitionsMetadataConsistentWithExplicitMethods",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0068",
+      "className": "app.erp.sal.service.statemachine.TestErpSalReturnApprovalStateMachineMatrix",
+      "test": "testReachabilityFromInitial",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0068",
+      "className": "app.erp.sal.service.statemachine.TestErpSalReturnApprovalStateMachineMatrix",
+      "test": "testAssertCanApproveLegalAndIllegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0068",
+      "className": "app.erp.sal.service.statemachine.TestErpSalReturnApprovalStateMachineMatrix",
+      "test": "testApprovedIsReversibleTerminal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0068",
+      "className": "app.erp.sal.service.statemachine.TestErpSalReturnApprovalStateMachineMatrix",
+      "test": "testAssertCanRejectLegalAndIllegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0068",
+      "className": "app.erp.sal.service.statemachine.TestErpSalReturnApprovalStateMachineMatrix",
+      "test": "testRejectedCanResubmitToSubmitted",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0068",
+      "className": "app.erp.sal.service.statemachine.TestErpSalReturnApprovalStateMachineMatrix",
+      "test": "testAssertCanSubmitLegalAndIllegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0068",
+      "className": "app.erp.sal.service.statemachine.TestErpSalReturnApprovalStateMachineMatrix",
+      "test": "testAssertCanWithdrawLegalAndIllegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0069",
+      "className": "app.erp.sal.service.statemachine.TestErpStateMachineGuardTable",
+      "test": "generateGuardTable",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0070",
+      "className": "app.erp.sal.service.support.TestErpSalPriceLineDeterminism",
+      "test": "testSkuSpecificBeatsMaterialGeneric",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0070",
+      "className": "app.erp.sal.service.support.TestErpSalPriceLineDeterminism",
+      "test": "testNarrowerQuantityTierWins",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0070",
+      "className": "app.erp.sal.service.support.TestErpSalPriceLineDeterminism",
+      "test": "testLaterValidFromWins",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-SAL-0070",
+      "className": "app.erp.sal.service.support.TestErpSalPriceLineDeterminism",
+      "test": "testIdFallbackDeterministic",
+      "status": "passed"
+    }
+  ],
+  "unmapped": []
+}

@@ -1,0 +1,1967 @@
+{
+  "tcResults": [
+    {
+      "tc": "TC-MD-0014",
+      "className": "app.erp.md.service.TestErpMdDateRangePilots",
+      "test": "taxRate_overlapSameTaxTypeRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0014",
+      "className": "app.erp.md.service.TestErpMdDateRangePilots",
+      "test": "taxRate_adjacentDayPasses",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0014",
+      "className": "app.erp.md.service.TestErpMdDateRangePilots",
+      "test": "exchangeRate_adjacentDayNoOverlapPasses",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0014",
+      "className": "app.erp.md.service.TestErpMdDateRangePilots",
+      "test": "supplierApproval_overlapSamePartnerRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0014",
+      "className": "app.erp.md.service.TestErpMdDateRangePilots",
+      "test": "exchangeRate_overlapSameCurrencyPairRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0014",
+      "className": "app.erp.md.service.TestErpMdDateRangePilots",
+      "test": "taxRate_differentTaxTypeOverlapPasses",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0014",
+      "className": "app.erp.md.service.TestErpMdDateRangePilots",
+      "test": "exchangeRate_updateSelfExcluded",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0014",
+      "className": "app.erp.md.service.TestErpMdDateRangePilots",
+      "test": "exchangeRate_differentRateTypeOverlapPasses",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0014",
+      "className": "app.erp.md.service.TestErpMdDateRangePilots",
+      "test": "supplierApproval_rejectedStatusOverlapPasses",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0014",
+      "className": "app.erp.md.service.TestErpMdDateRangePilots",
+      "test": "supplierApproval_adjacentDayPasses",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0015",
+      "className": "app.erp.md.service.TestErpMdFkNameLoader",
+      "test": "testEmployeeFkNameResolution",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0015",
+      "className": "app.erp.md.service.TestErpMdFkNameLoader",
+      "test": "testMaterialFkNameResolution",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0016",
+      "className": "app.erp.md.service.TestErpMdMaterialBiz",
+      "test": "testIsCodeUnique",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0016",
+      "className": "app.erp.md.service.TestErpMdMaterialBiz",
+      "test": "testCountReferences",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0017",
+      "className": "app.erp.md.service.TestErpMdMaterialCustoms",
+      "test": "testPartnerMustBeCustomsBroker",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0017",
+      "className": "app.erp.md.service.TestErpMdMaterialCustoms",
+      "test": "testCrudLifecycle",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0017",
+      "className": "app.erp.md.service.TestErpMdMaterialCustoms",
+      "test": "testSourceBillRequired",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0017",
+      "className": "app.erp.md.service.TestErpMdMaterialCustoms",
+      "test": "testDeclarationNoUnique",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0018",
+      "className": "app.erp.md.service.TestErpMdOrganizationBiz",
+      "test": "testCountReferencesReturnsRealData",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0019",
+      "className": "app.erp.md.service.TestErpMdPartnerBiz",
+      "test": "testIsCodeUnique",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0019",
+      "className": "app.erp.md.service.TestErpMdPartnerBiz",
+      "test": "testCountReferences",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0020",
+      "className": "app.erp.md.service.TestErpMdPartnerCrudSmoke",
+      "test": "testCreatePartner",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0020",
+      "className": "app.erp.md.service.TestErpMdPartnerCrudSmoke",
+      "test": "testUpdatePartner",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0020",
+      "className": "app.erp.md.service.TestErpMdPartnerCrudSmoke",
+      "test": "testDeletePartner",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0020",
+      "className": "app.erp.md.service.TestErpMdPartnerCrudSmoke",
+      "test": "testPartnerAddressRelation",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0020",
+      "className": "app.erp.md.service.TestErpMdPartnerCrudSmoke",
+      "test": "testQueryPartner",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0021",
+      "className": "app.erp.md.service.TestErpMdResponseMasking",
+      "test": "skuPriceAuthorizedRolesSeePlaintext",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0021",
+      "className": "app.erp.md.service.TestErpMdResponseMasking",
+      "test": "noContextFailClosed",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0021",
+      "className": "app.erp.md.service.TestErpMdResponseMasking",
+      "test": "skuPriceUnauthorizedSeesNull",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0022",
+      "className": "app.erp.md.service.TestErpMdSkuPriceValidation",
+      "test": "testResolvePriceManualWins",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0022",
+      "className": "app.erp.md.service.TestErpMdSkuPriceValidation",
+      "test": "testDefaultPriceValidationLevelConvergedToWarn",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0022",
+      "className": "app.erp.md.service.TestErpMdSkuPriceValidation",
+      "test": "testValidatePriceWarnAllows",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0022",
+      "className": "app.erp.md.service.TestErpMdSkuPriceValidation",
+      "test": "testNonDictValueFallsBackToWarn",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0022",
+      "className": "app.erp.md.service.TestErpMdSkuPriceValidation",
+      "test": "testResolvePriceDefaultTier",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0022",
+      "className": "app.erp.md.service.TestErpMdSkuPriceValidation",
+      "test": "testValidatePriceAboveMinNoWarning",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0022",
+      "className": "app.erp.md.service.TestErpMdSkuPriceValidation",
+      "test": "testValidatePriceOff",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0022",
+      "className": "app.erp.md.service.TestErpMdSkuPriceValidation",
+      "test": "testExplicitPriceValidationLevelUnaffected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0022",
+      "className": "app.erp.md.service.TestErpMdSkuPriceValidation",
+      "test": "testResolvePriceFromSupplierList",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0022",
+      "className": "app.erp.md.service.TestErpMdSkuPriceValidation",
+      "test": "testValidatePriceHardReject",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0023",
+      "className": "app.erp.md.service.TestErpMdSkuReferenceAggregationEmpty",
+      "test": "testEmptyCollectorPasses",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0024",
+      "className": "app.erp.md.service.TestErpMdSkuReferenceAggregationMulti",
+      "test": "testAnyCheckerHitRejects",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0025",
+      "className": "app.erp.md.service.TestErpMdSkuServices",
+      "test": "testFindDefaultSku",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0025",
+      "className": "app.erp.md.service.TestErpMdSkuServices",
+      "test": "testFindSkuByBarcode",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0025",
+      "className": "app.erp.md.service.TestErpMdSkuServices",
+      "test": "testResolveSkuNoDefaultRequired",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0025",
+      "className": "app.erp.md.service.TestErpMdSkuServices",
+      "test": "testResolveSkuByUnit",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0025",
+      "className": "app.erp.md.service.TestErpMdSkuServices",
+      "test": "testBarcodeDuplicateRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0025",
+      "className": "app.erp.md.service.TestErpMdSkuServices",
+      "test": "testConvertQtySameUnit",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0025",
+      "className": "app.erp.md.service.TestErpMdSkuServices",
+      "test": "testConvertQtyMaterialLevel",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0025",
+      "className": "app.erp.md.service.TestErpMdSkuServices",
+      "test": "testConvertQtyStrictNotFound",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0025",
+      "className": "app.erp.md.service.TestErpMdSkuServices",
+      "test": "testConvertQtyGenericFallback",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0026",
+      "className": "app.erp.md.service.TestErpMdSkuStatusConstraints",
+      "test": "testDeleteUnreferencedSkuOk",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0026",
+      "className": "app.erp.md.service.TestErpMdSkuStatusConstraints",
+      "test": "testCanDeactivateNonDefaultSku",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0026",
+      "className": "app.erp.md.service.TestErpMdSkuStatusConstraints",
+      "test": "testNullStatusDerivedActive",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0026",
+      "className": "app.erp.md.service.TestErpMdSkuStatusConstraints",
+      "test": "testUpdateOnlyDefaultSkuToInactiveRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0026",
+      "className": "app.erp.md.service.TestErpMdSkuStatusConstraints",
+      "test": "testDeleteMaterialWithOnlyDefaultSkuOk",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0026",
+      "className": "app.erp.md.service.TestErpMdSkuStatusConstraints",
+      "test": "testInactiveSkuSkippedByReadApis",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0026",
+      "className": "app.erp.md.service.TestErpMdSkuStatusConstraints",
+      "test": "testDeleteReferencedSkuRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0026",
+      "className": "app.erp.md.service.TestErpMdSkuStatusConstraints",
+      "test": "testUpdateGuardTriggersOnlyOnDeactivationTransition",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0026",
+      "className": "app.erp.md.service.TestErpMdSkuStatusConstraints",
+      "test": "testCannotDeactivateOnlyDefaultSku",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0026",
+      "className": "app.erp.md.service.TestErpMdSkuStatusConstraints",
+      "test": "testMaterialDeactivateCascadeGuard",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0026",
+      "className": "app.erp.md.service.TestErpMdSkuStatusConstraints",
+      "test": "testUpdateNonDefaultSkuToInactiveOk",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0026",
+      "className": "app.erp.md.service.TestErpMdSkuStatusConstraints",
+      "test": "testDeleteMaterialWithReferencedSkuRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0027",
+      "className": "app.erp.md.service.TestErpMdSubjectBiz",
+      "test": "testIsCodeUnique",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0028",
+      "className": "app.erp.md.service.TestErpMdSupplierApprovalDefaultOrphan",
+      "test": "testExplicitStatusSaveAndApplyStillWorks",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0028",
+      "className": "app.erp.md.service.TestErpMdSupplierApprovalDefaultOrphan",
+      "test": "testBareSaveWithoutStatusRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0029",
+      "className": "app.erp.md.service.TestErpMdSupplierApprovalStateMachine",
+      "test": "testRejectFromApplied",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0029",
+      "className": "app.erp.md.service.TestErpMdSupplierApprovalStateMachine",
+      "test": "testFullHappyPath",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0029",
+      "className": "app.erp.md.service.TestErpMdSupplierApprovalStateMachine",
+      "test": "testApproveRequiresQualification",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0029",
+      "className": "app.erp.md.service.TestErpMdSupplierApprovalStateMachine",
+      "test": "testSuspendByPartnerSuspendsAllActive",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0029",
+      "className": "app.erp.md.service.TestErpMdSupplierApprovalStateMachine",
+      "test": "testFindEffectiveByPartner",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0029",
+      "className": "app.erp.md.service.TestErpMdSupplierApprovalStateMachine",
+      "test": "testIllegalTransitions",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0030",
+      "className": "app.erp.md.service.dashboard.TestErpMdDashboard",
+      "test": "testSkuWithoutPriceAlertTriggersAndNot",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0030",
+      "className": "app.erp.md.service.dashboard.TestErpMdDashboard",
+      "test": "testKpiEmptyDatasetReturnsZeros",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0030",
+      "className": "app.erp.md.service.dashboard.TestErpMdDashboard",
+      "test": "testKpiCountsByPartnerTypeAndStatus",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0030",
+      "className": "app.erp.md.service.dashboard.TestErpMdDashboard",
+      "test": "testMaterialWithoutSkuAlertTriggersAndNot",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0031",
+      "className": "app.erp.md.service.daterange.TestErpDateRanges",
+      "test": "pickHighestPriorityMultipleReturnsFirstByComparator",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0031",
+      "className": "app.erp.md.service.daterange.TestErpDateRanges",
+      "test": "enforceStackableAwareSkipPermanentRange",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0031",
+      "className": "app.erp.md.service.daterange.TestErpDateRanges",
+      "test": "containsUtilDateAdapter",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0031",
+      "className": "app.erp.md.service.daterange.TestErpDateRanges",
+      "test": "containsBothNullPermanentAlwaysValid",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0031",
+      "className": "app.erp.md.service.daterange.TestErpDateRanges",
+      "test": "containsClosedIntervalBothEnds",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0031",
+      "className": "app.erp.md.service.daterange.TestErpDateRanges",
+      "test": "overlapsAdjacentDayFalse",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0031",
+      "className": "app.erp.md.service.daterange.TestErpDateRanges",
+      "test": "longestOverlapTripleOverlap",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0031",
+      "className": "app.erp.md.service.daterange.TestErpDateRanges",
+      "test": "overlapsNullEndOpenInfinity",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0031",
+      "className": "app.erp.md.service.daterange.TestErpDateRanges",
+      "test": "enforceMutexPassesNoOverlap",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0031",
+      "className": "app.erp.md.service.daterange.TestErpDateRanges",
+      "test": "containsOpenRightSideNullValidTo",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0031",
+      "className": "app.erp.md.service.daterange.TestErpDateRanges",
+      "test": "enforceMutexEmptyExistingPasses",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0031",
+      "className": "app.erp.md.service.daterange.TestErpDateRanges",
+      "test": "enforceStackableAwareCandidateStackableAllowsOverlap",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0031",
+      "className": "app.erp.md.service.daterange.TestErpDateRanges",
+      "test": "enforceStackableAwareExcludesSelfId",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0031",
+      "className": "app.erp.md.service.daterange.TestErpDateRanges",
+      "test": "pickHighestPriorityEmptyListReturnsNull",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0031",
+      "className": "app.erp.md.service.daterange.TestErpDateRanges",
+      "test": "longestOverlapEmptyAndNull",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0031",
+      "className": "app.erp.md.service.daterange.TestErpDateRanges",
+      "test": "enforceMutexExcludesSelfId",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0031",
+      "className": "app.erp.md.service.daterange.TestErpDateRanges",
+      "test": "enforceStackableAwareBothNonStackableOverlapRejects",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0031",
+      "className": "app.erp.md.service.daterange.TestErpDateRanges",
+      "test": "enforceMutexSkipCandidateBothNull",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0031",
+      "className": "app.erp.md.service.daterange.TestErpDateRanges",
+      "test": "overlapsPartialCross",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0031",
+      "className": "app.erp.md.service.daterange.TestErpDateRanges",
+      "test": "pickHighestPrioritySingleElementReturnsIt",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0031",
+      "className": "app.erp.md.service.daterange.TestErpDateRanges",
+      "test": "overlapsSameEndpointsTrue",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0031",
+      "className": "app.erp.md.service.daterange.TestErpDateRanges",
+      "test": "enforceMutexSkipOtherBothNull",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0031",
+      "className": "app.erp.md.service.daterange.TestErpDateRanges",
+      "test": "longestOverlapSingleRange",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0031",
+      "className": "app.erp.md.service.daterange.TestErpDateRanges",
+      "test": "longestOverlapAdjacentDayNoOverlap",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0031",
+      "className": "app.erp.md.service.daterange.TestErpDateRanges",
+      "test": "enforceStackableAwareEmptyAndNullExistingPasses",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0031",
+      "className": "app.erp.md.service.daterange.TestErpDateRanges",
+      "test": "enforceStackableAwareOtherStackableAllowsOverlap",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0031",
+      "className": "app.erp.md.service.daterange.TestErpDateRanges",
+      "test": "enforceMutexHalfOpenCandidateOverlaps",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0031",
+      "className": "app.erp.md.service.daterange.TestErpDateRanges",
+      "test": "effectiveOnFiltersHits",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0031",
+      "className": "app.erp.md.service.daterange.TestErpDateRanges",
+      "test": "pickHighestPriorityWorksWithEffectiveOnPipeline",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0031",
+      "className": "app.erp.md.service.daterange.TestErpDateRanges",
+      "test": "containsNullArgsReturnFalse",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0031",
+      "className": "app.erp.md.service.daterange.TestErpDateRanges",
+      "test": "containsOpenLeftSideNullValidFrom",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0031",
+      "className": "app.erp.md.service.daterange.TestErpDateRanges",
+      "test": "overlapsFullyContained",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0031",
+      "className": "app.erp.md.service.daterange.TestErpDateRanges",
+      "test": "longestOverlapSameDayMultiple",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0031",
+      "className": "app.erp.md.service.daterange.TestErpDateRanges",
+      "test": "effectiveOnEmptyAndNull",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0031",
+      "className": "app.erp.md.service.daterange.TestErpDateRanges",
+      "test": "enforceStackableAwareAdjacentNoOverlapPasses",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0031",
+      "className": "app.erp.md.service.daterange.TestErpDateRanges",
+      "test": "enforceStackableAwareBothStackableAllowsOverlap",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0031",
+      "className": "app.erp.md.service.daterange.TestErpDateRanges",
+      "test": "enforceMutexSelfIdStringMatches",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0031",
+      "className": "app.erp.md.service.daterange.TestErpDateRanges",
+      "test": "pickHighestPrioritySamePriorityStableByStreamOrder",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0031",
+      "className": "app.erp.md.service.daterange.TestErpDateRanges",
+      "test": "overlapsNullArgsReturnFalse",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0031",
+      "className": "app.erp.md.service.daterange.TestErpDateRanges",
+      "test": "enforceMutexRejectsOverlap",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0031",
+      "className": "app.erp.md.service.daterange.TestErpDateRanges",
+      "test": "longestOverlapNoOverlap",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0031",
+      "className": "app.erp.md.service.daterange.TestErpDateRanges",
+      "test": "enforceMutexNullCandidatePasses",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0032",
+      "className": "app.erp.md.service.exchange.TestErpMdExchangeRateApiClient",
+      "test": "testRefreshRatesFromApiWritesExchangeRate",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0032",
+      "className": "app.erp.md.service.exchange.TestErpMdExchangeRateApiClient",
+      "test": "testMockFetchReturnsDeterministicData",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0032",
+      "className": "app.erp.md.service.exchange.TestErpMdExchangeRateApiClient",
+      "test": "testConfigGatedDefaultDisabled",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0032",
+      "className": "app.erp.md.service.exchange.TestErpMdExchangeRateApiClient",
+      "test": "testRateLimitingTriggersError",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0032",
+      "className": "app.erp.md.service.exchange.TestErpMdExchangeRateApiClient",
+      "test": "testCacheReusesWithinTtl",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0033",
+      "className": "app.erp.md.service.party.TestErpPartyBiz",
+      "test": "testFindPartiesAcrossThreeEntities",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0033",
+      "className": "app.erp.md.service.party.TestErpPartyBiz",
+      "test": "testFindReferencesPartnerPathAndMissingSpisReturnEmpty",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0033",
+      "className": "app.erp.md.service.party.TestErpPartyBiz",
+      "test": "testPartyRefProjection",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0033",
+      "className": "app.erp.md.service.party.TestErpPartyBiz",
+      "test": "testFindPartiesByPartyTypeFilter",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0033",
+      "className": "app.erp.md.service.party.TestErpPartyBiz",
+      "test": "testFindPartiesEmptyDatasetReturnsEmpty",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0033",
+      "className": "app.erp.md.service.party.TestErpPartyBiz",
+      "test": "testFindPartiesWithShortKeywordReturnsEmpty",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0033",
+      "className": "app.erp.md.service.party.TestErpPartyBiz",
+      "test": "testFindPartiesLimitTruncation",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0033",
+      "className": "app.erp.md.service.party.TestErpPartyBiz",
+      "test": "testGetPartyAllThreeTypes",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0034",
+      "className": "app.erp.md.service.processor.TestErpMdCurrencyRefreshRatesDate",
+      "test": "testValidFromToTracksFrozenClock",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0035",
+      "className": "app.erp.md.service.report.TestErpMdPublicActionCoverage",
+      "test": "testMaterialPriceListDatasetContainsMaterialRow",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0035",
+      "className": "app.erp.md.service.report.TestErpMdPublicActionCoverage",
+      "test": "testValidateSkuReferencePassesUnreferencedSku",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0035",
+      "className": "app.erp.md.service.report.TestErpMdPublicActionCoverage",
+      "test": "testPartnerListDatasetFiltersByType",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0035",
+      "className": "app.erp.md.service.report.TestErpMdPublicActionCoverage",
+      "test": "testResolvePriceWithSourceReturnsResolvedPrice",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0036",
+      "className": "app.erp.md.service.report.TestErpMdReportReadPathMasking",
+      "test": "authorizedPurchaserSeesPlaintextAndAuditWritten",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0036",
+      "className": "app.erp.md.service.report.TestErpMdReportReadPathMasking",
+      "test": "authorizedBizAdminSeesPlaintext",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0036",
+      "className": "app.erp.md.service.report.TestErpMdReportReadPathMasking",
+      "test": "unauthorizedRoleSeesNullNoAudit",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0036",
+      "className": "app.erp.md.service.report.TestErpMdReportReadPathMasking",
+      "test": "noDefaultSkuRowNullThroughNoFakeDisclosure",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0036",
+      "className": "app.erp.md.service.report.TestErpMdReportReadPathMasking",
+      "test": "noContextFailClosedNullNoAudit",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0037",
+      "className": "app.erp.md.service.report.TestErpMdReportRendering",
+      "test": "testMaterialPriceListRenderHtml",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0037",
+      "className": "app.erp.md.service.report.TestErpMdReportRendering",
+      "test": "testMaterialPriceListDataset",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0037",
+      "className": "app.erp.md.service.report.TestErpMdReportRendering",
+      "test": "testMaterialPriceListDownloadXlsxAndPdf",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0037",
+      "className": "app.erp.md.service.report.TestErpMdReportRendering",
+      "test": "testPartnerListEmptyDatasetNoError",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0037",
+      "className": "app.erp.md.service.report.TestErpMdReportRendering",
+      "test": "testPartnerListDataset",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0037",
+      "className": "app.erp.md.service.report.TestErpMdReportRendering",
+      "test": "testPathInjectionRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0037",
+      "className": "app.erp.md.service.report.TestErpMdReportRendering",
+      "test": "testMaterialPriceListEmptyDatasetNoError",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0037",
+      "className": "app.erp.md.service.report.TestErpMdReportRendering",
+      "test": "testPartnerListRenderHtml",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0037",
+      "className": "app.erp.md.service.report.TestErpMdReportRendering",
+      "test": "testPartnerListDownloadXlsxAndPdf",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0038",
+      "className": "app.erp.md.service.statemachine.TestErpMdSupplierApprovalStateMachineBaselineIoC",
+      "test": "testBaselineBeanResolvedFromRealContainer",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0038",
+      "className": "app.erp.md.service.statemachine.TestErpMdSupplierApprovalStateMachineBaselineIoC",
+      "test": "testBaselineApproveAllowsAppliedAndProbation",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0038",
+      "className": "app.erp.md.service.statemachine.TestErpMdSupplierApprovalStateMachineBaselineIoC",
+      "test": "testBaselineOtherActionsMatchMatrix",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0039",
+      "className": "app.erp.md.service.statemachine.TestErpMdSupplierApprovalStateMachineDeltaOverride",
+      "test": "testDeltaOverriddenEdgeDiffersFromBaseline",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0039",
+      "className": "app.erp.md.service.statemachine.TestErpMdSupplierApprovalStateMachineDeltaOverride",
+      "test": "testNonOverriddenActionsInheritBaseline",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0039",
+      "className": "app.erp.md.service.statemachine.TestErpMdSupplierApprovalStateMachineDeltaOverride",
+      "test": "testDeltaBeanResolvedFromRealContainer",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0040",
+      "className": "app.erp.md.service.statemachine.TestErpMdSupplierApprovalStateMachineMatrix",
+      "test": "testNoDuplicateOrConflictingEdges",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0040",
+      "className": "app.erp.md.service.statemachine.TestErpMdSupplierApprovalStateMachineMatrix",
+      "test": "testSuspendAcceptsAppliedApprovedProbationAndRejectsOthers",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0040",
+      "className": "app.erp.md.service.statemachine.TestErpMdSupplierApprovalStateMachineMatrix",
+      "test": "testApproveAcceptsAppliedAndProbationAndRejectsOthers",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0040",
+      "className": "app.erp.md.service.statemachine.TestErpMdSupplierApprovalStateMachineMatrix",
+      "test": "testTargetStatusMethods",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0040",
+      "className": "app.erp.md.service.statemachine.TestErpMdSupplierApprovalStateMachineMatrix",
+      "test": "testTerminalAndInitialSets",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0040",
+      "className": "app.erp.md.service.statemachine.TestErpMdSupplierApprovalStateMachineMatrix",
+      "test": "testRejectedIsRecoverableViaApplyEdge",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0040",
+      "className": "app.erp.md.service.statemachine.TestErpMdSupplierApprovalStateMachineMatrix",
+      "test": "testTransitionsMetadataConsistentWithExplicitMethods",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0040",
+      "className": "app.erp.md.service.statemachine.TestErpMdSupplierApprovalStateMachineMatrix",
+      "test": "testNoStrictTerminalStatuses",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0040",
+      "className": "app.erp.md.service.statemachine.TestErpMdSupplierApprovalStateMachineMatrix",
+      "test": "testExplicitActionGuardsForSingleSourceActions",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0040",
+      "className": "app.erp.md.service.statemachine.TestErpMdSupplierApprovalStateMachineMatrix",
+      "test": "testApplyAcceptsNullAndRejectedAndRejectsOthers",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0040",
+      "className": "app.erp.md.service.statemachine.TestErpMdSupplierApprovalStateMachineMatrix",
+      "test": "testReachabilityFromAppliedCoversAllDeclaredStatuses",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MD-0041",
+      "className": "app.erp.md.service.statemachine.TestErpStateMachineGuardTable",
+      "test": "generateGuardTable",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0022",
+      "className": "app.erp.mnt.service.TestErpMntAcctDocProviderAccountKey",
+      "test": "testMaintenanceLaborKeys",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0022",
+      "className": "app.erp.mnt.service.TestErpMntAcctDocProviderAccountKey",
+      "test": "testMaintenanceIssueKeys",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0023",
+      "className": "app.erp.mnt.service.TestErpMntAssetDisposalLinkage",
+      "test": "testNoLinkedEquipmentAndIdempotentSkip",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0023",
+      "className": "app.erp.mnt.service.TestErpMntAssetDisposalLinkage",
+      "test": "testConfigDisabledSkipsLinkage",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0023",
+      "className": "app.erp.mnt.service.TestErpMntAssetDisposalLinkage",
+      "test": "testDisposalLinkageSetsDecommissionedAndWritesLog",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0023",
+      "className": "app.erp.mnt.service.TestErpMntAssetDisposalLinkage",
+      "test": "testRestoreFromDisposalRecoversRunning",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0024",
+      "className": "app.erp.mnt.service.TestErpMntDowntimeAndE2E",
+      "test": "testDowntimeRecordSetsDownAndCompleteRestores",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0024",
+      "className": "app.erp.mnt.service.TestErpMntDowntimeAndE2E",
+      "test": "testDowntimeTotalMinutesReflectsDuration",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0024",
+      "className": "app.erp.mnt.service.TestErpMntDowntimeAndE2E",
+      "test": "testResponsiveRequestFullFlow",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0024",
+      "className": "app.erp.mnt.service.TestErpMntDowntimeAndE2E",
+      "test": "testPlannedVisitFullFlowWithSparePartIssue",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0025",
+      "className": "app.erp.mnt.service.TestErpMntDowntimeSchedulingLinkage",
+      "test": "testRecordNotifiesPlannerAndSetsDown",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0025",
+      "className": "app.erp.mnt.service.TestErpMntDowntimeSchedulingLinkage",
+      "test": "testFindOpenDowntimeEquipmentWorkcenters",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0025",
+      "className": "app.erp.mnt.service.TestErpMntDowntimeSchedulingLinkage",
+      "test": "testCompleteNotifiesRecoveredAndRestoresRunning",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0025",
+      "className": "app.erp.mnt.service.TestErpMntDowntimeSchedulingLinkage",
+      "test": "testRecordWithRoleTemplateNoRoleDataEmptyDelivery",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0025",
+      "className": "app.erp.mnt.service.TestErpMntDowntimeSchedulingLinkage",
+      "test": "testNotifyDisabledSkipsDispatch",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0026",
+      "className": "app.erp.mnt.service.TestErpMntDueVisitIdempotency",
+      "test": "testRepeatGenerateSameDateNoDuplicateVisit",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0027",
+      "className": "app.erp.mnt.service.TestErpMntEmployeeIdRowFilterIsolation",
+      "test": "testEmployeeIdRowFilterIsolatesByAssignedTo",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0027",
+      "className": "app.erp.mnt.service.TestErpMntEmployeeIdRowFilterIsolation",
+      "test": "testAdminSeesAllAndUserFallbackNoShadow",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0028",
+      "className": "app.erp.mnt.service.TestErpMntEquipmentReferenceGuard",
+      "test": "testRunningEquipmentAcceptedAndUpdateNotHurt",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0028",
+      "className": "app.erp.mnt.service.TestErpMntEquipmentReferenceGuard",
+      "test": "testDueVisitBatchSkipsDecommissionedEquipmentSchedule",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0028",
+      "className": "app.erp.mnt.service.TestErpMntEquipmentReferenceGuard",
+      "test": "testNewReferenceRejectedForDecommissionedEquipment",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0028",
+      "className": "app.erp.mnt.service.TestErpMntEquipmentReferenceGuard",
+      "test": "testScheduleMigrationRejectedForDecommissionedEquipment",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0028",
+      "className": "app.erp.mnt.service.TestErpMntEquipmentReferenceGuard",
+      "test": "testAcceptRejectedForOpenRequestOnDecommissionedEquipment",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0029",
+      "className": "app.erp.mnt.service.TestErpMntLaborPosting",
+      "test": "testLaborPostingPartialMinutes",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0029",
+      "className": "app.erp.mnt.service.TestErpMntLaborPosting",
+      "test": "testLaborAcctDocProviderFacts",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0029",
+      "className": "app.erp.mnt.service.TestErpMntLaborPosting",
+      "test": "testLaborPostingRateZeroSkipped",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0029",
+      "className": "app.erp.mnt.service.TestErpMntLaborPosting",
+      "test": "testLaborPostingConfigDisabled",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0029",
+      "className": "app.erp.mnt.service.TestErpMntLaborPosting",
+      "test": "testLaborPostingZeroMinutesSkipped",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0029",
+      "className": "app.erp.mnt.service.TestErpMntLaborPosting",
+      "test": "testLaborPostingBasic",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0030",
+      "className": "app.erp.mnt.service.TestErpMntOee",
+      "test": "testNoCapacityRowYieldsNullPerformance",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0030",
+      "className": "app.erp.mnt.service.TestErpMntOee",
+      "test": "testComputeOeeGraphqlSmoke",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0030",
+      "className": "app.erp.mnt.service.TestErpMntOee",
+      "test": "testMonthlyWindowAggregationAndList",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0030",
+      "className": "app.erp.mnt.service.TestErpMntOee",
+      "test": "testDashboardOeeKpiGraphqlSmoke",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0030",
+      "className": "app.erp.mnt.service.TestErpMntOee",
+      "test": "testZeroPlannedHoursYieldsNullAvailability",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0030",
+      "className": "app.erp.mnt.service.TestErpMntOee",
+      "test": "testThreeComponentMath",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0030",
+      "className": "app.erp.mnt.service.TestErpMntOee",
+      "test": "testEmptyWindowNoDataSemantics",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0030",
+      "className": "app.erp.mnt.service.TestErpMntOee",
+      "test": "testNoWorkcenterYieldsNullComponents",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0030",
+      "className": "app.erp.mnt.service.TestErpMntOee",
+      "test": "testEquipmentIsolation",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0031",
+      "className": "app.erp.mnt.service.TestErpMntRuntimeTrigger",
+      "test": "testNonRunningOnlySegmentsCountZero",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0031",
+      "className": "app.erp.mnt.service.TestErpMntRuntimeTrigger",
+      "test": "testRuntimeThresholdTriggersVisitAndResetsBaseline",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0031",
+      "className": "app.erp.mnt.service.TestErpMntRuntimeTrigger",
+      "test": "testManualChangeStatusWritesLog",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0031",
+      "className": "app.erp.mnt.service.TestErpMntRuntimeTrigger",
+      "test": "testLinkerTransitionsWriteLogs",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0031",
+      "className": "app.erp.mnt.service.TestErpMntRuntimeTrigger",
+      "test": "testLegacyBaselineNonRunningZeroUntilFirstLog",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0031",
+      "className": "app.erp.mnt.service.TestErpMntRuntimeTrigger",
+      "test": "testTimeScheduleNullTriggerZeroRegression",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0031",
+      "className": "app.erp.mnt.service.TestErpMntRuntimeTrigger",
+      "test": "testLegacyBaselineRunningSinceCreateTime",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0031",
+      "className": "app.erp.mnt.service.TestErpMntRuntimeTrigger",
+      "test": "testRunningSegmentAggregationMath",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0031",
+      "className": "app.erp.mnt.service.TestErpMntRuntimeTrigger",
+      "test": "testRuntimeRerunSameDayIdempotent",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0031",
+      "className": "app.erp.mnt.service.TestErpMntRuntimeTrigger",
+      "test": "testRuntimeBelowThresholdNoVisit",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0031",
+      "className": "app.erp.mnt.service.TestErpMntRuntimeTrigger",
+      "test": "testManualChangeStatusSnapshot",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0032",
+      "className": "app.erp.mnt.service.TestErpMntSparePartAndSchedule",
+      "test": "testSparePartConfirmIssuesStockAndPosts",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0032",
+      "className": "app.erp.mnt.service.TestErpMntSparePartAndSchedule",
+      "test": "testSparePartConfirmInsufficientRollsBack",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0032",
+      "className": "app.erp.mnt.service.TestErpMntSparePartAndSchedule",
+      "test": "testGenerateDueVisitsCreatesPlannedVisitAndAdvancesNextDueDate",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0032",
+      "className": "app.erp.mnt.service.TestErpMntSparePartAndSchedule",
+      "test": "testGenerateDueVisitsGateDisabled",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0033",
+      "className": "app.erp.mnt.service.TestErpMntSparePartPosting",
+      "test": "testSparePartPostingIdempotentNoDoubleDeduction",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0033",
+      "className": "app.erp.mnt.service.TestErpMntSparePartPosting",
+      "test": "testSparePartPostingConfigDisabled",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0033",
+      "className": "app.erp.mnt.service.TestErpMntSparePartPosting",
+      "test": "testSparePartPostingBasic",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0033",
+      "className": "app.erp.mnt.service.TestErpMntSparePartPosting",
+      "test": "testSparePartPostingMultiMaterial",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0034",
+      "className": "app.erp.mnt.service.TestErpMntSparePartUsageReversal",
+      "test": "testConfirmRejectsCancelledUsage",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0034",
+      "className": "app.erp.mnt.service.TestErpMntSparePartUsageReversal",
+      "test": "testReverseConfirmRejectsNotPosted",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0034",
+      "className": "app.erp.mnt.service.TestErpMntSparePartUsageReversal",
+      "test": "testReverseConfirmRedReversesVoucherAndMove",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0035",
+      "className": "app.erp.mnt.service.TestErpMntTaskTemplate",
+      "test": "testCategoryFallbackUniqueActiveTemplate",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0035",
+      "className": "app.erp.mnt.service.TestErpMntTaskTemplate",
+      "test": "testNoTemplateScheduleZeroRegression",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0035",
+      "className": "app.erp.mnt.service.TestErpMntTaskTemplate",
+      "test": "testExplicitTemplateAppliedToVisit",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0035",
+      "className": "app.erp.mnt.service.TestErpMntTaskTemplate",
+      "test": "testMultipleActiveMatchesSkipsWithoutBlocking",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0035",
+      "className": "app.erp.mnt.service.TestErpMntTaskTemplate",
+      "test": "testSparePartHintDoesNotCreateUsage",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0035",
+      "className": "app.erp.mnt.service.TestErpMntTaskTemplate",
+      "test": "testTemplateCrudSnapshot",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0035",
+      "className": "app.erp.mnt.service.TestErpMntTaskTemplate",
+      "test": "testNoCategoryMatchSkipsWithoutBlocking",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0036",
+      "className": "app.erp.mnt.service.TestErpMntVisitCancelReversal",
+      "test": "testCancelReversesLaborVoucher",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0036",
+      "className": "app.erp.mnt.service.TestErpMntVisitCancelReversal",
+      "test": "testCancelNoReversalWhenNoVoucher",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0036",
+      "className": "app.erp.mnt.service.TestErpMntVisitCancelReversal",
+      "test": "testCancelNoReversalWhenConfigDisabled",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0037",
+      "className": "app.erp.mnt.service.TestErpMntVisitCrudSmoke",
+      "test": "testQueryHead",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0037",
+      "className": "app.erp.mnt.service.TestErpMntVisitCrudSmoke",
+      "test": "testUpdateHead",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0037",
+      "className": "app.erp.mnt.service.TestErpMntVisitCrudSmoke",
+      "test": "testLineRelation",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0037",
+      "className": "app.erp.mnt.service.TestErpMntVisitCrudSmoke",
+      "test": "testCreateHead",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0037",
+      "className": "app.erp.mnt.service.TestErpMntVisitCrudSmoke",
+      "test": "testDeleteHead",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0038",
+      "className": "app.erp.mnt.service.TestErpMntVisitReportAdditionalFault",
+      "test": "testReportAdditionalFaultVisitNotFound",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0038",
+      "className": "app.erp.mnt.service.TestErpMntVisitReportAdditionalFault",
+      "test": "testReportAdditionalFaultRejectedWhenNotInProgress",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0038",
+      "className": "app.erp.mnt.service.TestErpMntVisitReportAdditionalFault",
+      "test": "testReportAdditionalFaultFromInProgressVisitCreatesOpenRequest",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0038",
+      "className": "app.erp.mnt.service.TestErpMntVisitReportAdditionalFault",
+      "test": "testReportAdditionalFaultAppendsVisitRemark",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0038",
+      "className": "app.erp.mnt.service.TestErpMntVisitReportAdditionalFault",
+      "test": "testReportAdditionalFaultRequestCanContinueFullChain",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0038",
+      "className": "app.erp.mnt.service.TestErpMntVisitReportAdditionalFault",
+      "test": "testRepeatReportAdditionalFaultCreatesSecondRequestWithUniqueCode",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0039",
+      "className": "app.erp.mnt.service.TestErpMntVisitRequestLinkage",
+      "test": "testVisitCompleteFromAcceptedSynthesizesMigration",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0039",
+      "className": "app.erp.mnt.service.TestErpMntVisitRequestLinkage",
+      "test": "testVisitCompleteFromInProgressWritesBackCompleted",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0039",
+      "className": "app.erp.mnt.service.TestErpMntVisitRequestLinkage",
+      "test": "testAcceptBackfillsRequestIdOnVisit",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0039",
+      "className": "app.erp.mnt.service.TestErpMntVisitRequestLinkage",
+      "test": "testPlannedVisitWithoutRequestZeroImpact",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0039",
+      "className": "app.erp.mnt.service.TestErpMntVisitRequestLinkage",
+      "test": "testTerminalRequestNoOpVisitStillCompletes",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0039",
+      "className": "app.erp.mnt.service.TestErpMntVisitRequestLinkage",
+      "test": "testCompletedRequestNoOpIdempotent",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0039",
+      "className": "app.erp.mnt.service.TestErpMntVisitRequestLinkage",
+      "test": "testAcceptBackfillSnapshot",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0040",
+      "className": "app.erp.mnt.service.TestErpMntVisitRequestStateMachine",
+      "test": "testVisitScheduleConflictPersonnelDimension",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0040",
+      "className": "app.erp.mnt.service.TestErpMntVisitRequestStateMachine",
+      "test": "testVisitScheduleDraftPeerDoesNotBlockThenBlocksWhenScheduled",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0040",
+      "className": "app.erp.mnt.service.TestErpMntVisitRequestStateMachine",
+      "test": "testVisitIllegalTransition",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0040",
+      "className": "app.erp.mnt.service.TestErpMntVisitRequestStateMachine",
+      "test": "testVisitCancelFromIdleEquipmentRestoresIdle",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0040",
+      "className": "app.erp.mnt.service.TestErpMntVisitRequestStateMachine",
+      "test": "testVisitScheduleConflict",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0040",
+      "className": "app.erp.mnt.service.TestErpMntVisitRequestStateMachine",
+      "test": "testVisitCancelRestoresEquipment",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0040",
+      "className": "app.erp.mnt.service.TestErpMntVisitRequestStateMachine",
+      "test": "testRequestFullFlow",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0040",
+      "className": "app.erp.mnt.service.TestErpMntVisitRequestStateMachine",
+      "test": "testVisitScheduleCancelledPeerDoesNotBlock",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0040",
+      "className": "app.erp.mnt.service.TestErpMntVisitRequestStateMachine",
+      "test": "testRestoreWithoutPriorLinkFallsBackToRunning",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0040",
+      "className": "app.erp.mnt.service.TestErpMntVisitRequestStateMachine",
+      "test": "testVisitTerminalCannotTransition",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0040",
+      "className": "app.erp.mnt.service.TestErpMntVisitRequestStateMachine",
+      "test": "testVisitScheduleSamePersonDifferentDateAllowed",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0040",
+      "className": "app.erp.mnt.service.TestErpMntVisitRequestStateMachine",
+      "test": "testVisitCompleteFromIdleEquipmentRestoresIdle",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0040",
+      "className": "app.erp.mnt.service.TestErpMntVisitRequestStateMachine",
+      "test": "testVisitHappyPathWithEquipmentLink",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0040",
+      "className": "app.erp.mnt.service.TestErpMntVisitRequestStateMachine",
+      "test": "testRequestAcceptGeneratesResponsiveVisit",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0040",
+      "className": "app.erp.mnt.service.TestErpMntVisitRequestStateMachine",
+      "test": "testVisitCompleteFromDownEquipmentRestoresRunning",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0040",
+      "className": "app.erp.mnt.service.TestErpMntVisitRequestStateMachine",
+      "test": "testRequestIllegalTransition",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0040",
+      "className": "app.erp.mnt.service.TestErpMntVisitRequestStateMachine",
+      "test": "testVisitScheduleConflictEquipmentDimensionIndependentOfPersonnel",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0040",
+      "className": "app.erp.mnt.service.TestErpMntVisitRequestStateMachine",
+      "test": "testRequestRejectAndCancel",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0041",
+      "className": "app.erp.mnt.service.dashboard.TestErpMntDashboard",
+      "test": "testKpiCounts",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0041",
+      "className": "app.erp.mnt.service.dashboard.TestErpMntDashboard",
+      "test": "testMaintenanceOverdueAlertTriggersAndNot",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0041",
+      "className": "app.erp.mnt.service.dashboard.TestErpMntDashboard",
+      "test": "testKpiEmptyDatasetReturnsZeros",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0041",
+      "className": "app.erp.mnt.service.dashboard.TestErpMntDashboard",
+      "test": "testEquipmentDowntimeAlertTriggersAndNot",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0041",
+      "className": "app.erp.mnt.service.dashboard.TestErpMntDashboard",
+      "test": "testEquipmentStatusDistribution",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0042",
+      "className": "app.erp.mnt.service.job.TestErpMntDueVisitJob",
+      "test": "testExecuteIsNoArgPublicMethod",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0042",
+      "className": "app.erp.mnt.service.job.TestErpMntDueVisitJob",
+      "test": "testCronEmptySkipsExecution",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0042",
+      "className": "app.erp.mnt.service.job.TestErpMntDueVisitJob",
+      "test": "testCronConfiguredTriggersDelegation",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0043",
+      "className": "app.erp.mnt.service.posting.TestMntPostingFaultInjection",
+      "test": "testLaborPostingFailureDispatchesAlert",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0043",
+      "className": "app.erp.mnt.service.posting.TestMntPostingFaultInjection",
+      "test": "testIssuePostingFailureDispatchesAlert",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0044",
+      "className": "app.erp.mnt.service.report.TestErpMntReportDatasets",
+      "test": "testDowntimeSummaryDatasetAggregatesByEquipmentAndReason",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0044",
+      "className": "app.erp.mnt.service.report.TestErpMntReportDatasets",
+      "test": "testMaintenanceHistoryDatasetAggregatesVisits",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0045",
+      "className": "app.erp.mnt.service.report.TestErpMntReportRendering",
+      "test": "testDowntimeSummaryEmptyDatasetNoError",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0045",
+      "className": "app.erp.mnt.service.report.TestErpMntReportRendering",
+      "test": "testDowntimeSummaryDownloadXlsxAndPdf",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0045",
+      "className": "app.erp.mnt.service.report.TestErpMntReportRendering",
+      "test": "testPathInjectionRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0045",
+      "className": "app.erp.mnt.service.report.TestErpMntReportRendering",
+      "test": "testMaintenanceHistoryEmptyDatasetNoError",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0045",
+      "className": "app.erp.mnt.service.report.TestErpMntReportRendering",
+      "test": "testDowntimeSummaryDataset",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0045",
+      "className": "app.erp.mnt.service.report.TestErpMntReportRendering",
+      "test": "testMaintenanceHistoryDataset",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0045",
+      "className": "app.erp.mnt.service.report.TestErpMntReportRendering",
+      "test": "testMaintenanceHistoryRenderHtml",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0045",
+      "className": "app.erp.mnt.service.report.TestErpMntReportRendering",
+      "test": "testMaintenanceHistoryDownloadXlsxAndPdf",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0045",
+      "className": "app.erp.mnt.service.report.TestErpMntReportRendering",
+      "test": "testDowntimeSummaryRenderHtml",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0046",
+      "className": "app.erp.mnt.service.statemachine.TestErpMntRequestStateMachine",
+      "test": "testNoDuplicateOrConflictingEdges",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0046",
+      "className": "app.erp.mnt.service.statemachine.TestErpMntRequestStateMachine",
+      "test": "testTargetStatusMethods",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0046",
+      "className": "app.erp.mnt.service.statemachine.TestErpMntRequestStateMachine",
+      "test": "testExplicitActionGuards",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0046",
+      "className": "app.erp.mnt.service.statemachine.TestErpMntRequestStateMachine",
+      "test": "testTerminalAndInitialSets",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0046",
+      "className": "app.erp.mnt.service.statemachine.TestErpMntRequestStateMachine",
+      "test": "testTransitionsMetadataConsistentWithExplicitMethods",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0046",
+      "className": "app.erp.mnt.service.statemachine.TestErpMntRequestStateMachine",
+      "test": "testReachabilityFromInitial",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0046",
+      "className": "app.erp.mnt.service.statemachine.TestErpMntRequestStateMachine",
+      "test": "testTerminalStatusesHaveNoOutgoingEdges",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0046",
+      "className": "app.erp.mnt.service.statemachine.TestErpMntRequestStateMachine",
+      "test": "testRejectRequestDualSourceLegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0046",
+      "className": "app.erp.mnt.service.statemachine.TestErpMntRequestStateMachine",
+      "test": "testCancelDualSourceLegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0047",
+      "className": "app.erp.mnt.service.statemachine.TestErpMntSparePartUsageApprovalStateMachineMatrix",
+      "test": "testTargetStatusMethod",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0047",
+      "className": "app.erp.mnt.service.statemachine.TestErpMntSparePartUsageApprovalStateMachineMatrix",
+      "test": "testConfirmApproveAllowsNullAndUnsubmitted",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0047",
+      "className": "app.erp.mnt.service.statemachine.TestErpMntSparePartUsageApprovalStateMachineMatrix",
+      "test": "testNoDuplicateOrConflictingEdges",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0047",
+      "className": "app.erp.mnt.service.statemachine.TestErpMntSparePartUsageApprovalStateMachineMatrix",
+      "test": "testConfirmApproveRejectsNonInitial",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0047",
+      "className": "app.erp.mnt.service.statemachine.TestErpMntSparePartUsageApprovalStateMachineMatrix",
+      "test": "testTerminalAndInitialSets",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0047",
+      "className": "app.erp.mnt.service.statemachine.TestErpMntSparePartUsageApprovalStateMachineMatrix",
+      "test": "testTransitionsMetadataConsistentWithExplicitMethods",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0047",
+      "className": "app.erp.mnt.service.statemachine.TestErpMntSparePartUsageApprovalStateMachineMatrix",
+      "test": "testReachabilityFromInitial",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0047",
+      "className": "app.erp.mnt.service.statemachine.TestErpMntSparePartUsageApprovalStateMachineMatrix",
+      "test": "testTerminalStatusesHaveNoOutgoingEdges",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0048",
+      "className": "app.erp.mnt.service.statemachine.TestErpMntSparePartUsageDocumentStateMachineMatrix",
+      "test": "testNoDuplicateOrConflictingEdges",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0048",
+      "className": "app.erp.mnt.service.statemachine.TestErpMntSparePartUsageDocumentStateMachineMatrix",
+      "test": "testTargetStatusMethods",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0048",
+      "className": "app.erp.mnt.service.statemachine.TestErpMntSparePartUsageDocumentStateMachineMatrix",
+      "test": "testExplicitActionGuards",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0048",
+      "className": "app.erp.mnt.service.statemachine.TestErpMntSparePartUsageDocumentStateMachineMatrix",
+      "test": "testTerminalAndInitialSets",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0048",
+      "className": "app.erp.mnt.service.statemachine.TestErpMntSparePartUsageDocumentStateMachineMatrix",
+      "test": "testTransitionsMetadataConsistentWithExplicitMethods",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0048",
+      "className": "app.erp.mnt.service.statemachine.TestErpMntSparePartUsageDocumentStateMachineMatrix",
+      "test": "testReachabilityFromInitial",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0048",
+      "className": "app.erp.mnt.service.statemachine.TestErpMntSparePartUsageDocumentStateMachineMatrix",
+      "test": "testTerminalStatusesHaveNoOutgoingEdges",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0049",
+      "className": "app.erp.mnt.service.statemachine.TestErpMntVisitStateMachineMatrix",
+      "test": "testNoDuplicateOrConflictingEdges",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0049",
+      "className": "app.erp.mnt.service.statemachine.TestErpMntVisitStateMachineMatrix",
+      "test": "testTargetStatusMethods",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0049",
+      "className": "app.erp.mnt.service.statemachine.TestErpMntVisitStateMachineMatrix",
+      "test": "testExplicitActionGuards",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0049",
+      "className": "app.erp.mnt.service.statemachine.TestErpMntVisitStateMachineMatrix",
+      "test": "testTerminalAndInitialSets",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0049",
+      "className": "app.erp.mnt.service.statemachine.TestErpMntVisitStateMachineMatrix",
+      "test": "testTransitionsMetadataConsistentWithExplicitMethods",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0049",
+      "className": "app.erp.mnt.service.statemachine.TestErpMntVisitStateMachineMatrix",
+      "test": "testReachabilityFromInitial",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0049",
+      "className": "app.erp.mnt.service.statemachine.TestErpMntVisitStateMachineMatrix",
+      "test": "testTerminalStatusesHaveNoOutgoingEdges",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0049",
+      "className": "app.erp.mnt.service.statemachine.TestErpMntVisitStateMachineMatrix",
+      "test": "testCancelTripleSourceLegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-MNT-0050",
+      "className": "app.erp.mnt.service.statemachine.TestErpStateMachineGuardTable",
+      "test": "generateGuardTable",
+      "status": "passed"
+    }
+  ],
+  "unmapped": []
+}

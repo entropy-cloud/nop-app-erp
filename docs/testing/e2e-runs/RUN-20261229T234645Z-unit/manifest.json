@@ -1,0 +1,80 @@
+{
+  "runId": "RUN-20261229T234645Z-unit",
+  "startedAt": "2026-12-29T23:47:13.151Z",
+  "commit": "e10a526ba6e5620dd8253904845bddbdd071ff57",
+  "dirty": 418,
+  "baseUrl": null,
+  "toolVersions": {
+    "mvn": "Apache Maven 3.9.12 (848fbb4bf2d427b72bdb2471c22fced7ebd9a7a1)",
+    "java": "",
+    "node": "v25.3.0"
+  },
+  "specMap": [],
+  "unregistered": [],
+  "artifacts": {
+    "results.json": {
+      "sha256": "5f83ec9dd31343046f702c08406ef080c10c900549f7778f86a123a5af7f3b67"
+    },
+    "junit.xml": {
+      "sha256": "043400382c67276fb5c2464e9e5e08e86fb949349ce9b75fed70c11f1b677c44"
+    },
+    "artifacts/TEST-app.erp.notify.service.TestErpSysNotificationCrossDomain.xml": {
+      "sha256": "f5babdb2d1f018ea60800d3228c30a786e5ef09c977c2a3a4209b92c994b4cc7"
+    },
+    "artifacts/TEST-app.erp.notify.service.TestErpSysNotificationDispatch.xml": {
+      "sha256": "c96a6a36febd0002a79a60d8380215dcf723214e6b083bea9a3fa3fa3d98c654"
+    },
+    "artifacts/TEST-app.erp.notify.service.TestErpSysNotificationFindRead.xml": {
+      "sha256": "3a9554dba3ccb24e90bdaf1ad897b8c937421dbbd3130b9d1ee31d477ae4c83e"
+    },
+    "artifacts/TEST-app.erp.notify.service.TestErpSysNotificationReadIdentity.xml": {
+      "sha256": "8fd99fe6be251f41c34b1c6f6c6a9997e84f4db3af28e436e65d8d45502e2bbe"
+    },
+    "artifacts/TEST-app.erp.notify.service.TestErpSysNotificationRecipientResolverRuntime.xml": {
+      "sha256": "fb89f5bcd2f72f18a31bc51a562d48e33188df7a4254abdb277825d2c29019fa"
+    },
+    "artifacts/TEST-app.erp.notify.service.TestErpSysNotificationSeedTemplates.xml": {
+      "sha256": "2d11b91dca834b7afd877cea337bfb35dd6525cde3829f48c0b1fe7178371750"
+    },
+    "artifacts/TEST-app.erp.notify.service.TestErpSysNotificationSubscription.xml": {
+      "sha256": "1b3a6807e2dc89fdc452eb6ba8bad947179b27229e0314b2f0a18916276e791d"
+    },
+    "artifacts/TEST-app.erp.notify.service.TestErpSysNotificationTemplateLifecycle.xml": {
+      "sha256": "9266e095d40b7b32d916136c873421661032c81a25dc398a0559db7a722e54ac"
+    }
+  },
+  "shard": "module-notify/erp-notify-service",
+  "retry": null,
+  "artifactHashes": {
+    "results.json": {
+      "sha256": "5f83ec9dd31343046f702c08406ef080c10c900549f7778f86a123a5af7f3b67"
+    },
+    "junit.xml": {
+      "sha256": "043400382c67276fb5c2464e9e5e08e86fb949349ce9b75fed70c11f1b677c44"
+    },
+    "artifacts/TEST-app.erp.notify.service.TestErpSysNotificationCrossDomain.xml": {
+      "sha256": "f5babdb2d1f018ea60800d3228c30a786e5ef09c977c2a3a4209b92c994b4cc7"
+    },
+    "artifacts/TEST-app.erp.notify.service.TestErpSysNotificationDispatch.xml": {
+      "sha256": "c96a6a36febd0002a79a60d8380215dcf723214e6b083bea9a3fa3fa3d98c654"
+    },
+    "artifacts/TEST-app.erp.notify.service.TestErpSysNotificationFindRead.xml": {
+      "sha256": "3a9554dba3ccb24e90bdaf1ad897b8c937421dbbd3130b9d1ee31d477ae4c83e"
+    },
+    "artifacts/TEST-app.erp.notify.service.TestErpSysNotificationReadIdentity.xml": {
+      "sha256": "8fd99fe6be251f41c34b1c6f6c6a9997e84f4db3af28e436e65d8d45502e2bbe"
+    },
+    "artifacts/TEST-app.erp.notify.service.TestErpSysNotificationRecipientResolverRuntime.xml": {
+      "sha256": "fb89f5bcd2f72f18a31bc51a562d48e33188df7a4254abdb277825d2c29019fa"
+    },
+    "artifacts/TEST-app.erp.notify.service.TestErpSysNotificationSeedTemplates.xml": {
+      "sha256": "2d11b91dca834b7afd877cea337bfb35dd6525cde3829f48c0b1fe7178371750"
+    },
+    "artifacts/TEST-app.erp.notify.service.TestErpSysNotificationSubscription.xml": {
+      "sha256": "1b3a6807e2dc89fdc452eb6ba8bad947179b27229e0314b2f0a18916276e791d"
+    },
+    "artifacts/TEST-app.erp.notify.service.TestErpSysNotificationTemplateLifecycle.xml": {
+      "sha256": "9266e095d40b7b32d916136c873421661032c81a25dc398a0559db7a722e54ac"
+    }
+  }
+}
