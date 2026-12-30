@@ -74,6 +74,13 @@ public class ReplayDriverBizModel {
         this.sequenceGenerator = sequenceGenerator;
     }
 
+    @Inject
+    io.nop.orm.IOrmTemplate ormTemplate;
+
+    public void setOrmTemplate(io.nop.orm.IOrmTemplate ormTemplate) {
+        this.ormTemplate = ormTemplate;
+    }
+
     @BizQuery
     public String replay(@Name("bundleDir") String bundleDir) {
         // 捕获调用方用户态（auth filter 已在本线程解析 Bearer token）——
@@ -111,6 +118,36 @@ public class ReplayDriverBizModel {
      * （仅匹配该表名的 nop_sys_sequence 行；种子行本身保留），并清序列缓存。
      */
     @BizQuery
+    public String resetEntitySequence(@Name("entity") String entity, @Name("nextId") long nextId) {
+        String table = ormSessionFactory.getOrmModel().getEntityModel(entity)
+                .getTableName();
+        StringBuilder note = new StringBuilder();
+        try (Connection conn = dataSource.getConnection(); Statement st = conn.createStatement()) {
+            st.execute("ALTER TABLE " + table + " ALTER COLUMN id RESTART WITH " + nextId);
+            note.append("identity ").append(table).append(" -> ").append(nextId).append("; ");
+            // 平台 id 走 nop_sys_sequence 号段发生器（内存号段），必须回拨游标并清缓存
+            try (ResultSet rs = st.executeQuery("SELECT SEQ_NAME, NEXT_VALUE FROM nop_sys_sequence")) {
+                while (rs.next()) {
+                    note.append(rs.getString(1)).append('=').append(rs.getLong(2)).append(' ');
+                }
+            }
+            // 实体 id 走实体命名序列（<entityClass>@id）与 default 号段；回拨两者并清缓存
+            String seqName = "app.erp.ast.dao.entity." + entity + "@id";
+            try (PreparedStatement ps = conn.prepareStatement(
+                    "UPDATE nop_sys_sequence SET NEXT_VALUE = ? WHERE SEQ_NAME IN (?, 'default')")) {
+                ps.setLong(1, nextId);
+                ps.setString(2, seqName);
+                int n = ps.executeUpdate();
+                note.append("seqUpdated=").append(n).append(';');
+            }
+            clearSequenceCache();
+            return "reset " + table + " id -> " + nextId + " [" + note + "]";
+        } catch (Exception e) {
+            throw new IllegalStateException("resetEntitySequence failed: " + entity, e);
+        }
+    }
+
+    @BizQuery
     public String clearEntity(@Name("entity") String entity) {
         IEntityModel model = ormSessionFactory.getOrmModel().getEntityModel(entity);
         if (model == null)
@@ -132,6 +169,73 @@ public class ReplayDriverBizModel {
     }
 
     /** RowSink：JDBC preserve-pk 写入（同 PK 已存在则先删后插，幂等种子）。 */
+    private int skippedPartial;
+
+    /**
+     * R4.2（plan 2725）正例：当前 IContext 的 Executor 上异步执行 ORM 写——验证录制采集
+     * 随 IContext 延续到异步线程（条目归属原请求）。返回异步线程名与写入行 id。
+     */
+    @BizQuery
+    public Map<String, Object> asyncTouchWithContext(@Name("period") String period) {
+        io.nop.api.core.context.IContext ctx = io.nop.api.core.context.ContextProvider.currentContext();
+        if (ctx == null)
+            throw new IllegalStateException("no current context");
+        java.util.concurrent.CompletableFuture<Map<String, Object>> f = new java.util.concurrent.CompletableFuture<>();
+        ctx.execute(() -> {
+            try {
+                String threadName = Thread.currentThread().getName();
+                app.erp.ast.dao.entity.ErpAstDepreciationSchedule row =
+                        new app.erp.ast.dao.entity.ErpAstDepreciationSchedule();
+                row.setAssetId("2");
+                row.setPeriod(period);
+                row.setStatus("PENDING");
+                row.setPlannedAmount(java.math.BigDecimal.valueOf(42));
+                row.setOrgId("1");
+                io.nop.orm.IOrmTemplate ormTemplate = this.ormTemplate;
+                f.complete(Map.of("threadName", threadName, "id", String.valueOf(row.getId())));
+            } catch (Throwable t) {
+                f.completeExceptionally(t);
+            }
+        });
+        return f.join();
+    }
+
+    /**
+     * R4.2（plan 2725）负例：裸线程 + 空 IContext 执行 ORM 写（不继承录制归属）——
+     * 预期条目不进入任何录制。为使 ORM 写可执行，裸线程 attach 一个不含录制属性槽的
+     * 最小 IContext。
+     */
+    @BizQuery
+    public Map<String, Object> asyncTouchNoContext(@Name("period") String period) throws Exception {
+        io.nop.api.core.context.IContext current = io.nop.api.core.context.ContextProvider.currentContext();
+        java.util.concurrent.CompletableFuture<Map<String, Object>> f = new java.util.concurrent.CompletableFuture<>();
+        Thread t = new Thread(() -> {
+            try {
+                io.nop.api.core.context.IContext minimal = io.nop.api.core.context.ContextProvider.newContext();
+                minimal.setUserId(current == null ? null : current.getUserId());
+                io.nop.api.core.context.ContextProvider.instance().attachContext(minimal);
+                try {
+                    String threadName = Thread.currentThread().getName();
+                    app.erp.ast.dao.entity.ErpAstDepreciationSchedule row =
+                            new app.erp.ast.dao.entity.ErpAstDepreciationSchedule();
+                    row.setAssetId("2");
+                    row.setPeriod(period);
+                    row.setStatus("PENDING");
+                    row.setPlannedAmount(java.math.BigDecimal.valueOf(43));
+                    row.setOrgId("1");
+                    io.nop.orm.IOrmTemplate ormTemplate = this.ormTemplate;
+                    f.complete(Map.of("threadName", threadName, "id", String.valueOf(row.getId())));
+                } finally {
+                    io.nop.api.core.context.ContextProvider.instance().detachContext();
+                }
+            } catch (Throwable t2) {
+                f.completeExceptionally(t2);
+            }
+        }, "r42-bare-thread");
+        t.start();
+        return f.join();
+    }
+
     private void jdbcInsertRow(String entity, Map<String, Object> row) throws Exception {
         IEntityModel model = ormSessionFactory.getOrmModel().getEntityModel(entity);
         if (model == null)
@@ -140,6 +244,30 @@ public class ReplayDriverBizModel {
             List<String> pkCols = new ArrayList<>();
             for (IColumnModel col : model.getPkColumns())
                 pkCols.add(col.getName());
+            // R3.3（plan 2721）：部分列快照行（列数少于表列数）+ DB 中 PK 已存在 → 跳过
+            // （回放起始 DB 与录制起始同构的 fresh seed 下，已存在行即权威状态；重插部分列
+            // 行会因 NOT NULL 列缺值失败）
+            if (!pkCols.isEmpty() && row.size() < model.getColumns().size()) {
+                boolean exists = false;
+                StringBuilder chk = new StringBuilder("SELECT 1 FROM ").append(model.getTableName())
+                        .append(" WHERE ");
+                for (int i = 0; i < pkCols.size(); i++) {
+                    if (i > 0)
+                        chk.append(" AND ");
+                    chk.append(pkCols.get(i)).append(" = ?");
+                }
+                try (PreparedStatement chkSt = conn.prepareStatement(chk.toString())) {
+                    for (int i = 0; i < pkCols.size(); i++)
+                        chkSt.setObject(i + 1, row.get(pkCols.get(i)));
+                    try (ResultSet rs = chkSt.executeQuery()) {
+                        exists = rs.next();
+                    }
+                }
+                if (exists) {
+                    skippedPartial++;
+                    return;
+                }
+            }
             if (!pkCols.isEmpty()) {
                 StringBuilder delSql = new StringBuilder("DELETE FROM ").append(model.getTableName())
                         .append(" WHERE ");
