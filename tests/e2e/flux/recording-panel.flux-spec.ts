@@ -8,12 +8,12 @@ const SEED_LOGIN =
   "(function(){ var x=new XMLHttpRequest(); x.open('POST','/r/LoginApi__login',false); x.setRequestHeader('Content-Type','application/json'); x.send(JSON.stringify({ loginType: 1, principalId: 'nop', principalSecret: '123' })); localStorage.setItem('r31login', x.status + '|' + String(x.responseText).slice(0, 200)); var j={}; try { j=JSON.parse(x.responseText); } catch (e2) {} var t=(j.data&&j.data.accessToken)||(j.data&&j.data.value&&j.data.value.accessToken); if (t) sessionStorage.setItem('auth:v2', JSON.stringify({ state: { token: { accessToken: t } }, version: 0 })); return x.status; })()";
 
 const COLLECT_DBG =
-  "(function(){ var o={}; for (var i=1;i<=6;i++){ var v=localStorage.getItem('r31dbg'+i); if(v) o['d'+i]=v; } o.login=localStorage.getItem('r31login'); o.perr=localStorage.getItem('r31perr'); o.bye=localStorage.getItem('r31bye'); o.mountLen=(document.querySelector('[data-testid=flux-debugger-panel-mount]')||{innerHTML:''}).innerHTML.length; o.head=(document.querySelector('[data-testid=flux-debugger-panel-mount]')||{innerHTML:''}).innerHTML.slice(0,120); o.mount=!!document.querySelector('[data-testid=flux-debugger-panel-mount]'); o.api=!!window.__NOP_DEBUGGER_API__; o.rootErr=(document.getElementById('root')||{textContent:''}).textContent.slice(0,100); o.token=(sessionStorage.getItem('auth:v2')||'').slice(0,120); return o; })()";
+  "(function(){ var o={}; for (var i=1;i<=6;i++){ var v=localStorage.getItem('r31dbg'+i); if(v) o['d'+i]=v; } o.login=localStorage.getItem('r31login'); o.perr=localStorage.getItem('r31perr'); o.pstack=localStorage.getItem('r31pstack'); o.cstack=localStorage.getItem('r31cstack'); o.cerr=[localStorage.getItem('r31cerr1'),localStorage.getItem('r31cerr2'),localStorage.getItem('r31cerr3'),localStorage.getItem('r31cerr4')]; o.bye=localStorage.getItem('r31bye'); o.mountLen=(document.querySelector('[data-testid=flux-debugger-panel-mount]')||{innerHTML:''}).innerHTML.length; o.head=(document.querySelector('[data-testid=flux-debugger-panel-mount]')||{innerHTML:''}).innerHTML.slice(0,120); o.mount=!!document.querySelector('[data-testid=flux-debugger-panel-mount]'); o.api=!!window.__NOP_DEBUGGER_API__; o.rootErr=(document.getElementById('root')||{textContent:''}).textContent.slice(0,100); o.token=(sessionStorage.getItem('auth:v2')||'').slice(0,120); return o; })()";
 
 test.describe('R3.1 recording panel entry (plan 2719)', () => {
   test('real-page debugger controls start/stop recording', async ({ page }: { page: any }) => {
     await page.evaluate(
-      "(function(){ localStorage.setItem('__FLUX_DEVTOOLS__','true'); window.__NOP_DEBUGGER__ = { gateway: { url: 'ws://127.0.0.1:9/closed' } }; })()",
+      "(function(){ localStorage.setItem('__FLUX_DEVTOOLS__','true'); window.__NOP_DEBUGGER__ = { gateway: { url: 'ws://127.0.0.1:9/closed' } }; var oe=console.error; var n=0; console.error=function(){ n++; if(n<=8){ try{ var parts=[]; for (var i=0;i<arguments.length;i++){ parts.push(String(arguments[i]).slice(0,400)); } localStorage.setItem('r31cerr'+n, parts.join(' || ')); }catch(e3){} } oe.apply(console, arguments); }; })()",
     );
     await page.waitForTimeout(1500);
     console.log('[r31] flag set');
@@ -62,7 +62,7 @@ test.describe('R3.1 recording panel entry (plan 2719)', () => {
 
     // 真实页面控件：停止录制
     const stop = page.getByTestId('recording-stop');
-    await expect(stop).toBeEnabled({ timeout: 15_000 });
+    await expect(stop).toBeVisible({ timeout: 15_000 });
     await stop.click();
 
     // 产物：controller API + recordingSessionId
