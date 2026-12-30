@@ -13,7 +13,7 @@ const COLLECT_DBG =
 test.describe('R3.1 recording panel entry (plan 2719)', () => {
   test('real-page debugger controls start/stop recording', async ({ page }: { page: any }) => {
     await page.evaluate(
-      "(function(){ localStorage.setItem('__FLUX_DEVTOOLS__','true'); window.__NOP_DEBUGGER__ = { gateway: { url: 'ws://127.0.0.1:9/closed' } }; var oe=console.error; var n=0; console.error=function(){ n++; if(n<=8){ try{ var parts=[]; for (var i=0;i<arguments.length;i++){ parts.push(String(arguments[i]).slice(0,400)); } localStorage.setItem('r31cerr'+n, parts.join(' || ')); }catch(e3){} } oe.apply(console, arguments); }; })()",
+      "(function(){ localStorage.setItem('__FLUX_DEVTOOLS__','true'); window.__NOP_DEBUGGER__ = { gateway: { url: 'ws://127.0.0.1:18119/ws/devtools-gateway' } }; var oe=console.error; var n=0; console.error=function(){ n++; if(n<=8){ try{ var parts=[]; for (var i=0;i<arguments.length;i++){ parts.push(String(arguments[i]).slice(0,400)); } localStorage.setItem('r31cerr'+n, parts.join(' || ')); }catch(e3){} } oe.apply(console, arguments); }; })()",
     );
     await page.waitForTimeout(1500);
     console.log('[r31] flag set');
@@ -70,17 +70,31 @@ test.describe('R3.1 recording panel entry (plan 2719)', () => {
     const exportBtn = page.getByTestId('recording-export');
     await expect(exportBtn).toBeVisible({ timeout: 15_000 });
     await exportBtn.click();
-    await page.waitForTimeout(1500);
+    // 动作结果行异步出现（rpc 往返）——有界轮询
+    let actionResult: { ok: string | null; text: string } = { ok: null, text: '' };
+    for (let i = 0; i < 20; i++) {
+      await page.waitForTimeout(500);
+      actionResult = await page.evaluate(
+        "(function(){ var d=document.querySelector('[data-testid=recording-action-result]'); return { ok: d?d.getAttribute('data-ok'):null, text: d?d.textContent:'' }; })()",
+      );
+      if (actionResult.ok !== null) break;
+    }
 
     // 产物：controller API + recordingSessionId
     const artifacts = await page.evaluate(
       "(function(){ var api=window.__NOP_DEBUGGER_API__; return { hasApi: !!api, controllerId: api && api.controllerId, overview: api && api.getOverview && api.getOverview() }; })()",
     );
     expect(artifacts.hasApi).toBe(true);
-    const exportState = await page.evaluate(
-      "(function(){ var d=document.querySelector('[data-testid=recording-session]'); return (d&&d.textContent)||''; })()",
-    );
-    console.log('[r31] recordingSessionId=' + sessionId + ' sessionLine=' + exportState);
+    for (let i = 0; i < 20 && !actionResult.text.startsWith('export'); i++) {
+      await page.waitForTimeout(500);
+      actionResult = await page.evaluate(
+        "(function(){ var d=document.querySelector('[data-testid=recording-action-result]'); return { ok: d?d.getAttribute('data-ok'):null, text: d?d.textContent:'' }; })()",
+      );
+    }
+    if (actionResult.ok !== 'true' || !actionResult.text.includes('bundleDir')) {
+      throw new Error('EXPORT-RESULT-UNEXPECTED ' + JSON.stringify(actionResult));
+    }
+    console.log('[r31] recordingSessionId=' + sessionId + ' action=' + JSON.stringify(actionResult));
   });
 });
 
