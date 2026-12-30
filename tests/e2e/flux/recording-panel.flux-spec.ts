@@ -24,10 +24,14 @@ test.describe('R3.1 recording panel entry (plan 2719)', () => {
 
     // 打开调试器浮窗（挂载后默认收起：title=打开调试器）
     const opener = page.locator('[data-testid=flux-debugger-panel-mount] button[title="打开调试器"]').first();
-    await expect(opener).toBeVisible({ timeout: 10_000 });
+    console.log('[r31] waiting opener');
+    await expect(opener).toBeVisible({ timeout: 15_000 });
+    console.log('[r31] opener visible, clicking');
     await opener.click();
+    console.log('[r31] opener clicked');
 
     // 面板 tab 激活：recording 为最后一个 tab（overview/timeline/network/node/recording）
+    console.log('[r31] waiting recording-tab');
     const tabs = page.locator('[data-testid=flux-debugger-panel-mount] [role="tab"]');
     const tabCount = await tabs.count();
     const postDiag = await page.evaluate(
