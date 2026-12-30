@@ -64,13 +64,23 @@ test.describe('R3.1 recording panel entry (plan 2719)', () => {
     const stop = page.getByTestId('recording-stop');
     await expect(stop).toBeVisible({ timeout: 15_000 });
     await stop.click();
+    await page.waitForTimeout(800);
+
+    // 真实页面控件：导出 bundle（四件套：recordingSessionId/Bundle 路径/manifest/traceId 索引）
+    const exportBtn = page.getByTestId('recording-export');
+    await expect(exportBtn).toBeVisible({ timeout: 15_000 });
+    await exportBtn.click();
+    await page.waitForTimeout(1500);
 
     // 产物：controller API + recordingSessionId
     const artifacts = await page.evaluate(
       "(function(){ var api=window.__NOP_DEBUGGER_API__; return { hasApi: !!api, controllerId: api && api.controllerId, overview: api && api.getOverview && api.getOverview() }; })()",
     );
     expect(artifacts.hasApi).toBe(true);
-    console.log('[r31] recordingSessionId=' + sessionId);
+    const exportState = await page.evaluate(
+      "(function(){ var d=document.querySelector('[data-testid=recording-session]'); return (d&&d.textContent)||''; })()",
+    );
+    console.log('[r31] recordingSessionId=' + sessionId + ' sessionLine=' + exportState);
   });
 });
 
