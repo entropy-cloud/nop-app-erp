@@ -179,8 +179,13 @@ public class FixtureBundleDemoSupport {
     private static void deleteRow(String entityName, Object id) {
         orm().runInSession(s -> {
             IOrmEntity entity = s.get(entityName, id);
-            if (entity != null)
+            if (entity != null) {
+                // WI22 D2: physical delete of construction rows. ORM logical delete leaves
+                // DEL_VERSION != 0 rows invisible to FixtureBundleImporter's DEL_VERSION=0
+                // business-key reconciliation, causing UK conflicts on a fresh seeded DB.
+                entity.orm_disableLogicalDelete(true);
                 s.delete(entity);
+            }
             return null;
         });
     }
