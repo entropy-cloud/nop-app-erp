@@ -197,12 +197,12 @@ public class TestErpCtContractTerminate extends JunitAutoTestCase {
     private String createCurrency() {
         String[] holder = new String[1];
         ormTemplate.runInSession(session -> {
-            ErpMdCurrency c = daoProvider.daoFor(ErpMdCurrency.class).newEntity();
-            // CODE precision=10，使用短固定码（JunitAutoTestCase localDb=true 每测试方法隔离 DB）
-            c.setCode("CNY");
-            c.setName("人民币");
-            daoProvider.daoFor(ErpMdCurrency.class).saveEntity(c);
-            holder[0] = c.getId();
+            // WI20 桶2："CNY" 与 init-data 种子同码，同方法内多合同重入撞 UK_MD_CURRENCY_CODE；
+            // 改为幂等预查复用（查到即复用、查不到才插入）
+            holder[0] = CtSeedSupport.findOrCreateId(daoProvider, ErpMdCurrency.class, "CNY", c -> {
+                c.setCode("CNY");
+                c.setName("人民币");
+            });
             return null;
         });
         return holder[0];

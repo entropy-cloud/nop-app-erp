@@ -2,3 +2,4 @@ _chgType,ID,CODE,NAME,ORG_ID,CATEGORY_ID,ACQUISITION_DATE,CURRENCY_ID,ORIGINAL_V
 A,101,@var:ErpAstAsset@code,资产-101,1,11,2026-01-01,1,1000,1000,0,STRAIGHT_LINE,,60,,,,,,IN_SERVICE,0,0,autotest-ref,*,autotest-ref,*,,200,800,,
 A,102,@var:ErpAstAsset@code_1,资产-102,1,12,2026-01-01,1,3000,3000,0,STRAIGHT_LINE,,60,,,,,,IN_SERVICE,0,0,autotest-ref,*,autotest-ref,*,,500,2500,,
 A,103,@var:ErpAstAsset@code_2,资产-103,1,11,2026-01-01,1,9999,9999,0,STRAIGHT_LINE,,60,,,,,,SCRAPPED,0,0,autotest-ref,*,autotest-ref,*,,0,9999,,
+A,104,AST-104,资产-104,1,11,2026-01-01,1,0,0,0,STRAIGHT_LINE,,60,,,,,,IN_SERVICE,0,0,autotest-ref,*,autotest-ref,*,,0,0,,

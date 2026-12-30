@@ -350,18 +350,17 @@ public class TestErpCtDocRetention extends JunitAutoTestCase {
     private String seedContract(String code, String status) {
         String[] ids = new String[2];
         ormTemplate.runInSession(session -> {
-            ErpMdPartner p = daoProvider.daoFor(ErpMdPartner.class).newEntity();
-            p.setCode("CT-RET-PARTNER");
-            p.setName("保留策略测试伙伴");
-            p.setPartnerType("CUSTOMER");
-            p.setStatus("ACTIVE");
-            daoProvider.daoFor(ErpMdPartner.class).saveEntity(p);
-            ErpMdCurrency c = daoProvider.daoFor(ErpMdCurrency.class).newEntity();
-            c.setCode("CNY-RET");
-            c.setName("人民币");
-            daoProvider.daoFor(ErpMdCurrency.class).saveEntity(c);
-            ids[0] = p.getId();
-            ids[1] = c.getId();
+            // WI20 桶2：UK 执法后幂等预查复用（同方法内多合同重入不再撞唯一键）
+            ids[0] = CtSeedSupport.findOrCreateId(daoProvider, ErpMdPartner.class, "CT-RET-PARTNER", p -> {
+                p.setCode("CT-RET-PARTNER");
+                p.setName("保留策略测试伙伴");
+                p.setPartnerType("CUSTOMER");
+                p.setStatus("ACTIVE");
+            });
+            ids[1] = CtSeedSupport.findOrCreateId(daoProvider, ErpMdCurrency.class, "CNY-RET", c -> {
+                c.setCode("CNY-RET");
+                c.setName("人民币");
+            });
             return null;
         });
         String[] ret = new String[1];

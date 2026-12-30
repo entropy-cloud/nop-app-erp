@@ -75,6 +75,9 @@ public class TestErpCsTicketTimerSession extends JunitAutoTestCase {
     static final String TICKET_B = "7102";
     static final String AGENT_A = "1001";
     static final String AGENT_B = "1002";
+    // WI20 桶2：单客服单活跃计时槽（UK_CS_TIMER_SESSION_AGENT_ACTIVE）执法后，
+    // 7312 resume 后即回 RUNNING 活跃槽位；7313 需独立 agentId 才能共存（原 AGENT_B 场景撞 UK）。
+    static final String AGENT_C = "1003";
     static final String SESSION_ID = "7301";
     static final String ENTRY_ID_BASE = "7400";
 
@@ -173,7 +176,7 @@ public class TestErpCsTicketTimerSession extends JunitAutoTestCase {
         assertNull(afterResume.getPauseStartDateTime(), "未闭合暂停清空");
 
         // pauseReason 不填路径（可选）+ 状态守卫：RUNNING 上 resume 非法（先恢复回 RUNNING 再试）
-        String running2 = seedRunningSession("7313", AGENT_B, TICKET_A, NOW.minusMinutes(30), null);
+        String running2 = seedRunningSession("7313", AGENT_C, TICKET_A, NOW.minusMinutes(30), null);
         ApiResponse<?> paused2 = rpc(mutation, "ErpCsTicketTimerSession__pauseTimer",
                 args("sessionId", running2));
         assertEquals(0, paused2.getStatus(), "不填暂停原因的 pauseTimer 应成功（可选）: " + paused2);

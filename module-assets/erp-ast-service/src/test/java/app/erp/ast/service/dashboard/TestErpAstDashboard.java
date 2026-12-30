@@ -85,7 +85,11 @@ public class TestErpAstDashboard extends JunitAutoTestCase {
             seedDepreciationSchedule("202", "102", CURRENT_PERIOD,
                     new BigDecimal("80"), ErpAstConstants.SCHEDULE_STATUS_EXECUTED);
             // PENDING 状态不计入本期折旧
-            seedDepreciationSchedule("203", "101", CURRENT_PERIOD,
+            // WI20 桶2：UK_AST_DEPRECIATION_ASSET_PERIOD 执法后同 (asset,period) 不允许两行；
+            // PENDING 行改挂到独立资产 104（IN_SERVICE，0 值），保留「同期间 PENDING 不计入」的断言语义
+            seedAsset("104", "11", new BigDecimal("0"), new BigDecimal("0"),
+                    ErpAstConstants.ASSET_STATUS_IN_SERVICE);
+            seedDepreciationSchedule("203", "104", CURRENT_PERIOD,
                     new BigDecimal("999"), ErpAstConstants.SCHEDULE_STATUS_PENDING);
             // 在建工程：未转固 600 + 已转固 100（不计入）
             // P2-CK-ast-010：KPI 余额聚合源 = CostItem.postedTransferFlag=false（修复前汇总头表

@@ -365,19 +365,18 @@ public class TestErpCtContractCreateValidate extends JunitAutoTestCase {
     }
 
     private String createCurrency() {
-        ErpMdCurrency c = daoProvider.daoFor(ErpMdCurrency.class).newEntity();
-        c.setCode("CNY-CV");
-        c.setName("人民币");
-        daoProvider.daoFor(ErpMdCurrency.class).saveEntity(c);
-        return c.getId();
+        // WI20 桶2：UK_MD_CURRENCY_CODE 执法后幂等预查复用
+        return CtSeedSupport.findOrCreateId(daoProvider, ErpMdCurrency.class, "CNY-CV", c -> {
+            c.setCode("CNY-CV");
+            c.setName("人民币");
+        });
     }
 
     private String createUoM() {
-        ErpMdUoM u = daoProvider.daoFor(ErpMdUoM.class).newEntity();
-        u.setCode("PCS-CT-CV");
-        u.setName("个");
-        daoProvider.daoFor(ErpMdUoM.class).saveEntity(u);
-        return u.getId();
+        return CtSeedSupport.findOrCreateId(daoProvider, ErpMdUoM.class, "PCS-CT-CV", u -> {
+            u.setCode("PCS-CT-CV");
+            u.setName("个");
+        });
     }
 
     private String createMaterial(String uomId) {

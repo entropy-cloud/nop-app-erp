@@ -431,18 +431,17 @@ public class TestErpCtContractExpiryJob extends JunitAutoTestCase {
     private String seedContract(String code, LocalDate endDate) {
         String[] ids = new String[2];
         ormTemplate.runInSession(session -> {
-            ErpMdPartner p = daoProvider.daoFor(ErpMdPartner.class).newEntity();
-            p.setCode("CT-EXP-PARTNER");
-            p.setName("到期 job 测试伙伴");
-            p.setPartnerType("CUSTOMER");
-            p.setStatus("ACTIVE");
-            daoProvider.daoFor(ErpMdPartner.class).saveEntity(p);
-            ErpMdCurrency c = daoProvider.daoFor(ErpMdCurrency.class).newEntity();
-            c.setCode("CNY-EXP");
-            c.setName("人民币");
-            daoProvider.daoFor(ErpMdCurrency.class).saveEntity(c);
-            ids[0] = p.getId();
-            ids[1] = c.getId();
+            // WI20 桶2：UK 执法后幂等预查复用（同码重入不再撞 UK_MD_PARTNER_CODE/UK_MD_CURRENCY_CODE）
+            ids[0] = CtSeedSupport.findOrCreateId(daoProvider, ErpMdPartner.class, "CT-EXP-PARTNER", p -> {
+                p.setCode("CT-EXP-PARTNER");
+                p.setName("到期 job 测试伙伴");
+                p.setPartnerType("CUSTOMER");
+                p.setStatus("ACTIVE");
+            });
+            ids[1] = CtSeedSupport.findOrCreateId(daoProvider, ErpMdCurrency.class, "CNY-EXP", c -> {
+                c.setCode("CNY-EXP");
+                c.setName("人民币");
+            });
             return null;
         });
         return seedContractWithMaster(code, endDate, ids[0], ids[1], null);
@@ -485,18 +484,16 @@ public class TestErpCtContractExpiryJob extends JunitAutoTestCase {
     private void seedRenewalDraft(String parentContractId, String code) {
         String[] ids = new String[2];
         ormTemplate.runInSession(session -> {
-            ErpMdPartner p = daoProvider.daoFor(ErpMdPartner.class).newEntity();
-            p.setCode("CT-EXP-RN-PARTNER");
-            p.setName("到期 job 测试伙伴");
-            p.setPartnerType("CUSTOMER");
-            p.setStatus("ACTIVE");
-            daoProvider.daoFor(ErpMdPartner.class).saveEntity(p);
-            ErpMdCurrency c = daoProvider.daoFor(ErpMdCurrency.class).newEntity();
-            c.setCode("CNY-RN");
-            c.setName("人民币");
-            daoProvider.daoFor(ErpMdCurrency.class).saveEntity(c);
-            ids[0] = p.getId();
-            ids[1] = c.getId();
+            ids[0] = CtSeedSupport.findOrCreateId(daoProvider, ErpMdPartner.class, "CT-EXP-RN-PARTNER", p -> {
+                p.setCode("CT-EXP-RN-PARTNER");
+                p.setName("到期 job 测试伙伴");
+                p.setPartnerType("CUSTOMER");
+                p.setStatus("ACTIVE");
+            });
+            ids[1] = CtSeedSupport.findOrCreateId(daoProvider, ErpMdCurrency.class, "CNY-RN", c -> {
+                c.setCode("CNY-RN");
+                c.setName("人民币");
+            });
             return null;
         });
         ormTemplate.runInSession(() -> {
@@ -527,18 +524,16 @@ public class TestErpCtContractExpiryJob extends JunitAutoTestCase {
     private void seedDraftWithCode(String code) {
         String[] ids = new String[2];
         ormTemplate.runInSession(session -> {
-            ErpMdPartner p = daoProvider.daoFor(ErpMdPartner.class).newEntity();
-            p.setCode("CT-EXP-CONFLICT-PARTNER");
-            p.setName("到期 job 测试伙伴");
-            p.setPartnerType("CUSTOMER");
-            p.setStatus("ACTIVE");
-            daoProvider.daoFor(ErpMdPartner.class).saveEntity(p);
-            ErpMdCurrency c = daoProvider.daoFor(ErpMdCurrency.class).newEntity();
-            c.setCode("CNY-CF");
-            c.setName("人民币");
-            daoProvider.daoFor(ErpMdCurrency.class).saveEntity(c);
-            ids[0] = p.getId();
-            ids[1] = c.getId();
+            ids[0] = CtSeedSupport.findOrCreateId(daoProvider, ErpMdPartner.class, "CT-EXP-CONFLICT-PARTNER", p -> {
+                p.setCode("CT-EXP-CONFLICT-PARTNER");
+                p.setName("到期 job 测试伙伴");
+                p.setPartnerType("CUSTOMER");
+                p.setStatus("ACTIVE");
+            });
+            ids[1] = CtSeedSupport.findOrCreateId(daoProvider, ErpMdCurrency.class, "CNY-CF", c -> {
+                c.setCode("CNY-CF");
+                c.setName("人民币");
+            });
             return null;
         });
         ormTemplate.runInSession(() -> {
@@ -586,19 +581,18 @@ public class TestErpCtContractExpiryJob extends JunitAutoTestCase {
     private String seedMaterial() {
         String[] ret = new String[2];
         ormTemplate.runInSession(session -> {
-            ErpMdUoM u = daoProvider.daoFor(ErpMdUoM.class).newEntity();
-            u.setCode("PCS-EXP");
-            u.setName("个");
-            daoProvider.daoFor(ErpMdUoM.class).saveEntity(u);
-            ErpMdMaterial m = daoProvider.daoFor(ErpMdMaterial.class).newEntity();
-            m.setCode("MAT-CT-EXP");
-            m.setName("到期 job 测试物料");
-            m.setMaterialType("GOODS");
-            m.setUoMId(u.getId());
-            m.setStatus("ACTIVE");
-            daoProvider.daoFor(ErpMdMaterial.class).saveEntity(m);
-            ret[0] = u.getId();
-            ret[1] = m.getId();
+            ret[0] = CtSeedSupport.findOrCreateId(daoProvider, ErpMdUoM.class, "PCS-EXP", u -> {
+                u.setCode("PCS-EXP");
+                u.setName("个");
+            });
+            String uomId = ret[0];
+            ret[1] = CtSeedSupport.findOrCreateId(daoProvider, ErpMdMaterial.class, "MAT-CT-EXP", m -> {
+                m.setCode("MAT-CT-EXP");
+                m.setName("到期 job 测试物料");
+                m.setMaterialType("GOODS");
+                m.setUoMId(uomId);
+                m.setStatus("ACTIVE");
+            });
             return null;
         });
         return ret[1];
