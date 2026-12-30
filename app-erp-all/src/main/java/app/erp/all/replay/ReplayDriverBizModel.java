@@ -184,6 +184,7 @@ public class ReplayDriverBizModel {
         ctx.execute(() -> {
             try {
                 String threadName = Thread.currentThread().getName();
+                io.nop.orm.IOrmTemplate ormTemplate = this.ormTemplate;
                 app.erp.ast.dao.entity.ErpAstDepreciationSchedule row =
                         new app.erp.ast.dao.entity.ErpAstDepreciationSchedule();
                 row.setAssetId("2");
@@ -191,8 +192,12 @@ public class ReplayDriverBizModel {
                 row.setStatus("PENDING");
                 row.setPlannedAmount(java.math.BigDecimal.valueOf(42));
                 row.setOrgId("1");
-                io.nop.orm.IOrmTemplate ormTemplate = this.ormTemplate;
-                f.complete(Map.of("threadName", threadName, "id", String.valueOf(row.getId())));
+                Object savedId = ormTemplate.runInSession(session -> {
+                    session.save(row);
+                    session.flush();
+                    return row.getId();
+                });
+                f.complete(Map.of("threadName", threadName, "id", String.valueOf(savedId)));
             } catch (Throwable t) {
                 f.completeExceptionally(t);
             }
