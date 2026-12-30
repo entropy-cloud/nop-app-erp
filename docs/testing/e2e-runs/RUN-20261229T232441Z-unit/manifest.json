@@ -17,9 +17,6 @@
     },
     "junit.xml": {
       "sha256": "8425fa7c8f272f0c126263eb4e55bb10af6ba483d331ea47bd1f504d38273b4b"
-    },
-    "artifacts/TEST-io.nop.app.all.it.TestErpC15CrmLeadForecast.xml": {
-      "sha256": "1ea077f327161870d57586769c529229d31cfdb7a22cb4c4cf469e07d29e6b5d"
     }
   },
   "shard": null,
@@ -30,9 +27,6 @@
     },
     "junit.xml": {
       "sha256": "8425fa7c8f272f0c126263eb4e55bb10af6ba483d331ea47bd1f504d38273b4b"
-    },
-    "artifacts/TEST-io.nop.app.all.it.TestErpC15CrmLeadForecast.xml": {
-      "sha256": "1ea077f327161870d57586769c529229d31cfdb7a22cb4c4cf469e07d29e6b5d"
     }
   }
 }

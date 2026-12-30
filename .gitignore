@@ -69,3 +69,6 @@ tmp/
 
 # nop-ib 本地构建缓存/任务日志（工具生成，非源码）
 .nop-ib/
+
+# unit-run 原始 surefire XML：system-out 内嵌整轮测试日志（批次可达 GB 级），不得入库
+docs/testing/e2e-runs/*-unit/artifacts/

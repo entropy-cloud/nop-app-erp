@@ -23,7 +23,7 @@
 // 零新增依赖：node 内置 + tools/lib/registry.mjs（js-yaml vendor）。
 
 import { spawn, execFileSync } from 'child_process';
-import { existsSync, readdirSync, mkdirSync, writeFileSync, readFileSync, statSync } from 'fs';
+import { existsSync, readdirSync, writeFileSync, readFileSync, statSync } from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { createHash } from 'crypto';
@@ -373,24 +373,16 @@ async function main() {
   const git = gitInfo();
   const now = new Date().toISOString();
 
-  mkdirSync(path.join(runDirAbs, 'artifacts'), { recursive: true });
   // results.json
   writeFileSync(path.join(runDirAbs, 'results.json'), JSON.stringify({ tcResults, unmapped }, null, 2) + '\n');
-  // junit.xml 转存 + artifacts/ 原样
+  // junit.xml 转存（system-out/system-err 已剥离）；原始 surefire XML 不进 RUN 目录：
+  // 其 system-out 内嵌整轮测试日志，单批可达 GB 级（2026-12-30 曾误提交 689 个原样 XML / 约 9 GB）。
   const reportsWithDir = reports.map((r) => ({ ...r, dirAbs: r.dirAbs ?? surefireAbs }));
   writeFileSync(path.join(runDirAbs, 'junit.xml'), transposeJunit(reportsWithDir));
   const artifacts = {};
   const put = (name, buf) => { artifacts[name] = { sha256: sha256buf(buf) }; return buf; };
   put('results.json', readFileSync(path.join(runDirAbs, 'results.json')));
   put('junit.xml', readFileSync(path.join(runDirAbs, 'junit.xml')));
-  for (const r of reports) {
-    const buf = readFileSync(path.join(r.dirAbs ?? surefireAbs, r.fileName));
-    // 跨模块同名防撞：同名文件按模块路径前缀存放
-    const key = r.module && reports.some((o) => o !== r && o.fileName === r.fileName)
-      ? `artifacts/${r.module}/${r.fileName}` : `artifacts/${r.fileName}`;
-    writeFileSync(path.join(runDirAbs, key), buf);
-    put(key, buf);
-  }
   // manifest（12 键封闭）
   const manifest = buildManifest({
     runId,

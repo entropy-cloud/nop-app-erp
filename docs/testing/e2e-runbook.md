@@ -1238,8 +1238,12 @@ node tools/unit-run.mjs --tests <Class> --dry-run                             # 
 - RUN 目录 `docs/testing/e2e-runs/RUN-<yyyyMMddTHHmmssZ>-unit/`：`results.json`（`tcResults[]`：
   tc/className/test/status；status 如实记录 passed/failed/skipped，失败也是证据）、`junit.xml`
   （surefire XML 转存，system-out/system-err 剥离）、`manifest.json`（e2e-evidence 契约 12 键；
-  unit 面无值键 null 填充，baseUrl=null、specMap/unregistered=[]、runId===目录名）、`artifacts/`
-  （surefire TEST-*.xml 原样）。产物通过 `node tools/e2e-run.mjs --check` 契约校验。
+  unit 面无值键 null 填充，baseUrl=null、specMap/unregistered=[]、runId===目录名）。
+  **不落盘 `artifacts/` 原始 surefire XML**：其 `<system-out>` 内嵌整轮测试全量日志，单文件可达数十 MB、
+  批次合计 GB 级（2026-12-30 曾把 689 个原样 XML / 约 9 GB 带进未推送历史，已改写未推送提交剥离；
+  `.gitignore` 兜底 `docs/testing/e2e-runs/*-unit/artifacts/`）。testcase/失败栈级明细已保留在
+  `junit.xml`，需要原始日志时看 `target/surefire-reports/` 或重跑。产物通过
+  `node tools/e2e-run.mjs --check` 契约校验。
 - 登记自动追加 `docs/testing/e2e-runs/registry.yaml`（确定性 id 字典序插入，同 id 幂等不重复追加；
   `reportPath` 指向 RUN 目录内 `results.json`）。exporter（`tools/export-knowledge.mjs`）由
   registry 行 reportPath 的 `tcResults` 派生 TC evidenced-by，unit RUN 即证据面。
