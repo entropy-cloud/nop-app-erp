@@ -1,16 +1,28 @@
 package io.nop.app.all.it;
 
 import io.nop.api.core.ioc.BeanContainer;
+import io.nop.api.core.ioc.IBeanProvider;
 import io.nop.autotest.bundle.FixtureBundleExportConfig;
 import io.nop.autotest.bundle.FixtureBundleManifest;
 import io.nop.autotest.bundle.FixtureBundleRecordingSession;
+import io.nop.dao.jdbc.datasource.DataSourceConfig;
+import io.nop.dao.jdbc.datasource.SimpleDataSource;
+import io.nop.dao.jdbc.impl.JdbcFactory;
 import io.nop.orm.IOrmEntity;
+import io.nop.orm.IOrmSessionFactory;
 import io.nop.orm.IOrmTemplate;
+import io.nop.orm.factory.OrmSessionFactoryBean;
+import io.nop.orm.impl.OrmTemplateImpl;
+import io.nop.orm.initialize.DataBaseSchemaInitializer;
 
 import java.io.File;
 import java.math.BigDecimal;
+import java.sql.Connection;
 import java.sql.Date;
+import java.sql.SQLException;
+import java.sql.Statement;
 import java.util.List;
+import java.util.UUID;
 
 /**
  * fixture-bundle M2.3 consumer demo support (plan 2026-10-02-0100-1): JVM-once export of
@@ -156,16 +168,73 @@ public class FixtureBundleDemoSupport {
     }
 
     /** Timed baseline import (roadmap measured baseline): gc-bracketed wall clock; heap
-     *  observation is informational only (GC interference — recorded with caveat). */
+     *  observation is informational only (GC interference — recorded with caveat).
+     *  <p>
+     *  WI23 D1: imports the same baseline bundle into an isolated isomorphic EMPTY H2 database
+     *  via its own IOrmTemplate — never overriding global datasource properties (which would
+     *  pollute the shared file H2 used by ErpIntegrationTestCase). Schema + unique indexes are
+     *  created by DataBaseSchemaInitializer.init() only (no DataInitInitializer), so UK
+     *  enforcement is active while the DB stays empty. */
     public static synchronized long timedBaselineImport() {
         ensureBaselineExported();
-        System.gc();
-        long t0 = System.nanoTime();
-        new FixtureBundleImporterHolder().importer.importBundle(BASELINE_DIR, orm());
-        long elapsed = System.nanoTime() - t0;
-        System.gc();
-        baselineElapsedNanos = elapsed;
-        return elapsed;
+        DataSourceConfig config = new DataSourceConfig();
+        config.setDriverClassName("org.h2.Driver");
+        // in-memory isolated DB: zero temp files; DB_CLOSE_DELAY=-1 keeps it alive between
+        // short-lived connections, and SHUTDOWN at teardown drops it from memory.
+        String token = UUID.randomUUID().toString().replace("-", "");
+        config.setJdbcUrl("jdbc:h2:mem:wi23_baseline_" + token + ";DB_CLOSE_DELAY=-1");
+        config.setUsername("sa");
+        config.setPassword("");
+        SimpleDataSource dataSource = JdbcFactory.newSimpleDataSource(config);
+        OrmSessionFactoryBean factoryBean = null;
+        try {
+            io.nop.dao.jdbc.IJdbcTemplate jdbc = JdbcFactory.newJdbcTemplateFor(dataSource);
+            // D1.4 coupling guard: FixtureBundleImporter opens a global `default` txn on the
+            // main Agroal datasource. Route all isolated-template SQL through a dedicated
+            // querySpace + dedicated txnGroup so TransactionRegistry never hands the global
+            // connection to the isolated DB writes (thread-local scope only, no global config).
+            String isolatedQuerySpace = "wi23_baseline_" + token;
+            io.nop.dao.txn.impl.DefaultTransactionManager txnManager =
+                    (io.nop.dao.txn.impl.DefaultTransactionManager)
+                            ((io.nop.dao.txn.impl.TransactionTemplateImpl) jdbc.txn()).getTransactionManager();
+            txnManager.addTransactionFactory(isolatedQuerySpace, txnManager.getTransactionFactory("default"));
+            factoryBean = new OrmSessionFactoryBean();
+            factoryBean.setJdbcTemplate(jdbc);
+            factoryBean.setBeanProvider(IsolatedBeanProvider.INSTANCE);
+            factoryBean.setRegisterGlobalCache(false);
+            factoryBean.init();
+            IOrmSessionFactory sessionFactory = factoryBean.getObject();
+
+            return io.nop.dao.api.QuerySpaceEnv.runWithQuerySpace(isolatedQuerySpace, () -> {
+                DataBaseSchemaInitializer schemaInitializer = new DataBaseSchemaInitializer();
+                schemaInitializer.setJdbcTemplate(jdbc);
+                schemaInitializer.setOrmSessionFactory(sessionFactory);
+                schemaInitializer.init();
+
+                IOrmTemplate isolatedTemplate = new OrmTemplateImpl(sessionFactory);
+                System.gc();
+                long t0 = System.nanoTime();
+                new FixtureBundleImporterHolder().importer.importBundle(BASELINE_DIR, isolatedTemplate);
+                long elapsed = System.nanoTime() - t0;
+                System.gc();
+                baselineElapsedNanos = elapsed;
+                return elapsed;
+            });
+        } catch (RuntimeException e) {
+            throw e;
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        } finally {
+            if (factoryBean != null) {
+                factoryBean.destroy();
+            }
+            try (Connection con = dataSource.getConnection(); Statement st = con.createStatement()) {
+                st.execute("SHUTDOWN");
+            } catch (SQLException ignored) {
+                // best-effort in-memory DB drop; SimpleDataSource.close() still closes all connections
+            }
+            io.nop.commons.util.IoHelper.safeCloseObject(dataSource);
+        }
     }
 
     public static long getBaselineElapsedNanos() {
@@ -192,5 +261,30 @@ public class FixtureBundleDemoSupport {
 
     static final class FixtureBundleImporterHolder {
         final io.nop.autotest.bundle.FixtureBundleImporter importer = new io.nop.autotest.bundle.FixtureBundleImporter();
+    }
+
+    /** Delegates bean lookups to the active container without touching any global config. */
+    private static final class IsolatedBeanProvider implements IBeanProvider {
+        static final IsolatedBeanProvider INSTANCE = new IsolatedBeanProvider();
+
+        @Override
+        public boolean containsBean(String name) {
+            return BeanContainer.isInitialized() && BeanContainer.instance().containsBean(name);
+        }
+
+        @Override
+        public Object getBean(String name) {
+            return BeanContainer.instance().getBean(name);
+        }
+
+        @Override
+        public <T> T getBeanByType(Class<T> clazz) {
+            return BeanContainer.getBeanByType(clazz);
+        }
+
+        @Override
+        public String getBeanScope(String name) {
+            return null;
+        }
     }
 }
