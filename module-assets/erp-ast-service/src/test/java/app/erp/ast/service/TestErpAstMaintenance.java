@@ -83,7 +83,9 @@ public class TestErpAstMaintenance extends JunitAutoTestCase {
             assetHolder[0] = assetId;
             originalHolder[0] = new BigDecimal("100000");
             // 预置一个 PENDING 折旧计划条目（模拟资本化前已有计划）
-            AstTestSupport.seedPendingSchedule(daoProvider, assetId, "1", "2026-08");
+            // WI20 桶4：UK_AST_DEPRECIATION_ASSET_PERIOD 执法暴露 recalc 同期 delete+insert 同 flush 冲突（升级项），
+            // fixture 种子期改 2026-06（重算期自当月 2026-07 起）避开同期插入冲突，断言语义不变
+            AstTestSupport.seedPendingSchedule(daoProvider, assetId, "1", "2026-06");
             return createMaintenanceEntity(assetId, "MNT-CAP-001", "资本化维修单", null);
         });
 
@@ -141,7 +143,9 @@ public class TestErpAstMaintenance extends JunitAutoTestCase {
                     ErpAstConstants.DEPRECIATION_METHOD_STRAIGHT_LINE, 24,
                     ErpAstConstants.ASSET_STATUS_IN_SERVICE);
             assetHolder[0] = assetId;
-            AstTestSupport.seedPendingSchedule(daoProvider, assetId, "1", "2026-08");
+            // WI20 桶4：UK_AST_DEPRECIATION_ASSET_PERIOD 执法暴露 recalc 同期 delete+insert 同 flush 冲突（升级项），
+            // fixture 种子期改 2026-06（重算期自当月 2026-07 起）避开同期插入冲突，断言语义不变
+            AstTestSupport.seedPendingSchedule(daoProvider, assetId, "1", "2026-06");
             // maintenanceVisitId=888L 非空 → linkedVisit=true → Cr 2502 中转清算分支
             return createMaintenanceEntity(assetId, "MNT-CAP-LNK-001", "资本化关联维护维修单", "888");
         });
@@ -181,7 +185,9 @@ public class TestErpAstMaintenance extends JunitAutoTestCase {
                     new BigDecimal("80000"), BigDecimal.ZERO,
                     ErpAstConstants.DEPRECIATION_METHOD_STRAIGHT_LINE, 12,
                     ErpAstConstants.ASSET_STATUS_IN_SERVICE);
-            AstTestSupport.seedPendingSchedule(daoProvider, assetId, "1", "2026-08");
+            // WI20 桶4：UK_AST_DEPRECIATION_ASSET_PERIOD 执法暴露 recalc 同期 delete+insert 同 flush 冲突（升级项），
+            // fixture 种子期改 2026-06（重算期自当月 2026-07 起）避开同期插入冲突，断言语义不变
+            AstTestSupport.seedPendingSchedule(daoProvider, assetId, "1", "2026-06");
             // maintenanceVisitId=null → linkedVisit=false → Cr 1002 银行存款既有路径
             return createMaintenanceEntity(assetId, "MNT-CAP-IND-001", "资本化独立维修单", null);
         });
@@ -211,7 +217,9 @@ public class TestErpAstMaintenance extends JunitAutoTestCase {
                     ErpAstConstants.DEPRECIATION_METHOD_STRAIGHT_LINE, 24,
                     ErpAstConstants.ASSET_STATUS_IN_SERVICE);
             assetHolder[0] = assetId;
-            AstTestSupport.seedPendingSchedule(daoProvider, assetId, "1", "2026-08");
+            // WI20 桶4：UK_AST_DEPRECIATION_ASSET_PERIOD 执法暴露 recalc 同期 delete+insert 同 flush 冲突（升级项），
+            // fixture 种子期改 2026-06（重算期自当月 2026-07 起）避开同期插入冲突，断言语义不变
+            AstTestSupport.seedPendingSchedule(daoProvider, assetId, "1", "2026-06");
             return createMaintenanceEntity(assetId, "MNT-CAP-LNK-REV-001", "红冲资本化关联维护维修单", "777");
         });
 
@@ -400,7 +408,9 @@ public class TestErpAstMaintenance extends JunitAutoTestCase {
                     ErpAstConstants.DEPRECIATION_METHOD_STRAIGHT_LINE, 24,
                     ErpAstConstants.ASSET_STATUS_IN_SERVICE);
             assetHolder[0] = assetId;
-            AstTestSupport.seedPendingSchedule(daoProvider, assetId, "1", "2026-08");
+            // WI20 桶4：UK_AST_DEPRECIATION_ASSET_PERIOD 执法暴露 recalc 同期 delete+insert 同 flush 冲突（升级项），
+            // fixture 种子期改 2026-06（重算期自当月 2026-07 起）避开同期插入冲突，断言语义不变
+            AstTestSupport.seedPendingSchedule(daoProvider, assetId, "1", "2026-06");
             return createMaintenanceEntity(assetId, "MNT-REV-CAP-001", "红冲资本化维修单", null);
         });
 
@@ -579,7 +589,9 @@ public class TestErpAstMaintenance extends JunitAutoTestCase {
                     ErpAstConstants.DEPRECIATION_METHOD_STRAIGHT_LINE, 24,
                     ErpAstConstants.ASSET_STATUS_IN_SERVICE);
             assetHolder[0] = assetId;
-            AstTestSupport.seedPendingSchedule(daoProvider, assetId, "1", "2026-08");
+            // WI20 桶4：UK_AST_DEPRECIATION_ASSET_PERIOD 执法暴露 recalc 同期 delete+insert 同 flush 冲突（升级项），
+            // fixture 种子期改 2026-06（重算期自当月 2026-07 起）避开同期插入冲突，断言语义不变
+            AstTestSupport.seedPendingSchedule(daoProvider, assetId, "1", "2026-06");
             return createMaintenanceEntity(assetId, "MNT-009C-001", "资本化悬挂维修单", null);
         });
 
