@@ -72,8 +72,11 @@ verify: [ib-check, integration-tests, fixture-bundle-consumers]
 - **P1a/P1b check 模式复验**：`mvn -q test -pl app-erp-all -Dtest='TestErpC02PurReturnRefund,TestErpC03O2cGoldenPath,TestErpC04SalReturnWithCs,TestErpC12PrjTimesheetSettlement,TestErpC15CrmLeadForecast,TestErpC16CsSlaNotification,TestErpC18CtLifecycleRebate,TestErpC19B2bAsnAutoReceiveLandedCost'` → **exit=0，8/8 绿**（`/tmp/wi22-p1a5.log`）。逐层 check-match 复验中每次仅暴露 `nop.err.match.field-not-exists, jsonPath=data.posted, value=false`，无非 posted diff（唯一非 posted 差异为并行脏面 `TestErpC16CsSlaNotification/.../9_report_sla_csat_response.json5`，mtime 09:47:41，未触碰、未提交）。
 - **P2 ConsumerA 复验**：`mvn -q test -pl app-erp-all -Dtest='TestErpFixtureBundleConsumerA'` 曾于 `/tmp/wi22-p1p2.log` 中通过（baseImported=1/baseSkipped=0/payloadImported=1 + masked NAME 断言成立）；ConsumerB 在 P3 全量中残留升级 1E（见 Execution）。
 - **P3 全量快速回归（无锁冲突）**：`mvn test -pl app-erp-all` → **exit=1，Tests run: 80, Failures: 0, Errors: 1, Skipped: 1**（`/tmp/wi22-p3-final.log`）；唯一 E = `TestErpFixtureBundleConsumerB.testSharedBundleImportConsumerB:32` baseline payload `UK_MD_CURRENCY_CODE ('CNY')`（D3 升级残留）。早先一次带并行锁冲突的全量跑（`/tmp/wi22-p3-full.log`）为 5×H2 锁 + 同一 ConsumerB 残留，已在无锁复跑中消除。
-- **P4 全量终验**：`~/nop-ib/bin/ib-run check`（cwd=erp，60min 预算已生效）→ 见追加行（待跑完落账）。
-- **提交**：批 1 snapshots `c4af6342e`（31 files）；批 2 `FixtureBundleDemoSupport.java` + 本计划文档见追加行。所有提交采用显式 pathspec，`git diff --cached --name-only` 核对无 orm.xml/_gen/deploy/sql/并行脏面混入。
+- **P4 全量终验**：`~/nop-ib/bin/ib-run check`（cwd=erp，60min 预算已生效，job-my9oriso-51，22:01:36–22:24）→ **exit=1 state=failed**（日志 `_tmp/nop-ib/check-20261230-220136.log`）；maven-full `run=3235, failed=3, errors=0, skipped=0`，3F 均为 WI20 D4 升级残留（`module-assets/erp-ast-service/target/surefire-reports/app.erp.ast.service.TestErpAstMaintenance.txt`：testAst2_009CapitalizeGlFailureRollsBackOriginalValueAndRetryable / testReverseCapitalizeRollsBack / testReverseCapitalizeLinkedVisitCreditsClearingRollsBack，expected <0> but was <-1>）。maven-full 在 `app-erp-assets-service` 止步，**未执行到 `app-erp-all`**；WI22 面以 P3 全量 80 用例为准（0F/1E ConsumerB 升级残留/1skip），不虚报 ib-check exit=0。
+- **提交**（全部显式 pathspec，每批 staged 集核对无 orm.xml/_gen/deploy/sql/并行脏面混入）：
+  - 批 1 snapshots：`c4af6342e`（31 files：29 posted + 2 C12）
+  - 批 2 支持类 + 计划簿记：`890022c44`（2 files：`FixtureBundleDemoSupport.java` + 本计划）
+  - 批 3 P4 终验数字落账：见追加行
 
 ## Execution（executor: exec-wi22，2026-12-30）
 
