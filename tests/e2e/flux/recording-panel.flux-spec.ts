@@ -16,9 +16,26 @@ test.describe('R3.1 recording panel entry (plan 2719)', () => {
     );
     await page.waitForTimeout(1500);
 
+    // 诊断：flag/mount/chunk 状态
+    const diag = await page.evaluate(
+      "(function(){ return { flag: window.__FLUX_DEVTOOLS__, mount: !!document.querySelector('[data-testid=flux-debugger-panel-mount]'), mountHtml: (document.querySelector('[data-testid=flux-debugger-panel-mount]')||{innerHTML:''}).innerHTML.slice(0,150), rootLen: (document.getElementById('root')||{innerHTML:''}).innerHTML.length }; })()",
+    );
+    console.log('[r31-diag] ' + JSON.stringify(diag));
+    if (!diag.mount) throw new Error('panel mount absent: ' + JSON.stringify(diag));
+
+    // 打开调试器浮窗（挂载后默认收起：title=打开调试器）
+    const opener = page.locator('[data-testid=flux-debugger-panel-mount] button[title="打开调试器"]').first();
+    await expect(opener).toBeVisible({ timeout: 10_000 });
+    await opener.click();
+
+    // 面板 tab 激活（recording 控件位于 recording tab 内）
+    const tab = page.getByTestId('recording-tab');
+    await expect(tab).toBeVisible({ timeout: 30_000 });
+    await tab.click();
+
     // 真实页面控件：开启录制
     const start = page.getByTestId('recording-start');
-    await expect(start).toBeVisible({ timeout: 30_000 });
+    await expect(start).toBeVisible({ timeout: 15_000 });
     await start.click();
 
     const sessionEl = page.getByTestId('recording-session');
