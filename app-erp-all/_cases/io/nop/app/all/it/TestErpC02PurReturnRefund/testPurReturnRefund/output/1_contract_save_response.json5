@@ -21,6 +21,7 @@
     "updatedBy": "autotest-ref",
     "updateTime": "*",
     "businessDate": "@var:ErpCtContract@businessDate",
+    "posted": false,
     "orgId": null,
     "currencyId": null,
     "signDate": null,

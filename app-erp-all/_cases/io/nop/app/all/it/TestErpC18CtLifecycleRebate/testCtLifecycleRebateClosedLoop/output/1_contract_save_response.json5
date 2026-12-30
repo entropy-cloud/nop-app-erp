@@ -22,6 +22,7 @@
     "updatedBy": "autotest-ref",
     "updateTime": "*",
     "businessDate": "@var:ErpCtContract@businessDate",
+    "posted": false,
     "signDate": null,
     "templateId": null,
     "parentContractId": null,

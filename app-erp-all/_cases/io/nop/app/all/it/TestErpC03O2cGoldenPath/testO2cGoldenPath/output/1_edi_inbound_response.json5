@@ -17,6 +17,7 @@
     "updatedBy": "autotest-ref",
     "updateTime": "*",
     "businessDate": "@var:ErpB2bEdiDoc@businessDate",
+    "posted": false,
     "orgId": null,
     "error": null,
     "attachmentFileId": null,

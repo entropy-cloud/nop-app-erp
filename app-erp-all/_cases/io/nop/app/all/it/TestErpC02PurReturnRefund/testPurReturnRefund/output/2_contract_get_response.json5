@@ -27,7 +27,8 @@
     "createTime": "*",
     "updatedBy": "autotest-ref",
     "updateTime": "*",
-    "businessDate": "@var:ErpCtContract@businessDate"
+    "businessDate": "@var:ErpCtContract@businessDate",
+    "posted": false
   },
   "status": 0
 }

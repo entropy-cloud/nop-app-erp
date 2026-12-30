@@ -23,6 +23,7 @@
     "createTime": "*",
     "updatedBy": "autotest-ref",
     "updateTime": "*",
+    "posted": false,
     "remark": "C15 商机转化报价单",
     "approvedBy": null,
     "approvedAt": null

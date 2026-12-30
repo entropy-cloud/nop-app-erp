@@ -17,6 +17,7 @@
     "updatedBy": "autotest-ref",
     "updateTime": "*",
     "businessDate": "@var:ErpB2bAsn@businessDate",
+    "posted": false,
     "sourceEdiDocId": null,
     "estimatedArrivalDate": null,
     "remark": null

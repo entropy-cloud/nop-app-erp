@@ -19,7 +19,8 @@
     "createTime": "*",
     "updatedBy": "autotest-ref",
     "updateTime": "*",
-    "businessDate": "@var:ErpPurReceive@businessDate"
+    "businessDate": "@var:ErpPurReceive@businessDate",
+    "posted": false
   },
   "status": 0
 }

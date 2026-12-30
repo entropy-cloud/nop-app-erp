@@ -27,7 +27,8 @@
     "createTime": "*",
     "updatedBy": "autotest-ref",
     "updateTime": "*",
-    "businessDate": "@var:ErpFinArApItem@businessDate"
+    "businessDate": "@var:ErpFinArApItem@businessDate",
+    "posted": false
   },
   "status": 0
 }

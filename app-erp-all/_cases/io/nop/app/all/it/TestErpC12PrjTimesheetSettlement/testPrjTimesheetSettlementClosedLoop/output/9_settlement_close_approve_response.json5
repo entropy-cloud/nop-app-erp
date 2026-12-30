@@ -22,7 +22,7 @@
     "assetCardId": "101100",
     "settlementVoucherCode": null,
     "docStatus": "APPROVED",
-    "docStatus_label": null,
+    "docStatus_label": "APPROVED-已审批",
     "approveStatus": "APPROVED",
     "approveStatus_label": "APPROVED-已通过",
     "approvedBy": "autotest",

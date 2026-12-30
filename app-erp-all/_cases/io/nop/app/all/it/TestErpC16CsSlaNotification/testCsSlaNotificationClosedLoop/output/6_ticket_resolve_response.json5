@@ -39,7 +39,8 @@
     "businessDate": "@var:ErpCsTicket@businessDate",
     "lastEscalationLevel": null,
     "escalationCount": null,
-    "lastEscalationAt": null
+    "lastEscalationAt": null,
+    "posted": false
   },
   "status": 0
 }
