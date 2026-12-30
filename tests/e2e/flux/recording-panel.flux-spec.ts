@@ -57,14 +57,16 @@ test.describe('R3.1 recording panel entry (plan 2719)', () => {
     expect(sessionId.length).toBeGreaterThan(0);
 
     // 真实用户交互：业务页面导航（页面自身发起网络请求 → 四头注入 → 服务端条目）
-    await page.goto('/#/dashboards');
-    await page.waitForTimeout(1500);
+    // 真实业务页面（非 mock fallback）：资产台账列表页——页面发起真实 GraphQL 查询
+    await page.goto('/#/ErpAstAsset-main');
+    await page.waitForTimeout(3000);
 
     // 真实页面控件：停止录制
     const stop = page.getByTestId('recording-stop');
     await expect(stop).toBeVisible({ timeout: 15_000 });
     await stop.click();
-    await page.waitForTimeout(800);
+    // 等待条目上传 settle（避免 export 与 in-flight record.entries 竞争）
+    await page.waitForTimeout(3000);
 
     // 真实页面控件：导出 bundle（四件套：recordingSessionId/Bundle 路径/manifest/traceId 索引）
     const exportBtn = page.getByTestId('recording-export');
@@ -80,17 +82,23 @@ test.describe('R3.1 recording panel entry (plan 2719)', () => {
       if (actionResult.ok !== null) break;
     }
 
+    const corr = await page.evaluate(
+      "(function(){ var w=window.__NOP_REQUEST_CORRELATION__; return { installed: !!(w&&w.isInstalled&&w.isInstalled()), records: w?w.getRecords().length:-1 }; })()",
+    );
+    console.log('[r31] correlation=' + JSON.stringify(corr));
+
     // 产物：controller API + recordingSessionId
     const artifacts = await page.evaluate(
       "(function(){ var api=window.__NOP_DEBUGGER_API__; return { hasApi: !!api, controllerId: api && api.controllerId, overview: api && api.getOverview && api.getOverview() }; })()",
     );
     expect(artifacts.hasApi).toBe(true);
-    for (let i = 0; i < 20 && !actionResult.text.startsWith('export'); i++) {
+    for (let i = 0; i < 80 && !actionResult.text.startsWith('export'); i++) {
       await page.waitForTimeout(500);
       actionResult = await page.evaluate(
         "(function(){ var d=document.querySelector('[data-testid=recording-action-result]'); return { ok: d?d.getAttribute('data-ok'):null, text: d?d.textContent:'' }; })()",
       );
     }
+    console.log('[r31] action=' + JSON.stringify(actionResult));
     if (actionResult.ok !== 'true' || !actionResult.text.includes('bundleDir')) {
       throw new Error('EXPORT-RESULT-UNEXPECTED ' + JSON.stringify(actionResult));
     }
