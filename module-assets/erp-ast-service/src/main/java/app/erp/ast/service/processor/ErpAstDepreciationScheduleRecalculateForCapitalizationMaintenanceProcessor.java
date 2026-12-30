@@ -55,6 +55,13 @@ public class ErpAstDepreciationScheduleRecalculateForCapitalizationMaintenancePr
         for (ErpAstDepreciationSchedule s : scheduleDao.findAllByQuery(pendingQ)) {
             scheduleDao.deleteEntity(s);
         }
+        // WI21（plan 2026-12-30-0800 桶 4 升级项）：delete 与后续 insert 同处一个 ORM flush，
+        // UK_AST_DEPRECIATION_ASSET_PERIOD 执法后 insert SQL 先于 delete 执行，同 (asset,period)
+        // 撞唯一键 → post/reverse 返回 -1。此处 flushSession 强制 delete 先落库，再插入新 PENDING 行。
+        scheduleDao.flushSession();
+        // WI21 补强：清空 session 实体缓存，避免已删除的 PENDING 行在后续 commit-flush 中
+        // 被残余队列再次处理（UPDATE/复活），保证 delete→insert 的最终状态确定。
+        scheduleDao.clearEntitySessionCache();
 
         int regenerated = 0;
         if (remainingMonths > 0) {
