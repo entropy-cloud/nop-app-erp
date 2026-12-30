@@ -40,7 +40,7 @@ const ISSUES_DIR = 'docs/registries/issues';
 const DOC_REGISTRY = 'docs/context/doc-registry.yaml';
 const RUN_REGISTRY = 'docs/testing/e2e-runs/registry.yaml';
 const ANNOTATIONS_DIR = 'docs/annotations';
-const TEST_INDEX = 'docs/testing/test-index.json';
+const TEST_INDEX = 'docs/generated/test-index.json';
 const OUTPUT_DIR = 'docs/generated/knowledge-export';
 
 export const SCHEMA_VERSION = 'knowledge-export/v1';
@@ -204,7 +204,7 @@ function sortLinks(links) {
 function payloadFields(family, row) {
   if (family === 'FEAT') return { title: row.title ?? null, status: row.status ?? null, acceptance: row.acceptance ?? null };
   if (family === 'TC') return { features: row.features ?? [], type: row.type ?? null, automation: row.automation ?? null, owner: row.owner ?? null, issue: row.issue ?? [], status: row.status ?? null };
-  if (family === 'ISSUE') return { kind: row.kind ?? null, status: row.status ?? null, severity: row.severity ?? null, owner: row.owner ?? null, affectedFeatures: row.affectedFeatures ?? [], foundBy: row.foundBy ?? null };
+  if (family === 'ISSUE') return { kind: row.kind ?? null, status: row.status ?? null, severity: row.severity ?? null, owner: row.owner ?? null, affectedFeatures: row.affectedFeatures ?? [], foundBy: row.foundBy ?? null, regression: row.regression ?? null, resolution: row.resolution ?? null };
   if (family === 'RUN') return { commit: row.commit ?? null, startedAt: row.startedAt ?? null, status: row.status ?? null, reportPath: row.reportPath ?? null, summary: row.summary ?? null };
   if (family === 'ANN') return { kind: row.kind ?? null, content: row.content ?? null, source: row.source ?? null, provenance: row.provenance ?? null, review: row.review ?? null };
   if (family === 'DOC') return { path: row.path ?? null, status: row.status ?? null, owner: row.owner ?? null, features: row.features ?? [] };
