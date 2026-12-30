@@ -140,5 +140,60 @@ runs:
       failed: 6
       skipped: 0
       mode: unit-run
+  - id: RUN-20261230T010008Z-unit
+    commit: 6f72f1d76e433a89458ade77d83d315144fa35ff
+    startedAt: '2026-12-30T01:01:35.684Z'
+    status: recorded
+    reportPath: docs/testing/e2e-runs/RUN-20261230T010008Z-unit/results.json
+    summary:
+      total: 96
+      passed: 96
+      failed: 0
+      skipped: 0
+      mode: unit-run
+  - id: RUN-20261230T010139Z-unit
+    commit: 294b2a91966e19ecc9511dfb463233ce3a7e9117
+    startedAt: '2026-12-30T01:05:02.003Z'
+    status: recorded
+    reportPath: docs/testing/e2e-runs/RUN-20261230T010139Z-unit/results.json
+    summary:
+      total: 195
+      passed: 195
+      failed: 0
+      skipped: 0
+      mode: unit-run
+  - id: RUN-20261230T010506Z-unit
+    commit: be4f325cbf766116753b405e8ae5542350789ac7
+    startedAt: '2026-12-30T01:06:45.289Z'
+    status: recorded
+    reportPath: docs/testing/e2e-runs/RUN-20261230T010506Z-unit/results.json
+    summary:
+      total: 107
+      passed: 107
+      failed: 0
+      skipped: 0
+      mode: unit-run
+  - id: RUN-20261230T010649Z-unit
+    commit: be4f325cbf766116753b405e8ae5542350789ac7
+    startedAt: '2026-12-30T01:07:39.830Z'
+    status: recorded
+    reportPath: docs/testing/e2e-runs/RUN-20261230T010649Z-unit/results.json
+    summary:
+      total: 68
+      passed: 68
+      failed: 0
+      skipped: 0
+      mode: unit-run
+  - id: RUN-20261230T012642Z-unit
+    commit: 05b6a8047323e0290d5dd5576dd55b79556c6d0b
+    startedAt: '2026-12-30T01:36:41.374Z'
+    status: recorded
+    reportPath: docs/testing/e2e-runs/RUN-20261230T012642Z-unit/results.json
+    summary:
+      total: 3
+      passed: 2
+      failed: 1
+      skipped: 0
+      mode: unit-run
 tombstones: []
 aliases: []

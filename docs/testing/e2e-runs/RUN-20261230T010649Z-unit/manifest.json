@@ -1,0 +1,32 @@
+{
+  "runId": "RUN-20261230T010649Z-unit",
+  "startedAt": "2026-12-30T01:07:39.830Z",
+  "commit": "be4f325cbf766116753b405e8ae5542350789ac7",
+  "dirty": 562,
+  "baseUrl": null,
+  "toolVersions": {
+    "mvn": "Apache Maven 3.9.12 (848fbb4bf2d427b72bdb2471c22fced7ebd9a7a1)",
+    "java": "",
+    "node": "v25.3.0"
+  },
+  "specMap": [],
+  "unregistered": [],
+  "artifacts": {
+    "results.json": {
+      "sha256": "5705c7c186dc3bee364c3212109abc9914b6b2ecee031a02768c5f4f13cdafd7"
+    },
+    "junit.xml": {
+      "sha256": "446efc10de2d6f029e222e8df79db8b77aa3fa6f922af50644cf1265306b5dd1"
+    }
+  },
+  "shard": "module-logistics/erp-log-service",
+  "retry": null,
+  "artifactHashes": {
+    "results.json": {
+      "sha256": "5705c7c186dc3bee364c3212109abc9914b6b2ecee031a02768c5f4f13cdafd7"
+    },
+    "junit.xml": {
+      "sha256": "446efc10de2d6f029e222e8df79db8b77aa3fa6f922af50644cf1265306b5dd1"
+    }
+  }
+}

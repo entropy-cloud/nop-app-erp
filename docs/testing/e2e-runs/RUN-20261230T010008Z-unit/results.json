@@ -1,0 +1,581 @@
+{
+  "tcResults": [
+    {
+      "tc": "TC-APS-0008",
+      "className": "app.erp.aps.service.TestErpApsAlternativeRouting",
+      "test": "testManualOverrideRejectsDisabledOrMissingRouting",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-APS-0008",
+      "className": "app.erp.aps.service.TestErpApsAlternativeRouting",
+      "test": "testAllRoutingsUnavailableMarksUnschedulableAndSelfHeals",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-APS-0008",
+      "className": "app.erp.aps.service.TestErpApsAlternativeRouting",
+      "test": "testFallbackDisabledKeepsUnschedulable",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-APS-0008",
+      "className": "app.erp.aps.service.TestErpApsAlternativeRouting",
+      "test": "testNoRoutingConfigKeepsLegacyBehavior",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-APS-0008",
+      "className": "app.erp.aps.service.TestErpApsAlternativeRouting",
+      "test": "testBatchConstraintFiltersPrimary",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-APS-0008",
+      "className": "app.erp.aps.service.TestErpApsAlternativeRouting",
+      "test": "testManualOverrideWinsAndSurvivesReschedule",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-APS-0008",
+      "className": "app.erp.aps.service.TestErpApsAlternativeRouting",
+      "test": "testPrimaryAvailableSelectsPrimary",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-APS-0008",
+      "className": "app.erp.aps.service.TestErpApsAlternativeRouting",
+      "test": "testPrimaryOverloadedFallsBackWithTimeDeltas",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-APS-0009",
+      "className": "app.erp.aps.service.TestErpApsAutoDispatch",
+      "test": "testJobCronEmptySkipsAndFullJobPathDispatches",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-APS-0009",
+      "className": "app.erp.aps.service.TestErpApsAutoDispatch",
+      "test": "testGlobalSwitchOffSkipsScan",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-APS-0009",
+      "className": "app.erp.aps.service.TestErpApsAutoDispatch",
+      "test": "testAllConditionsPassDispatchesWithFullLog",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-APS-0009",
+      "className": "app.erp.aps.service.TestErpApsAutoDispatch",
+      "test": "testHoldAndUnholdTransitionsWithLogs",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-APS-0009",
+      "className": "app.erp.aps.service.TestErpApsAutoDispatch",
+      "test": "testRuleSkipsDisabledHoldUntilAndOutsideHours",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-APS-0009",
+      "className": "app.erp.aps.service.TestErpApsAutoDispatch",
+      "test": "testConcurrentDoubleDispatchRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-APS-0009",
+      "className": "app.erp.aps.service.TestErpApsAutoDispatch",
+      "test": "testNoBomRequirementPassesAsNull",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-APS-0009",
+      "className": "app.erp.aps.service.TestErpApsAutoDispatch",
+      "test": "testEligibleFiltersWindowPriorityConcurrencyAndHold",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-APS-0009",
+      "className": "app.erp.aps.service.TestErpApsAutoDispatch",
+      "test": "testManualDispatchSkipsChecksAndRequiresNote",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-APS-0009",
+      "className": "app.erp.aps.service.TestErpApsAutoDispatch",
+      "test": "testMaterialShortageHoldsAndNotifies",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-APS-0010",
+      "className": "app.erp.aps.service.TestErpApsBatchScheduleIsolation",
+      "test": "testRowFailureDoesNotBlockOtherRows",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-APS-0011",
+      "className": "app.erp.aps.service.TestErpApsCapacityReservation",
+      "test": "testReservationsReleasedOnRushOrderRevert",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-APS-0011",
+      "className": "app.erp.aps.service.TestErpApsCapacityReservation",
+      "test": "testForwardScheduleAcquiresReservation",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-APS-0011",
+      "className": "app.erp.aps.service.TestErpApsCapacityReservation",
+      "test": "testNullEarliestOpsScheduledUnderHorizon",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-APS-0011",
+      "className": "app.erp.aps.service.TestErpApsCapacityReservation",
+      "test": "testIncrementalRunDoesNotConflictWithPlannedOps",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-APS-0011",
+      "className": "app.erp.aps.service.TestErpApsCapacityReservation",
+      "test": "testConcurrentScheduleForwardSharedWorkcenterThrowsCapacityConflict",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-APS-0012",
+      "className": "app.erp.aps.service.TestErpApsCrossDomainIntegration",
+      "test": "testLoadSourceProviderFiltersByWorkOrderId",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-APS-0012",
+      "className": "app.erp.aps.service.TestErpApsCrossDomainIntegration",
+      "test": "testLoadSourceProviderReturnsScheduledSlots",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-APS-0012",
+      "className": "app.erp.aps.service.TestErpApsCrossDomainIntegration",
+      "test": "testLoadSourceProviderExcludesNonPlannedOps",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-APS-0013",
+      "className": "app.erp.aps.service.TestErpApsDemandPlanning",
+      "test": "testAtpAvailableWhenStockSufficient",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-APS-0013",
+      "className": "app.erp.aps.service.TestErpApsDemandPlanning",
+      "test": "testEarliestCompletionDateReturnsNotNull",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-APS-0013",
+      "className": "app.erp.aps.service.TestErpApsDemandPlanning",
+      "test": "testAtpUnavailableWhenStockInsufficient",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-APS-0014",
+      "className": "app.erp.aps.service.TestErpApsOperationOrderCrudSmoke",
+      "test": "testQueryHead",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-APS-0014",
+      "className": "app.erp.aps.service.TestErpApsOperationOrderCrudSmoke",
+      "test": "testUpdateHead",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-APS-0014",
+      "className": "app.erp.aps.service.TestErpApsOperationOrderCrudSmoke",
+      "test": "testLineRelation",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-APS-0014",
+      "className": "app.erp.aps.service.TestErpApsOperationOrderCrudSmoke",
+      "test": "testCreateHead",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-APS-0014",
+      "className": "app.erp.aps.service.TestErpApsOperationOrderCrudSmoke",
+      "test": "testDeleteHead",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-APS-0015",
+      "className": "app.erp.aps.service.TestErpApsOperationOrderStateGuards",
+      "test": "testCancelFromDraftSucceeds",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-APS-0015",
+      "className": "app.erp.aps.service.TestErpApsOperationOrderStateGuards",
+      "test": "testCompleteFromFinishedFails",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-APS-0015",
+      "className": "app.erp.aps.service.TestErpApsOperationOrderStateGuards",
+      "test": "testCancelFromPlannedSucceeds",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-APS-0015",
+      "className": "app.erp.aps.service.TestErpApsOperationOrderStateGuards",
+      "test": "testCompleteFromInProgressSucceeds",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-APS-0015",
+      "className": "app.erp.aps.service.TestErpApsOperationOrderStateGuards",
+      "test": "testCancelFromCancelledFails",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-APS-0015",
+      "className": "app.erp.aps.service.TestErpApsOperationOrderStateGuards",
+      "test": "testStartFromCancelledFails",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-APS-0015",
+      "className": "app.erp.aps.service.TestErpApsOperationOrderStateGuards",
+      "test": "testCancelFromInProgressSucceeds",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-APS-0015",
+      "className": "app.erp.aps.service.TestErpApsOperationOrderStateGuards",
+      "test": "testStartFromPlannedSucceeds",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-APS-0015",
+      "className": "app.erp.aps.service.TestErpApsOperationOrderStateGuards",
+      "test": "testCompleteFromPlannedFails",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-APS-0015",
+      "className": "app.erp.aps.service.TestErpApsOperationOrderStateGuards",
+      "test": "testStartFromFinishedFails",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-APS-0015",
+      "className": "app.erp.aps.service.TestErpApsOperationOrderStateGuards",
+      "test": "testCancelFromFinishedFails",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-APS-0016",
+      "className": "app.erp.aps.service.TestErpApsPublicActionCoverage",
+      "test": "testSimulateScheduleEmptyForUnknownMaterial",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-APS-0016",
+      "className": "app.erp.aps.service.TestErpApsPublicActionCoverage",
+      "test": "testUpdateScheduleRejectsUnknownOrder",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-APS-0016",
+      "className": "app.erp.aps.service.TestErpApsPublicActionCoverage",
+      "test": "testBatchScheduleForwardRowFailureIsolated",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-APS-0016",
+      "className": "app.erp.aps.service.TestErpApsPublicActionCoverage",
+      "test": "testBatchScheduleForwardEmptyBatchIsNoop",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-APS-0016",
+      "className": "app.erp.aps.service.TestErpApsPublicActionCoverage",
+      "test": "testFindGanttDataIncludesSeededOrder",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-APS-0016",
+      "className": "app.erp.aps.service.TestErpApsPublicActionCoverage",
+      "test": "testUpdateScheduleUpdatesPlannedWindow",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-APS-0017",
+      "className": "app.erp.aps.service.TestErpApsScheduleManagement",
+      "test": "testArchiveFromPublishedSucceeds",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-APS-0017",
+      "className": "app.erp.aps.service.TestErpApsScheduleManagement",
+      "test": "testArchiveFromDraftSucceeds",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-APS-0017",
+      "className": "app.erp.aps.service.TestErpApsScheduleManagement",
+      "test": "testPublishNonDraftFails",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-APS-0017",
+      "className": "app.erp.aps.service.TestErpApsScheduleManagement",
+      "test": "testPublishDraftSucceeds",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-APS-0017",
+      "className": "app.erp.aps.service.TestErpApsScheduleManagement",
+      "test": "testArchiveAlreadyArchivedIsIdempotent",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-APS-0018",
+      "className": "app.erp.aps.service.TestErpApsSchedulingEngine",
+      "test": "testScheduleStateMachine",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-APS-0018",
+      "className": "app.erp.aps.service.TestErpApsSchedulingEngine",
+      "test": "testInsertRushOrderRejectsInProgress",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-APS-0018",
+      "className": "app.erp.aps.service.TestErpApsSchedulingEngine",
+      "test": "testInsertRushOrderRejectsCancelledRush",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-APS-0018",
+      "className": "app.erp.aps.service.TestErpApsSchedulingEngine",
+      "test": "testForwardScheduleSequenceMaintenanceCapacity",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-APS-0018",
+      "className": "app.erp.aps.service.TestErpApsSchedulingEngine",
+      "test": "testInsertRushOrderRejectsTerminalRush",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-APS-0018",
+      "className": "app.erp.aps.service.TestErpApsSchedulingEngine",
+      "test": "testInsertRushOrderRevertsLowerPriorityOnly",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-APS-0018",
+      "className": "app.erp.aps.service.TestErpApsSchedulingEngine",
+      "test": "testCheckFeasibilityDoesNotPersistShadow",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-APS-0018",
+      "className": "app.erp.aps.service.TestErpApsSchedulingEngine",
+      "test": "testBackwardScheduleDeadlineReachable",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-APS-0019",
+      "className": "app.erp.aps.service.TestErpApsSchedulingToc",
+      "test": "testForwardThroughSolverPathUnchanged",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-APS-0019",
+      "className": "app.erp.aps.service.TestErpApsSchedulingToc",
+      "test": "testSolverResolutionDefaultsToGreedyAndFallsBack",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-APS-0019",
+      "className": "app.erp.aps.service.TestErpApsSchedulingToc",
+      "test": "testScheduleTocBottleneckFirstAndPullBackward",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-APS-0019",
+      "className": "app.erp.aps.service.TestErpApsSchedulingToc",
+      "test": "testBottleneckDetectorPlannedWindowBounds",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-APS-0019",
+      "className": "app.erp.aps.service.TestErpApsSchedulingToc",
+      "test": "testTocBottleneckThresholdEqualityBoundary",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-APS-0019",
+      "className": "app.erp.aps.service.TestErpApsSchedulingToc",
+      "test": "testBottleneckDetectorDerivesLoadRates",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-APS-0020",
+      "className": "app.erp.aps.service.TestErpApsWorkOrderToOperationOrder",
+      "test": "testScanReleasedOnlyAndIdempotentAcrossRuns",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-APS-0020",
+      "className": "app.erp.aps.service.TestErpApsWorkOrderToOperationOrder",
+      "test": "testWorkcenterMissingRejectsOperationAndNotifies",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-APS-0020",
+      "className": "app.erp.aps.service.TestErpApsWorkOrderToOperationOrder",
+      "test": "testIdempotentReTriggerCreatesNoDuplicates",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-APS-0020",
+      "className": "app.erp.aps.service.TestErpApsWorkOrderToOperationOrder",
+      "test": "testMissingRoutingSkipsAndNotifies",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-APS-0020",
+      "className": "app.erp.aps.service.TestErpApsWorkOrderToOperationOrder",
+      "test": "testBatchCreateInheritsFieldsAndComputesTotalDuration",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-APS-0020",
+      "className": "app.erp.aps.service.TestErpApsWorkOrderToOperationOrder",
+      "test": "testSequenceFollowsRoutingLineNo",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-APS-0020",
+      "className": "app.erp.aps.service.TestErpApsWorkOrderToOperationOrder",
+      "test": "testScheduledOpsAppearInCrpLoadSource",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-APS-0021",
+      "className": "app.erp.aps.service.processor.TestErpApsHorizonConstraintLoad",
+      "test": "testSingleSideHorizonFiltersHistoricalConstraints",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-APS-0021",
+      "className": "app.erp.aps.service.processor.TestErpApsHorizonConstraintLoad",
+      "test": "testDualSideHorizonKeepsOverlapSemantics",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-APS-0022",
+      "className": "app.erp.aps.service.statemachine.TestErpApsOperationOrderStateMachineBaselineIoC",
+      "test": "testBaselineBeanResolvedFromRealContainer",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-APS-0022",
+      "className": "app.erp.aps.service.statemachine.TestErpApsOperationOrderStateMachineBaselineIoC",
+      "test": "testBaselineCancelAllowsThreeSources",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-APS-0022",
+      "className": "app.erp.aps.service.statemachine.TestErpApsOperationOrderStateMachineBaselineIoC",
+      "test": "testBaselineOtherActionsMatchMatrix",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-APS-0023",
+      "className": "app.erp.aps.service.statemachine.TestErpApsOperationOrderStateMachineDeltaOverride",
+      "test": "testDeltaOverriddenEdgeDiffersFromBaseline",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-APS-0023",
+      "className": "app.erp.aps.service.statemachine.TestErpApsOperationOrderStateMachineDeltaOverride",
+      "test": "testNonOverriddenActionsInheritBaseline",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-APS-0023",
+      "className": "app.erp.aps.service.statemachine.TestErpApsOperationOrderStateMachineDeltaOverride",
+      "test": "testDeltaBeanResolvedFromRealContainer",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-APS-0024",
+      "className": "app.erp.aps.service.statemachine.TestErpApsOperationOrderStateMachineMatrix",
+      "test": "testReachabilityFromDraftCoversAllStatuses",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-APS-0024",
+      "className": "app.erp.aps.service.statemachine.TestErpApsOperationOrderStateMachineMatrix",
+      "test": "testNoDuplicateOrConflictingEdges",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-APS-0024",
+      "className": "app.erp.aps.service.statemachine.TestErpApsOperationOrderStateMachineMatrix",
+      "test": "testTargetStatusMethods",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-APS-0024",
+      "className": "app.erp.aps.service.statemachine.TestErpApsOperationOrderStateMachineMatrix",
+      "test": "testExplicitActionGuards",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-APS-0024",
+      "className": "app.erp.aps.service.statemachine.TestErpApsOperationOrderStateMachineMatrix",
+      "test": "testTerminalAndInitialSets",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-APS-0024",
+      "className": "app.erp.aps.service.statemachine.TestErpApsOperationOrderStateMachineMatrix",
+      "test": "testTransitionsMetadataConsistentWithExplicitMethods",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-APS-0024",
+      "className": "app.erp.aps.service.statemachine.TestErpApsOperationOrderStateMachineMatrix",
+      "test": "testTerminalStatusesHaveNoOutgoingEdges",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-APS-0024",
+      "className": "app.erp.aps.service.statemachine.TestErpApsOperationOrderStateMachineMatrix",
+      "test": "testCancelRejectsAllTerminalStatuses",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-APS-0024",
+      "className": "app.erp.aps.service.statemachine.TestErpApsOperationOrderStateMachineMatrix",
+      "test": "testCancelLegalForThreeSourcesAndIllegalForTerminals",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-APS-0025",
+      "className": "app.erp.aps.service.statemachine.TestErpStateMachineGuardTable",
+      "test": "generateGuardTable",
+      "status": "passed"
+    }
+  ],
+  "unmapped": []
+}

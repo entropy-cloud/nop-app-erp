@@ -9,6 +9,8 @@
 //   node tools/unit-run.mjs --tests <Class[,Class...]>   # mvn test -pl app-erp-all -Dtest=…
 //   node tools/unit-run.mjs --all                        # mvn test -pl app-erp-all（全量）
 //   node tools/unit-run.mjs --modules <m1[,m2...]>       # mvn test -pl <模块路径清单>（逐模块聚合单 RUN）
+//   node tools/unit-run.mjs --modules … --profiles perf  # 追加 -P <profiles>（perf 组被 pom excludedGroups 硬排除，仅 -Pperf 可激活）
+//   node tools/unit-run.mjs … --mvn-arg <arg>            # 透传任意额外 mvn 参数（可重复，按序追加）
 //   node tools/unit-run.mjs --tests … --dry-run          # 组装 + manifest 预览，不落盘不执行
 //
 // --modules 语义：模块路径形如 module-notify/erp-notify-service（连字符开放），逗号清单直通
@@ -176,9 +178,13 @@ export function readSurefireReports(dirAbs, { notBeforeMs = 0 } = {}) {
 // system-out/system-err 大块剥离（全量运行可达 GB 级，超 V8 单串上限；testcase/结果属性保留）。
 export function transposeJunit(reports) {
   const bodies = reports.map((r) => {
-    const text = readFileSync(path.join(r.dirAbs, r.fileName), 'utf8');
+    // 先剥 system-out/system-err 再抽 testsuite 体：perf 类单文件可达数百 MB（几乎全是 stdout 噪声），
+    // 逆序处理可避免对超大串做非定界正则捕获（V8 单串/正则回溯上限实证崩溃 2026-12-30 RUN-…-perf）。
+    const text = readFileSync(path.join(r.dirAbs, r.fileName), 'utf8')
+      .replace(/<system-out\b[\s\S]*?<\/system-out>/g, '<system-out/>')
+      .replace(/<system-err\b[\s\S]*?<\/system-err>/g, '<system-err/>');
     const m = /(<testsuite\b[\s\S]*<\/testsuite>|<testsuite\b[^>]*\/>)/.exec(text);
-    return m ? m[1].replace(/<system-out\b[\s\S]*?<\/system-out>/g, '<system-out/>').replace(/<system-err\b[\s\S]*?<\/system-err>/g, '<system-err/>') : '';
+    return m ? m[1] : '';
   });
   return `<?xml version="1.0" encoding="UTF-8"?>\n<testsuites>\n${bodies.join('\n')}\n</testsuites>\n`;
 }
@@ -278,18 +284,33 @@ function usage() {
   console.error(`Usage:
   node tools/unit-run.mjs --tests <Class[,Class...]> [--dry-run]
   node tools/unit-run.mjs --all [--dry-run]
-  node tools/unit-run.mjs --modules <module/path[,module/path...]> [--dry-run]`);
+  node tools/unit-run.mjs --modules <module/path[,module/path...]> [--dry-run]
+  可选：--profiles <p[,p...]>（追加 -P <profiles>）；--mvn-arg <arg>（额外 mvn 参数，可重复）`);
 }
 
 function parseArgs(argv) {
-  const out = { tests: null, all: false, modules: null, dryRun: false };
+  const out = { tests: null, all: false, modules: null, profiles: null, mvnArgsExtra: [], dryRun: false };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === '--tests') out.tests = argv[++i];
     else if (a === '--all') out.all = true;
     else if (a === '--modules') out.modules = argv[++i];
+    else if (a === '--profiles') out.profiles = argv[++i];
+    else if (a === '--mvn-arg') {
+      const v = argv[++i];
+      if (v === undefined) { console.error('--mvn-arg 需要一个参数值'); usage(); process.exit(2); }
+      out.mvnArgsExtra.push(v);
+    }
     else if (a === '--dry-run') out.dryRun = true;
     else { console.error(`未知参数: ${a}`); usage(); process.exit(2); }
+  }
+  if (out.profiles !== null) {
+    const list = out.profiles.split(',').map((s) => s.trim()).filter(Boolean);
+    if (!list.length) { console.error('--profiles 需要非空 profile 清单'); process.exit(2); }
+    for (const p of list) {
+      if (!/^[A-Za-z0-9_.-]+$/.test(p)) { console.error(`--profiles 非法 profile id: ${p}`); process.exit(2); }
+    }
+    out.profiles = list.join(',');
   }
   if (out.modules !== null) {
     const list = out.modules.split(',').map((s) => s.trim()).filter(Boolean);
@@ -308,6 +329,8 @@ function mvnArgs(opts) {
   const args = ['test', '-pl', MVN_MODULE];
   if (opts.tests) args.push('-Dtest=' + opts.tests.split(',').map((s) => s.trim()).filter(Boolean).join(','));
   if (opts.modules) args[2] = opts.modules.split(',').map((s) => s.trim()).filter(Boolean).join(',');
+  if (opts.profiles) args.push('-P', opts.profiles);
+  if (opts.mvnArgsExtra && opts.mvnArgsExtra.length) args.push(...opts.mvnArgsExtra);
   return args;
 }
 
@@ -347,6 +370,8 @@ async function main() {
     console.log(`run dir（将创建）: ${runDirRel}/`);
     console.log(`command: ${mvnCommandLine}`);
     if (opts.modules) console.log(`modules: ${opts.modules}`);
+    if (opts.profiles) console.log(`profiles: ${opts.profiles}`);
+    if (opts.mvnArgsExtra.length) console.log(`extra mvn args: ${JSON.stringify(opts.mvnArgsExtra)}`);
     console.log(`mapping 来源: ${TEST_INDEX} unitTests（${(testIndex.unitTests || []).length} 条 1:1）`);
     return 0;
   }
@@ -394,7 +419,14 @@ async function main() {
     artifacts,
   });
   // manifest 12 键封闭不变；模块清单记录于 shard 键（subset 语义）
-  if (moduleList) manifest.shard = moduleList.join(',');
+  // --profiles / --mvn-arg 记录于 shard 值内（键集不扩，仍 12 键封闭）
+  {
+    const shardParts = [];
+    if (moduleList) shardParts.push(moduleList.join(','));
+    if (opts.profiles) shardParts.push(`profiles=${opts.profiles}`);
+    if (opts.mvnArgsExtra.length) shardParts.push(`mvnArgs=${JSON.stringify(opts.mvnArgsExtra)}`);
+    if (shardParts.length) manifest.shard = shardParts.join(';');
+  }
   for (const f of MANIFEST_REQUIRED) if (manifest[f] === undefined) { console.error(`[unit-run] manifest 内部错误缺 ${f}`); return 2; }
   if (!runIdRe.test(manifest.runId) || manifest.runId !== runId) { console.error('[unit-run] runId 与 grammar/目录名不一致'); return 2; }
   writeFileSync(path.join(runDirAbs, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n');

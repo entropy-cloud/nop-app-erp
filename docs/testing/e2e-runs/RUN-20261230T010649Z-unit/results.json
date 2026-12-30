@@ -1,0 +1,413 @@
+{
+  "tcResults": [
+    {
+      "tc": "TC-LOG-0005",
+      "className": "app.erp.log.service.TestErpLogCarrierConfigCredentialMasking",
+      "test": "testCredentialsNotExposedViaFindPage",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-LOG-0006",
+      "className": "app.erp.log.service.TestErpLogCarrierGatewayIntegration",
+      "test": "testPollingAdvancesMultipleShipments",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-LOG-0006",
+      "className": "app.erp.log.service.TestErpLogCarrierGatewayIntegration",
+      "test": "testCancelAdvisedShipment",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-LOG-0006",
+      "className": "app.erp.log.service.TestErpLogCarrierGatewayIntegration",
+      "test": "testWebhookInTransitThenDelivered",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-LOG-0007",
+      "className": "app.erp.log.service.TestErpLogDeliveryBooking",
+      "test": "testCapacityFullRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-LOG-0007",
+      "className": "app.erp.log.service.TestErpLogDeliveryBooking",
+      "test": "testBookRejectsInTransitShipment",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-LOG-0007",
+      "className": "app.erp.log.service.TestErpLogDeliveryBooking",
+      "test": "testConcurrentCountGuardRevalidatesLatestValue",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-LOG-0007",
+      "className": "app.erp.log.service.TestErpLogDeliveryBooking",
+      "test": "testReleaseDecrementsWithFloorZero",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-LOG-0007",
+      "className": "app.erp.log.service.TestErpLogDeliveryBooking",
+      "test": "testBookIncrementsCount",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-LOG-0007",
+      "className": "app.erp.log.service.TestErpLogDeliveryBooking",
+      "test": "testMarkMissedFeeAndPriorityScore",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-LOG-0007",
+      "className": "app.erp.log.service.TestErpLogDeliveryBooking",
+      "test": "testShipmentCancelReleasesBooking",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-LOG-0007",
+      "className": "app.erp.log.service.TestErpLogDeliveryBooking",
+      "test": "testDuplicateBookingRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-LOG-0007",
+      "className": "app.erp.log.service.TestErpLogDeliveryBooking",
+      "test": "testExpiredWindowAndWeekdayMismatchRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-LOG-0007",
+      "className": "app.erp.log.service.TestErpLogDeliveryBooking",
+      "test": "testShipmentDeliveredReleasesBooking",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-LOG-0008",
+      "className": "app.erp.log.service.TestErpLogDraftEscalationJob",
+      "test": "testCronEmptySkipsScan",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-LOG-0008",
+      "className": "app.erp.log.service.TestErpLogDraftEscalationJob",
+      "test": "testSingleFailureIsolated",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-LOG-0008",
+      "className": "app.erp.log.service.TestErpLogDraftEscalationJob",
+      "test": "testConfigKeysBinding",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-LOG-0008",
+      "className": "app.erp.log.service.TestErpLogDraftEscalationJob",
+      "test": "testNoActiveTemplateSilentSkip",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-LOG-0008",
+      "className": "app.erp.log.service.TestErpLogDraftEscalationJob",
+      "test": "testOverThresholdDraftEscalatesToCreator",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-LOG-0008",
+      "className": "app.erp.log.service.TestErpLogDraftEscalationJob",
+      "test": "testNotOverThresholdUntouched",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-LOG-0009",
+      "className": "app.erp.log.service.TestErpLogFreightPosting",
+      "test": "testSalesFreightPostedAndSettled",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-LOG-0009",
+      "className": "app.erp.log.service.TestErpLogFreightPosting",
+      "test": "testPurchaseReceiptNoVoucher",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-LOG-0009",
+      "className": "app.erp.log.service.TestErpLogFreightPosting",
+      "test": "testDuplicateDeliveredIdempotentThrows",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-LOG-0009",
+      "className": "app.erp.log.service.TestErpLogFreightPosting",
+      "test": "testDuplicateShipmentSameRelatedBillSecondRejectedSingleVoucher",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-LOG-0010",
+      "className": "app.erp.log.service.TestErpLogPath2LandedCost",
+      "test": "testPath2IdempotentRejectsDuplicateDelivered",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-LOG-0010",
+      "className": "app.erp.log.service.TestErpLogPath2LandedCost",
+      "test": "testPath2AutoCreateLandedCost",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-LOG-0010",
+      "className": "app.erp.log.service.TestErpLogPath2LandedCost",
+      "test": "testPath2SkipWhenFreightAmountNull",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-LOG-0011",
+      "className": "app.erp.log.service.TestErpLogShipmentCrudSmoke",
+      "test": "testQueryHead",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-LOG-0011",
+      "className": "app.erp.log.service.TestErpLogShipmentCrudSmoke",
+      "test": "testUpdateHead",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-LOG-0011",
+      "className": "app.erp.log.service.TestErpLogShipmentCrudSmoke",
+      "test": "testLineRelation",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-LOG-0011",
+      "className": "app.erp.log.service.TestErpLogShipmentCrudSmoke",
+      "test": "testCreateHead",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-LOG-0011",
+      "className": "app.erp.log.service.TestErpLogShipmentCrudSmoke",
+      "test": "testDeleteHead",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-LOG-0012",
+      "className": "app.erp.log.service.TestErpLogShipmentDuplicateGuard",
+      "test": "testNoRelatedBillNotConstrained",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-LOG-0012",
+      "className": "app.erp.log.service.TestErpLogShipmentDuplicateGuard",
+      "test": "testCancelledShipmentAllowsRecreate",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-LOG-0012",
+      "className": "app.erp.log.service.TestErpLogShipmentDuplicateGuard",
+      "test": "testDuplicateRelatedBillRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-LOG-0012",
+      "className": "app.erp.log.service.TestErpLogShipmentDuplicateGuard",
+      "test": "testDifferentRelatedBillNotBlocked",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-LOG-0013",
+      "className": "app.erp.log.service.TestErpLogShipmentGateway",
+      "test": "testFullStateMachineFlow",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-LOG-0013",
+      "className": "app.erp.log.service.TestErpLogShipmentGateway",
+      "test": "testWebhookIdempotentDuplicate",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-LOG-0013",
+      "className": "app.erp.log.service.TestErpLogShipmentGateway",
+      "test": "testGateway5xxRetryDeadLetter",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-LOG-0013",
+      "className": "app.erp.log.service.TestErpLogShipmentGateway",
+      "test": "testCancelShipment",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-LOG-0013",
+      "className": "app.erp.log.service.TestErpLogShipmentGateway",
+      "test": "testWebhookInvalidSignatureRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-LOG-0013",
+      "className": "app.erp.log.service.TestErpLogShipmentGateway",
+      "test": "testGateway4xxNoRetryDeadLetter",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-LOG-0014",
+      "className": "app.erp.log.service.TestErpLogShipmentPostingEnd",
+      "test": "testPurchaseReceiptFullLifecycleNoFreightVoucher",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-LOG-0014",
+      "className": "app.erp.log.service.TestErpLogShipmentPostingEnd",
+      "test": "testSalesDeliveryFullLifecycleWithFreightVoucher",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-LOG-0015",
+      "className": "app.erp.log.service.TestErpLogShipmentTrackingNoUk",
+      "test": "testDuplicateTrackingNoRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-LOG-0015",
+      "className": "app.erp.log.service.TestErpLogShipmentTrackingNoUk",
+      "test": "testNullTrackingNoNotConstrained",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-LOG-0016",
+      "className": "app.erp.log.service.TestErpLogTrackingPollJob",
+      "test": "testCronEmptySkipsScan",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-LOG-0016",
+      "className": "app.erp.log.service.TestErpLogTrackingPollJob",
+      "test": "testSingleOnDeliveredFailureIsolated",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-LOG-0016",
+      "className": "app.erp.log.service.TestErpLogTrackingPollJob",
+      "test": "testJobAdvancesMultipleShipmentsWithFreightPosting",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-LOG-0017",
+      "className": "app.erp.log.service.processor.TestErpLogSalesDeliveryLinkage",
+      "test": "testRepeatOnDeliveredNoDoubleWriteBack",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-LOG-0017",
+      "className": "app.erp.log.service.processor.TestErpLogSalesDeliveryLinkage",
+      "test": "testSalesSideFailureIsolated",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-LOG-0017",
+      "className": "app.erp.log.service.processor.TestErpLogSalesDeliveryLinkage",
+      "test": "testNonSalesDeliveryZeroWriteBack",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-LOG-0017",
+      "className": "app.erp.log.service.processor.TestErpLogSalesDeliveryLinkage",
+      "test": "testSalesDeliveryWriteBackSuccess",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-LOG-0017",
+      "className": "app.erp.log.service.processor.TestErpLogSalesDeliveryLinkage",
+      "test": "testSalesFacadeThrowIsolatedUnit",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-LOG-0018",
+      "className": "app.erp.log.service.processor.TestLogPostingFaultInjection",
+      "test": "testFreightPostingFailureDispatchesAlert",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-LOG-0019",
+      "className": "app.erp.log.service.statemachine.TestErpLogShipmentStateMachineMatrix",
+      "test": "cancelShipmentAllowsOnlyNonTerminal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-LOG-0019",
+      "className": "app.erp.log.service.statemachine.TestErpLogShipmentStateMachineMatrix",
+      "test": "terminalAndInitialSets",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-LOG-0019",
+      "className": "app.erp.log.service.statemachine.TestErpLogShipmentStateMachineMatrix",
+      "test": "terminalsAreTrueTerminals",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-LOG-0019",
+      "className": "app.erp.log.service.statemachine.TestErpLogShipmentStateMachineMatrix",
+      "test": "reachabilityFromInitial",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-LOG-0019",
+      "className": "app.erp.log.service.statemachine.TestErpLogShipmentStateMachineMatrix",
+      "test": "advanceToDeliveredAllowsOnlyAdvisedDispatchedInTransit",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-LOG-0019",
+      "className": "app.erp.log.service.statemachine.TestErpLogShipmentStateMachineMatrix",
+      "test": "advanceToInTransitAllowsOnlyDispatched",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-LOG-0019",
+      "className": "app.erp.log.service.statemachine.TestErpLogShipmentStateMachineMatrix",
+      "test": "targetStatusMethods",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-LOG-0019",
+      "className": "app.erp.log.service.statemachine.TestErpLogShipmentStateMachineMatrix",
+      "test": "allDictValuesReachable",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-LOG-0019",
+      "className": "app.erp.log.service.statemachine.TestErpLogShipmentStateMachineMatrix",
+      "test": "completeShipmentAllowsOnlyAdvised",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-LOG-0019",
+      "className": "app.erp.log.service.statemachine.TestErpLogShipmentStateMachineMatrix",
+      "test": "transitionsMetadataConsistentWithExplicitMethods",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-LOG-0019",
+      "className": "app.erp.log.service.statemachine.TestErpLogShipmentStateMachineMatrix",
+      "test": "noDuplicateOrConflictingEdges",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-LOG-0019",
+      "className": "app.erp.log.service.statemachine.TestErpLogShipmentStateMachineMatrix",
+      "test": "adviseAllowsOnlyDraft",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-LOG-0020",
+      "className": "app.erp.log.service.statemachine.TestErpStateMachineGuardTable",
+      "test": "generateGuardTable",
+      "status": "passed"
+    }
+  ],
+  "unmapped": []
+}

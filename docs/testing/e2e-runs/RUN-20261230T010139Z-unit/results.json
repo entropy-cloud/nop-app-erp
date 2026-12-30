@@ -1,0 +1,1175 @@
+{
+  "tcResults": [
+    {
+      "tc": "TC-CS-0010",
+      "className": "app.erp.cs.service.TestCannedResponseRenderer",
+      "test": "testParseVarDefsExtractsRequired",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0010",
+      "className": "app.erp.cs.service.TestCannedResponseRenderer",
+      "test": "testNullVariableDefsSkipsRequiredValidation",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0010",
+      "className": "app.erp.cs.service.TestCannedResponseRenderer",
+      "test": "testNoVariableTemplateReturnsAsIs",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0010",
+      "className": "app.erp.cs.service.TestCannedResponseRenderer",
+      "test": "testMalformedJsonVariableDefsDegradesGracefully",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0010",
+      "className": "app.erp.cs.service.TestCannedResponseRenderer",
+      "test": "testSystemVariableReplacement",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0010",
+      "className": "app.erp.cs.service.TestCannedResponseRenderer",
+      "test": "testParseVarDefsHandlesEmptyList",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0010",
+      "className": "app.erp.cs.service.TestCannedResponseRenderer",
+      "test": "testOptionalVarNotPresentNoError",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0010",
+      "className": "app.erp.cs.service.TestCannedResponseRenderer",
+      "test": "testCustomVariableOverridesSystem",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0010",
+      "className": "app.erp.cs.service.TestCannedResponseRenderer",
+      "test": "testRequiredVarMissingThrows",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0011",
+      "className": "app.erp.cs.service.TestErpCsCannedResponseBiz",
+      "test": "testRenderTemplateInactiveRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0011",
+      "className": "app.erp.cs.service.TestErpCsCannedResponseBiz",
+      "test": "testRenderTemplateCustomVarOverride",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0011",
+      "className": "app.erp.cs.service.TestErpCsCannedResponseBiz",
+      "test": "testApplyCannedResponseIncrementsUsageAndWritesAction",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0011",
+      "className": "app.erp.cs.service.TestErpCsCannedResponseBiz",
+      "test": "testSuggestExactMatch",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0011",
+      "className": "app.erp.cs.service.TestErpCsCannedResponseBiz",
+      "test": "testSuggestFallbackToGlobal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0011",
+      "className": "app.erp.cs.service.TestErpCsCannedResponseBiz",
+      "test": "testRenderTemplateSystemVars",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0011",
+      "className": "app.erp.cs.service.TestErpCsCannedResponseBiz",
+      "test": "testSuggestFallbackToTypeMatch",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0012",
+      "className": "app.erp.cs.service.TestErpCsCatalogFulfillmentEngine",
+      "test": "test07CreateChildTicketWithWeakLinks",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0012",
+      "className": "app.erp.cs.service.TestErpCsCatalogFulfillmentEngine",
+      "test": "test10TailUpdateStatusResolvedCombo",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0012",
+      "className": "app.erp.cs.service.TestErpCsCatalogFulfillmentEngine",
+      "test": "test04ApproveRejectTerminal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0012",
+      "className": "app.erp.cs.service.TestErpCsCatalogFulfillmentEngine",
+      "test": "test09AllDoneAdvancesToInProgressWithAutoAssign",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0012",
+      "className": "app.erp.cs.service.TestErpCsCatalogFulfillmentEngine",
+      "test": "test11ManualRetryRecoversChain",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0012",
+      "className": "app.erp.cs.service.TestErpCsCatalogFulfillmentEngine",
+      "test": "test03RequestApprovalThenApproveTrue",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0012",
+      "className": "app.erp.cs.service.TestErpCsCatalogFulfillmentEngine",
+      "test": "test12RetryExceededRejectedAndNotifiesAdmin",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0012",
+      "className": "app.erp.cs.service.TestErpCsCatalogFulfillmentEngine",
+      "test": "test06UpdateStatusLegalIllegalAndMissingConfig",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0012",
+      "className": "app.erp.cs.service.TestErpCsCatalogFulfillmentEngine",
+      "test": "test02AssignTeamRoundRobinRealAssignment",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0012",
+      "className": "app.erp.cs.service.TestErpCsCatalogFulfillmentEngine",
+      "test": "test01MaterializeIdempotent",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0012",
+      "className": "app.erp.cs.service.TestErpCsCatalogFulfillmentEngine",
+      "test": "test08FailurePausesChainAndNotifiesAdmin",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0012",
+      "className": "app.erp.cs.service.TestErpCsCatalogFulfillmentEngine",
+      "test": "test16RpcSmokeRetryAndApprove",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0012",
+      "className": "app.erp.cs.service.TestErpCsCatalogFulfillmentEngine",
+      "test": "test15FindFulfillmentProgressProjection",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0012",
+      "className": "app.erp.cs.service.TestErpCsCatalogFulfillmentEngine",
+      "test": "test13JobAutoRetryAndTimeoutAutoApprove",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0012",
+      "className": "app.erp.cs.service.TestErpCsCatalogFulfillmentEngine",
+      "test": "test14CronEmptySkipsExecution",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0012",
+      "className": "app.erp.cs.service.TestErpCsCatalogFulfillmentEngine",
+      "test": "test05NotifyCustomerDispatched",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0013",
+      "className": "app.erp.cs.service.TestErpCsEntitlement",
+      "test": "testNoEntitlementRejectedWhenDisallow",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0013",
+      "className": "app.erp.cs.service.TestErpCsEntitlement",
+      "test": "testConsumePayPerTicketIncrementsUsed",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0013",
+      "className": "app.erp.cs.service.TestErpCsEntitlement",
+      "test": "testConsumeExpiredRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0013",
+      "className": "app.erp.cs.service.TestErpCsEntitlement",
+      "test": "testConsumeSupportContractDoesNotIncrement",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0013",
+      "className": "app.erp.cs.service.TestErpCsEntitlement",
+      "test": "testConsumeExhaustedRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0013",
+      "className": "app.erp.cs.service.TestErpCsEntitlement",
+      "test": "testDeactivateExpiredEntitlements",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0013",
+      "className": "app.erp.cs.service.TestErpCsEntitlement",
+      "test": "testTicketMatchAndAttachSlaConsumesEntitlement",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0013",
+      "className": "app.erp.cs.service.TestErpCsEntitlement",
+      "test": "testNoEntitlementAllowedByDefault",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0013",
+      "className": "app.erp.cs.service.TestErpCsEntitlement",
+      "test": "testReleaseDecrementsNotBelowZero",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0013",
+      "className": "app.erp.cs.service.TestErpCsEntitlement",
+      "test": "testEntitlementCheckDisabledSkipsConsume",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0013",
+      "className": "app.erp.cs.service.TestErpCsEntitlement",
+      "test": "testScanExpiringEntitlements",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0013",
+      "className": "app.erp.cs.service.TestErpCsEntitlement",
+      "test": "testConsumeWarrantyDoesNotIncrement",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0013",
+      "className": "app.erp.cs.service.TestErpCsEntitlement",
+      "test": "testGetEntitlementUsage",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0014",
+      "className": "app.erp.cs.service.TestErpCsKnowledgeAdoption",
+      "test": "testSuggestConfigOffSkipsNotify",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0014",
+      "className": "app.erp.cs.service.TestErpCsKnowledgeAdoption",
+      "test": "testAdoptWithAutoResolveResolvesTicket",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0014",
+      "className": "app.erp.cs.service.TestErpCsKnowledgeAdoption",
+      "test": "testAdoptWithoutAutoResolveOnlyAudits",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0014",
+      "className": "app.erp.cs.service.TestErpCsKnowledgeAdoption",
+      "test": "testResolveWithAdoptSkipsSuggestNotify",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0014",
+      "className": "app.erp.cs.service.TestErpCsKnowledgeAdoption",
+      "test": "testKnowledgeUsageStatsDerivedCounting",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0014",
+      "className": "app.erp.cs.service.TestErpCsKnowledgeAdoption",
+      "test": "testResolveWithoutAdoptNotifiesSuggestCreate",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0015",
+      "className": "app.erp.cs.service.TestErpCsKnowledgeBaseSearch",
+      "test": "testSearchKnowledgeCategoryFilter",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0015",
+      "className": "app.erp.cs.service.TestErpCsKnowledgeBaseSearch",
+      "test": "testSearchKnowledgeLimitClamping",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0015",
+      "className": "app.erp.cs.service.TestErpCsKnowledgeBaseSearch",
+      "test": "testSearchKnowledgeEmptyKeywordReturnsEmpty",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0015",
+      "className": "app.erp.cs.service.TestErpCsKnowledgeBaseSearch",
+      "test": "testSearchKnowledgeHitsPublishedExcludesUnpublished",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0015",
+      "className": "app.erp.cs.service.TestErpCsKnowledgeBaseSearch",
+      "test": "testSuggestForTicketParsesSubject",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0015",
+      "className": "app.erp.cs.service.TestErpCsKnowledgeBaseSearch",
+      "test": "testAdoptKnowledgeRecordsTicketAction",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0015",
+      "className": "app.erp.cs.service.TestErpCsKnowledgeBaseSearch",
+      "test": "testSuggestForTicketShortSubjectReturnsEmpty",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0016",
+      "className": "app.erp.cs.service.TestErpCsMultiLevelEscalation",
+      "test": "testPolicyDelayHoursOverridesConfigDefault",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0016",
+      "className": "app.erp.cs.service.TestErpCsMultiLevelEscalation",
+      "test": "testLegacyTicketWithExistingEscalateReentersL1",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0016",
+      "className": "app.erp.cs.service.TestErpCsMultiLevelEscalation",
+      "test": "testRepeatUpToCapThenL2ThenL3Capped",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0016",
+      "className": "app.erp.cs.service.TestErpCsMultiLevelEscalation",
+      "test": "testResolvedTicketNotScanned",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0016",
+      "className": "app.erp.cs.service.TestErpCsMultiLevelEscalation",
+      "test": "testFirstOverdueL1PolicyTargetAndInWindowIdempotency",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0016",
+      "className": "app.erp.cs.service.TestErpCsMultiLevelEscalation",
+      "test": "testSecondNullSkipsToL3",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0016",
+      "className": "app.erp.cs.service.TestErpCsMultiLevelEscalation",
+      "test": "testL3ConfigEmptyWarnsAndSkips",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0017",
+      "className": "app.erp.cs.service.TestErpCsQualityEscalation",
+      "test": "testRetryJobSkipsWhenCronEmpty",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0017",
+      "className": "app.erp.cs.service.TestErpCsQualityEscalation",
+      "test": "testRetryJobFixesPendingAction",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0017",
+      "className": "app.erp.cs.service.TestErpCsQualityEscalation",
+      "test": "testEscalateToQualityRejectsMissingParams",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0017",
+      "className": "app.erp.cs.service.TestErpCsQualityEscalation",
+      "test": "testRetryJobSkipsWhenRetryExceeded",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0017",
+      "className": "app.erp.cs.service.TestErpCsQualityEscalation",
+      "test": "testEscalateToQualitySuccessCreatesNcrAndAudit",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0017",
+      "className": "app.erp.cs.service.TestErpCsQualityEscalation",
+      "test": "testFindQualityNcrsProjectsClosure",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0017",
+      "className": "app.erp.cs.service.TestErpCsQualityEscalation",
+      "test": "testQualityUnavailableDegradesToPendingAudit",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0017",
+      "className": "app.erp.cs.service.TestErpCsQualityEscalation",
+      "test": "testEscalateToQualityRejectsNonInProgress",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0017",
+      "className": "app.erp.cs.service.TestErpCsQualityEscalation",
+      "test": "testGraphqlRpcSmokeEndToEnd",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0018",
+      "className": "app.erp.cs.service.TestErpCsServiceCatalog",
+      "test": "testCreateFromCatalogInvalidJsonConfigAllowed",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0018",
+      "className": "app.erp.cs.service.TestErpCsServiceCatalog",
+      "test": "testCreateFromCatalogFillsTicketFields",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0018",
+      "className": "app.erp.cs.service.TestErpCsServiceCatalog",
+      "test": "testCatalogTicketComputesSlaDeadline",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0018",
+      "className": "app.erp.cs.service.TestErpCsServiceCatalog",
+      "test": "testCreateFromCatalogBlankValueTreatedAsMissing",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0018",
+      "className": "app.erp.cs.service.TestErpCsServiceCatalog",
+      "test": "testFulfillmentCreateTicketStepRegistered",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0018",
+      "className": "app.erp.cs.service.TestErpCsServiceCatalog",
+      "test": "testCreateFromCatalogSubjectFallbackToItemName",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0018",
+      "className": "app.erp.cs.service.TestErpCsServiceCatalog",
+      "test": "testCategoryDeleteWithChildrenRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0018",
+      "className": "app.erp.cs.service.TestErpCsServiceCatalog",
+      "test": "testCreateFromCatalogRequiredFieldsSatisfiedAllowed",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0018",
+      "className": "app.erp.cs.service.TestErpCsServiceCatalog",
+      "test": "testCreateFromCatalogOptionalFieldMissingAllowed",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0018",
+      "className": "app.erp.cs.service.TestErpCsServiceCatalog",
+      "test": "testCreateFromCatalogNoRequestFormConfigAllowed",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0018",
+      "className": "app.erp.cs.service.TestErpCsServiceCatalog",
+      "test": "testCreateFromCatalogInactiveRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0018",
+      "className": "app.erp.cs.service.TestErpCsServiceCatalog",
+      "test": "testCategoryMaxDepthExceededRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0018",
+      "className": "app.erp.cs.service.TestErpCsServiceCatalog",
+      "test": "testCategorySelfCycleRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0018",
+      "className": "app.erp.cs.service.TestErpCsServiceCatalog",
+      "test": "testCategoryDepthWithinLimitAllowed",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0018",
+      "className": "app.erp.cs.service.TestErpCsServiceCatalog",
+      "test": "testPayPerTicketEntitlementNotDoubleConsumedOnCatalog",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0018",
+      "className": "app.erp.cs.service.TestErpCsServiceCatalog",
+      "test": "testCreateFromCatalogRequiredFieldMissingRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0018",
+      "className": "app.erp.cs.service.TestErpCsServiceCatalog",
+      "test": "testCategoryChainCycleRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0018",
+      "className": "app.erp.cs.service.TestErpCsServiceCatalog",
+      "test": "testCatalogTicketCodeFollowsCodeRule",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0019",
+      "className": "app.erp.cs.service.TestErpCsSlaNotification",
+      "test": "testScanOverdueTriggersNotify",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0019",
+      "className": "app.erp.cs.service.TestErpCsSlaNotification",
+      "test": "testNotifyDisabledSkipsDispatch",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0019",
+      "className": "app.erp.cs.service.TestErpCsSlaNotification",
+      "test": "testFindSlaWarningsTriggersNotify",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0020",
+      "className": "app.erp.cs.service.TestErpCsTicketCreateEnrichment",
+      "test": "testAutoAssignSuccessNotifiesAndTodoVisible",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0020",
+      "className": "app.erp.cs.service.TestErpCsTicketCreateEnrichment",
+      "test": "testAssignAlgorithmPureFunctions",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0020",
+      "className": "app.erp.cs.service.TestErpCsTicketCreateEnrichment",
+      "test": "testAutoDeadlineGuardAndEntitlementSingleConsume",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0020",
+      "className": "app.erp.cs.service.TestErpCsTicketCreateEnrichment",
+      "test": "testTkCodeFormatIncrementAndExplicitCoexistence",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0020",
+      "className": "app.erp.cs.service.TestErpCsTicketCreateEnrichment",
+      "test": "testNoMatchPoolStaysNewWithEscalation",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0020",
+      "className": "app.erp.cs.service.TestErpCsTicketCreateEnrichment",
+      "test": "testRoundRobinRotationAndLeastOpenEndToEnd",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0020",
+      "className": "app.erp.cs.service.TestErpCsTicketCreateEnrichment",
+      "test": "testAutoAssignConfigOffSkipsAssignOnly",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0020",
+      "className": "app.erp.cs.service.TestErpCsTicketCreateEnrichment",
+      "test": "testCreateFillsDefaultsAndAutoAttachesSla",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0021",
+      "className": "app.erp.cs.service.TestErpCsTicketSlaCsat",
+      "test": "testFindSlaWarnings",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0021",
+      "className": "app.erp.cs.service.TestErpCsTicketSlaCsat",
+      "test": "testCancelFromInProgress",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0021",
+      "className": "app.erp.cs.service.TestErpCsTicketSlaCsat",
+      "test": "testTicketFullLifecycleAndIllegalTransitions",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0021",
+      "className": "app.erp.cs.service.TestErpCsTicketSlaCsat",
+      "test": "testScanOverdueTicketsCreatesEscalateAction",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0021",
+      "className": "app.erp.cs.service.TestErpCsTicketSlaCsat",
+      "test": "testReopenCancelsUnrespondedSurvey",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0021",
+      "className": "app.erp.cs.service.TestErpCsTicketSlaCsat",
+      "test": "testSurveyInvalidTokenRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0021",
+      "className": "app.erp.cs.service.TestErpCsTicketSlaCsat",
+      "test": "testCloseBreachedWithoutReasonRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0021",
+      "className": "app.erp.cs.service.TestErpCsTicketSlaCsat",
+      "test": "testSlaPolicyMatchWorkingDaysSkipsWeekend",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0021",
+      "className": "app.erp.cs.service.TestErpCsTicketSlaCsat",
+      "test": "testPolicyWithoutHoursDaysKeepsDeadlineNull",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0021",
+      "className": "app.erp.cs.service.TestErpCsTicketSlaCsat",
+      "test": "testIllegalStartFromNew",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0021",
+      "className": "app.erp.cs.service.TestErpCsTicketSlaCsat",
+      "test": "testSlaPolicyMatchCalendarDeadline",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0021",
+      "className": "app.erp.cs.service.TestErpCsTicketSlaCsat",
+      "test": "testEntitlementPolicyDeadlineSameSource",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0021",
+      "className": "app.erp.cs.service.TestErpCsTicketSlaCsat",
+      "test": "testSurveyCreatedOnResolveAndSubmitted",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0021",
+      "className": "app.erp.cs.service.TestErpCsTicketSlaCsat",
+      "test": "testSurveyDuplicateCreateRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0021",
+      "className": "app.erp.cs.service.TestErpCsTicketSlaCsat",
+      "test": "testEntitlementMaxResolutionTimeWinsOverPolicy",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0021",
+      "className": "app.erp.cs.service.TestErpCsTicketSlaCsat",
+      "test": "testScanOverdueTicketsIdempotentNoDuplicateEscalation",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0022",
+      "className": "app.erp.cs.service.TestErpCsTicketTimerSession",
+      "test": "testStartCreatesRunningAndSingleTimerGuardAcrossTickets",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0022",
+      "className": "app.erp.cs.service.TestErpCsTicketTimerSession",
+      "test": "testConfigGatingAndRequireDescription",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0022",
+      "className": "app.erp.cs.service.TestErpCsTicketTimerSession",
+      "test": "testTicketTimeAggregations",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0022",
+      "className": "app.erp.cs.service.TestErpCsTicketTimerSession",
+      "test": "testPauseResumeAccumulatesPauseAndOptionalReason",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0022",
+      "className": "app.erp.cs.service.TestErpCsTicketTimerSession",
+      "test": "testStopGeneratesEntryWithDurationMath",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0022",
+      "className": "app.erp.cs.service.TestErpCsTicketTimerSession",
+      "test": "testApprovalChainSubmitApproveRejectResubmit",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0022",
+      "className": "app.erp.cs.service.TestErpCsTicketTimerSession",
+      "test": "testTwelveHourLazySettlementOnAnyTouch",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0023",
+      "className": "app.erp.cs.service.TestErpCsTicketTypeCrudSmoke",
+      "test": "testQueryHead",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0023",
+      "className": "app.erp.cs.service.TestErpCsTicketTypeCrudSmoke",
+      "test": "testUpdateHead",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0023",
+      "className": "app.erp.cs.service.TestErpCsTicketTypeCrudSmoke",
+      "test": "testLineRelation",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0023",
+      "className": "app.erp.cs.service.TestErpCsTicketTypeCrudSmoke",
+      "test": "testCreateHead",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0023",
+      "className": "app.erp.cs.service.TestErpCsTicketTypeCrudSmoke",
+      "test": "testDeleteHead",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0024",
+      "className": "app.erp.cs.service.dashboard.TestErpCsQualityDashboard",
+      "test": "testClosedTicketQueryRecencyOrderAndCap",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0024",
+      "className": "app.erp.cs.service.dashboard.TestErpCsQualityDashboard",
+      "test": "testKpiEmptyDatasetReturnsZeros",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0024",
+      "className": "app.erp.cs.service.dashboard.TestErpCsQualityDashboard",
+      "test": "testAgentCsatBreakdownExcludesUnrespondedSurveys",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0024",
+      "className": "app.erp.cs.service.dashboard.TestErpCsQualityDashboard",
+      "test": "testTeamSlaRanking",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0024",
+      "className": "app.erp.cs.service.dashboard.TestErpCsQualityDashboard",
+      "test": "testKpiAggregation",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0024",
+      "className": "app.erp.cs.service.dashboard.TestErpCsQualityDashboard",
+      "test": "testAgentCsatBreakdown",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0025",
+      "className": "app.erp.cs.service.entity.TestEntitlementMatcher",
+      "test": "testNullMaxTicketsUnlimitedQuota",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0025",
+      "className": "app.erp.cs.service.entity.TestEntitlementMatcher",
+      "test": "testNullCustomerIdReturnsNull",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0025",
+      "className": "app.erp.cs.service.entity.TestEntitlementMatcher",
+      "test": "testResolveSlaOverrideMinutes",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0025",
+      "className": "app.erp.cs.service.entity.TestEntitlementMatcher",
+      "test": "testResolveResponseOverrideMinutes",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0025",
+      "className": "app.erp.cs.service.entity.TestEntitlementMatcher",
+      "test": "testNearestEndDatePreferred",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0025",
+      "className": "app.erp.cs.service.entity.TestEntitlementMatcher",
+      "test": "testQuotaExhaustedFiltered",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0025",
+      "className": "app.erp.cs.service.entity.TestEntitlementMatcher",
+      "test": "testWarrantyMatch",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0025",
+      "className": "app.erp.cs.service.entity.TestEntitlementMatcher",
+      "test": "testInactiveFiltered",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0025",
+      "className": "app.erp.cs.service.entity.TestEntitlementMatcher",
+      "test": "testSupportContractMatch",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0025",
+      "className": "app.erp.cs.service.entity.TestEntitlementMatcher",
+      "test": "testPeriodExpiredFiltered",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0025",
+      "className": "app.erp.cs.service.entity.TestEntitlementMatcher",
+      "test": "testPeriodNotStartedFiltered",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0025",
+      "className": "app.erp.cs.service.entity.TestEntitlementMatcher",
+      "test": "testEmptyCandidatesReturnsNull",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0025",
+      "className": "app.erp.cs.service.entity.TestEntitlementMatcher",
+      "test": "testPayPerTicketWithQuotaMatch",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0025",
+      "className": "app.erp.cs.service.entity.TestEntitlementMatcher",
+      "test": "testPartnerMismatchFiltered",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0026",
+      "className": "app.erp.cs.service.entity.TestTicketAssignResolverDegradationLog",
+      "test": "testDegradationWritesWarnWithTeamCode",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0027",
+      "className": "app.erp.cs.service.job.TestErpCsCsatReminderJob",
+      "test": "testExecuteIsNoArgPublicMethod",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0027",
+      "className": "app.erp.cs.service.job.TestErpCsCsatReminderJob",
+      "test": "testCronConfiguredWithNoSurveysSkipsNotify",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0027",
+      "className": "app.erp.cs.service.job.TestErpCsCsatReminderJob",
+      "test": "testCronEmptySkipsExecution",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0027",
+      "className": "app.erp.cs.service.job.TestErpCsCsatReminderJob",
+      "test": "testCronConfiguredTriggersNotifyPerSurvey",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0028",
+      "className": "app.erp.cs.service.job.TestErpCsSlaScanJob",
+      "test": "testExecuteIsNoArgPublicMethod",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0028",
+      "className": "app.erp.cs.service.job.TestErpCsSlaScanJob",
+      "test": "testCronEmptySkipsExecution",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0028",
+      "className": "app.erp.cs.service.job.TestErpCsSlaScanJob",
+      "test": "testCronConfiguredTriggersDelegation",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0029",
+      "className": "app.erp.cs.service.job.TestErpCsSurveySendJob",
+      "test": "testLegacyNullStatusRowDerivedPendingAndSent",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0029",
+      "className": "app.erp.cs.service.job.TestErpCsSurveySendJob",
+      "test": "testRetryExceededStaysTerminalFailed",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0029",
+      "className": "app.erp.cs.service.job.TestErpCsSurveySendJob",
+      "test": "testExecuteIsNoArgPublicMethod",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0029",
+      "className": "app.erp.cs.service.job.TestErpCsSurveySendJob",
+      "test": "testSubmitSurveyWritesCompleted",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0029",
+      "className": "app.erp.cs.service.job.TestErpCsSurveySendJob",
+      "test": "testCronEmptySkipsExecution",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0029",
+      "className": "app.erp.cs.service.job.TestErpCsSurveySendJob",
+      "test": "testRetryFailedSurveySucceeds",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0029",
+      "className": "app.erp.cs.service.job.TestErpCsSurveySendJob",
+      "test": "testNotDueWithinDelayWindowSkipped",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0029",
+      "className": "app.erp.cs.service.job.TestErpCsSurveySendJob",
+      "test": "testDuePendingSurveySentWithNotificationRow",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0029",
+      "className": "app.erp.cs.service.job.TestErpCsSurveySendJob",
+      "test": "testDispatchFailureMarksFailedWithCount",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0029",
+      "className": "app.erp.cs.service.job.TestErpCsSurveySendJob",
+      "test": "testReopenCancelsPendingAndFailedUnrespondedSurveys",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0030",
+      "className": "app.erp.cs.service.probe.TestErpProbeStateMachineContract",
+      "test": "testLegalEdgeAdvancesToTargetStatus",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0030",
+      "className": "app.erp.cs.service.probe.TestErpProbeStateMachineContract",
+      "test": "testTransitionMetadataShape",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0030",
+      "className": "app.erp.cs.service.probe.TestErpProbeStateMachineContract",
+      "test": "testIllegalEdgeBeanReportsCommonCode",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0030",
+      "className": "app.erp.cs.service.probe.TestErpProbeStateMachineContract",
+      "test": "testIllegalEdgeProcessorMapsToDomainErrorCode",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0030",
+      "className": "app.erp.cs.service.probe.TestErpProbeStateMachineContract",
+      "test": "testProcessorInjectsStateMachineByType",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0030",
+      "className": "app.erp.cs.service.probe.TestErpProbeStateMachineContract",
+      "test": "testBeanResolvableFromRealContainer",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0031",
+      "className": "app.erp.cs.service.report.TestErpCsReportRendering",
+      "test": "testTicketSlaCsatSummaryDataset",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0031",
+      "className": "app.erp.cs.service.report.TestErpCsReportRendering",
+      "test": "testTicketSlaCsatSummaryRenderHtml",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0031",
+      "className": "app.erp.cs.service.report.TestErpCsReportRendering",
+      "test": "testTicketSlaCsatSummaryDownloadXlsxAndPdf",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0031",
+      "className": "app.erp.cs.service.report.TestErpCsReportRendering",
+      "test": "testPathInjectionRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0031",
+      "className": "app.erp.cs.service.report.TestErpCsReportRendering",
+      "test": "testTicketSlaCsatSummaryEmptyDatasetNoError",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0032",
+      "className": "app.erp.cs.service.statemachine.TestErpCsTicketStateMachineBaselineIoC",
+      "test": "testBaselineBeanResolvedFromRealContainer",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0032",
+      "className": "app.erp.cs.service.statemachine.TestErpCsTicketStateMachineBaselineIoC",
+      "test": "testBaselineAssignAllowsOnlyNew",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0032",
+      "className": "app.erp.cs.service.statemachine.TestErpCsTicketStateMachineBaselineIoC",
+      "test": "testBaselineOtherActionsMatchMatrix",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0033",
+      "className": "app.erp.cs.service.statemachine.TestErpCsTicketStateMachineDeltaOverride",
+      "test": "testDeltaOverriddenEdgeDiffersFromBaseline",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0033",
+      "className": "app.erp.cs.service.statemachine.TestErpCsTicketStateMachineDeltaOverride",
+      "test": "testNonOverriddenActionsInheritBaseline",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0033",
+      "className": "app.erp.cs.service.statemachine.TestErpCsTicketStateMachineDeltaOverride",
+      "test": "testDeltaBeanResolvedFromRealContainer",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0034",
+      "className": "app.erp.cs.service.statemachine.TestErpCsTicketStateMachineMatrix",
+      "test": "testCancelLegalForNonTerminalAndIllegalForTerminal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0034",
+      "className": "app.erp.cs.service.statemachine.TestErpCsTicketStateMachineMatrix",
+      "test": "testNoDuplicateOrConflictingEdges",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0034",
+      "className": "app.erp.cs.service.statemachine.TestErpCsTicketStateMachineMatrix",
+      "test": "testTargetStatusMethods",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0034",
+      "className": "app.erp.cs.service.statemachine.TestErpCsTicketStateMachineMatrix",
+      "test": "testExplicitActionGuards",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0034",
+      "className": "app.erp.cs.service.statemachine.TestErpCsTicketStateMachineMatrix",
+      "test": "testTerminalAndInitialSets",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0034",
+      "className": "app.erp.cs.service.statemachine.TestErpCsTicketStateMachineMatrix",
+      "test": "testTransitionsMetadataConsistentWithExplicitMethods",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0034",
+      "className": "app.erp.cs.service.statemachine.TestErpCsTicketStateMachineMatrix",
+      "test": "testReachabilityFromInitial",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0034",
+      "className": "app.erp.cs.service.statemachine.TestErpCsTicketStateMachineMatrix",
+      "test": "testTerminalStatusesHaveNoOutgoingEdges",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-CS-0035",
+      "className": "app.erp.cs.service.statemachine.TestErpStateMachineGuardTable",
+      "test": "generateGuardTable",
+      "status": "passed"
+    }
+  ],
+  "unmapped": []
+}

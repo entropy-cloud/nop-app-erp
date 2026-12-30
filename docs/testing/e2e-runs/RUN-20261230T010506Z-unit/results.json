@@ -1,0 +1,647 @@
+{
+  "tcResults": [
+    {
+      "tc": "TC-DRP-0009",
+      "className": "app.erp.drp.service.TestErpDrpCrossDock",
+      "test": "testMarkReceivedFromPurchaseIdempotent",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-DRP-0009",
+      "className": "app.erp.drp.service.TestErpDrpCrossDock",
+      "test": "testReceiveMarkLegalTransition",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-DRP-0009",
+      "className": "app.erp.drp.service.TestErpDrpCrossDock",
+      "test": "testOnReceiptMatchPicksEarliestDeliveryDate",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-DRP-0009",
+      "className": "app.erp.drp.service.TestErpDrpCrossDock",
+      "test": "testManualMatchRequiresExplicitTarget",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-DRP-0009",
+      "className": "app.erp.drp.service.TestErpDrpCrossDock",
+      "test": "testConfigDisabledBlocksAllMutations",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-DRP-0009",
+      "className": "app.erp.drp.service.TestErpDrpCrossDock",
+      "test": "testQualityGateConfigOffSkipsGuard",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-DRP-0009",
+      "className": "app.erp.drp.service.TestErpDrpCrossDock",
+      "test": "testIllegalTransitionsRejected",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-DRP-0009",
+      "className": "app.erp.drp.service.TestErpDrpCrossDock",
+      "test": "testLoadGeneratesOutboundMoveThenComplete",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-DRP-0009",
+      "className": "app.erp.drp.service.TestErpDrpCrossDock",
+      "test": "testStagingTimeoutFallbackJob",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-DRP-0009",
+      "className": "app.erp.drp.service.TestErpDrpCrossDock",
+      "test": "testCancelFromStagingIsTerminal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-DRP-0009",
+      "className": "app.erp.drp.service.TestErpDrpCrossDock",
+      "test": "testPreAllocatedMatchUsesRecordTarget",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-DRP-0009",
+      "className": "app.erp.drp.service.TestErpDrpCrossDock",
+      "test": "testQualityGateBlockedWithoutQuickCheck",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-DRP-0009",
+      "className": "app.erp.drp.service.TestErpDrpCrossDock",
+      "test": "testQualityGateSkippedForMaterialWithoutTemplate",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-DRP-0009",
+      "className": "app.erp.drp.service.TestErpDrpCrossDock",
+      "test": "testDirectPendingToMatched",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-DRP-0010",
+      "className": "app.erp.drp.service.TestErpDrpDockAppointmentDict",
+      "test": "testDockAppointmentStatusDictExistsWithFiveValues",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-DRP-0011",
+      "className": "app.erp.drp.service.TestErpDrpEngine",
+      "test": "testOrderMultipleRounding",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-DRP-0011",
+      "className": "app.erp.drp.service.TestErpDrpEngine",
+      "test": "testStateMachineAndReleaseEndToEnd",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-DRP-0011",
+      "className": "app.erp.drp.service.TestErpDrpEngine",
+      "test": "testRunDrpRejectsNonDraftPlan",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-DRP-0011",
+      "className": "app.erp.drp.service.TestErpDrpEngine",
+      "test": "testReleaseRejectsAlreadyOrderedLine",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-DRP-0011",
+      "className": "app.erp.drp.service.TestErpDrpEngine",
+      "test": "testResetToDraftClearsSuggestedLines",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-DRP-0011",
+      "className": "app.erp.drp.service.TestErpDrpEngine",
+      "test": "testNegativeNetClampedToZero",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-DRP-0011",
+      "className": "app.erp.drp.service.TestErpDrpEngine",
+      "test": "testNetRequirementAndReplenishmentTypeDecision",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-DRP-0011",
+      "className": "app.erp.drp.service.TestErpDrpEngine",
+      "test": "testDoneTransferExcludedFromOnOrder",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-DRP-0011",
+      "className": "app.erp.drp.service.TestErpDrpEngine",
+      "test": "testCrossWarehousePurchaseNotCountedInOnOrder",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-DRP-0011",
+      "className": "app.erp.drp.service.TestErpDrpEngine",
+      "test": "testReservedNotDoubleCountedInNetRequirement",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-DRP-0012",
+      "className": "app.erp.drp.service.TestErpDrpForecastSource",
+      "test": "testWarehouseFiltering",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-DRP-0012",
+      "className": "app.erp.drp.service.TestErpDrpForecastSource",
+      "test": "testForecastDemandFilling",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-DRP-0012",
+      "className": "app.erp.drp.service.TestErpDrpForecastSource",
+      "test": "testNoForecastZeroBaseline",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-DRP-0012",
+      "className": "app.erp.drp.service.TestErpDrpForecastSource",
+      "test": "testForecastDisabledNoRegression",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-DRP-0013",
+      "className": "app.erp.drp.service.TestErpDrpInventoryIntegration",
+      "test": "testDemandAggregationReadsStockBalance",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-DRP-0013",
+      "className": "app.erp.drp.service.TestErpDrpInventoryIntegration",
+      "test": "testDemandAggregationWithZeroStockGeneratesFullReplenishment",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-DRP-0013",
+      "className": "app.erp.drp.service.TestErpDrpInventoryIntegration",
+      "test": "testDemandAggregationIncludesOnOrderQty",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-DRP-0014",
+      "className": "app.erp.drp.service.TestErpDrpLeadTimeStats",
+      "test": "testJointVariationMidCvUsesJointFormula",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-DRP-0014",
+      "className": "app.erp.drp.service.TestErpDrpLeadTimeStats",
+      "test": "testJointVariationLowCvUsesStandardFormula",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-DRP-0014",
+      "className": "app.erp.drp.service.TestErpDrpLeadTimeStats",
+      "test": "testRecordFromPurchaseReceiveAndIdempotent",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-DRP-0014",
+      "className": "app.erp.drp.service.TestErpDrpLeadTimeStats",
+      "test": "testStatsGranularity",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-DRP-0014",
+      "className": "app.erp.drp.service.TestErpDrpLeadTimeStats",
+      "test": "testConfirmWritebackManualGateAndLeadTimeWriteback",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-DRP-0014",
+      "className": "app.erp.drp.service.TestErpDrpLeadTimeStats",
+      "test": "testInsufficientSamplesUseConfiguredLeadTime",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-DRP-0014",
+      "className": "app.erp.drp.service.TestErpDrpLeadTimeStats",
+      "test": "testScoreGradeCBoundaryAndD",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-DRP-0014",
+      "className": "app.erp.drp.service.TestErpDrpLeadTimeStats",
+      "test": "testRecordFromPurchaseRejectsInvalidDates",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-DRP-0014",
+      "className": "app.erp.drp.service.TestErpDrpLeadTimeStats",
+      "test": "testRecalculateIdempotentUpsert",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-DRP-0014",
+      "className": "app.erp.drp.service.TestErpDrpLeadTimeStats",
+      "test": "testMissingDimensionsScoreZeroAndMarked",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-DRP-0014",
+      "className": "app.erp.drp.service.TestErpDrpLeadTimeStats",
+      "test": "testScoreCompositionAndGradeABoundary",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-DRP-0014",
+      "className": "app.erp.drp.service.TestErpDrpLeadTimeStats",
+      "test": "testStatsMetricsExactValues",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-DRP-0014",
+      "className": "app.erp.drp.service.TestErpDrpLeadTimeStats",
+      "test": "testToleranceFlagThreeTiers",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-DRP-0015",
+      "className": "app.erp.drp.service.TestErpDrpPlanCrudSmoke",
+      "test": "testQueryHead",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-DRP-0015",
+      "className": "app.erp.drp.service.TestErpDrpPlanCrudSmoke",
+      "test": "testUpdateHead",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-DRP-0015",
+      "className": "app.erp.drp.service.TestErpDrpPlanCrudSmoke",
+      "test": "testLineRelation",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-DRP-0015",
+      "className": "app.erp.drp.service.TestErpDrpPlanCrudSmoke",
+      "test": "testCreateHead",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-DRP-0015",
+      "className": "app.erp.drp.service.TestErpDrpPlanCrudSmoke",
+      "test": "testDeleteHead",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-DRP-0016",
+      "className": "app.erp.drp.service.TestErpDrpReplenishmentMethod",
+      "test": "testMinMaxTopsUpToMaxWhenBelowMin",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-DRP-0016",
+      "className": "app.erp.drp.service.TestErpDrpReplenishmentMethod",
+      "test": "testMinMaxNullFloorStaysDemandDriven",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-DRP-0016",
+      "className": "app.erp.drp.service.TestErpDrpReplenishmentMethod",
+      "test": "testLotForLotStaysDemandDriven",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-DRP-0016",
+      "className": "app.erp.drp.service.TestErpDrpReplenishmentMethod",
+      "test": "testPeriodicOrderUpToTargetOnReview",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-DRP-0017",
+      "className": "app.erp.drp.service.TestErpDrpSafetyStock",
+      "test": "testConfirmWriteback",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-DRP-0017",
+      "className": "app.erp.drp.service.TestErpDrpSafetyStock",
+      "test": "testInsufficientHistoryDowngradesToSimple",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-DRP-0017",
+      "className": "app.erp.drp.service.TestErpDrpSafetyStock",
+      "test": "testDdmrpCalculation",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-DRP-0017",
+      "className": "app.erp.drp.service.TestErpDrpSafetyStock",
+      "test": "testSimpleCalculation",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-DRP-0017",
+      "className": "app.erp.drp.service.TestErpDrpSafetyStock",
+      "test": "testStatisticalCalculation",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-DRP-0017",
+      "className": "app.erp.drp.service.TestErpDrpSafetyStock",
+      "test": "testFindEffectiveSafetyStockPriority",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-DRP-0018",
+      "className": "app.erp.drp.service.TestErpDrpScheduleRelease",
+      "test": "testReleasePurchaseLineGeneratesPurchaseOrder",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-DRP-0018",
+      "className": "app.erp.drp.service.TestErpDrpScheduleRelease",
+      "test": "testZeroValueLineReleaseGeneratesZeroQuantityOrder",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-DRP-0018",
+      "className": "app.erp.drp.service.TestErpDrpScheduleRelease",
+      "test": "testReleaseApprovedFailureRollsBackWholeBatch",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-DRP-0018",
+      "className": "app.erp.drp.service.TestErpDrpScheduleRelease",
+      "test": "testApprovePlanTransitionsLinesToApproved",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-DRP-0018",
+      "className": "app.erp.drp.service.TestErpDrpScheduleRelease",
+      "test": "testReleaseApprovedAdvancesPlanToExecuted",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-DRP-0018",
+      "className": "app.erp.drp.service.TestErpDrpScheduleRelease",
+      "test": "testReleaseTransferLineGeneratesTransferOrder",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-DRP-0019",
+      "className": "app.erp.drp.service.TestErpDrpSimulation",
+      "test": "testThirdVersionRunSucceeds",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-DRP-0019",
+      "className": "app.erp.drp.service.TestErpDrpSimulation",
+      "test": "testSafetyStockOverrideAffectsSuggestedQty",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-DRP-0019",
+      "className": "app.erp.drp.service.TestErpDrpSimulation",
+      "test": "testReplenishmentQtyOverrideAffectsRounding",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-DRP-0019",
+      "className": "app.erp.drp.service.TestErpDrpSimulation",
+      "test": "testConfigGateDisabledRejectsRunSimulation",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-DRP-0019",
+      "className": "app.erp.drp.service.TestErpDrpSimulation",
+      "test": "testCompareVersionsProducesStructuredDiff",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-DRP-0019",
+      "className": "app.erp.drp.service.TestErpDrpSimulation",
+      "test": "testPromoteToFormalPlanCreatesDraft",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-DRP-0020",
+      "className": "app.erp.drp.service.TestErpDrpWiringRegression",
+      "test": "testCancelLineFromSuggested",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-DRP-0020",
+      "className": "app.erp.drp.service.TestErpDrpWiringRegression",
+      "test": "testApproveLineRejectsNonSuggested",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-DRP-0020",
+      "className": "app.erp.drp.service.TestErpDrpWiringRegression",
+      "test": "testApproveLineSuggestedToApproved",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-DRP-0020",
+      "className": "app.erp.drp.service.TestErpDrpWiringRegression",
+      "test": "testCancelLineRejectsOrderedTerminal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-DRP-0020",
+      "className": "app.erp.drp.service.TestErpDrpWiringRegression",
+      "test": "testCancelLineRejectsCancelledTerminal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-DRP-0020",
+      "className": "app.erp.drp.service.TestErpDrpWiringRegression",
+      "test": "testCancelLineFromApproved",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-DRP-0020",
+      "className": "app.erp.drp.service.TestErpDrpWiringRegression",
+      "test": "testRejectLineFromSuggested",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-DRP-0020",
+      "className": "app.erp.drp.service.TestErpDrpWiringRegression",
+      "test": "testResetToDraftFromApproved",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-DRP-0020",
+      "className": "app.erp.drp.service.TestErpDrpWiringRegression",
+      "test": "testRejectLineRejectsOrderedTerminal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-DRP-0021",
+      "className": "app.erp.drp.service.statemachine.TestErpDrpLineStateMachineMatrix",
+      "test": "testCancelLegalForNonTerminalAndIllegalForTerminal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-DRP-0021",
+      "className": "app.erp.drp.service.statemachine.TestErpDrpLineStateMachineMatrix",
+      "test": "testNoDuplicateOrConflictingEdges",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-DRP-0021",
+      "className": "app.erp.drp.service.statemachine.TestErpDrpLineStateMachineMatrix",
+      "test": "testTargetStatusMethods",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-DRP-0021",
+      "className": "app.erp.drp.service.statemachine.TestErpDrpLineStateMachineMatrix",
+      "test": "testExplicitActionGuards",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-DRP-0021",
+      "className": "app.erp.drp.service.statemachine.TestErpDrpLineStateMachineMatrix",
+      "test": "testTerminalAndInitialSets",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-DRP-0021",
+      "className": "app.erp.drp.service.statemachine.TestErpDrpLineStateMachineMatrix",
+      "test": "testTransitionsMetadataConsistentWithExplicitMethods",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-DRP-0021",
+      "className": "app.erp.drp.service.statemachine.TestErpDrpLineStateMachineMatrix",
+      "test": "testReachabilityFromInitial",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-DRP-0021",
+      "className": "app.erp.drp.service.statemachine.TestErpDrpLineStateMachineMatrix",
+      "test": "testTerminalStatusesHaveNoOutgoingEdges",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-DRP-0022",
+      "className": "app.erp.drp.service.statemachine.TestErpDrpPlanStateMachineBaselineIoC",
+      "test": "testBaselineBeanResolvedFromRealContainer",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-DRP-0022",
+      "className": "app.erp.drp.service.statemachine.TestErpDrpPlanStateMachineBaselineIoC",
+      "test": "testBaselineResetToDraftAllowsMultiSource",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-DRP-0022",
+      "className": "app.erp.drp.service.statemachine.TestErpDrpPlanStateMachineBaselineIoC",
+      "test": "testBaselineOtherActionsMatchMatrix",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-DRP-0022",
+      "className": "app.erp.drp.service.statemachine.TestErpDrpPlanStateMachineBaselineIoC",
+      "test": "testBaselineResetToDraftRejectsTerminalAndInitial",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-DRP-0023",
+      "className": "app.erp.drp.service.statemachine.TestErpDrpPlanStateMachineDeltaOverride",
+      "test": "testDeltaOverriddenEdgeDiffersFromBaseline",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-DRP-0023",
+      "className": "app.erp.drp.service.statemachine.TestErpDrpPlanStateMachineDeltaOverride",
+      "test": "testNonOverriddenActionsInheritBaseline",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-DRP-0023",
+      "className": "app.erp.drp.service.statemachine.TestErpDrpPlanStateMachineDeltaOverride",
+      "test": "testDeltaBeanResolvedFromRealContainer",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-DRP-0024",
+      "className": "app.erp.drp.service.statemachine.TestErpDrpPlanStateMachineMatrix",
+      "test": "testApprovedCanRollBackToDraft",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-DRP-0024",
+      "className": "app.erp.drp.service.statemachine.TestErpDrpPlanStateMachineMatrix",
+      "test": "testNoDuplicateOrConflictingEdges",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-DRP-0024",
+      "className": "app.erp.drp.service.statemachine.TestErpDrpPlanStateMachineMatrix",
+      "test": "testTargetStatusMethods",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-DRP-0024",
+      "className": "app.erp.drp.service.statemachine.TestErpDrpPlanStateMachineMatrix",
+      "test": "testExplicitActionGuards",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-DRP-0024",
+      "className": "app.erp.drp.service.statemachine.TestErpDrpPlanStateMachineMatrix",
+      "test": "testTerminalAndInitialSets",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-DRP-0024",
+      "className": "app.erp.drp.service.statemachine.TestErpDrpPlanStateMachineMatrix",
+      "test": "testTransitionsMetadataConsistentWithExplicitMethods",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-DRP-0024",
+      "className": "app.erp.drp.service.statemachine.TestErpDrpPlanStateMachineMatrix",
+      "test": "testApprovedIsNotTerminal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-DRP-0024",
+      "className": "app.erp.drp.service.statemachine.TestErpDrpPlanStateMachineMatrix",
+      "test": "testReachabilityFromInitial",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-DRP-0024",
+      "className": "app.erp.drp.service.statemachine.TestErpDrpPlanStateMachineMatrix",
+      "test": "testTerminalStatusesHaveNoOutgoingEdges",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-DRP-0024",
+      "className": "app.erp.drp.service.statemachine.TestErpDrpPlanStateMachineMatrix",
+      "test": "testResetToDraftMultiSourceLegalAndTerminalIllegal",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-DRP-0025",
+      "className": "app.erp.drp.service.statemachine.TestErpStateMachineGuardTable",
+      "test": "generateGuardTable",
+      "status": "passed"
+    }
+  ],
+  "unmapped": []
+}

@@ -62,6 +62,32 @@ test('--modules：参数解析（清单直通 -pl）与三形态互斥', async (
   assert.equal(run(['--modules', 'module-notify/erp-notify-service,module-master-data/erp-md-service', '--dry-run']).status, 0, '合法清单 dry-run 通过');
 });
 
+test('--profiles / --mvn-arg：参数解析 + mvn 参数装配（--modules 与 --tests 两形态）', async () => {
+  const { spawnSync } = await import('node:child_process');
+  const run = (args) => spawnSync(process.execPath, [path.join(rootDir, 'tools', 'unit-run.mjs'), ...args], { encoding: 'utf8' });
+  // 正例：--modules + --profiles perf → dry-run 输出命令含 -P perf
+  const ok1 = run(['--modules', 'module-finance/erp-fin-service,module-inventory/erp-inv-service', '--profiles', 'perf', '--dry-run']);
+  assert.equal(ok1.status, 0, '--modules + --profiles dry-run 通过');
+  assert.match(ok1.stdout, /-P perf/, 'mvn 命令装配出 -P perf');
+  assert.match(ok1.stdout, /profiles: perf/, 'dry-run 输出 profiles 记录');
+  // 正例：--tests 兜底形态 + --profiles（fallback 语义不变，仅追加 -P）
+  const ok2 = run(['--tests', 'A,B', '--profiles', 'perf', '--dry-run']);
+  assert.equal(ok2.status, 0, '--tests + --profiles dry-run 通过');
+  assert.match(ok2.stdout, /-pl app-erp-all/, '--tests 形态仍固定 -pl app-erp-all');
+  assert.match(ok2.stdout, /-Dtest=A,B/, '--tests 映射不变');
+  assert.match(ok2.stdout, /-P perf/, '--tests 形态同样追加 -P');
+  // 正例：--mvn-arg 透传（可重复，按序追加）
+  const ok3 = run(['--modules', 'module-notify/erp-notify-service', '--mvn-arg', '-DskipSomeCheck=true', '--mvn-arg', '-B', '--dry-run']);
+  assert.equal(ok3.status, 0);
+  assert.match(ok3.stdout, /-DskipSomeCheck=true -B/, '额外 mvn 参数按序透传');
+  // 负例
+  assert.equal(run(['--modules', 'module-notify/erp-notify-service', '--profiles', '']).status, 2, '--profiles 空值拒绝');
+  assert.equal(run(['--modules', 'module-notify/erp-notify-service', '--profiles', 'bad profile!']).status, 2, '非法 profile id 拒绝');
+  assert.equal(run(['--modules', 'module-notify/erp-notify-service', '--mvn-arg']).status, 2, '--mvn-arg 缺值拒绝');
+  // --profiles / --mvn-arg 不参与三形态互斥（可与任一形态组合）
+  assert.equal(run(['--all', '--profiles', 'perf', '--dry-run']).status, 0, '--all + --profiles 组合合法');
+});
+
 test('--modules：聚合收集（多模块单清单、mtime 过滤、module 分类标记）', async () => {
   const tmp = mkdtempSync(path.join(os.tmpdir(), 'unit-run-mods-'));
   writeModuleFixture(tmp, 'module-notify/erp-notify-service', 'io.nop.erp.notify.TestA', 'TEST-io.nop.erp.notify.TestA.xml');

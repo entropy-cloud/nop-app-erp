@@ -1,0 +1,23 @@
+{
+  "tcResults": [
+    {
+      "tc": "TC-FIN-0113",
+      "className": "app.erp.fin.service.perf.TestErpFinPeriodClosePerf",
+      "test": "testPeriodClosePerformanceBaseline",
+      "status": "failed"
+    },
+    {
+      "tc": "TC-FIN-0114",
+      "className": "app.erp.fin.service.perf.TestErpFinReportRenderPerf",
+      "test": "testReportRenderPerformanceBaseline",
+      "status": "passed"
+    },
+    {
+      "tc": "TC-FIN-0115",
+      "className": "app.erp.fin.service.perf.TestErpFinVoucherPostingPerf",
+      "test": "testVoucherPostingPerformanceBaseline",
+      "status": "passed"
+    }
+  ],
+  "unmapped": []
+}
